@@ -142,6 +142,12 @@ On the virtual controller (the two faults):
 | 11 | Hand-back: start at 0 degC (coil stage in control), then outdoor +18 degC | heating valve at 0 %, 30 s later the rotor stage in control (8.5 min after the change); the up-timer stays at 0 while the rotor is held |
 | 12 | Mild weather, +17.5 degC, rotor stage in control | rotor speed steady at 22-24 %, supply air closes in from 0.3 K below the set value to inside the 0.1 K dead zone, no swing in 35 min |
 | 13 | The same with `ROT_LIN` = FALSE and 30 s | swings: supply air 18.0 ... 19.4 degC, rotor 17 ... 42 %, period 16 min |
+| 14 | Start with pre-heat at 0 degC, controller taking over from `PH_START` = 25 % | supply air peaks 22.3 degC at a set value near 19.5; with 75 % (the pre-heat load, as before) 25.5 degC. The two starts were 20 min apart on the same model, the first from a cold unit |
+| 15 | Fire alarm, emergency stop, heat supply pressure, heat supply temperature (one after the other) | each: trip at once (step 0, fans and rotor stopping), its latch set, one class A alarm; Reset with the cause present does nothing; after the cause is gone Reset clears it and the unit restarts to step 6 |
+| 16 | Pump feedback lost | pump fault after 15 s, trip, freeze group; restart after cause gone and Reset |
+| 17 | Extract fan feedback lost | fan fault, sequence alarm (two class B), orderly stop from step 6; restart after Reset |
+| 18 | Rotor drive fault | class B alarm, rotor module in fault, the unit keeps running and the heating coil takes the load; Reset only once the cause is gone |
+| 19 | Filter dirty | class C alarm after 30 s, gone by itself with the cause |
 
 ## Two faults a test found
 
@@ -175,10 +181,11 @@ another make of controller found them.
   90 s (the model has cascaded lags and a 120 s valve stroke). Filter alarm delays 30 s instead of 300 s.
 - Plant model: no sensor noise, heating coil effectiveness 0.35, damper stroke 30 s, no rotor icing (the frost
   limit is in the program but never triggered).
-- **Known weak point**: after a start with pre-heat the supply air overshoots for some minutes, because the
-  heating valve is loaded with 75 % whatever the temperature.
+- **After the pre-heat the heating controller starts from `PH_START` (25 %)**, not from the pre-heat load of
+  75 %: that load is far above what the running unit needs and the supply air overshot by 6 K for minutes
+  (test 14; still about 3 K over the set value for a short time).
 
 ## Not tried
 
-Fire, emergency stop, heat supply, pump, rotor and filter injections are built but were not run. Valve and damper
-feedback faults and the warm-water stage of the cooling coil were not exercised.
+Valve and damper feedback faults, the supply and extract air fire temperature limits and the warm-water stage of
+the cooling coil were not exercised. The rotor frost limit cannot trigger (no icing in the model).

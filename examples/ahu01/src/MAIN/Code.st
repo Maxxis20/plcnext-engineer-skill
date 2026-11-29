@@ -420,10 +420,15 @@ IF TV1_MODE <> 2 THEN
 ELSIF PREHEAT THEN
     fbHC(PV := TE2, SP := ACTIVE_SP, KP := HC_KP, TI := HC_TI, DZ := T_DZ, REV := FALSE, EN := FALSE,
          TRK := rPhv, TS := TS);
+ELSIF xPhPrev THEN                 (* first cycle after the pre-heat: the controller starts from PH_START, not
+                                      from the pre-heat load, which is far above what the running unit needs *)
+    fbHC(PV := TE2, SP := ACTIVE_SP, KP := HC_KP, TI := HC_TI, DZ := T_DZ, REV := FALSE, EN := FALSE,
+         TRK := MIN(rPhv, PH_START), TS := TS);
 ELSE
     fbHC(PV := TE2, SP := ACTIVE_SP, KP := HC_KP, TI := HC_TI, DZ := T_DZ, REV := FALSE, EN := HC_ACT,
          TRK := 0.0, TS := TS);
 END_IF;
+xPhPrev := PREHEAT;
 IF PREHEAT THEN
     TV1_SEQ := rPhv;
 ELSIF HC_ACT THEN

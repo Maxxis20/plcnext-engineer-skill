@@ -81,6 +81,7 @@ VAR
     PH_ST : REAL := 9.0 { EHMI };
     PH_VALVE : REAL := 75.0 { EHMI };
     PH_VALVE_HM : REAL := 50.0 { EHMI };
+    PH_START : REAL := 25.0 { EHMI };  (* heating valve position the controller starts from after the pre-heat, % *)
     HRU_HOLD_S : REAL := 1200.0 { EHMI };
     FROST_LIM : REAL := 50.0 { EHMI };
     COIL_ST : REAL := 10.0 { EHMI };
@@ -252,6 +253,7 @@ VAR
     PDE4_SP : REAL { EHMI };
     TSTAGE : INT { EHMI };  (* 0 none, 1 rotor heats, 2 cooling coil heats, 3 heating coil, 4 rotor cools, 5 cooling coil, 9 pre-heat *)
     rPhv : REAL;
+    xPhPrev : BOOL;
     rRotFull : REAL;
     rRotShare : REAL;
     (* --- pump P1 logic --- *)
