@@ -302,7 +302,12 @@ SFC needs a licence of its own (`LIC001 No license for SFC found`; without it th
 walked one by one, a settle time, a supervision time, an alarm held until Reset or Continue, Manual Next / Go to
 below the forced stop, outputs computed from step and interlocks after the sequence. Read
 `reference/sequence-st.md` first. Worked example with a drive simulator over Profinet, pages and a test script of
-41 checks: `examples/pump-sequence` (proven on two controllers).
+41 checks: `examples/pump-sequence` (proven on two controllers). A whole unit built this way (air handling unit:
+device modules with Off / Manual / Auto, step chain, staged PI sequence with bumpless hand-over, protection chain
+in ladder, alarm list, plant model, device panels on the page): `examples/ahu01`. Two rules from it: a "stage
+below at 100 %" stage-up timer must count only while that stage itself controls (a higher stage holds it at
+100 %), and a controller output into a strongly curved actuator (a heat recovery rotor's speed) should be the
+wanted effect, with the speed from the inverse curve.
 
 ### Values into a database (ClickHouse)
 

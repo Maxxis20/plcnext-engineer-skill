@@ -1,0 +1,107 @@
+VAR_INPUT
+    FZ01_CMD   : BOOL;           (* outdoor air damper open *)
+    FZ02_CMD   : BOOL;           (* exhaust air damper open *)
+    SF_CMD     : BOOL;           (* supply fan TF01 start *)
+    SF_SPD     : REAL;           (* supply fan speed, % *)
+    EF_CMD     : BOOL;           (* extract fan PF01 start *)
+    EF_SPD     : REAL;
+    RO_CMD     : BOOL;           (* rotor SC3 start *)
+    RO_SPD     : REAL;
+    P1_CMD     : BOOL;           (* heating coil pump *)
+    TV1        : REAL;           (* heating valve command, % *)
+    TV2        : REAL;           (* cooling valve command, % *)
+    HEAT_MODE  : BOOL;           (* cooling coil carries warm water *)
+    TOUT       : REAL;           (* outdoor temperature, test input *)
+    DT_LOAD    : REAL;           (* room load step, K *)
+    FF         : REAL := 1.0;    (* fast-forward factor of the slow thermal lags *)
+    TS         : REAL;           (* cycle time, s *)
+    DAMP_T     : REAL := 30.0;   (* damper stroke, s *)
+    VALVE_T    : REAL := 120.0;  (* valve stroke, s *)
+    EPS_H      : REAL := 0.35;   (* heating coil effectiveness *)
+    T_WH       : REAL := 50.0;   (* heating water supply temperature *)
+    INJ_FREEZE : BOOL;           (* coil return water drops to 3 degC *)
+    INJ_FIRE   : BOOL;           (* fire alarm contact FA01 opens *)
+    INJ_ESTOP  : BOOL;           (* emergency stop SB01 pressed *)
+    INJ_P1     : BOOL;           (* pump P1 gives no running feedback *)
+    INJ_SF     : BOOL;           (* supply fan feedback lost *)
+    INJ_EF     : BOOL;           (* extract fan feedback lost *)
+    INJ_FILTER : BOOL;           (* supply filter stage 1 dirty (dirt factor 2.5) *)
+    INJ_ROTOR  : BOOL;           (* rotor drive fault contact opens *)
+END_VAR
+
+VAR_OUTPUT
+    TE00 : REAL;
+    TE1  : REAL;
+    TE2  : REAL;
+    TE3  : REAL;
+    TE4  : REAL;
+    TE5  : REAL;
+    TE6  : REAL;
+    TE7  : REAL;
+    TE8  : REAL;
+    TE10_1 : REAL;
+    TE10_2 : REAL;
+    TE10_3 : REAL;
+    TR   : REAL;                 (* room temperature (model state) *)
+    PE1  : REAL;
+    PE2  : REAL;
+    PDE1 : REAL;
+    PDE2 : REAL;
+    PDE3 : REAL;
+    PDE4 : REAL;
+    PDE10 : REAL;
+    PDE20 : REAL;
+    FA01 : BOOL;
+    SB01 : BOOL;
+    P1_FDB : BOOL;
+    SF_FDB : BOOL;
+    EF_FDB : BOOL;
+    SC3_OK : BOOL;
+    FZ01_POS : REAL;
+    FZ02_POS : REAL;
+    FZ01_OPEN : BOOL;
+    FZ01_CLOSED : BOOL;
+    FZ02_OPEN : BOOL;
+    FZ02_CLOSED : BOOL;
+    TV1_FB : REAL;
+    TV2_FB : REAL;
+    NSF   : REAL;                 (* actual supply fan speed, % *)
+    NEF   : REAL;
+    NRO   : REAL;                 (* actual rotor speed, % *)
+    FLOW : BOOL;                 (* air flows through the unit *)
+END_VAR
+
+VAR
+    rFz1  : FB_RAMP;
+    rFz2  : FB_RAMP;
+    rSf   : FB_RAMP;
+    rEf   : FB_RAMP;
+    rRo   : FB_RAMP;
+    rTv1  : FB_RAMP;
+    rTv2  : FB_RAMP;
+    lPe1  : FB_LAG;
+    lPe2  : FB_LAG;
+    lPd10 : FB_LAG;
+    lPd20 : FB_LAG;
+    lPd4  : FB_LAG;
+    lTe6  : FB_LAG;
+    lTe7  : FB_LAG;
+    lTe3  : FB_LAG;
+    lTe8  : FB_LAG;
+    lTe4  : FB_LAG;
+    lTe1  : FB_LAG;
+    lTe5  : FB_LAG;
+    lTe2  : FB_LAG;
+    lTr   : FB_LAG;
+    rTsf  : REAL;
+    rFs   : REAL;
+    rFe   : REAL;
+    rEta  : REAL;
+    rEtaE : REAL;
+    rH    : REAL;
+    rHc   : REAL;
+    rTwc  : REAL;
+    rX    : REAL;
+    rTau  : REAL;
+    rDp   : REAL;
+END_VAR

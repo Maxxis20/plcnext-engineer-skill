@@ -7,6 +7,9 @@ import json
 import os
 
 BROKER_IP, BROKER_PORT, PLC_IP, NAME = "192.168.1.50", 1883, "192.168.1.10", "SPOT"
+# Broker login: user name, and the NAME of the environment variable that holds the password at build time
+# (pxproj.py puts it in; the built .plcnx2 then holds it in clear: never commit or share that file). "" = no login.
+MQTT_USER, MQTT_PASSWORD_ENV = "", ""
 AREAS = ["FI", "EE", "LV", "LT", "SE1", "SE2", "SE3", "SE4", "NO1", "NO2", "NO3", "NO4", "NO5", "DK1", "DK2"]
 NS = 96                                   # slots kept: 96 quarters = 24 h, or 48 hours
 HEAD = ["valid", "beat", "slot", "hour", "now_total", "rank", "tomorrow_ok", "known"]
@@ -152,7 +155,8 @@ ELSE
 END_IF;
 IF SUB_OFF > 0.0 THEN SUB_OFF := SUB_OFF - TS; END_IF;
 
-MQ(ENABLE := SUB_OFF <= 0.0, BROKER_IP := '%s', BROKER_PORT := %d, CLIENT_ID := 'plc-spot-1', TOPIC := TOPIC, TS := TS);
+MQ(ENABLE := SUB_OFF <= 0.0, BROKER_IP := '%s', BROKER_PORT := %d, CLIENT_ID := 'plc-spot-1', USER := '%s', PASSWORD := '%s',
+   TOPIC := TOPIC, TS := TS);
 MQ_CONNECTED := MQ.CONNECTED;
 MQ_STATE := MQ.STATE;
 MQ_MSGS := MQ.MSG_CNT;
@@ -300,7 +304,7 @@ IF SEC_T >= 1.0 THEN
         PLA[0] := (RANK >= 1 AND RANK <= N_CHEAP AND PRICE <= LIM_HIGH) OR PRICE <= LIM_LOW;
     END_IF;
 END_IF;
-""" % (BROKER_IP, BROKER_PORT,
+""" % (BROKER_IP, BROKER_PORT, MQTT_USER, ("%%ENV:" + MQTT_PASSWORD_ENV + "%%") if MQTT_USER and MQTT_PASSWORD_ENV else "",
        "\n".join("                    %d: KEY := '%s';" % (i, k) for i, k in enumerate(HEAD)), NS, NS - 1, NS - 1))
 code.append("(* per bar: height in %, in the plan, negative, label (hour of the day; -1 = none) *)")
 for i in range(NS):

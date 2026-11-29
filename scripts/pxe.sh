@@ -98,7 +98,9 @@ case "${1:-}" in
          connect() {   # no-op when connected; the login dialog only appears when Engineer has no session
            uia 'state AID_Connect / Disconnect' | grep -q "toggle=On" && return 0
            uia 'click AID_Connect / Disconnect' 'wait 20 ^AID_ButtonOK' | grep -q "id='AID_ButtonOK'" && uia 'press ^AID_ButtonOK$' >/dev/null
-           for i in 1 2 3 4 5 6 7 8; do uia 'state AID_Connect / Disconnect' | grep -q "toggle=On" && return 0; sleep 3; done; return 1
+           # a slow controller (a virtual one) shows the login dialog later than the wait above: press its OK when it comes
+           for i in 1 2 3 4 5 6 7 8 9 10 11 12; do uia 'state AID_Connect / Disconnect' | grep -q "toggle=On" && return 0
+             uia 'press ^AID_ButtonOK$' >/dev/null 2>&1 || true; sleep 3; done; return 1
          }
          connect || { echo "write: cannot connect"; uia 'texts CellElement_[0-9]+_5' | tail -2; exit 1; }
          want=$(title); want=${want%\*}; want=$(basename "${want//\\//}" .plcnx2)   # "*" = changed, after the extension

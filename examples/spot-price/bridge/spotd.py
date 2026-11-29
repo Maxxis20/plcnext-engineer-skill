@@ -34,6 +34,12 @@ from zoneinfo import ZoneInfo
 UTC = dt.timezone.utc
 NOVAL = -32768
 MAX_AGE = 30 * 3600                 # the source is asked once a day: valid as long as the last answer is younger
+# Each area's day is its own local day: the source serves an area's prices for that day, so a Finnish day laid over
+# a Swedish area would never be complete (its first hour belongs to the Swedish day before).
+AREA_TZ = {"FI": "Europe/Helsinki", "EE": "Europe/Tallinn", "LV": "Europe/Riga", "LT": "Europe/Vilnius",
+           "SE1": "Europe/Stockholm", "SE2": "Europe/Stockholm", "SE3": "Europe/Stockholm", "SE4": "Europe/Stockholm",
+           "NO1": "Europe/Oslo", "NO2": "Europe/Oslo", "NO3": "Europe/Oslo", "NO4": "Europe/Oslo", "NO5": "Europe/Oslo",
+           "DK1": "Europe/Copenhagen", "DK2": "Europe/Copenhagen"}
 PUBLISH_TZ = ZoneInfo("Europe/Helsinki")
 PUBLISH_AT = (14, 15)               # tomorrow's prices are asked for from this time on (Finnish time)
 UA = "spotd/1.0"
@@ -76,6 +82,10 @@ def fetch_porssisahko():
 class Area:
     def __init__(self, cfg, tz):
         self.name = cfg["area"]
+        if cfg.get("tz"):                 # the area's own time zone: its day, its hours
+            tz = ZoneInfo(cfg["tz"])
+        elif self.name in AREA_TZ:
+            tz = ZoneInfo(AREA_TZ[self.name])
         self.vat = float(cfg.get("vat_pct", 0.0))
         self.add = float(cfg.get("add", 0.0))
         self.tz = tz
@@ -398,19 +408,19 @@ class Bridge:
         if d.get("clock"):
             want = dt.datetime.fromisoformat(d["clock"]).replace(tzinfo=self.tz)
             self.offset = want - dt.datetime.now(self.tz)
-        today = self.now().date()
-        q = {}
-        for off, key in ((0, "today"), (1, "tomorrow")):
-            vals = d.get(key)
-            if not vals:
-                continue
-            if len(vals) == 24:
-                vals = [v for v in vals for _ in range(4)]
-            day = today + dt.timedelta(days=off)
-            for i, v in enumerate(vals[:96]):
-                t0 = dt.datetime(day.year, day.month, day.day, i // 4, 15 * (i % 4), tzinfo=self.tz)
-                q[int(t0.astimezone(UTC).timestamp())] = float(v)
         for a in self.areas:
+            today = self.now().astimezone(a.tz).date()
+            q = {}
+            for off, key in ((0, "today"), (1, "tomorrow")):
+                vals = d.get(key)
+                if not vals:
+                    continue
+                if len(vals) == 24:
+                    vals = [v for v in vals for _ in range(4)]
+                day = today + dt.timedelta(days=off)
+                for i, v in enumerate(vals[:96]):
+                    t0 = dt.datetime(day.year, day.month, day.day, i // 4, 15 * (i % 4), tzinfo=a.tz)
+                    q[int(t0.astimezone(UTC).timestamp())] = float(v)
             with a.lock:
                 a.q, a.source = q, "fake"
                 a.max_age = int(d.get("max_age_s", MAX_AGE))
@@ -448,7 +458,7 @@ class Bridge:
         for a in self.areas:
             if a.next_try > t:
                 continue
-            _, today, tomo = a.snapshot(now, self.beat)
+            _, today, tomo = a.snapshot(now.astimezone(a.tz), self.beat)
             if not a.fetched or not today["ok"]:
                 due.append(a)                                   # start, or today missing
             elif after and not tomo["ok"]:
@@ -474,7 +484,7 @@ class Bridge:
                 a.q.update(q)
                 a.q = {k: v for k, v in a.q.items() if k > cut}
                 a.fetched, a.source = t, src
-            _, today, tomo = a.snapshot(self.now(), self.beat)
+            _, today, tomo = a.snapshot(self.now().astimezone(a.tz), self.beat)
             if after:
                 a.fetch_day = fi.date()
             a.next_try = t + (300 if not today["ok"] else 600)
@@ -503,7 +513,7 @@ class Bridge:
             self.beat += 1
             now = self.now()
             for unit, a in enumerate(self.areas, 1):
-                o_now, o_today, o_tomo = a.snapshot(now, self.beat)
+                o_now, o_today, o_tomo = a.snapshot(now.astimezone(a.tz), self.beat)
                 regs = registers(o_now, o_today, o_tomo)
                 o_up = {"area": a.name, "hour": o_now["hour"], "known": o_now["known"], "h": o_now.pop("_up")}
                 up15 = o_now.pop("_up15")

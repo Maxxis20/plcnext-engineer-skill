@@ -190,33 +190,51 @@ CONNECTED := (STATE = 4);
 (* build and start a waiting packet once SND is free; REQ needs a rising edge, so it must have been FALSE last call *)
 IF TX_WANT <> 0 AND NOT TX_REQ AND NOT TX_LAST AND NOT SND.BUSY THEN
     S_N := 0;
-    IF TX_WANT = 1 THEN
-        S_WORK := CLIENT_ID; S_MAX := 23; S_POS := 14;
-    ELSIF TX_WANT = 2 THEN
-        S_WORK := TOPIC; S_MAX := 120; S_POS := 6;
-    ELSE
-        S_WORK := ''; S_MAX := 0; S_POS := 0;
-    END_IF;
     (* ---- the one place where STRING characters become bytes ----
        ASCII_TAB holds the characters 40..126 in order, the backslash replaced by an opening bracket (a literal
        must not hold a backslash, and the dollar sign starts an escape), so the position of a character in it + 39
        is its code. Characters not in the table (32..39: space, quotes, hash, dollar, percent, ampersand; and the
        backslash) come out wrong: FIND gives 0, which becomes byte 39. *)
     ASCII_TAB := '()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[(]^_`abcdefghijklmnopqrstuvwxyz{|}~';
-    S_LEN := LEN(S_WORK);
-    IF S_LEN > S_MAX THEN S_LEN := S_MAX; END_IF;
-    FOR I := 1 TO S_LEN DO
-        CB := TO_BYTE(FIND(ASCII_TAB, MID(S_WORK, 1, I)) + 39);     (* <<< CONVERSION LINE: character I of S_WORK -> BYTE *)
-        IF CB > BYTE#31 THEN
-            TXBUF[S_POS + S_N] := CB;
-            S_N := S_N + 1;
+    (* CONNECT carries up to three strings one after the other, each behind its two length bytes: client id,
+       user, password. SUBSCRIBE carries the topic. *)
+    TP := 0;
+    FLAGS := 2;                                     (* clean session *)
+    FOR PART := 1 TO 3 DO
+        S_MAX := 0;
+        IF TX_WANT = 1 THEN
+            IF PART = 1 THEN
+                S_WORK := CLIENT_ID; S_MAX := 23; TP := 12;
+            ELSIF PART = 2 AND LEN(USER) > 0 THEN
+                S_WORK := USER; S_MAX := 40; FLAGS := FLAGS + 128;
+            ELSIF PART = 3 AND LEN(USER) > 0 AND LEN(PASSWORD) > 0 THEN
+                S_WORK := PASSWORD; S_MAX := 40; FLAGS := FLAGS + 64;
+            END_IF;
+        ELSIF TX_WANT = 2 AND PART = 1 THEN
+            S_WORK := TOPIC; S_MAX := 120; TP := 4;
+        END_IF;
+        IF S_MAX > 0 THEN
+            S_N := 0;
+            S_LEN := LEN(S_WORK);
+            IF S_LEN > S_MAX THEN S_LEN := S_MAX; END_IF;
+            FOR I := 1 TO S_LEN DO
+                CB := TO_BYTE(FIND(ASCII_TAB, MID(S_WORK, 1, I)) + 39);     (* <<< CONVERSION LINE: character I of S_WORK -> BYTE *)
+                IF CB > BYTE#31 THEN
+                    TXBUF[TP + 2 + S_N] := CB;
+                    S_N := S_N + 1;
+                END_IF;
+            END_FOR;
+            TXBUF[TP] := BYTE#0;
+            TXBUF[TP + 1] := TO_BYTE(S_N);
+            TP := TP + 2 + S_N;
         END_IF;
     END_FOR;
     (* ---- end of the conversion ---- *)
     CASE TX_WANT OF
-    1:  (* CONNECT: protocol name MQTT, level 4, clean session, keep alive 60 s, client id *)
+    1:  (* CONNECT: protocol name MQTT, level 4, flags (clean session, user, password), keep alive 60 s,
+           then client id, user, password as put together above. Remaining length stays below 128. *)
         TXBUF[0] := BYTE#16#10;
-        TXBUF[1] := TO_BYTE(12 + S_N);
+        TXBUF[1] := TO_BYTE(TP - 2);
         TXBUF[2] := BYTE#0;
         TXBUF[3] := BYTE#4;
         TXBUF[4] := BYTE#16#4D;                    (* M *)
@@ -224,21 +242,17 @@ IF TX_WANT <> 0 AND NOT TX_REQ AND NOT TX_LAST AND NOT SND.BUSY THEN
         TXBUF[6] := BYTE#16#54;                    (* T *)
         TXBUF[7] := BYTE#16#54;                    (* T *)
         TXBUF[8] := BYTE#4;
-        TXBUF[9] := BYTE#16#02;
+        TXBUF[9] := TO_BYTE(FLAGS);
         TXBUF[10] := BYTE#0;
         TXBUF[11] := BYTE#60;
-        TXBUF[12] := BYTE#0;
-        TXBUF[13] := TO_BYTE(S_N);
-        TX_LEN := 14 + S_N;
+        TX_LEN := TP;
     2:  (* SUBSCRIBE: packet id 1, topic filter, QoS 0 *)
         TXBUF[0] := BYTE#16#82;
-        TXBUF[1] := TO_BYTE(5 + S_N);
+        TXBUF[1] := TO_BYTE(TP - 1);
         TXBUF[2] := BYTE#0;
         TXBUF[3] := BYTE#1;
-        TXBUF[4] := BYTE#0;
-        TXBUF[5] := TO_BYTE(S_N);
-        TXBUF[6 + S_N] := BYTE#0;
-        TX_LEN := 7 + S_N;
+        TXBUF[TP] := BYTE#0;
+        TX_LEN := TP + 1;
     3:  (* PINGREQ *)
         TXBUF[0] := BYTE#16#C0;
         TXBUF[1] := BYTE#0;

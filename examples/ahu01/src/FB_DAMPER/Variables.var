@@ -1,0 +1,31 @@
+VAR_INPUT
+    MODE      : INT;             (* 0 Off (closed), 1 Manual, 2 Auto *)
+    AUTO_CMD  : BOOL;            (* open command of the sequences *)
+    ILK       : BOOL;            (* interlock active: closes the damper in every mode *)
+    FB_OPEN   : BOOL;            (* end switch open *)
+    FB_CLOSED : BOOL;            (* end switch closed *)
+    SUP_T     : REAL := 60.0;    (* end position must be reached within this time, s *)
+    RESET     : BOOL;
+    TS        : REAL;
+END_VAR
+
+VAR_IN_OUT
+    MAN_CMD : BOOL;              (* manual open from the page *)
+END_VAR
+
+VAR_OUTPUT
+    CMD    : BOOL;               (* open command *)
+    OPENED : BOOL;               (* commanded open and open confirmed *)
+    CLOSED : BOOL;               (* closed confirmed *)
+    FAULT  : BOOL;               (* latched until RESET *)
+    STATE  : INT;                (* 0 closed, 1 open, 2 fault, 3 opening, 4 closing *)
+    HOURS  : REAL;               (* hours open *)
+    STARTS : DINT;               (* open commands *)
+    SUP    : REAL;
+    ILK_ON : BOOL;
+END_VAR
+
+VAR
+    iPrev    : INT := -1;
+    xPrevCmd : BOOL;
+END_VAR

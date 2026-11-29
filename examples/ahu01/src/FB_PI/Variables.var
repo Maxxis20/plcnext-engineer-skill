@@ -1,0 +1,23 @@
+VAR_INPUT
+    PV  : REAL;          (* measured value *)
+    SP  : REAL;          (* set value *)
+    KP  : REAL;          (* gain, % per unit of error *)
+    TI  : REAL;          (* integral time, s; 0 = P only *)
+    DZ  : REAL;          (* dead zone *)
+    REV : BOOL;          (* FALSE: output rises when PV < SP (heating); TRUE: when PV > SP (cooling) *)
+    EN  : BOOL;          (* TRUE: in control; FALSE: output follows TRK (bumpless take-over) *)
+    TRK : REAL;          (* tracking value while not in control *)
+    LO  : REAL := 0.0;   (* output limits *)
+    HI  : REAL := 100.0;
+    TS  : REAL;          (* cycle time, s *)
+END_VAR
+
+VAR_OUTPUT
+    Y : REAL;
+END_VAR
+
+VAR
+    rE : REAL;
+    rI : REAL;
+    rU : REAL;
+END_VAR

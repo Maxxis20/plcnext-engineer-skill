@@ -19,7 +19,9 @@ Modbus unit id. The bridge itself is `spotd.py` in this folder; this file is the
 - Price unit: **c/kWh, without VAT**. The bridge can add `vat_pct` and a fixed `add` (margin, transfer) per area; the
   `*_total` values then carry the result. Prices can be negative.
 - Hourly values are the control basis (average of the four quarters). Quarter values are served too.
-- Hours are the **local time of the site** (bridge setting `tz`, e.g. `Europe/Helsinki`), index 0 = 00:00-01:00.
+- Hours are the **local time of the area** (Finland and the Baltic states one hour ahead of Sweden, Norway and
+  Denmark; an area's `tz` in the config overrides it), index 0 = 00:00-01:00. `hour` in the messages is that
+  area's hour, so a controller that shows another country's area shows that country's clock.
   On the day the clocks change the missing hour repeats its neighbour, the double hour is averaged.
 - `rank`: 1 = cheapest hour of the local day, 24 = dearest. "Run in the N cheapest hours" = `rank <= N`.
 - Tomorrow's prices arrive in the afternoon (about 14:00 Finnish time). Before that `tomorrow_ok` = 0.

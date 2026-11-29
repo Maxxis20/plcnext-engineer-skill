@@ -4,6 +4,8 @@ VAR_INPUT
     BROKER_PORT : UINT := 1883;
     CLIENT_ID : STRING;                     (* short, at most 23 characters are sent *)
     TOPIC : STRING[120];                    (* one topic filter, subscribed with QoS 0 *)
+    USER : STRING;                          (* broker login; empty = no login. At most 40 characters *)
+    PASSWORD : STRING;                      (* at most 40 characters; sent only with a USER. Characters as for TOPIC *)
     TS : REAL := 0.1;                       (* cycle time of the calling task in s *)
 END_VAR
 VAR_OUTPUT
@@ -59,6 +61,9 @@ VAR
     S_MAX : INT;
     S_POS : INT;
     S_N : INT;
+    TP : INT;                               (* write position in TXBUF while CONNECT is put together *)
+    PART : INT;
+    FLAGS : INT;
     ASCII_TAB : STRING[100];                (* characters 40..126, filled in the code *)
     CB : BYTE;
 END_VAR
