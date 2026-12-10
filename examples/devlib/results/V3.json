@@ -1,0 +1,149 @@
+{
+ "test": "V3",
+ "what": "both limit switches: fault 3 after 1 s",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "code 3",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "after 1 s",
+   "ok": true,
+   "value": 1.2
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TV1_AutoCmd",
+    "TV1_Ilk1",
+    "TV1_Ilk2",
+    "TV1_OpMode",
+    "TV1_Sim",
+    "TV1_TravTime",
+    "TV1_ZSC",
+    "TV1_ZSO"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 872.5,
+   "set": {
+    "TV1_AutoCmd": false,
+    "TV1_ZSO": false,
+    "TV1_ZSC": true,
+    "TV1_Ilk1": true,
+    "TV1_Ilk2": true,
+    "TV1_Sim": false,
+    "TV1_OpMode": 2,
+    "TV1_TravTime": 15.0
+   }
+  },
+  {
+   "t": 872.5,
+   "set": {
+    "TV1_OpReset": true
+   }
+  },
+  {
+   "t": 873.1,
+   "set": {
+    "TV1_ZSO": true,
+    "TV1_ZSC": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 873.1
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 873.2
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 873.2
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 873.3
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 873.4
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 873.5
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 873.6
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 873.6
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 873.7
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 873.8
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 873.9
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 873.9
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 874.0
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 874.1
+  },
+  {
+   "TV1_Fault": true,
+   "TV1_FaultCode": 3,
+   "t": 874.2
+  }
+ ],
+ "restored": {
+  "TV1_AutoCmd": false,
+  "TV1_ZSO": false,
+  "TV1_ZSC": true,
+  "TV1_Ilk1": true,
+  "TV1_Ilk2": true,
+  "TV1_Sim": false,
+  "TV1_OpMode": 2,
+  "TV1_TravTime": 15.0
+ },
+ "when": "2026-12-10 20:31:26",
+ "build": "DEVLIB_200915"
+}

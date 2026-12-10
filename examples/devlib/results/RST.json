@@ -1,0 +1,852 @@
+{
+ "test": "RST",
+ "what": "restart (Stop and warm start from Engineer's cockpit): a latched trip with its first-out, the start history,\n    the counters, the operator's mode and a changed parameter are still there; the motor does not run; the trip\n    still needs its reset. Needs Engineer connected to this project (as after pxe.sh write).",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "before: tripped, first-out 1, start inhibited, Man, FbTime 7",
+   "ok": true,
+   "value": {
+    "TM1_Tripped": true,
+    "TM1_FirstOut": 1,
+    "TM1_StartInh": true,
+    "TM1_StartWait": 891.400024,
+    "TM1_Starts": 503,
+    "TM1_RunHrs": 12000.050781,
+    "TM1_OpMode": 1,
+    "TM1_FbTime": 7.0,
+    "TM1_MaxStarts": 1,
+    "TM1_RunCmd": false,
+    "TM1_Sim": true,
+    "TV1_Fault": true,
+    "TV1_FaultCode": 4,
+    "TV1_OpMode": 1,
+    "TV1_TravTime": 9.0,
+    "TA1_LimH": 77.0,
+    "TA1_DlyHL": 3.0,
+    "TP1_OpMode": 2,
+    "TP1_OpSp": 61.0,
+    "TP1_Kp": 1.5,
+    "TP1_DevLim": 22.0,
+    "t": 2888.3
+   }
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 1"
+   ]
+  },
+  {
+   "check": "the program did restart (a plain test input is back at its initial value: Sim 0)",
+   "ok": true,
+   "value": {
+    "TM1_Tripped": true,
+    "TM1_FirstOut": 1,
+    "TM1_StartInh": true,
+    "TM1_StartWait": 858.600037,
+    "TM1_Starts": 503,
+    "TM1_RunHrs": 12000.050781,
+    "TM1_OpMode": 1,
+    "TM1_FbTime": 7.0,
+    "TM1_MaxStarts": 1,
+    "TM1_RunCmd": false,
+    "TM1_Sim": false,
+    "TV1_Fault": true,
+    "TV1_FaultCode": 4,
+    "TV1_OpMode": 1,
+    "TV1_TravTime": 9.0,
+    "TA1_LimH": 77.0,
+    "TA1_DlyHL": 3.0,
+    "TP1_OpMode": 2,
+    "TP1_OpSp": 61.0,
+    "TP1_Kp": 1.5,
+    "TP1_DevLim": 22.0,
+    "t": 13.0
+   }
+  },
+  {
+   "check": "after: still tripped, first-out 1",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "after: start history kept (still inhibited, wait not longer than before)",
+   "ok": true,
+   "value": 858.600037
+  },
+  {
+   "check": "after: counters kept",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "after: operator mode Man and the changed parameters kept (FbTime 7, MaxStarts 1)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "after: the motor does not run",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "valve: fault and its code still latched, Man and the travel time 9 s kept",
+   "ok": true,
+   "value": [
+    true,
+    4,
+    1,
+    9.0
+   ]
+  },
+  {
+   "check": "analog: limit H 77 and its delay 3 s kept",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "PID: Auto, set value 61, gain 1.5, deviation limit 22 kept",
+   "ok": true,
+   "value": [
+    2,
+    61.0,
+    1.5,
+    22.0
+   ]
+  },
+  {
+   "check": "reset: trip gone, no start in Man",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TA1_DlyHHLL",
+    "TA1_DlyHL",
+    "TA1_FiltT",
+    "TA1_Hyst",
+    "TA1_LimH",
+    "TA1_LimHH",
+    "TA1_LimL",
+    "TA1_LimLL",
+    "TA1_Raw",
+    "TA1_Sim",
+    "TA1_Supp",
+    "TM1_AutoCmd",
+    "TM1_FbLoss",
+    "TM1_FbTime",
+    "TM1_LocRem",
+    "TM1_LocStart",
+    "TM1_LocStop",
+    "TM1_MaxStarts",
+    "TM1_OpMode",
+    "TM1_OvlOk",
+    "TM1_Perm1",
+    "TM1_PrcIlk1",
+    "TM1_PrcIlk2",
+    "TM1_RunFb",
+    "TM1_SafIlk1",
+    "TM1_Sim",
+    "TM1_StartWin",
+    "TP1_DevLim",
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal",
+    "TV1_AutoCmd",
+    "TV1_Ilk1",
+    "TV1_Ilk2",
+    "TV1_OpMode",
+    "TV1_Sim",
+    "TV1_TravTime",
+    "TV1_ZSC",
+    "TV1_ZSO"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 2878.9,
+   "set": {
+    "TM1_AutoCmd": false,
+    "TM1_RunFb": false,
+    "TM1_OvlOk": true,
+    "TM1_LocRem": true,
+    "TM1_LocStart": false,
+    "TM1_LocStop": true,
+    "TM1_SafIlk1": true,
+    "TM1_PrcIlk1": true,
+    "TM1_PrcIlk2": true,
+    "TM1_Perm1": true,
+    "TM1_Sim": false,
+    "TM1_OpMode": 0,
+    "TM1_FbTime": 5.0,
+    "TM1_FbLoss": 1.0,
+    "TM1_MaxStarts": 0,
+    "TM1_StartWin": 3600.0
+   }
+  },
+  {
+   "t": 2879.0,
+   "set": {
+    "TM1_OpReset": true
+   }
+  },
+  {
+   "t": 2879.5,
+   "set": {
+    "TM1_Sim": true,
+    "TM1_OpMode": 1,
+    "TM1_FbTime": 7.0,
+    "TM1_StartWin": 900.0,
+    "TM1_MaxStarts": 1
+   }
+  },
+  {
+   "t": 2879.6,
+   "set": {
+    "TM1_OpStart": true
+   }
+  },
+  {
+   "t": 2880.7,
+   "set": {
+    "TM1_SafIlk1": false
+   }
+  },
+  {
+   "t": 2880.8,
+   "set": {
+    "TM1_SafIlk1": true
+   }
+  },
+  {
+   "t": 2881.9,
+   "set": {
+    "TV1_AutoCmd": false,
+    "TV1_ZSO": false,
+    "TV1_ZSC": true,
+    "TV1_Ilk1": true,
+    "TV1_Ilk2": true,
+    "TV1_Sim": false,
+    "TV1_OpMode": 2,
+    "TV1_TravTime": 15.0
+   }
+  },
+  {
+   "t": 2881.9,
+   "set": {
+    "TV1_OpReset": true
+   }
+  },
+  {
+   "t": 2882.4,
+   "set": {
+    "TV1_OpMode": 1,
+    "TV1_TravTime": 9.0
+   }
+  },
+  {
+   "t": 2882.5,
+   "set": {
+    "TV1_ZSC": false,
+    "TV1_ZSO": true
+   }
+  },
+  {
+   "t": 2884.6,
+   "set": {
+    "TV1_ZSO": false,
+    "TV1_ZSC": true
+   }
+  },
+  {
+   "t": 2884.7,
+   "set": {
+    "TA1_Raw": 12.0,
+    "TA1_Supp": false,
+    "TA1_Sim": false,
+    "TA1_FiltT": 2.0,
+    "TA1_LimHH": 90.0,
+    "TA1_LimH": 80.0,
+    "TA1_LimL": 20.0,
+    "TA1_LimLL": 10.0,
+    "TA1_Hyst": 1.0,
+    "TA1_DlyHL": 5.0,
+    "TA1_DlyHHLL": 2.0
+   }
+  },
+  {
+   "t": 2884.7,
+   "set": {
+    "TA1_OpReset": true
+   }
+  },
+  {
+   "t": 2885.8,
+   "set": {
+    "TA1_LimH": 77.0,
+    "TA1_DlyHL": 3.0
+   }
+  },
+  {
+   "t": 2885.8,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 2886.1,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 50.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 0.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 2886.7,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 2887.3,
+   "set": {
+    "TP1_OpSp": 61.0,
+    "TP1_Kp": 1.5,
+    "TP1_DevLim": 22.0
+   }
+  },
+  {
+   "t": 2887.3,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 13.1,
+   "set": {
+    "TV1_OpReset": true,
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 13.1,
+   "set": {
+    "TM1_OpReset": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TM1_Running": false,
+   "t": 2879.6
+  },
+  {
+   "TM1_Running": false,
+   "t": 2879.7
+  },
+  {
+   "TM1_Running": false,
+   "t": 2879.8
+  },
+  {
+   "TM1_Running": false,
+   "t": 2879.8
+  },
+  {
+   "TM1_Running": false,
+   "t": 2879.9
+  },
+  {
+   "TM1_Running": false,
+   "t": 2880.0
+  },
+  {
+   "TM1_Running": false,
+   "t": 2880.1
+  },
+  {
+   "TM1_Running": false,
+   "t": 2880.1
+  },
+  {
+   "TM1_Running": false,
+   "t": 2880.2
+  },
+  {
+   "TM1_Running": false,
+   "t": 2880.3
+  },
+  {
+   "TM1_Running": false,
+   "t": 2880.4
+  },
+  {
+   "TM1_Running": false,
+   "t": 2880.4
+  },
+  {
+   "TM1_Running": false,
+   "t": 2880.5
+  },
+  {
+   "TM1_Running": false,
+   "t": 2880.6
+  },
+  {
+   "TM1_Running": true,
+   "t": 2880.7
+  },
+  {
+   "TM1_Tripped": false,
+   "t": 2880.7
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 2880.8
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2882.5
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2882.6
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2882.7
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2882.7
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2882.8
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2882.9
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.0
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.0
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.1
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.2
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.3
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.3
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.4
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.5
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.6
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.6
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.7
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.8
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.9
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2883.9
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2884.0
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2884.1
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2884.1
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2884.2
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2884.3
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2884.4
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2884.4
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2884.5
+  },
+  {
+   "TV1_Fault": true,
+   "t": 2884.6
+  },
+  {
+   "TM1_Tripped": true,
+   "TM1_FirstOut": 1,
+   "TM1_StartInh": true,
+   "TM1_StartWait": 891.400024,
+   "TM1_Starts": 503,
+   "TM1_RunHrs": 12000.050781,
+   "TM1_OpMode": 1,
+   "TM1_FbTime": 7.0,
+   "TM1_MaxStarts": 1,
+   "TM1_RunCmd": false,
+   "TM1_Sim": true,
+   "TV1_Fault": true,
+   "TV1_FaultCode": 4,
+   "TV1_OpMode": 1,
+   "TV1_TravTime": 9.0,
+   "TA1_LimH": 77.0,
+   "TA1_DlyHL": 3.0,
+   "TP1_OpMode": 2,
+   "TP1_OpSp": 61.0,
+   "TP1_Kp": 1.5,
+   "TP1_DevLim": 22.0,
+   "t": 2888.3
+  },
+  {
+   "TM1_Tripped": true,
+   "TM1_FirstOut": 1,
+   "TM1_StartInh": true,
+   "TM1_StartWait": 858.600037,
+   "TM1_Starts": 503,
+   "TM1_RunHrs": 12000.050781,
+   "TM1_OpMode": 1,
+   "TM1_FbTime": 7.0,
+   "TM1_MaxStarts": 1,
+   "TM1_RunCmd": false,
+   "TM1_Sim": false,
+   "TV1_Fault": true,
+   "TV1_FaultCode": 4,
+   "TV1_OpMode": 1,
+   "TV1_TravTime": 9.0,
+   "TA1_LimH": 77.0,
+   "TA1_DlyHL": 3.0,
+   "TP1_OpMode": 2,
+   "TP1_OpSp": 61.0,
+   "TP1_Kp": 1.5,
+   "TP1_DevLim": 22.0,
+   "t": 13.0
+  },
+  {
+   "TM1_Tripped": true,
+   "TM1_RunCmd": false,
+   "t": 13.1
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 13.2
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 13.3
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 13.3
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 13.4
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 13.5
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 13.6
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 13.6
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 13.7
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 13.8
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 13.9
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 13.9
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.0
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.1
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.1
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.2
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.3
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.4
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.4
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.5
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.6
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.6
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.7
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.8
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.9
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 14.9
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 15.0
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 15.1
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 15.2
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 15.2
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 15.3
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 15.4
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 15.5
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 15.5
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 15.6
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 15.7
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 15.8
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 15.8
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 15.9
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 16.0
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 16.1
+  }
+ ],
+ "restored": {
+  "TM1_AutoCmd": false,
+  "TM1_RunFb": false,
+  "TM1_OvlOk": true,
+  "TM1_LocRem": true,
+  "TM1_LocStart": false,
+  "TM1_LocStop": true,
+  "TM1_SafIlk1": true,
+  "TM1_PrcIlk1": true,
+  "TM1_PrcIlk2": true,
+  "TM1_Perm1": true,
+  "TM1_Sim": false,
+  "TM1_OpMode": 0,
+  "TM1_FbTime": 5.0,
+  "TM1_FbLoss": 1.0,
+  "TM1_MaxStarts": 6,
+  "TM1_StartWin": 3600.0,
+  "TV1_AutoCmd": false,
+  "TV1_ZSO": false,
+  "TV1_ZSC": true,
+  "TV1_Ilk1": true,
+  "TV1_Ilk2": true,
+  "TV1_Sim": false,
+  "TV1_OpMode": 2,
+  "TV1_TravTime": 15.0,
+  "TA1_Raw": 12.0,
+  "TA1_Supp": false,
+  "TA1_Sim": false,
+  "TA1_FiltT": 2.0,
+  "TA1_LimHH": 90.0,
+  "TA1_LimH": 80.0,
+  "TA1_LimL": 20.0,
+  "TA1_LimLL": 10.0,
+  "TA1_Hyst": 1.0,
+  "TA1_DlyHL": 5.0,
+  "TA1_DlyHHLL": 2.0,
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0,
+  "TP1_DevLim": 10.0
+ },
+ "when": "2026-12-10 21:05:51",
+ "build": "DEVLIB_200915"
+}

@@ -1,0 +1,529 @@
+{
+ "test": "M2",
+ "what": "Auto; PrcIlk2 0, 0.5 s later SafIlk1 0: off in one cycle, FirstOut 6; healed: no start before reset",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "off in the cycle the interlock is seen, or the next (cycles counted in the controller)",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "FirstOut 6",
+   "ok": true,
+   "value": 6
+  },
+  {
+   "check": "healed: no start before reset",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "reset in Auto restarts",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TM1_AutoCmd",
+    "TM1_FbLoss",
+    "TM1_FbTime",
+    "TM1_LocRem",
+    "TM1_LocStart",
+    "TM1_LocStop",
+    "TM1_MaxStarts",
+    "TM1_OpMode",
+    "TM1_OvlOk",
+    "TM1_Perm1",
+    "TM1_PrcIlk1",
+    "TM1_PrcIlk2",
+    "TM1_RunFb",
+    "TM1_SafIlk1",
+    "TM1_Sim",
+    "TM1_StartWin"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 218.4,
+   "set": {
+    "TM1_AutoCmd": false,
+    "TM1_RunFb": false,
+    "TM1_OvlOk": true,
+    "TM1_LocRem": true,
+    "TM1_LocStart": false,
+    "TM1_LocStop": true,
+    "TM1_SafIlk1": true,
+    "TM1_PrcIlk1": true,
+    "TM1_PrcIlk2": true,
+    "TM1_Perm1": true,
+    "TM1_Sim": false,
+    "TM1_OpMode": 0,
+    "TM1_FbTime": 5.0,
+    "TM1_FbLoss": 1.0,
+    "TM1_MaxStarts": 0,
+    "TM1_StartWin": 3600.0
+   }
+  },
+  {
+   "t": 218.5,
+   "set": {
+    "TM1_OpReset": true
+   }
+  },
+  {
+   "t": 219.0,
+   "set": {
+    "TM1_Sim": true,
+    "TM1_OpMode": 2,
+    "TM1_AutoCmd": true
+   }
+  },
+  {
+   "t": 220.1,
+   "set": {
+    "SW_SEL": 4,
+    "SW_DONE": false
+   }
+  },
+  {
+   "t": 220.5,
+   "set": {
+    "SW_ARM": true
+   }
+  },
+  {
+   "t": 220.5,
+   "set": {
+    "TM1_PrcIlk2": false
+   }
+  },
+  {
+   "t": 220.6,
+   "set": {
+    "SW_SEL": 0
+   }
+  },
+  {
+   "t": 221.1,
+   "set": {
+    "TM1_SafIlk1": false
+   }
+  },
+  {
+   "t": 222.2,
+   "set": {
+    "TM1_PrcIlk2": true,
+    "TM1_SafIlk1": true
+   }
+  },
+  {
+   "t": 225.4,
+   "set": {
+    "TM1_OpReset": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TM1_Running": false,
+   "t": 219.1
+  },
+  {
+   "TM1_Running": false,
+   "t": 219.1
+  },
+  {
+   "TM1_Running": false,
+   "t": 219.2
+  },
+  {
+   "TM1_Running": false,
+   "t": 219.3
+  },
+  {
+   "TM1_Running": false,
+   "t": 219.3
+  },
+  {
+   "TM1_Running": false,
+   "t": 219.4
+  },
+  {
+   "TM1_Running": false,
+   "t": 219.5
+  },
+  {
+   "TM1_Running": false,
+   "t": 219.6
+  },
+  {
+   "TM1_Running": false,
+   "t": 219.6
+  },
+  {
+   "TM1_Running": false,
+   "t": 219.7
+  },
+  {
+   "TM1_Running": false,
+   "t": 219.8
+  },
+  {
+   "TM1_Running": false,
+   "t": 219.8
+  },
+  {
+   "TM1_Running": false,
+   "t": 219.9
+  },
+  {
+   "TM1_Running": false,
+   "t": 220.0
+  },
+  {
+   "TM1_Running": false,
+   "t": 220.0
+  },
+  {
+   "TM1_Running": true,
+   "t": 220.1
+  },
+  {
+   "SW_DONE": false,
+   "SW_N": 0,
+   "t": 220.5
+  },
+  {
+   "SW_DONE": true,
+   "SW_N": 0,
+   "t": 220.6
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": false,
+   "t": 221.2
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": true,
+   "t": 221.3
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": true,
+   "t": 221.3
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": true,
+   "t": 221.4
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": true,
+   "t": 221.5
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": true,
+   "t": 221.6
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": true,
+   "t": 221.6
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": true,
+   "t": 221.7
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": true,
+   "t": 221.8
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": true,
+   "t": 221.9
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": true,
+   "t": 221.9
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": true,
+   "t": 222.0
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": true,
+   "t": 222.1
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_FirstOut": 6,
+   "TM1_Tripped": true,
+   "t": 222.2
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 222.3
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 222.4
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 222.4
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 222.5
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 222.6
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 222.6
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 222.7
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 222.8
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 222.9
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 222.9
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 223.0
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 223.1
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 223.1
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 223.2
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 223.3
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 223.4
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 223.4
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 223.5
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 223.6
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 223.7
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 223.7
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 223.8
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 223.9
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.0
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.0
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.1
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.2
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.3
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.3
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.4
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.5
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.6
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.6
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.7
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.8
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.8
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 224.9
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 225.0
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 225.1
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 225.1
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 225.2
+  },
+  {
+   "TM1_RunCmd": false,
+   "TM1_Tripped": true,
+   "t": 225.3
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 225.4
+  },
+  {
+   "TM1_RunCmd": true,
+   "t": 225.5
+  }
+ ],
+ "restored": {
+  "TM1_AutoCmd": false,
+  "TM1_RunFb": false,
+  "TM1_OvlOk": true,
+  "TM1_LocRem": true,
+  "TM1_LocStart": false,
+  "TM1_LocStop": true,
+  "TM1_SafIlk1": true,
+  "TM1_PrcIlk1": true,
+  "TM1_PrcIlk2": true,
+  "TM1_Perm1": true,
+  "TM1_Sim": false,
+  "TM1_OpMode": 0,
+  "TM1_FbTime": 5.0,
+  "TM1_FbLoss": 1.0,
+  "TM1_MaxStarts": 6,
+  "TM1_StartWin": 3600.0
+ },
+ "when": "2026-12-10 20:20:38",
+ "build": "DEVLIB_200915"
+}

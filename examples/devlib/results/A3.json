@@ -1,0 +1,389 @@
+{
+ "test": "A3",
+ "what": "91 for 1.5 s: no HH; then Supp 1 and 91 for 3 s: HH 1 without AlmHH",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "no HH after 1.5 s",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "HH 1",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "no AlmHH",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TA1_DlyHHLL",
+    "TA1_DlyHL",
+    "TA1_FiltT",
+    "TA1_Hyst",
+    "TA1_LimH",
+    "TA1_LimHH",
+    "TA1_LimL",
+    "TA1_LimLL",
+    "TA1_Raw",
+    "TA1_Sim",
+    "TA1_Supp"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 990.7,
+   "set": {
+    "TA1_Raw": 12.0,
+    "TA1_Supp": false,
+    "TA1_Sim": false,
+    "TA1_FiltT": 0.0,
+    "TA1_LimHH": 90.0,
+    "TA1_LimH": 80.0,
+    "TA1_LimL": 20.0,
+    "TA1_LimLL": 10.0,
+    "TA1_Hyst": 1.0,
+    "TA1_DlyHL": 5.0,
+    "TA1_DlyHHLL": 2.0
+   }
+  },
+  {
+   "t": 990.7,
+   "set": {
+    "TA1_OpReset": true
+   }
+  },
+  {
+   "t": 991.7,
+   "set": {
+    "TA1_Raw": 18.56
+   }
+  },
+  {
+   "t": 993.3,
+   "set": {
+    "TA1_Raw": 12.0
+   }
+  },
+  {
+   "t": 993.9,
+   "set": {
+    "TA1_Supp": true,
+    "TA1_Raw": 18.56
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TA1_HH": false,
+   "t": 991.8
+  },
+  {
+   "TA1_HH": false,
+   "t": 991.9
+  },
+  {
+   "TA1_HH": false,
+   "t": 991.9
+  },
+  {
+   "TA1_HH": false,
+   "t": 992.0
+  },
+  {
+   "TA1_HH": false,
+   "t": 992.1
+  },
+  {
+   "TA1_HH": false,
+   "t": 992.2
+  },
+  {
+   "TA1_HH": false,
+   "t": 992.2
+  },
+  {
+   "TA1_HH": false,
+   "t": 992.3
+  },
+  {
+   "TA1_HH": false,
+   "t": 992.4
+  },
+  {
+   "TA1_HH": false,
+   "t": 992.5
+  },
+  {
+   "TA1_HH": false,
+   "t": 992.6
+  },
+  {
+   "TA1_HH": false,
+   "t": 992.6
+  },
+  {
+   "TA1_HH": false,
+   "t": 992.7
+  },
+  {
+   "TA1_HH": false,
+   "t": 992.8
+  },
+  {
+   "TA1_HH": false,
+   "t": 992.8
+  },
+  {
+   "TA1_HH": false,
+   "t": 992.9
+  },
+  {
+   "TA1_HH": false,
+   "t": 993.0
+  },
+  {
+   "TA1_HH": false,
+   "t": 993.1
+  },
+  {
+   "TA1_HH": false,
+   "t": 993.1
+  },
+  {
+   "TA1_HH": false,
+   "t": 993.2
+  },
+  {
+   "TA1_HH": false,
+   "t": 993.3
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 993.9
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.0
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.1
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.1
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.2
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.3
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.4
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.4
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.5
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.6
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.6
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.7
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.8
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.9
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 994.9
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 995.0
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 995.1
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 995.2
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 995.2
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 995.3
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 995.4
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 995.5
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 995.6
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 995.6
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 995.7
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 995.8
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 995.9
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 995.9
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 996.0
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 996.1
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 996.1
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 996.2
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 996.3
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 996.4
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 996.4
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 996.5
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 996.6
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 996.7
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 996.7
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 996.8
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 996.9
+  }
+ ],
+ "restored": {
+  "TA1_Raw": 12.0,
+  "TA1_Supp": false,
+  "TA1_Sim": false,
+  "TA1_FiltT": 2.0,
+  "TA1_LimHH": 90.0,
+  "TA1_LimH": 80.0,
+  "TA1_LimL": 20.0,
+  "TA1_LimLL": 10.0,
+  "TA1_Hyst": 1.0,
+  "TA1_DlyHL": 5.0,
+  "TA1_DlyHHLL": 2.0
+ },
+ "when": "2026-12-10 20:33:29",
+ "build": "DEVLIB_200915"
+}

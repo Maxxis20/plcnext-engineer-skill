@@ -2,10 +2,8 @@
 
 State (2026-12-10): the eight-room project is written and running on a Virtual PLCnext Control 2000 (x86,
 firmware 2026.6.1), PLCnext Engineer 2026.6, beside the skill's AHU01 example, which supplies the floor. The
-table under "Tests" is the record of the results. All 19 room tests and 7 floor tests (23 distinct tests) passed in
-one uninterrupted run on the last build (2026-12-10); the two
-full runs before it on the same build each had failing tests, see "How the results came about". Screenshots: taken
-2026-12-10 on that build, after the run.
+table under "Tests" is the record of the results; see "How the results came about" for what failed on the way and
+which tests ran on which build. Screenshots: taken 2026-12-10 on the last build.
 
 Eight conference rooms, every room one instance of the same function block type `FB_ROOM` (control) with its own
 plant model `FB_ROOM_SIM`, generated from `rooms.json` into one program `FLOOR` that runs in the same 100 ms task
@@ -95,7 +93,8 @@ initial values and the floor's parameters (`F.*`, one value for all rooms).
 - **Operator level**: `HV_MAN_EN` / `HV_MAN`, `CV_MAN_EN` / `CV_MAN` (page: Auto / Hand, steps of 10 %). In Auto
   the hand value follows the valve (in `FLOOR`), so a switch to Hand is bumpless.
 - **Interlocks after the operator level, on the values that leave for the valves** (`ILK`, shown on the plan and in
-  the panel): temperature fault -> heating `HV_FAULTPOS` 30 %, cooling 0, whatever was asked (`ILK` 2); else the
+  the panel): temperature fault -> heating `HV_FAULTPOS` 30 %, cooling 0, whatever was asked (`ILK` 2: the fault position, its own
+  state, shown as "fault" on the tile and "SENSOR FAULT" in the panel, not as an interlock); else the
   condensation guard shuts the cooling valve (`ILK` 3 when it acts against a command or the room is above its
   cooling set value); both above 0.5 % -> heating stays, cooling 0 (`ILK` 1); a valve by hand that keeps the other
   loop off is shown as `ILK` 1 too.
@@ -117,7 +116,9 @@ initial values and the floor's parameters (`F.*`, one value for all rooms).
   - `ALM_VAV`: airflow off its set value by more than 20 % (at least 10 l/s) for `VAV_ALM_D` 300 s, not while
     `VAV_INH` (from the floor: AHU stopped, its start not 5 min past, or duct pressure below `P_MIN` 30 Pa);
   - `ALM_HV`, `ALM_CV`: valve fault placeholders (inputs `HV_FAULT`, `CV_FAULT`);
-  - `ALM_COND`: condensation guard on.
+  - `ALM_COND`: the condensation guard holds back a cooling that is wanted (by its command or by a room above its
+    cooling set value). No alarm while nothing is held back, and none on top of the sensor alarm when the guard is
+    on only because temperature or humidity is bad. `COND_ON` is the guard's own state ("guard on" in the panel).
   - `ALM_ST`: 0 normal, 1 active not acknowledged, 2 active acknowledged, 3 gone not acknowledged; a new alarm asks
     for a new acknowledgement.
 - **Rogue zone** `ROGUE`: damper above 95 % with the airflow alarm for `ROGUE_D` 1800 s, or a sensor alarm, or a
@@ -181,6 +182,23 @@ initial values and the floor's parameters (`F.*`, one value for all rooms).
   to `P_*`; a set value changed on the page (`P_x` differs from last cycle's copy `PO_x`) is written to the room.
   For `POP_LOCK` 2 s after a selection change no write is taken ("loading ..." in the panel). The panel closes by
   itself after `POP_CLOSE` 300 s without a change.
+
+## Values that come over a link
+
+Nothing that comes from another program or from outside is taken as a plain number. What a dead link does:
+
+| Input | From | How "bad" is seen | What bad does |
+|---|---|---|---|
+| Room temperature, CO2, humidity | the room's sensor (model, or `ext:<NAME>`) | the source's status, the value's range; an external value also by its beat `<NAME>_N` standing still for `FEED_STALE` 60 s | temperature: fault position after 5 s; CO2 / humidity: fallback airflow; out of the floor's averages; sensor alarm after its delay; rogue zone |
+| Measured airflow | the room's VAV box | status (`ext:` beat, test input `<room>_FSB`) | left out of the floor's total; no airflow alarm from it; sensor alarm after its delay |
+| Damper feedback | the room's VAV box | status (`ext:` beat, test input `<room>_DSB`) | the room is left out of the pressure reset at once (a rogue zone), whatever number it shows |
+| Supply air temperature | AHU01's program, port `T_SUP_IN` | the beat `HB_IN` from AHU01 standing still for `LINK_D` 2 s, or the value outside -30..80 degC | "no value" on the floor card and in the panel |
+| Duct pressure | AHU01's program, port `P_DUCT_IN` | the same beat, or outside -100..2000 Pa | airflow alarms stay inhibited (as with too little pressure); "no value" |
+| Supply fan running | AHU01's program, port `AHU_RUN_IN` | the same beat | taken as not running: the start order does not go on, the pressure reset is frozen |
+| PIR | the room's sensor | no status of its own | a dead PIR reads "nobody": the room falls to standby or unoccupied by the schedule |
+
+AHU01's program counts `HB_OUT` up every cycle (added by `gen.py` to the copy it makes of AHU01). Test `links`
+holds the beat (`HB_HOLD`) and sets the two status inputs.
 
 ## Bindings
 
@@ -264,10 +282,13 @@ samples into it.
 
 ![Panel of CR103](img/popup-CR103.png)
 
-![Panel of CR101](img/popup-CR101.png)
+![Panel of CR104, its heating valve by hand: "hand" on the tile](img/popup-CR104-hand.png)
+
+![The link from AHU01 dead (test input): "link lost", "no value" for supply air and duct pressure](img/link-lost.png)
 
 CR105 is bound to an external temperature (`ext:EXT_T1`) that nothing writes on the bench: sensor fault, safe
-positions, interlock line, "rogue" and "ALARM interlock" on its tile, left out of the reset and the aggregates. Its
+positions, "fault", "rogue" and "ALARM" on its tile, the sensor fault line in its panel, left out of the reset and
+the aggregates. Its
 trend draws the last good value (the large value says "fault").
 
 ![Panel of CR105 with the marks](img/popup-CR105-marks.png)
@@ -308,6 +329,9 @@ with all eight rooms watched. FF = time lapse.
 | 24 | `floor-reset` | test 18 with eight rooms | pass |
 | 25 | `floor-rogue` | test 19 with eight rooms (the other rooms' most open damper takes over) | pass |
 | 26 | `floor-night` | test 17 with eight rooms | pass |
+| 27 | `ilkmark` | added later, run alone on a later download of the same sources: heating by hand at 30 %, room above its cooling set value, cooling in automatic: cooling shut and interlock 1 shown, and still shown through 3 min of real time (176 samples) | pass |
+| 28 | `links` | the beat from AHU01 held: link bad after 2 s, airflow alarms inhibited (none in 12 s with a failed box and a 5 s delay), fan not taken as running, reset frozen, supply air and duct pressure marked bad; back when the beat is back. Damper feedback bad: the room out of the reset at once. Measured airflow bad: out of the floor's total, no airflow alarm, sensor alarm after its delay | pass |
+| 29 | `delays` | five delays counted in the controller from the condition's own edge: sensor fault debounce 5 s, sensor alarm 8 s, airflow alarm 6 s, rogue zone 9 s, temperature alarm 7 s: each one sample after its time, none early | pass |
 
 How the results came about. On an earlier build the last full run passed 22 of 26; `6-alarms`, `flat`, `talarm` and `floor` failed on their own
 stages. The stages were corrected and rerun alone: `floor` passed, the room rerun passed `6-alarms` and `flat`
@@ -329,7 +353,15 @@ fault outside the floor: AHU01's plant model latched a false fan fault after a s
 (its run feedback followed the coasting wheel for longer than the motor module's supervision time), fixed in
 the AHU01 example.
 
-Not in `test.py`: `deploy_keep.py`, around two real downloads (2026-12-10, passed): five operator values changed
+Later, on later downloads of changed sources (condensation alarm only when cooling is wanted, sensor fault as its
+own state, the "hand" mark, timers counted from the cycle after the edge, status on the linked values): the whole
+set once more (27 of 27, without `links` and `delays`), then `links` and `delays` (both passed at their first run)
+and `rogue`, `floor`, `floor-rogue` again on the build with the linked-value changes. The other tests did not run
+on that last build.
+
+Not in `test.py`: `deploy_keep.py`, around two real downloads (2026-12-10, passed): the first 45 s after a download
+read every half second: no room with its own sensor at the fault position, no valve stepping (largest change
+1.2 %/s against the loops' 2 %/s). Five operator values changed
 (a CO2 set value, a heating set value, a forced mode, the chilled water temperature, an alarm delay) and saved
 with `sets.py`; the floor downloaded with a ninth room added to `rooms.json`: the controller back on its initial
 values, the ninth room there on its defaults, the five values written back and read back (166 values); then the
@@ -360,7 +392,7 @@ The requirements beyond the specification came in three groups: A control, B tes
 | C1 trend not cut off | drawn by the page as 120 columns in a 180 px plot, axis from the set values, 24 h time labels (section "The page") | screenshots |
 | C2 bars to the room | `P_VPCT` / `P_QPCT` in % of the room's `QMAX`; valve bars 0..100 % | screenshots |
 | C3 readable text | `SMALL` dark grey on the tinted rooms, no text below 11 px | screenshots |
-| C4 plan marks | "forced", "interlock", "fault" / "CO2 fault" / "RH fault" instead of the number, "rogue" | screenshots |
+| C4 plan marks | one mark per cause: "forced" (mode override), "hand" (a valve by hand), "interlock" (never both / condensation guard), "fault" / "CO2 fault" / "RH fault" instead of the number, "rogue" | screenshots |
 | C5 screenshots after the last page change | date at the top of this file | - |
 | 2.1 crowded room is not a fault | no "stuck high" rule; the flat-line fault of this item is replaced by item 3 | `crowd` |
 | 2.2 no wind-up, no bad measurement | blocked loops track the applied value, conditional integration, `rTg` last good value, rate 2 %/s when opening, shut at once when released without demand | `cond`, `interlock`, `spike`, `6-alarms` |

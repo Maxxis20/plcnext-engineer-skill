@@ -1,0 +1,25 @@
+{
+ "test": "P02",
+ "what": "the spare pump from one devices.json entry: there, Off, simulated, its faceplate copies follow",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "P02 exists, Off, Sim",
+   "ok": true,
+   "value": null
+  }
+ ],
+ "stimulus": [],
+ "samples": [
+  {
+   "P02_Mode": 0,
+   "P02_Sim": true,
+   "P02_RunCmd": false,
+   "t": 2878.9
+  }
+ ],
+ "restored": {},
+ "when": "2026-12-10 21:04:50",
+ "build": "DEVLIB_200915"
+}

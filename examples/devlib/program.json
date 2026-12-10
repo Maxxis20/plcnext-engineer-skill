@@ -1,0 +1,84 @@
+{
+ "name": "DEVLIB",
+ "base": "VPLC2000X86-2026.0",
+ "pous": [
+  {
+   "name": "LibMotor",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "LibValve",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "LibAnalog",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "LibPid",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_TANK",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "MAIN",
+   "kind": "Program"
+  }
+ ],
+ "tasks": [
+  {
+   "name": "Cyclic100",
+   "interval_ms": 100,
+   "instances": [
+    {
+     "name": "M",
+     "program": "MAIN"
+    }
+   ]
+  }
+ ],
+ "datalogger": [
+  {
+   "name": "Trend_LT01",
+   "sampling_ms": 1000,
+   "variables": [
+    "M.LT01pv"
+   ]
+  },
+  {
+   "name": "Trend_LIC01",
+   "sampling_ms": 1000,
+   "variables": [
+    "M.LIC01pv",
+    "M.LIC01sp",
+    "M.LIC01out"
+   ]
+  },
+  {
+   "name": "Trend_TA1",
+   "sampling_ms": 1000,
+   "variables": [
+    "M.TA1pv"
+   ]
+  },
+  {
+   "name": "Trend_TP1",
+   "sampling_ms": 1000,
+   "variables": [
+    "M.TP1pv",
+    "M.TP1sp",
+    "M.TP1out"
+   ]
+  }
+ ],
+ "target": {
+  "ip": "192.168.1.10"
+ },
+ "hmi": "hmi.py",
+ "hmi_server": {
+  "login": false,
+  "rest": true
+ }
+}

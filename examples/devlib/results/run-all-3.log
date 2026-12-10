@@ -1,0 +1,46 @@
+M1   pass  code 1=True; at 5 s +-0.5=True; code 3=True; at 1 s +-0.2=True; reset: stays off=True; restored and read back=True
+M2   pass  off in the cycle the interlock is seen, or the next (cycles counted in the controller)=True; FirstOut 6=True; healed: no start before reset=True; reset in Auto restarts=True; restored and read back=True
+M3   pass  Auto -> Man keeps running=True; Local start runs=True; Local runs on PrcIlk1 0=True; SafIlk1 stops=True; restored and read back=True
+M4   pass  no start limit at the beginning=True; start 1 accepted=True; start 2 accepted=True; start 3 accepted=True; start 4 accepted=True; start 5 accepted=True; start 6 accepted=True; 7th refused=True; StartInh=True; accepted once the 1st start is 120 s old=True; restored and read back=True
+M5   pass  MaintDue within 4 min=True; since-service reset=True; totals kept=True; restored and read back=True
+M6   pass  code 2=True; at 5 s +-0.5 after the stop=True; reset refused while the feedback is still there=True; reset accepted once it is gone, motor stays off=True; restored and read back=True
+M7   pass  fault 4, run command off=True; reset refused while the relay is open=True; reset accepted, no restart in Man=True; restored and read back=True
+M8   pass  no start without the permissive=True; permissive back: still off (the refused start is not remembered)=True; a new start runs=True; a permissive lost while running does not stop=True; restored and read back=True
+M9   pass  entering Local with the start held: no start=True; pressed: runs=True; trip reset with the start still held: trip gone, no start=True; pressed again: runs=True; LocStop stops=True; LocStop let go with the start still held: no start=True; third local start inside the window: refused, StartInh=True; restored and read back=True
+M10  pass  healed, still tripped=True; ResetIn: trip cleared=True; ResetIn still held: the next trip stays=True; restored and read back=True
+M11  pass  MaxStarts 33: ParLim, Status bit 10=True; MaxStarts 32: not limited=True; MaxStarts -1: ParLim (acts as 0)=True; FbTime 0 (below one cycle): ParLim=True; FbLoss 0.05 s (below one cycle): ParLim=True; all back in range: not limited=True; MaxStarts 0: three starts in a row, never inhibited=True; restored and read back=True
+M12  pass  MaxStarts 20: 20 starts accepted=True; the 21st refused, StartInh=True; MaxStarts 32: 12 more accepted (32 in the window)=True; the 33rd refused, StartInh, not ParLim=True; MaxStarts 0: no limit, starts again=True; restored and read back=True
+M13  pass  running in Local -> Man: runs on without a gap=True; stopped in Local -> Man: stays stopped=True; restored and read back=True
+V1   pass  code 1=True; at 15 s +-1=True; fail position=True; restored and read back=True
+V2   pass  fail position in the cycle the interlock is seen, or the next (cycles counted in the controller)=True; solenoid de-energised=True; FirstOut 2=True; stays at the fail position=True; OpOpen opens=True; restored and read back=True
+V3   pass  code 3=True; after 1 s=True; restored and read back=True
+V4   pass  commanded closed: solenoid energised, at the closed end=True; interlock: de-energised, commanded open, IlkAct=True; interlock healed: back to closed (energised), no fault=True; restored and read back=True
+V5   pass  open, no fault=True; code 2=True; at 3 s +-0.3=True; restored and read back=True
+V6   pass  code 4=True; at 2 s (2.0 .. 2.4 over REST)=True; reset: fault gone, and acknowledged by the reset=True; TravTime 0: ParLim, Status bit 10=True; TravTime 15: not limited=True; restored and read back=True
+A1   pass  4 mA -> 0=True; 12 mA -> 50=True; 20 mA -> 100=True; 63 % after 2 s +-0.2=True; restored and read back=True
+A2   pass  no H at 4 s=True; H at 5 s=True; held at 79.5=True; clear at 78.9=True; restored and read back=True
+A3   pass  no HH after 1.5 s=True; HH 1=True; no AlmHH=True; restored and read back=True
+A4   pass  Bad after 0.5 s +-0.2=True; Pv held=True; AlmBad=True; no limit alarm=True; restored and read back=True
+A5   pass  bad: Pv = SubstVal 33, Status bit 1=True; good again: Pv = the measurement=True; restored and read back=True
+A6   pass  limits in order: not limited=True; LimH above LimHH: ParLim, Status bit 10=True; LimLL above LimL: ParLim=True; RawHi = RawLo: ParLim, value = EuLo=True; back in range: not limited=True; OpReset during the wire break: Pv still the last good value 50, bad, acknowledged=True; restored and read back=True
+P1   pass  in control before the break=True; Out = SafeOut in 1 s=True; resumes without a step=True; restored and read back=True
+P2   pass  Man -> Auto step < 0.5=True; Auto -> Man step < 0.5=True; restored and read back=True
+P3   pass  at OutHi for 300 s=True; leaves OutHi within 5 s (I frozen: without it I would have grown by 150 %)=True; restored and read back=True
+P4   pass  Sp at 70 after 120 s +-6=True; Out without a jump=True; restored and read back=True
+P5   pass  Pv 40, Sp 50, reverse: Err +10, output above 50=True; Pv 60: Err -10, output falling=True; restored and read back=True
+P6   pass  at OutLo for 120 s=True; leaves OutLo within 5 s=True; restored and read back=True
+P7   pass  no deviation alarm 4 s after=True; alarm at 5 s (5.0 .. 5.4 over REST)=True; gone inside the limit=True; restored and read back=True
+P8   pass  output held at 40.0, Forced=True; good again: on from the held output, step < 0.5=True; restored and read back=True
+P9   pass  in range: not limited=True; PvHi = PvLo: ParLim, Status bit 10=True; SpLo above SpHi: ParLim=True; OutLo above OutHi: ParLim=True; back in range: not limited=True; restored and read back=True
+P10  pass  step +5 % PV: output +10 %=True; and no drift in 10 s (no I)=True; restored and read back=True
+P11  pass  peak above the P step of 10 % (seen +60.0 %)=True; settles at the P step: +10 % (seen +10.0 %)=True; restored and read back=True
+PC   pass  Sp follows SpExt=True; Auto -> Cas and the ramp: output moves, without a jump (largest step 0.47 % between samples, 59.8 -> 16.6 %)=True; Cas -> Auto: output without a jump=True; leaving Cas: OpSp = Sp=True; restored and read back=True
+PT   pass  Out = TrkVal=True; back without a jump=True; restored and read back=True
+SIM  pass  motor: Running after 1 s=True; motor: Output held 0=True; valve: Opened after 5 s=True; analog: Pv = SimVal=True; PID: loop-back PV moves=True; restored and read back=True
+TIM  pass  TA1 limit H delay: 5 s = 50 cycles, measured in the controller; never early, at most 2 cycles late=True; TM1 feedback supervision: 5 s = 50 cycles, measured in the controller; never early, at most 2 cycles late=True; TV1 travel supervision: 15 s = 150 cycles, measured in the controller; never early, at most 2 cycles late=True; restored and read back=True
+D1   pass  never above 60 %=True; 50 +-2 % at 15 min=True; restored and read back=True
+D2   pass  H before HH=True; HH stops P01, FirstOut 5=True; P01 runs again below 89 %=True; restored and read back=True
+D3   pass  tripped, FirstOut 1=True; stays tripped until reset=True; reset clears the trip=True; runs after reset (within 3 s, plus the start limit's wait of 0 s)=True; restored and read back=True
+D4   pass  P01 off=True; LIC01 0 %=True; restored and read back=True
+P02  pass  P02 exists, Off, Sim=True
+RST  pass  before: tripped, first-out 1, start inhibited, Man, FbTime 7=True; Stop and warm start from the cockpit=True; the program did restart (a plain test input is back at its initial value: Sim 0)=True; after: still tripped, first-out 1=True; after: start history kept (still inhibited, wait not longer than before)=True; after: counters kept=True; after: operator mode Man and the changed parameters kept (FbTime 7, MaxStarts 1)=True; after: the motor does not run=True; valve: fault and its code still latched, Man and the travel time 9 s kept=True; analog: limit H 77 and its delay 3 s kept=True; PID: Auto, set value 61, gain 1.5, deviation limit 22 kept=True; reset: trip gone, no start in Man=True; restored and read back=True

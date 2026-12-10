@@ -1,0 +1,404 @@
+{
+ "test": "P3",
+ "what": "Out at OutHi 300 s by a fixed error, then reversed: leaves OutHi within 5 s; I frozen at the limit",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "at OutHi for 300 s",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "leaves OutHi within 5 s (I frozen: without it I would have grown by 150 %)",
+   "ok": true,
+   "value": 0.2
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1060.6,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1061.0,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 80.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 100.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1061.5,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1062.0,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1364.3,
+   "set": {
+    "TP1_Pv": 20.0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": false,
+   "t": 1062.1
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1067.1
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1072.1
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1077.2
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1082.2
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1087.2
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1092.2
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1097.3
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1102.3
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1107.3
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1112.4
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1117.4
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1122.4
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1127.5
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1132.5
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1137.5
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1142.6
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1147.6
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1152.7
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1157.7
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1162.7
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1167.8
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1172.8
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1177.8
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1182.8
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1187.9
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1192.9
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1197.9
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1203.0
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1208.0
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1213.1
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1218.1
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1223.2
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1228.2
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1233.3
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1238.3
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1243.3
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1248.4
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1253.4
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1258.5
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1263.5
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1268.5
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1273.6
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1278.6
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1283.7
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1288.7
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1293.8
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1298.8
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1303.8
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1308.8
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1313.9
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1318.9
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1323.9
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1329.0
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1334.0
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1339.1
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1344.1
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1349.1
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1354.2
+  },
+  {
+   "TP1_Out": 100.0,
+   "TP1_AtLim": true,
+   "t": 1359.2
+  },
+  {
+   "TP1_Out": 100.0,
+   "t": 1364.4
+  },
+  {
+   "TP1_Out": 0.0,
+   "t": 1364.5
+  }
+ ],
+ "restored": {
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2026-12-10 20:39:37",
+ "build": "DEVLIB_200915"
+}

@@ -150,8 +150,35 @@ of them from one loop, with grid lines as 1 px rects, axis texts, and the minute
   back into that file.
 - Object ids are compared **without case**: `Cb1b` (a rect) and `Cb1B` (a text) gave "An HMI object with the ID
   'obj_Cb1B' already exists" at `open`. Keep prefixes of different groups distinct.
-- A button cannot be hidden (no `visible`). For one that only applies sometimes (an Ack), cover it with a rect in
-  the colour of what is behind it, `visible` while it does not apply; for a banner whose colour follows a state, give
-  the cover the same `fill_by` (a ring warning banner was built this way).
+- `button(..., visible=<expression>)` hides a button **and stops its clicks** (**proven**: overlapping buttons of
+  four faceplate types and their tabs, only the visible ones take the click). The older advice "a button cannot be
+  hidden, cover it with a rect" is wrong for clicks: a covered button still takes them.
 - Text does not wrap and is clipped at its box: make boxes generous, and check the page picture
   (`pxe.sh hmi out.png`) after each change.
+
+## One panel for many instances (a room, a motor, a valve)
+
+A page object binds to one fixed variable; it cannot follow "the selected instance". The pattern that works
+(**proven**: `examples/confroom` room panel, `examples/devlib` faceplates):
+
+- one selection variable in the program (`SELR`, `FSEL`), written by a transparent button over each tile or symbol;
+- the program copies the selected instance's values into one set of panel variables every cycle (`P_<name>`,
+  `Q<type>_<pin>`), and writes a panel value the operator changed back to the instance (compare with the copy of
+  the last cycle);
+- commands as one number the page writes and the program clears (`FCMD`: 1 start, 2 stop, ...);
+- one drawing per type, shown by `visible` on the selection's type; tabs the same way.
+
+Its weakness, to be said in the example's README: the selection is one variable of the controller, so every
+browser shows the same instance and one operator's click moves the other's panel. A short write lock after a new
+selection keeps the old instance's values from being written into the new one.
+
+Generators that draw per-instance graphics (a duct branch to each room) must stop with an error for a place they
+cannot draw, not draw something wrong.
+
+## Alarms without the alarm server
+
+The platform's alarm server is not proven with this skill. What the examples do instead (**proven**): each alarm is
+a BOOL of the program; the program keeps "not acknowledged" beside it (set by the alarm's rising edge, cleared by
+an acknowledge command), sorts the active or unacknowledged ones by priority into a fixed number of rows of page
+variables, and gives a blink bit. One acknowledgement for the operator: the list's acknowledge and the device's
+own clear both. Say in the README what is missing against a real alarm system: time stamps, history, shelving.

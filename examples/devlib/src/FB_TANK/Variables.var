@@ -1,0 +1,41 @@
+VAR_INPUT
+    PumpQ : BOOL;                   (* P01 contactor *)
+    XvQ : BOOL;                     (* XV01 solenoid, energised = open (fail closed) *)
+    FcvCmd : REAL;                  (* FCV01 position command (LIC01 output), % *)
+    Supply : BOOL := TRUE;          (* feed supply available (SupplyOk) *)
+    HkFbBlk : BOOL;                 (* hook: P01 running feedback blocked (the pump runs, the signal stays 0) *)
+    HkFbStk : BOOL;                 (* hook: P01 running feedback stuck at 1 *)
+    HkOvl : BOOL;                   (* hook: P01 overload relay tripped (the pump stops) *)
+    HkXvStk : BOOL;                 (* hook: XV01 stem stuck where it is *)
+    HkLshh : BOOL;                  (* hook: LSHH01 trips (test of the switch) *)
+    HkWire : BOOL;                  (* hook: LT01 wire break, 0 mA *)
+    HSet : REAL;                    (* level loaded by HLoad, m *)
+    TS : REAL := 0.1;               (* model step, s (<= 0.5 s) *)
+END_VAR
+
+VAR_IN_OUT
+    HLoad : BOOL;                   (* load HSet into the level (pulse, the block clears it) *)
+    Lvl : REAL;                     (* level, m (in-out so a test can set it and it survives in the program) *)
+END_VAR
+
+VAR_OUTPUT
+    RunFb : BOOL;                   (* P01 running feedback *)
+    OvlOk : BOOL;                   (* P01 overload relay healthy *)
+    Zso : BOOL;                     (* XV01 open limit, stem above 95 % *)
+    Zsc : BOOL;                     (* XV01 closed limit, stem below 5 % *)
+    LtMa : REAL;                    (* LT01 signal, 4 + 8 x h mA *)
+    LshhOk : BOOL;                  (* LSHH01 healthy: level below 95 % (1.9 m) *)
+    LvlPct : REAL;                  (* level, % of 2.0 m *)
+    Qin : REAL;                     (* l/s *)
+    Qout : REAL;                    (* l/s *)
+    XvPos : REAL;                   (* XV01 stem, % *)
+    FcvPos : REAL;                  (* FCV01 position, % *)
+    PumpOn : BOOL;                  (* the pump really turns *)
+END_VAR
+
+VAR
+    zPq : BOOL;
+    zPt : REAL;
+    zRun : BOOL;
+    zFc : REAL;
+END_VAR

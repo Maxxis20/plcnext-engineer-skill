@@ -91,11 +91,25 @@ ELSE
 END_IF;
 
 (* ---- the air handling unit supplies the floor ---- *)
+(* a value that comes over a link is never taken as a plain number: the beat tells whether AHU01's program is
+   alive, each value has its range. Dead or out of range = bad: no airflow alarm release, no reset, "no value" *)
 IF AHU_LINK THEN
+    IF (HB_IN <> iHbOld) AND NOT HB_HOLD THEN
+        tHb := 0.0;
+    ELSIF tHb < 99999.0 THEN
+        tHb := tHb + TS;
+    END_IF;
+    iHbOld := HB_IN;
+    AHU_BAD := tHb >= LINK_D + TS;
+    TSUP_BAD := AHU_BAD OR NOT ((T_SUP_IN >= -30.0) AND (T_SUP_IN <= 80.0));
+    P_BAD := AHU_BAD OR NOT ((P_DUCT_IN >= -100.0) AND (P_DUCT_IN <= 2000.0));
     T_SUP := T_SUP_IN;
     P_DUCT := P_DUCT_IN;
-    AHU_RUN := AHU_RUN_IN;
+    AHU_RUN := AHU_RUN_IN AND NOT AHU_BAD;
 ELSE
+    AHU_BAD := FALSE;
+    TSUP_BAD := FALSE;
+    P_BAD := FALSE;
     T_SUP := T_SUP_SIM;
     P_DUCT := P_DUCT_SIM;
     AHU_RUN := TRUE;
@@ -126,6 +140,7 @@ IF CR101_CO2_LIM < CR101_CO2_SP + 50.0 THEN
 END_IF;
 fbR_CR101(RT := CR101_RT, RT_BAD := CR101_RTBAD, RH := CR101_RH, CO2 := CR101_CO2, PIR := CR101_PIR, FLOW := CR101_FLOW, SCHED := SCHED,
     CO2_SBAD := FALSE OR CR101_CSB, RH_SBAD := FALSE OR CR101_HSB,
+    FLOW_BAD := FALSE OR CR101_FSB, DMP_BAD := FALSE OR CR101_DSB,
     DAMPER := CR101_DMP, VAV_INH := VAV_INH, OVR_TIME := OVR_TIME, HV_MAN_EN := CR101_HVM_EN, HV_MAN := CR101_HVM,
     CV_MAN_EN := CR101_CVM_EN, CV_MAN := CR101_CVM, T_BAD_D := T_BAD_D, T_CHW := T_CHW, DEW_MARGIN := DEW_MARGIN,
     TEMP_HOLD := TEMP_HOLD, ROGUE_D := ROGUE_D, FLAT_D := FLAT_D, COND_D := COND_D, VLV_RATE := VLV_RATE,
@@ -152,6 +167,7 @@ CR101_TFLT := fbR_CR101.T_FLT;
 CR101_TDEW := fbR_CR101.TDEW;
 CR101_ROG := fbR_CR101.ROGUE;
 CR101_A_CND := fbR_CR101.ALM_COND;
+CR101_GRD := fbR_CR101.COND_ON;
 CR101_TBAD := fbR_CR101.T_BAD;
 CR101_FLW := fbR_CR101.FLAT_W;
 CR101_CBAD := fbR_CR101.CO2_BAD;
@@ -194,6 +210,7 @@ IF CR102_CO2_LIM < CR102_CO2_SP + 50.0 THEN
 END_IF;
 fbR_CR102(RT := CR102_RT, RT_BAD := CR102_RTBAD, RH := CR102_RH, CO2 := CR102_CO2, PIR := CR102_PIR, FLOW := CR102_FLOW, SCHED := SCHED,
     CO2_SBAD := FALSE OR CR102_CSB, RH_SBAD := FALSE OR CR102_HSB,
+    FLOW_BAD := FALSE OR CR102_FSB, DMP_BAD := FALSE OR CR102_DSB,
     DAMPER := CR102_DMP, VAV_INH := VAV_INH, OVR_TIME := OVR_TIME, HV_MAN_EN := CR102_HVM_EN, HV_MAN := CR102_HVM,
     CV_MAN_EN := CR102_CVM_EN, CV_MAN := CR102_CVM, T_BAD_D := T_BAD_D, T_CHW := T_CHW, DEW_MARGIN := DEW_MARGIN,
     TEMP_HOLD := TEMP_HOLD, ROGUE_D := ROGUE_D, FLAT_D := FLAT_D, COND_D := COND_D, VLV_RATE := VLV_RATE,
@@ -220,6 +237,7 @@ CR102_TFLT := fbR_CR102.T_FLT;
 CR102_TDEW := fbR_CR102.TDEW;
 CR102_ROG := fbR_CR102.ROGUE;
 CR102_A_CND := fbR_CR102.ALM_COND;
+CR102_GRD := fbR_CR102.COND_ON;
 CR102_TBAD := fbR_CR102.T_BAD;
 CR102_FLW := fbR_CR102.FLAT_W;
 CR102_CBAD := fbR_CR102.CO2_BAD;
@@ -262,6 +280,7 @@ IF CR103_CO2_LIM < CR103_CO2_SP + 50.0 THEN
 END_IF;
 fbR_CR103(RT := CR103_RT, RT_BAD := CR103_RTBAD, RH := CR103_RH, CO2 := CR103_CO2, PIR := CR103_PIR, FLOW := CR103_FLOW, SCHED := SCHED,
     CO2_SBAD := FALSE OR CR103_CSB, RH_SBAD := FALSE OR CR103_HSB,
+    FLOW_BAD := FALSE OR CR103_FSB, DMP_BAD := FALSE OR CR103_DSB,
     DAMPER := CR103_DMP, VAV_INH := VAV_INH, OVR_TIME := OVR_TIME, HV_MAN_EN := CR103_HVM_EN, HV_MAN := CR103_HVM,
     CV_MAN_EN := CR103_CVM_EN, CV_MAN := CR103_CVM, T_BAD_D := T_BAD_D, T_CHW := T_CHW, DEW_MARGIN := DEW_MARGIN,
     TEMP_HOLD := TEMP_HOLD, ROGUE_D := ROGUE_D, FLAT_D := FLAT_D, COND_D := COND_D, VLV_RATE := VLV_RATE,
@@ -288,6 +307,7 @@ CR103_TFLT := fbR_CR103.T_FLT;
 CR103_TDEW := fbR_CR103.TDEW;
 CR103_ROG := fbR_CR103.ROGUE;
 CR103_A_CND := fbR_CR103.ALM_COND;
+CR103_GRD := fbR_CR103.COND_ON;
 CR103_TBAD := fbR_CR103.T_BAD;
 CR103_FLW := fbR_CR103.FLAT_W;
 CR103_CBAD := fbR_CR103.CO2_BAD;
@@ -330,6 +350,7 @@ IF CR104_CO2_LIM < CR104_CO2_SP + 50.0 THEN
 END_IF;
 fbR_CR104(RT := CR104_RT, RT_BAD := CR104_RTBAD, RH := CR104_RH, CO2 := CR104_CO2, PIR := CR104_PIR, FLOW := CR104_FLOW, SCHED := SCHED,
     CO2_SBAD := FALSE OR CR104_CSB, RH_SBAD := FALSE OR CR104_HSB,
+    FLOW_BAD := FALSE OR CR104_FSB, DMP_BAD := FALSE OR CR104_DSB,
     DAMPER := CR104_DMP, VAV_INH := VAV_INH, OVR_TIME := OVR_TIME, HV_MAN_EN := CR104_HVM_EN, HV_MAN := CR104_HVM,
     CV_MAN_EN := CR104_CVM_EN, CV_MAN := CR104_CVM, T_BAD_D := T_BAD_D, T_CHW := T_CHW, DEW_MARGIN := DEW_MARGIN,
     TEMP_HOLD := TEMP_HOLD, ROGUE_D := ROGUE_D, FLAT_D := FLAT_D, COND_D := COND_D, VLV_RATE := VLV_RATE,
@@ -356,6 +377,7 @@ CR104_TFLT := fbR_CR104.T_FLT;
 CR104_TDEW := fbR_CR104.TDEW;
 CR104_ROG := fbR_CR104.ROGUE;
 CR104_A_CND := fbR_CR104.ALM_COND;
+CR104_GRD := fbR_CR104.COND_ON;
 CR104_TBAD := fbR_CR104.T_BAD;
 CR104_FLW := fbR_CR104.FLAT_W;
 CR104_CBAD := fbR_CR104.CO2_BAD;
@@ -398,6 +420,7 @@ IF CR105_CO2_LIM < CR105_CO2_SP + 50.0 THEN
 END_IF;
 fbR_CR105(RT := CR105_RT, RT_BAD := CR105_RTBAD, RH := CR105_RH, CO2 := CR105_CO2, PIR := CR105_PIR, FLOW := CR105_FLOW, SCHED := SCHED,
     CO2_SBAD := FALSE OR CR105_CSB, RH_SBAD := FALSE OR CR105_HSB,
+    FLOW_BAD := FALSE OR CR105_FSB, DMP_BAD := FALSE OR CR105_DSB,
     DAMPER := CR105_DMP, VAV_INH := VAV_INH, OVR_TIME := OVR_TIME, HV_MAN_EN := CR105_HVM_EN, HV_MAN := CR105_HVM,
     CV_MAN_EN := CR105_CVM_EN, CV_MAN := CR105_CVM, T_BAD_D := T_BAD_D, T_CHW := T_CHW, DEW_MARGIN := DEW_MARGIN,
     TEMP_HOLD := TEMP_HOLD, ROGUE_D := ROGUE_D, FLAT_D := FLAT_D, COND_D := COND_D, VLV_RATE := VLV_RATE,
@@ -424,6 +447,7 @@ CR105_TFLT := fbR_CR105.T_FLT;
 CR105_TDEW := fbR_CR105.TDEW;
 CR105_ROG := fbR_CR105.ROGUE;
 CR105_A_CND := fbR_CR105.ALM_COND;
+CR105_GRD := fbR_CR105.COND_ON;
 CR105_TBAD := fbR_CR105.T_BAD;
 CR105_FLW := fbR_CR105.FLAT_W;
 CR105_CBAD := fbR_CR105.CO2_BAD;
@@ -466,6 +490,7 @@ IF CR106_CO2_LIM < CR106_CO2_SP + 50.0 THEN
 END_IF;
 fbR_CR106(RT := CR106_RT, RT_BAD := CR106_RTBAD, RH := CR106_RH, CO2 := CR106_CO2, PIR := CR106_PIR, FLOW := CR106_FLOW, SCHED := SCHED,
     CO2_SBAD := FALSE OR CR106_CSB, RH_SBAD := FALSE OR CR106_HSB,
+    FLOW_BAD := FALSE OR CR106_FSB, DMP_BAD := FALSE OR CR106_DSB,
     DAMPER := CR106_DMP, VAV_INH := VAV_INH, OVR_TIME := OVR_TIME, HV_MAN_EN := CR106_HVM_EN, HV_MAN := CR106_HVM,
     CV_MAN_EN := CR106_CVM_EN, CV_MAN := CR106_CVM, T_BAD_D := T_BAD_D, T_CHW := T_CHW, DEW_MARGIN := DEW_MARGIN,
     TEMP_HOLD := TEMP_HOLD, ROGUE_D := ROGUE_D, FLAT_D := FLAT_D, COND_D := COND_D, VLV_RATE := VLV_RATE,
@@ -492,6 +517,7 @@ CR106_TFLT := fbR_CR106.T_FLT;
 CR106_TDEW := fbR_CR106.TDEW;
 CR106_ROG := fbR_CR106.ROGUE;
 CR106_A_CND := fbR_CR106.ALM_COND;
+CR106_GRD := fbR_CR106.COND_ON;
 CR106_TBAD := fbR_CR106.T_BAD;
 CR106_FLW := fbR_CR106.FLAT_W;
 CR106_CBAD := fbR_CR106.CO2_BAD;
@@ -534,6 +560,7 @@ IF CR107_CO2_LIM < CR107_CO2_SP + 50.0 THEN
 END_IF;
 fbR_CR107(RT := CR107_RT, RT_BAD := CR107_RTBAD, RH := CR107_RH, CO2 := CR107_CO2, PIR := CR107_PIR, FLOW := CR107_FLOW, SCHED := SCHED,
     CO2_SBAD := FALSE OR CR107_CSB, RH_SBAD := FALSE OR CR107_HSB,
+    FLOW_BAD := FALSE OR CR107_FSB, DMP_BAD := FALSE OR CR107_DSB,
     DAMPER := CR107_DMP, VAV_INH := VAV_INH, OVR_TIME := OVR_TIME, HV_MAN_EN := CR107_HVM_EN, HV_MAN := CR107_HVM,
     CV_MAN_EN := CR107_CVM_EN, CV_MAN := CR107_CVM, T_BAD_D := T_BAD_D, T_CHW := T_CHW, DEW_MARGIN := DEW_MARGIN,
     TEMP_HOLD := TEMP_HOLD, ROGUE_D := ROGUE_D, FLAT_D := FLAT_D, COND_D := COND_D, VLV_RATE := VLV_RATE,
@@ -560,6 +587,7 @@ CR107_TFLT := fbR_CR107.T_FLT;
 CR107_TDEW := fbR_CR107.TDEW;
 CR107_ROG := fbR_CR107.ROGUE;
 CR107_A_CND := fbR_CR107.ALM_COND;
+CR107_GRD := fbR_CR107.COND_ON;
 CR107_TBAD := fbR_CR107.T_BAD;
 CR107_FLW := fbR_CR107.FLAT_W;
 CR107_CBAD := fbR_CR107.CO2_BAD;
@@ -602,6 +630,7 @@ IF CR108_CO2_LIM < CR108_CO2_SP + 50.0 THEN
 END_IF;
 fbR_CR108(RT := CR108_RT, RT_BAD := CR108_RTBAD, RH := CR108_RH, CO2 := CR108_CO2, PIR := CR108_PIR, FLOW := CR108_FLOW, SCHED := SCHED,
     CO2_SBAD := FALSE OR CR108_CSB, RH_SBAD := FALSE OR CR108_HSB,
+    FLOW_BAD := FALSE OR CR108_FSB, DMP_BAD := FALSE OR CR108_DSB,
     DAMPER := CR108_DMP, VAV_INH := VAV_INH, OVR_TIME := OVR_TIME, HV_MAN_EN := CR108_HVM_EN, HV_MAN := CR108_HVM,
     CV_MAN_EN := CR108_CVM_EN, CV_MAN := CR108_CVM, T_BAD_D := T_BAD_D, T_CHW := T_CHW, DEW_MARGIN := DEW_MARGIN,
     TEMP_HOLD := TEMP_HOLD, ROGUE_D := ROGUE_D, FLAT_D := FLAT_D, COND_D := COND_D, VLV_RATE := VLV_RATE,
@@ -628,6 +657,7 @@ CR108_TFLT := fbR_CR108.T_FLT;
 CR108_TDEW := fbR_CR108.TDEW;
 CR108_ROG := fbR_CR108.ROGUE;
 CR108_A_CND := fbR_CR108.ALM_COND;
+CR108_GRD := fbR_CR108.COND_ON;
 CR108_TBAD := fbR_CR108.T_BAD;
 CR108_FLW := fbR_CR108.FLAT_W;
 CR108_CBAD := fbR_CR108.CO2_BAD;
@@ -653,6 +683,47 @@ END_IF;
 IF NOT fbR_CR108.T_BAD THEN
     TR_CR108 := CR108_RT;
 END_IF;
+
+(* ---- test stopwatch: SW_N = cycles from the cycle a condition appears to the cycle its delayed effect appears ---- *)
+CASE SW_SEL OF
+    1:
+        xSwA := CR103_RTBAD;
+        xSwB := CR103_TFLT;
+    2:
+        xSwA := CR103_TBAD OR CR103_CBAD OR CR103_HBAD;
+        xSwB := CR103_A_SEN;
+    3:
+        rSwB := 0.2 * CR103_VSP;
+        IF rSwB < 10.0 THEN
+            rSwB := 10.0;
+        END_IF;
+        xSwA := NOT VAV_INH AND (ABS(CR103_FLOW - CR103_VSP) > rSwB);
+        xSwB := CR103_A_VAV;
+    4:
+        xSwA := (CR103_DMP > 95.0) AND CR103_A_VAV;
+        xSwB := CR103_ROG;
+    5:
+        xSwA := NOT CR103_TBAD AND ((CR103_RT < CR103_SPH - 2.0) OR (CR103_RT > CR103_SPC + 2.0));
+        xSwB := CR103_A_T;
+ELSE
+    xSwA := FALSE;
+    xSwB := FALSE;
+END_CASE;
+IF SW_ARM AND xSwA AND NOT xSwAold AND NOT xSwRun THEN
+    xSwRun := TRUE;
+    SW_N := 0;
+    SW_DONE := FALSE;
+END_IF;
+IF xSwRun THEN
+    IF xSwB THEN
+        xSwRun := FALSE;
+        SW_DONE := TRUE;
+        SW_ARM := FALSE;
+    ELSE
+        SW_N := SW_N + 1;
+    END_IF;
+END_IF;
+xSwAold := xSwA;
 
 (* ---- trend: one sample of every room each H_PER seconds (real time), newest at the end ---- *)
 H_T := H_T + TS;
@@ -876,7 +947,9 @@ IF CR101_MODE = 1 THEN N_OCC := N_OCC + 1; END_IF;
 IF (CR101_MODE = 1) OR ((CR101_FRC > 0) AND (CR101_MODE = 2)) THEN N_REQ := N_REQ + 1; END_IF;
 IF CR101_ALM THEN N_ALM := N_ALM + 1; END_IF;
 IF (CR101_AST = 1) OR (CR101_AST = 3) THEN N_UNACK := N_UNACK + 1; END_IF;
-Q_TOT := Q_TOT + CR101_FLOW;
+IF NOT (FALSE OR CR101_FSB) THEN
+    Q_TOT := Q_TOT + CR101_FLOW;    (* an airflow whose source is bad is left out, never a number *)
+END_IF;
 QSP_TOT := QSP_TOT + CR101_VSP;
 IF CR101_DMP > DMP_MAX THEN DMP_MAX := CR101_DMP; END_IF;
 ANY_BOTH := ANY_BOTH OR CR101_BOTH;
@@ -889,7 +962,9 @@ IF CR102_MODE = 1 THEN N_OCC := N_OCC + 1; END_IF;
 IF (CR102_MODE = 1) OR ((CR102_FRC > 0) AND (CR102_MODE = 2)) THEN N_REQ := N_REQ + 1; END_IF;
 IF CR102_ALM THEN N_ALM := N_ALM + 1; END_IF;
 IF (CR102_AST = 1) OR (CR102_AST = 3) THEN N_UNACK := N_UNACK + 1; END_IF;
-Q_TOT := Q_TOT + CR102_FLOW;
+IF NOT (FALSE OR CR102_FSB) THEN
+    Q_TOT := Q_TOT + CR102_FLOW;    (* an airflow whose source is bad is left out, never a number *)
+END_IF;
 QSP_TOT := QSP_TOT + CR102_VSP;
 IF CR102_DMP > DMP_MAX THEN DMP_MAX := CR102_DMP; END_IF;
 ANY_BOTH := ANY_BOTH OR CR102_BOTH;
@@ -902,7 +977,9 @@ IF CR103_MODE = 1 THEN N_OCC := N_OCC + 1; END_IF;
 IF (CR103_MODE = 1) OR ((CR103_FRC > 0) AND (CR103_MODE = 2)) THEN N_REQ := N_REQ + 1; END_IF;
 IF CR103_ALM THEN N_ALM := N_ALM + 1; END_IF;
 IF (CR103_AST = 1) OR (CR103_AST = 3) THEN N_UNACK := N_UNACK + 1; END_IF;
-Q_TOT := Q_TOT + CR103_FLOW;
+IF NOT (FALSE OR CR103_FSB) THEN
+    Q_TOT := Q_TOT + CR103_FLOW;    (* an airflow whose source is bad is left out, never a number *)
+END_IF;
 QSP_TOT := QSP_TOT + CR103_VSP;
 IF CR103_DMP > DMP_MAX THEN DMP_MAX := CR103_DMP; END_IF;
 ANY_BOTH := ANY_BOTH OR CR103_BOTH;
@@ -915,7 +992,9 @@ IF CR104_MODE = 1 THEN N_OCC := N_OCC + 1; END_IF;
 IF (CR104_MODE = 1) OR ((CR104_FRC > 0) AND (CR104_MODE = 2)) THEN N_REQ := N_REQ + 1; END_IF;
 IF CR104_ALM THEN N_ALM := N_ALM + 1; END_IF;
 IF (CR104_AST = 1) OR (CR104_AST = 3) THEN N_UNACK := N_UNACK + 1; END_IF;
-Q_TOT := Q_TOT + CR104_FLOW;
+IF NOT (FALSE OR CR104_FSB) THEN
+    Q_TOT := Q_TOT + CR104_FLOW;    (* an airflow whose source is bad is left out, never a number *)
+END_IF;
 QSP_TOT := QSP_TOT + CR104_VSP;
 IF CR104_DMP > DMP_MAX THEN DMP_MAX := CR104_DMP; END_IF;
 ANY_BOTH := ANY_BOTH OR CR104_BOTH;
@@ -928,7 +1007,9 @@ IF CR105_MODE = 1 THEN N_OCC := N_OCC + 1; END_IF;
 IF (CR105_MODE = 1) OR ((CR105_FRC > 0) AND (CR105_MODE = 2)) THEN N_REQ := N_REQ + 1; END_IF;
 IF CR105_ALM THEN N_ALM := N_ALM + 1; END_IF;
 IF (CR105_AST = 1) OR (CR105_AST = 3) THEN N_UNACK := N_UNACK + 1; END_IF;
-Q_TOT := Q_TOT + CR105_FLOW;
+IF NOT (FALSE OR CR105_FSB) THEN
+    Q_TOT := Q_TOT + CR105_FLOW;    (* an airflow whose source is bad is left out, never a number *)
+END_IF;
 QSP_TOT := QSP_TOT + CR105_VSP;
 IF CR105_DMP > DMP_MAX THEN DMP_MAX := CR105_DMP; END_IF;
 ANY_BOTH := ANY_BOTH OR CR105_BOTH;
@@ -941,7 +1022,9 @@ IF CR106_MODE = 1 THEN N_OCC := N_OCC + 1; END_IF;
 IF (CR106_MODE = 1) OR ((CR106_FRC > 0) AND (CR106_MODE = 2)) THEN N_REQ := N_REQ + 1; END_IF;
 IF CR106_ALM THEN N_ALM := N_ALM + 1; END_IF;
 IF (CR106_AST = 1) OR (CR106_AST = 3) THEN N_UNACK := N_UNACK + 1; END_IF;
-Q_TOT := Q_TOT + CR106_FLOW;
+IF NOT (FALSE OR CR106_FSB) THEN
+    Q_TOT := Q_TOT + CR106_FLOW;    (* an airflow whose source is bad is left out, never a number *)
+END_IF;
 QSP_TOT := QSP_TOT + CR106_VSP;
 IF CR106_DMP > DMP_MAX THEN DMP_MAX := CR106_DMP; END_IF;
 ANY_BOTH := ANY_BOTH OR CR106_BOTH;
@@ -954,7 +1037,9 @@ IF CR107_MODE = 1 THEN N_OCC := N_OCC + 1; END_IF;
 IF (CR107_MODE = 1) OR ((CR107_FRC > 0) AND (CR107_MODE = 2)) THEN N_REQ := N_REQ + 1; END_IF;
 IF CR107_ALM THEN N_ALM := N_ALM + 1; END_IF;
 IF (CR107_AST = 1) OR (CR107_AST = 3) THEN N_UNACK := N_UNACK + 1; END_IF;
-Q_TOT := Q_TOT + CR107_FLOW;
+IF NOT (FALSE OR CR107_FSB) THEN
+    Q_TOT := Q_TOT + CR107_FLOW;    (* an airflow whose source is bad is left out, never a number *)
+END_IF;
 QSP_TOT := QSP_TOT + CR107_VSP;
 IF CR107_DMP > DMP_MAX THEN DMP_MAX := CR107_DMP; END_IF;
 ANY_BOTH := ANY_BOTH OR CR107_BOTH;
@@ -967,7 +1052,9 @@ IF CR108_MODE = 1 THEN N_OCC := N_OCC + 1; END_IF;
 IF (CR108_MODE = 1) OR ((CR108_FRC > 0) AND (CR108_MODE = 2)) THEN N_REQ := N_REQ + 1; END_IF;
 IF CR108_ALM THEN N_ALM := N_ALM + 1; END_IF;
 IF (CR108_AST = 1) OR (CR108_AST = 3) THEN N_UNACK := N_UNACK + 1; END_IF;
-Q_TOT := Q_TOT + CR108_FLOW;
+IF NOT (FALSE OR CR108_FSB) THEN
+    Q_TOT := Q_TOT + CR108_FLOW;    (* an airflow whose source is bad is left out, never a number *)
+END_IF;
 QSP_TOT := QSP_TOT + CR108_VSP;
 IF CR108_DMP > DMP_MAX THEN DMP_MAX := CR108_DMP; END_IF;
 ANY_BOTH := ANY_BOTH OR CR108_BOTH;
@@ -1041,7 +1128,7 @@ IF (FSQ <> 2) AND (FSQ <> 4) THEN
 END_IF;
 BLDG_OUT := FSQ >= 1;
 AFTER_H := (FSQ >= 1) AND NOT SCHED;
-VAV_INH := (FSQ < 3) OR NOT AHU_RUN OR (P_DUCT < P_MIN);
+VAV_INH := (FSQ < 3) OR NOT AHU_RUN OR P_BAD OR (P_DUCT < P_MIN);
 
 (* ---- duct pressure reset, trim and respond: one step every RST_T seconds. Most open damper of the rooms that
    count (no rogue zone) above RST_UP: + RST_UPS, below RST_DN: - RST_DNS, else hold; inside P_LO..P_HI.
@@ -1116,6 +1203,7 @@ CASE SELR OF
         P_TDEW := CR101_TDEW;
         P_ROG := CR101_ROG;
         P_A_CND := CR101_A_CND;
+        P_GRD := CR101_GRD;
         P_TBAD := CR101_TBAD;
         P_FLW := CR101_FLW;
         P_CBAD := CR101_CBAD;
@@ -1300,6 +1388,18 @@ CASE SELR OF
         ELSE
             P_HSB := CR101_HSB;
         END_IF;
+        IF xWr AND (P_FSB <> PO_FSB) THEN
+            CR101_FSB := P_FSB;
+            xTouch := TRUE;
+        ELSE
+            P_FSB := CR101_FSB;
+        END_IF;
+        IF xWr AND (P_DSB <> PO_DSB) THEN
+            CR101_DSB := P_DSB;
+            xTouch := TRUE;
+        ELSE
+            P_DSB := CR101_DSB;
+        END_IF;
     2:
         P_RT := CR102_RT;
         P_RH := CR102_RH;
@@ -1324,6 +1424,7 @@ CASE SELR OF
         P_TDEW := CR102_TDEW;
         P_ROG := CR102_ROG;
         P_A_CND := CR102_A_CND;
+        P_GRD := CR102_GRD;
         P_TBAD := CR102_TBAD;
         P_FLW := CR102_FLW;
         P_CBAD := CR102_CBAD;
@@ -1508,6 +1609,18 @@ CASE SELR OF
         ELSE
             P_HSB := CR102_HSB;
         END_IF;
+        IF xWr AND (P_FSB <> PO_FSB) THEN
+            CR102_FSB := P_FSB;
+            xTouch := TRUE;
+        ELSE
+            P_FSB := CR102_FSB;
+        END_IF;
+        IF xWr AND (P_DSB <> PO_DSB) THEN
+            CR102_DSB := P_DSB;
+            xTouch := TRUE;
+        ELSE
+            P_DSB := CR102_DSB;
+        END_IF;
     3:
         P_RT := CR103_RT;
         P_RH := CR103_RH;
@@ -1532,6 +1645,7 @@ CASE SELR OF
         P_TDEW := CR103_TDEW;
         P_ROG := CR103_ROG;
         P_A_CND := CR103_A_CND;
+        P_GRD := CR103_GRD;
         P_TBAD := CR103_TBAD;
         P_FLW := CR103_FLW;
         P_CBAD := CR103_CBAD;
@@ -1716,6 +1830,18 @@ CASE SELR OF
         ELSE
             P_HSB := CR103_HSB;
         END_IF;
+        IF xWr AND (P_FSB <> PO_FSB) THEN
+            CR103_FSB := P_FSB;
+            xTouch := TRUE;
+        ELSE
+            P_FSB := CR103_FSB;
+        END_IF;
+        IF xWr AND (P_DSB <> PO_DSB) THEN
+            CR103_DSB := P_DSB;
+            xTouch := TRUE;
+        ELSE
+            P_DSB := CR103_DSB;
+        END_IF;
     4:
         P_RT := CR104_RT;
         P_RH := CR104_RH;
@@ -1740,6 +1866,7 @@ CASE SELR OF
         P_TDEW := CR104_TDEW;
         P_ROG := CR104_ROG;
         P_A_CND := CR104_A_CND;
+        P_GRD := CR104_GRD;
         P_TBAD := CR104_TBAD;
         P_FLW := CR104_FLW;
         P_CBAD := CR104_CBAD;
@@ -1924,6 +2051,18 @@ CASE SELR OF
         ELSE
             P_HSB := CR104_HSB;
         END_IF;
+        IF xWr AND (P_FSB <> PO_FSB) THEN
+            CR104_FSB := P_FSB;
+            xTouch := TRUE;
+        ELSE
+            P_FSB := CR104_FSB;
+        END_IF;
+        IF xWr AND (P_DSB <> PO_DSB) THEN
+            CR104_DSB := P_DSB;
+            xTouch := TRUE;
+        ELSE
+            P_DSB := CR104_DSB;
+        END_IF;
     5:
         P_RT := CR105_RT;
         P_RH := CR105_RH;
@@ -1948,6 +2087,7 @@ CASE SELR OF
         P_TDEW := CR105_TDEW;
         P_ROG := CR105_ROG;
         P_A_CND := CR105_A_CND;
+        P_GRD := CR105_GRD;
         P_TBAD := CR105_TBAD;
         P_FLW := CR105_FLW;
         P_CBAD := CR105_CBAD;
@@ -2132,6 +2272,18 @@ CASE SELR OF
         ELSE
             P_HSB := CR105_HSB;
         END_IF;
+        IF xWr AND (P_FSB <> PO_FSB) THEN
+            CR105_FSB := P_FSB;
+            xTouch := TRUE;
+        ELSE
+            P_FSB := CR105_FSB;
+        END_IF;
+        IF xWr AND (P_DSB <> PO_DSB) THEN
+            CR105_DSB := P_DSB;
+            xTouch := TRUE;
+        ELSE
+            P_DSB := CR105_DSB;
+        END_IF;
     6:
         P_RT := CR106_RT;
         P_RH := CR106_RH;
@@ -2156,6 +2308,7 @@ CASE SELR OF
         P_TDEW := CR106_TDEW;
         P_ROG := CR106_ROG;
         P_A_CND := CR106_A_CND;
+        P_GRD := CR106_GRD;
         P_TBAD := CR106_TBAD;
         P_FLW := CR106_FLW;
         P_CBAD := CR106_CBAD;
@@ -2340,6 +2493,18 @@ CASE SELR OF
         ELSE
             P_HSB := CR106_HSB;
         END_IF;
+        IF xWr AND (P_FSB <> PO_FSB) THEN
+            CR106_FSB := P_FSB;
+            xTouch := TRUE;
+        ELSE
+            P_FSB := CR106_FSB;
+        END_IF;
+        IF xWr AND (P_DSB <> PO_DSB) THEN
+            CR106_DSB := P_DSB;
+            xTouch := TRUE;
+        ELSE
+            P_DSB := CR106_DSB;
+        END_IF;
     7:
         P_RT := CR107_RT;
         P_RH := CR107_RH;
@@ -2364,6 +2529,7 @@ CASE SELR OF
         P_TDEW := CR107_TDEW;
         P_ROG := CR107_ROG;
         P_A_CND := CR107_A_CND;
+        P_GRD := CR107_GRD;
         P_TBAD := CR107_TBAD;
         P_FLW := CR107_FLW;
         P_CBAD := CR107_CBAD;
@@ -2548,6 +2714,18 @@ CASE SELR OF
         ELSE
             P_HSB := CR107_HSB;
         END_IF;
+        IF xWr AND (P_FSB <> PO_FSB) THEN
+            CR107_FSB := P_FSB;
+            xTouch := TRUE;
+        ELSE
+            P_FSB := CR107_FSB;
+        END_IF;
+        IF xWr AND (P_DSB <> PO_DSB) THEN
+            CR107_DSB := P_DSB;
+            xTouch := TRUE;
+        ELSE
+            P_DSB := CR107_DSB;
+        END_IF;
     8:
         P_RT := CR108_RT;
         P_RH := CR108_RH;
@@ -2572,6 +2750,7 @@ CASE SELR OF
         P_TDEW := CR108_TDEW;
         P_ROG := CR108_ROG;
         P_A_CND := CR108_A_CND;
+        P_GRD := CR108_GRD;
         P_TBAD := CR108_TBAD;
         P_FLW := CR108_FLW;
         P_CBAD := CR108_CBAD;
@@ -2756,6 +2935,18 @@ CASE SELR OF
         ELSE
             P_HSB := CR108_HSB;
         END_IF;
+        IF xWr AND (P_FSB <> PO_FSB) THEN
+            CR108_FSB := P_FSB;
+            xTouch := TRUE;
+        ELSE
+            P_FSB := CR108_FSB;
+        END_IF;
+        IF xWr AND (P_DSB <> PO_DSB) THEN
+            CR108_DSB := P_DSB;
+            xTouch := TRUE;
+        ELSE
+            P_DSB := CR108_DSB;
+        END_IF;
 END_CASE;
 PO_CO2_SP := P_CO2_SP;
 PO_CO2_LIM := P_CO2_LIM;
@@ -2785,6 +2976,8 @@ PO_CO2STK := P_CO2STK;
 PO_TSB := P_TSB;
 PO_CSB := P_CSB;
 PO_HSB := P_HSB;
+PO_FSB := P_FSB;
+PO_DSB := P_DSB;
 (* the trend of the selected room: columns in % of the axis, 0 = nothing recorded yet *)
 P_YLO := P_H_UNOCC - 1.0;
 P_YHI := P_C_UNOCC + 1.0;

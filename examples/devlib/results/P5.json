@@ -1,0 +1,130 @@
+{
+ "test": "P5",
+ "what": "reverse action (Dir 0): e = Sp - Pv; a PV below the set value drives the output up, above drives it down",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Pv 40, Sp 50, reverse: Err +10, output above 50",
+   "ok": true,
+   "value": {
+    "TP1_Out": 51.333313,
+    "TP1_Err": 10.0,
+    "t": 1500.1
+   }
+  },
+  {
+   "check": "Pv 60: Err -10, output falling",
+   "ok": true,
+   "value": [
+    {
+     "TP1_Out": 11.149982,
+     "TP1_Err": -10.0,
+     "t": 1501.2
+    },
+    {
+     "TP1_Out": 9.816669,
+     "TP1_Err": -10.0,
+     "t": 1509.2
+    }
+   ]
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_Dir",
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1490.5,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1490.9,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 50.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1491.4,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1492.0,
+   "set": {
+    "TP1_Dir": false
+   }
+  },
+  {
+   "t": 1492.0,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1500.1,
+   "set": {
+    "TP1_Pv": 60.0
+   }
+  },
+  {
+   "t": 1509.2,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1509.2,
+   "set": {
+    "TP1_Dir": true
+   }
+  }
+ ],
+ "samples": [],
+ "restored": {
+  "TP1_Dir": true,
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2026-12-10 20:42:02",
+ "build": "DEVLIB_200915"
+}

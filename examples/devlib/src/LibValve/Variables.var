@@ -1,0 +1,73 @@
+VAR_INPUT
+    AutoCmd : BOOL;                 (* program's open request *)
+    ZSO : BOOL;                     (* open limit switch *)
+    ZSC : BOOL;                     (* closed limit switch *)
+    Ilk1 : BOOL := TRUE;            (* interlocks to the fail position, TRUE = healthy; no latch *)
+    Ilk2 : BOOL := TRUE;
+    Ilk3 : BOOL := TRUE;
+    Ilk4 : BOOL := TRUE;
+    ResetIn : BOOL;                 (* reset from the field or a program, rising edge *)
+    Sim : BOOL;                     (* the block simulates its limit switches (5 s travel) *)
+    FailPos : BOOL;                 (* FALSE: fail closed, TRUE: fail open (spring return) *)
+    TravTime : REAL := 15.0;        (* s: travel supervision, about 2 x stroke *)
+    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+END_VAR
+
+VAR_IN_OUT
+    OpMode : INT;                   (* operator: 1 Man, 2 Auto *)
+    OpOpen : BOOL;                  (* operator: open (pulse, the block clears it) *)
+    OpClose : BOOL;                 (* operator: close (pulse) *)
+    OpReset : BOOL;                 (* operator: reset (pulse) *)
+    OpAck : BOOL;                   (* operator: acknowledge (pulse) *)
+END_VAR
+
+VAR_OUTPUT
+    Out : BOOL;                  (* solenoid, energised = away from FailPos *)
+    Opened : BOOL;                  (* at the open end *)
+    Closed : BOOL;                  (* at the closed end *)
+    Fault : BOOL;                   (* latched *)
+    FaultCode : INT;                (* 1 not opened, 2 not closed, 3 both limits, 4 left end position *)
+    FirstOut : INT;                 (* first interlock that sent the valve to its fail position, 1..4 *)
+    Mode : INT;                     (* 1 Man, 2 Auto *)
+    OpenCmd : BOOL;                 (* the commanded position: TRUE = open (also in Sim) *)
+    Travel : BOOL;                  (* commanded end not (yet) reached *)
+    IlkAct : BOOL;                  (* an interlock holds the fail position now *)
+    ParLim : BOOL;                  (* a parameter was limited: TravTime below one cycle *)
+    Unack : BOOL;
+    Status : INT;                   (* bits: 0 open, 1 fault, 2 interlocked, 3 manual, 5 sim, 6 unack, 8 travelling (neither limit made), 10 parameter limited *)
+END_VAR
+
+VAR
+    zRst : BOOL;
+    zRstOld : BOOL;
+    zOpenCmd : BOOL;
+    zCloseCmd : BOOL;
+    zIlk : BOOL;
+    zO : BOOL;
+    zC : BOOL;
+    zSimCmd : BOOL;
+    zSimT : REAL;
+    zOpen : BOOL;
+    zReq : BOOL;
+    zManOpen : BOOL;
+    zModeOld : INT := -1;
+    zTravCmd : BOOL;
+    zTravT : REAL;
+    zReached : BOOL;
+    zAt : BOOL;
+    zLeftT : REAL;
+    zBothT : REAL;
+    zFo : INT;
+    zKeep : BOOL;
+    zFltOld : BOOL;
+    zInit : BOOL;
+    zTrav : REAL;
+END_VAR
+
+VAR RETAIN
+    (* kept over a stop / warm start: the latched fault and the first-out (retained copies of the outputs) *)
+    zrInit : BOOL;
+    zrFault : BOOL;
+    zrCode : INT;
+    zrFo : INT;
+END_VAR

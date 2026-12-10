@@ -12,6 +12,7 @@
 #                                then checks the program runs; a program left stopped gets one runtime restart (PXE_AUTOSTART=0: report only);
 #                                waits until the controller runs this project
 #   pxe.sh coldstart             start a program that is loaded but stopped (seen after the first write to the simulation)
+#   pxe.sh warmstart             stop the program and start it again (warm start: retained variables keep their values); needs the connection of a write
 #   pxe.sh state                 connection, project on the controller, LEDs text, memory and CPU load
 #   pxe.sh read <inst.VAR> ...   current values from the controller (REST), e.g. read M.TE1 M.TV1; no screen needed
 #   pxe.sh set <inst.VAR>=<v> ... write values over REST (variables with { EHMI }), e.g. set M.SQ_CMD=1
@@ -112,6 +113,8 @@ case "${1:-}" in
            [ "$i" = 3 ] && uia 'click AID_Write and start combined_ActionButton' >/dev/null; done
          echo "write: controller does not report $want"; state; exit 1 ;;
   coldstart) front; cockpit; uia 'click AID_Start combined_ActionButton' >/dev/null; sleep 8; state ;;   # program loaded but stopped
+  warmstart) front; cockpit; uia 'click AID_Stop' >/dev/null; sleep 6   # Stop, then the Start button's own action (warm start):
+             uia 'click AID_Start combined_ActionButton' >/dev/null; sleep 8; state ;;   # VAR RETAIN values stay, all others start from their initial values
   state) front; cockpit; state ;;
   read)  shift; paths=$(IFS=,; echo "$*")
          "$V" ps '& curl.exe -sk -m 8 "https://'"$PLC"'/_pxc_api/api/variables?pathPrefix=Arp.Plc.Eclr/&paths='"$paths"'"' | "$PY" -c '

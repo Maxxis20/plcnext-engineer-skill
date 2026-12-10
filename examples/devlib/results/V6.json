@@ -1,0 +1,265 @@
+{
+ "test": "V6",
+ "what": "fault 4: at rest closed, the closed limit is lost without a command: fault after 2 s; and TravTime 0 is limited",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "code 4",
+   "ok": true,
+   "value": 4
+  },
+  {
+   "check": "at 2 s (2.0 .. 2.4 over REST)",
+   "ok": true,
+   "value": 2.2
+  },
+  {
+   "check": "reset: fault gone, and acknowledged by the reset",
+   "ok": true,
+   "value": {
+    "TV1_Fault": false,
+    "TV1_Unack": false,
+    "t": 890.1
+   }
+  },
+  {
+   "check": "TravTime 0: ParLim, Status bit 10",
+   "ok": true,
+   "value": {
+    "TV1_ParLim": true,
+    "TV1_Status": 1024,
+    "t": 890.7
+   }
+  },
+  {
+   "check": "TravTime 15: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TV1_AutoCmd",
+    "TV1_Ilk1",
+    "TV1_Ilk2",
+    "TV1_OpMode",
+    "TV1_Sim",
+    "TV1_TravTime",
+    "TV1_ZSC",
+    "TV1_ZSO"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 885.8,
+   "set": {
+    "TV1_AutoCmd": false,
+    "TV1_ZSO": false,
+    "TV1_ZSC": true,
+    "TV1_Ilk1": true,
+    "TV1_Ilk2": true,
+    "TV1_Sim": false,
+    "TV1_OpMode": 2,
+    "TV1_TravTime": 15.0
+   }
+  },
+  {
+   "t": 885.8,
+   "set": {
+    "TV1_OpReset": true
+   }
+  },
+  {
+   "t": 887.4,
+   "set": {
+    "TV1_ZSC": false
+   }
+  },
+  {
+   "t": 889.5,
+   "set": {
+    "TV1_ZSC": true
+   }
+  },
+  {
+   "t": 889.6,
+   "set": {
+    "TV1_OpReset": true
+   }
+  },
+  {
+   "t": 890.1,
+   "set": {
+    "TV1_TravTime": 0.0
+   }
+  },
+  {
+   "t": 890.7,
+   "set": {
+    "TV1_TravTime": 15.0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 887.4
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 887.5
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 887.5
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 887.6
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 887.7
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 887.8
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 887.8
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 887.9
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 888.0
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 888.0
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 888.1
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 888.2
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 888.3
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 888.4
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 888.4
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 888.5
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 888.6
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 888.7
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 888.7
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 888.8
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 888.9
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 889.0
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 889.0
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 889.1
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 889.2
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 889.3
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 889.3
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 889.4
+  },
+  {
+   "TV1_Fault": true,
+   "TV1_FaultCode": 4,
+   "t": 889.5
+  }
+ ],
+ "restored": {
+  "TV1_AutoCmd": false,
+  "TV1_ZSO": false,
+  "TV1_ZSC": true,
+  "TV1_Ilk1": true,
+  "TV1_Ilk2": true,
+  "TV1_Sim": false,
+  "TV1_OpMode": 2,
+  "TV1_TravTime": 15.0
+ },
+ "when": "2026-12-10 20:31:44",
+ "build": "DEVLIB_200915"
+}

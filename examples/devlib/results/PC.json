@@ -1,0 +1,156 @@
+{
+ "test": "PC",
+ "what": "cascade: Sp follows SpExt (ramped); leaving Cas copies Sp to OpSp",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Sp follows SpExt",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "Auto -> Cas and the ramp: output moves, without a jump (largest step 0.47 % between samples, 59.8 -> 16.6 %)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "Cas -> Auto: output without a jump",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "leaving Cas: OpSp = Sp",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1691.8,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1692.2,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 50.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 60.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1692.7,
+   "set": {
+    "TP1_SpRate": 60.0
+   }
+  },
+  {
+   "t": 1693.3,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1695.3,
+   "set": {
+    "TP1_OpMode": 3,
+    "TP1_SpExt": 70.0
+   }
+  },
+  {
+   "t": 1715.4,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1716.4,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TP1_Out": 16.616722,
+   "t": 1715.4
+  },
+  {
+   "TP1_Out": 16.583389,
+   "t": 1715.5
+  },
+  {
+   "TP1_Out": 16.516724,
+   "t": 1715.7
+  },
+  {
+   "TP1_Out": 16.483391,
+   "t": 1715.8
+  },
+  {
+   "TP1_Out": 16.450058,
+   "t": 1715.9
+  },
+  {
+   "TP1_Out": 16.383392,
+   "t": 1716.1
+  },
+  {
+   "TP1_Out": 16.35006,
+   "t": 1716.2
+  },
+  {
+   "TP1_Out": 16.316727,
+   "t": 1716.3
+  },
+  {
+   "TP1_OpSp": 70.0,
+   "TP1_Sp": 70.0,
+   "t": 1716.4
+  }
+ ],
+ "restored": {
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2026-12-10 20:45:29",
+ "build": "DEVLIB_200915"
+}

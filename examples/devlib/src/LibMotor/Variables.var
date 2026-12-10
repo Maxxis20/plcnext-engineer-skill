@@ -1,0 +1,122 @@
+VAR_INPUT
+    AutoCmd : BOOL;                 (* program's run request *)
+    RunFb : BOOL;                   (* running feedback (contactor auxiliary or current relay) *)
+    OvlOk : BOOL;                   (* overload relay OK, NC contact: FALSE = tripped; no healthy default: not wired = fault 4 *)
+    LocRem : BOOL := TRUE;          (* TRUE = remote, FALSE = local at the motor *)
+    LocStart : BOOL;                (* local start button *)
+    LocStop : BOOL := TRUE;         (* local stop button, NC: FALSE = pressed *)
+    ResetIn : BOOL;                 (* reset from the field or a program, rising edge *)
+    SafIlk1 : BOOL := TRUE;         (* safety interlocks, TRUE = healthy; latch Tripped *)
+    SafIlk2 : BOOL := TRUE;
+    SafIlk3 : BOOL := TRUE;
+    SafIlk4 : BOOL := TRUE;
+    PrcIlk1 : BOOL := TRUE;         (* process interlocks, TRUE = healthy; stop in Man / Auto, no latch *)
+    PrcIlk2 : BOOL := TRUE;
+    PrcIlk3 : BOOL := TRUE;
+    PrcIlk4 : BOOL := TRUE;
+    Perm1 : BOOL := TRUE;           (* start permissives, TRUE = given; block a start in Man / Auto only *)
+    Perm2 : BOOL := TRUE;
+    Perm3 : BOOL := TRUE;
+    Perm4 : BOOL := TRUE;
+    Sim : BOOL;                     (* the block simulates its own field side *)
+    FbTime : REAL := 5.0;           (* s: feedback after a start and gone after a stop (DOL run-up under 3 s) *)
+    FbLoss : REAL := 1.0;           (* s: feedback lost while running *)
+    MaxStarts : INT := 6;           (* starts per sliding window (rule of thumb, motor heating); 0 = no limit, at most 32 *)
+    StartWin : REAL := 3600.0;      (* s: the sliding window *)
+    MaintHrs : REAL := 4000.0;      (* h: service interval by run hours *)
+    MaintStarts : DINT := 10000;    (* service interval by starts *)
+    SetHrs : REAL;                  (* counter values loaded by CntSet: total run hours *)
+    SetHrsSvc : REAL;               (* run hours since service *)
+    SetStarts : DINT;               (* total starts *)
+    SetStartSvc : DINT;             (* starts since service *)
+    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+END_VAR
+
+VAR_IN_OUT
+    OpMode : INT;                   (* operator: 0 Off, 1 Man, 2 Auto *)
+    OpStart : BOOL;                 (* operator: manual start (pulse, the block clears it) *)
+    OpStop : BOOL;                  (* operator: manual stop (pulse) *)
+    OpSvcDone : BOOL;               (* operator: service done, clears the since-service counters (pulse) *)
+    OpReset : BOOL;                 (* operator: reset (pulse) *)
+    OpAck : BOOL;                   (* operator: acknowledge (pulse) *)
+    CntSet : BOOL;                  (* load the four counters from Set* (pulse): restore after a download *)
+END_VAR
+
+VAR_OUTPUT
+    Out : BOOL;                  (* contactor *)
+    Running : BOOL;                 (* = RunFb (in Sim: the simulated feedback) *)
+    RunCmd : BOOL;                  (* the block's run command, also in Sim (Out is held 0 then) *)
+    Fault : BOOL;                   (* latched *)
+    FaultCode : INT;                (* 1 no feedback after start, 2 feedback after stop, 3 lost, 4 overload *)
+    Tripped : BOOL;                 (* safety trip, latched *)
+    FirstOut : INT;                 (* first cause that stopped the motor: 1..4 SafIlk, 5..8 PrcIlk *)
+    StartInh : BOOL;                (* start limit reached *)
+    StartWait : REAL;               (* s until the next start is allowed *)
+    ParLim : BOOL;                  (* a parameter is beyond what the block can do and was limited: MaxStarts above 32 or below 0, FbTime or FbLoss below one cycle *)
+    Mode : INT;                     (* 0 Off, 1 Man, 2 Auto, 3 Local *)
+    IlkAct : BOOL;                  (* an interlock holds the motor off now *)
+    RunHrs : REAL;                  (* total run hours (feedback), never reset *)
+    RunHrsSvc : REAL;               (* run hours since service *)
+    Starts : DINT;                  (* total starts (rising feedback), never reset *)
+    StartsSvc : DINT;               (* starts since service *)
+    MaintDue : BOOL;                (* either since-service counter reached its interval *)
+    Unack : BOOL;                   (* an alarm of this block is not acknowledged *)
+    Status : INT;                   (* bits: 0 on, 1 fault, 2 interlocked, 3 manual, 4 local, 5 sim, 6 unack, 7 maintenance, 8 start inhibit, 10 parameter limited *)
+END_VAR
+
+VAR
+    zRst : BOOL;
+    zRstOld : BOOL;
+    zStartCmd : BOOL;
+    zStopCmd : BOOL;
+    zSaf : BOOL;
+    zPrc : BOOL;
+    zPerm : BOOL;
+    zFb : BOOL;
+    zFbOld : BOOL;
+    zOvl : BOOL;
+    zSimCmd : BOOL;
+    zSimT : REAL;
+    zSimFb : BOOL;
+    zMode : INT;
+    zModeOld : INT := -1;
+    zManRun : BOOL;
+    zLocRun : BOOL;
+    zWant : BOOL;
+    zCmd : BOOL;
+    zSeen : BOOL;
+    zFbT : REAL;
+    zLossT : REAL;
+    zOffT : REAL;
+    zTripNew : BOOL;
+    zKeep : BOOL;
+    zFo : INT;
+    iA : INT;
+    zMax : INT;
+    zFbTm : REAL;
+    zFbLs : REAL;
+    zLocStOld : BOOL;
+    zAInit : BOOL;
+    zFirst : BOOL;                  (* FALSE in the first cycle after a start of the program *)
+    zNth : REAL;
+    zFrac : REAL;
+    zAlm : BOOL;
+    zAlmOld : BOOL;
+    zMntOld : BOOL;
+END_VAR
+
+VAR RETAIN
+    (* kept over a stop / warm start of the program: latches, start history, counters. Outputs cannot be declared
+       retained here, so the latched outputs have retained copies that the first cycle puts back *)
+    zrInit : BOOL;                  (* the retained values have been set once *)
+    zrTrip : BOOL;
+    zrFault : BOOL;
+    zrCode : INT;
+    zrFo : INT;
+    zrStarts : DINT;
+    zrStartsSvc : DINT;
+    zA : ARRAY[1..32] OF REAL;      (* ages of the last starts, newest first, s (1000000 = none); the time the
+                                       program stood still is not counted: the limit errs to the safe side *)
+    zSec : DINT;                    (* run seconds, total *)
+    zSecSvc : DINT;                 (* run seconds since service *)
+END_VAR

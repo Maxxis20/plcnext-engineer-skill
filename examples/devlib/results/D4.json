@@ -1,0 +1,156 @@
+{
+ "test": "D4",
+ "what": "LT01 wire break: P01 off, LIC01 0 %",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "P01 off",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "LIC01 0 %",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "LIC01_OpMode",
+    "LIC01_OpOut",
+    "LIC01_OpSp",
+    "P01_OpMode",
+    "RUN",
+    "SupplyOk",
+    "T01_HkFbBlk",
+    "T01_HkFbStk",
+    "T01_HkLshh",
+    "T01_HkOvl",
+    "T01_HkWire",
+    "T01_HkXvStk",
+    "XV01_OpMode"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 2845.1,
+   "set": {
+    "RUN": false,
+    "SupplyOk": true,
+    "T01_HkWire": false,
+    "T01_HkLshh": false,
+    "T01_HkOvl": false,
+    "T01_HkFbBlk": false,
+    "T01_HkFbStk": false,
+    "T01_HkXvStk": false,
+    "T01_Lvl": 1.0
+   }
+  },
+  {
+   "t": 2845.2,
+   "set": {
+    "P01_OpMode": 2,
+    "XV01_OpMode": 2,
+    "LIC01_OpMode": 2,
+    "LIC01_OpSp": 50.0,
+    "P01_OpReset": true,
+    "XV01_OpReset": true,
+    "LT01_OpReset": true
+   }
+  },
+  {
+   "t": 2846.2,
+   "set": {
+    "RUN": true
+   }
+  },
+  {
+   "t": 2876.3,
+   "set": {
+    "T01_HkWire": true
+   }
+  },
+  {
+   "t": 2878.0,
+   "set": {
+    "T01_HkWire": false
+   }
+  }
+ ],
+ "samples": [
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.309858,
+   "t": 2876.3
+  },
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.325819,
+   "t": 2876.4
+  },
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.34178,
+   "t": 2876.5
+  },
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.35774,
+   "t": 2876.6
+  },
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.35774,
+   "t": 2876.6
+  },
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.373703,
+   "t": 2876.7
+  },
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.389664,
+   "t": 2876.8
+  },
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.389664,
+   "t": 2876.8
+  },
+  {
+   "LT01_Bad": true,
+   "P01_RunCmd": false,
+   "LIC01_Out": 0.0,
+   "t": 2876.9
+  }
+ ],
+ "restored": {
+  "RUN": false,
+  "SupplyOk": true,
+  "P01_OpMode": 2,
+  "XV01_OpMode": 2,
+  "LIC01_OpMode": 2,
+  "LIC01_OpOut": 0.0,
+  "LIC01_OpSp": 50.0,
+  "T01_HkWire": false,
+  "T01_HkLshh": false,
+  "T01_HkOvl": false,
+  "T01_HkFbBlk": false,
+  "T01_HkFbStk": false,
+  "T01_HkXvStk": false
+ },
+ "when": "2026-12-10 21:04:50",
+ "build": "DEVLIB_200915"
+}

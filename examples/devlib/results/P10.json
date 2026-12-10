@@ -1,0 +1,107 @@
+{
+ "test": "P10",
+ "what": "Ti 0: no integral action: a PV step of 5 % moves the output by Kp x 5 = 10 % and it stays there",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "step +5 % PV: output +10 %",
+   "ok": true,
+   "value": 10.0
+  },
+  {
+   "check": "and no drift in 10 s (no I)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1659.9,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1660.2,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 50.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 0.0
+   }
+  },
+  {
+   "t": 1660.7,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1661.3,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1663.4,
+   "set": {
+    "TP1_Pv": 55.0
+   }
+  },
+  {
+   "t": 1674.4,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  }
+ ],
+ "samples": [
+  {
+   "a": 40.0,
+   "b": 50.0,
+   "c": 50.0
+  }
+ ],
+ "restored": {
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2026-12-10 20:44:47",
+ "build": "DEVLIB_200915"
+}

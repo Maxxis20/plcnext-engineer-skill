@@ -521,7 +521,8 @@ library, no licence. It only publishes (no subscribe), QoS 0, one broker.
   `ELSE` branch, `RTC.YEAR / MONTH / DAY` (UINT, USINT) beside `HOURS / MINUTES`, a function block with about 50
   inputs called with named arguments, 600 lines of generated ST in one program, initial values on `VAR_INPUT`.
 - **Not taken**: `{ Retain }` in a declaration ("The pragma with the name 'RETAIN' cannot be found"). The form
-  the tool wants is not known; operator values that must survive a Write and Start are saved and written back
+  that works is a section `VAR RETAIN` (found later, see "A device library"); it holds over a warm start, a
+  Write and Start was not tried with it. Operator values that must survive a Write and Start are saved and written back
   over REST (`examples/confroom/sets.py`). A lone `;` as an empty statement was avoided, not tried.
 - A program has no local time: `RTC` is UTC. Local time, weekday and summer time were computed in ST
   (`examples/confroom/gen.py`, section clock), with a test clock input to prove month ends and the change days.
@@ -558,3 +559,48 @@ library, no licence. It only publishes (no subscribe), QoS 0, one broker.
 - **Engineer was found closed after some hours** without a message: `pxe.sh check` before `open` in a long session.
 - `pxe.sh open` of another project while test scripts talk REST to the controller disturbs nothing: a compile
   check of a second project needs no free controller.
+
+## A device library: retain, arrays in a block, timers, start order (2026-12-10, virtual controller, firmware 2026.6.1)
+
+- **Retained variables: `VAR RETAIN ... END_VAR`** as its own section in `Variables.var` (**proven**): in a
+  program, also with `{ EHMI }` and an initial value, and inside a function block. Test: values set, Stop and warm
+  start from the cockpit (`pxe.sh warmstart`): the retained ones kept their value, a plain variable beside them was
+  back at its initial value. A block's `VAR_OUTPUT` cannot sit in that section: keep a retained copy and put it
+  back in the first cycle (a flag that is NOT retained tells the first cycle). Not tried: a power cycle, a restart
+  of the runtime, what a Write and Start does to retained values.
+- The cockpit's Start button is a warm start (`Online.WarmStart`); `pxe.sh coldstart` presses the same button,
+  its name is from its first use. `AID_Stop` stops the program; REST still answers while it is stopped.
+- **`Out` is a legal pin name** (**proven**: `VAR_OUTPUT Out : REAL;`, 0 errors, 0 warnings, read as `fb.Out`).
+  The earlier advice to avoid it was never seen to fail.
+- **Arrays inside a function block** (**proven**): `ARRAY[1..20] OF REAL` in `VAR` and in `VAR RETAIN`, indexed by
+  an `INT` input (`zA[MaxStarts]`), `FOR` loops over it. No initial value was given to the array (set in the first
+  cycle); `FOR ... BY -1` was avoided, not tried.
+- **A counted on-delay is one cycle early when it counts first and compares after** (`t := t + TS; IF t >= D`): the
+  first cycle of the condition already counts. Compare against `D + TS`, or compare before counting. A test over
+  REST cannot see one cycle: put a stopwatch in the program (cycles from the cycle the condition appears to the
+  cycle the output appears, armed by the test) and assert `delay .. delay + 2 cycles`.
+- **Call the plant model before the devices it feeds.** Called after them, its healthy signals (overload relay,
+  level switch) are FALSE in the first cycle and every latching block trips at each start. Tests that reset before
+  they begin never see it: look at the page right after a download.
+- **One DataLogger session per chart.** A chart draws every pen of its session; several devices in one session and
+  "the others in white" paints white curves over the one shown (a set value line at the same number vanished).
+  `program.json` `datalogger` takes a list of sessions.
+- **`pxe.sh write` can give up before a slow (virtual) controller reports the new project**: exit 1 with the
+  state printed, the download itself went through, the name appeared 36 s later (3 of 3 with a 380 kB project).
+  Poll `pxe.sh state` for the project name before calling it failed.
+- **SSH to the virtual controller did not answer** from the Engineer machine (port 22 timed out), so
+  `pxe.sh write`'s "is the program running" check and a runtime restart over SSH are not available there.
+- `pxe.sh hmi` reloads the start page: after a tap that switches pages or tabs take the picture with `pxe.sh shot`.
+- `pxe.sh build` of another project overwrites `~/.plcnext-engineer/page-size`, which `tap` scales by: write the
+  size of the page on the controller back before tapping.
+- **Operator commands into a function block: `VAR_IN_OUT`** (**proven**, BOOL, INT, REAL): the block clears its
+  own pulses (`OpStart := FALSE`) and writes back what must follow (`OpOut := Out` outside Man for a bumpless
+  switch). The caller connects program variables; if they must survive a restart the caller declares them in
+  `VAR RETAIN`. Buttons and resets act on their rising edge inside the block: a held start never starts again.
+- **A limited parameter is shown, never silently corrected**: an output (`ParLim`) and a status bit when a block
+  had to limit a parameter (a history size, limits out of order, a time below one cycle).
+- **A value that comes from another program or from outside is never taken as a plain number**: give the link a
+  beat (the sender counts a variable up every cycle; no change for a time = bad) and each value a range; "bad"
+  must act: no alarm release, no reset, "no value" on the page instead of the last number (`examples/confroom`:
+  `HB_IN`, `AHU_BAD`, the external values' `<NAME>_N` beat).
+- A variable named `SEL` (a standard function) gives a warning; `SELR`, `FSEL` do not.

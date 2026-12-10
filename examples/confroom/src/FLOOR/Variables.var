@@ -60,6 +60,25 @@ VAR
     T_SUP_IN : REAL { InputPort };
     P_DUCT_IN : REAL { InputPort };
     AHU_RUN_IN : BOOL { InputPort };
+    HB_IN : INT { InputPort };  (* AHU01's program counts this up every cycle: the link is alive while it moves *)
+    LINK_D : REAL := 2.0 { EHMI };  (* no beat for this long: the values from AHU01 are bad, s *)
+    AHU_BAD : BOOL { EHMI };  (* the link from AHU01 is dead *)
+    TSUP_BAD : BOOL { EHMI };
+    P_BAD : BOOL { EHMI };
+    HB_HOLD : BOOL { EHMI };  (* test input: the floor sees no beat (as with AHU01's program stopped) *)
+    iHbOld : INT;
+    tHb : REAL;
+    (* --- test stopwatch: cycles from a condition's own edge to its delayed effect, room CR103 (SW_SEL: 1 sensor fault
+       debounce, 2 sensor alarm, 3 airflow alarm, 4 rogue zone, 5 temperature alarm) --- *)
+    SW_SEL : INT { EHMI };
+    SW_ARM : BOOL { EHMI };
+    SW_N : DINT { EHMI };
+    SW_DONE : BOOL { EHMI };
+    xSwA : BOOL;
+    xSwB : BOOL;
+    xSwAold : BOOL;
+    xSwRun : BOOL;
+    rSwB : REAL;
     BLDG_OUT : BOOL { OutputPort };
     P_SP_OUT : REAL { OutputPort };
     RST_EN_OUT : BOOL { OutputPort };
@@ -193,6 +212,7 @@ VAR
     P_TDEW : REAL { EHMI };
     P_ROG : BOOL { EHMI };
     P_A_CND : BOOL { EHMI };
+    P_GRD : BOOL { EHMI };
     P_TBAD : BOOL { EHMI };
     P_FLW : BOOL { EHMI };
     P_CBAD : BOOL { EHMI };
@@ -262,6 +282,10 @@ VAR
     PO_CSB : BOOL;
     P_HSB : BOOL { EHMI };
     PO_HSB : BOOL;
+    P_FSB : BOOL { EHMI };
+    PO_FSB : BOOL;
+    P_DSB : BOOL { EHMI };
+    PO_DSB : BOOL;
     (* --- CR101 Fjord: 20 seats, 60 m2 --- *)
     fbR_CR101 : FB_ROOM;
     fbS_CR101 : FB_ROOM_SIM;
@@ -289,6 +313,7 @@ VAR
     CR101_TDEW : REAL { EHMI };
     CR101_ROG : BOOL { EHMI };
     CR101_A_CND : BOOL { EHMI };
+    CR101_GRD : BOOL { EHMI };
     CR101_TBAD : BOOL { EHMI };
     CR101_FLW : BOOL { EHMI };
     CR101_CBAD : BOOL { EHMI };
@@ -330,6 +355,8 @@ VAR
     CR101_TSB : BOOL := FALSE { EHMI };
     CR101_CSB : BOOL := FALSE { EHMI };
     CR101_HSB : BOOL := FALSE { EHMI };
+    CR101_FSB : BOOL := FALSE { EHMI };
+    CR101_DSB : BOOL := FALSE { EHMI };
     TR_CR101 : REAL;  (* last good room temperature, for the trend *)
     H_CR101 : ARRAY[0..119] OF REAL;  (* trend: the last 120 samples, newest last *)
     (* --- CR102 Lake: 16 seats, 45 m2 --- *)
@@ -359,6 +386,7 @@ VAR
     CR102_TDEW : REAL { EHMI };
     CR102_ROG : BOOL { EHMI };
     CR102_A_CND : BOOL { EHMI };
+    CR102_GRD : BOOL { EHMI };
     CR102_TBAD : BOOL { EHMI };
     CR102_FLW : BOOL { EHMI };
     CR102_CBAD : BOOL { EHMI };
@@ -400,6 +428,8 @@ VAR
     CR102_TSB : BOOL := FALSE { EHMI };
     CR102_CSB : BOOL := FALSE { EHMI };
     CR102_HSB : BOOL := FALSE { EHMI };
+    CR102_FSB : BOOL := FALSE { EHMI };
+    CR102_DSB : BOOL := FALSE { EHMI };
     TR_CR102 : REAL;  (* last good room temperature, for the trend *)
     H_CR102 : ARRAY[0..119] OF REAL;  (* trend: the last 120 samples, newest last *)
     (* --- CR103 Pine: 8 seats, 24 m2 --- *)
@@ -429,6 +459,7 @@ VAR
     CR103_TDEW : REAL { EHMI };
     CR103_ROG : BOOL { EHMI };
     CR103_A_CND : BOOL { EHMI };
+    CR103_GRD : BOOL { EHMI };
     CR103_TBAD : BOOL { EHMI };
     CR103_FLW : BOOL { EHMI };
     CR103_CBAD : BOOL { EHMI };
@@ -470,6 +501,8 @@ VAR
     CR103_TSB : BOOL := FALSE { EHMI };
     CR103_CSB : BOOL := FALSE { EHMI };
     CR103_HSB : BOOL := FALSE { EHMI };
+    CR103_FSB : BOOL := FALSE { EHMI };
+    CR103_DSB : BOOL := FALSE { EHMI };
     TR_CR103 : REAL;  (* last good room temperature, for the trend *)
     H_CR103 : ARRAY[0..119] OF REAL;  (* trend: the last 120 samples, newest last *)
     (* --- CR104 Birch: 8 seats, 24 m2 --- *)
@@ -499,6 +532,7 @@ VAR
     CR104_TDEW : REAL { EHMI };
     CR104_ROG : BOOL { EHMI };
     CR104_A_CND : BOOL { EHMI };
+    CR104_GRD : BOOL { EHMI };
     CR104_TBAD : BOOL { EHMI };
     CR104_FLW : BOOL { EHMI };
     CR104_CBAD : BOOL { EHMI };
@@ -540,6 +574,8 @@ VAR
     CR104_TSB : BOOL := FALSE { EHMI };
     CR104_CSB : BOOL := FALSE { EHMI };
     CR104_HSB : BOOL := FALSE { EHMI };
+    CR104_FSB : BOOL := FALSE { EHMI };
+    CR104_DSB : BOOL := FALSE { EHMI };
     TR_CR104 : REAL;  (* last good room temperature, for the trend *)
     H_CR104 : ARRAY[0..119] OF REAL;  (* trend: the last 120 samples, newest last *)
     (* --- CR105 Moss: 4 seats, 12 m2 --- *)
@@ -569,6 +605,7 @@ VAR
     CR105_TDEW : REAL { EHMI };
     CR105_ROG : BOOL { EHMI };
     CR105_A_CND : BOOL { EHMI };
+    CR105_GRD : BOOL { EHMI };
     CR105_TBAD : BOOL { EHMI };
     CR105_FLW : BOOL { EHMI };
     CR105_CBAD : BOOL { EHMI };
@@ -610,6 +647,8 @@ VAR
     CR105_TSB : BOOL := FALSE { EHMI };
     CR105_CSB : BOOL := FALSE { EHMI };
     CR105_HSB : BOOL := FALSE { EHMI };
+    CR105_FSB : BOOL := FALSE { EHMI };
+    CR105_DSB : BOOL := FALSE { EHMI };
     TR_CR105 : REAL;  (* last good room temperature, for the trend *)
     H_CR105 : ARRAY[0..119] OF REAL;  (* trend: the last 120 samples, newest last *)
     (* --- CR106 Stone: 4 seats, 12 m2 --- *)
@@ -639,6 +678,7 @@ VAR
     CR106_TDEW : REAL { EHMI };
     CR106_ROG : BOOL { EHMI };
     CR106_A_CND : BOOL { EHMI };
+    CR106_GRD : BOOL { EHMI };
     CR106_TBAD : BOOL { EHMI };
     CR106_FLW : BOOL { EHMI };
     CR106_CBAD : BOOL { EHMI };
@@ -680,6 +720,8 @@ VAR
     CR106_TSB : BOOL := FALSE { EHMI };
     CR106_CSB : BOOL := FALSE { EHMI };
     CR106_HSB : BOOL := FALSE { EHMI };
+    CR106_FSB : BOOL := FALSE { EHMI };
+    CR106_DSB : BOOL := FALSE { EHMI };
     TR_CR106 : REAL;  (* last good room temperature, for the trend *)
     H_CR106 : ARRAY[0..119] OF REAL;  (* trend: the last 120 samples, newest last *)
     (* --- CR107 Aurora: 10 seats, 30 m2 --- *)
@@ -709,6 +751,7 @@ VAR
     CR107_TDEW : REAL { EHMI };
     CR107_ROG : BOOL { EHMI };
     CR107_A_CND : BOOL { EHMI };
+    CR107_GRD : BOOL { EHMI };
     CR107_TBAD : BOOL { EHMI };
     CR107_FLW : BOOL { EHMI };
     CR107_CBAD : BOOL { EHMI };
@@ -750,6 +793,8 @@ VAR
     CR107_TSB : BOOL := FALSE { EHMI };
     CR107_CSB : BOOL := FALSE { EHMI };
     CR107_HSB : BOOL := FALSE { EHMI };
+    CR107_FSB : BOOL := FALSE { EHMI };
+    CR107_DSB : BOOL := FALSE { EHMI };
     TR_CR107 : REAL;  (* last good room temperature, for the trend *)
     H_CR107 : ARRAY[0..119] OF REAL;  (* trend: the last 120 samples, newest last *)
     (* --- CR108 Reef: 6 seats, 16 m2 --- *)
@@ -779,6 +824,7 @@ VAR
     CR108_TDEW : REAL { EHMI };
     CR108_ROG : BOOL { EHMI };
     CR108_A_CND : BOOL { EHMI };
+    CR108_GRD : BOOL { EHMI };
     CR108_TBAD : BOOL { EHMI };
     CR108_FLW : BOOL { EHMI };
     CR108_CBAD : BOOL { EHMI };
@@ -820,6 +866,8 @@ VAR
     CR108_TSB : BOOL := FALSE { EHMI };
     CR108_CSB : BOOL := FALSE { EHMI };
     CR108_HSB : BOOL := FALSE { EHMI };
+    CR108_FSB : BOOL := FALSE { EHMI };
+    CR108_DSB : BOOL := FALSE { EHMI };
     TR_CR108 : REAL;  (* last good room temperature, for the trend *)
     H_CR108 : ARRAY[0..119] OF REAL;  (* trend: the last 120 samples, newest last *)
     (* --- page: the pop-up's trend, drawn as 120 columns (the chart object has a 12 hour axis and a fixed layout) --- *)

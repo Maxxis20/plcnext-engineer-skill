@@ -1,0 +1,672 @@
+{
+ "test": "P8",
+ "what": "BadAct 0: a bad PV in Auto holds the output (not SafeOut), marked forced; back without a step",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "output held at 40.0, Forced",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "good again: on from the held output, step < 0.5",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_BadAct",
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_SafeOut",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1642.1,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1642.5,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 50.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1643.0,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1643.5,
+   "set": {
+    "TP1_BadAct": 0,
+    "TP1_SafeOut": 0.0,
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1645.6,
+   "set": {
+    "TP1_PvBad": true,
+    "TP1_Pv": 90.0
+   }
+  },
+  {
+   "t": 1650.7,
+   "set": {
+    "TP1_Pv": 50.0
+   }
+  },
+  {
+   "t": 1650.7,
+   "set": {
+    "TP1_PvBad": false
+   }
+  },
+  {
+   "t": 1653.8,
+   "set": {
+    "TP1_OpMode": 1,
+    "TP1_BadAct": 1
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1645.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1645.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1645.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1645.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1646.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1647.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1647.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1647.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1647.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1647.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1647.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1647.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1647.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1647.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1647.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1647.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1647.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1647.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1648.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1649.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1650.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1650.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1650.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1650.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1650.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1650.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1650.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1650.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1650.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1650.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1650.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1650.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1650.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1651.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1651.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1651.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1651.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1651.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1651.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1651.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1651.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1651.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1651.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1651.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1651.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1651.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1652.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1653.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1653.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1653.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1653.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1653.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1653.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1653.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1653.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1653.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1653.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1653.8
+  }
+ ],
+ "restored": {
+  "TP1_BadAct": 1,
+  "TP1_SafeOut": 0.0,
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2026-12-10 20:44:26",
+ "build": "DEVLIB_200915"
+}

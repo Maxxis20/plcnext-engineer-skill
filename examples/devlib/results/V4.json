@@ -1,0 +1,138 @@
+{
+ "test": "V4",
+ "what": "FailPos 1 (fail open): closed = energised; an interlock de-energises: the valve goes open",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "commanded closed: solenoid energised, at the closed end",
+   "ok": true,
+   "value": {
+    "TV1_Out": true,
+    "TV1_OpenCmd": false,
+    "TV1_Closed": true,
+    "t": 876.7
+   }
+  },
+  {
+   "check": "interlock: de-energised, commanded open, IlkAct",
+   "ok": true,
+   "value": {
+    "TV1_Out": false,
+    "TV1_OpenCmd": true,
+    "TV1_IlkAct": true,
+    "t": 876.8
+   }
+  },
+  {
+   "check": "interlock healed: back to closed (energised), no fault",
+   "ok": true,
+   "value": {
+    "TV1_Fault": false,
+    "TV1_Out": true,
+    "t": 878.9
+   }
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TV1_AutoCmd",
+    "TV1_FailPos",
+    "TV1_Ilk1",
+    "TV1_Ilk2",
+    "TV1_OpMode",
+    "TV1_Sim",
+    "TV1_TravTime",
+    "TV1_ZSC",
+    "TV1_ZSO"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 875.1,
+   "set": {
+    "TV1_AutoCmd": false,
+    "TV1_ZSO": false,
+    "TV1_ZSC": true,
+    "TV1_Ilk1": true,
+    "TV1_Ilk2": true,
+    "TV1_Sim": false,
+    "TV1_OpMode": 2,
+    "TV1_TravTime": 15.0
+   }
+  },
+  {
+   "t": 875.1,
+   "set": {
+    "TV1_OpReset": true
+   }
+  },
+  {
+   "t": 875.6,
+   "set": {
+    "TV1_FailPos": true
+   }
+  },
+  {
+   "t": 876.7,
+   "set": {
+    "TV1_Ilk1": false
+   }
+  },
+  {
+   "t": 876.8,
+   "set": {
+    "TV1_ZSC": false,
+    "TV1_ZSO": true
+   }
+  },
+  {
+   "t": 876.8,
+   "set": {
+    "TV1_Ilk1": true
+   }
+  },
+  {
+   "t": 877.9,
+   "set": {
+    "TV1_ZSO": false,
+    "TV1_ZSC": true
+   }
+  },
+  {
+   "t": 878.9,
+   "set": {
+    "TV1_FailPos": false
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TV1_Out": true,
+   "TV1_OpenCmd": false,
+   "TV1_IlkAct": false,
+   "t": 876.7
+  },
+  {
+   "TV1_Out": false,
+   "TV1_OpenCmd": true,
+   "TV1_IlkAct": true,
+   "t": 876.8
+  }
+ ],
+ "restored": {
+  "TV1_FailPos": false,
+  "TV1_AutoCmd": false,
+  "TV1_ZSO": false,
+  "TV1_ZSC": true,
+  "TV1_Ilk1": true,
+  "TV1_Ilk2": true,
+  "TV1_Sim": false,
+  "TV1_OpMode": 2,
+  "TV1_TravTime": 15.0
+ },
+ "when": "2026-12-10 20:31:31",
+ "build": "DEVLIB_200915"
+}

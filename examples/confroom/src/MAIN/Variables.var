@@ -19,6 +19,7 @@ VAR
     Q_DESIGN : REAL := 912.0 { EHMI };  (* sum of the rooms' maximum airflows, l/s *)
     PE1_DROP : REAL := 0.4 { EHMI };  (* share of the duct pressure lost at the design airflow (model) *)
     rQn : REAL;
+    HB_OUT : INT { OutputPort };  (* a beat for the floor: counts every cycle, so a reader can tell this program is alive *)
     CLK_H : INT { EHMI };
     CLK_M : INT { EHMI };
     CLK_MIN : INT;

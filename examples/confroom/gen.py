@@ -19,7 +19,7 @@ STAT = [("OCC", "BOOL", "OCC"), ("HOLD", "REAL", "HOLD_LEFT"), ("MODE", "INT", "
         ("SPC", "REAL", "SP_C"), ("QMIN", "REAL", "Q_MIN"), ("HV", "REAL", "HV"), ("CV", "REAL", "CV"),
         ("VSP", "REAL", "VAV_SP"), ("COMF", "INT", "COMFORT"), ("ILK", "INT", "ILK"), ("FRC", "INT", "OVR_ACT"),
         ("OVRL", "REAL", "OVR_LEFT"), ("TFLT", "BOOL", "T_FLT"), ("TDEW", "REAL", "TDEW"), ("ROG", "BOOL", "ROGUE"),
-        ("A_CND", "BOOL", "ALM_COND"), ("TBAD", "BOOL", "T_BAD"), ("FLW", "BOOL", "FLAT_W"),
+        ("A_CND", "BOOL", "ALM_COND"), ("GRD", "BOOL", "COND_ON"), ("TBAD", "BOOL", "T_BAD"), ("FLW", "BOOL", "FLAT_W"),
         ("CBAD", "BOOL", "CO2_BAD"), ("HBAD", "BOOL", "RH_BAD"), ("A_CO2", "BOOL", "ALM_CO2"), ("A_T", "BOOL", "ALM_TEMP"),
         ("A_SEN", "BOOL", "ALM_SENSOR"), ("A_VAV", "BOOL", "ALM_VAV"), ("A_HV", "BOOL", "ALM_HV"),
         ("A_CV", "BOOL", "ALM_CV"), ("ALM", "BOOL", "ANY_ALM"), ("AST", "INT", "ALM_ST"), ("BOTH", "BOOL", "BOTH")]
@@ -36,7 +36,8 @@ SETS = [("CO2_SP", "REAL", "air.CO2_SP"), ("CO2_LIM", "REAL", "air.CO2_Lim"), ("
         ("HVM_EN", "BOOL", False), ("HVM", "REAL", 0.0), ("CVM_EN", "BOOL", False), ("CVM", "REAL", 0.0),
         ("PPL", "INT", 0), ("GAIN", "REAL", 0.0), ("RHADD", "REAL", 0.0), ("TBRK", "BOOL", False), ("VFAIL", "BOOL", False),
         ("CO2STK", "BOOL", False),
-        ("TSB", "BOOL", False), ("CSB", "BOOL", False), ("HSB", "BOOL", False)]   # test inputs: the source's status is bad
+        ("TSB", "BOOL", False), ("CSB", "BOOL", False), ("HSB", "BOOL", False),   # test inputs: the source's status is bad
+        ("FSB", "BOOL", False), ("DSB", "BOOL", False)]                           # the same for measured airflow and damper feedback
 
 
 # operator values that survive a restart (and that sets.py saves and restores around a deploy)
@@ -80,6 +81,7 @@ DAYS = {"sun": 0, "mon": 1, "tue": 2, "wed": 3, "thu": 4, "fri": 5, "sat": 6}
 def floor(cfg):
     rooms = cfg["rooms"]
     V, C = [], []                                    # declarations, code
+    flowbad = {}                                     # per room: the expression that says its measured airflow is bad
     v, c = V.append, C.append
     feeds = sorted({b[4:] for r in rooms for b in {**cfg["defaults"]["bindings"], **r.get("bindings", {})}.values()
                     if b.startswith("ext:")})
@@ -122,6 +124,13 @@ def floor(cfg):
     v("    AHU_LINK : BOOL := TRUE { EHMI };  (* supply air and duct pressure from AHU01; FALSE: the stand-ins below *)")
     v("    T_SUP_SIM : REAL := 19.0 { EHMI };\n    P_DUCT_SIM : REAL := 80.0 { EHMI };")
     v("    T_SUP_IN : REAL { InputPort };\n    P_DUCT_IN : REAL { InputPort };\n    AHU_RUN_IN : BOOL { InputPort };")
+    v("    HB_IN : INT { InputPort };  (* AHU01's program counts this up every cycle: the link is alive while it moves *)")
+    v("    LINK_D : REAL := 2.0 { EHMI };  (* no beat for this long: the values from AHU01 are bad, s *)")
+    v("    AHU_BAD : BOOL { EHMI };  (* the link from AHU01 is dead *)\n    TSUP_BAD : BOOL { EHMI };\n    P_BAD : BOOL { EHMI };")
+    v("    HB_HOLD : BOOL { EHMI };  (* test input: the floor sees no beat (as with AHU01's program stopped) *)\n    iHbOld : INT;\n    tHb : REAL;")
+    v("    (* --- test stopwatch: cycles from a condition's own edge to its delayed effect, room %s (SW_SEL: 1 sensor fault\n       debounce, 2 sensor alarm, 3 airflow alarm, 4 rogue zone, 5 temperature alarm) --- *)" % cfg.get("test_room", "CR103"))
+    v("    SW_SEL : INT { EHMI };\n    SW_ARM : BOOL { EHMI };\n    SW_N : DINT { EHMI };\n    SW_DONE : BOOL { EHMI };")
+    v("    xSwA : BOOL;\n    xSwB : BOOL;\n    xSwAold : BOOL;\n    xSwRun : BOOL;\n    rSwB : REAL;")
     v("    BLDG_OUT : BOOL { OutputPort };\n    P_SP_OUT : REAL { OutputPort };\n    RST_EN_OUT : BOOL { OutputPort };")
     v("    T_SUP : REAL { EHMI };  (* supply air temperature for every room *)")
     v("    P_DUCT : REAL { EHMI };\n    AHU_RUN : BOOL { EHMI };")
@@ -299,11 +308,25 @@ ELSE
 END_IF;
 
 (* ---- the air handling unit supplies the floor ---- *)
+(* a value that comes over a link is never taken as a plain number: the beat tells whether AHU01's program is
+   alive, each value has its range. Dead or out of range = bad: no airflow alarm release, no reset, "no value" *)
 IF AHU_LINK THEN
+    IF (HB_IN <> iHbOld) AND NOT HB_HOLD THEN
+        tHb := 0.0;
+    ELSIF tHb < 99999.0 THEN
+        tHb := tHb + TS;
+    END_IF;
+    iHbOld := HB_IN;
+    AHU_BAD := tHb >= LINK_D + TS;
+    TSUP_BAD := AHU_BAD OR NOT ((T_SUP_IN >= -30.0) AND (T_SUP_IN <= 80.0));
+    P_BAD := AHU_BAD OR NOT ((P_DUCT_IN >= -100.0) AND (P_DUCT_IN <= 2000.0));
     T_SUP := T_SUP_IN;
     P_DUCT := P_DUCT_IN;
-    AHU_RUN := AHU_RUN_IN;
+    AHU_RUN := AHU_RUN_IN AND NOT AHU_BAD;
 ELSE
+    AHU_BAD := FALSE;
+    TSUP_BAD := FALSE;
+    P_BAD := FALSE;
     T_SUP := T_SUP_SIM;
     P_DUCT := P_DUCT_SIM;
     AHU_RUN := TRUE;
@@ -323,7 +346,7 @@ END_IF;
         c("fbS_%s(HV := %s_HV, CV := %s_CV, VAV_SP := %s_VSP, T_SUP := T_SUP, P_DUCT := P_DUCT, P_REF := P_REF, OT := OT," % (n, n, n, n))
         c("    RH_BASE := RH_BASE, CO2_OUT := CO2_OUT, PEOPLE := %s_PPL, GAIN_W := %s_GAIN, RH_ADD := %s_RHADD," % (n, n, n))
         c("    T_BROKEN := %s_TBRK, VAV_FAIL := %s_VFAIL, CO2_STUCK := %s_CO2STK, AREA := %s, Q_MAX := %s_QMAX, TS := TSW);" % (n, n, n, lit("REAL", r["area"]), n))
-        bad = {"T": "FALSE", "CO2": "FALSE", "RH": "FALSE"}     # every bound value brings its status
+        bad = {"T": "FALSE", "CO2": "FALSE", "RH": "FALSE", "Flow": "FALSE", "Damper": "FALSE"}     # every bound value brings its status
         for s, t, key, out in INP:
             src = b.get(key, "sim")
             if src == "sim":
@@ -340,6 +363,8 @@ END_IF;
         c("fbR_%s(RT := %s_RT, RT_BAD := %s_RTBAD, RH := %s_RH, CO2 := %s_CO2, PIR := %s_PIR, FLOW := %s_FLOW, SCHED := SCHED,"
           % (n, n, n, n, n, n, n))
         c("    CO2_SBAD := %s OR %s_CSB, RH_SBAD := %s OR %s_HSB," % (bad["CO2"], n, bad["RH"], n))
+        c("    FLOW_BAD := %s OR %s_FSB, DMP_BAD := %s OR %s_DSB," % (bad["Flow"], n, bad["Damper"], n))
+        flowbad[n] = "(%s OR %s_FSB)" % (bad["Flow"], n)
         c("    DAMPER := %s_DMP, VAV_INH := VAV_INH, OVR_TIME := OVR_TIME, HV_MAN_EN := %s_HVM_EN, HV_MAN := %s_HVM," % (n, n, n))
         c("    CV_MAN_EN := %s_CVM_EN, CV_MAN := %s_CVM, T_BAD_D := T_BAD_D, T_CHW := T_CHW, DEW_MARGIN := DEW_MARGIN," % (n, n))
         c("    TEMP_HOLD := TEMP_HOLD, ROGUE_D := ROGUE_D, FLAT_D := FLAT_D, COND_D := COND_D, VLV_RATE := VLV_RATE,")
@@ -355,6 +380,49 @@ END_IF;
         c("IF NOT %s_HVM_EN THEN\n    %s_HVM := %s_HV;\nEND_IF;\nIF NOT %s_CVM_EN THEN\n    %s_CVM := %s_CV;\nEND_IF;" % (n, n, n, n, n, n))
         c("IF NOT fbR_%s.T_BAD THEN\n    TR_%s := %s_RT;\nEND_IF;\n" % (n, n, n))
 
+    tr = cfg.get("test_room", "CR103")
+    if tr in [r["name"] for r in rooms]:
+        c("""(* ---- test stopwatch: SW_N = cycles from the cycle a condition appears to the cycle its delayed effect appears ---- *)
+CASE SW_SEL OF
+    1:
+        xSwA := %(r)s_RTBAD;
+        xSwB := %(r)s_TFLT;
+    2:
+        xSwA := %(r)s_TBAD OR %(r)s_CBAD OR %(r)s_HBAD;
+        xSwB := %(r)s_A_SEN;
+    3:
+        rSwB := 0.2 * %(r)s_VSP;
+        IF rSwB < 10.0 THEN
+            rSwB := 10.0;
+        END_IF;
+        xSwA := NOT VAV_INH AND (ABS(%(r)s_FLOW - %(r)s_VSP) > rSwB);
+        xSwB := %(r)s_A_VAV;
+    4:
+        xSwA := (%(r)s_DMP > 95.0) AND %(r)s_A_VAV;
+        xSwB := %(r)s_ROG;
+    5:
+        xSwA := NOT %(r)s_TBAD AND ((%(r)s_RT < %(r)s_SPH - 2.0) OR (%(r)s_RT > %(r)s_SPC + 2.0));
+        xSwB := %(r)s_A_T;
+ELSE
+    xSwA := FALSE;
+    xSwB := FALSE;
+END_CASE;
+IF SW_ARM AND xSwA AND NOT xSwAold AND NOT xSwRun THEN
+    xSwRun := TRUE;
+    SW_N := 0;
+    SW_DONE := FALSE;
+END_IF;
+IF xSwRun THEN
+    IF xSwB THEN
+        xSwRun := FALSE;
+        SW_DONE := TRUE;
+        SW_ARM := FALSE;
+    ELSE
+        SW_N := SW_N + 1;
+    END_IF;
+END_IF;
+xSwAold := xSwA;
+""" % {"r": tr})
     c("(* ---- trend: one sample of every room each H_PER seconds (real time), newest at the end ---- *)")
     c("H_T := H_T + TS;\nIF H_T >= H_PER THEN\n    H_T := 0.0;\n    FOR iH := 0 TO %d DO" % (HN - 2))
     for r in rooms:
@@ -380,7 +448,7 @@ END_IF;
         c("IF (%s_MODE = 1) OR ((%s_FRC > 0) AND (%s_MODE = 2)) THEN N_REQ := N_REQ + 1; END_IF;" % (n, n, n))
         c("IF %s_ALM THEN N_ALM := N_ALM + 1; END_IF;" % n)
         c("IF (%s_AST = 1) OR (%s_AST = 3) THEN N_UNACK := N_UNACK + 1; END_IF;" % (n, n))
-        c("Q_TOT := Q_TOT + %s_FLOW;\nQSP_TOT := QSP_TOT + %s_VSP;" % (n, n))
+        c("IF NOT %s THEN\n    Q_TOT := Q_TOT + %s_FLOW;    (* an airflow whose source is bad is left out, never a number *)\nEND_IF;\nQSP_TOT := QSP_TOT + %s_VSP;" % (flowbad[n], n, n))
         c("IF %s_DMP > DMP_MAX THEN DMP_MAX := %s_DMP; END_IF;" % (n, n))
         c("ANY_BOTH := ANY_BOTH OR %s_BOTH;" % n)
         c("IF %s_ROG THEN\n    N_ROGUE := N_ROGUE + 1;\nELSIF %s_DMP > DMP_REQ THEN\n    DMP_REQ := %s_DMP;\nEND_IF;" % (n, n, n))
@@ -449,7 +517,7 @@ IF (FSQ <> 2) AND (FSQ <> 4) THEN
 END_IF;
 BLDG_OUT := FSQ >= 1;
 AFTER_H := (FSQ >= 1) AND NOT SCHED;
-VAV_INH := (FSQ < 3) OR NOT AHU_RUN OR (P_DUCT < P_MIN);
+VAV_INH := (FSQ < 3) OR NOT AHU_RUN OR P_BAD OR (P_DUCT < P_MIN);
 
 (* ---- duct pressure reset, trim and respond: one step every RST_T seconds. Most open damper of the rooms that
    count (no rogue zone) above RST_UP: + RST_UPS, below RST_DN: - RST_DNS, else hold; inside P_LO..P_HI.
@@ -588,7 +656,8 @@ def ahu_main(qdes):
     Q_FLOOR : REAL { EHMI };
     Q_DESIGN : REAL := %s { EHMI };  (* sum of the rooms' maximum airflows, l/s *)
     PE1_DROP : REAL := 0.4 { EHMI };  (* share of the duct pressure lost at the design airflow (model) *)
-    rQn : REAL;""" % lit("REAL", qdes), 1)
+    rQn : REAL;
+    HB_OUT : INT { OutputPort };  (* a beat for the floor: counts every cycle, so a reader can tell this program is alive *)""" % lit("REAL", qdes), 1)
     k = "PE1 := fbPlant.PE1;"
     assert k in code
     code = code.replace(k, k + """
@@ -603,7 +672,11 @@ END_IF;""", 1)
     assert n >= 4, n
     k = "IF HS10 THEN\n    HS10_T := HS10_RUN;"
     assert k in code
-    code = code.replace(k, """(* the floor: the unit runs when the floor asks for it (its own time window is not used then); the duct pressure set value
+    code = code.replace(k, """HB_OUT := HB_OUT + 1;
+IF HB_OUT > 30000 THEN
+    HB_OUT := 0;
+END_IF;
+(* the floor: the unit runs when the floor asks for it (its own time window is not used then); the duct pressure set value
    comes from the floor's reset while that is enabled *)
 BLDG_SCHED := BLDG_IN;
 IF FLOOR_LINK THEN
@@ -641,7 +714,7 @@ def main():
         "tasks": [{"name": "Cyclic100", "interval_ms": 100,
                    "instances": [{"name": m, "program": "MAIN"}, {"name": "F", "program": "FLOOR"}]}],
         "links": {"F.T_SUP_IN": "%s.%s" % (m, a["supply_temp"]), "F.P_DUCT_IN": "%s.%s" % (m, a["duct_pressure"]),
-                  "F.AHU_RUN_IN": "%s.%s" % (m, a["running"]), m + ".BLDG_IN": "F.BLDG_OUT",
+                  "F.AHU_RUN_IN": "%s.%s" % (m, a["running"]), "F.HB_IN": m + ".HB_OUT", m + ".BLDG_IN": "F.BLDG_OUT",
                   m + ".P_EXT_IN": "F.P_SP_OUT", m + ".Q_FLOOR_IN": "F.Q_TOT_OUT", m + ".P_RST_EN_IN": "F.RST_EN_OUT"},
         "target": {"ip": os.environ.get("PLC_HOST") or cfg["controller"]["ip"]},
         "hmi": "hmi.py",

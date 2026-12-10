@@ -118,14 +118,14 @@ ELSE
     tTb := 0.0;
     rTg := RT;                      (* the loops only ever see a good value *)
 END_IF;
-T_FLT := T_BAD AND (tTb >= T_BAD_D);
+T_FLT := T_BAD AND (tTb >= T_BAD_D + TS);   (* + TS: counted from the cycle after the edge, never early *)
 
 (* ---- dew point (Magnus) and the condensation guard of the cooling radiator: on when the dew point is within
    DEW_MARGIN of the chilled water (0.5 K and COND_D both ways), and on when it cannot be known (temperature or
    humidity bad for T_BAD_D: no COND_D on top; off again COND_D after the value is back and dry) ---- *)
 IF T_BAD OR RH_BAD THEN
     tCb := tCb + TS;                (* a spike is filtered by the fault's debounce, then the guard is on at once: *)
-    IF tCb >= T_BAD_D THEN          (* with the sensor known bad there is nothing to wait COND_D for *)
+    IF tCb >= T_BAD_D + TS THEN          (* with the sensor known bad there is nothing to wait COND_D for *)
         xCraw := TRUE;
         xCond := TRUE;
     END_IF;
@@ -141,14 +141,14 @@ ELSE
 END_IF;
 IF xCraw <> xCond THEN
     tCond := tCond + TS;
-    IF tCond >= COND_D THEN
+    IF tCond >= COND_D + TS THEN
         xCond := xCraw;
         tCond := 0.0;
     END_IF;
 ELSE
     tCond := 0.0;
 END_IF;
-ALM_COND := xCond;
+COND_ON := xCond;
 
 (* ---- the two loops: one PI per valve. A loop is blocked while its valve is not its own: sensor fault (safe
    position), valve by hand, the other valve open (above 0.5 %, the one threshold for "open"), condensation
@@ -229,6 +229,7 @@ IF NOT (rCc >= 0.0) THEN rCc := 0.0; END_IF;
 
 (* ---- interlocks: after the operator level, on the values that leave for the valves ---- *)
 ILK := 0;
+xCw := FALSE;
 IF T_FLT THEN                       (* no temperature: frost-safe heating, no cooling, whatever was asked *)
     rHc := HV_FAULTPOS;
     rCc := 0.0;
@@ -237,6 +238,7 @@ ELSE
     IF xCond THEN                   (* condensation risk: cooling valve shut *)
         IF (rCc > 0.5) OR (rTg > SP_C) THEN
             ILK := 3;
+            xCw := TRUE;
         END_IF;
         rCc := 0.0;
     END_IF;
@@ -251,6 +253,8 @@ ELSE
 END_IF;
 HV := rHc;
 CV := rCc;
+(* the alarm only when the guard really holds a wanted cooling back, and not on top of the sensor alarm *)
+ALM_COND := xCond AND xCw AND NOT (T_BAD OR RH_BAD);
 IF MON_RST THEN
     BOTH := FALSE;
 END_IF;
@@ -319,37 +323,37 @@ IF xCo2Hi THEN
 ELSE
     tCo2 := 0.0;
 END_IF;
-ALM_CO2 := xCo2Hi AND (tCo2 >= CO2_ALM_D);
+ALM_CO2 := xCo2Hi AND (tCo2 >= CO2_ALM_D + TS);
 IF NOT T_BAD AND (tMode >= TEMP_HOLD) AND ((RT < SP_H - 2.0) OR (RT > SP_C + 2.0)) THEN   (* in every mode: 16 degC at night is the frost guard *)
     IF tTemp < 99999.0 THEN tTemp := tTemp + TS; END_IF;
 ELSE
     tTemp := 0.0;
 END_IF;
-ALM_TEMP := tTemp >= TEMP_ALM_D;
-IF T_BAD OR CO2_BAD OR RH_BAD THEN
+ALM_TEMP := tTemp >= TEMP_ALM_D + TS;
+IF T_BAD OR CO2_BAD OR RH_BAD OR FLOW_BAD OR DMP_BAD THEN
     IF tSen < 99999.0 THEN tSen := tSen + TS; END_IF;
 ELSE
     tSen := 0.0;
 END_IF;
-ALM_SENSOR := tSen >= SEN_ALM_D;
+ALM_SENSOR := tSen >= SEN_ALM_D + TS;
 rBand := 0.2 * VAV_SP;
 IF rBand < 10.0 THEN
     rBand := 10.0;
 END_IF;
-IF NOT VAV_INH AND (ABS(FLOW - VAV_SP) > rBand) THEN
+IF NOT VAV_INH AND NOT FLOW_BAD AND (ABS(FLOW - VAV_SP) > rBand) THEN   (* an unknown airflow is the sensor alarm, not this one *)
     IF tVav < 99999.0 THEN tVav := tVav + TS; END_IF;
 ELSE
     tVav := 0.0;
 END_IF;
-ALM_VAV := tVav >= VAV_ALM_D;
+ALM_VAV := tVav >= VAV_ALM_D + TS;
 ALM_HV := HV_FAULT;
 ALM_CV := CV_FAULT;
-IF (DAMPER > 95.0) AND ALM_VAV THEN
+IF (DAMPER > 95.0) AND ALM_VAV AND NOT DMP_BAD THEN
     IF tRog < 99999.0 THEN tRog := tRog + TS; END_IF;
 ELSE
     tRog := 0.0;
 END_IF;
-ROGUE := (tRog >= ROGUE_D) OR ALM_SENSOR OR T_FLT;
+ROGUE := (tRog >= ROGUE_D + TS) OR ALM_SENSOR OR T_FLT OR DMP_BAD;   (* an unknown damper position never steers the reset *)
 iAlm := 0;
 IF ALM_CO2 THEN iAlm := iAlm + 1; END_IF;
 IF ALM_TEMP THEN iAlm := iAlm + 1; END_IF;

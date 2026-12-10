@@ -181,10 +181,11 @@ END_VAR
 - Not tried in ST: `TIME` and the standard timers (`TON`; proven in a diagram), structs. If you need them, write
   a small test POU first and read the errors. Timers can be avoided by counting seconds with the cycle time
   (`acc := acc + TS;`).
-- Names are not case sensitive: a local `rT` clashes with an input `RT`. `{ Retain }` is not a pragma of this
-  tool; `DINT` arithmetic, `LN`, `EXP`, `SQRT`, `CASE ... ELSE` and `RTC.YEAR / MONTH / DAY` are proven
+- Names are not case sensitive: a local `rT` clashes with an input `RT`. Retained variables go in their own section `VAR RETAIN ... END_VAR`
+  (`{ Retain }` is not a pragma; proven over Stop and warm start, `reference/findings.md`, "A device library"); `DINT` arithmetic, `LN`, `EXP`, `SQRT`, `CASE ... ELSE` and `RTC.YEAR / MONTH / DAY` are proven
   (`reference/findings.md`, "Two programs in one project").
-- Avoid IEC keywords and type names as variable names: `DT`, `T`, `EN`, `ENO`, `IN`, `OUT`, `TIME`, `DATE`. A
+- Avoid IEC keywords and type names as variable names: `DT`, `T`, `EN`, `ENO`, `IN`, `TIME`, `DATE`
+  (`Out` as an output pin is proven to compile). A
   variable named like a function or POU (`NEG`, `RS`) gives a warning; one named `LEN` clashes with `LEN`. A
   program instance named `D` is refused ("Invalid program instance name"); `DRV` works.
 - `%%ENV:NAME%%` anywhere in a source is replaced at build time with the environment variable `NAME` (the build
@@ -311,7 +312,9 @@ below the forced stop, outputs computed from step and interlocks after the seque
 device modules with Off / Manual / Auto, step chain, staged PI sequence with bumpless hand-over, protection chain
 in ladder, alarm list, plant model, device panels on the page): `examples/ahu01`. Many instances of one
 function block type generated from a list, a second program linked to the first by ports, a floor plan page with
-one shared panel and a trend drawn by the page itself: `examples/confroom`. Two rules from it: a "stage
+one shared panel and a trend drawn by the page itself: `examples/confroom`. Reusable device blocks (motor, valve,
+analog, PID) with retained state, one faceplate per type bound to the selected device, and tests that count
+cycles inside the controller: `examples/devlib`. Two rules from it: a "stage
 below at 100 %" stage-up timer must count only while that stage itself controls (a higher stage holds it at
 100 %), and a controller output into a strongly curved actuator (a heat recovery rotor's speed) should be the
 wanted effect, with the speed from the inverse curve.

@@ -8,6 +8,8 @@ VAR_INPUT
     PIR : BOOL;                (* occupancy sensor *)
     FLOW : REAL;               (* measured VAV airflow, l/s *)
     DAMPER : REAL;             (* VAV damper position, % *)
+    FLOW_BAD : BOOL;           (* the measured airflow's source is bad (status or a dead link): no airflow alarm from it, sensor alarm *)
+    DMP_BAD : BOOL;            (* the damper feedback's source is bad: the room is left out of the pressure reset at once *)
     SCHED : BOOL;              (* building schedule: in use *)
     VAV_INH : BOOL;            (* airflow alarm held off: AHU stopped or just started, no duct pressure *)
     HV_FAULT : BOOL;           (* valve fault inputs (placeholders for actuator feedback) *)
@@ -88,7 +90,8 @@ VAR_OUTPUT
     ALM_VAV : BOOL;
     ALM_HV : BOOL;
     ALM_CV : BOOL;
-    ALM_COND : BOOL;           (* condensation risk *)
+    ALM_COND : BOOL;           (* condensation alarm: the guard holds back a cooling that is wanted (not when the guard is on only because a sensor is bad: that is the sensor alarm) *)
+    COND_ON : BOOL;            (* the condensation guard is on (indication) *)
     ANY_ALM : BOOL;
     ALM_ST : INT;              (* 0 normal, 1 active not acknowledged, 2 active acknowledged, 3 gone not acknowledged *)
     ROGUE : BOOL;              (* this room must not drive the duct pressure reset *)
@@ -141,4 +144,5 @@ VAR
     iAlm : INT;
     iAlmOld : INT;
     xUnack : BOOL;
+    xCw : BOOL;                (* cooling is wanted: by its command or by the room above its set value *)
 END_VAR

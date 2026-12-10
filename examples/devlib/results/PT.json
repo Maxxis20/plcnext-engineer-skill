@@ -1,0 +1,254 @@
+{
+ "test": "PT",
+ "what": "tracking: output = TrkVal; back to Auto without a jump",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Out = TrkVal",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "back without a jump",
+   "ok": true,
+   "value": 0.008333
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1717.3,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1717.7,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 55.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1718.2,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1718.8,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1719.8,
+   "set": {
+    "TP1_TrkVal": 30.0,
+    "TP1_TrkOn": true
+   }
+  },
+  {
+   "t": 1719.9,
+   "set": {
+    "TP1_TrkOn": false
+   }
+  },
+  {
+   "t": 1722.0,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TP1_Out": 40.074997,
+   "TP1_Trk": false,
+   "t": 1719.8
+  },
+  {
+   "TP1_Out": 30.0,
+   "TP1_Trk": true,
+   "t": 1719.9
+  },
+  {
+   "TP1_Out": 30.0,
+   "TP1_Trk": false,
+   "t": 1720.0
+  },
+  {
+   "TP1_Out": 30.0,
+   "TP1_Trk": false,
+   "t": 1720.0
+  },
+  {
+   "TP1_Out": 30.008333,
+   "TP1_Trk": false,
+   "t": 1720.1
+  },
+  {
+   "TP1_Out": 30.016666,
+   "TP1_Trk": false,
+   "t": 1720.2
+  },
+  {
+   "TP1_Out": 30.016666,
+   "TP1_Trk": false,
+   "t": 1720.2
+  },
+  {
+   "TP1_Out": 30.025,
+   "TP1_Trk": false,
+   "t": 1720.3
+  },
+  {
+   "TP1_Out": 30.033333,
+   "TP1_Trk": false,
+   "t": 1720.4
+  },
+  {
+   "TP1_Out": 30.041666,
+   "TP1_Trk": false,
+   "t": 1720.5
+  },
+  {
+   "TP1_Out": 30.049999,
+   "TP1_Trk": false,
+   "t": 1720.6
+  },
+  {
+   "TP1_Out": 30.049999,
+   "TP1_Trk": false,
+   "t": 1720.6
+  },
+  {
+   "TP1_Out": 30.058332,
+   "TP1_Trk": false,
+   "t": 1720.7
+  },
+  {
+   "TP1_Out": 30.066666,
+   "TP1_Trk": false,
+   "t": 1720.8
+  },
+  {
+   "TP1_Out": 30.074999,
+   "TP1_Trk": false,
+   "t": 1720.9
+  },
+  {
+   "TP1_Out": 30.074999,
+   "TP1_Trk": false,
+   "t": 1720.9
+  },
+  {
+   "TP1_Out": 30.083332,
+   "TP1_Trk": false,
+   "t": 1721.0
+  },
+  {
+   "TP1_Out": 30.091665,
+   "TP1_Trk": false,
+   "t": 1721.1
+  },
+  {
+   "TP1_Out": 30.099998,
+   "TP1_Trk": false,
+   "t": 1721.2
+  },
+  {
+   "TP1_Out": 30.099998,
+   "TP1_Trk": false,
+   "t": 1721.2
+  },
+  {
+   "TP1_Out": 30.108332,
+   "TP1_Trk": false,
+   "t": 1721.3
+  },
+  {
+   "TP1_Out": 30.116665,
+   "TP1_Trk": false,
+   "t": 1721.4
+  },
+  {
+   "TP1_Out": 30.116665,
+   "TP1_Trk": false,
+   "t": 1721.4
+  },
+  {
+   "TP1_Out": 30.124998,
+   "TP1_Trk": false,
+   "t": 1721.5
+  },
+  {
+   "TP1_Out": 30.133331,
+   "TP1_Trk": false,
+   "t": 1721.6
+  },
+  {
+   "TP1_Out": 30.141665,
+   "TP1_Trk": false,
+   "t": 1721.7
+  },
+  {
+   "TP1_Out": 30.141665,
+   "TP1_Trk": false,
+   "t": 1721.7
+  },
+  {
+   "TP1_Out": 30.149998,
+   "TP1_Trk": false,
+   "t": 1721.8
+  },
+  {
+   "TP1_Out": 30.158331,
+   "TP1_Trk": false,
+   "t": 1721.9
+  }
+ ],
+ "restored": {
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2026-12-10 20:45:34",
+ "build": "DEVLIB_200915"
+}

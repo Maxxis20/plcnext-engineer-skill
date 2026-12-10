@@ -90,9 +90,9 @@ def r(s, room=None):
 def stage(t, people=0, ot=0.0, ff=10.0, sched=1, room=None, settle=True):
     """a known starting state for one room: building in use (or closed), AHU01 up, room in automatic"""
     room = room or ROOM
-    t.set(TCLK=False, SCH_OVR=sched, FF=ff, OT=ot, HOLDOFF=15.0, RST_EN=False,
+    t.set(TCLK=False, SCH_OVR=sched, FF=ff, OT=ot, HOLDOFF=15.0, RST_EN=False, HB_HOLD=False, SW_SEL=0,
           **{r("PPL", room): people, r("OVR", room): 0, r("OFS10", room): 0, r("HVM_EN", room): False,
-             r("CVM_EN", room): False, r("TBRK", room): False, r("VFAIL", room): False, r("CO2STK", room): False, r("TSB", room): False, r("CSB", room): False, r("HSB", room): False,
+             r("CVM_EN", room): False, r("TBRK", room): False, r("VFAIL", room): False, r("CO2STK", room): False, r("TSB", room): False, r("CSB", room): False, r("FSB", room): False, r("DSB", room): False, r("HSB", room): False,
              r("GAIN", room): 0.0, r("RHADD", room): 0.0})
     if sched == 1 and settle:
         st = int(px.read("M.UNIT_ST")["M.UNIT_ST"])
@@ -325,7 +325,7 @@ def t_interlock(t):
     t.set(MON_RST=True)
     # the guard holds COND_D (60 s) after a sensor fault is over (the test before this one ends with one): with
     # the guard on the page shows interlock 3, not 1, for the same shut cooling valve
-    t.wait(r("A_CND"), 0, 0, 120, "stage: the condensation guard is not on")
+    t.wait(r("GRD"), 0, 0, 120, "stage: the condensation guard is not on")
     t.set(**{r("HVM_EN"): True, r("HVM"): 40.0, r("CVM_EN"): False})
     time.sleep(2)
     t.check("heating valve by hand at 40 %", abs(t.one(r("HV")) - 40) < 0.1)
@@ -364,6 +364,123 @@ def t_interlock(t):
     time.sleep(0.6)
     t.check("hand (60 %) -> automatic without demand: the heating valve shuts at once", t.one(r("HV")) <= 0.5, t.one(r("HV")))
     t.check("latch BOTH false", t.one(r("BOTH")) is False)
+
+
+def t_ilkmark(t):
+    """the interlock mark stays as long as the blocked loop wants: heating forced, room hot, cooling held shut 3 min"""
+    stage(t, people=1, ot=35.0)
+    t.set(**{r("GAIN"): 2500.0}, T_CHW=30.0)         # a hot room; the condensation guard kept out of it
+    t.wait(r("CV"), 50, 100, 600, "stage: hot room, the cooling valve is above 50 %")
+    t.set(FF=1.0)
+    t.set(**{r("HVM_EN"): True, r("HVM"): 30.0})
+    time.sleep(3)
+    hv, cv, ilk, rt, spc = t.get(r("HV"), r("CV"), r("ILK"), r("RT"), r("SPC"))
+    t.check("heating by hand at 30 %, room above its cooling set value: cooling shut, interlock 1 shown",
+            abs(hv - 30) < 0.1 and cv == 0 and ilk == 1 and rt > spc, (hv, cv, ilk, rt, spc))
+    t.hold(r("ILK"), 1, 1, 180, "interlock 1 still shown through 3 min of the same situation (real time)")
+    cv, rt, spc = t.get(r("CV"), r("RT"), r("SPC"))
+    t.check("after the 3 min: cooling still shut, the room still above its cooling set value", cv == 0 and rt > spc, (cv, rt, spc))
+
+
+def _sw(t, sel, what, delay, stimulus, timeout):
+    """cycles from a condition's own edge to its delayed effect, counted by the stopwatch in FLOOR"""
+    t.set(SW_SEL=sel, SW_DONE=False)
+    time.sleep(0.3)
+    t.set(SW_ARM=True)
+    stimulus()
+    t0, n = time.time(), None
+    while time.time() - t0 < timeout:
+        d = px.read("F.SW_DONE", "F.SW_N")
+        if d["F.SW_DONE"]:
+            n = int(d["F.SW_N"])
+            break
+        time.sleep(0.2)
+    lo = int(round(delay / 0.1))
+    t.check("%s: %g s = %d samples from the condition's own edge, counted in the controller: never early, at most 2 late (seen %s)"
+            % (what, delay, lo, n), n is not None and lo <= n <= lo + 2, n)
+
+
+def t_delays(t):
+    """requirement 4.4: every delay from its condition's own edge to a sample: sensor fault debounce, sensor alarm,
+    airflow alarm, rogue zone, temperature alarm (FF 1; a delay of zero fails each of them)"""
+    stage(t, people=4, ff=1.0)
+    t.set(SEN_ALM_D=8.0, VAV_ALM_D=6.0, TEMP_ALM_D=7.0, ROGUE_D=9.0, TEMP_HOLD=0.0)
+    time.sleep(5)
+    dbn = float(t.one("T_BAD_D"))
+    _sw(t, 1, "sensor fault debounce", dbn, lambda: t.set(**{r("TSB"): True}), dbn + 5)
+    t.set(**{r("TSB"): False})
+    t.wait(r("A_SEN"), 0, 0, 20, "stage: sensor good again, no sensor alarm")
+    time.sleep(2)
+    _sw(t, 2, "sensor alarm", 8.0, lambda: t.set(**{r("TSB"): True}), 15)
+    t.set(**{r("TSB"): False})
+    t.wait(r("A_SEN"), 0, 0, 20, "stage: sensor good again, no sensor alarm")
+    px.wait("F.VAV_INH", 0, 0, 120, every=0.5)
+    t.wait(r("A_VAV"), 0, 0, 60, "stage: airflow alarm not on, the alarm released (step 3)")
+    _sw(t, 3, "airflow alarm", 6.0, lambda: t.set(**{r("VFAIL"): True}), 90)
+    t.set(**{r("VFAIL"): False})
+    t.wait(r("A_VAV"), 0, 0, 120, "stage: the box works again, no airflow alarm")
+    time.sleep(2)
+    _sw(t, 4, "rogue zone (from: damper above 95 % with the airflow alarm on)", 9.0, lambda: t.set(**{r("VFAIL"): True}), 120)
+    t.set(**{r("VFAIL"): False})
+    t.wait(r("A_VAV"), 0, 0, 120, "stage: the box works again")
+    rt, sph, spc = t.get(r("RT"), r("SPH"), r("SPC"))
+    t.check("stage: room inside its set values +-2 K (%.1f in %.1f..%.1f)" % (rt, sph - 2, spc + 2), sph - 2 <= rt <= spc + 2)
+    _sw(t, 5, "temperature alarm (room more than 2 K above its cooling set value)", 7.0,
+        lambda: t.set(**{r("C_OCC"): rt - 3.0, r("H_OCC"): rt - 6.0}), 20)
+
+
+def t_links(t):
+    """requirement 4.1: a value that comes over a link is never a plausible number when the link is dead: the beat
+    from AHU01, the measured airflow's and the damper feedback's status (FF 1)"""
+    stage(t, people=4, ff=1.0)
+    t.set(RST_EN=True, VAV_ALM_D=5.0, SEN_ALM_D=6.0)
+    px.wait("F.VAV_INH", 0, 0, 120, every=0.5)
+    time.sleep(3)
+    a = t.get("AHU_BAD", "VAV_INH", "AHU_RUN", "RST_ACT", "TSUP_BAD", "P_BAD")
+    t.check("link alive: not bad, alarms released, fan seen running, reset active", list(a) == [False, False, True, True, False, False], a)
+    link = float(t.one("LINK_D"))
+    t0 = time.time()
+    t.set(HB_HOLD=True)                              # the floor sees no beat any more
+    px.wait("F.AHU_BAD", 1, 1, 10, every=0.05)
+    dt = time.time() - t0
+    t.check("no beat: link bad after %.1f s (not before %g s, at most 0.6 s later)" % (dt, link), link - 0.05 <= dt <= link + 0.6, dt)
+    time.sleep(0.3)
+    a = t.get("VAV_INH", "AHU_RUN", "RST_ACT", "TSUP_BAD", "P_BAD")
+    t.check("dead link: airflow alarms inhibited, fan not taken as running, reset frozen, supply air and duct pressure marked bad",
+            list(a) == [True, False, False, True, True], a)
+    t.set(**{r("VFAIL"): True})                      # the box really fails meanwhile
+    time.sleep(12)
+    t.check("no airflow alarm in 12 s (delay 5 s) while the duct pressure is unknown", t.one(r("A_VAV")) is False)
+    t.set(**{r("VFAIL"): False})
+    t.set(HB_HOLD=False)
+    px.wait("F.AHU_BAD", 0, 0, 5, every=0.1)
+    px.wait("F.FSQ", 3, 3, 240, every=1.0)
+    px.wait("F.VAV_INH", 0, 0, 120, every=0.5)
+    t.check("beat back: link good, floor in operation again", t.one("AHU_BAD") is False)
+    t.wait(r("A_VAV"), 0, 0, 120, "stage: no airflow alarm")
+    time.sleep(3)
+    # damper feedback with a bad status: out of the reset at once, whatever number it shows
+    n0 = int(t.one("N_ROGUE"))
+    t.set(**{r("DSB"): True})
+    time.sleep(0.5)
+    rog, n1 = t.get(r("ROG"), "N_ROGUE")
+    t.check("damper feedback bad: the room is left out of the reset at once (rogue count %d -> %d)" % (n0, n1), rog is True and int(n1) == n0 + 1, (rog, n1))
+    t.set(**{r("DSB"): False})
+    t.wait(r("A_SEN"), 0, 0, 20, "stage: no sensor alarm")
+    time.sleep(1)
+    # measured airflow with a bad status: left out of the floor's total, no airflow alarm, the sensor alarm after its delay
+    q0, f = t.get("Q_TOT", r("FLOW"))
+    t0 = time.time()
+    t.set(**{r("FSB"): True})
+    time.sleep(1.0)
+    q1 = float(t.one("Q_TOT"))
+    t.check("measured airflow bad: left out of the floor's total (%.0f -> %.0f l/s, the room's %.0f)" % (q0, q1, f), abs((q0 - q1) - f) < 4.0, (q0, q1, f))
+    t.check("no sensor alarm yet (delay 6 s)", t.one(r("A_SEN")) is False)
+    px.wait("F." + r("A_SEN"), 1, 1, 15, every=0.1)
+    dt = time.time() - t0
+    t.check("sensor alarm %.1f s after (6.0 .. 6.6)" % dt, 5.95 <= dt <= 6.6, dt)
+    t.check("and no airflow alarm from the unknown airflow", t.one(r("A_VAV")) is False)
+    t.set(**{r("FSB"): False})
 
 
 def t_override(t):
@@ -431,15 +548,15 @@ def t_cond(t):
     t.set(**{r("GAIN"): 600.0}, COND_D=60.0)
     t.wait(r("CV"), 30, 100, 600, "room above its cooling set value, cooling valve above 30 %")
     time.sleep(1.5)
-    t.check("dry room (dew point %.1f degC, chilled water %.1f degC): guard off" % tuple(t.get(r("TDEW"), "T_CHW")), t.one(r("A_CND")) is False)
+    t.check("dry room (dew point %.1f degC, chilled water %.1f degC): guard off" % tuple(t.get(r("TDEW"), "T_CHW")), t.one(r("GRD")) is False)
     t.set(**{r("RHADD"): 40.0})
     px.wait("F." + r("TDEW"), 13.01, 99, 300, every=0.2)
     t0 = time.time()
     time.sleep(3.5)
-    t.check("dew point within 2 K of the chilled water: guard not yet on after 35 s of 60 s (FF 10)", t.one(r("A_CND")) is False, "%.1f s" % (time.time() - t0))
+    t.check("dew point within 2 K of the chilled water: guard not yet on after 35 s of 60 s (FF 10)", t.one(r("GRD")) is False, "%.1f s" % (time.time() - t0))
     time.sleep(4.5)
-    cnd, cv, ilk = t.get(r("A_CND"), r("CV"), r("ILK"))
-    t.check("guard on after its 60 s: alarm, cooling valve shut, interlock 3 shown", cnd is True and cv == 0 and ilk == 3, (cnd, cv, ilk))
+    cnd, alm, cv, ilk = t.get(r("GRD"), r("A_CND"), r("CV"), r("ILK"))
+    t.check("guard on after its 60 s: alarm (cooling is wanted), cooling valve shut, interlock 3 shown", cnd is True and alm is True and cv == 0 and ilk == 3, (cnd, alm, cv, ilk))
     t.hold(r("CV"), 0, 0, 60, "cooling valve stays shut for 10 min (60 s at FF 10) with the room warm")
     rt, spc = t.get(r("RT"), r("SPC"))
     t.check("the room is above its cooling set value meanwhile", rt > spc, (rt, spc))
@@ -447,7 +564,7 @@ def t_cond(t):
     td = px.wait("F." + r("TDEW"), -50, 12.4, 400, every=0.3)       # the humid air is gone; the room is still warm
     t.set(FF=1.0, COND_D=5.0)                        # release in real time, to see the valve's pace
     t.say("      dry again: RH %.1f %%, dew point %.1f degC, room %.1f degC" % (t.one(r("RH")), td, t.one(r("RT"))))
-    px.wait("F." + r("A_CND"), 0, 0, 30, every=0.2)
+    px.wait("F." + r("GRD"), 0, 0, 30, every=0.2)
     prev, worst, t0 = 0.0, 0.0, time.time()
     while time.time() - t0 < 12:
         cv = float(t.one(r("CV")))
@@ -458,17 +575,18 @@ def t_cond(t):
     # fail-safe: no RH -> guard on, after the fault's own debounce and without the guard's 60 s on top
     t.set(FF=1.0, COND_D=60.0)
     time.sleep(1)
-    t.check("stage: guard off, cooling valve open", t.one(r("A_CND")) is False and t.one(r("CV")) > 0, t.get(r("A_CND"), r("CV")))
+    t.check("stage: guard off, cooling valve open", t.one(r("GRD")) is False and t.one(r("CV")) > 0, t.get(r("GRD"), r("CV")))
     dbn = float(t.one("T_BAD_D"))
     t.set(**{r("HSB"): True})                        # the humidity sensor reports bad status
     t0 = time.time()
     time.sleep(max(0.5, dbn - 2.5))
-    t.check("RH faulted for %.1f s (debounce %g s): guard not on yet" % (time.time() - t0, dbn), t.one(r("A_CND")) is False)
-    px.wait("F." + r("A_CND"), 1, 1, 30, every=0.2)
+    t.check("RH faulted for %.1f s (debounce %g s): guard not on yet" % (time.time() - t0, dbn), t.one(r("GRD")) is False)
+    px.wait("F." + r("GRD"), 1, 1, 30, every=0.2)
     dt = time.time() - t0
     t.check("guard on %.1f s after the RH fault (debounce %g s + 2, not the guard's 60 s)" % (dt, dbn), dt <= dbn + 2.0)
     time.sleep(1)
     t.check("cooling valve shut", t.one(r("CV")) == 0)
+    t.check("guard on because the humidity is bad: no condensation alarm on top (the sensor alarm is the one)", t.one(r("A_CND")) is False)
     t.set(**{r("HSB"): False})
 
 
@@ -540,9 +658,9 @@ def t_flat(t):
     t.check("back in the aggregate", t.one("CO2_N") == n0, t.one("CO2_N"))
     t.set(**{r("HSB"): True})
     t.wait(r("HBAD"), 1, 1, 2, "RH status bad: value faulted at once")
-    t.wait(r("A_CND"), 1, 1, 10, "condensation guard on (the dew point cannot be known)")
+    t.wait(r("GRD"), 1, 1, 10, "condensation guard on (the dew point cannot be known)")
     t.set(**{r("HSB"): False})
-    t.wait(r("A_CND"), 0, 0, 15, "status good: guard off after its time")
+    t.wait(r("GRD"), 0, 0, 15, "status good: guard off after its time")
     hv0 = float(t.one(r("HV")))
     t.set(**{r("TSB"): True})
     t.wait(r("TBAD"), 1, 1, 2, "temperature status bad: value marked at once")
@@ -857,9 +975,9 @@ def t_keep(t):
 
 
 ROOM_TESTS = [("cycle", t_cycle), ("1-unocc", t_unocc), ("2-occ", t_occ), ("3-co2", t_co2), ("4-seq", t_seq),
-              ("5-standby", t_standby), ("6-alarms", t_alarms), ("spike", t_spike), ("interlock", t_interlock),
+              ("5-standby", t_standby), ("6-alarms", t_alarms), ("spike", t_spike), ("interlock", t_interlock), ("ilkmark", t_ilkmark),
               ("override", t_override), ("assist", t_assist), ("cond", t_cond), ("crowd", t_crowd), ("flat", t_flat), ("talarm", t_talarm), ("clock", t_clock),
-              ("night", t_night), ("reset", t_reset), ("rogue", t_rogue)]
+              ("night", t_night), ("reset", t_reset), ("rogue", t_rogue), ("delays", t_delays), ("links", t_links)]
 FLOOR_TESTS = [("floor", t_floor), ("schedule", t_schedule), ("supply", t_supply), ("keep", t_keep),
                ("floor-reset", t_reset), ("floor-rogue", t_rogue), ("floor-night", t_night)]
 ROOMS_ON = []

@@ -1,0 +1,156 @@
+{
+ "test": "P9",
+ "what": "limited parameters are shown: PvHi = PvLo, SpLo > SpHi, OutLo > OutHi",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "in range: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "PvHi = PvLo: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "SpLo above SpHi: ParLim",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "OutLo above OutHi: ParLim",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "back in range: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_OutLo",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_PvHi",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpLo",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1654.8,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1655.1,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 50.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 0.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1655.7,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1656.7,
+   "set": {
+    "TP1_PvHi": 0.0
+   }
+  },
+  {
+   "t": 1657.3,
+   "set": {
+    "TP1_PvHi": 100.0,
+    "TP1_SpLo": 95.0
+   }
+  },
+  {
+   "t": 1657.8,
+   "set": {
+    "TP1_SpLo": 10.0,
+    "TP1_OutLo": 150.0
+   }
+  },
+  {
+   "t": 1658.4,
+   "set": {
+    "TP1_OutLo": 0.0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TP1_ParLim": false,
+   "TP1_Status": 72,
+   "t": 1656.7
+  },
+  {
+   "TP1_ParLim": true,
+   "TP1_Status": 1096,
+   "t": 1657.3
+  },
+  {
+   "TP1_ParLim": true,
+   "TP1_Status": 1096,
+   "t": 1657.8
+  },
+  {
+   "TP1_ParLim": true,
+   "TP1_Status": 1096,
+   "t": 1658.4
+  },
+  {
+   "TP1_ParLim": false,
+   "TP1_Status": 72,
+   "t": 1659.0
+  }
+ ],
+ "restored": {
+  "TP1_PvHi": 100.0,
+  "TP1_SpLo": 10.0,
+  "TP1_OutLo": 0.0,
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2026-12-10 20:44:31",
+ "build": "DEVLIB_200915"
+}

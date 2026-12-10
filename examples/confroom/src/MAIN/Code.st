@@ -39,6 +39,10 @@ IF SCH_START <= SCH_STOP THEN
 ELSE
     SCHED_ON := CLK_MIN >= SCH_START * 60 OR CLK_MIN < SCH_STOP * 60;
 END_IF;
+HB_OUT := HB_OUT + 1;
+IF HB_OUT > 30000 THEN
+    HB_OUT := 0;
+END_IF;
 (* the floor: the unit runs when the floor asks for it (its own time window is not used then); the duct pressure set value
    comes from the floor's reset while that is enabled *)
 BLDG_SCHED := BLDG_IN;

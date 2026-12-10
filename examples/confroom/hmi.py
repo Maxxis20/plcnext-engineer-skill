@@ -132,7 +132,10 @@ def room_box(p, k, r):
     p.bar(x + 12, y + 160, bw, "%s_HV" % n, WARM)
     p.bar(x + 18 + bw, y + 160, bw, "%s_CV" % n, COLD)
     p.t(x + 12, y + 172, 46, 16, "ALARM", size=12, weight=700, color=RED, visible=d("ALM"))
-    p.t(x + 60, y + 173, 50, 16, "interlock", size=11, weight=700, color=A.AMBER, visible="%s > 0" % d("ILK"))
+    p.t(x + 60, y + 173, 50, 16, "interlock", size=11, weight=700, color=A.AMBER,       # 2 = sensor fault position: the tile
+        visible="%s = 1 OR %s = 3" % (d("ILK"), d("ILK")))                               # says "fault", not interlock
+    p.t(x + w - 46, y + 173, 38, 16, "hand", size=11, weight=700, color=A.AMBER, align="Right",
+        visible="%s%s_HVM_EN OR %s%s_CVM_EN" % (F, n, F, n))                              # a valve by hand
     p.r(x, y, w, h, fill=NONE, line=TEAL, lw=4, visible="%sSELR = %d" % (F, k))               # the room in the pop-up
     p.b(x, y, w, h, " ", write=(F + "SELR", str(k)), fill=NONE, lw=0)                         # click: open the pop-up
 
@@ -315,8 +318,13 @@ def floor_page(cfg):
     row("After hours request", None, None, lamp="AFTER_H", col=AMBER)
     rule("Air handling unit AHU01")
     row("Supply fan running", None, None, lamp="AHU_RUN")
-    row("Supply air", "T_SUP", "°C", fmt="fixed1")
-    row("Duct pressure", "P_DUCT", "Pa")
+    p.t(cx + 150, y - 44, 130, 14, "link lost", size=11, weight=700, color=RED, align="Right", visible=F + "AHU_BAD")   # on the heading's line
+    for label, var, unit, fmt, bad in (("Supply air", "T_SUP", "°C", "fixed1", "TSUP_BAD"), ("Duct pressure", "P_DUCT", "Pa", "fixed0", "P_BAD")):
+        p.t(cx + 16, y + 2, 150, 18, label, size=13)              # a value from a dead link or out of its range is not shown
+        p.v(cx + 168, y, 64, 20, var, fmt=fmt, size=15, visible="NOT %s%s" % (F, bad))
+        p.t(cx + 236, y + 4, 44, 16, unit, size=11, color=DIM, visible="NOT %s%s" % (F, bad))
+        p.t(cx + 168, y + 2, 100, 18, "no value", size=13, weight=700, color=RED, align="Right", visible=F + bad)
+        y += 24
     rule("Duct pressure reset")
     row("Active (else frozen)", None, None, lamp="RST_ACT")
     row("Pressure set value", "P_RST", "Pa")
@@ -419,7 +427,7 @@ def floor_page(cfg):
         p.v(vx + 176, vy + 30, 26, 18, man, fmt="fixed0", size=12, align="Center", visible=on)
         p.b(vx + 204, vy + 28, 30, 22, "+10", step=(F + man, 10), size=11, visible=on)
     for code, word in ((1, "INTERLOCK: never both valves open, the other one is held shut"),
-                       (2, "INTERLOCK: temperature sensor fault, valves at their safe positions"),
+                       (2, "SENSOR FAULT: no temperature, valves at their safe positions"),
                        (3, "INTERLOCK: condensation risk, cooling valve held shut")):
         p.r(ix, y + 164, iw, 22, fill="#FFFCEBCB", line=AMBER, lw=1, radius=4, visible="%sP_ILK = %d" % (F, code))
         p.t(ix + 8, y + 167, iw - 16, 16, word, size=12, weight=700, color="#FF7A4B00", visible="%sP_ILK = %d" % (F, code))
@@ -454,6 +462,7 @@ def floor_page(cfg):
     p.t(ix, y + 96, 180, 16, "chilled water", size=11, color=DIM)
     p.v(ix + 70, y + 94, 36, 18, "T_CHW", size=12)
     p.t(ix + 108, y + 96, 80, 16, "°C, guard 2 K", size=11, color=DIM)
+    p.t(ix, y + 112, 60, 14, "guard on", size=11, weight=700, color=AMBER, visible=F + "P_GRD")   # indication; the alarm only when cooling is wanted
     sx = ix + 196
     p.setter(sx, y + 26, "CO2 set value", "P_CO2_SP", 50, "ppm")
     p.setter(sx, y + 54, "CO2 limit", "P_CO2_LIM", 50, "ppm")
@@ -473,7 +482,8 @@ def floor_page(cfg):
     p.v(ix + 440, y + 44, 36, 14, "P_QMAX", fmt="fixed0", size=11, color=DIM, weight=400)
     p.t(ix + 478, y + 44, 20, 14, "l/s", size=11, color=DIM)
     p.t(ix, y + 62, 70, 16, "Supply air", size=12, color=DIM)
-    p.v(ix + 62, y + 60, 40, 20, "T_SUP", size=14)
+    p.v(ix + 62, y + 60, 40, 20, "T_SUP", size=14, visible="NOT %sTSUP_BAD" % F)
+    p.t(ix + 62, y + 62, 40, 16, "--", size=13, weight=700, color=RED, align="Right", visible=F + "TSUP_BAD")
     p.t(ix + 104, y + 63, 70, 16, "°C (AHU01)", size=11, color=DIM)
     p.t(ix + 180, y + 62, 60, 16, "Minimum", size=12, color=DIM)
     p.v(ix + 232, y + 60, 36, 20, "P_QMIN", fmt="fixed0", size=14)

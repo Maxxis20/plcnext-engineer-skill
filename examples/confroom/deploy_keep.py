@@ -63,6 +63,26 @@ def deploy(what):
             time.sleep(5)
 
 
+def first_minute(names):
+    """right after a download: no valve at a fault position, no step from an empty memory (requirement 4.2)"""
+    t0, prev, worst, flt, seen_max = time.time(), None, 0.0, set(), 0.0
+    while time.time() - t0 < 45:
+        ta = time.time()
+        d = px.read(*["F.%s_%s" % (n, k) for n in names for k in ("HV", "CV", "TFLT")])
+        cur = {k: float(v) for k, v in d.items() if not k.endswith("TFLT")}
+        flt |= {k.split(".")[1].split("_")[0] for k, v in d.items() if k.endswith("TFLT") and v}
+        if prev:
+            dt = max(0.3, ta - tp)
+            worst = max(worst, max(abs(cur[k] - prev[k]) for k in cur) / dt)
+        seen_max = max(seen_max, max(cur.values()))
+        prev, tp = cur, ta
+        time.sleep(0.5)
+    ext = {r["name"] for r in json.load(open(os.path.join(HERE, "rooms.json")))["rooms"] if r.get("bindings")}
+    check("first 45 s after the download: no room with its own sensor at the fault position (in fault: %s, bound outside: %s)"
+          % (sorted(flt) or "none", sorted(ext)), flt <= ext)
+    check("no valve stepped: largest change %.1f %%/s (the loops' pace is 2 %%/s; highest valve %.0f %%)" % (worst, seen_max), worst <= 2.6)
+
+
 WATCH = {"F.CR101_CO2_SP": 750.0, "F.CR108_H_OCC": 22.0, "F.CR104_OVR": 2, "F.T_CHW": 14.0, "F.SEN_ALM_D": 45.0}
 
 
@@ -97,6 +117,7 @@ def main():
         d["rooms"].append(r9)
         json.dump(d, open(rooms_path, "w"), indent=1)
         deploy("nine rooms (CR109 added in rooms.json)")
+        first_minute([r["name"] for r in d["rooms"]])
         after = seen()
         check("after Write and Start the controller has the initial values again", after == first, after)
         check("the ninth room is there and in Auto", px.read("F.CR109_OVR")["F.CR109_OVR"] == 0)
