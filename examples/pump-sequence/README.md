@@ -1,5 +1,7 @@
 # pump-sequence: a pump start sequence in ST over Profinet, with interlocks, trends and a database
 
+Example prompt for this result with the public skill: [PROMPT.md](PROMPT.md).
+
 Two AXC F 2152. Controller A runs a pump start sequence; controller B, a Profinet device, simulates the pump's
 drive and the safety chain, so every fault can be switched on from a script. A also reads the room sensor of
 `../modbus-rtu-room-sensor` (its temperature is one of the start permissives), draws four pages, records two

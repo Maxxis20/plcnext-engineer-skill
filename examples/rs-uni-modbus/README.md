@@ -1,5 +1,7 @@
 # rs-uni-modbus: a Modbus RTU probe
 
+Example prompt for this result with the public skill: [PROMPT.md](PROMPT.md).
+
 For bringing a Modbus RTU device to life on an AXC F 2152 with an AXL F RS UNI 1H: the controller reads six
 registers a second and serves a page where device address, function (3 holding, 4 input) and start address are
 chosen with buttons. It shows the registers raw and each pair as a float in both word orders, and counts good

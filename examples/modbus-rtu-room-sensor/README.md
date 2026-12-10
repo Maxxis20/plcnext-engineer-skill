@@ -1,5 +1,7 @@
 # modbus-rtu-room-sensor: a Modbus RTU room sensor with an operator page shaped like the sensor
 
+Example prompt for this result with the public skill: [PROMPT.md](PROMPT.md).
+
 AXC F 2152 (firmware 2026.0) + AXL F RS UNI 1H + a Modbus RTU room sensor (address 1, 19200 baud, no
 parity). Proven on the controller: all values read once a second without errors; temperature setpoint and fan
 speed written from the page and taken by the sensor.

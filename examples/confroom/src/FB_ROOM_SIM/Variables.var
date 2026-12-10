@@ -1,0 +1,49 @@
+VAR_INPUT
+    HV : REAL;                 (* valve commands, % *)
+    CV : REAL;
+    VAV_SP : REAL;             (* airflow set value, l/s *)
+    T_SUP : REAL;              (* supply air temperature (from the AHU), degC *)
+    P_DUCT : REAL;             (* duct pressure (from the AHU), Pa *)
+    P_REF : REAL := 80.0;      (* pressure at which the open damper passes 1.25 x Q_MAX *)
+    OT : REAL;                 (* outdoor temperature, degC *)
+    RH_BASE : REAL := 35.0;    (* moisture of the supply and outdoor air, as %RH at 21 degC *)
+    CO2_OUT : REAL := 420.0;
+    PEOPLE : INT;              (* test input: people in the room *)
+    GAIN_W : REAL;             (* test input: extra heat, W *)
+    RH_ADD : REAL;             (* test input: extra moisture, as %RH at 21 degC *)
+    T_BROKEN : BOOL;           (* test input: the temperature sensor reads -40 *)
+    VAV_FAIL : BOOL;           (* test input: the branch is blocked: the box opens fully and gets no air *)
+    CO2_STUCK : BOOL;          (* test input: the CO2 sensor's value freezes *)
+    AREA : REAL;               (* m2 *)
+    Q_MAX : REAL;              (* l/s *)
+    TS : REAL;                 (* cycle time, s (times the time-lapse factor) *)
+END_VAR
+
+VAR_OUTPUT
+    RT : REAL := 20.0;
+    RH : REAL := 35.0;
+    CO2 : REAL := 420.0;
+    PIR : BOOL;
+    FLOW : REAL;
+    DAMPER : REAL;             (* damper position, % *)
+END_VAR
+
+VAR
+    rTr : REAL := 20.0;
+    rRh : REAL := 35.0;
+    rCo2 : REAL := 420.0;
+    rHv : REAL;
+    rCv : REAL;
+    rQ : REAL;
+    rFull : REAL;
+    rUA : REAL;
+    rGain : REAL;
+    rTgt : REAL;
+    rK : REAL;
+    rN : REAL;
+    rW1 : REAL;                (* slow saw-tooth waves: the small movement a live sensor always shows *)
+    rW2 : REAL;
+    rW3 : REAL;
+    rPr : REAL;
+    rEs : REAL;                (* saturation pressure at 21 degC over that at the room temperature *)
+END_VAR

@@ -124,6 +124,8 @@ $P shot out.png               # screenshot of the whole desktop. Read the PNG.
   project's Profinet "Name of station" of the controller (lower case, digits, `-`); it labels the PLANT node but
   does not name the device on the network (section "Profinet between controllers").
 - `hmi_server.login: false` switches the operator page's login off. Bench use only; say so to the user.
+- `links` (optional): connects ports of two program instances, `{"F.T_IN": "M.T_OUT"}` (an `InputPort` of one: an
+  `OutputPort` of the other). How a second program sits beside an existing one; proven both ways, REAL and BOOL.
 - `modbus_tcp` (optional): the remote Modbus TCP server and the registers to read, `{"ip": "192.168.1.50",
   "unit": 1, "port": 502, "registers": [{"name": "VALUE_HI", "fc": 4, "address": 0}]}`. Needs a base project
   with the client (`reference/modbus-tcp.md`). `io` links ports to process data (section "I/O modules and ports").
@@ -179,6 +181,9 @@ END_VAR
 - Not tried in ST: `TIME` and the standard timers (`TON`; proven in a diagram), structs. If you need them, write
   a small test POU first and read the errors. Timers can be avoided by counting seconds with the cycle time
   (`acc := acc + TS;`).
+- Names are not case sensitive: a local `rT` clashes with an input `RT`. `{ Retain }` is not a pragma of this
+  tool; `DINT` arithmetic, `LN`, `EXP`, `SQRT`, `CASE ... ELSE` and `RTC.YEAR / MONTH / DAY` are proven
+  (`reference/findings.md`, "Two programs in one project").
 - Avoid IEC keywords and type names as variable names: `DT`, `T`, `EN`, `ENO`, `IN`, `OUT`, `TIME`, `DATE`. A
   variable named like a function or POU (`NEG`, `RS`) gives a warning; one named `LEN` clashes with `LEN`. A
   program instance named `D` is refused ("Invalid program instance name"); `DRV` works.
@@ -304,7 +309,9 @@ below the forced stop, outputs computed from step and interlocks after the seque
 `reference/sequence-st.md` first. Worked example with a drive simulator over Profinet, pages and a test script of
 41 checks: `examples/pump-sequence` (proven on two controllers). A whole unit built this way (air handling unit:
 device modules with Off / Manual / Auto, step chain, staged PI sequence with bumpless hand-over, protection chain
-in ladder, alarm list, plant model, device panels on the page): `examples/ahu01`. Two rules from it: a "stage
+in ladder, alarm list, plant model, device panels on the page): `examples/ahu01`. Many instances of one
+function block type generated from a list, a second program linked to the first by ports, a floor plan page with
+one shared panel and a trend drawn by the page itself: `examples/confroom`. Two rules from it: a "stage
 below at 100 %" stage-up timer must count only while that stage itself controls (a higher stage holds it at
 100 %), and a controller output into a strongly curved actuator (a heat recovery rotor's speed) should be the
 wanted effect, with the speed from the inverse curve.
@@ -394,7 +401,7 @@ def pages():
   `ellipse(id, x, y, w, h, fill, line, line_width=1, fill_by=None, visible=None)`;
   `line(id, x1, y1, x2, y2, color, width=1)`; `poly(id, points, fill, line, line_width=2, fill_by=None)`;
   `button(id, x, y, w, h, text, write=None, step=None, size=14, page=None)` (`page="Trends"`: switch to that page);
-  `chart(id, x, y, w, h, session, pens, minutes=15, sampling_ms=1000, left=(0, 0), right=(0, 0))` (trend chart over a
+  `chart(id, x, y, w, h, session, pens, minutes=15, sampling_ms=1000, left=(0, 0), right=(0, 0), font=18, visible=None)` (trend chart over a
   DataLogger session: `reference/hmi-trends.md`);
   `pump(id, cx, cy, state, r=24, flow="right")`; `valve(id, cx, cy, position, size=20)`.
 - `value(...)` shows one decimal by default (`fmt="fixed1"`; `fixed0`, `fixed2` ...; `fmt=None` for a whole number

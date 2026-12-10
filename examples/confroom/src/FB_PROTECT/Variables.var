@@ -1,0 +1,45 @@
+VAR_INPUT
+    FA01       : BOOL;           (* fire alarm panel contact, normally closed: FALSE = fire *)
+    SB01       : BOOL;           (* emergency stop, normally closed: FALSE = pressed *)
+    TE1        : REAL;           (* coil return water *)
+    TE2        : REAL;           (* supply air *)
+    TE7        : REAL;           (* extract air *)
+    RUN        : BOOL;           (* unit running: TE2 takes part in freeze protection only then *)
+    BAD_TE1    : BOOL;           (* sensor faults *)
+    BAD_TE2    : BOOL;
+    P1_FAULT   : BOOL;           (* pump P1 commanded but no running feedback (motor module fault) *)
+    HN_PRES    : BOOL;           (* heat supply water pressure alarm *)
+    HN_TEMP    : BOOL;           (* heat supply water temperature alarm *)
+    FREEZE_SP  : REAL;           (* freeze limit, degC *)
+    FIRE_T_SUP : REAL;           (* supply air fire limit, degC *)
+    FIRE_T_EXT : REAL;           (* extract air fire limit, degC *)
+    RESET      : BOOL;           (* one-cycle reset pulse *)
+END_VAR
+
+VAR_OUTPUT
+    FRZ_L      : BOOL;           (* latches: set by the cause, reset by RESET once the cause has gone *)
+    FIRE_L     : BOOL;
+    STOP_L     : BOOL;
+    P1_L       : BOOL;
+    HNP_L      : BOOL;
+    HNT_L      : BOOL;
+    SFIRE_L    : BOOL;
+    EFIRE_L    : BOOL;
+    C_FRZ      : BOOL;           (* causes, as they are now *)
+    C_FIRE     : BOOL;
+    C_STOP     : BOOL;
+    C_P1       : BOOL;
+    C_HNP      : BOOL;
+    C_HNT      : BOOL;
+    C_SFIRE    : BOOL;
+    C_EFIRE    : BOOL;
+    TRIP       : BOOL;           (* any latch: the unit stops *)
+    FREEZE_GRP : BOOL;           (* freeze or pump latch: heating valve open, pump on *)
+END_VAR
+
+VAR
+    TE1_LOW : BOOL;
+    TE2_LOW : BOOL;
+    TE2_HOT : BOOL;
+    TE7_HOT : BOOL;
+END_VAR

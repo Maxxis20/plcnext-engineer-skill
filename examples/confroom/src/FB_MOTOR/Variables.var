@@ -1,0 +1,38 @@
+VAR_INPUT
+    MODE     : INT;              (* 0 Off, 1 Manual, 2 Auto (from the page) *)
+    AUTO_CMD : BOOL;             (* start command of the sequences *)
+    AUTO_SPD : REAL;             (* speed of the sequences, % *)
+    ILK      : BOOL;             (* interlock active: wins over every mode, also over Manual *)
+    ILK_CMD  : BOOL;             (* what the interlock forces: FALSE = stop, TRUE = run (freeze protection) *)
+    ILK_SPD  : REAL;             (* speed forced by the interlock, % *)
+    FDB      : BOOL;             (* running feedback *)
+    DRV_OK   : BOOL := TRUE;     (* drive fault contact, normally closed: FALSE = fault *)
+    SUP_T    : REAL := 10.0;     (* supervision: feedback must follow the command within this time, s *)
+    MIN_SPD  : REAL := 0.0;      (* speed limits while running, % *)
+    MAX_SPD  : REAL := 100.0;
+    RESET    : BOOL;             (* clears a latched fault *)
+    TS       : REAL;             (* cycle time, s *)
+END_VAR
+
+VAR_IN_OUT
+    MAN_CMD : BOOL;              (* manual command from the page; takes over the running state at Auto -> Manual *)
+    MAN_SPD : REAL;              (* manual speed from the page, % *)
+END_VAR
+
+VAR_OUTPUT
+    CMD    : BOOL;               (* start command to the drive *)
+    SPD    : REAL;               (* speed to the drive, % *)
+    FAULT  : BOOL;               (* latched until RESET *)
+    STATE  : INT;                (* 0 stopped, 1 running, 2 fault, 3 starting, 4 stopping *)
+    HOURS  : REAL;               (* run hours (feedback) *)
+    STARTS : DINT;               (* number of starts (command rising) *)
+    SUP    : REAL;               (* supervision timer, s *)
+    ILK_ON : BOOL;               (* interlock active *)
+END_VAR
+
+VAR
+    iPrev    : INT := -1;
+    xPrevCmd : BOOL;
+    xRc      : BOOL;
+    rRs      : REAL;
+END_VAR

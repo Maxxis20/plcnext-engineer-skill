@@ -1,5 +1,7 @@
 # spot-price: electricity spot price in a controller program
 
+Example prompt for this result with the public skill: [PROMPT.md](PROMPT.md).
+
 AXC F 2152 (firmware 2026.0) gets day-ahead electricity prices from a small bridge on another machine over MQTT,
 runs one load by them (a simulated storage tank heater) and shows them on a page: the price now, the upcoming
 prices as bars, the plan and its settings. On the page the operator chooses the **area** (15 Nordic and Baltic

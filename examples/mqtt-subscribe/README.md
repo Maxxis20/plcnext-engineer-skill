@@ -1,5 +1,7 @@
 # mqtt-subscribe: values from an MQTT broker into the program
 
+Example prompt for this result with the public skill: [PROMPT.md](PROMPT.md).
+
 AXC F 2152 (firmware 2026.0) subscribes to one topic on a broker at 192.168.1.50 and takes two numbers out of each
 message: the uplinks of one LoRaWAN device as a ChirpStack network server publishes them (JSON, decoded values
 under `object`). `TEMP` and `HUM` are the device's `temperature` and `humidity`, `FCNT` its frame counter, `AGE`

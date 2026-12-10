@@ -1,0 +1,144 @@
+VAR_INPUT
+    RT : REAL;                 (* room temperature, degC *)
+    RT_BAD : BOOL;             (* status of the temperature input: bad / stale *)
+    RH : REAL;                 (* relative humidity, %RH *)
+    RH_SBAD : BOOL;            (* status of the humidity input: bad / stale *)
+    CO2 : REAL;                (* ppm *)
+    CO2_SBAD : BOOL;           (* status of the CO2 input: bad / stale *)
+    PIR : BOOL;                (* occupancy sensor *)
+    FLOW : REAL;               (* measured VAV airflow, l/s *)
+    DAMPER : REAL;             (* VAV damper position, % *)
+    SCHED : BOOL;              (* building schedule: in use *)
+    VAV_INH : BOOL;            (* airflow alarm held off: AHU stopped or just started, no duct pressure *)
+    HV_FAULT : BOOL;           (* valve fault inputs (placeholders for actuator feedback) *)
+    CV_FAULT : BOOL;
+    MODE_OVR : INT;            (* 0 auto, 1 occupied, 2 standby, 3 unoccupied; anything else counts as auto *)
+    OVR_TIME : REAL := 14400.0;   (* an override ends by itself after this, s; 0 = never *)
+    HV_MAN_EN : BOOL;          (* operator: heating valve by hand *)
+    HV_MAN : REAL;
+    CV_MAN_EN : BOOL;          (* operator: cooling valve by hand *)
+    CV_MAN : REAL;
+    H_OCC : REAL := 21.0;      (* heating / cooling set values per mode, degC *)
+    C_OCC : REAL := 24.0;
+    H_STBY : REAL := 19.0;
+    C_STBY : REAL := 26.0;
+    H_UNOCC : REAL := 16.0;
+    C_UNOCC : REAL := 28.0;
+    OFFSET : REAL;             (* operator offset, K, limited to +-3, not used in unoccupied *)
+    CO2_SP : REAL := 800.0;    (* airflow starts to rise *)
+    CO2_LIM : REAL := 1000.0;  (* airflow at the room's maximum *)
+    RH_LIM : REAL := 60.0;     (* airflow rises above this, maximum 10 %RH higher *)
+    Q_MAX : REAL;              (* airflow limits of the room, l/s *)
+    Q_OCC : REAL;
+    Q_STBY : REAL;
+    Q_UNOCC : REAL;
+    PIR_HOLD : REAL := 900.0;  (* off-delay of the occupancy, s *)
+    KP : REAL := 20.0;         (* valve PI: % per K *)
+    TI : REAL := 300.0;        (* s *)
+    HV_FAULTPOS : REAL := 30.0;   (* heating valve while the temperature sensor is faulty (frost-safe) *)
+    T_BAD_D : REAL := 5.0;     (* a temperature fault must last this long before the safe positions, s *)
+    CO2_RANGE : REAL := 5000.0;   (* CO2 above the sensor's range = sensor fault (at the limit for hours is a crowded room, not a fault) *)
+    FLAT_D : REAL := 28800.0;  (* warning only: a value that has not moved for this much OCCUPIED time, s (8 h) *)
+    RES_T : REAL := 0.1;       (* one resolution step of the sensors: a movement of this much counts as alive *)
+    RES_C : REAL := 1.0;
+    RES_H : REAL := 0.1;
+    COND_D : REAL := 60.0;     (* the condensation guard switches after this long, on and off, s *)
+    VLV_RATE : REAL := 2.0;    (* a loop moves its valve at most this fast, % per s *)
+    T_CHW : REAL := 15.0;      (* chilled water flow temperature, degC *)
+    DEW_MARGIN : REAL := 2.0;  (* cooling valve shut when the dew point is closer than this to T_CHW, K *)
+    CO2_ALM : REAL := 1200.0;  (* CO2 high alarm limit, ppm *)
+    CO2_ALM_D : REAL := 600.0; (* alarm delays, s *)
+    TEMP_ALM_D : REAL := 900.0;
+    TEMP_HOLD : REAL := 3600.0;   (* no temperature alarm for this long after a mode change, s *)
+    SEN_ALM_D : REAL := 30.0;
+    VAV_ALM_D : REAL := 300.0;
+    ROGUE_D : REAL := 1800.0;  (* damper above 95 % with an airflow alarm for this long: rogue zone, s *)
+    ACK : BOOL;                (* acknowledge *)
+    MON_RST : BOOL;            (* reset the test monitor BOTH *)
+    TS : REAL;                 (* cycle time, s *)
+END_VAR
+
+VAR_OUTPUT
+    OCC : BOOL;                (* PIR held by the off-delay *)
+    FLAT_W : BOOL;             (* maintenance warning: a sensor value has not moved for FLAT_D of occupied time *)
+    HOLD_LEFT : REAL;          (* s *)
+    MODE : INT := 3;           (* 1 occupied, 2 standby, 3 unoccupied *)
+    OVR_ACT : INT;             (* override in force *)
+    OVR_LEFT : REAL;           (* s *)
+    OVR_CLR : BOOL;            (* the caller sets its override back to 0: ended or not a valid value *)
+    SP_H : REAL := 16.0;       (* set values in force *)
+    SP_C : REAL := 28.0;
+    Q_MIN : REAL;              (* airflow minimum of the mode *)
+    HV : REAL;                 (* heating valve, % *)
+    CV : REAL;                 (* cooling valve, % *)
+    ILK : INT;                 (* 0 none; 1 valve interlock acts against a command; 2 sensor fault: safe positions; 3 condensation guard shuts the cooling valve *)
+    VAV_SP : REAL;             (* airflow set value to the VAV box, l/s *)
+    D_CO2 : REAL;              (* airflow demands, l/s *)
+    D_COOL : REAL;
+    D_RH : REAL;
+    COMFORT : INT := 1;        (* 0 below heating set value, 1 comfortable, 2 above cooling set value *)
+    TDEW : REAL;               (* dew point of the room air, degC *)
+    T_BAD : BOOL;              (* sensor checks, at once *)
+    T_FLT : BOOL;              (* temperature fault after its debounce: safe positions *)
+    CO2_BAD : BOOL;
+    RH_BAD : BOOL;
+    ALM_CO2 : BOOL;
+    ALM_TEMP : BOOL;
+    ALM_SENSOR : BOOL;
+    ALM_VAV : BOOL;
+    ALM_HV : BOOL;
+    ALM_CV : BOOL;
+    ALM_COND : BOOL;           (* condensation risk *)
+    ANY_ALM : BOOL;
+    ALM_ST : INT;              (* 0 normal, 1 active not acknowledged, 2 active acknowledged, 3 gone not acknowledged *)
+    ROGUE : BOOL;              (* this room must not drive the duct pressure reset *)
+    BOTH : BOOL;               (* test monitor: both valves above 1 % in the same cycle (must stay FALSE) *)
+END_VAR
+
+VAR
+    rHold : REAL;
+    rOfs : REAL;
+    rE : REAL;
+    rIH : REAL;
+    rIC : REAL;
+    rOutH : REAL;              (* loop outputs after the rate limit *)
+    rOutC : REAL;
+    rY : REAL;
+    rD : REAL;
+    rTg : REAL := 20.0;        (* last good room temperature: what the loops see *)
+    rRefT : REAL;              (* flat-line supervision: reference values and times without movement *)
+    rRefC : REAL;
+    rRefH : REAL;
+    tFlT : REAL;
+    tFlC : REAL;
+    tFlH : REAL;
+    xRel : BOOL;               (* the loop was blocked in the cycle before *)
+    xBlkH : BOOL;
+    xBlkC : BOOL;
+    xCraw : BOOL;
+    tCond : REAL;
+    tCb : REAL;                (* s the temperature or the humidity has been bad *)
+    rHc : REAL;
+    rCc : REAL;
+    rSpan : REAL;
+    rFb : REAL;
+    rX : REAL;
+    rG : REAL;
+    xCond : BOOL;
+    xCo2Hi : BOOL;
+    iOvr : INT;
+    iOvrOld : INT;
+    tOvr : REAL;
+    iModeOld : INT;
+    tMode : REAL := 99999.0;
+    tTb : REAL;
+    tCo2 : REAL;
+    tTemp : REAL;
+    tSen : REAL;
+    tVav : REAL;
+    tRog : REAL;
+    rBand : REAL;
+    iAlm : INT;
+    iAlmOld : INT;
+    xUnack : BOOL;
+END_VAR

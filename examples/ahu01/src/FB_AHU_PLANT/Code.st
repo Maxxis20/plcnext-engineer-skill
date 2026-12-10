@@ -28,8 +28,10 @@ rTv1(X := TV1, RATE := 100.0 / VALVE_T, TS := TS);
 rTv2(X := TV2, RATE := 100.0 / VALVE_T, TS := TS);
 TV1_FB := rTv1.Y;
 TV2_FB := rTv2.Y;
-SF_FDB := NSF > 5.0 AND NOT INJ_SF;
-EF_FDB := NEF > 5.0 AND NOT INJ_EF;
+(* run feedback as a drive gives it: gone with the command, not when the wheel has coasted down (a stop from
+   full speed takes longer than the modules' supervision time and latched a false fault) *)
+SF_FDB := SF_CMD AND NSF > 5.0 AND NOT INJ_SF;
+EF_FDB := EF_CMD AND NEF > 5.0 AND NOT INJ_EF;
 P1_FDB := P1_CMD AND NOT INJ_P1;
 SC3_OK := NOT INJ_ROTOR;
 FA01 := NOT INJ_FIRE;

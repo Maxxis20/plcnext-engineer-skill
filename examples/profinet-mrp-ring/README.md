@@ -1,5 +1,7 @@
 # profinet-mrp-ring: a Profinet MRP ring with diagnosis pages on the controller
 
+Example prompt for this result with the public skill: [PROMPT.md](PROMPT.md).
+
 Controller A, controller B (a Profinet device) and a SCALANCE XC216 managed switch in one MRP ring: the switch is
 the MRP manager, A and B are clients. A runs the pump sequence of `../pump-sequence` and adds a page "Network"
 that shows the ring and the Profinet state of every device, read by the program itself (the switch's CLI side,

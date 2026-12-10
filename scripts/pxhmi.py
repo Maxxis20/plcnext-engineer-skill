@@ -152,9 +152,9 @@ class Page:
         self._obj("Button", oid, x, y, w, h, attrs, fill, act + self._dyn(visible), extra, tab="true")
 
     def chart(self, oid, x, y, w, h, session, pens, minutes=15, sampling_ms=1000, mode="Raw", left=(0, 0), right=(0, 0),
-              zoom=False, line="#FFCCD0D2"):
+              zoom=False, line="#FFCCD0D2", visible=None, font=18):
         """Trend chart over a DataLogger session (pxproj set_datalogger / program.json "datalogger"); it shows only
-        what the session has recorded. pens = [(variable, colour, "Left" | "Right"), ...], one per variable of the
+        what the session has recorded. font = size of the axis labels and the legend (a small chart: 11). pens = [(variable, colour, "Left" | "Right"), ...], one per variable of the
         session, in the session's order (Engineer rebuilds the pens when they differ). left / right = (min, max) of
         the axis, (0, 0) = automatic; the right axis is shown when a pen uses it. Raw mode: every sample, at most
         1000 per pen, time range = samples x sampling interval; Downsample: at most 100 points over the range."""
@@ -181,7 +181,7 @@ class Page:
             '<PreloadData>false</PreloadData>\n<AllowZoom>%s</AllowZoom>\n%s\n%s\n'
             '<HorizontalAxis><MajorTickCount>0</MajorTickCount><MinorTickCount>0</MinorTickCount></HorizontalAxis>\n'
             '<TimeRange>%s</TimeRange>\n</HmiObject>'
-            % (hid(oid), line, FONT % (18, 400, "#FF3E3D40"), x, y, x, y, SCOPES, w, h, trends, escape(session),
+            % (hid(oid), line, FONT % (font, 400, "#FF3E3D40"), x, y, x, y, self._dyn(visible) + SCOPES, w, h, trends, escape(session),
                "".join("<string>%s</string>" % pa for pa in paths), sampling_ms, mode, samples, str(zoom).lower(),
                axis("LeftAxis", "true", left), axis("RightAxis", str(has_right).lower(), right), tr))
 

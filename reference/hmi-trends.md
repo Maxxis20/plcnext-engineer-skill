@@ -56,7 +56,9 @@ p.chart("SpCh", 40, 134, 1200, 246, "Speed",
 p.button("GoTrends", 930, 100, 110, 32, "Trends  ›", page="Trends")     # page switch
 ```
 
-`chart(id, x, y, w, h, session, pens, minutes=15, sampling_ms=1000, mode="Raw", left=(0, 0), right=(0, 0), zoom=False)`
+`chart(id, x, y, w, h, session, pens, minutes=15, sampling_ms=1000, mode="Raw", left=(0, 0), right=(0, 0), zoom=False, font=18, visible=None)`
+(`font`: the chart object's font size, which did not change the axis labels as drawn; `visible`: an expression, the chart hides
+when it is false: proven with one chart per room over the same session, only the selected room's shown)
 
 - `pens`: `(variable, colour, "Left" | "Right")`, **one per variable of the session, in the session's order**. If
   the pens and the session differ, Engineer throws the pens away and makes new ones with its default colours. The

@@ -1,5 +1,7 @@
 # profinet-pair: two controllers exchange 16 bytes each way over Profinet
 
+Example prompt for this result with the public skill: [PROMPT.md](PROMPT.md).
+
 Controller A (192.168.1.10) is the Profinet controller, controller B (192.168.1.11) a Profinet device with the
 station name `plc-b`. B reads three registers of a Modbus TCP server at 192.168.1.50 (temperature x 10,
 humidity x 10, battery mV) and sends them to A with its own counter and a status bit. A sends its counter and a

@@ -1,5 +1,7 @@
 # opcua-pair: two controllers share values over OPC UA
 
+Example prompt for this result with the public skill: [PROMPT.md](PROMPT.md).
+
 Controller A (192.168.1.10) is the server: its program has three variables flagged `{ EHMI, OPC }` and the
 project shows the flagged ones (`"opcua": {"visibility": "marked"}`). Controller B (192.168.1.11) runs the
 firmware's OPC UA client, configured, not programmed: every 500 ms it reads `M.TEMP` of A into its `M.A_TEMP`

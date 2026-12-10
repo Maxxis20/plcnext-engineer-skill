@@ -1,0 +1,32 @@
+VAR_INPUT
+    MODE     : INT;              (* 0 Off (closed), 1 Manual, 2 Auto *)
+    AUTO_POS : REAL;             (* position of the sequences, % *)
+    ILK      : BOOL;             (* interlock active: wins over every mode *)
+    ILK_POS  : REAL;             (* position forced by the interlock, % *)
+    FDB_POS  : REAL;             (* position feedback, % *)
+    SUP_T    : REAL := 150.0;    (* feedback may differ by more than TOL for this long, s (stroke 120 s) *)
+    TOL      : REAL := 5.0;      (* % *)
+    RESET    : BOOL;
+    TS       : REAL;
+END_VAR
+
+VAR_IN_OUT
+    MAN_POS : REAL;              (* manual position from the page; takes over the position at Auto -> Manual *)
+END_VAR
+
+VAR_OUTPUT
+    POS    : REAL;               (* position command, % *)
+    FAULT  : BOOL;               (* latched until RESET *)
+    STATE  : INT;                (* 0 closed, 1 open, 2 fault, 3 moving *)
+    HOURS  : REAL;               (* hours open (above 1 %) *)
+    STARTS : DINT;               (* openings from closed *)
+    SUP    : REAL;
+    ILK_ON : BOOL;
+    DEV    : REAL;               (* command - feedback, % *)
+END_VAR
+
+VAR
+    iPrev  : INT := -1;
+    xOpen  : BOOL;
+    rP     : REAL;
+END_VAR

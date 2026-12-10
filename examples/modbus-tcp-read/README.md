@@ -1,5 +1,7 @@
 # modbus-tcp-read: values from a Modbus TCP server
 
+Example prompt for this result with the public skill: [PROMPT.md](PROMPT.md).
+
 AXC F 2152 (firmware 2026.0) reads three input registers of a server at 192.168.1.50 with the firmware's own
 Modbus TCP client: a float in registers 0-1 (high word first) and a value x 10 in register 100. The page shows
 both values, the raw registers, a lamp for the connection (`STATE`) and the client's counters for lost

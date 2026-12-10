@@ -1,5 +1,7 @@
 # DH-ex2 on PLCnext: district heating substation
 
+Example prompt for this result with the public skill: [PROMPT.md](PROMPT.md).
+
 Same example as the Ouman (`ouflex-ba-tool-skill/examples/dh-ex2`) and Schneider
 (`ebo-workstation-skill/examples/dh-ex2`) versions: domestic hot water and heating, one control valve and one
 pump each, after example connection 2 of Finnish Energy publication K1/2013. Target: AXC F 2152, firmware 2026.0.

@@ -1,0 +1,87 @@
+{
+ "name": "CONFROOM",
+ "base": "VPLC2000X86-2026.0",
+ "pous": [
+  {
+   "name": "FB_LAG",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_RAMP",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_PI",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_MOTOR",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_VALVE",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_DAMPER",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_AHU_PLANT",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_PROTECT",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_ROOM",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_ROOM_SIM",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "MAIN",
+   "kind": "Program"
+  },
+  {
+   "name": "FLOOR",
+   "kind": "Program"
+  }
+ ],
+ "tasks": [
+  {
+   "name": "Cyclic100",
+   "interval_ms": 100,
+   "instances": [
+    {
+     "name": "M",
+     "program": "MAIN"
+    },
+    {
+     "name": "F",
+     "program": "FLOOR"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "F.T_SUP_IN": "M.AHU_TE2",
+  "F.P_DUCT_IN": "M.AHU_PE1",
+  "F.AHU_RUN_IN": "M.AHU_SF_RUN",
+  "M.BLDG_IN": "F.BLDG_OUT",
+  "M.P_EXT_IN": "F.P_SP_OUT",
+  "M.Q_FLOOR_IN": "F.Q_TOT_OUT",
+  "M.P_RST_EN_IN": "F.RST_EN_OUT"
+ },
+ "target": {
+  "ip": "192.168.1.10"
+ },
+ "hmi": "hmi.py",
+ "hmi_server": {
+  "login": false,
+  "rest": true
+ }
+}

@@ -505,3 +505,56 @@ library, no licence. It only publishes (no subscribe), QoS 0, one broker.
   (**proven**).
 - Do not edit `pxe.sh` while one of its commands runs: bash reads the file as it goes ("bar: command not found").
 - Ctrl+O does nothing on Engineer's start page (no project open); the Open button of the toolbar does.
+
+## Two programs in one project, more ST facts, REST from elsewhere (2026-12-09, virtual controller, firmware 2026.6.1)
+
+- **Port to port between two program instances** (**proven**, both directions, REAL and BOOL): the IN port's `Role`
+  goes into the `Datum` of the OUT port it reads (the same form as a connection to process data). `program.json`:
+  `"links": {"F.T_SUP_IN": "M.AHU_TE2", "M.BLDG_IN": "F.BLDG_OUT"}` (IN port: OUT port); `pxproj.py` `add_ports`.
+  Used to put a second program beside an existing one (a floor of rooms beside an air handling unit) without
+  merging their sources. Not tried: one OUT port read by several IN ports.
+- **Names are not case sensitive**: a local `rT` beside an input `RT` gives "A variable with the name 'rT' does
+  already exist". A variable named like a standard function (`SEL`) gives the warning "was named like a program
+  organization unit".
+- **Proven to compile and run**: `DINT` with plain literals and `/`, `MOD` (calendar arithmetic: days since 1970,
+  weekday, European summer time), `TO_DINT` / `TO_INT` between INT and DINT, `LN`, `SQRT`, `ABS`, `CASE` with an
+  `ELSE` branch, `RTC.YEAR / MONTH / DAY` (UINT, USINT) beside `HOURS / MINUTES`, a function block with about 50
+  inputs called with named arguments, 600 lines of generated ST in one program, initial values on `VAR_INPUT`.
+- **Not taken**: `{ Retain }` in a declaration ("The pragma with the name 'RETAIN' cannot be found"). The form
+  the tool wants is not known; operator values that must survive a Write and Start are saved and written back
+  over REST (`examples/confroom/sets.py`). A lone `;` as an empty statement was avoided, not tried.
+- A program has no local time: `RTC` is UTC. Local time, weekday and summer time were computed in ST
+  (`examples/confroom/gen.py`, section clock), with a test clock input to prove month ends and the change days.
+- **REST without the Engineer machine**: `https://<controller>/_pxc_api/api/variables` answers any client that
+  reaches the controller (for the virtual controller also through the host's forwarded port). Reading 40 values
+  takes about 30 ms, against 8-10 s per `pxe.sh read`: test scripts should talk to it directly
+  (`examples/confroom/px.py`: read, set, wait). Booleans are written as `"true"` / `"false"`.
+- The measured task cycle: a REAL counting `TS` per cycle against the wall clock over 30 s gave 1.0014 (task 100 ms).
+- `pxhmi.chart(..., visible=...)`: the chart hides (seen: eight charts at one place, one per room, only the
+  selected room's drawn). `font=` writes the chart object's font size; the axis labels on the page stayed large with 11 (no visible effect: the
+  chart draws its own labels). A chart lower than about 200 px leaves little room for the plot.
+
+## A floor beside a unit: what a second day of tests found (2026-12-10, virtual controller)
+
+- **A plant model's feedback must behave like the signal the module supervises.** The AHU01 example's fan run
+  feedback followed the coasting wheel (`NSF > 5.0`): a stop from 60 % speed took 16.5 s, longer than the motor
+  module's 15 s supervision, and latched a false fan fault. It showed only when a floor program stopped the unit
+  from full speed. Now `SF_FDB := SF_CMD AND NSF > 5.0` (a drive's run relay), and the FANS OFF step waits for
+  the coast-down itself.
+- **Model the conserved quantity, derive the measured one.** A room model that gave RH directly (people and
+  airflow) kept its RH while the room warmed, so the dew point computed from RH and temperature rose with the
+  room and a condensation guard never let go. The model keeps the moisture content and derives RH at the room's
+  temperature (Magnus, `EXP` on REAL: compiles and runs).
+- **Write and Start puts every variable back to its initial value.** (A DataLogger session's history was still on the page's chart after a download with the same
+  session definition: seen once.) Operator
+  values: save over REST before, write back after, read back and compare, skipping values the program itself
+  overwrites in the current state (hand values that follow in Auto). `examples/confroom/sets.py`.
+- **One scaled cycle time for control and model** (`TS * FF` into both) lets a test of hours run in minutes with
+  the same control behaviour; a model-only fast-forward leaves the control's timers in real time. A test that
+  measures a delay in real seconds sets the factor to 1.
+- **Tests**: before waiting on a plant, check it is not stopped by a latched fault and say so; let the loops come
+  to rest before measuring a valve movement (the test before leaves them moving); compare counts with the count
+  before the stimulus, not with a constant (a room on an external value without a writer is already out).
+- **Engineer was found closed after some hours** without a message: `pxe.sh check` before `open` in a long session.
+- `pxe.sh open` of another project while test scripts talk REST to the controller disturbs nothing: a compile
+  check of a second project needs no free controller.

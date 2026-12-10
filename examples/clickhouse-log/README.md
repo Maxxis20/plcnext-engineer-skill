@@ -1,5 +1,7 @@
 # clickhouse-log: values from the controller into ClickHouse, over HTTP
 
+Example prompt for this result with the public skill: [PROMPT.md](PROMPT.md).
+
 The ClickHouse client of `../pump-sequence` on its own: `FB_TXT` (text into bytes) and `FB_CH` (samples, batched
 inserts, a query read back), and a `MAIN` that stores one counting value (`RAMP`) every second and counts its
 rows once a minute. Design, limits and security: `../../reference/clickhouse.md`.

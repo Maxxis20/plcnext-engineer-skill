@@ -1,0 +1,452 @@
+VAR_EXTERNAL
+    RTC : RTC_TYPE;  (* controller clock (UTC), system variable *)
+END_VAR
+
+VAR
+    (* --- cycle, clock, time program --- *)
+    TS : REAL := 0.1 { EHMI };  (* task cycle, s *)
+    INIT : BOOL;
+    TZ_H : INT := 2 { EHMI };  (* local time = UTC + TZ_H *)
+    (* --- connections to the floor (program FLOOR) --- *)
+    FLOOR_LINK : BOOL := TRUE { EHMI };  (* use the floor's run request and duct pressure reset *)
+    BLDG_IN : BOOL { InputPort };
+    P_EXT_IN : REAL { InputPort };
+    P_RST_EN_IN : BOOL { InputPort };
+    BLDG_SCHED : BOOL { EHMI };
+    SP_PE1_ACT : REAL := 80.0 { EHMI };  (* duct pressure set value in force *)
+    Q_FLOOR_IN : REAL { InputPort };  (* total airflow the floor's VAV boxes take, l/s *)
+    Q_FLOOR : REAL { EHMI };
+    Q_DESIGN : REAL := 912.0 { EHMI };  (* sum of the rooms' maximum airflows, l/s *)
+    PE1_DROP : REAL := 0.4 { EHMI };  (* share of the duct pressure lost at the design airflow (model) *)
+    rQn : REAL;
+    CLK_H : INT { EHMI };
+    CLK_M : INT { EHMI };
+    CLK_MIN : INT;
+    SCH_START : INT := 6 { EHMI };  (* time program start hour *)
+    SCH_STOP : INT := 22 { EHMI };  (* time program stop hour *)
+    SCHED_ON : BOOL { EHMI };
+    HS10 : BOOL { EHMI };  (* extended run push button (page writes TRUE) *)
+    HS10_RUN : REAL := 3600.0 { EHMI };
+    HS10_T : REAL { EHMI };  (* extended run left, s *)
+    MIN_PREV : INT := -1;
+    H_PREV : INT;
+    DM_SUM : REAL;
+    DM_CNT : INT;
+    DM_HSUM : REAL := 5.0;
+    DM_HCNT : INT := 1;
+    OT_DAY : REAL := 5.0 { EHMI };  (* previous day's mean outdoor temperature *)
+    (* --- unit mode, season, page commands --- *)
+    AOM : INT := 2 { EHMI };  (* 0 Off, 1 Manual run, 2 Auto (time program) *)
+    SEASON_SEL : INT { EHMI };  (* 0 automatic, 1 heating, 2 cooling *)
+    SEAS_AUTO : BOOL;
+    SEASON : BOOL { EHMI };  (* TRUE = cooling season *)
+    HEAT_MODE : BOOL { EHMI };  (* warm water in the cooling coil *)
+    DEMAND : BOOL { EHMI };  (* the unit should run *)
+    RESET_CMD : BOOL { EHMI };  (* page: reset (one pulse) *)
+    ACK_CMD : BOOL { EHMI };  (* page: acknowledge all *)
+    RST : BOOL;
+    ACK : BOOL;
+    UNIT_ST : INT { EHMI };  (* 0 stopped, 1 starting, 2 running, 3 stopping, 4 tripped, 5 stopped by fault *)
+    UNIT_RUN : BOOL { EHMI };
+    ANIM : BOOL { EHMI };  (* fan blades phase *)
+    ANIM_T : REAL;
+    ANIM_N : INT { EHMI };  (* page animation phase 0..2: flow marks, fan blades, rotor *)
+    POP : INT { EHMI };  (* Overview: open panel, 0 none, 1..8 device, 9 steps (one value for every browser) *)
+    POP_OLD : INT;
+    POP_T : REAL;
+    ANIM_NT : REAL;
+    SF_PH : INT { EHMI };  (* blade phase 0..3 of the fans and line phase of the rotor on the page, stepped with the actual speed *)
+    EF_PH : INT { EHMI };
+    RO_PH : INT { EHMI };
+    SF_PHT : REAL;
+    EF_PHT : REAL;
+    RO_PHT : REAL;
+    (* --- set values --- *)
+    SP_PE1 : REAL := 80.0 { EHMI };
+    SP_PE2 : REAL := 60.0 { EHMI };
+    FAN_KP : REAL := 0.2 { EHMI };
+    FAN_TI : REAL := 20.0 { EHMI };
+    FAN_MIN : REAL := 20.0 { EHMI };
+    FAN_MAX : REAL := 60.0 { EHMI };
+    ET_X1 : REAL := 18.0 { EHMI };
+    SP_Y1 : REAL := 21.5 { EHMI };
+    ET_X2 : REAL := 23.0 { EHMI };
+    SP_Y2 : REAL := 16.0 { EHMI };
+    ST_FAULT_SP : REAL := 19.0 { EHMI };
+    ACTIVE_SP : REAL { EHMI };
+    HRU_KP : REAL := 4.0 { EHMI };
+    HRU_TI : REAL := 90.0 { EHMI };
+    ROT_LIN : BOOL := TRUE { EHMI };  (* rotor stage output = share of the full recovery, speed from the inverse curve *)
+    ROT_N0 : REAL := 17.5 { EHMI };  (* rotor: no recovery at or below this speed, % *)
+    ROT_NK : REAL := 10.0 { EHMI };  (* rotor: speed constant of the recovery curve, % *)
+    CCH_KP : REAL := 2.0 { EHMI };
+    CCH_TI : REAL := 90.0 { EHMI };
+    HC_KP : REAL := 2.0 { EHMI };
+    HC_TI : REAL := 90.0 { EHMI };
+    COOL_KP : REAL := 2.0 { EHMI };
+    COOL_TI : REAL := 90.0 { EHMI };
+    T_DZ : REAL := 0.1 { EHMI };
+    NZ : REAL := 0.5 { EHMI };
+    STAGE_UP : REAL := 30.0 { EHMI };
+    STAGE_DN : REAL := 30.0 { EHMI };
+    COOL_REC_H : REAL := 2.0 { EHMI };
+    PH_ST : REAL := 9.0 { EHMI };
+    PH_VALVE : REAL := 75.0 { EHMI };
+    PH_VALVE_HM : REAL := 50.0 { EHMI };
+    PH_START : REAL := 25.0 { EHMI };  (* heating valve position the controller starts from after the pre-heat, % *)
+    HRU_HOLD_S : REAL := 1200.0 { EHMI };
+    FROST_LIM : REAL := 50.0 { EHMI };
+    COIL_ST : REAL := 10.0 { EHMI };
+    COIL_KP : REAL := 5.0 { EHMI };
+    COIL_TI : REAL := 60.0 { EHMI };
+    FREEZE_SP : REAL := 6.0 { EHMI };
+    FIRE_T_SUP : REAL := 50.0 { EHMI };
+    FIRE_T_EXT : REAL := 50.0 { EHMI };
+    P1_START_OT : REAL := 9.0 { EHMI };
+    P1_STOP_OT : REAL := 11.0 { EHMI };
+    P1_START_TE1 : REAL := 12.0 { EHMI };
+    P1_STOP_TE1 : REAL := 14.0 { EHMI };
+    P1_OFF_DELAY : REAL := 300.0 { EHMI };
+    RUNON_S : REAL := 10.0 { EHMI };  (* fan run-on before the dampers close, s *)
+    (* --- plant model inputs (Test page) --- *)
+    TOUT : REAL := 0.0 { EHMI };  (* outdoor temperature of the model *)
+    DT_LOAD : REAL { EHMI };
+    FF : REAL := 1.0 { EHMI };  (* fast-forward of the slow thermal lags *)
+    INJ_FREEZE : BOOL { EHMI };
+    INJ_FIRE : BOOL { EHMI };
+    INJ_ESTOP : BOOL { EHMI };
+    INJ_P1 : BOOL { EHMI };
+    INJ_SF : BOOL { EHMI };
+    INJ_EF : BOOL { EHMI };
+    INJ_FILTER : BOOL { EHMI };
+    INJ_ROTOR : BOOL { EHMI };
+    HN_PRES : BOOL { EHMI };
+    HN_TEMP : BOOL { EHMI };
+    (* --- measurements --- *)
+    TE00 : REAL { EHMI };
+    TE1 : REAL { EHMI };
+    TE2 : REAL { EHMI };
+    TE3 : REAL { EHMI };
+    TE4 : REAL { EHMI };
+    TE5 : REAL { EHMI };
+    TE6 : REAL { EHMI };
+    TE7 : REAL { EHMI };
+    TE8 : REAL { EHMI };
+    TE10_1 : REAL { EHMI };
+    TE10_2 : REAL { EHMI };
+    TE10_3 : REAL { EHMI };
+    ROOM_AVG : REAL { EHMI };
+    PE1 : REAL { EHMI };
+    PE2 : REAL { EHMI };
+    PDE1 : REAL { EHMI };
+    PDE2 : REAL { EHMI };
+    PDE3 : REAL { EHMI };
+    PDE4 : REAL { EHMI };
+    PDE10 : REAL { EHMI };
+    PDE20 : REAL { EHMI };
+    Q_SUP : REAL { EHMI };
+    Q_EXT : REAL { EHMI };
+    FZ1_POS : REAL { EHMI };
+    FZ2_POS : REAL { EHMI };
+    TV1_FB : REAL { EHMI };
+    TV2_FB : REAL { EHMI };
+    NSF : REAL { EHMI };
+    NEF : REAL { EHMI };
+    NRO : REAL { EHMI };
+    HRU_EFF : REAL { EHMI };
+    FA01 : BOOL { EHMI };
+    SB01 : BOOL { EHMI };
+    SF_FDB : BOOL { EHMI };
+    EF_FDB : BOOL { EHMI };
+    P1_FDB : BOOL { EHMI };
+    SC3_OK : BOOL { EHMI };
+    FZ1_OPN : BOOL { EHMI };
+    FZ1_CLS : BOOL { EHMI };
+    FZ2_OPN : BOOL { EHMI };
+    FZ2_CLS : BOOL { EHMI };
+    FLOW : BOOL { EHMI };
+    OT : REAL { EHMI };
+    OT_OK : BOOL { EHMI };
+    BAD_TE00 : BOOL { EHMI };
+    BAD_TE1 : BOOL { EHMI };
+    BAD_TE2 : BOOL { EHMI };
+    BAD_TE7 : BOOL { EHMI };
+    (* --- protection chain (ladder FB_PROTECT) --- *)
+    FRZ_L : BOOL { EHMI };
+    FIRE_L : BOOL { EHMI };
+    STOP_L : BOOL { EHMI };
+    P1_L : BOOL { EHMI };
+    HNP_L : BOOL { EHMI };
+    HNT_L : BOOL { EHMI };
+    SFIRE_L : BOOL { EHMI };
+    EFIRE_L : BOOL { EHMI };
+    C_FRZ : BOOL { EHMI };
+    C_FIRE : BOOL { EHMI };
+    C_STOP : BOOL { EHMI };
+    C_P1 : BOOL { EHMI };
+    C_HNP : BOOL { EHMI };
+    C_HNT : BOOL { EHMI };
+    C_SFIRE : BOOL { EHMI };
+    C_EFIRE : BOOL { EHMI };
+    TRIP : BOOL { EHMI };
+    FREEZE_GRP : BOOL { EHMI };
+    (* --- start / stop sequence --- *)
+    SQ_STEP : INT { EHMI };  (* 0 idle, 1 dampers, 2 extract fan, 3 supply fan, 4 pressure, 5 pre-heat, 6 run, 7 fans off, 8 dampers closed *)
+    SQ_PREV : INT;
+    SQ_T : REAL { EHMI };
+    ST_D1 : REAL { EHMI };  (* duration of step 1, last time *)
+    ST_D2 : REAL { EHMI };  (* duration of step 2, last time *)
+    ST_D3 : REAL { EHMI };  (* duration of step 3, last time *)
+    ST_D4 : REAL { EHMI };  (* duration of step 4, last time *)
+    ST_D5 : REAL { EHMI };  (* duration of step 5, last time *)
+    ST_D6 : REAL { EHMI };  (* duration of step 6, last time *)
+    ST_D7 : REAL { EHMI };  (* duration of step 7, last time *)
+    ST_D8 : REAL { EHMI };  (* duration of step 8, last time *)
+
+    SQ_N : INT { EHMI };
+    RQ1 : BOOL { EHMI };
+    RQ2 : BOOL { EHMI };
+    RQ3 : BOOL { EHMI };
+    RQ4 : BOOL { EHMI };
+    RQ5 : BOOL { EHMI };
+    FBAD : INT { EHMI };
+    RQ_AT : INT { EHMI };
+    TICK : REAL;
+    SETTLE : REAL { EHMI };
+    TMAX : REAL { EHMI };
+    SETTLE_T : REAL { EHMI };
+    SUP_T : REAL { EHMI };
+    SETTLE_PCT : REAL { EHMI };
+    SUP_PCT : REAL { EHMI };
+    SQ_ALARM : BOOL { EHMI };
+    AL_STEP : INT { EHMI };
+    AL_REQ : INT { EHMI };
+    PH_NEED : BOOL { EHMI };
+    PREHEAT : BOOL { EHMI };
+    HRU_HOLD_T : REAL { EHMI };
+    HRU_HOLD : BOOL { EHMI };
+    (* --- temperature sequence --- *)
+    TEMP_EN : BOOL { EHMI };
+    HEAT_ACT : BOOL { EHMI };
+    COOL_ACTV : BOOL { EHMI };
+    COOL_REC : BOOL { EHMI };
+    ROT_COOLS : BOOL { EHMI };
+    CCH_AVAIL : BOOL { EHMI };
+    HEAT_SIDE : BOOL { EHMI };
+    COOL_SIDE : BOOL { EHMI };
+    ST_CCH : BOOL { EHMI };
+    ST_HC : BOOL { EHMI };
+    ST_COOL : BOOL { EHMI };
+    HRU_ACT : BOOL { EHMI };
+    CCH_ACT : BOOL { EHMI };
+    HC_ACT : BOOL { EHMI };
+    COOL_ACT : BOOL { EHMI };
+    ROT_HELD : BOOL { EHMI };
+    FROST_COND : BOOL { EHMI };
+    FROST_ACT : BOOL { EHMI };
+    COIL_EN : BOOL { EHMI };
+    SC3_SEQ : REAL { EHMI };
+    SC3_FIN : REAL { EHMI };
+    SC3_CTRL : REAL { EHMI };
+    TV1_SEQ : REAL { EHMI };
+    TV2_SEQ : REAL { EHMI };
+    TV2_HEAT_SEQ : REAL { EHMI };
+    TV2_COOL_SEQ : REAL { EHMI };
+    COIL_CTRL : REAL { EHMI };
+    T_UP1 : REAL { EHMI };
+    T_UP2 : REAL { EHMI };
+    T_UPC : REAL { EHMI };
+    T_DN_CCH : REAL { EHMI };
+    T_DN_HC : REAL { EHMI };
+    T_DN_COOL : REAL { EHMI };
+    T_CSET : REAL { EHMI };
+    T_CRES : REAL { EHMI };
+    FROST_T : REAL { EHMI };
+    PDE4_SP : REAL { EHMI };
+    TSTAGE : INT { EHMI };  (* 0 none, 1 rotor heats, 2 cooling coil heats, 3 heating coil, 4 rotor cools, 5 cooling coil, 9 pre-heat *)
+    rPhv : REAL;
+    xPhPrev : BOOL;
+    rRotFull : REAL;
+    rRotShare : REAL;
+    (* --- pump P1 logic --- *)
+    P1_OT_NEED : BOOL { EHMI };
+    P1_AIR_NEED : BOOL { EHMI };
+    P1_WAT_NEED : BOOL { EHMI };
+    P1_NEED : BOOL { EHMI };
+    P1_AUTO : BOOL { EHMI };
+    P1_OFF_T : REAL { EHMI };
+    (* --- devices: mode 0 Off / 1 Manual / 2 Auto, manual values, state for the page --- *)
+    SF_MODE : INT := 2 { EHMI };
+    SF_MCMD : BOOL { EHMI };
+    SF_MSPD : REAL := 40.0 { EHMI };
+    SF_AC : BOOL { EHMI };  (* auto command *)
+    SF_AV : REAL { EHMI };  (* auto speed *)
+    SF_CMD : BOOL { EHMI };
+    SF_SPD : REAL { EHMI };
+    SF_ST : INT { EHMI };
+    SF_FLT : BOOL { EHMI };
+    SF_ILK : BOOL { EHMI };
+    SF_H : REAL { EHMI };
+    SF_N : DINT { EHMI };
+    SF_SUP : REAL { EHMI };
+    EF_MODE : INT := 2 { EHMI };
+    EF_MCMD : BOOL { EHMI };
+    EF_MSPD : REAL := 40.0 { EHMI };
+    EF_AC : BOOL { EHMI };  (* auto command *)
+    EF_AV : REAL { EHMI };  (* auto speed *)
+    EF_CMD : BOOL { EHMI };
+    EF_SPD : REAL { EHMI };
+    EF_ST : INT { EHMI };
+    EF_FLT : BOOL { EHMI };
+    EF_ILK : BOOL { EHMI };
+    EF_H : REAL { EHMI };
+    EF_N : DINT { EHMI };
+    EF_SUP : REAL { EHMI };
+    P1_MODE : INT := 2 { EHMI };
+    P1_MCMD : BOOL { EHMI };
+    P1_MSPD : REAL := 40.0 { EHMI };
+    P1_AC : BOOL { EHMI };  (* auto command *)
+    P1_AV : REAL { EHMI };  (* auto speed *)
+    P1_CMD : BOOL { EHMI };
+    P1_SPD : REAL { EHMI };
+    P1_ST : INT { EHMI };
+    P1_FLT : BOOL { EHMI };
+    P1_ILK : BOOL { EHMI };
+    P1_H : REAL { EHMI };
+    P1_N : DINT { EHMI };
+    P1_SUP : REAL { EHMI };
+    RO_MODE : INT := 2 { EHMI };
+    RO_MCMD : BOOL { EHMI };
+    RO_MSPD : REAL := 40.0 { EHMI };
+    RO_AC : BOOL { EHMI };  (* auto command *)
+    RO_AV : REAL { EHMI };  (* auto speed *)
+    RO_CMD : BOOL { EHMI };
+    RO_SPD : REAL { EHMI };
+    RO_ST : INT { EHMI };
+    RO_FLT : BOOL { EHMI };
+    RO_ILK : BOOL { EHMI };
+    RO_H : REAL { EHMI };
+    RO_N : DINT { EHMI };
+    RO_SUP : REAL { EHMI };
+    TV1_MODE : INT := 2 { EHMI };
+    TV1_MPOS : REAL { EHMI };
+    TV1_AV : REAL { EHMI };  (* auto position *)
+    TV1_POS : REAL { EHMI };
+    TV1_ST : INT { EHMI };
+    TV1_FLT : BOOL { EHMI };
+    TV1_ILK : BOOL { EHMI };
+    TV1_H : REAL { EHMI };
+    TV1_N : DINT { EHMI };
+    TV1_SUP : REAL { EHMI };
+    TV2_MODE : INT := 2 { EHMI };
+    TV2_MPOS : REAL { EHMI };
+    TV2_AV : REAL { EHMI };  (* auto position *)
+    TV2_POS : REAL { EHMI };
+    TV2_ST : INT { EHMI };
+    TV2_FLT : BOOL { EHMI };
+    TV2_ILK : BOOL { EHMI };
+    TV2_H : REAL { EHMI };
+    TV2_N : DINT { EHMI };
+    TV2_SUP : REAL { EHMI };
+    FZ1_MODE : INT := 2 { EHMI };
+    FZ1_MCMD : BOOL { EHMI };
+    FZ1_AC : BOOL { EHMI };  (* auto command *)
+    FZ1_CMD : BOOL { EHMI };
+    FZ1_ST : INT { EHMI };
+    FZ1_FLT : BOOL { EHMI };
+    FZ1_ILK : BOOL { EHMI };
+    FZ1_H : REAL { EHMI };
+    FZ1_N : DINT { EHMI };
+    FZ1_SUP : REAL { EHMI };
+    FZ2_MODE : INT := 2 { EHMI };
+    FZ2_MCMD : BOOL { EHMI };
+    FZ2_AC : BOOL { EHMI };  (* auto command *)
+    FZ2_CMD : BOOL { EHMI };
+    FZ2_ST : INT { EHMI };
+    FZ2_FLT : BOOL { EHMI };
+    FZ2_ILK : BOOL { EHMI };
+    FZ2_H : REAL { EHMI };
+    FZ2_N : DINT { EHMI };
+    FZ2_SUP : REAL { EHMI };
+    N_MAN : INT { EHMI };  (* devices not in Auto *)
+    (* --- alarms: state 0 normal, 1 active unacknowledged, 2 active acknowledged, 3 gone unacknowledged --- *)
+    AL01 : INT { EHMI };
+    AL02 : INT { EHMI };
+    AL03 : INT { EHMI };
+    AL04 : INT { EHMI };
+    AL05 : INT { EHMI };
+    AL06 : INT { EHMI };
+    AL07 : INT { EHMI };
+    AL08 : INT { EHMI };
+    AL09 : INT { EHMI };
+    AL10 : INT { EHMI };
+    AL11 : INT { EHMI };
+    AL12 : INT { EHMI };
+    AL13 : INT { EHMI };
+    AL14 : INT { EHMI };
+    AL15 : INT { EHMI };
+    AL16 : INT { EHMI };
+    AL17 : INT { EHMI };
+    AL18 : INT { EHMI };
+    AL19 : INT { EHMI };
+    AL20 : INT { EHMI };
+    AL21 : INT { EHMI };
+    AL22 : INT { EHMI };
+    AL23 : INT { EHMI };
+    AL24 : INT { EHMI };
+    AL25 : INT { EHMI };
+    N_A : INT { EHMI };
+    N_B : INT { EHMI };
+    N_C : INT { EHMI };
+    N_UNACK : INT { EHMI };
+    ALC : ARRAY[1..25] OF BOOL;
+    ALD : ARRAY[1..25] OF REAL;
+    ALDLY : ARRAY[1..25] OF REAL;
+    ALA : ARRAY[1..25] OF BOOL;
+    ALU : ARRAY[1..25] OF BOOL;
+    ALS : ARRAY[1..25] OF INT;
+    iA : INT;
+    (* --- values out over MQTT (firmware client, one JSON message a second) --- *)
+    AHU_TE00 : REAL { OutputPort, PROFICLOUD };
+    AHU_TE2 : REAL { OutputPort, PROFICLOUD };
+    AHU_SP : REAL { OutputPort, PROFICLOUD };
+    AHU_TE1 : REAL { OutputPort, PROFICLOUD };
+    AHU_TE7 : REAL { OutputPort, PROFICLOUD };
+    AHU_ROOM : REAL { OutputPort, PROFICLOUD };
+    AHU_PE1 : REAL { OutputPort, PROFICLOUD };
+    AHU_PE2 : REAL { OutputPort, PROFICLOUD };
+    AHU_SF : REAL { OutputPort, PROFICLOUD };
+    AHU_EF : REAL { OutputPort, PROFICLOUD };
+    AHU_SC3 : REAL { OutputPort, PROFICLOUD };
+    AHU_TV1 : REAL { OutputPort, PROFICLOUD };
+    AHU_TV2 : REAL { OutputPort, PROFICLOUD };
+    AHU_STEP : REAL { OutputPort, PROFICLOUD };
+    AHU_STATE : REAL { OutputPort, PROFICLOUD };
+    AHU_STAGE : REAL { OutputPort, PROFICLOUD };
+    AHU_NA : REAL { OutputPort, PROFICLOUD };
+    AHU_NB : REAL { OutputPort, PROFICLOUD };
+    AHU_NC : REAL { OutputPort, PROFICLOUD };
+    AHU_TRIP : BOOL { OutputPort, PROFICLOUD };
+    AHU_SF_RUN : BOOL { OutputPort, PROFICLOUD };
+    AHU_EF_RUN : BOOL { OutputPort, PROFICLOUD };
+    AHU_P1_RUN : BOOL { OutputPort, PROFICLOUD };
+    AHU_DMP_OPEN : BOOL { OutputPort, PROFICLOUD };
+    (* --- instances, in execution order --- *)
+    fbPlant : FB_AHU_PLANT;
+    fbProt : FB_PROTECT;
+    fbHRU : FB_PI;
+    fbCCH : FB_PI;
+    fbHC : FB_PI;
+    fbCOOL : FB_PI;
+    fbCOIL : FB_PI;
+    fbPSF : FB_PI;
+    fbPEF : FB_PI;
+    fbSF : FB_MOTOR;
+    fbEF : FB_MOTOR;
+    fbP1 : FB_MOTOR;
+    fbRO : FB_MOTOR;
+    fbTV1 : FB_VALVE;
+    fbTV2 : FB_VALVE;
+    fbFZ1 : FB_DAMPER;
+    fbFZ2 : FB_DAMPER;
+END_VAR

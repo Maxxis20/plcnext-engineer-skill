@@ -240,8 +240,8 @@ CASE SQ_STEP OF
     RQ3 := fbFZ1.OPENED AND fbFZ2.OPENED;
 7:  (* FANS OFF *)
     SQ_N := 2; SETTLE := 2.0; TMAX := 40.0;
-    RQ1 := NOT SF_FDB;
-    RQ2 := NOT EF_FDB;
+    RQ1 := NOT SF_FDB AND NSF <= 5.0;           (* no run feedback and the wheel has coasted down *)
+    RQ2 := NOT EF_FDB AND NEF <= 5.0;
 8:  (* RUN-ON, DAMPERS CLOSED *)
     SQ_N := 3; SETTLE := 1.0; TMAX := RUNON_S + 60.0;
     RQ1 := SQ_T >= RUNON_S;

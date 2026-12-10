@@ -202,7 +202,7 @@ class Project:
                   % (name, name), file=sys.stderr)
         return hits[0][0]
 
-    def add_ports(self, tasks, io):
+    def add_ports(self, tasks, io, links=None):
         """Ports of the programs (variables flagged InputPort / OutputPort) for every instance: an entry in the
         resource's global variables and one in the data list. io = {"M.CTRL": "Control Word"} puts the port into
         the same entry as that process data item of an I/O module, which is how the tool stores a connection."""
@@ -212,7 +212,8 @@ class Project:
         dl = self.files[dl_path].decode("utf-8-sig").replace("\r\n", "\n")
         group = re.search(r"CustomGroupDefinition\('([^']+)', 'Default'\)", gv).group(1)
         plc = re.search(r'PlcIdentifier="([^"]+)"', dl).group(1)
-        config, used = [], set()
+        config, used, later = [], set(), []
+        links = links or {}                          # {"F.T_IN": "M.T_OUT"}: IN port of one instance <- OUT port of another
         for t in tasks:
             for i in t["instances"]:
                 for name, typ, flags in self.ports.get(i["program"], []):
@@ -229,7 +230,11 @@ class Project:
                             '</ProgramInstance>\n      </Role>\n'
                             % ("InPort" if "InputPort" in flags else "OutPort", pid, plc, typ, "EHMI" in flags, "OPC" in flags,
                                "PROFICLOUD" in flags, name, typ, i["name"], i["name"]))
-                    if full in io:
+                    if full in links:
+                        if "InputPort" not in flags:
+                            raise ValueError("links: %s is not an InputPort" % full)
+                        later.append((full, role))
+                    elif full in io:
                         k = self.find_item(dl, io[full])
                         k = dl.index("</Role>\n", k) + len("</Role>\n")
                         dl = dl[:k] + role + dl[k:]
@@ -237,9 +242,16 @@ class Project:
                     else:
                         k = dl.rindex("  </DataList>")
                         dl = dl[:k] + '    <Datum Uuid="%s">\n      <FunctionText />\n%s    </Datum>\n' % (gid("datum", full), role) + dl[k:]
-        missing = set(io) - used
+        for full, role in later:                     # a port to port connection: both roles in the OUT port's entry
+            k = dl.find('<Datum Uuid="%s">' % gid("datum", links[full]))
+            if k < 0:
+                raise ValueError("links: %s: no such OutputPort (or it is linked to process data): %s" % (full, links[full]))
+            k = dl.index("    </Datum>", k)
+            dl = dl[:k] + role + dl[k:]
+            used.add(full)
+        missing = (set(io) | set(links)) - used
         if missing:
-            raise ValueError("io: no such port: %s" % ", ".join(sorted(missing)))
+            raise ValueError("io / links: no such port: %s" % ", ".join(sorted(missing)))
         if config:
             k = gv.index("\nVAR_GLOBAL")
             gv = gv[:k] + "\nVAR_CONFIG\n" + "\n".join(config) + "\nEND_VAR\n" + gv[k:]
@@ -570,7 +582,7 @@ def build(pdir, out=None):
     if "modbus_tcp" in spec:                             # registers of the remote server in the base project
         p.set_modbus_tcp(spec["modbus_tcp"])
     if any(p.ports.values()):                        # program variables flagged InputPort / OutputPort
-        p.add_ports(spec["tasks"], spec.get("io", {}))
+        p.add_ports(spec["tasks"], spec.get("io", {}), spec.get("links", {}))
     if "target" in spec:
         p.set_target(spec["target"])
     if "hmi_server" in spec:                             # {"login": false, "rest": true}

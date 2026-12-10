@@ -1,5 +1,7 @@
 # AHU01: an air handling unit with device control modules, step sequences and a plant model
 
+Example prompt for this result with the public skill: [PROMPT.md](PROMPT.md).
+
 A complete air handling unit in one project: supply and extract fan with duct pressure control, rotary heat
 recovery, heating coil with pump, cooling coil (chilled water, or warm water as a second heating stage), two
 dampers. It is the unit of the AHU01 example in `ebo-workstation-skill` (its `DESCRIPTION.md` is the description of
