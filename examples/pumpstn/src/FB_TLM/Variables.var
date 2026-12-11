@@ -1,0 +1,48 @@
+VAR_INPUT
+    Link : BOOL := TRUE;            (* link of this station to the overview up (FALSE: nothing arrives) *)
+    V1 : REAL;                      (* sent values: level m *)
+    V2 : REAL;                      (* flow l/s *)
+    V3 : REAL;                      (* pressure kPa *)
+    V4 : REAL;                      (* station state (FB_STATION.State) *)
+    V5 : REAL;                      (* pumps running + 10 x pumps in fault *)
+    V6 : REAL;                      (* alarm word (MAIN adds 256 x the highest active alarm priority): bit 0 high level, 1 overflow, 2 high float, 3 no pump, 4 transmitter, 5 mains, 6 storm, 7 hold *)
+    V7 : REAL;                      (* m3 today *)
+    V8 : REAL;                      (* kWh today *)
+    D1 : REAL;                      (* deadband of V1..V8: a change larger than this is sent, same unit as the value *)
+    D2 : REAL;
+    D3 : REAL;
+    D4 : REAL;
+    D5 : REAL;
+    D6 : REAL;
+    D7 : REAL;
+    D8 : REAL;
+    Hb : REAL := 60.0;              (* s: heartbeat, a message at least this often *)
+    StaleT : REAL := 180.0;         (* s: no message for this long -> stale, communication alarm *)
+    TS : REAL := 0.1;               (* s of model time per call *)
+END_VAR
+
+VAR_OUTPUT
+    R1 : REAL;                      (* what the overview has of V1..V8 *)
+    R2 : REAL;
+    R3 : REAL;
+    R4 : REAL;
+    R5 : REAL;
+    R6 : REAL;
+    R7 : REAL;
+    R8 : REAL;
+    Age : REAL;                     (* s since the last message arrived *)
+    Stale : BOOL;                   (* Age above StaleT *)
+    Sent : DINT;                    (* messages sent *)
+    AlmCom : BOOL;                  (* communication loss (= Stale; the StaleT 180 s is its delay) *)
+END_VAR
+
+VAR
+    zV : ARRAY[1..8] OF REAL;       (* values now *)
+    zD : ARRAY[1..8] OF REAL;       (* deadbands *)
+    zL : ARRAY[1..8] OF REAL;       (* values of the last message (= what the overview has) *)
+    i : INT;
+    zSince : REAL := 1000000.0;     (* s since the last message went out: large, so the first call sends *)
+    zChg : BOOL;
+    zSend : BOOL;
+    zLinkOld : BOOL;
+END_VAR

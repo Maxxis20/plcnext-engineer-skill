@@ -1,0 +1,18 @@
+VAR_INPUT
+    HiFloat : BOOL;                 (* high float 2.30 m, TRUE = lifted (level at or above) *)
+    LoFloat : BOOL;                 (* low float 0.30 m, TRUE = lifted (level at or above); FALSE = dry-run stop *)
+    T2 : REAL := 120.0;             (* s: high float still on this long after engaging -> second pump *)
+    TS : REAL := 0.1;               (* s of model time per call *)
+END_VAR
+
+VAR_OUTPUT
+    Act : BOOL;                     (* float backup engaged: latched by the high float, released by the low float *)
+    Cnt : INT;                      (* pumps wanted by the backup: 0, 1, 2 *)
+    ActTime : REAL;                 (* s since the backup engaged *)
+END_VAR
+
+VAR
+    zHiOld : BOOL;
+    zHiT : REAL;                    (* s the high float has been on without a break since it lifted *)
+    zSecond : BOOL;                 (* second pump wanted (latched until release) *)
+END_VAR

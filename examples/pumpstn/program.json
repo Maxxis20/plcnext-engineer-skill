@@ -1,0 +1,96 @@
+{
+ "name": "PUMPSTN",
+ "base": "VPLC2000X86-2026.0",
+ "pous": [
+  {
+   "name": "LibMotor",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "LibMotorVsd",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "LibAnalog",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "LibPid",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "LibTotal",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_WELL",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_FLOATBK",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_TLM",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_PUMP",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_STATION",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "MAIN",
+   "kind": "Program"
+  }
+ ],
+ "tasks": [
+  {
+   "name": "Cyclic100",
+   "interval_ms": 100,
+   "instances": [
+    {
+     "name": "M",
+     "program": "MAIN"
+    }
+   ]
+  }
+ ],
+ "datalogger": [
+  {
+   "name": "Trend_S1",
+   "sampling_ms": 5000,
+   "variables": [
+    "M.S1lvl",
+    "M.S1flow"
+   ]
+  },
+  {
+   "name": "Trend_S2",
+   "sampling_ms": 5000,
+   "variables": [
+    "M.S2lvl",
+    "M.S2flow"
+   ]
+  },
+  {
+   "name": "Trend_S3",
+   "sampling_ms": 5000,
+   "variables": [
+    "M.S3lvl",
+    "M.S3flow"
+   ]
+  }
+ ],
+ "target": {
+  "ip": "192.168.1.10"
+ },
+ "hmi_server": {
+  "login": false,
+  "rest": true
+ },
+ "hmi": "hmi.py"
+}

@@ -1,0 +1,200 @@
+VAR_INPUT
+    Vsd : BOOL;                     (* TRUE: drive LibMotorVsd; FALSE: LibMotor (fixed speed, soft starter), speed taken as 100 % *)
+    Req : BOOL;                     (* the station wants this pump to run (Auto) *)
+    SpdReq : REAL := 100.0;         (* speed set value in Auto, % *)
+    Force : BOOL;                   (* well beats motor: ignore start limit and minimum rest *)
+    RunFb : BOOL;                   (* field: running feedback *)
+    OvlOk : BOOL;                   (* field: motor protection OK, 1 = healthy (FALSE = thermal trip); no healthy default *)
+    DrvOk : BOOL := TRUE;           (* field: drive healthy (VSD only) *)
+    SealLeak : BOOL;                (* field: seal leak sensor, TRUE = leak *)
+    SpdFb : REAL;                   (* field: speed feedback of the drive, % (VSD only) *)
+    Cur : REAL;                     (* field: motor current, A *)
+    PwrDrv : REAL := -1.0;          (* field: power from the drive, kW; below 0 = none (fixed pump): computed from Cur *)
+    Supply : BOOL := TRUE;          (* power available (start permissive; its loss is not a pump fault) *)
+    NoMinRun : BOOL;                (* the station ends a run before MinRun (pump-down to the snore level) *)
+    LoFloat : BOOL := TRUE;         (* TRUE = level at or above the low float (0.30 m) *)
+    QShare : REAL;                  (* this pump's share of the meter, l/s *)
+    CapStb : BOOL;                  (* one call TRUE: CapVal is a new capacity measurement of this pump *)
+    CapVal : REAL;                  (* capacity measured, l/s at 100 % *)
+    DayPulse : BOOL;                (* midnight (one call TRUE) *)
+    QNom : REAL := 35.0;            (* nominal capacity at 100 %, l/s (baseline until 10 measurements exist) *)
+    INom : REAL := 23.0;            (* nominal current at 100 %, A (baseline until 10 measurements exist) *)
+    SpdMinCtl : REAL := 80.0;       (* station minimum speed n_min, % (dry-run current check only at or above it) *)
+    MaxStarts : INT := 10;          (* starts per StartWin; 0 = no limit, at most 32 *)
+    StartWin : REAL := 3600.0;      (* s: sliding window of the start limit *)
+    MinRun : REAL := 120.0;         (* s: minimum run after a start *)
+    MinRest : REAL := 180.0;        (* s: minimum rest after a stop (motor cooling) *)
+    ThAutoRst : REAL := 900.0;      (* s: thermal auto reset after the motor protection is healthy again *)
+    ThWin : REAL := 86400.0;        (* s: window of the thermal trip count (3 trips inside = lockout) *)
+    DryRetry : REAL := 600.0;       (* s: retry after a dry-run stop *)
+    TS : REAL := 0.1;               (* s of model time per call (0.1 .. 1.0) *)
+END_VAR
+
+VAR_IN_OUT
+    OpMode : INT;                   (* operator: 0 Off, 1 Man, 2 Auto *)
+    OpStart : BOOL;                 (* operator: manual start (pulse) *)
+    OpStop : BOOL;                  (* operator: manual stop (pulse) *)
+    OpReset : BOOL;                 (* operator: reset (pulse): drive faults, thermal lockout, dry-run fault, blocked *)
+    OpAck : BOOL;                   (* operator: acknowledge (pulse) *)
+    OpSpd : REAL;                   (* operator: manual speed, % (VSD) *)
+    OpCapRst : BOOL;                (* operator: clear capacity ring and baseline (pulse, taken only in Off) *)
+END_VAR
+
+VAR_OUTPUT
+    Out : BOOL;                     (* run command to the starter / drive *)
+    SpdRef : REAL;                  (* speed reference, % (fixed pump: 100 while Out) *)
+    Rev : BOOL;                     (* reverse (anti-ragging); changes only with the speed feedback at or below 5 % *)
+    Running : BOOL;                 (* running feedback *)
+    Avail : BOOL;                   (* Auto, no fault, no lockout, no thermal or dry-run wait: the station may count on it *)
+    Ready : BOOL;                   (* Avail and may start now (no start limit, rest over, or Force) or running / busy *)
+    StartLim : BOOL;                (* at its start limit *)
+    Busy : BOOL;                    (* anti-ragging cycle running *)
+    Fault : BOOL;                   (* needs the operator *)
+    FaultCode : INT;                (* drive's 1..6 (4 = thermal trip, auto reset pending while Fault is FALSE); 10 thermal lockout, 11 dry run, 12 blocked *)
+    State : INT;                    (* 0 stopped, 1 running, 2 fault, 3 off / manual stopped, 4 anti-ragging, 5 waiting *)
+    Mode : INT;                     (* 0 Off, 1 Man, 2 Auto (from the drive) *)
+    SeqStep : INT;                  (* anti-ragging chain: 0 idle, 1 stop, 2 rest, 3 reverse, 4 flush 100 %, 5 stop after reverse *)
+    SeqTime : REAL;                 (* s in the step *)
+    SeqCond : INT;                  (* transition the active step waits for (texts: Code.st, top) *)
+    RagCnt : INT;                   (* anti-ragging cycles in the last 1800 s *)
+    RagTot : DINT;                  (* anti-ragging cycles total *)
+    ThTrips : INT;                  (* thermal trips inside ThWin *)
+    ThWait : REAL;                  (* s until the thermal auto reset *)
+    DryWait : REAL;                 (* s until the dry-run retry *)
+    RestWait : REAL;                (* s until the minimum rest is over *)
+    StartWait : REAL;               (* s until the start limit lets the next start through *)
+    DryCnt : INT;                   (* dry-run stops in a row *)
+    SealWarn : BOOL;                (* seal leak warning *)
+    DryRun : BOOL;                  (* dry-run stop (waiting) or dry-run fault *)
+    Blocked : BOOL;                 (* blocked after 3 anti-ragging cycles in 30 min (lockout) *)
+    ThLock : BOOL;                  (* thermal lockout (3 trips inside ThWin) *)
+    CapWarn : BOOL;                 (* capacity mean 15 % or more below baseline *)
+    CapAlm : BOOL;                  (* capacity mean 25 % or more below baseline *)
+    Pwr : REAL;                     (* power, kW *)
+    CurRel : REAL;                  (* current in % of the expected current at this speed *)
+    RunHrs : REAL;                  (* run hours, h *)
+    Starts : DINT;                  (* starts total *)
+    StartsDay : DINT;               (* starts today *)
+    StartsHr : INT;                 (* starts in the last 3600 s *)
+    M3 : REAL;                      (* pumped volume total, m3 *)
+    M3Day : REAL;                   (* pumped volume today, m3 *)
+    Kwh : REAL;                     (* energy total, kWh *)
+    KwhDay : REAL;                  (* energy today, kWh *)
+    CapBase : REAL;                 (* capacity baseline, l/s (median of the first 10) *)
+    CapAvg : REAL;                  (* mean of the last 10 capacity values, l/s *)
+    CapLast : REAL;                 (* last capacity value, l/s *)
+    CapRel : REAL;                  (* CapAvg in % of CapBase (0 = no baseline yet) *)
+    CapN : INT;                     (* capacity measurements so far (stops at 10000) *)
+    C1 : REAL;                      (* the last 10 capacity values, newest first, l/s *)
+    C2 : REAL;
+    C3 : REAL;
+    C4 : REAL;
+    C5 : REAL;
+    C6 : REAL;
+    C7 : REAL;
+    C8 : REAL;
+    C9 : REAL;
+    C10 : REAL;
+    CurBase : REAL;                 (* baseline current in use, A (INom until 10 measurements, then their median) *)
+END_VAR
+
+VAR
+    zVsd : LibMotorVsd;             (* drive of a VSD pump *)
+    zMot : LibMotor;                (* drive of a fixed speed pump *)
+    zTotM3 : LibTotal;              (* pumped m3 *)
+    zTotKwh : LibTotal;             (* kWh *)
+    zFirst : BOOL;                  (* FALSE in the first call after a program start *)
+    zI : INT;
+    zJ : INT;
+    zK : INT;
+    zMx : INT;
+    zGo : BOOL;
+    zKey : REAL;
+    zS : ARRAY[1..10] OF REAL;      (* sort scratch for the medians *)
+    zSum : REAL;
+    zR : REAL;
+    zRstOp : BOOL;                  (* operator reset of this call *)
+    zCapRst : BOOL;
+    zSpd : REAL;                    (* speed the unit works with, %: |SpdFb| (fixed pump: 100 / 0 by RunFb) *)
+    zQBase : REAL;                  (* capacity baseline in use, l/s *)
+    zIBase : REAL;                  (* current baseline in use, A *)
+    zIExp : REAL;                   (* expected current at this speed, A *)
+    zCurRel : REAL;
+    zPwr : REAL;
+    zOvlOld : BOOL;
+    zTripNew : BOOL;
+    zThN : INT;
+    zThWaitOn : BOOL;               (* drive fault 4 waiting for its auto reset *)
+    zThT : REAL;
+    zAutoRst : BOOL;                (* one call TRUE: ResetIn of the drive (thermal auto reset) *)
+    zDryCur : BOOL;
+    zDryCT : REAL;
+    zDryEv : BOOL;
+    zDryWait : BOOL;
+    zDryWT : REAL;
+    zRagCond : BOOL;
+    zRagT : REAL;
+    zRagDet : BOOL;
+    zRagN : INT;
+    zProtOk : BOOL;                 (* no protection holds the pump off *)
+    zMinHold : BOOL;
+    zRunReq : BOOL;
+    zStep : INT;                    (* anti-ragging step *)
+    zStepOld : INT;
+    zSeqT : REAL;
+    zAbort : BOOL;
+    zRevDir : BOOL;                 (* direction reverse *)
+    zAutoCmd : BOOL;
+    zAutoSpd : REAL;
+    zMaxSt : INT;
+    zPerm2 : BOOL;
+    zPerm3 : BOOL;
+    zPrc1 : BOOL;
+    zDevLim : REAL;
+    zOpMode : INT;                  (* copies of the operator pins for the drive call *)
+    zOpStart : BOOL;
+    zOpStop : BOOL;
+    zOpAck : BOOL;
+    zOpSpd : REAL;
+    zDrvRst : BOOL;
+    zSvc : BOOL;
+    zCntSet : BOOL;
+    zDrvOut : BOOL;                 (* drive outputs of the last call *)
+    zDrvCmd : BOOL;
+    zCmdPrev : BOOL;
+    zDrvFlt : BOOL;
+    zDrvTrip : BOOL;
+    zDrvCode : INT;
+    zDrvMode : INT;
+    zDrvSpdRef : REAL;
+    zRunT : REAL;                   (* s since the drive's run command rose *)
+    zRestT : REAL;                  (* s at standstill *)
+    zResting : BOOL;
+    zFbOld : BOOL;
+    zDayOld : BOOL;
+    zTRst1 : BOOL;                  (* unused operator pins of the totalisers *)
+    zTAck1 : BOOL;
+    zTRst2 : BOOL;
+    zTAck2 : BOOL;
+    zN : INT;
+END_VAR
+
+VAR RETAIN
+    (* kept over a stop / warm start: latches, counters, histories, capacity ring and baseline. The outputs are
+       computed from these every call, so nothing has to be copied back *)
+    zrInit : BOOL;
+    zrThLock : BOOL;
+    zrBlocked : BOOL;
+    zrDryFlt : BOOL;
+    zrDryCnt : INT;
+    zrRagTot : DINT;
+    zrStartsDay : DINT;
+    zrTA : ARRAY[1..8] OF REAL;     (* ages of the last thermal trips, s, newest first (1000000 = none) *)
+    zrRA : ARRAY[1..8] OF REAL;     (* ages of the last anti-ragging cycles, s *)
+    zrSA : ARRAY[1..32] OF REAL;    (* ages of the last starts, s *)
+    zrCR : ARRAY[1..10] OF REAL;    (* capacity ring, l/s, newest first *)
+    zrIR : ARRAY[1..10] OF REAL;    (* current at each capacity measurement, A *)
+    zrCapN : INT;
+    zrCapBase : REAL;
+    zrIBase : REAL;
+END_VAR

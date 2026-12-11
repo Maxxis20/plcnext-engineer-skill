@@ -1,0 +1,175 @@
+VAR_INPUT
+    Area : REAL := 7.5;             (* wet well floor area, m2 *)
+    QBase : REAL := 10.0;           (* dry-weather base inflow, l/s (x hourly factor) *)
+    ZOut : REAL := 14.0;            (* static outlet height of the rising main above the well floor, m *)
+    Kmain : REAL := 0.008;          (* rising main friction, m per (l/s)^2 *)
+    H0 : REAL := 30.0;              (* pump shut-off head at 100 %, m *)
+    Apc : REAL := 0.006;            (* pump curve coefficient a, m per (l/s)^2 *)
+    Cmd1 : BOOL;                    (* run command pump 1 *)
+    Cmd2 : BOOL;                    (* run command pump 2 *)
+    Cmd3 : BOOL;                    (* run command pump 3 *)
+    Spd1 : REAL;                    (* speed reference pump 1, % (fixed pump: 100.0) *)
+    Spd2 : REAL;                    (* speed reference pump 2, % *)
+    Spd3 : REAL;                    (* speed reference pump 3, % *)
+    Rev1 : BOOL;                    (* reverse pump 1 (anti-ragging), no flow *)
+    Rev2 : BOOL;                    (* reverse pump 2 *)
+    Rev3 : BOOL;                    (* reverse pump 3 *)
+    QUp : REAL;                     (* inflow from the upstream station's main, l/s *)
+    Clk : REAL;                     (* model time of day, s (0..86400) *)
+    InflowFix : REAL := -1.0;       (* >= 0: own inflow is this many l/s instead of base x hourly factor *)
+    Storm : BOOL;                   (* rising edge starts the storm profile (+45 l/s: 20 min up, 60 min hold, 60 min down) *)
+    Rag1 : REAL;                    (* rag injected on pump 1, 0..1 *)
+    Rag2 : REAL;                    (* rag injected on pump 2, 0..1 *)
+    Rag3 : REAL;                    (* rag injected on pump 3, 0..1 *)
+    RagSticky1 : BOOL;              (* TRUE: reverse cycles do not clear the rag of pump 1 *)
+    RagSticky2 : BOOL;              (* as above, pump 2 *)
+    RagSticky3 : BOOL;              (* as above, pump 3 *)
+    LtFreeze : BOOL;                (* transmitter frozen at its present value *)
+    LtLow : BOOL;                   (* transmitter reads 3.0 mA *)
+    Trip1 : BOOL;                   (* thermal trip pump 1 (the motor stops) *)
+    Trip2 : BOOL;                   (* thermal trip pump 2 *)
+    Trip3 : BOOL;                   (* thermal trip pump 3 *)
+    Seal1 : BOOL;                   (* seal leak pump 1 *)
+    Seal2 : BOOL;                   (* seal leak pump 2 *)
+    Seal3 : BOOL;                   (* seal leak pump 3 *)
+    MainsFail : BOOL;               (* mains failure; generator ready 60 s later, 2 s gap at the transfer back *)
+    LvlForce : REAL := -1.0;        (* >= 0: the level is held at this value, m *)
+    LvlInit : REAL := 0.8;          (* level at the first call, m *)
+    VReset : BOOL;                  (* TRUE zeroes VIn, VPump, VOvf *)
+    TS : REAL := 0.1;               (* model time per call, s (0.1..1.0) *)
+END_VAR
+
+VAR_OUTPUT
+    Lvl : REAL;                     (* true level, m *)
+    LtMa : REAL;                    (* transmitter signal, mA (4..20 = 0..4 m) *)
+    HiFloat : BOOL;                 (* high float lifted, level >= 2.30 m *)
+    LoFloat : BOOL;                 (* low float lifted, level >= 0.30 m *)
+    OvfSens : BOOL;                 (* overflow sensor, level >= 2.70 m *)
+    Flow : REAL;                    (* flow meter, l/s (true sum +- 1 % noise) *)
+    Press : REAL;                   (* rising main pressure at the gauge 3.5 m above the floor, kPa *)
+    Mains : BOOL;                   (* mains present *)
+    GenReady : BOOL;                (* generator ready (60 s after the mains failure, until mains return) *)
+    Supply : BOOL;                  (* the pumps have power now *)
+    RunFb1 : BOOL;                  (* running feedback pump 1 *)
+    RunFb2 : BOOL;
+    RunFb3 : BOOL;
+    OvlOk1 : BOOL;                  (* thermal / overload healthy pump 1 (NOT Trip1) *)
+    OvlOk2 : BOOL;
+    OvlOk3 : BOOL;
+    DrvOk1 : BOOL;                  (* drive / starter healthy pump 1 *)
+    DrvOk2 : BOOL;
+    DrvOk3 : BOOL;
+    SealLeak1 : BOOL;               (* seal leak sensor pump 1 *)
+    SealLeak2 : BOOL;
+    SealLeak3 : BOOL;
+    SpdFb1 : REAL;                  (* speed feedback pump 1, % (1 s lag) *)
+    SpdFb2 : REAL;
+    SpdFb3 : REAL;
+    Cur1 : REAL;                    (* motor current pump 1, A *)
+    Cur2 : REAL;
+    Cur3 : REAL;
+    Pwr1 : REAL;                    (* electrical power pump 1, kW *)
+    Pwr2 : REAL;
+    Pwr3 : REAL;
+    Qp1 : REAL;                     (* true flow pump 1, l/s *)
+    Qp2 : REAL;
+    Qp3 : REAL;
+    RagAct1 : REAL;                 (* rag in force on pump 1, 0..1 *)
+    RagAct2 : REAL;
+    RagAct3 : REAL;
+    QOut : REAL;                    (* true pumped flow, l/s *)
+    QIn : REAL;                     (* true inflow (own + storm + upstream), l/s *)
+    QOvf : REAL;                    (* overflow over the weir, l/s *)
+    Head : REAL;                    (* common pump head, m *)
+    VIn : REAL;                     (* inflow volume since VReset, m3 *)
+    VPump : REAL;                   (* pumped volume since VReset, m3 *)
+    VOvf : REAL;                    (* overflow volume since VReset, m3 *)
+    (* additions beyond the first design *)
+    QOwn : REAL;                    (* own dry-weather inflow (base x factor, or InflowFix), l/s *)
+    QSt : REAL;                     (* storm inflow now, l/s *)
+    Fac : REAL;                     (* hourly inflow factor now *)
+    StormT : REAL;                  (* time into the storm profile, s (0 = no storm) *)
+    PwrTot : REAL;                  (* sum of the pump powers, kW *)
+END_VAR
+
+VAR
+    zInit : BOOL;                   (* FALSE until the first call has run *)
+    zFac : ARRAY[0..23] OF REAL;    (* hourly inflow factors 00..23 h *)
+    zSeed : DINT;                   (* Park-Miller generator state, 1..2147483646 *)
+    zHi : DINT;
+    zLo : DINT;
+    zU : REAL;                      (* uniform 0..1 *)
+    zHr : REAL;
+    zH : DINT;
+    zH2 : DINT;
+    zFr : REAL;
+    zStOld : BOOL;
+    zStOn : BOOL;
+    zStT : REAL;
+    zMfOld : BOOL;
+    zGenT : REAL;
+    zGap : REAL;
+    zP : INT;
+    zCmd : ARRAY[1..3] OF BOOL;
+    zSpd : ARRAY[1..3] OF REAL;
+    zRev : ARRAY[1..3] OF BOOL;
+    zRag : ARRAY[1..3] OF REAL;
+    zSticky : ARRAY[1..3] OF BOOL;
+    zTrip : ARRAY[1..3] OF BOOL;
+    zRun : ARRAY[1..3] OF BOOL;     (* motor energised *)
+    zN : ARRAY[1..3] OF REAL;       (* actual speed, % (lagged) *)
+    zFwd : ARRAY[1..3] OF BOOL;     (* running forward: may deliver *)
+    zHs : ARRAY[1..3] OF REAL;      (* shut-off head now, m *)
+    zQ : ARRAY[1..3] OF REAL;       (* flow, l/s *)
+    zPw : ARRAY[1..3] OF REAL;      (* power, kW *)
+    zI : ARRAY[1..3] OF REAL;       (* current, A *)
+    zRagOld : ARRAY[1..3] OF REAL;
+    zRagClr : ARRAY[1..3] OF REAL;  (* rag cleared by reverse runs *)
+    zRagA : ARRAY[1..3] OF REAL;
+    zRevT : ARRAY[1..3] OF REAL;    (* time of the present reverse run, s *)
+    zLag : REAL;
+    zTgt : REAL;
+    zNr : REAL;
+    zA : REAL;
+    zK : REAL;
+    zAp : REAL;
+    zHst : REAL;                    (* static head, m *)
+    zHmax : REAL;
+    zBlo : REAL;
+    zBhi : REAL;
+    zMid : REAL;
+    zF : REAL;
+    zIt : INT;
+    zSn : REAL;                     (* snore factor 0..1 *)
+    zQt : REAL;
+    zEx : REAL;
+    zQmax : REAL;
+    zNet : REAL;
+    zL : REAL;
+    zMaFrz : REAL;
+    zFrzOld : BOOL;
+    zAdd : REAL;
+    zKd : DINT;
+    zVInW : DINT;                   (* totals: whole m3 in a DINT plus the remainder in a REAL (as LibTotal) *)
+    zVInF : REAL;
+    zVPuW : DINT;
+    zVPuF : REAL;
+    zVOvW : DINT;
+    zVOvF : REAL;
+    zSq3 : REAL := 1.7320508;       (* sqrt(3) *)
+    (* constants of the well, the same in every station (the task's values, stations.json levels) *)
+    cIntake : REAL := 0.20;         (* pump intake: prime lost below, m *)
+    cSnore : REAL := 0.35;          (* snore level, m *)
+    cLoFl : REAL := 0.30;           (* low float, m *)
+    cHiFl : REAL := 2.30;           (* high float, m *)
+    cCrest : REAL := 2.70;          (* weir crest, m *)
+    cWeirB : REAL := 1.0;           (* weir crest length, m *)
+    cGauge : REAL := 3.5;           (* pressure gauge height above the floor, m *)
+    cEta : REAL := 0.62;            (* wire-to-water efficiency of the hydraulic term *)
+    cStQ : REAL := 45.0;            (* storm peak, l/s *)
+    cStUp : REAL := 1200.0;         (* storm ramp up, s *)
+    cStHold : REAL := 3600.0;       (* storm hold, s *)
+    cStDn : REAL := 3600.0;         (* storm ramp down, s *)
+    cGenDly : REAL := 60.0;         (* generator ready after, s *)
+    cGapT : REAL := 2.0;            (* no supply at the transfer back to mains, s *)
+END_VAR

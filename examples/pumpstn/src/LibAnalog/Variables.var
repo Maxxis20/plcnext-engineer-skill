@@ -1,0 +1,67 @@
+VAR_INPUT
+    Raw : REAL;                     (* raw signal, mA *)
+    Supp : BOOL;                    (* alarm suppression: hides the annunciated alarms, never the limit states *)
+    SimVal : REAL;                  (* value while Sim, EU *)
+    Sim : BOOL;                     (* the block takes SimVal instead of the measurement *)
+    RawLo : REAL := 4.0;            (* linear scaling, output not clamped *)
+    RawHi : REAL := 20.0;
+    EuLo : REAL := 0.0;
+    EuHi : REAL := 100.0;
+    Unit : STRING[8] := '%';             (* engineering unit, for display (the page takes it from devices.json) *)
+    BadLo : REAL := 3.6;            (* mA: below = bad (NAMUR NE 43 failure band) *)
+    BadHi : REAL := 21.0;           (* mA: above = bad *)
+    BadDly : REAL := 0.5;           (* s: debounce of bad, both ways *)
+    FiltT : REAL := 2.0;            (* s: first-order filter after scaling; 0 = off *)
+    LimHH : REAL := 90.0;           (* limits, EU *)
+    LimH : REAL := 80.0;
+    LimL : REAL := 20.0;
+    LimLL : REAL := 10.0;
+    Hyst : REAL := 1.0;             (* EU (1 % of span) *)
+    DlyHL : REAL := 5.0;            (* s: on-delay of H and L *)
+    DlyHHLL : REAL := 2.0;          (* s: on-delay of HH and LL (trip limits react faster) *)
+    SubstMode : INT;                (* on bad: 0 hold the last good value, 1 use SubstVal *)
+    SubstVal : REAL;
+    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+END_VAR
+
+VAR_IN_OUT
+    OpReset : BOOL;                 (* operator: reset = acknowledge (pulse); nothing else is latched here *)
+    OpAck : BOOL;                   (* operator: acknowledge (pulse) *)
+END_VAR
+
+VAR_OUTPUT
+    Pv : REAL;                      (* value, EU: Sim > bad (hold / substitute) > measured *)
+    PvMeas : REAL;                  (* scaled measurement before the filter, EU *)
+    Bad : BOOL;                     (* quality *)
+    HH : BOOL;                      (* limit states, for interlocks: never suppressed *)
+    H : BOOL;
+    L : BOOL;
+    LL : BOOL;
+    AlmHH : BOOL;                   (* annunciated alarms, held off while Supp *)
+    AlmH : BOOL;
+    AlmL : BOOL;
+    AlmLL : BOOL;
+    AlmBad : BOOL;
+    ParLim : BOOL;                  (* a parameter was limited: limits out of order (LimLL <= LimL <= LimH <= LimHH), RawHi = RawLo *)
+    Unack : BOOL;
+    Status : INT;                   (* bits: 1 bad, 5 sim, 6 unack, 8 Supp, 10 parameter limited *)
+END_VAR
+
+VAR
+    zOor : BOOL;
+    zBadT : REAL;
+    zGoodT : REAL;
+    zSpan : REAL;
+    zEu : REAL;
+    zF : REAL;
+    zInit : BOOL;
+    zTHH : REAL;
+    zTH : REAL;
+    zTL : REAL;
+    zTLL : REAL;
+    zO1 : BOOL;
+    zO2 : BOOL;
+    zO3 : BOOL;
+    zO4 : BOOL;
+    zO5 : BOOL;
+END_VAR

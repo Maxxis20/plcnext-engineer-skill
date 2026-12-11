@@ -85,6 +85,9 @@ windows, either sample slower or use `Downsample` and accept one drawn point per
 A fast event (a 3 s ramp) is only a few pixels wide in a 15-minute window: the data is there, but the window is too
 wide to show its shape.
 
+With a time-warp the time axis is still wall time: 80 min of chart are 80 model hours at x60. A chart cannot show
+model time; say so on the page (`examples/pumpstn`).
+
 ## The XML (as Engineer 2026.6 writes it)
 
 The DataLogger document lives in `Hardware/CFG_.../PLCnext/<guid>.L7_1.datalogger`. The chart is an

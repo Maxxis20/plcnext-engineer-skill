@@ -1,0 +1,370 @@
+VAR_INPUT
+    (* ---- measurements and plant signals ---- *)
+    Lvl : REAL;                     (* well level from LT, m from the floor *)
+    LvlBad : BOOL;                  (* LT quality bad (< 3.6 mA or > 21 mA) *)
+    LvlHigh : BOOL;                 (* LT.HH, level >= 2.10 m (limit state) *)
+    HiFloat : BOOL;                 (* high float 2.30 m, TRUE = lifted *)
+    LoFloat : BOOL;                 (* low float 0.30 m, TRUE = lifted (level at or above); FALSE = stop everything *)
+    OvfSens : BOOL;                 (* overflow sensor at the weir crest 2.70 m *)
+    Flow : REAL;                    (* magnetic flow meter on the rising main, l/s *)
+    Press : REAL;                   (* pressure on the rising main, kPa (shown, not used by the control) *)
+    Mains : BOOL;                   (* mains present *)
+    GenReady : BOOL;                (* generator ready *)
+    PidOut : REAL;                  (* LIC output, % (last call's) *)
+    BkAct : BOOL;                   (* FB_FLOATBK.Act, float backup engaged *)
+    BkCnt : INT;                    (* FB_FLOATBK.Cnt, pumps wanted by the backup *)
+    DsHigh : BOOL;                  (* downstream station in high-level alarm (from its telemetry) *)
+    DsAge : REAL;                   (* s, age of the downstream data *)
+    DsValid : BOOL;                 (* this station has a downstream station *)
+    Clk : REAL;                     (* model clock, s of the day 0..86400 *)
+    DayPulse : BOOL;                (* one call TRUE at midnight *)
+    DayNo : DINT;                   (* model day number (for the overflow log) *)
+    TS : REAL := 0.1;               (* s of model time per call, 0.1..1.0 *)
+
+    (* ---- per pump p = 1..3, from FB_PUMP ---- *)
+    Avail1 : BOOL;                  (* Auto, no fault / lockout / dry-run wait: the station may count on it *)
+    Avail2 : BOOL;
+    Avail3 : BOOL;
+    Ready1 : BOOL;                  (* Avail and may start now (no start limit, rest over) or running *)
+    Ready2 : BOOL;
+    Ready3 : BOOL;
+    Run1 : BOOL;                    (* running *)
+    Run2 : BOOL;
+    Run3 : BOOL;
+    Busy1 : BOOL;                   (* anti-ragging cycle running: Req kept, counted as running *)
+    Busy2 : BOOL;
+    Busy3 : BOOL;
+    Vsd1 : BOOL;                    (* TRUE: on a VSD; FALSE: fixed speed (taken as 100 % while running) *)
+    Vsd2 : BOOL;
+    Vsd3 : BOOL;
+    StartLim1 : BOOL;               (* at its start limit *)
+    StartLim2 : BOOL;
+    StartLim3 : BOOL;
+    Hrs1 : REAL;                    (* run hours, h *)
+    Hrs2 : REAL;
+    Hrs3 : REAL;
+    Spd1 : REAL;                    (* speed feedback, % *)
+    Spd2 : REAL;
+    Spd3 : REAL;
+    CurRel1 : REAL;                 (* current in % of the expected current at this speed *)
+    CurRel2 : REAL;
+    CurRel3 : REAL;
+    Pwr1 : REAL;                    (* electrical power, kW *)
+    Pwr2 : REAL;
+    Pwr3 : REAL;
+    QNom1 : REAL := 35.0;           (* nominal capacity at 100 %, l/s (meter split) *)
+    QNom2 : REAL := 35.0;
+    QNom3 : REAL := 35.0;
+
+    (* ---- parameters (defaults: the task's values, Station 1) ---- *)
+    Area : REAL := 7.5;             (* well area, m2 *)
+    LStop : REAL := 0.60;           (* common stop, m *)
+    LSet : REAL := 0.90;            (* VSD level set value, m (the LIC takes it; shown here) *)
+    LStart1 : REAL := 1.20;         (* duty start, m *)
+    LStart2 : REAL := 1.50;         (* assist start, m *)
+    LStart3 : REAL := 1.80;         (* second assist start, m *)
+    LHigh : REAL := 2.10;           (* high-level alarm, m *)
+    LSnore : REAL := 0.35;          (* snore level (pump-down end), m *)
+    LWeir : REAL := 2.70;           (* overflow weir crest, m *)
+    WeirB : REAL := 1.0;            (* weir crest length, m *)
+    StagOn : REAL := 10.0;          (* s between starts *)
+    StagOff : REAL := 5.0;          (* s between releases at the common stop *)
+    AssistDly : REAL := 60.0;       (* s the duty pump must have run at 100 % before the assist may start *)
+    FullTime : REAL := 60.0;        (* s at 100 % after a VSD start *)
+    FlushHrs : REAL := 6.0;         (* h of VSD running below 90 % speed before a flush *)
+    FlushTime : REAL := 180.0;      (* s at 100 % for a flush *)
+    PdHour : REAL := 3.0;           (* h of day of the daily pump-down *)
+    PdMax : REAL := 180.0;          (* s, longest pump-down *)
+    GenMax : INT := 1;              (* pumps allowed on the generator *)
+    PwrStab : REAL := 60.0;         (* s of stable supply before pumps are released *)
+    PwrStag : REAL := 30.0;         (* s between releases after a supply restore *)
+    HoldStart : REAL := 1.80;       (* duty start during a downstream hold, m *)
+    HoldStale : REAL := 300.0;      (* s: downstream data older than this end the hold *)
+    StormTime : REAL := 300.0;      (* s of rising level above LStart3 with all pumps running -> storm *)
+    AltMode : INT := 0;             (* alternation: 0 next pump on every duty start, 1 fewest run hours *)
+    MainD : REAL := 0.20;           (* rising main inner diameter, m *)
+    H0 : REAL := 30.0;              (* pump shut-off head at 100 %, m *)
+    Apc : REAL := 0.006;            (* pump curve a, m/(l/s)^2 *)
+    Kmain : REAL := 0.008;          (* main friction k, m/(l/s)^2 *)
+    ZOut : REAL := 14.0;            (* outlet height of the main, m *)
+    VelMin : REAL := 0.7;           (* self-cleansing velocity, m/s *)
+END_VAR
+
+VAR_IN_OUT
+    OpReset : BOOL;                 (* operator: reset of the latched transmitter faults (pulse, cleared by the block) *)
+    OpAck : BOOL;                   (* operator: acknowledge (pulse; acknowledging is done in the alarm list) *)
+    OpPdNow : BOOL;                 (* operator: pump-down now (pulse) *)
+END_VAR
+
+VAR_OUTPUT
+    (* ---- to the pumps ---- *)
+    Req1 : BOOL;                    (* the station wants pump p to run *)
+    Req2 : BOOL;
+    Req3 : BOOL;
+    Force1 : BOOL;                  (* well beats motor: start limit and rest ignored *)
+    Force2 : BOOL;
+    Force3 : BOOL;
+    SpdReq : REAL;                  (* common VSD speed, % *)
+    CapStb1 : BOOL;                 (* one call TRUE: CapVal is a new capacity measurement of pump p *)
+    CapStb2 : BOOL;
+    CapStb3 : BOOL;
+    CapVal : REAL;                  (* l/s at 100 % *)
+    QShare1 : REAL;                 (* pump p's share of the meter, l/s *)
+    QShare2 : REAL;
+    QShare3 : REAL;
+
+    (* ---- to the LIC ---- *)
+    TrkOn : BOOL;                   (* PI not in charge: track TrkVal *)
+    TrkVal : REAL;                  (* % *)
+    NMin : REAL;                    (* minimum speed, % (computed) *)
+    QMin : REAL;                    (* self-cleansing flow, l/s (computed) *)
+
+    (* ---- state ---- *)
+    State : INT;                    (* 0 idle, 1 pumping, 2 pump-down, 3 hold, 4 storm, 5 float backup, 6 no supply, 7 supply restore *)
+    NWant : INT;                    (* pumps wanted *)
+    NRun : INT;                     (* pumps running (anti-ragging counted) *)
+    Lead : INT;                     (* duty (lead) pump 1..3 *)
+    NAllow : INT;                   (* pumps the supply allows *)
+    Phase : INT;                    (* VSD speed: 0 none, 1 full-speed start, 2 level control, 3 flush, 4 forced 100 %, 5 held at n_min *)
+    PhaseTime : REAL;               (* s in the phase *)
+    PwrStep : INT;                  (* supply chain: 0 mains, 1 no supply, 2 stabilising, 3 staggered release, 4 on generator *)
+    PwrTime : REAL;                 (* s in the step *)
+    PwrCond : INT;                  (* transition the supply step waits for (texts: Code.st header) *)
+    PdStep : INT;                   (* pump-down chain: 0 idle, 1 start, 2 pumping down, 3 stop *)
+    PdTime : REAL;                  (* s in the step *)
+    PdCond : INT;                   (* transition the pump-down step waits for (texts: Code.st header) *)
+    LtFault : BOOL;                 (* level transmitter not trusted: the floats run the station *)
+    LtCode : INT;                   (* 1 signal, 2 frozen, 3 contradiction with the high float, 4 contradiction with the low float *)
+    Backup : BOOL;                  (* float backup engaged *)
+    Storm : BOOL;                   (* storm mode *)
+    Hold : BOOL;                    (* downstream-full hold in force *)
+    HoldOvr : BOOL;                 (* own high level overrode the hold, until the well is down at LStop *)
+    Flush : BOOL;                   (* flush run in progress *)
+    FlushAcc : REAL;                (* h of VSD running below 90 % since the last flush *)
+    CapP : INT;                     (* pump whose capacity is being measured now, 0 none *)
+
+    (* ---- overflow ---- *)
+    Ovf : BOOL;                     (* overflow event running (sensor on 10 s .. off 60 s) *)
+    OvfDur : REAL;                  (* s, running / last event *)
+    OvfVol : REAL;                  (* m3, running / last event *)
+    OvfFlag : BOOL;                 (* running event: volume not valid (transmitter fault) *)
+    OvN : DINT;                     (* overflow events logged *)
+    Ov1Day : DINT;                  (* newest event: day number *)
+    Ov1Start : REAL;                (* s of day *)
+    Ov1End : REAL;                  (* s of day *)
+    Ov1Dur : REAL;                  (* s *)
+    Ov1Vol : REAL;                  (* m3 *)
+    Ov1Flag : BOOL;                 (* volume not valid: transmitter failed *)
+    Ov2Day : DINT;
+    Ov2Start : REAL;
+    Ov2End : REAL;
+    Ov2Dur : REAL;
+    Ov2Vol : REAL;
+    Ov2Flag : BOOL;
+    Ov3Day : DINT;
+    Ov3Start : REAL;
+    Ov3End : REAL;
+    Ov3Dur : REAL;
+    Ov3Vol : REAL;
+    Ov3Flag : BOOL;
+
+    (* ---- calculations ---- *)
+    Slope : REAL;                   (* level slope, m/s, least squares over 120 s *)
+    SlopeOk : BOOL;                 (* Slope and QInEst are valid (ring full, transmitter good) *)
+    QInEst : REAL;                  (* inflow estimate, l/s *)
+    M3Day : REAL;                   (* pumped m3 today *)
+    M3Prev : REAL;                  (* yesterday *)
+    M3Tot : REAL;                   (* total *)
+    KwhDay : REAL;                  (* kWh today *)
+    KwhPrev : REAL;                 (* yesterday *)
+    SpecE : REAL;                   (* kWh/m3 today *)
+    SpecEPrev : REAL;               (* kWh/m3 yesterday *)
+    InDay : REAL;                   (* inflow m3 today *)
+    InPrev : REAL;                  (* yesterday *)
+
+    (* ---- events: written at the call where they happen ---- *)
+    EvStart1 : REAL;                (* level at the last duty start, m *)
+    EvStart2 : REAL;                (* level at the last assist start, m *)
+    EvStart3 : REAL;                (* level at the last second assist start, m *)
+    EvStop : REAL;                  (* level at the last common stop, m *)
+    EvPump1 : INT;                  (* pump of the last duty start *)
+    EvPump2 : INT;                  (* pump of the last assist start *)
+    EvPump3 : INT;                  (* pump of the last second assist start *)
+    NStart : DINT;                  (* duty starts *)
+    PdLvl : REAL;                   (* level at the end of the last pump-down, m *)
+    PdEnd : INT;                    (* end of the last pump-down: 1 level, 2 current, 3 time, 4 aborted *)
+    NPd : DINT;                     (* pump-downs *)
+    NFlush : DINT;                  (* flushes completed *)
+
+    (* ---- station alarms, on-delay inside, drop when the cause is gone ---- *)
+    AlmOvf : BOOL;                  (* prio 1: overflow sensor on 10 s *)
+    AlmHiFloat : BOOL;              (* prio 1: high float (no delay) *)
+    AlmNoPump : BOOL;               (* prio 1: no pump available 5 s *)
+    AlmLt : BOOL;                   (* prio 2: transmitter fault (code 1: its 10 s are the detection) *)
+    AlmMains : BOOL;                (* prio 2: mains failure 10 s *)
+    AlmMainsNoGen : BOOL;           (* prio 1: mains failure without generator 300 s *)
+    AlmStorm : BOOL;                (* storm mode *)
+    AlmHold : BOOL;                 (* prio 3: downstream hold *)
+    AlmStarts : BOOL;               (* prio 3: a pump at its start limit 60 s *)
+END_VAR
+
+VAR
+    i : INT;
+    j : INT;
+    k : INT;
+    zFirst : BOOL;
+    (* inputs as arrays *)
+    zAv : ARRAY[1..3] OF BOOL;
+    zRdy : ARRAY[1..3] OF BOOL;
+    zRun : ARRAY[1..3] OF BOOL;
+    zBusy : ARRAY[1..3] OF BOOL;
+    zVsd : ARRAY[1..3] OF BOOL;
+    zSL : ARRAY[1..3] OF BOOL;
+    zHrs : ARRAY[1..3] OF REAL;
+    zSpd : ARRAY[1..3] OF REAL;
+    zCurR : ARRAY[1..3] OF REAL;
+    zPw : ARRAY[1..3] OF REAL;
+    zQN : ARRAY[1..3] OF REAL;
+    zRunOld : ARRAY[1..3] OF BOOL;
+    zStb : ARRAY[1..3] OF BOOL;
+    zShr : ARRAY[1..3] OF REAL;
+    zNAv : INT;                     (* pumps available *)
+    zNR : INT;                      (* pumps running or in anti-ragging *)
+    zNRAv : INT;                    (* available pumps running *)
+    zFullAny : BOOL;                (* a pump runs at full speed *)
+    zRst : BOOL;
+    zPdReq : BOOL;
+    (* transmitter supervision *)
+    zLt1 : BOOL;
+    zBadT : REAL;
+    zGoodT : REAL;
+    zFrzRef : REAL;
+    zFrzT : REAL;
+    zConT : REAL;
+    zConLoT : REAL;
+    zHigh : BOOL;                   (* own level at or above LHigh (well beats motor) *)
+    (* supply chain *)
+    zPwrOld : INT;
+    zPwrNext : INT;
+    zSrcGen : BOOL;                 (* the supply the chain works with is the generator *)
+    zRelN : INT;
+    zMaxN : INT;
+    zGenN : INT;
+    (* modes *)
+    zStormT : REAL;
+    zHoldReq : BOOL;
+    zPdS : REAL;
+    zClkOld : REAL;
+    zPdDue : BOOL;
+    zPdDueT : REAL;
+    zPdFree : BOOL;
+    zPdAbort : BOOL;
+    zPdOld : INT;
+    zPdNext : INT;
+    zPdP : INT;                     (* pump of the pump-down *)
+    zPdTot : REAL;
+    zPdCurT : REAL;
+    zPdCode : INT;
+    zPdFull : BOOL;
+    zPdLowI : BOOL;
+    (* pumps wanted *)
+    zLvlN : INT;                    (* pumps wanted by the level *)
+    zLvlOld : INT;
+    zS1 : REAL;
+    zN : INT;
+    (* pump choice *)
+    zOn : ARRAY[1..3] OF BOOL;      (* pump wanted by the station: Req *)
+    zSeq : ARRAY[1..3] OF DINT;     (* start order of the wanted pumps *)
+    zSeqN : DINT;
+    zCnt : INT;
+    zStagT : REAL;                  (* s since the last change of a wanted flag *)
+    zFrc : BOOL;
+    zPick : INT;
+    zBestH : REAL;
+    zBestS : DINT;
+    zDuty : INT;                    (* wanted pump started first *)
+    zDutyOld : INT;
+    zFullT : REAL;                  (* s the duty pump has run at 100 % *)
+    zDone : BOOL;
+    (* speed *)
+    zVsdRun : BOOL;
+    zVsdStart : BOOL;
+    zLowSpd : BOOL;
+    zStartT : REAL;                 (* s since the last VSD start *)
+    zFlushRun : BOOL;
+    zFlushT : REAL;
+    zPhOld : INT;
+    zHm : REAL;
+    (* slope ring: 60 samples 2 s apart *)
+    zRL : ARRAY[1..60] OF REAL;
+    zRF : ARRAY[1..60] OF REAL;
+    zRi : INT;
+    zNs : INT;
+    zSmpT : REAL;
+    zSty : REAL;
+    zSf : REAL;
+    zFMean : REAL;
+    (* capacity: running least squares 15..60 s after a single start *)
+    zOffT : REAL;                   (* s all pumps have been off *)
+    zCapT : REAL;
+    zCapQ0 : REAL;
+    zCapY0 : REAL;
+    zCapN : REAL;
+    zCapSx : REAL;
+    zCapSy : REAL;
+    zCapSxx : REAL;
+    zCapSxy : REAL;
+    zCapD : REAL;
+    zX : REAL;
+    zY : REAL;
+    zW : REAL;
+    zWt : REAL;
+    zNRun1 : INT;
+    zPwSum : REAL;
+    (* totals *)
+    fbM3 : LibTotal;
+    fbKwh : LibTotal;
+    fbIn : LibTotal;
+    zTR1 : BOOL;
+    zTA1 : BOOL;
+    zTR2 : BOOL;
+    zTA2 : BOOL;
+    zTR3 : BOOL;
+    zTA3 : BOOL;
+    (* overflow *)
+    zOvOld : BOOL;
+    zOvOnT : REAL;
+    zOvOffT : REAL;
+    zOvTrack : BOOL;
+    zOvStart : REAL;
+    zOvDay : DINT;
+    zOvEnd : REAL;
+    zOvEndDur : REAL;
+    zH : REAL;
+    (* alarm timers *)
+    zTNoPump : REAL;
+    zTMains : REAL;
+    zTNoGen : REAL;
+    zTStarts : REAL;
+    zAnySL : BOOL;
+END_VAR
+
+VAR RETAIN
+    (* kept over a stop / warm start. Outputs cannot be retained, so these are the working copies and the outputs
+       are written from them every call *)
+    zrLt2 : BOOL;                   (* transmitter frozen, latched until OpReset *)
+    zrLt3 : BOOL;                   (* contradiction with the high float, latched *)
+    zrLt4 : BOOL;                   (* contradiction with the low float, latched *)
+    zrLead : INT;
+    zrNStart : DINT;
+    zrNPd : DINT;
+    zrNFlush : DINT;
+    zrFlushAcc : REAL;              (* h *)
+    zrOvN : DINT;
+    zrOvDay : ARRAY[1..3] OF DINT;  (* overflow log, 1 = newest *)
+    zrOvStart : ARRAY[1..3] OF REAL;
+    zrOvEnd : ARRAY[1..3] OF REAL;
+    zrOvDur : ARRAY[1..3] OF REAL;
+    zrOvVol : ARRAY[1..3] OF REAL;
+    zrOvFlag : ARRAY[1..3] OF BOOL;
+END_VAR

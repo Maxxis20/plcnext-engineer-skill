@@ -171,6 +171,16 @@ END_VAR
   `VAR_IN_OUT`; `STRING` and `STRING[120]`; `LEN`, `MID`, `FIND`; `WHILE`, `FOR`, `CASE`; `TO_BYTE`, `TO_INT`,
   `TO_DINT`, `TO_UDINT`, `TO_REAL`, `TO_DWORD`, `SHL`, `SHR`, `AND` on bit strings; the output array of one block
   passed to the `VAR_IN_OUT` of another (`JT(BUF := MQ.PAYLOAD, ...)`, no copy).
+- Proven on the controller (`examples/pumpstn`, 0 errors at the first build): function blocks inside function
+  blocks (library blocks as `VAR` instances of another block, outputs read as `zVsd.RunCmd`); an instance called
+  only inside an `IF` branch (`IF Vsd THEN zVsd(...); ELSE zMot(...); END_IF;`) keeps its state while not called;
+  arrays of `BOOL`, `INT`, `DINT`, `REAL` in `VAR` (`ARRAY[1..105] OF BOOL` in a program) and of `BOOL`, `DINT`,
+  `REAL` in a block's `VAR RETAIN` (retention of the BOOL and DINT arrays over a restart not tested); `WHILE` in a
+  block; `MIN` / `MAX` on `INT` and nested on `REAL` (`MIN(100.0, MAX(NMin, PidOut))`); `TO_REAL` of an `INT`; the
+  `DINT` literal 2147483647; one-line `IF x THEN y; END_IF;`; `CASE` on an `INT` with a statement on the label's
+  line (`0:  PwrCond := 1;`). Pin names `State`, `Mode`, `Busy`, `Ready`, `Force`, `Storm`, `Hold`, `Flush`,
+  `Phase`, `Slope`, `Head`, `Supply`, `Lead` compile. Size: 2151 `{ EHMI }` variables and about 3700 lines of
+  generated ST in one program.
 - A string literal must not contain a backslash, and `$` starts an escape ("String literal contains Invalid
   escape characters"). No direct character-to-byte conversion was found: look the character up with `FIND` in a
   table string (`reference/mqtt-subscribe.md`, "Characters"). No bit cast between DWORD and REAL either
@@ -194,6 +204,18 @@ END_VAR
   Never pass a secret through a page variable: with login off, REST reads it back.
 - A program does not know its cycle time. Keep it in one variable (`TS : REAL := 0.1;` for a 100 ms task) and
   pass it to the blocks that integrate or delay.
+- **Time-warp for tests of hours and days: sub-step, do not scale.** One scaled `TS` makes a call 60 s of model
+  time at x600, far too coarse for a wet well that fills in minutes or a 10 s on-delay. Every block that times
+  anything takes `TS : REAL` (model seconds per call) and counts with it; nothing reads a clock. The program calls
+  the plant model and every block `NSUB` times per task cycle with the same small `TS`:
+  `NSUB := (WARP + 9) / 10; DTS := 0.1 * TO_REAL(WARP) / TO_REAL(NSUB);` then
+  `FOR iSub := 1 TO NSUB DO ... fb(..., TS := DTS); ... END_FOR;` (100 ms task: at most 1 s per call at any `WARP`
+  1..600). Keep a model clock (whole seconds in a `DINT` plus a fraction, a one-call midnight pulse, a settable
+  clock) inside the same loop. Write each block so it is right for `TS` 0.1..1.0 s and for several calls per task
+  cycle. Proven at x600 (`examples/pumpstn`: 27 block instances in one 100 ms task, 60 sub-steps of 1.0 s per
+  cycle, 18060 model seconds in 30 s of wall time). The tests ran at x1..x10 and at multiples of 10 only; between
+  them the step was read back (x15: 2 calls of 0.75 s), no test ran there. A plain `WARP / 10` would give 1.5 s
+  per call at x15: round up.
 - With no I/O modules, put a plant model in a function block and feed the controller from it (`SIM` switch).
 
 ### I/O modules and ports
@@ -317,7 +339,9 @@ analog, PID, speed-controlled motor, positioning valve, totaliser) with retained
 cycles inside the controller: `examples/devlib`. Two rules from it: a "stage
 below at 100 %" stage-up timer must count only while that stage itself controls (a higher stage holds it at
 100 %), and a controller output into a strongly curved actuator (a heat recovery rotor's speed) should be the
-wanted effect, with the speed from the inverse curve.
+wanted effect, with the speed from the inverse curve. A unit type instantiated per station with its plant model,
+step chains in ST (anti-ragging, supply restore, pump-down), a time-warp to x600 by sub-stepping, telemetry
+between stations with stale data, one faceplate for nine pumps and 17 scripted tests: `examples/pumpstn`.
 
 ### Values into a database (ClickHouse)
 
@@ -444,6 +468,12 @@ def pages():
   `wait` window the dead band plus 1 degree on each side, or the wait times out (one run lost three waits of
   150 s that way). For a bench demonstration a shorter integral time than the description's is fair; say so.
 - Check the page with `pxe.sh hmi out.png` and Read the picture; fix overlaps and build again.
+- Before a build, check the page offline: `examples/pumpstn/hmi_preview.py` renders the pages of `hmi.py` to PNG
+  with made-up values (rectangles, ellipses, polygons, texts, buttons, `fill_by` thresholds, `grow` bars,
+  `visible=`) and lists texts wider than their box, texts over each other and objects off the page. It needs only
+  `pxhmi` and Pillow; its two scenarios of values are that example's, adapt them for another page. Close to the
+  browser, not equal: the last look is still `pxe.sh hmi`. It saves a build / open / write / picture round per
+  correction.
 - For a page that looks finished (palette, cards, status banner, step chips, checklist, mode switch, interlock
   ladder, bars): `reference/hmi-design.md`, with `examples/pump-sequence/a/hmi.py`.
 - A light / dark look: a BOOL in the program, two buttons that write it, `fill_by=(var, [(0, light), (1, dark)])`
@@ -492,6 +522,14 @@ what each tool did: `reference/mcp.md`. It cannot write: writing and testing sta
   `pxe.sh hmi` the operator page.
   `show` leaves Engineer in debug mode with the program's editor open; that is harmless, `write` and `open`
   work from there.
+- **At a high time-warp, test against event outputs, not polls.** At x600 a REST poll every 50 ms of wall time
+  sees the model every 30 s: a pump start at a given level cannot be caught. Give the blocks outputs written at
+  the moment (`EvStart1` = level at the last duty start, `EvPump1` = which pump, `EvStop`, end level and reason of
+  a sequence, a counter per event) and compare counters before and after the stimulus. Polls are for slow values
+  and a low warp: measure a delay at x5..x10, wait out hours at a high one (`examples/pumpstn`).
+- A test in several parts starts each part from a defined still state (stations stopped, rested), or its checks
+  ignore what the part before left running: a fault injected while the pump the previous part had just started
+  was still running failed a test once.
 - Say plainly what was checked on the controller and what was only compiled.
 
 ## Where things are

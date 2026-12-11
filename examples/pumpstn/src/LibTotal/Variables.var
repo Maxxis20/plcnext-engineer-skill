@@ -1,0 +1,72 @@
+VAR_INPUT
+    Flow : REAL;                    (* flow, engineering units per TimeBase (default: per second) *)
+    FlowBad : BOOL;                 (* quality of the flow: while bad nothing is added (BadMode 0) or SubstVal is (1) *)
+    Run : BOOL := TRUE;             (* FALSE holds the totals (a batch gate, a closed valve) *)
+    ResetIn : BOOL;                 (* reset from a program, rising edge: as OpReset *)
+    Sim : BOOL;                     (* SimFlow is counted instead of Flow, FlowBad is ignored *)
+    SimFlow : REAL;                 (* flow while simulated *)
+    Unit : STRING[8] := 'l';        (* engineering unit, for display (the page takes it from devices.json) *)
+    TimeBase : REAL := 1.0;         (* s per time unit of Flow: 1 = per second, 60 = per minute, 3600 = per hour *)
+    Cutoff : REAL;                  (* a flow below this adds nothing (creep of a stopped flow meter); a negative flow never counts *)
+    BadMode : INT;                  (* on bad: 0 add nothing, 1 add SubstVal *)
+    SubstVal : REAL;                (* substitute flow while bad (BadMode 1), units per TimeBase *)
+    Preset : REAL;                  (* > 0: Done while TotalDay is at or above it (a batch quantity); 0 = none *)
+    RollOver : DINT := 1000000;     (* whole units: Total starts again at 0 here and Rolls counts it *)
+    PulseQty : REAL := 10.0;        (* units per pulse of the output Pulse; 0 = no pulses *)
+    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+END_VAR
+
+VAR_IN_OUT
+    OpReset : BOOL;                 (* operator: reset (pulse, the block clears it): TotalDay -> TotalPrev, TotalDay 0; Total stays *)
+    OpAck : BOOL;                   (* operator: acknowledge (pulse) *)
+END_VAR
+
+VAR_OUTPUT
+    Total : REAL;                   (* grand total, units; never reset, starts again at RollOver (REAL: 7 digits; TotalUnits is exact) *)
+    TotalUnits : DINT;              (* whole units of Total, exact *)
+    TotalDay : REAL;                (* resettable total (day, batch), units *)
+    TotalPrev : REAL;               (* TotalDay at the last reset *)
+    Rolls : DINT;                   (* roll-overs of Total *)
+    FlowAct : REAL;                 (* the flow that is counted now (0 while held, bad or below Cutoff) *)
+    Pulse : BOOL;                   (* one cycle TRUE per PulseQty units (for a counter or a dosing program) *)
+    Pulses : DINT;                  (* pulses given *)
+    Done : BOOL;                    (* Preset > 0 and TotalDay >= Preset *)
+    Adding : BOOL;                  (* something was added in this cycle *)
+    Subst : BOOL;                   (* the substitute flow is in use (bad input, BadMode 1) *)
+    ParLim : BOOL;                  (* a parameter was limited (see Code.st, parameters) *)
+    Unack : BOOL;                   (* a new bad input, not acknowledged *)
+    Status : INT;                   (* bits: 0 counting, 1 bad input, 2 held by the bad input, 5 sim, 6 unack, 8 not counting (Run FALSE or below Cutoff), 10 parameter limited *)
+END_VAR
+
+VAR
+    zRst : BOOL;
+    zRstOld : BOOL;
+    zFirst : BOOL;                  (* FALSE in the first cycle after a start of the program *)
+    zTb : REAL;
+    zRoll : DINT;
+    zCut : REAL;
+    zBm : INT;
+    zPq : REAL;
+    zIn : REAL;
+    zAdd : REAL;
+    zK : DINT;
+    zBad : BOOL;
+    zSub : BOOL;
+    zLow : BOOL;
+    zBadOld : BOOL;
+END_VAR
+
+VAR RETAIN
+    (* kept over a stop / warm start: the totals. Each total is a DINT of whole units plus a REAL remainder
+       0 <= r < 1 (see Code.st): a single REAL total of 100000 (step 0.0078) loses an addition of 0.003 entirely *)
+    zrInit : BOOL;
+    zrWhole : DINT;                 (* grand total *)
+    zrFrac : REAL;
+    zrDWhole : DINT;                (* resettable total *)
+    zrDFrac : REAL;
+    zrPrev : REAL;
+    zrRolls : DINT;
+    zrPul : REAL;                   (* units not yet given as a pulse *)
+    zrOwed : INT;                   (* pulses still to give (one per two cycles) *)
+    zrPulses : DINT;
+END_VAR

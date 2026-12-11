@@ -552,7 +552,8 @@ library, no licence. It only publishes (no subscribe), QoS 0, one broker.
   overwrites in the current state (hand values that follow in Auto). `examples/confroom/sets.py`.
 - **One scaled cycle time for control and model** (`TS * FF` into both) lets a test of hours run in minutes with
   the same control behaviour; a model-only fast-forward leaves the control's timers in real time. A test that
-  measures a delay in real seconds sets the factor to 1.
+  measures a delay in real seconds sets the factor to 1. At a large factor one call gets too coarse (60 s of model
+  time at x600): sub-step instead (section "Pumping stations").
 - **Tests**: before waiting on a plant, check it is not stopped by a latched fault and say so; let the loops come
   to rest before measuring a valve movement (the test before leaves them moving); compare counts with the count
   before the stimulus, not with a constant (a room on an external value without a writer is already out).
@@ -640,7 +641,10 @@ Example `examples/devlib` (blocks `LibMotorVsd`, `LibValvePos`, `LibTotal`; test
   filled it. `StartInh` and the wait time on the faceplate say so; it is not a fault. For a picture, set
   `MaxStarts` 0 and put it back.
 - **A generator that takes the controller's address from the environment** (`PLC_HOST`) writes it into
-  `program.json`: regenerate without it (`env -u PLC_HOST python3 gen.py`) before the folder is shared.
+  `program.json`: regenerate without it (`env -u PLC_HOST python3 gen.py`) before the folder is shared. Both ways
+  bite: run before `PLC_HOST` was set, it writes the factory default 192.168.1.10 and the next build and write go
+  there (**seen** in `examples/pumpstn`, caught before the write). Let the generator print the target address on
+  every run, and set the environment before generating.
 - **Small REAL steps on the page**: `button(step=...)` steps whole numbers only; for a parameter like a cut-off
   of 0.5 give a row of fixed-value buttons (`write=(var, "0.5")`).
 - **A device list that grows**: compute the row pitch from the card height and the number of devices and drop the
@@ -648,3 +652,33 @@ Example `examples/devlib` (blocks `LibMotorVsd`, `LibValvePos`, `LibTotal`; test
   inside the card so the generator stops instead of drawing over the next card.
 - Pictures of a faceplate: select the device by writing the selection variable over REST (`M.FSEL`, `M.FTAB`),
   then `pxe.sh shot` and crop the browser window; `pxe.sh hmi` again is not needed between pictures.
+
+## Pumping stations: time-warp, nested blocks, many page variables (2026-12-11, virtual controller, firmware 2026.6.1)
+
+Example `examples/pumpstn` (a station type with three pumps and its plant model, instantiated three times; 17 tests
+over REST).
+
+- **Time-warp by sub-stepping** (**proven** at x600): plant models, every block and the model clock are called
+  `NSUB` times per 100 ms task cycle with `TS = 0.1 * WARP / NSUB`. At x600: 60 sub-steps of 1.0 s per cycle, 27
+  block instances, 18060 model seconds in 30 s of wall time: the pace held. `NSUB = (WARP + 9) / 10` keeps every
+  warp at 1 s per call or less (a plain `WARP / 10` gives 1.5 s at x15). The tests ran at x1..x10 and at multiples
+  of 10; between them only the step was read back (x15: 2 calls of 0.75 s), **untested** otherwise. How to
+  write it: `SKILL.md`, "Structured Text, as this tool takes it".
+- **Function blocks inside function blocks** (**proven**): library blocks as `VAR` instances of another block
+  (`LibMotorVsd`, `LibMotor` and two `LibTotal` inside `FB_PUMP`; three `LibTotal` inside `FB_STATION`), their
+  outputs read as `zVsd.RunCmd`. An instance called only inside an `IF` branch (`IF Vsd THEN zVsd(...); ELSE
+  zMot(...); END_IF;`): the one not called keeps its state, nothing else happens.
+- **More Structured Text** (**proven**: 0 errors at the first build, ran): arrays of `BOOL`, `INT`, `DINT`, `REAL`
+  in `VAR` (also `ARRAY[0..23] OF REAL`, `ARRAY[1..105] OF BOOL` in a program) and of `BOOL`, `DINT`, `REAL` in a
+  block's `VAR RETAIN` (compiled and ran; retention of the BOOL and DINT arrays over a restart **untested**).
+  `WHILE` inside a block, `MIN` / `MAX` on `INT` and nested on `REAL` (`MIN(100.0, MAX(NMin, PidOut))`), `TO_REAL`
+  of an `INT`, a `DINT` literal of 2147483647, one-line `IF x THEN y; END_IF;`, `CASE` on an `INT` output with
+  statements on the label's line (`0:  PwrCond := 1;`). Pin names `State`, `Mode`, `Busy`, `Ready`, `Force`,
+  `Storm`, `Hold`, `Flush`, `Phase`, `Slope`, `Head`, `Supply`, `Lead` compile as block pins.
+- **Sizes that work** (**proven**): 2151 `{ EHMI }` variables and about 3700 lines of generated ST in one program;
+  pages of about 800 objects (990 on a page with three pictures side by side).
+- **A "frozen signal" check must pause where the plant itself holds the value still** (a level at a weir crest or
+  an overflow, a valve at its end stop, a temperature at saturation). The frozen-transmitter check (less than 5 mm
+  change in 10 min with a pump at full speed) fired during a storm: the weir held the level still with every pump
+  at full speed, and the overflow volume was then logged as invalid. Found by the storm test, fixed by pausing the
+  check while the overflow sensor is on. Test such a check with the plant at that limit.

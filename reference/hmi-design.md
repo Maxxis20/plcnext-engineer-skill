@@ -182,3 +182,10 @@ a BOOL of the program; the program keeps "not acknowledged" beside it (set by th
 an acknowledge command), sorts the active or unacknowledged ones by priority into a fixed number of rows of page
 variables, and gives a blink bit. One acknowledgement for the operator: the list's acknowledge and the device's
 own clear both. Say in the README what is missing against a real alarm system: time stamps, history, shelving.
+
+**Many alarms** (105 in `examples/pumpstn`, `gen.py`, alarm list): not variables and an `IF` block per alarm and per
+row (as `examples/devlib` does with `AL<n>`, `AU<n>`), but arrays by alarm number: `ALc` condition, `ALa` active,
+`ALu` unacknowledged, `ALt` time, and constant `ALs` / `ALp` / `ALk` / `ALpr` (station, unit, kind, priority) set
+in the first cycle. One `FOR` loop does new, active, acknowledge and the counts; a second, per priority, fills a
+few `SL<row>` page rows. The page draws one text per alarm kind (19), not one per alarm. The generated code grows
+by one line per alarm (its condition) instead of about ten. Arrays are not page variables: copy into the rows.
