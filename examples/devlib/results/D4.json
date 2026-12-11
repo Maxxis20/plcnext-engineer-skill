@@ -36,7 +36,7 @@
  ],
  "stimulus": [
   {
-   "t": 2845.1,
+   "t": 1134.5,
    "set": {
     "RUN": false,
     "SupplyOk": true,
@@ -50,7 +50,7 @@
    }
   },
   {
-   "t": 2845.2,
+   "t": 1134.5,
    "set": {
     "P01_OpMode": 2,
     "XV01_OpMode": 2,
@@ -62,19 +62,19 @@
    }
   },
   {
-   "t": 2846.2,
+   "t": 1135.5,
    "set": {
     "RUN": true
    }
   },
   {
-   "t": 2876.3,
+   "t": 1165.6,
    "set": {
     "T01_HkWire": true
    }
   },
   {
-   "t": 2878.0,
+   "t": 1167.2,
    "set": {
     "T01_HkWire": false
    }
@@ -84,56 +84,50 @@
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.309858,
-   "t": 2876.3
+   "LIC01_Out": 19.320696,
+   "t": 1165.6
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.325819,
-   "t": 2876.4
+   "LIC01_Out": 19.336742,
+   "t": 1165.7
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.34178,
-   "t": 2876.5
+   "LIC01_Out": 19.352791,
+   "t": 1165.8
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.35774,
-   "t": 2876.6
+   "LIC01_Out": 19.368837,
+   "t": 1165.9
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.35774,
-   "t": 2876.6
+   "LIC01_Out": 19.368837,
+   "t": 1165.9
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.373703,
-   "t": 2876.7
+   "LIC01_Out": 19.384886,
+   "t": 1166.0
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.389664,
-   "t": 2876.8
-  },
-  {
-   "LT01_Bad": false,
-   "P01_RunCmd": true,
-   "LIC01_Out": 19.389664,
-   "t": 2876.8
+   "LIC01_Out": 19.400934,
+   "t": 1166.1
   },
   {
    "LT01_Bad": true,
    "P01_RunCmd": false,
    "LIC01_Out": 0.0,
-   "t": 2876.9
+   "t": 1166.2
   }
  ],
  "restored": {
@@ -151,6 +145,6 @@
   "T01_HkFbStk": false,
   "T01_HkXvStk": false
  },
- "when": "2026-12-10 21:04:50",
- "build": "DEVLIB_200915"
+ "when": "2026-12-11 03:49:09",
+ "build": "DEVLIB_233404"
 }

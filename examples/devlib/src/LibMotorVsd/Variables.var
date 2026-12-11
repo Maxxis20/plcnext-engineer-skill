@@ -1,0 +1,155 @@
+VAR_INPUT
+    AutoCmd : BOOL;                 (* program's run request *)
+    RunFb : BOOL;                   (* running feedback (the drive's "running" relay) *)
+    OvlOk : BOOL;                   (* motor protection OK (thermistor relay or the drive's motor protection), 1 = healthy; no healthy default: not wired = fault 4 *)
+    LocRem : BOOL := TRUE;          (* TRUE = remote, FALSE = local at the motor *)
+    LocStart : BOOL;                (* local start button *)
+    LocStop : BOOL := TRUE;         (* local stop button, NC: FALSE = pressed *)
+    ResetIn : BOOL;                 (* reset from the field or a program, rising edge *)
+    SafIlk1 : BOOL := TRUE;         (* safety interlocks, TRUE = healthy; latch Tripped *)
+    SafIlk2 : BOOL := TRUE;
+    SafIlk3 : BOOL := TRUE;
+    SafIlk4 : BOOL := TRUE;
+    PrcIlk1 : BOOL := TRUE;         (* process interlocks, TRUE = healthy; stop in Man / Auto, no latch *)
+    PrcIlk2 : BOOL := TRUE;
+    PrcIlk3 : BOOL := TRUE;
+    PrcIlk4 : BOOL := TRUE;
+    Perm1 : BOOL := TRUE;           (* start permissives, TRUE = given; block a start in Man / Auto only *)
+    Perm2 : BOOL := TRUE;
+    Perm3 : BOOL := TRUE;
+    Perm4 : BOOL := TRUE;
+    Sim : BOOL;                     (* the block simulates its own field side (run feedback, speed feedback, drive healthy) *)
+    AutoSpd : REAL := 100.0;        (* speed set value in Auto, %; not wired = full speed (a drop-in for LibMotor) *)
+    SpdFb : REAL;                    (* speed feedback of the drive, % *)
+    DrvOk : BOOL := TRUE;           (* drive healthy, 1 = healthy: FALSE = fault 5 at once, latched *)
+    DrvReady : BOOL := TRUE;        (* drive ready to run; FALSE refuses a start in every mode, never stops, no fault *)
+    FbTime : REAL := 5.0;           (* s: run feedback after a start and gone after a stop *)
+    FbLoss : REAL := 1.0;           (* s: run feedback lost while running *)
+    MaxStarts : INT := 6;           (* starts per sliding window; 0 = no limit, at most 32 *)
+    StartWin : REAL := 3600.0;      (* s: the sliding window *)
+    MaintHrs : REAL := 4000.0;      (* h: service interval by run hours *)
+    MaintStarts : DINT := 10000;    (* service interval by starts *)
+    SpdMin : REAL := 20.0;           (* %: lowest speed while running (pump minimum flow, motor cooling) *)
+    SpdMax : REAL := 100.0;          (* %: highest speed *)
+    RampUp : REAL := 10.0;          (* %/s: speed ramp up (0 -> 100 % in 10 s); 0 = no ramp (a step) *)
+    RampDn : REAL := 10.0;          (* %/s: speed ramp down, also of a ramp stop; 0 = no ramp *)
+    RampStop : BOOL;                (* TRUE: a normal stop ramps SpdRef down to 0 before the run command drops; FALSE: run command and SpdRef drop at once (the drive stops by its own ramp) *)
+    SpdDevLim : REAL := 10.0;        (* %: speed deviation |SpdRef - SpdFb| allowed; 0 = no supervision *)
+    SpdDevTime : REAL := 10.0;       (* s: deviation above SpdDevLim this long = fault 6 *)
+    AtSpdBand : REAL := 2.0;         (* %: AtSpeed while the ramp is done and |SpdFb - SpdRef| is within this band *)
+    SetHrs : REAL;                  (* counter values loaded by CntSet: total run hours *)
+    SetHrsSvc : REAL;               (* run hours since service *)
+    SetStarts : DINT;               (* total starts *)
+    SetStartSvc : DINT;             (* starts since service *)
+    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+END_VAR
+
+VAR_IN_OUT
+    OpMode : INT;                   (* operator: 0 Off, 1 Man, 2 Auto *)
+    OpStart : BOOL;                 (* operator: manual start (pulse, the block clears it) *)
+    OpStop : BOOL;                  (* operator: manual stop (pulse) *)
+    OpSvcDone : BOOL;               (* operator: service done, clears the since-service counters (pulse) *)
+    OpReset : BOOL;                 (* operator: reset (pulse) *)
+    OpAck : BOOL;                   (* operator: acknowledge (pulse) *)
+    CntSet : BOOL;                  (* load the four counters from Set* (pulse) *)
+    OpSpd : REAL;                    (* operator: speed in Man and Local, %; limited to SpdMin..SpdMax and written back;
+                                       follows the Auto set value in Auto, so Auto -> Man keeps the speed *)
+END_VAR
+
+VAR_OUTPUT
+    Out : BOOL;                     (* run command to the drive (held 0 in Sim) *)
+    Running : BOOL;                 (* = RunFb (in Sim: the simulated feedback) *)
+    RunCmd : BOOL;                  (* the block's run command, also in Sim; stays on during a ramp stop *)
+    SpdSp : REAL;                   (* speed set value in force: AutoSpd or OpSpd, limited to SpdMin..SpdMax *)
+    SpdRef : REAL;                   (* speed reference to the drive, %: ramped; 0 while the run command is off *)
+    Spd : REAL;                   (* the speed feedback the block works with: SpdFb, in Sim SpdRef *)
+    AtSpeed : BOOL;                 (* running, ramp done, feedback within AtSpdBand of SpdRef *)
+    Stopping : BOOL;                (* a ramp stop is running: SpdRef goes down, the run command is still on *)
+    Fault : BOOL;                   (* latched *)
+    FaultCode : INT;                (* 1 no feedback after start, 2 feedback after stop, 3 lost, 4 motor protection, 5 drive fault, 6 speed deviation *)
+    Tripped : BOOL;                 (* safety trip, latched *)
+    FirstOut : INT;                 (* first cause that stopped the motor: 1..4 SafIlk, 5..8 PrcIlk *)
+    StartInh : BOOL;                (* start limit reached *)
+    StartWait : REAL;               (* s until the next start is allowed *)
+    ParLim : BOOL;                  (* a parameter is beyond what the block can do and was limited (see Code.st, parameters) *)
+    Mode : INT;                     (* 0 Off, 1 Man, 2 Auto, 3 Local *)
+    IlkAct : BOOL;                  (* an interlock holds the motor off now *)
+    RunHrs : REAL;                  (* total run hours (feedback), never reset *)
+    RunHrsSvc : REAL;               (* run hours since service *)
+    Starts : DINT;                  (* total starts (rising feedback), never reset *)
+    StartsSvc : DINT;               (* starts since service *)
+    MaintDue : BOOL;                (* either since-service counter reached its interval *)
+    Unack : BOOL;                   (* an alarm of this block is not acknowledged *)
+    Status : INT;                   (* bits: 0 on, 1 fault, 2 interlocked, 3 manual, 4 local, 5 sim, 6 unack, 7 maintenance, 8 start inhibit, 10 parameter limited *)
+END_VAR
+
+VAR
+    zRst : BOOL;
+    zRstOld : BOOL;
+    zStartCmd : BOOL;
+    zStopCmd : BOOL;
+    zSaf : BOOL;
+    zPrc : BOOL;
+    zPerm : BOOL;
+    zFb : BOOL;
+    zFbOld : BOOL;
+    zOvl : BOOL;
+    zDrvF : BOOL;                   (* drive fault, used (Sim: FALSE) *)
+    zDrvR : BOOL;                   (* drive ready, used (Sim: TRUE) *)
+    zSpF : REAL;                    (* speed feedback, used *)
+    zSimCmd : BOOL;
+    zSimT : REAL;
+    zSimFb : BOOL;
+    zMode : INT;
+    zModeOld : INT := -1;
+    zManRun : BOOL;
+    zLocRun : BOOL;
+    zWant : BOOL;
+    zCmd : BOOL;
+    zStop : BOOL;                   (* ramp stop in progress *)
+    zHard : BOOL;                   (* a stop that drops the run command at once: trip, fault, process interlock *)
+    zSeen : BOOL;
+    zFbT : REAL;
+    zLossT : REAL;
+    zOffT : REAL;
+    zDevT : REAL;
+    zTripNew : BOOL;
+    zKeep : BOOL;
+    zFo : INT;
+    iA : INT;
+    zMax : INT;
+    zFbTm : REAL;
+    zFbLs : REAL;
+    zSpMn : REAL;
+    zSpMx : REAL;
+    zRUp : REAL;
+    zRDn : REAL;
+    zDevLm : REAL;
+    zDevTm : REAL;
+    zBand : REAL;
+    zTgt : REAL;                    (* speed set value in force, limited *)
+    zGoal : REAL;                   (* where the ramp goes this cycle: zTgt, or 0 in a ramp stop *)
+    zLocStOld : BOOL;
+    zAInit : BOOL;
+    zFirst : BOOL;                  (* FALSE in the first cycle after a start of the program *)
+    zNth : REAL;
+    zFrac : REAL;
+    zAlm : BOOL;
+    zAlmOld : BOOL;
+    zMntOld : BOOL;
+END_VAR
+
+VAR RETAIN
+    (* kept over a stop / warm start of the program: latches, start history, counters. Outputs cannot be declared
+       retained here, so the latched outputs have retained copies that the first cycle puts back *)
+    zrInit : BOOL;                  (* the retained values have been set once *)
+    zrTrip : BOOL;
+    zrFault : BOOL;
+    zrCode : INT;
+    zrFo : INT;
+    zrStarts : DINT;
+    zrStartsSvc : DINT;
+    zA : ARRAY[1..32] OF REAL;      (* ages of the last starts, newest first, s (1000000 = none) *)
+    zSec : DINT;                    (* run seconds, total *)
+    zSecSvc : DINT;                 (* run seconds since service *)
+END_VAR

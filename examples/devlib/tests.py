@@ -5,13 +5,14 @@ values), checks, verdict. Times the test shortens are restored afterwards.
 
     PXC_URL=https://<controller> python3 tests.py M1 M2 ...     one or more tests
     python3 tests.py all                                         every test in the order of the table
-    python3 tests.py stage1 | stage2 | stage3                    the tests of one stage of the brief
-    python3 tests.py keep save | keep restore                    motor counters around a download
+    python3 tests.py stage1 | stage2 | stage3 | stage5           the tests of one stage of the brief
+    python3 tests.py keep save | keep restore                    LibMotor counters around a download (they are
+                                                                 retained in the block, VAR RETAIN: see keep())
 
-STATUS: 46 tests run and passed in one run on the virtual controller 2026-12-10 (results/run-all-3.log), the 47th
-(STS) was added after and passed alone; the
-history of failures and changed checks is in the README.
-Single-device tests use the free test instances TM1 / TV1 / TA1 / TP1; P1 and D1..D4 use the demo plant."""
+STATUS: the results of the runs are in the README's table (results_table.py); the history of failures and changed
+checks is in the README.
+Single-device tests use the free test instances TM1 / TV1 / TA1 / TP1 and (stage 5) TS1 / TZ1 / TQ1; P1, D1..D5 use
+the demo plant. RST and RST5 restart the program: last in `all`, in no stage."""
 import json, os, subprocess, sys, time
 
 os.environ.setdefault("PXC_URL", "https://192.168.1.10")
@@ -20,6 +21,7 @@ import px                                            # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
+PXE = os.environ.get("PXE") or os.path.join(HERE, "../../scripts/pxe.sh")    # the driver, for the restart tests
 CYCLE = 0.1                                          # s, the task; tolerances are as the brief states plus one cycle
 I = "M."
 
@@ -1095,7 +1097,7 @@ def RST(T):
     T.samples.append(before)
     T.check("before: tripped, first-out 1, start inhibited, Man, FbTime 7",
             before["TM1_Tripped"] and before["TM1_FirstOut"] == 1 and before["TM1_StartInh"] and before["TM1_OpMode"] == 1 and before["TM1_FbTime"] == 7.0, before)
-    out = subprocess.run([os.path.join(HERE, "../../scripts/pxe.sh"), "warmstart"], capture_output=True, text=True)
+    out = subprocess.run([PXE, "warmstart"], capture_output=True, text=True)
     T.check("Stop and warm start from the cockpit", out.returncode == 0, (out.stdout + out.stderr).strip().splitlines()[-1:])
     after = None
     for i in range(30):
@@ -1206,19 +1208,827 @@ def P02(T):
     T.check("P02 exists, Off, Sim", v["P02_Mode"] == 0 and v["P02_Sim"] and not v["P02_RunCmd"])
 
 
+# ------------------------------------------------------------------------------------------------ stage 5 helpers
+def over(T, names, seconds, every=0.05):
+    """samples for `seconds`; returns only the samples of this call"""
+    n0 = len(T.samples)
+    T.watch(names, None, seconds, every)
+    return T.samples[n0:]
+
+
+def parlim(T, tag):
+    """ParLim and Status bit 10 of a device, half a second after a parameter was written"""
+    time.sleep(0.5)
+    v = rd(tag + "_ParLim", tag + "_Status")
+    T.samples.append(v)
+    return bool(v[tag + "_ParLim"]) and bit(v[tag + "_Status"], 10) == 1
+
+
+# ------------------------------------------------------------------------------------------------ VSD MOTOR (stage 5)
+VSD_FREE = dict(TS1_AutoCmd=False, TS1_RunFb=False, TS1_OvlOk=True, TS1_LocRem=True, TS1_LocStart=False,
+                TS1_LocStop=True, TS1_ResetIn=False, TS1_SafIlk1=True, TS1_PrcIlk1=True, TS1_Perm1=True, TS1_Sim=False,
+                TS1_OpMode=0, TS1_FbTime=5.0, TS1_FbLoss=1.0, TS1_MaxStarts=0, TS1_StartWin=3600.0, TS1_AutoSpd=100.0,
+                TS1_SpdFb=0.0, TS1_DrvOk=True, TS1_DrvReady=True, TS1_SpdMin=20.0, TS1_SpdMax=100.0, TS1_RampUp=10.0,
+                TS1_RampDn=10.0, TS1_RampStop=False, TS1_SpdDevLim=10.0, TS1_SpdDevTime=10.0, TS1_AtSpdBand=2.0,
+                TS1_OpSpd=50.0)
+# the block's defaults (RampStop 0: a stop drops the run command and SpdRef at once; the ramp stop test sets it and
+# its restore puts it back). MaxStarts 0: no start limit, the tests start TS1 often. Not in Sim: the tests that do
+# not write the feedbacks themselves set Sim
+SK = ["TS1_RunCmd", "TS1_Out", "TS1_SpdRef", "TS1_SpdSp", "TS1_Spd", "TS1_AtSpeed", "TS1_Running", "TS1_Stopping",
+      "TS1_Fault", "TS1_FaultCode", "TS1_Status"]
+
+
+def vsd_clean(T):
+    T.save(*VSD_FREE)
+    T.set(**VSD_FREE)
+    time.sleep(0.3)                                  # the inputs are in before the reset looks at them
+    T.set(TS1_OpReset=True)
+    time.sleep(0.5)
+
+
+def S1(T):
+    """VSD Auto (feedbacks written by the test, SpdDevLim 0): SpdRef ramps to AutoSpd 60 at RampUp 20 %/s (about 3 s), then up to 80 and down to 40; AtSpeed with the feedback at the set value; AutoCmd off: run command, Out and SpdRef 0 at once (RampStop 0)"""
+    vsd_clean(T)
+    T.set(TS1_SpdDevLim=0.0, TS1_RampUp=20.0, TS1_RampDn=20.0, TS1_AutoSpd=60.0, TS1_OpMode=2)
+    T.set(TS1_AutoCmd=True)
+    T.set(TS1_RunFb=True)
+    s0 = T.watch(SK, lambda s: s["TS1_RunCmd"], 3)
+    s1 = T.watch(SK, lambda s: s["TS1_SpdRef"] >= 59.99, 8)
+    T.check("Auto start: run command and Out, SpdSp 60", bool(s0) and s0["TS1_Out"] and abs(s0["TS1_SpdSp"] - 60.0) < 0.01, s0)
+    T.check("SpdRef 0 -> 60 at 20 %/s: about 3 s (1.5 .. 4.5)", bool(s0 and s1) and 1.5 <= s1["t"] - s0["t"] <= 4.5,
+            s0 and s1 and s1["t"] - s0["t"])
+    T.check("never above the set value", all(x["TS1_SpdRef"] <= 60.01 for x in T.samples if "TS1_SpdRef" in x))
+    T.set(TS1_SpdFb=60.0)
+    s = T.watch(SK + ["TS1_OpSpd"], lambda s: s["TS1_AtSpeed"], 2)
+    T.check("feedback 60: AtSpeed, Running; Status bit 0, not 3 (Auto), not 5 (Sim); OpSpd follows 60",
+            bool(s) and s["TS1_Running"] and [bit(s["TS1_Status"], n) for n in (0, 3, 5)] == [1, 0, 0]
+            and abs(s["TS1_OpSpd"] - 60.0) < 0.01, s)
+    s0 = rd()
+    T.set(TS1_AutoSpd=80.0)
+    s = T.watch(SK, lambda s: s["TS1_SpdRef"] >= 79.99, 5)
+    T.check("AutoSpd 80: up at 20 %/s, about 1 s (0.5 .. 2.5)", bool(s) and 0.5 <= s["t"] - s0["t"] <= 2.5,
+            s and s["t"] - s0["t"])
+    s0 = rd()
+    T.set(TS1_AutoSpd=40.0)
+    s = T.watch(SK, lambda s: s["TS1_SpdRef"] <= 40.01, 6)
+    T.check("AutoSpd 40: down at 20 %/s, about 2 s (1.0 .. 3.5)", bool(s) and 1.0 <= s["t"] - s0["t"] <= 3.5,
+            s and s["t"] - s0["t"])
+    T.set(TS1_SpdFb=40.0)
+    time.sleep(0.5)
+    s0 = rd()
+    T.set(TS1_AutoCmd=False)
+    s = T.watch(SK, lambda s: not s["TS1_RunCmd"], 2)
+    T.set(TS1_RunFb=False, TS1_SpdFb=0.0)
+    T.check("AutoCmd off: run command, Out and SpdRef 0 in the same sample, at once (within 1 s), no Stopping",
+            bool(s) and not s["TS1_Out"] and abs(s["TS1_SpdRef"]) < 0.01 and s["t"] - s0["t"] <= 1.0 + CYCLE
+            and not any(x["TS1_Stopping"] for x in T.samples if "TS1_Stopping" in x), s)
+
+
+def S2(T):
+    """VSD ramp stop (RampStop 1, Man, RampDn 20 %/s, feedback written by the test): OpStop: Stopping, SpdRef ramps 60 -> 0 with the run command and Out on (about 3 s), then off; a safety trip during the ramp drops everything at once, FirstOut 1"""
+    vsd_clean(T)
+    T.set(TS1_SpdDevLim=0.0, TS1_RampUp=50.0, TS1_RampDn=20.0, TS1_RampStop=True, TS1_OpSpd=60.0, TS1_OpMode=1)
+
+    def start():
+        T.set(TS1_OpStart=True)
+        T.set(TS1_RunFb=True)
+        return T.watch(SK, lambda s: s["TS1_SpdRef"] >= 59.99, 4)
+    T.check("Man start: SpdRef at 60", bool(start()))
+    s0 = rd()
+    n0 = len(T.samples)
+    T.set(TS1_OpStop=True)
+    s1 = T.watch(SK, lambda s: not s["TS1_RunCmd"], 8)
+    T.set(TS1_RunFb=False)
+    ramp = T.samples[n0:]
+    mid = [x for x in ramp if 5.0 < x["TS1_SpdRef"] < 55.0]
+    T.check("during the ramp: Stopping, run command and Out on", len(mid) >= 3 and all(
+        x["TS1_Stopping"] and x["TS1_RunCmd"] and x["TS1_Out"] for x in mid), len(mid))
+    T.check("SpdRef only falls and is 0 when the run command drops",
+            all(b["TS1_SpdRef"] <= a["TS1_SpdRef"] + 0.01 for a, b in zip(ramp, ramp[1:])) and bool(s1)
+            and abs(s1["TS1_SpdRef"]) < 0.01 and not s1["TS1_Out"], s1)
+    T.check("ramp stop 60 -> 0 at 20 %/s: about 3 s (1.5 .. 5.0)", bool(s1) and 1.5 <= s1["t"] - s0["t"] <= 5.0,
+            s1 and s1["t"] - s0["t"])
+    time.sleep(0.5)
+    T.check("started again", bool(start()))
+    T.set(TS1_OpStop=True)
+    s = T.watch(SK, lambda s: s["TS1_Stopping"] and s["TS1_SpdRef"] < 50.0, 3)
+    s0 = rd()
+    T.set(TS1_SafIlk1=False)
+    s1 = T.watch(SK + ["TS1_Tripped", "TS1_FirstOut"], lambda s: not s["TS1_RunCmd"], 2)
+    T.set(TS1_RunFb=False)
+    T.check("safety trip during the ramp stop: run command, Out and SpdRef 0 at once (within 1 s), Tripped, FirstOut 1",
+            bool(s) and bool(s1) and not s1["TS1_Out"] and abs(s1["TS1_SpdRef"]) < 0.01 and s1["TS1_Tripped"]
+            and s1["TS1_FirstOut"] == 1 and s1["t"] - s0["t"] <= 1.0 + CYCLE, [s, s1])
+    T.set(TS1_SafIlk1=True)
+    time.sleep(0.3)
+    T.set(TS1_OpReset=True)
+
+
+def S3(T):
+    """VSD limits (Sim, Man, RampUp / RampDn 0 = a step, no ParLim): OpSpd 90 with SpdMax 70 written back as 70, SpdRef 70 at once; OpSpd 10 -> SpdMin 30; Auto 55 -> Man runs on at 55 (OpSpd follows); SpdMax 25 below SpdMin 30: runs at 30, ParLim, Status bit 10; RampUp -1: ParLim"""
+    vsd_clean(T)
+    T.set(TS1_Sim=True, TS1_SpdMin=30.0, TS1_SpdMax=70.0, TS1_RampUp=0.0, TS1_RampDn=0.0, TS1_OpMode=1)
+    T.set(TS1_OpSpd=90.0)
+    time.sleep(0.5)
+    v = rd("TS1_OpSpd", "TS1_ParLim")
+    T.samples.append(v)
+    T.check("OpSpd 90: written back as SpdMax 70; ramps 0 are valid (no ParLim)",
+            abs(v["TS1_OpSpd"] - 70.0) < 0.01 and not v["TS1_ParLim"], v)
+    T.set(TS1_OpStart=True)
+    s0 = T.watch(SK, lambda s: s["TS1_RunCmd"], 2)
+    s1 = T.watch(SK, lambda s: s["TS1_SpdRef"] >= 69.99, 2)
+    T.check("RampUp 0: SpdRef 70 at once (within 0.5 s of the run command; a 10 %/s ramp takes 7 s)",
+            bool(s0 and s1) and s1["t"] - s0["t"] <= 0.5 + CYCLE, s0 and s1 and s1["t"] - s0["t"])
+    s0 = rd()
+    T.set(TS1_OpSpd=10.0)
+    s1 = T.watch(SK + ["TS1_OpSpd"], lambda s: s["TS1_SpdRef"] <= 30.01, 2)
+    T.check("OpSpd 10: written back as SpdMin 30, SpdRef 30 at once (RampDn 0, within 1 s)",
+            bool(s1) and abs(s1["TS1_OpSpd"] - 30.0) < 0.01 and abs(s1["TS1_SpdRef"] - 30.0) < 0.01
+            and s1["t"] - s0["t"] <= 1.0 + CYCLE, s1)
+    T.set(TS1_AutoSpd=55.0, TS1_AutoCmd=True)
+    T.set(TS1_OpMode=2)
+    s = T.watch(SK + ["TS1_OpSpd"], lambda s: abs(s["TS1_SpdRef"] - 55.0) < 0.01, 2)
+    T.check("Auto: SpdRef = AutoSpd 55, OpSpd follows 55", bool(s) and abs(s["TS1_OpSpd"] - 55.0) < 0.01, s)
+    T.set(TS1_OpMode=1)
+    xs = over(T, SK + ["TS1_OpSpd", "TS1_Mode"], 1.5)
+    T.check("Auto -> Man: runs on at 55, OpSpd 55",
+            bool(xs) and xs[-1]["TS1_Mode"] == 1 and all(x["TS1_RunCmd"] and abs(x["TS1_SpdRef"] - 55.0) < 0.01
+                                                          and abs(x["TS1_OpSpd"] - 55.0) < 0.01 for x in xs), xs and xs[-1])
+    T.set(TS1_SpdMax=25.0)
+    time.sleep(0.5)
+    v = rd("TS1_SpdRef", "TS1_OpSpd", "TS1_ParLim", "TS1_Status", "TS1_RunCmd")
+    T.samples.append(v)
+    T.check("SpdMax 25 below SpdMin 30: runs at SpdMin 30 (OpSpd too), ParLim, Status bit 10",
+            v["TS1_RunCmd"] and abs(v["TS1_SpdRef"] - 30.0) < 0.01 and abs(v["TS1_OpSpd"] - 30.0) < 0.01
+            and v["TS1_ParLim"] and bit(v["TS1_Status"], 10) == 1, v)
+    T.set(TS1_SpdMax=70.0)
+    T.check("SpdMax 70 again: not limited", not parlim(T, "TS1"))
+    T.set(TS1_RampUp=-1.0)
+    T.check("RampUp -1: ParLim, Status bit 10", parlim(T, "TS1"))
+    T.set(TS1_RampUp=0.0)
+    T.set(TS1_OpStop=True, TS1_AutoCmd=False)
+    T.watch(["TS1_RunCmd"], lambda s: not s["TS1_RunCmd"], 2)
+
+
+def S4(T):
+    """VSD drive (feedback written by the test, SpdDevLim 0): DrvOk 0 while running: fault 5 at once, Out and SpdRef 0, Status bits 1 and 6; reset refused while DrvOk is 0; healed and reset: no restart in Man, a new start runs; DrvReady 0 refuses a start, no fault"""
+    vsd_clean(T)
+    T.set(TS1_SpdDevLim=0.0, TS1_RampUp=50.0, TS1_OpMode=1)
+    T.set(TS1_OpStart=True)
+    T.set(TS1_RunFb=True)
+    T.watch(SK, lambda s: s["TS1_Running"] and s["TS1_SpdRef"] >= 30.0, 4)
+    s0 = rd()
+    T.set(TS1_DrvOk=False)
+    s = T.watch(SK, lambda s: s["TS1_Fault"], 2)
+    T.set(TS1_RunFb=False)
+    T.check("DrvOk 0: fault 5; run command, Out and SpdRef 0 in the same sample; at once (within 1 s)",
+            bool(s) and s["TS1_FaultCode"] == 5 and not s["TS1_RunCmd"] and not s["TS1_Out"]
+            and abs(s["TS1_SpdRef"]) < 0.01 and s["t"] - s0["t"] <= 1.0 + CYCLE, s)
+    time.sleep(0.3)
+    st = rd("TS1_Status")["TS1_Status"]
+    T.check("Status bits 1 (fault) and 6 (unacknowledged)", bit(st, 1) == 1 and bit(st, 6) == 1, st)
+    T.set(TS1_OpReset=True)
+    time.sleep(0.5)
+    v = rd("TS1_Fault", "TS1_FaultCode")
+    T.samples.append(v)
+    T.check("reset refused while DrvOk is 0", v["TS1_Fault"] and v["TS1_FaultCode"] == 5, v)
+    T.set(TS1_DrvOk=True)
+    time.sleep(0.3)
+    T.set(TS1_OpReset=True)
+    xs = over(T, ["TS1_Fault", "TS1_RunCmd"], 1.5)
+    T.check("healed, reset: fault gone, no restart in Man", bool(xs) and not xs[-1]["TS1_Fault"] and not any(x["TS1_RunCmd"] for x in xs))
+    T.set(TS1_OpStart=True)
+    T.set(TS1_RunFb=True)
+    s = T.watch(SK, lambda s: s["TS1_Running"], 3)
+    T.check("a new start runs", bool(s) and s["TS1_RunCmd"] and not s["TS1_Fault"], s)
+    T.set(TS1_OpStop=True)
+    T.watch(["TS1_RunCmd"], lambda s: not s["TS1_RunCmd"], 2)
+    T.set(TS1_RunFb=False)
+    T.set(TS1_DrvReady=False)
+    time.sleep(0.3)
+    T.set(TS1_OpStart=True)
+    xs = over(T, ["TS1_RunCmd", "TS1_Fault"], 1.5)
+    T.check("DrvReady 0: start refused, no fault", bool(xs) and not any(x["TS1_RunCmd"] or x["TS1_Fault"] for x in xs))
+    T.set(TS1_DrvReady=True)
+
+
+def S5(T):
+    """VSD speed deviation (feedback written by the test, SpdDevTime 2 s for the test): SpdFb held at 30 against SpdRef 50: fault 6 after about 2 s, off at once; SpdDevLim 0: no supervision (4 s with the feedback at 0)"""
+    vsd_clean(T)
+    T.set(TS1_SpdDevLim=10.0, TS1_SpdDevTime=2.0, TS1_RampUp=50.0, TS1_SpdFb=50.0, TS1_OpSpd=50.0, TS1_OpMode=1)
+    T.set(TS1_OpStart=True)
+    T.set(TS1_RunFb=True)
+    s = T.watch(SK, lambda s: s["TS1_SpdRef"] >= 49.99 and s["TS1_Running"], 3)
+    time.sleep(1.0)
+    T.check("running at 50 with the feedback at 50: no fault", bool(s) and not rd("TS1_Fault")["TS1_Fault"], s)
+    s0 = rd()
+    T.set(TS1_SpdFb=30.0)
+    s = T.watch(SK, lambda s: s["TS1_Fault"], 6)
+    T.set(TS1_RunFb=False, TS1_SpdFb=0.0)
+    T.check("fault 6", bool(s) and s["TS1_FaultCode"] == 6, s and s["TS1_FaultCode"])
+    T.check("after about 2 s (1.0 .. 3.5)", bool(s) and 1.0 <= s["t"] - s0["t"] <= 3.5, s and s["t"] - s0["t"])
+    T.check("run command, Out and SpdRef 0", bool(s) and not s["TS1_RunCmd"] and not s["TS1_Out"] and abs(s["TS1_SpdRef"]) < 0.01, s)
+    T.set(TS1_OpReset=True)
+    time.sleep(0.5)
+    T.check("reset clears it", not rd("TS1_Fault")["TS1_Fault"])
+    T.set(TS1_SpdDevLim=0.0)
+    T.set(TS1_OpStart=True)
+    T.set(TS1_RunFb=True)
+    xs = over(T, SK, 4.0)
+    T.check("SpdDevLim 0: 4 s at SpdRef 50 with the feedback at 0: no fault, still running",
+            bool(xs) and xs[-1]["TS1_RunCmd"] and xs[-1]["TS1_SpdRef"] >= 49.99 and not any(x["TS1_Fault"] for x in xs), xs and xs[-1])
+    T.set(TS1_OpStop=True)
+    T.watch(["TS1_RunCmd"], lambda s: not s["TS1_RunCmd"], 2)
+    T.set(TS1_RunFb=False)
+
+
+def S6(T):
+    """VSD in Sim (Man, DrvOk 0, no feedback written): running feedback about 1 s after the run command, Out stays 0, Spd follows SpdRef, no fault although DrvOk is 0, Status bits 0 and 5"""
+    vsd_clean(T)
+    T.set(TS1_Sim=True, TS1_RampUp=50.0, TS1_OpSpd=60.0, TS1_OpMode=1)
+    time.sleep(0.3)                                  # Sim first: DrvOk 0 outside Sim would latch fault 5
+    T.set(TS1_DrvOk=False)
+    time.sleep(0.3)
+    T.set(TS1_OpStart=True)
+    s0 = T.watch(SK, lambda s: s["TS1_RunCmd"], 2)
+    s1 = T.watch(SK, lambda s: s["TS1_Running"], 3)
+    T.check("simulated running feedback about 1 s after the run command (0.5 .. 2.0)",
+            bool(s0 and s1) and 0.5 <= s1["t"] - s0["t"] <= 2.0, s0 and s1 and s1["t"] - s0["t"])
+    xs = over(T, SK, 2.0)
+    run = [x for x in T.samples if "TS1_Out" in x and x["TS1_RunCmd"]]
+    T.check("Out stays 0 (the real drive is not commanded)", bool(run) and not any(x["TS1_Out"] for x in run), len(run))
+    T.check("Spd follows SpdRef (a cycle behind on the ramp: within 6 %), Spd 60 at the end",
+            all(abs(x["TS1_Spd"] - x["TS1_SpdRef"]) <= 6.0 for x in run) and bool(xs) and abs(xs[-1]["TS1_Spd"] - 60.0) < 0.01,
+            xs and xs[-1])
+    T.check("no fault with DrvOk 0; Status bits 0 and 5",
+            bool(xs) and not any(x["TS1_Fault"] for x in run) and bit(xs[-1]["TS1_Status"], 0) == 1
+            and bit(xs[-1]["TS1_Status"], 5) == 1, xs and xs[-1]["TS1_Status"])
+    T.set(TS1_OpStop=True)
+    T.watch(["TS1_RunCmd"], lambda s: not s["TS1_RunCmd"], 2)
+    T.set(TS1_DrvOk=True)                            # before the restore takes Sim off: DrvOk 0 outside Sim is fault 5
+    time.sleep(0.3)
+
+
+def S7(T):
+    """VSD keeps LibMotor's behaviour (Sim): a safety trip latches with FirstOut 1 and needs a reset; a missing permissive refuses a Man start; Local starts on the LocStart edge, LocStop stops"""
+    vsd_clean(T)
+    T.set(TS1_Sim=True, TS1_RampUp=50.0, TS1_OpMode=1)
+    T.set(TS1_OpStart=True)
+    T.watch(SK, lambda s: s["TS1_Running"], 3)
+    T.set(TS1_SafIlk1=False)
+    s = T.watch(SK + ["TS1_Tripped", "TS1_FirstOut"], lambda s: s["TS1_Tripped"], 2)
+    T.check("SafIlk1 0: Tripped, run command off, FirstOut 1", bool(s) and not s["TS1_RunCmd"] and s["TS1_FirstOut"] == 1, s)
+    T.set(TS1_SafIlk1=True)
+    xs = over(T, ["TS1_Tripped", "TS1_RunCmd"], 1.0)
+    T.check("healed: still tripped", bool(xs) and all(x["TS1_Tripped"] and not x["TS1_RunCmd"] for x in xs))
+    T.set(TS1_OpReset=True)
+    xs = over(T, ["TS1_Tripped", "TS1_RunCmd", "TS1_FirstOut"], 1.0)
+    T.check("reset: trip and first-out gone, no restart in Man", bool(xs) and not xs[-1]["TS1_Tripped"]
+            and xs[-1]["TS1_FirstOut"] == 0 and not any(x["TS1_RunCmd"] for x in xs), xs and xs[-1])
+    T.set(TS1_Perm1=False)
+    time.sleep(0.3)
+    T.set(TS1_OpStart=True)
+    xs = over(T, ["TS1_RunCmd"], 1.5)
+    T.check("Perm1 0: Man start refused", bool(xs) and not any(x["TS1_RunCmd"] for x in xs))
+    T.set(TS1_Perm1=True, TS1_LocRem=False)
+    time.sleep(0.5)
+    T.set(TS1_LocStart=True)
+    s = T.watch(SK + ["TS1_Mode"], lambda s: s["TS1_RunCmd"], 2)
+    T.check("Local: LocStart pressed: runs, Mode 3", bool(s) and s["TS1_Mode"] == 3, s)
+    T.set(TS1_LocStart=False)
+    time.sleep(0.3)
+    T.set(TS1_LocStop=False)
+    T.check("LocStop stops", bool(T.watch(SK, lambda s: not s["TS1_RunCmd"], 2)))
+    T.set(TS1_LocStop=True)
+    xs = over(T, ["TS1_RunCmd"], 1.0)
+    T.check("LocStop let go: stays off (no new LocStart edge)", bool(xs) and not any(x["TS1_RunCmd"] for x in xs))
+
+
+# ------------------------------------------------------------------------------------------------ POSITIONING VALVE (stage 5)
+VALVEPOS_FREE = dict(TZ1_AutoPos=0.0, TZ1_PosFb=0.0, TZ1_Ilk1=True, TZ1_Ilk2=True, TZ1_ResetIn=False, TZ1_Sim=False,
+                     TZ1_OpMode=2, TZ1_FailPos=0.0, TZ1_PosRate=0.0, TZ1_DevLim=10.0, TZ1_DevTime=15.0, TZ1_SimLag=2.0,
+                     TZ1_OpenLim=95.0, TZ1_CloseLim=5.0)
+# TZ1_OpPos is not saved: outside Man the block writes it (= PosRef), as tests.py skips LibPid's OpOut. TZ1's inputs
+# are free: outside Sim a test writes PosFb itself where the valve should follow
+ZK = ["TZ1_PosRef", "TZ1_Out", "TZ1_Pos", "TZ1_Track", "TZ1_Fault", "TZ1_FaultCode", "TZ1_Status"]
+
+
+def valvepos_clean(T):
+    T.save(*VALVEPOS_FREE)
+    T.set(**VALVEPOS_FREE)
+    time.sleep(0.3)
+    T.set(TZ1_OpReset=True)
+    time.sleep(0.5)
+
+
+def Z1(T):
+    """positioning valve, feedback written by the test: Auto follows AutoPos (PosRef = Out = 60, Track 0, Status bit 0, not 3, not 8); AutoPos 130 / -20 limited to 100 / 0; Man keeps the position (OpPos = PosRef 35, Track 1, bit 3); OpPos 150 / -5 written back as 100 / 0"""
+    valvepos_clean(T)
+
+    def at(**kv):
+        T.set(**kv)
+        time.sleep(0.5)
+        v = rd(*(ZK + ["TZ1_OpPos", "TZ1_Mode"]))
+        T.samples.append(v)
+        return v
+    v = at(TZ1_AutoPos=60.0, TZ1_PosFb=60.0)
+    T.check("Auto: PosRef and Out = AutoPos 60, Pos 60, Track 0; Status bit 0, not 3, not 8",
+            abs(v["TZ1_PosRef"] - 60.0) < 0.01 and abs(v["TZ1_Out"] - 60.0) < 0.01 and abs(v["TZ1_Pos"] - 60.0) < 0.01
+            and not v["TZ1_Track"] and [bit(v["TZ1_Status"], n) for n in (0, 3, 8)] == [1, 0, 0], v)
+    v = at(TZ1_AutoPos=130.0, TZ1_PosFb=100.0)
+    T.check("AutoPos 130: PosRef 100", abs(v["TZ1_PosRef"] - 100.0) < 0.01, v)
+    v = at(TZ1_AutoPos=-20.0, TZ1_PosFb=0.0)
+    T.check("AutoPos -20: PosRef 0; Status bit 0 clear (Pos 0)", abs(v["TZ1_PosRef"]) < 0.01 and bit(v["TZ1_Status"], 0) == 0, v)
+    at(TZ1_AutoPos=35.0, TZ1_PosFb=35.0)
+    T.set(TZ1_OpMode=1)
+    xs = over(T, ZK + ["TZ1_OpPos", "TZ1_Mode"], 1.0)
+    T.check("Auto -> Man: PosRef stays 35, OpPos 35, Track 1, Status bit 3",
+            bool(xs) and xs[-1]["TZ1_Mode"] == 1 and abs(xs[-1]["TZ1_OpPos"] - 35.0) < 0.01 and xs[-1]["TZ1_Track"]
+            and bit(xs[-1]["TZ1_Status"], 3) == 1 and all(abs(x["TZ1_PosRef"] - 35.0) < 0.01 for x in xs), xs and xs[-1])
+    v = at(TZ1_OpPos=150.0, TZ1_PosFb=100.0)
+    T.check("Man, OpPos 150: written back as 100, PosRef 100", abs(v["TZ1_OpPos"] - 100.0) < 0.01 and abs(v["TZ1_PosRef"] - 100.0) < 0.01, v)
+    v = at(TZ1_OpPos=-5.0, TZ1_PosFb=0.0)
+    T.check("Man, OpPos -5: written back as 0, PosRef 0", abs(v["TZ1_OpPos"]) < 0.01 and abs(v["TZ1_PosRef"]) < 0.01, v)
+    T.check("no fault on the way", not any(x.get("TZ1_Fault") for x in T.samples))
+    T.set(TZ1_AutoPos=0.0)
+
+
+def Z2(T):
+    """positioning valve, Man, PosRate 10 %/s (DevLim 0: the feedback is not written here): OpPos 0 -> 30 ramps PosRef (about 3 s), Out with it; an interlock in the middle of the next ramp: FailPos 0 at once, OpPos 0; healed: waits there"""
+    valvepos_clean(T)
+    T.set(TZ1_DevLim=0.0, TZ1_PosRate=10.0, TZ1_OpMode=1)
+    time.sleep(0.5)
+    s0 = rd()
+    n0 = len(T.samples)
+    T.set(TZ1_OpPos=30.0)
+    s1 = T.watch(ZK, lambda s: s["TZ1_PosRef"] >= 29.99, 7)
+    mid = [x for x in T.samples[n0:] if 3.0 < x["TZ1_PosRef"] < 27.0]
+    T.check("PosRef 0 -> 30 at 10 %/s: about 3 s (1.5 .. 4.5)", bool(s1) and 1.5 <= s1["t"] - s0["t"] <= 4.5,
+            s1 and s1["t"] - s0["t"])
+    T.check("on the way: Out = PosRef", len(mid) >= 3 and all(abs(x["TZ1_Out"] - x["TZ1_PosRef"]) < 0.01 for x in mid), len(mid))
+    T.set(TZ1_OpPos=80.0)
+    s = T.watch(ZK, lambda s: s["TZ1_PosRef"] >= 40.0, 3)
+    s0 = rd()
+    T.set(TZ1_Ilk1=False)
+    s1 = T.watch(ZK + ["TZ1_OpPos"], lambda s: s["TZ1_PosRef"] < 0.01, 2)
+    T.check("Ilk1 0 in the ramp (at %.0f %%): PosRef and Out at FailPos 0 at once (within 1 s; the rate would take 4 s), OpPos 0, Track"
+            % (s["TZ1_PosRef"] if s else -1),
+            bool(s and s1) and abs(s1["TZ1_Out"]) < 0.01 and abs(s1["TZ1_OpPos"]) < 0.01 and s1["TZ1_Track"]
+            and s1["t"] - s0["t"] <= 1.0 + CYCLE, [s, s1])
+    T.set(TZ1_Ilk1=True)
+    xs = over(T, ZK + ["TZ1_OpPos"], 1.0)
+    T.check("healed in Man: waits at FailPos (PosRef and OpPos 0)", bool(xs) and all(
+        abs(x["TZ1_PosRef"]) < 0.01 and abs(x["TZ1_OpPos"]) < 0.01 for x in xs))
+
+
+def Z3(T):
+    """positioning valve, Auto, DevTime 3 s for the test: feedback stuck at 30 with PosRef 50: fault 1 after about 3 s, PosRef and Out to FailPos 0, Unack, Track; reset refused while the feedback is away from FailPos; feedback at 0 + reset: cleared, Auto back at 50"""
+    valvepos_clean(T)
+    T.set(TZ1_DevTime=3.0, TZ1_AutoPos=50.0, TZ1_PosFb=50.0)
+    time.sleep(1.0)
+    T.check("feedback at PosRef 50: no fault", not rd("TZ1_Fault")["TZ1_Fault"])
+    s0 = rd()
+    T.set(TZ1_PosFb=30.0)
+    s = T.watch(ZK + ["TZ1_Unack"], lambda s: s["TZ1_Fault"], 7)
+    T.check("fault 1", bool(s) and s["TZ1_FaultCode"] == 1, s and s["TZ1_FaultCode"])
+    T.check("after about 3 s (1.5 .. 4.5)", bool(s) and 1.5 <= s["t"] - s0["t"] <= 4.5, s and s["t"] - s0["t"])
+    T.check("PosRef and Out at FailPos 0, Unack, Track", bool(s) and abs(s["TZ1_PosRef"]) < 0.01 and abs(s["TZ1_Out"]) < 0.01
+            and s["TZ1_Unack"] and s["TZ1_Track"], s)
+    T.set(TZ1_OpReset=True)
+    time.sleep(0.5)
+    v = rd("TZ1_Fault", "TZ1_FaultCode")
+    T.samples.append(v)
+    T.check("reset refused with the feedback at 30 (FailPos 0, DevLim 10)", v["TZ1_Fault"] and v["TZ1_FaultCode"] == 1, v)
+    T.set(TZ1_PosFb=0.0)
+    time.sleep(0.3)
+    T.set(TZ1_OpReset=True)
+    s = T.watch(ZK + ["TZ1_Unack"], lambda s: not s["TZ1_Fault"], 2)
+    T.set(TZ1_PosFb=50.0)                            # the valve follows again
+    T.check("feedback at 0, reset: fault gone, acknowledged, Auto back at 50, Track 0",
+            bool(s) and not s["TZ1_Unack"] and abs(s["TZ1_PosRef"] - 50.0) < 0.01 and not s["TZ1_Track"], s)
+    T.set(TZ1_AutoPos=0.0, TZ1_PosFb=0.0)
+
+
+def Z4(T):
+    """positioning valve interlocks (feedback written by the test): Auto at 70, Ilk2 0: PosRef and Out at FailPos 0 in the sample IlkAct shows, FirstOut 2, Status bit 2, Track; healed: Auto follows AutoPos again; Man at 40, Ilk1 0 then 1: FirstOut 1, waits at FailPos (OpPos 0)"""
+    valvepos_clean(T)
+    T.set(TZ1_AutoPos=70.0, TZ1_PosFb=70.0)
+    T.watch(ZK, lambda s: abs(s["TZ1_PosRef"] - 70.0) < 0.01, 2)
+    T.set(TZ1_Ilk2=False)
+    s = T.watch(ZK + ["TZ1_IlkAct", "TZ1_FirstOut"], lambda s: s["TZ1_IlkAct"], 2)
+    T.set(TZ1_PosFb=0.0)
+    T.check("Ilk2 0: PosRef and Out 0 in the same sample, FirstOut 2, Status bit 2, Track, no fault",
+            bool(s) and abs(s["TZ1_PosRef"]) < 0.01 and abs(s["TZ1_Out"]) < 0.01 and s["TZ1_FirstOut"] == 2
+            and bit(s["TZ1_Status"], 2) == 1 and s["TZ1_Track"] and not s["TZ1_Fault"], s)
+    T.set(TZ1_Ilk2=True)
+    s = T.watch(ZK + ["TZ1_IlkAct"], lambda s: s["TZ1_PosRef"] > 69.99, 2)
+    T.set(TZ1_PosFb=70.0)
+    T.check("healed: Auto back at 70, Track 0, IlkAct 0", bool(s) and not s["TZ1_Track"] and not s["TZ1_IlkAct"], s)
+    T.set(TZ1_OpMode=1)
+    time.sleep(0.3)
+    T.set(TZ1_OpPos=40.0, TZ1_PosFb=40.0)
+    T.watch(ZK, lambda s: abs(s["TZ1_PosRef"] - 40.0) < 0.01, 2)
+    T.set(TZ1_Ilk1=False)
+    s = T.watch(ZK + ["TZ1_FirstOut", "TZ1_OpPos"], lambda s: abs(s["TZ1_PosRef"]) < 0.01, 2)
+    T.set(TZ1_PosFb=0.0)
+    T.check("Man, Ilk1 0: FailPos 0, OpPos 0, FirstOut 1", bool(s) and abs(s["TZ1_OpPos"]) < 0.01 and s["TZ1_FirstOut"] == 1, s)
+    T.set(TZ1_Ilk1=True)
+    xs = over(T, ZK + ["TZ1_OpPos"], 1.5)
+    T.check("healed in Man: waits at FailPos (PosRef and OpPos 0), no fault", bool(xs) and all(
+        abs(x["TZ1_PosRef"]) < 0.01 and abs(x["TZ1_OpPos"]) < 0.01 and not x["TZ1_Fault"] for x in xs))
+    T.set(TZ1_AutoPos=0.0)
+
+
+def Z5(T):
+    """positioning valve feedback out of range: PosFb 110: fault 2 after about 1 s (0.5 .. 2.5), Status bit 1; reset refused while out of range; feedback 0 again: reset clears it"""
+    valvepos_clean(T)
+    s0 = rd()
+    T.set(TZ1_PosFb=110.0)
+    s = T.watch(ZK, lambda s: s["TZ1_Fault"], 4)
+    T.check("fault 2, Status bit 1", bool(s) and s["TZ1_FaultCode"] == 2 and bit(s["TZ1_Status"], 1) == 1, s)
+    T.check("after about 1 s (0.5 .. 2.5)", bool(s) and 0.5 <= s["t"] - s0["t"] <= 2.5, s and s["t"] - s0["t"])
+    T.set(TZ1_OpReset=True)
+    time.sleep(0.5)
+    T.check("reset refused while out of range", rd("TZ1_Fault")["TZ1_Fault"])
+    T.set(TZ1_PosFb=0.0)
+    time.sleep(0.3)
+    T.set(TZ1_OpReset=True)
+    time.sleep(0.5)
+    T.check("in range again: reset accepted", not rd("TZ1_Fault")["TZ1_Fault"])
+
+
+def Z6(T):
+    """positioning valve in Sim (SimLag 2 s, Auto): AutoPos 0 -> 50: Pos lags PosRef (63 % = 31.6 after about 2 s, above 45 after about 6 s), Status bits 5 and 8 while it moves, Out held at FailPos 0, no fault; ParLim (Status bit 10): FailPos 150 (Out in Sim at 100), CloseLim 96 above OpenLim 95"""
+    valvepos_clean(T)
+    T.set(TZ1_Sim=True)
+    time.sleep(0.5)
+    s0 = rd()
+    n0 = len(T.samples)
+    T.set(TZ1_AutoPos=50.0)
+    s1 = T.watch(ZK, lambda s: s["TZ1_Pos"] >= 31.6, 6)
+    T.check("Pos at 63 % of the step (31.6) after about SimLag 2 s (1.0 .. 3.5)", bool(s1) and 1.0 <= s1["t"] - s0["t"] <= 3.5,
+            s1 and s1["t"] - s0["t"])
+    xs = over(T, ZK, 4.0)
+    T.check("above 45 (90 %) about 6 s after the step", bool(xs) and xs[-1]["TZ1_Pos"] > 45.0, xs and xs[-1]["TZ1_Pos"])
+    moving = [x for x in T.samples[n0:] if 1.0 < x["TZ1_Pos"] < 48.0]
+    T.check("while it moves: Pos below PosRef 50, Status bits 5 and 8", len(moving) >= 3 and all(
+        x["TZ1_Pos"] < x["TZ1_PosRef"] and bit(x["TZ1_Status"], 5) == 1 and bit(x["TZ1_Status"], 8) == 1 for x in moving), len(moving))
+    T.check("Out held at FailPos 0, no fault", all(abs(x["TZ1_Out"]) < 0.01 and not x["TZ1_Fault"] for x in T.samples[n0:]))
+    T.set(TZ1_FailPos=150.0)
+    T.check("FailPos 150: ParLim, Status bit 10", parlim(T, "TZ1"))
+    v = rd("TZ1_Out")
+    T.samples.append(v)
+    T.check("... acts as 100 (Out in Sim is the fail position)", abs(v["TZ1_Out"] - 100.0) < 0.01, v)
+    T.set(TZ1_FailPos=0.0, TZ1_CloseLim=96.0)
+    T.check("CloseLim 96 at or above OpenLim 95: ParLim", parlim(T, "TZ1"))
+    T.set(TZ1_CloseLim=5.0)
+    T.check("back in range: not limited", not parlim(T, "TZ1"))
+    T.set(TZ1_AutoPos=0.0)
+
+
+# ------------------------------------------------------------------------------------------------ TOTALISER (stage 5)
+TOTAL_FREE = dict(TQ1_Flow=0.0, TQ1_FlowBad=False, TQ1_Run=True, TQ1_ResetIn=False, TQ1_Sim=False, TQ1_SimFlow=0.0,
+                  TQ1_TimeBase=1.0, TQ1_Cutoff=0.0, TQ1_BadMode=0, TQ1_SubstVal=0.0, TQ1_Preset=0.0,
+                  TQ1_RollOver=1000000, TQ1_PulseQty=10.0)
+# Total is the grand total: never reset, it cannot be put back either. The tests work with differences of Total and
+# with TotalDay, which the clean-up resets (TotalDay -> TotalPrev)
+
+
+def total_clean(T):
+    T.save(*TOTAL_FREE)
+    T.set(**TOTAL_FREE)
+    time.sleep(0.3)
+    T.set(TQ1_OpReset=True)
+    time.sleep(0.5)
+
+
+def grow(T, seconds):
+    """what Total and TotalDay gained over about `seconds`, on the controller's clock (M.UPMS counts the same TS as
+    the block): (Total gain, TotalDay gain, dt)"""
+    a = rd("TQ1_Total", "TQ1_TotalDay")
+    time.sleep(seconds)
+    b = rd("TQ1_Total", "TQ1_TotalDay")
+    T.samples += [a, b]
+    return b["TQ1_Total"] - a["TQ1_Total"], b["TQ1_TotalDay"] - a["TQ1_TotalDay"], b["t"] - a["t"]
+
+
+def rate_ok(g, dt, rate, tol=0.05):
+    return dt > 0 and abs(g - rate * dt) <= tol * rate * dt
+
+
+def none_added(g, gd):
+    return abs(g) < 1e-3 and abs(gd) < 1e-6
+
+
+def Q1(T):
+    """totaliser: Flow 2.5 per s for about 20 s: Total and TotalDay both grow by 2.5 x dt (5 %), FlowAct 2.5, Adding, Status bit 0, not 8; OpReset: TotalDay 0, TotalPrev = TotalDay before, Total unchanged"""
+    total_clean(T)
+    T.set(TQ1_Flow=2.5)
+    time.sleep(0.3)
+    g, gd, dt = grow(T, 20.0)
+    T.check("Total grows by 2.5 x dt within 5 %", rate_ok(g, dt, 2.5), [g, dt])
+    T.check("TotalDay grows by 2.5 x dt within 5 %", rate_ok(gd, dt, 2.5), [gd, dt])
+    v = rd("TQ1_FlowAct", "TQ1_Adding", "TQ1_Status")
+    T.samples.append(v)
+    T.check("FlowAct 2.5, Adding, Status bit 0, not 8", abs(v["TQ1_FlowAct"] - 2.5) < 1e-4 and v["TQ1_Adding"]
+            and bit(v["TQ1_Status"], 0) == 1 and bit(v["TQ1_Status"], 8) == 0, v)
+    T.set(TQ1_Flow=0.0)
+    time.sleep(0.5)
+    b = rd("TQ1_Total", "TQ1_TotalDay")
+    T.set(TQ1_OpReset=True)
+    time.sleep(0.5)
+    v = rd("TQ1_Total", "TQ1_TotalDay", "TQ1_TotalPrev", "TQ1_OpReset")
+    T.samples += [b, v]
+    T.check("OpReset: TotalDay 0, TotalPrev = TotalDay before, OpReset cleared",
+            abs(v["TQ1_TotalDay"]) < 1e-6 and abs(v["TQ1_TotalPrev"] - b["TQ1_TotalDay"]) < 1e-3 and not v["TQ1_OpReset"], [b, v])
+    T.check("... Total unchanged (the grand total is never reset)", abs(v["TQ1_Total"] - b["TQ1_Total"]) < 1e-3,
+            [b["TQ1_Total"], v["TQ1_Total"]])
+
+
+def Q2(T):
+    """totaliser Cutoff 1: Flow 0.5 counts nothing (FlowAct 0, Status bit 8, not 0), Flow 2 counts 2 x dt (5 %); Flow -5 never counts; Run 0 holds (bit 8, not Adding)"""
+    total_clean(T)
+    T.set(TQ1_Cutoff=1.0, TQ1_Flow=0.5)
+    time.sleep(0.3)
+
+    def state():
+        v = rd("TQ1_FlowAct", "TQ1_Adding", "TQ1_Status")
+        T.samples.append(v)
+        return v
+    g, gd, dt = grow(T, 3.0)
+    v = state()
+    T.check("Flow 0.5 below Cutoff 1: nothing added, FlowAct 0, Status bit 8, not 0",
+            none_added(g, gd) and abs(v["TQ1_FlowAct"]) < 1e-6 and bit(v["TQ1_Status"], 8) == 1 and bit(v["TQ1_Status"], 0) == 0, [g, gd, v])
+    T.set(TQ1_Flow=2.0)
+    time.sleep(0.3)
+    g, gd, dt = grow(T, 4.0)
+    v = state()
+    T.check("Flow 2 above it: 2 x dt within 5 %, FlowAct 2, bit 8 clear",
+            rate_ok(gd, dt, 2.0) and abs(v["TQ1_FlowAct"] - 2.0) < 1e-4 and bit(v["TQ1_Status"], 8) == 0, [gd, dt, v])
+    T.set(TQ1_Flow=-5.0)
+    time.sleep(0.3)
+    g, gd, dt = grow(T, 3.0)
+    v = state()
+    T.check("Flow -5: never counted (nothing added, nothing taken off), FlowAct 0", none_added(g, gd) and abs(v["TQ1_FlowAct"]) < 1e-6, [g, gd, v])
+    T.set(TQ1_Flow=2.0, TQ1_Run=False)
+    time.sleep(0.3)
+    g, gd, dt = grow(T, 3.0)
+    v = state()
+    T.check("Run 0 with Flow 2: held, not Adding, Status bit 8, not 0",
+            none_added(g, gd) and not v["TQ1_Adding"] and bit(v["TQ1_Status"], 8) == 1 and bit(v["TQ1_Status"], 0) == 0, [g, gd, v])
+
+
+def Q3(T):
+    """totaliser bad input: FlowBad holds (nothing added, Unack, Status bits 1, 2, 6, not 8); OpAck clears bit 6 only; BadMode 1 counts SubstVal 4 (Subst, bit 2 off); Sim counts SimFlow 3 with FlowBad still 1 (bit 5, bits 1 and 2 off); a new bad input while Run is 0 is unacknowledged too"""
+    total_clean(T)
+    T.set(TQ1_Flow=2.0)
+    time.sleep(0.5)
+    T.set(TQ1_FlowBad=True)
+    time.sleep(0.3)
+    g, gd, dt = grow(T, 3.0)
+    v = rd("TQ1_Status", "TQ1_Unack", "TQ1_Subst", "TQ1_FlowAct")
+    T.samples.append(v)
+    st = v["TQ1_Status"]
+    T.check("bad, BadMode 0: nothing added, FlowAct 0", none_added(g, gd) and abs(v["TQ1_FlowAct"]) < 1e-6, [g, gd, v])
+    T.check("Unack, not Subst; Status bits 1, 2, 6 set, 8 clear", v["TQ1_Unack"] and not v["TQ1_Subst"]
+            and [bit(st, n) for n in (1, 2, 6, 8)] == [1, 1, 1, 0], v)
+    T.set(TQ1_OpAck=True)
+    time.sleep(0.5)
+    v = rd("TQ1_Status", "TQ1_Unack")
+    T.samples.append(v)
+    T.check("OpAck: Unack and bit 6 gone, bits 1 and 2 stay", not v["TQ1_Unack"]
+            and [bit(v["TQ1_Status"], n) for n in (1, 2, 6)] == [1, 1, 0], v)
+    T.set(TQ1_BadMode=1, TQ1_SubstVal=4.0)
+    time.sleep(0.3)
+    g, gd, dt = grow(T, 4.0)
+    v = rd("TQ1_Status", "TQ1_Subst", "TQ1_FlowAct")
+    T.samples.append(v)
+    T.check("BadMode 1: SubstVal 4 x dt within 5 %, Subst, FlowAct 4, bit 1 set, bit 2 clear",
+            rate_ok(gd, dt, 4.0) and v["TQ1_Subst"] and abs(v["TQ1_FlowAct"] - 4.0) < 1e-4
+            and bit(v["TQ1_Status"], 1) == 1 and bit(v["TQ1_Status"], 2) == 0, [gd, dt, v])
+    T.set(TQ1_BadMode=0, TQ1_Sim=True, TQ1_SimFlow=3.0)
+    time.sleep(0.3)
+    g, gd, dt = grow(T, 4.0)
+    v = rd("TQ1_Status", "TQ1_FlowAct", "TQ1_Unack")
+    T.samples.append(v)
+    T.check("Sim with FlowBad still 1: SimFlow 3 x dt within 5 %, FlowAct 3, Status bit 5, bits 1 and 2 clear",
+            rate_ok(gd, dt, 3.0) and abs(v["TQ1_FlowAct"] - 3.0) < 1e-4
+            and [bit(v["TQ1_Status"], n) for n in (1, 2, 5)] == [0, 0, 1], [gd, dt, v])
+    T.set(TQ1_Sim=False, TQ1_FlowBad=False, TQ1_Run=False)
+    time.sleep(0.3)
+    T.set(TQ1_OpAck=True)
+    time.sleep(0.3)
+    T.set(TQ1_FlowBad=True)
+    time.sleep(0.5)
+    v = rd("TQ1_Unack", "TQ1_Status")
+    T.samples.append(v)
+    T.check("Run 0, FlowBad 1 again: unacknowledged (bit 6), bit 1", v["TQ1_Unack"] and bit(v["TQ1_Status"], 6) == 1
+            and bit(v["TQ1_Status"], 1) == 1, v)
+    T.set(TQ1_FlowBad=False)
+
+
+def Q4(T):
+    """totaliser TimeBase 60 (flow per minute): Flow 120 adds 2 x dt (5 %); Preset 10: Done once TotalDay reaches 10, not before; ResetIn rising edge: TotalDay 0, TotalPrev = it, Done off; ResetIn held: resets once"""
+    total_clean(T)
+    T.set(TQ1_TimeBase=60.0, TQ1_Flow=120.0)
+    time.sleep(0.3)
+    g, gd, dt = grow(T, 4.0)
+    T.check("TimeBase 60, Flow 120 per minute: 2 x dt within 5 %", rate_ok(gd, dt, 2.0), [gd, dt])
+    T.set(TQ1_Flow=0.0)
+    T.set(TQ1_OpReset=True)
+    time.sleep(0.5)
+    T.set(TQ1_Preset=10.0, TQ1_TimeBase=1.0)
+    time.sleep(0.3)
+    T.set(TQ1_Flow=5.0)
+    s = T.watch(["TQ1_Done", "TQ1_TotalDay"], lambda s: s["TQ1_Done"], 5)
+    T.check("Done with TotalDay at 10 or more (about 2 s at Flow 5)", bool(s) and s["TQ1_TotalDay"] >= 10.0 - 1e-3, s)
+    T.check("not Done before 10", all(not x["TQ1_Done"] for x in T.samples if "TQ1_Done" in x and x["TQ1_TotalDay"] < 9.99))
+    T.set(TQ1_Flow=0.0)
+    time.sleep(0.3)
+    b = rd("TQ1_TotalDay")
+    T.set(TQ1_ResetIn=True)
+    time.sleep(0.5)
+    v = rd("TQ1_TotalDay", "TQ1_TotalPrev", "TQ1_Done")
+    T.samples += [b, v]
+    T.check("ResetIn rising: TotalDay 0, TotalPrev = TotalDay before, Done off", abs(v["TQ1_TotalDay"]) < 1e-6
+            and abs(v["TQ1_TotalPrev"] - b["TQ1_TotalDay"]) < 1e-3 and not v["TQ1_Done"], [b, v])
+    T.set(TQ1_Flow=5.0)
+    time.sleep(1.5)
+    v = rd("TQ1_TotalDay")
+    T.samples.append(v)
+    T.check("ResetIn held: no second reset (TotalDay grows, about 7.5)", v["TQ1_TotalDay"] >= 5.0, v)
+    T.set(TQ1_Flow=0.0, TQ1_ResetIn=False)
+
+
+def Q5(T):
+    """totaliser roll-over: RollOver set 3 units above the grand total, Flow 2: Rolls up by one, Total starts again below 3, TotalUnits its whole units; PulseQty 2, Flow 4 for 5 s: Pulses grows by TotalDay added / 2 (+-1.5); ParLim (Status bit 10): TimeBase 0, RollOver 0, BadMode 5, Cutoff -1"""
+    total_clean(T)
+    v = rd("TQ1_TotalUnits", "TQ1_Rolls")
+    T.samples.append(v)
+    r0 = v["TQ1_Rolls"]
+    T.set(TQ1_RollOver=int(v["TQ1_TotalUnits"]) + 3)
+    time.sleep(0.3)
+    T.set(TQ1_Flow=2.0)
+    s = T.watch(["TQ1_Total", "TQ1_TotalUnits", "TQ1_Rolls"], lambda s: s["TQ1_Rolls"] > r0, 6)
+    T.set(TQ1_Flow=0.0)
+    T.check("Rolls up by one", bool(s) and s["TQ1_Rolls"] == r0 + 1, s)
+    T.check("Total started again below 3, TotalUnits = its whole units",
+            bool(s) and s["TQ1_Total"] < 3.0 and 0.0 <= s["TQ1_Total"] - s["TQ1_TotalUnits"] < 1.0, s)
+    T.set(TQ1_RollOver=1000000)
+    T.set(TQ1_PulseQty=2.0)
+    time.sleep(1.0)                                  # what was left below the old PulseQty is given first
+    a = rd("TQ1_Pulses", "TQ1_TotalDay")
+    T.set(TQ1_Flow=4.0)
+    time.sleep(5.0)
+    T.set(TQ1_Flow=0.0)
+    time.sleep(1.0)                                  # the pulses owed are given (one per two cycles)
+    b = rd("TQ1_Pulses", "TQ1_TotalDay")
+    T.samples += [a, b]
+    want = (b["TQ1_TotalDay"] - a["TQ1_TotalDay"]) / 2.0
+    got = b["TQ1_Pulses"] - a["TQ1_Pulses"]
+    T.check("Pulses grow by TotalDay added / PulseQty 2 (%.1f), +-1.5" % want, want > 5.0 and abs(got - want) <= 1.5, [got, want])
+    T.check("in range: not limited", not parlim(T, "TQ1"))
+    for name, bad, good in (("TQ1_TimeBase", 0.0, 1.0), ("TQ1_RollOver", 0, 1000000), ("TQ1_BadMode", 5, 0),
+                            ("TQ1_Cutoff", -1.0, 0.0)):
+        T.set(**{name: bad})
+        T.check("%s %s: ParLim, Status bit 10" % (name[4:], bad), parlim(T, "TQ1"))
+        T.set(**{name: good})
+    T.check("all back in range: not limited", not parlim(T, "TQ1"))
+
+
+def Q6(T):
+    """totaliser, small additions at a large count: TotalDay brought past 2 200 000 units (Flow 1 000 000 per s, PulseQty 0), then Flow 0.3 per s (0.03 per cycle: a single REAL there has a step of 0.25 and would lose every addition) adds 0.3 x dt over 20 s (5 %, +-0.5 for reading a REAL of that size); OpReset at the end. Total rolls over on the way (RollOver 1 000 000)"""
+    total_clean(T)
+    T.set(TQ1_PulseQty=0.0)                          # no pulses: 2 200 000 units would be 220 000 pulses owed
+    time.sleep(0.3)
+    T.set(TQ1_Flow=1000000.0)
+    s = T.watch(["TQ1_TotalDay"], lambda s: s["TQ1_TotalDay"] >= 2200000.0, 8)
+    T.set(TQ1_Flow=0.3)
+    T.check("TotalDay past 2 200 000", bool(s), s and s["TQ1_TotalDay"])
+    time.sleep(0.5)
+    a = rd("TQ1_TotalDay")
+    time.sleep(20.0)
+    b = rd("TQ1_TotalDay")
+    T.samples += [a, b]
+    g, dt = b["TQ1_TotalDay"] - a["TQ1_TotalDay"], b["t"] - a["t"]
+    T.check("Flow 0.3 at TotalDay %.0f: 0.3 x dt within 5 %%, +-0.5" % a["TQ1_TotalDay"],
+            dt > 0 and abs(g - 0.3 * dt) <= 0.05 * 0.3 * dt + 0.5, [g, dt])
+    T.set(TQ1_Flow=0.0)
+    time.sleep(0.3)
+    T.set(TQ1_OpReset=True)
+
+
+# ------------------------------------------------------------------------------------------------ demo plant, stage 5
+def D5(T):
+    """demo plant with the stage 5 devices (level 50 %, plant running, 20 s): FCV01 in Auto follows LIC01 (PosRef = LIC01_Out, Out = PosRef, Pos = T01_FcvPos, no fault, Track 0); FQ01 counts T01_Qout (FlowAct = Qout, TotalDay grows by the integral of Qout within 10 %); P03 stays Off"""
+    T.save("FCV01_OpMode", "FQ01_Run")
+    T.set(FCV01_OpMode=2, FQ01_Run=True, FCV01_OpReset=True, FQ01_OpAck=True)
+    demo_start(T, 1.0)
+    time.sleep(20.0)                                 # XV01 open (8 s), LIC01 out of tracking, the outflow there
+    keys = ["LIC01_Out", "FCV01_PosRef", "FCV01_Out", "FCV01_Pos", "FCV01_Fault", "FCV01_Track", "FCV01_Mode",
+            "T01_FcvPos", "T01_Qout", "FQ01_FlowAct", "FQ01_TotalDay",
+            "P03_Mode", "P03_RunCmd", "P03_Running", "P03_Out", "P03_Fault"]
+    xs = over(T, keys, 20.0, every=0.5)
+    T.check("FCV01: Auto, no fault, Track 0 throughout", bool(xs) and all(
+        x["FCV01_Mode"] == 2 and not x["FCV01_Fault"] and not x["FCV01_Track"] for x in xs))
+    d = max((abs(x["FCV01_PosRef"] - x["LIC01_Out"]) for x in xs), default=None)
+    T.check("FCV01_PosRef = LIC01_Out (within 2 %: they may be a cycle apart), Out = PosRef",
+            d is not None and d <= 2.0 and all(abs(x["FCV01_Out"] - x["FCV01_PosRef"]) < 0.01 for x in xs), d)
+    d = max((abs(x["FCV01_Pos"] - x["T01_FcvPos"]) for x in xs), default=None)
+    T.check("FCV01_Pos = T01_FcvPos (within 2 %)", d is not None and d <= 2.0, d)
+    d = max((abs(x["FQ01_FlowAct"] - (x["T01_Qout"] if x["T01_Qout"] >= 0.05 else 0.0)) for x in xs), default=None)
+    T.check("FQ01_FlowAct = T01_Qout (0 below Cutoff 0.05; within 0.02 + 2 %)",
+            d is not None and all(abs(x["FQ01_FlowAct"] - (x["T01_Qout"] if x["T01_Qout"] >= 0.05 else 0.0))
+                                  <= 0.02 + 0.02 * abs(x["T01_Qout"]) for x in xs), d)
+    integral = sum((b["t"] - a["t"]) * (a["T01_Qout"] + b["T01_Qout"]) / 2.0 for a, b in zip(xs, xs[1:]))
+    gain = xs[-1]["FQ01_TotalDay"] - xs[0]["FQ01_TotalDay"] if xs else 0.0
+    T.check("outflow there (integral above 5 l)", integral > 5.0, integral)
+    T.check("FQ01_TotalDay gain = the integral of Qout within 10 %", integral > 0 and abs(gain - integral) <= 0.1 * integral,
+            [gain, integral])
+    T.check("P03 stays Off: Mode 0, no run command, not running, Out 0, no fault", bool(xs) and all(
+        x["P03_Mode"] == 0 and not x["P03_RunCmd"] and not x["P03_Running"] and not x["P03_Out"] and not x["P03_Fault"] for x in xs))
+
+
+def RST5(T):
+    """restart of the stage 5 blocks (Stop and warm start from Engineer's cockpit, as RST): TS1 fault 5 latched (DrvOk 0, then 1 again, no reset), OpSpd 33 and SpdMin 25; TZ1 fault 1 latched in Man; TQ1 totals (Total, TotalDay, TotalPrev, Pulses) and Cutoff 0.7: all still there after the restart, the faults still need their reset. Needs Engineer connected to this project (as after pxe.sh write)."""
+    vsd_clean(T)
+    T.set(TS1_OpSpd=33.0, TS1_SpdMin=25.0)
+    T.set(TS1_DrvOk=False)
+    T.watch(["TS1_Fault"], lambda s: s["TS1_Fault"], 2)
+    T.set(TS1_DrvOk=True)
+    valvepos_clean(T)
+    T.set(TZ1_DevTime=1.0, TZ1_OpMode=1)
+    time.sleep(0.3)
+    T.set(TZ1_OpPos=50.0)                            # PosFb stays 0: 50 % away, fault 1 after 1 s
+    T.watch(["TZ1_Fault"], lambda s: s["TZ1_Fault"], 4)
+    total_clean(T)
+    T.set(TQ1_Cutoff=0.7, TQ1_PulseQty=2.0, TQ1_SimFlow=1.5)    # SimFlow (not counted, Sim is 0): back at 0 = restarted
+    T.set(TQ1_Flow=5.0)
+    time.sleep(2.0)
+    T.set(TQ1_OpReset=True)                          # TotalPrev about 10
+    time.sleep(2.0)
+    T.set(TQ1_Flow=0.0)
+    time.sleep(1.0)                                  # the pulses owed are given
+    names = ["TS1_Fault", "TS1_FaultCode", "TS1_OpSpd", "TS1_SpdMin", "TS1_OpMode", "TS1_RunCmd", "TS1_DrvOk",
+             "TZ1_Fault", "TZ1_FaultCode", "TZ1_OpMode", "TZ1_PosRef",
+             "TQ1_Total", "TQ1_TotalDay", "TQ1_TotalPrev", "TQ1_Pulses", "TQ1_Rolls", "TQ1_Cutoff", "TQ1_PulseQty", "TQ1_SimFlow"]
+    before = rd(*names)
+    T.samples.append(before)
+    T.check("before: TS1 fault 5 with DrvOk healthy again, TZ1 fault 1 in Man, TQ1 totals and pulses above 0",
+            before["TS1_Fault"] and before["TS1_FaultCode"] == 5 and before["TS1_DrvOk"] and before["TZ1_Fault"]
+            and before["TZ1_FaultCode"] == 1 and before["TZ1_OpMode"] == 1 and before["TQ1_TotalDay"] > 0
+            and before["TQ1_TotalPrev"] > 0 and before["TQ1_Pulses"] > 0, before)
+    out = subprocess.run([PXE, "warmstart"], capture_output=True, text=True)
+    T.check("Stop and warm start from the cockpit", out.returncode == 0, (out.stdout + out.stderr).strip().splitlines()[-1:])
+    after = None
+    for i in range(30):
+        try:
+            after = rd(*names)
+            break
+        except Exception:                            # noqa: BLE001
+            time.sleep(2)
+    time.sleep(1.0)
+    if after is not None:
+        after = rd(*names)                           # a second after the restart: nothing cleared itself
+    T.samples.append(after)
+    T.check("the program did restart (a plain test input is back at its initial value: TQ1_SimFlow 0)",
+            after is not None and after["TQ1_SimFlow"] == 0, after)
+    T.check("TS1: fault 5 still latched, OpSpd 33 and SpdMin 25 kept, Off, not running",
+            after and after["TS1_Fault"] and after["TS1_FaultCode"] == 5 and abs(after["TS1_OpSpd"] - 33.0) < 1e-3
+            and abs(after["TS1_SpdMin"] - 25.0) < 1e-3 and after["TS1_OpMode"] == 0 and not after["TS1_RunCmd"], after)
+    T.check("TZ1: fault 1 still latched, Man kept, at FailPos 0",
+            after and after["TZ1_Fault"] and after["TZ1_FaultCode"] == 1 and after["TZ1_OpMode"] == 1
+            and abs(after["TZ1_PosRef"]) < 0.01, after)
+    T.check("TQ1: Total, TotalDay, TotalPrev, Pulses, Rolls as before; Cutoff 0.7 and PulseQty 2 kept",
+            after and all(abs(after[k] - before[k]) < 1e-3 for k in ("TQ1_Total", "TQ1_TotalDay", "TQ1_TotalPrev"))
+            and after["TQ1_Pulses"] == before["TQ1_Pulses"] and after["TQ1_Rolls"] == before["TQ1_Rolls"]
+            and abs(after["TQ1_Cutoff"] - 0.7) < 1e-6 and abs(after["TQ1_PulseQty"] - 2.0) < 1e-6, after)
+    T.set(TS1_OpReset=True, TZ1_OpReset=True)
+    time.sleep(0.5)
+    v = rd("TS1_Fault", "TZ1_Fault", "TS1_RunCmd")
+    T.samples.append(v)
+    T.check("reset: both faults gone (DrvOk healthy, TZ1 at its fail position), TS1 does not start",
+            not v["TS1_Fault"] and not v["TZ1_Fault"] and not v["TS1_RunCmd"], v)
+
+
 ORDER = [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, V1, V2, V3, V4, V5, V6, A1, A2, A3, A4, A5, A6,
-         P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, PC, PT, SIM, TIM, STS, D1, D2, D3, D4, P02, RST]
+         P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, PC, PT, SIM, TIM, STS,
+         S1, S2, S3, S4, S5, S6, S7, Z1, Z2, Z3, Z4, Z5, Z6, Q1, Q2, Q3, Q4, Q5, Q6,
+         D1, D2, D3, D4, D5, P02, RST, RST5]
 STAGES = {"more": [M6, M7, M8, M9, M10, M11, V4, V5, A5, P5, P6, P7, P8],
           "later": [M2, M11, M12, M13, V2, V6, A5, A6, P9, P10, P11, PC, RST],     # changed or added in a later pass
           "stage1": [M1, M2, M3, M4, M5],                                       # the brief's stages, section 5
           "stage2": [V1, V2, V3, A1, A2, A3, A4, P1, P2, P3, P4, PC, PT, SIM, TIM],
-          "stage3": [D1, D2, D3, D4, P02]}
+          "stage3": [D1, D2, D3, D4, P02],
+          "stage5": [S1, S2, S3, S4, S5, S6, S7, Z1, Z2, Z3, Z4, Z5, Z6, Q1, Q2, Q3, Q4, Q5, Q6, D5]}
+# RST5 (restarts the program) stays out of stage5: run it alone, `python3 tests.py RST5`
 KEEP = ["RunHrs", "RunHrsSvc", "Starts", "StartsSvc"]
 
 
 def keep(cmd):
-    """the motor counters around a download: save them before, load them back after it through CntSet (what a
-    download does to retained values was not tried)"""
+    """the LibMotor counters around a download. The blocks keep their counters and latches in VAR RETAIN over a stop
+    and warm start (test RST); this is the fallback for a download that starts retained data from its initial
+    values: save them before, load them back after it through CntSet"""
     motors = [d["tag"] for d in json.load(open(os.path.join(HERE, "devices.json")))["devices"] if d["type"] == "LibMotor"]
     f = os.path.join(RES, "counters.json")
     if cmd == "save":

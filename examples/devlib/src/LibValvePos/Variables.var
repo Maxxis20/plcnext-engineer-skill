@@ -1,0 +1,78 @@
+VAR_INPUT
+    AutoPos : REAL;                 (* program's position set value, % (0 closed, 100 open) *)
+    PosFb : REAL;                   (* position feedback, %; below -5 or above 105 = out of range (fault 2) *)
+    Ilk1 : BOOL := TRUE;            (* interlocks to the fail position, TRUE = healthy; no latch *)
+    Ilk2 : BOOL := TRUE;
+    Ilk3 : BOOL := TRUE;
+    Ilk4 : BOOL := TRUE;
+    ResetIn : BOOL;                 (* reset from the field or a program, rising edge *)
+    Sim : BOOL;                     (* the block simulates its feedback (a lag of SimLag on PosRef); Out is held at FailPos, the real valve does not move *)
+    FailPos : REAL;                 (* %: the position of an interlock or a fault (0 fail closed, 100 fail open) *)
+    PosRate : REAL;                 (* %/s: rate limit of PosRef in Man and Auto; 0 = none. The fail position is taken at once *)
+    DevLim : REAL := 10.0;          (* %: |PosRef - PosFb| allowed; 0 = no supervision *)
+    DevTime : REAL := 15.0;         (* s: deviation above DevLim this long = fault 1 *)
+    SimLag : REAL := 2.0;           (* s: time constant of the simulated feedback *)
+    OpenLim : REAL := 95.0;         (* %: Opened at a feedback at or above this *)
+    CloseLim : REAL := 5.0;         (* %: Closed at a feedback at or below this *)
+    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+END_VAR
+
+VAR_IN_OUT
+    OpMode : INT;                   (* operator: 1 Man, 2 Auto *)
+    OpPos : REAL;                   (* operator: position in Man, %; limited to 0..100 and written back; follows
+                                       PosRef outside Man, set to FailPos by an interlock or a fault *)
+    OpReset : BOOL;                 (* operator: reset (pulse, the block clears it) *)
+    OpAck : BOOL;                   (* operator: acknowledge (pulse) *)
+END_VAR
+
+VAR_OUTPUT
+    PosRef : REAL;                  (* position reference, %: what the block asks for *)
+    Out : REAL;                     (* position command to the positioner, %: PosRef, in Sim held at FailPos *)
+    Pos : REAL;                     (* the feedback the block works with: PosFb, in Sim the simulated one *)
+    PosDev : REAL;                  (* PosRef - Pos, % *)
+    Opened : BOOL;                  (* feedback in range and at or above OpenLim *)
+    Closed : BOOL;                  (* feedback in range and at or below CloseLim *)
+    Travel : BOOL;                  (* neither Opened nor Closed (a control valve in mid position too) *)
+    Fault : BOOL;                   (* latched *)
+    FaultCode : INT;                (* 1 position deviation, 2 feedback out of range *)
+    Track : BOOL;                   (* the valve does not follow AutoPos (interlock, fault or Man): for the TrkOn of the controller in front *)
+    FirstOut : INT;                 (* first interlock that sent the valve to its fail position, 1..4 *)
+    Mode : INT;                     (* 1 Man, 2 Auto *)
+    IlkAct : BOOL;                  (* an interlock holds the fail position now *)
+    ParLim : BOOL;                  (* a parameter was limited (see Code.st, parameters) *)
+    Unack : BOOL;
+    Status : INT;                   (* bits: 0 open (Pos above 1 %), 1 fault, 2 interlocked, 3 manual, 5 sim, 6 unack, 8 travelling (Pos more than 1 % from PosRef), 10 parameter limited *)
+END_VAR
+
+VAR
+    zRst : BOOL;
+    zRstOld : BOOL;
+    zIlk : BOOL;
+    zFail : REAL;
+    zDevLm : REAL;
+    zDevTm : REAL;
+    zRate : REAL;
+    zLag : REAL;
+    zRstLm : REAL;
+    zOpL : REAL;
+    zClL : REAL;
+    zFbv : REAL;                    (* feedback used *)
+    zRng : BOOL;                    (* feedback in range *)
+    zSimPos : REAL;
+    zStep : REAL;
+    zReq : REAL;                    (* position the mode asks for *)
+    zDevT : REAL;
+    zRngT : REAL;
+    zFo : INT;
+    zKeep : BOOL;
+    zFltOld : BOOL;
+    zInit : BOOL;                   (* FALSE in the first cycle after a start of the program *)
+END_VAR
+
+VAR RETAIN
+    (* kept over a stop / warm start: the latched fault and the first-out (retained copies of the outputs) *)
+    zrInit : BOOL;
+    zrFault : BOOL;
+    zrCode : INT;
+    zrFo : INT;
+END_VAR

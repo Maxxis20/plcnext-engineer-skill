@@ -37,11 +37,18 @@ MARKERS = {"LibMotor": [("M", "{t}_Mode = 1"), ("L", "{t}_Mode = 3"), ("I", "{t}
                         ("MNT", "{t}_MaintDue")],
            "LibValve": [("M", "{t}_Mode = 1"), ("I", "{t}_IlkAct"), ("S", "{t}_Sim")],
            "LibAnalog": [("S", "{t}_Sim")],
-           "LibPid": [("M", "{t}_Mode = 1"), ("C", "{t}_Mode = 3"), ("T", "{t}_Trk"), ("S", "{t}_Sim")]}
+           "LibPid": [("M", "{t}_Mode = 1"), ("C", "{t}_Mode = 3"), ("T", "{t}_Trk"), ("S", "{t}_Sim")],
+           "LibMotorVsd": [("M", "{t}_Mode = 1"), ("L", "{t}_Mode = 3"), ("I", "{t}_IlkAct"), ("S", "{t}_Sim"),
+                           ("MNT", "{t}_MaintDue")],
+           "LibValvePos": [("M", "{t}_Mode = 1"), ("I", "{t}_IlkAct"), ("S", "{t}_Sim")],
+           "LibTotal": [("S", "{t}_Sim")]}           # no mode, no interlock: Sim only
 TABS = {"LibMotor": ["Operation", "Interlocks", "Alarms", "Maint."],
         "LibValve": ["Operation", "Interlocks", "Alarms"],
         "LibAnalog": ["Operation", "Limits", "Trend"],
-        "LibPid": ["Operation", "Tuning", "Trend"]}
+        "LibPid": ["Operation", "Tuning", "Trend"],
+        "LibMotorVsd": ["Operation", "Interlocks", "Alarms", "Maint."],
+        "LibValvePos": ["Operation", "Interlocks", "Alarms"],
+        "LibTotal": ["Operation", "Settings"]}
 
 
 class P(Page):
@@ -143,8 +150,7 @@ def bowtie(p, cx, cy, t, st, k, label, control=False, pos=None):
     """valve as a bow-tie on the pipe with its actuator: a solenoid box (on / off) or a diaphragm dome (control)"""
     S = STYLE[st]
     s = 16
-    if not pos:                                      # FCV01 is no device of its own: LIC01's rings are on its bubble
-        rings(p, cx, cy - 6, s + 12, t, st)
+    rings(p, cx, cy - 6, s + 12, t, st)
     p.line(p.id(), cx, cy, cx, cy - 22, color=S["equip"], width=2)
     if control:
         p.pg([(cx - 14, cy - 22), (cx - 12, cy - 29), (cx - 6, cy - 34), (cx, cy - 35), (cx + 6, cy - 34),
@@ -154,7 +160,7 @@ def bowtie(p, cx, cy, t, st, k, label, control=False, pos=None):
         p.t(cx - 9, cy - 34, 18, 12, "S", size=9, weight=700, color=S["equip"], align="Center")
     L = [(cx - s, cy - s * 0.7), (cx, cy), (cx - s, cy + s * 0.7)]
     R = [(cx + s, cy - s * 0.7), (cx, cy), (cx + s, cy + s * 0.7)]
-    if pos:                                          # control valve: by position, no device states
+    if pos:                                          # control valve: filled by its position (>= 1 %)
         if st == 1:
             cols = [(0, S["bg"]), (1, S["equip"])]
         else:
@@ -229,7 +235,7 @@ def dashed(p, x0, y0, x1, y1, st, dash=6, gap=4):
 
 # ------------------------------------------------------------------------------------------------ process picture
 def mimic(p, cfg, ox, oy, st):
-    """tank T01 with P01, P02, XV01, FCV01, LT01, LIC01, LSHH01 in 780 x 520"""
+    """tank T01 with P01, P02, P03, XV01, FCV01, LT01, LIC01, LSHH01, FQ01 in 780 x 520"""
     S = STYLE[st]
     K = {d["tag"]: d["k"] for d in cfg["devices"]}
     p.r(ox, oy, 780, 520, fill=S["bg"], line=LINE, radius=12)
@@ -241,8 +247,9 @@ def mimic(p, cfg, ox, oy, st):
     b1 = [(ox + 100, y1), (ox + 250, y1)]
     b2 = [(ox + 100, y1), (ox + 100, y2), (ox + 250, y2), (ox + 250, y1)]
     rise = [(ox + 250, y1), (ox + 250, oy + 60), (ox + 410, oy + 60), (ox + 410, TY0)]
+    b3 = [(ox + 100, y2), (ox + 100, y3), (ox + 250, y3), (ox + 250, y2)]   # P03, the spare on a drive
     out = [(TX1, y3), (ox + 766, y3)]
-    for pts in (sup, b1, b2, rise, out):
+    for pts in (sup, b1, b2, rise, out) + ((b3,) if "P03" in K else ()):
         pipe(p, pts, st)
     p.pg([(ox + 760, y3 - 9), (ox + 772, y3), (ox + 760, y3 + 9)], fill=S["pipe"], line=S["pipe"], lw=0)
     fi = "%sFLOW_IN" % D
@@ -273,6 +280,11 @@ def mimic(p, cfg, ox, oy, st):
     markers(p, ox + 140, y1 - 52, "P01", "LibMotor")
     pump(p, ox + 170, y2, "P02", st, K["P02"], "P02", "Spare (simulated)")
     markers(p, ox + 140, y2 + 70, "P02", "LibMotor")
+    if "P03" in K:                                   # stage 5: under P02 on a third branch, speed beside it
+        pump(p, ox + 170, y3, "P03", st, K["P03"], "P03", "Spare, VSD")
+        markers(p, ox + 204, y3 + 38, "P03", "LibMotorVsd")
+        p.v(ox + 202, y3 + 8, 30, 16, "P03_SpdRef", fmt="fixed0", size=12)
+        p.t(ox + 233, y3 + 9, 14, 14, "%", size=10, color=DIM)
     # LSHH01
     yl = TY1 - 3 - (TY1 - TY0 - 6) * 0.95
     p.r(TX1, yl - 1, 24, 2, fill=S["equip"], line=S["equip"], lw=0)
@@ -298,8 +310,9 @@ def mimic(p, cfg, ox, oy, st):
     # outlet valves
     bowtie(p, ox + 580, y3, "XV01", st, K["XV01"], "XV01")
     markers(p, ox + 552, y3 - 62, "XV01", "LibValve")
-    bowtie(p, ox + 700, y3, "LIC01", st, K["LIC01"], "FCV01", control=True, pos="T01_FcvPos")
-    p.v(ox + 676, y3 + 42, 34, 16, "T01_FcvPos", fmt="fixed0", size=12)
+    bowtie(p, ox + 700, y3, "FCV01", st, K["FCV01"], "FCV01", control=True, pos="FCV01_Pos")
+    markers(p, ox + 716, y3 - 62, "FCV01", "LibValvePos")
+    p.v(ox + 676, y3 + 42, 34, 16, "FCV01_Pos", fmt="fixed0", size=12)
     p.t(ox + 712, y3 + 43, 16, 14, "%", size=10, color=DIM)
     # flows
     p.t(ox + 16, oy + 486, 60, 18, "Qin", size=12, color=DIM)
@@ -308,7 +321,14 @@ def mimic(p, cfg, ox, oy, st):
     p.t(ox + 150, oy + 486, 60, 18, "Qout", size=12, color=DIM)
     p.v(ox + 190, oy + 484, 44, 20, "T01_Qout", size=14)
     p.t(ox + 238, oy + 486, 30, 18, "l/s", size=11, color=DIM)
-    p.t(ox + 300, oy + 486, 470, 18, "click a symbol for its faceplate", size=11, color=DIM, align="Right")
+    if "FQ01" in K:                                  # stage 5: the outflow total beside Qout, a click opens it
+        p.t(ox + 290, oy + 486, 40, 18, "FQ01", size=12, weight=700)
+        p.v(ox + 330, oy + 484, 90, 20, "FQ01_TotalDay", fmt="fixed0", size=14)   # the day total; grand total in the faceplate
+        p.t(ox + 424, oy + 486, 20, 18, "l", size=11, color=DIM)
+        p.click(ox + 286, oy + 480, 170, 26, K["FQ01"])
+        p.t(ox + 470, oy + 486, 300, 18, "click a symbol for its faceplate", size=11, color=DIM, align="Right")
+    else:
+        p.t(ox + 300, oy + 486, 470, 18, "click a symbol for its faceplate", size=11, color=DIM, align="Right")
 
 
 # ------------------------------------------------------------------------------------------------ faceplate
@@ -419,6 +439,7 @@ def state_words(p, x, y, st):
     p.t(x + FW - 196, y + 40, 180, 22, "FORCED", size=17, weight=700, color="#FFFF9C94", align="Right",
         visible="%sQP_Forced AND NOT %sQP_Trk" % (D, D))
     p.gate = None
+    state_words5(p, x, y, st)
 
 
 def ilk_rows(p, cfg, x, y, typ, groups, L, st, fo_of):
@@ -750,6 +771,302 @@ def fp_pid(p, cfg, x, y, st):
     p.gate = None
 
 
+def state_words5(p, x, y, st):
+    """state in words at the header's right end, stage 5 types (called at the end of state_words)"""
+    p.gate = "%sFSELT = 5" % D
+    for txt, cond, col in (("TRIPPED", "QS_Tripped", "#FFFF9C94"), ("FAULT", "QS_Fault AND NOT %sQS_Tripped" % D, "#FFFF9C94"),
+                           ("Stopping", "QS_Stopping AND NOT %sQS_Fault AND NOT %sQS_Tripped" % (D, D), WHITE),
+                           ("Running", "QS_Running AND NOT %sQS_Stopping AND NOT %sQS_Fault AND NOT %sQS_Tripped" % (D, D, D), WHITE),
+                           ("Starting", "QS_RunCmd AND NOT %sQS_Running" % D, WHITE),
+                           ("Stopped", "QS_V1 = 0 AND NOT %sQS_Fault AND NOT %sQS_Tripped" % (D, D), "#FFC9D1D9")):
+        p.t(x + FW - 196, y + 40, 180, 22, txt, size=17, weight=700, color=col, align="Right", visible=D + cond)
+    p.gate = "%sFSELT = 6" % D
+    p.t(x + FW - 196, y + 40, 180, 22, "FAULT", size=17, weight=700, color="#FFFF9C94", align="Right", visible=D + "QZ_Fault")
+    vis = "NOT %sQZ_Fault" % D                       # otherwise the position (feedback) in numbers
+    p.v(x + FW - 196, y + 38, 150, 26, "QZ_Pos", size=22, color=WHITE, visible=vis)
+    p.t(x + FW - 42, y + 44, 30, 18, "%", size=14, color="#FFC9D1D9", visible=vis)
+    p.gate = "%sFSELT = 7" % D
+    bad = "%sQQ_FlowBad AND NOT %sQQ_Sim" % (D, D)  # as the alarm: Sim ignores the input's quality
+    p.v(x + FW - 196, y + 38, 150, 26, "QQ_TotalDay", size=22, color=WHITE, visible="NOT (%s)" % bad)
+    p.t(x + FW - 196, y + 40, 180, 22, "BAD INPUT", size=17, weight=700, color="#FFFF9C94", align="Right", visible=bad)
+    p.gate = None
+
+
+def bars(p, x, y, items, st):
+    """big values side by side over thin bars 0..100 (the PID faceplate's form)"""
+    for i, (lab, var) in enumerate(items):
+        bx = x + i * 126
+        p.t(bx, y, 100, 14, lab, size=10, weight=700, color=DIM)
+        p.v(bx, y + 14, 90, 34, var, size=26, align="Left")
+        p.t(bx + 92, y + 26, 20, 18, "%", size=12, color=DIM)
+    cols = ("#FFE0702A", "#FF1F5FD0", STYLE[st]["equip"])
+    for i, (lab, var) in enumerate(items):
+        p.r(x, y + 56 + i * 12, FW - 32, 8, fill="#FFE6EAEE", line=NONE, lw=0, radius=2)
+        p.r(x, y + 56 + i * 12, FW - 32, 8, fill=cols[i], line=NONE, lw=0, radius=2, grow=(D + var, 0, 100))
+    return y + 56 + len(items) * 12 + 8
+
+
+def fp_vsd(p, cfg, x, y, st):
+    """LibMotorVsd: fp_motor with a speed block on the operation tab and the speed parameters on the alarm tab"""
+    L, j0 = "S", y + 146
+    tab = lambda j: "%sFSELT = 5 AND %sFTAB = %d" % (D, D, j)
+    # ---- operation ----
+    p.gate = tab(0)
+    p.t(x + 16, j0, 200, 14, "MODE", size=10, weight=700, color=DIM)
+    modes(p, x + 16, j0 + 18, FW - 32, L, [(0, "Off"), (1, "Man"), (2, "Auto")], st)
+    p.r(x + 16, j0 + 18, FW - 32, 32, fill=AMBER, line=AMBER, visible=D + "QS_Mode = 3")
+    p.t(x + 16, j0 + 26, FW - 32, 16, "LOCAL · operated at the motor", size=13, weight=700, color=WHITE, align="Center",
+        visible=D + "QS_Mode = 3")
+    p.b(x + 16, j0 + 60, 120, 36, "Start", write=(D + "FCMD", "1"), size=15)
+    p.b(x + 144, j0 + 60, 120, 36, "Stop", write=(D + "FCMD", "2"), size=15)
+    p.r(x + 16, j0 + 60, 248, 36, fill="#C8EEF1F4", line=NONE, lw=0, visible=D + "QS_Mode <> 1")
+    p.t(x + 16, j0 + 70, 248, 16, "Man only", size=11, color=DIM, align="Center", visible=D + "QS_Mode <> 1")
+    p.t(x + 280, j0 + 60, 110, 14, "start limit", size=10, color=DIM)
+    p.t(x + 280, j0 + 74, 110, 18, "start inhibited", size=13, weight=700, color=AMBER, visible=D + "QS_StartInh")
+    p.v(x + 280, j0 + 92, 50, 16, "QS_StartWait", fmt="fixed0", size=12, align="Left", visible=D + "QS_StartInh")
+    p.t(x + 334, j0 + 92, 50, 16, "s left", size=11, color=DIM, visible=D + "QS_StartInh")
+    yy = bars(p, x + 16, j0 + 106, [("SPEED REF", "QS_SpdRef"), ("FEEDBACK", "QS_Spd"), ("SET", "QS_SpdSp")], st)
+    setter(p, x + 16, yy, "Speed (Man, Local)", "QS_OpSpd", 1, "%", big=10, lw=118, vw=50)
+    p.r(x + 12, yy - 4, FW - 24, 32, fill=STYLE[st]["card"], line=NONE, lw=0, visible=D + "QS_Mode = 2")
+    p.t(x + 16, yy + 4, FW - 32, 16, "Speed: from the program (Auto)", size=11, color=DIM, align="Center", visible=D + "QS_Mode = 2")
+    yy += 34
+    rows = [("Auto request", "QS_AutoCmd", "on"), ("Run command", "QS_RunCmd", "on"), ("Drive run (Out)", "QS_Out", "on"),
+            ("Running feedback", "QS_Running", "on"), ("At speed", "QS_AtSpeed", "on"), ("Ramp stop", "QS_Stopping", "state"),
+            ("Drive ready", "QS_DrvReady", "good"), ("Drive healthy", "QS_DrvOk", "good"),
+            ("Motor protection OK", "QS_OvlOk", "good"), ("Remote (not local)", "QS_LocRem", "on"),
+            ("Interlocked", "QS_IlkAct", "state")]
+    for i, (lab, var, kind) in enumerate(rows):            # two columns
+        cx, cy = x + 16 + (i % 2) * 190, yy + (i // 2) * 22
+        lamp(p, cx, cy + 2, var, kind, st)
+        p.t(cx + 22, cy, 165, 18, lab, size=12)
+    yy += (len(rows) + 1) // 2 * 22 + 6
+    lamp(p, x + 16, yy + 2, "QS_Tripped", "bad", st)
+    p.t(x + 38, yy, 200, 18, "Safety trip (latched)", size=13)
+    yy += 24
+    lamp(p, x + 16, yy + 2, "QS_Fault", "bad", st)
+    p.t(x + 38, yy, 100, 18, "Fault", size=13)
+    for code, txt in ((1, "no feedback after start"), (2, "feedback after stop"), (3, "feedback lost"),
+                      (4, "motor protection"), (5, "drive fault"), (6, "speed deviation")):
+        p.t(x + 100, yy, 260, 18, "%d · %s" % (code, txt), size=13, weight=700, color=RED,
+            visible="%sQS_Fault AND %sQS_FaultCode = %d" % (D, D, code))
+    yy += 32
+    p.b(x + 16, yy, 120, 34, "Reset", write=(D + "FCMD", "3"), size=13)
+    p.b(x + 144, yy, 120, 34, "Ack", write=(D + "FCMD", "4"), size=13)
+    p.t(x + 274, yy + 8, 120, 18, "unacknowledged", size=11, weight=700, color=INK, visible=D + "QS_Unack")
+    yy += 46
+    p.t(x + 16, yy + 6, 150, 16, "Simulation (Sim)", size=12, color=DIM)
+    toggle(p, x + 170, yy, "QS_Sim", st)
+    # ---- interlocks ----
+    p.gate = tab(1)
+    fo = {"SafIlk%d" % i: i for i in range(1, 5)}
+    fo.update({"PrcIlk%d" % i: i + 4 for i in range(1, 5)})
+    ilk_rows(p, cfg, x + 16, j0, "LibMotorVsd",
+             [("Safety interlocks (latch a trip)", ["SafIlk1", "SafIlk2", "SafIlk3", "SafIlk4"]),
+              ("Process interlocks (stop in Man / Auto)", ["PrcIlk1", "PrcIlk2", "PrcIlk3", "PrcIlk4"]),
+              ("Start permissives (block a start)", ["Perm1", "Perm2", "Perm3", "Perm4"])], L, st, fo)
+    # ---- alarms and speed parameters ----
+    p.gate = tab(2)
+    yy = alarm_rows(p, x + 16, j0, "LibMotorVsd", L, st)
+    p.b(x + 16, yy + 4, 120, 30, "Ack", write=(D + "FCMD", "4"), size=13)
+    p.t(x + 150, yy + 10, 200, 18, "unacknowledged", size=11, weight=700, color=INK, visible=D + "QS_Unack")
+    yy += 44
+    p.t(x + 16, yy, 300, 14, "FEEDBACK SUPERVISION", size=10, weight=700, color=DIM)
+    setter(p, x + 16, yy + 18, "at start and stop", "QS_FbTime", 1, "s")
+    setter(p, x + 16, yy + 46, "lost while running", "QS_FbLoss", 1, "s")
+    yy += 80
+    p.t(x + 16, yy, 300, 14, "SPEED", size=10, weight=700, color=DIM)
+    for i, (lab, var, step, unit) in enumerate((("Minimum", "QS_SpdMin", 1, "%"), ("Maximum", "QS_SpdMax", 1, "%"),
+                                                ("Ramp up", "QS_RampUp", 1, "%/s"), ("Ramp down", "QS_RampDn", 1, "%/s"),
+                                                ("Deviation limit", "QS_SpdDevLim", 1, "%"),
+                                                ("Deviation time", "QS_SpdDevTime", 1, "s"),
+                                                ("At-speed band", "QS_AtSpdBand", 1, "%"))):
+        setter(p, x + 16, yy + 18 + i * 28, lab, var, step, unit)
+    yy += 18 + 7 * 28 + 4
+    p.t(x + 16, yy + 6, 150, 16, "Stop", size=12, color=DIM)
+    toggle(p, x + 170, yy, "QS_RampStop", st, off="Coast", on="Ramp", w=130, on_col=STYLE[st]["head"])
+    p.t(x + 16, yy + 34, FW - 32, 16, "a parameter is out of range and was limited (ParLim)", size=11,
+        color=AMBER, visible=D + "QS_ParLim")
+    # ---- maintenance: fp_motor's tab 3 with QS_ ----
+    p.gate = tab(3)
+    yy = j0
+    p.t(x + 170, yy, 90, 14, "TOTAL", size=10, weight=700, color=DIM, align="Right")
+    p.t(x + 270, yy, 110, 14, "SINCE SERVICE", size=10, weight=700, color=DIM, align="Right")
+    p.t(x + 16, yy + 20, 150, 18, "Run hours", size=13)
+    p.v(x + 170, yy + 18, 90, 20, "QS_RunHrs", fmt="fixed2", size=15)
+    p.v(x + 270, yy + 18, 110, 20, "QS_RunHrsSvc", fmt="fixed2", size=15)
+    p.t(x + 16, yy + 46, 150, 18, "Starts", size=13)
+    p.v(x + 170, yy + 44, 90, 20, "QS_Starts", fmt=None, size=15)
+    p.v(x + 270, yy + 44, 110, 20, "QS_StartsSvc", fmt=None, size=15)
+    yy += 80
+    setter(p, x + 16, yy, "Interval, hours", "QS_MaintHrs", 100, "h", fmt="fixed0", lw=130)
+    setter(p, x + 16, yy + 30, "Interval, starts", "QS_MaintStarts", 100, "", fmt=None, lw=130)
+    yy += 66
+    lamp(p, x + 16, yy + 2, "QS_MaintDue", "state", st)
+    p.t(x + 38, yy, 200, 18, "Maintenance due", size=13)
+    p.r(x + 260, yy - 2, 40, 20, fill=NE107_MNT, line=NE107_MNT, radius=3, visible=D + "QS_MaintDue")
+    p.t(x + 260, yy + 1, 40, 14, "MNT", size=11, weight=700, color=WHITE, align="Center", visible=D + "QS_MaintDue")
+    yy += 30
+    p.b(x + 16, yy, 180, 34, "Service done", write=(D + "FCMD", "5"), size=13)
+    p.t(x + 206, yy + 2, 190, 30, "resets the since-service counters only", size=11, color=DIM)
+    yy += 56
+    p.t(x + 16, yy, 300, 14, "START LIMIT (MOTOR HEATING)", size=10, weight=700, color=DIM)
+    setter(p, x + 16, yy + 20, "Starts per window", "QS_MaxStarts", 1, "", fmt=None, lw=130)
+    setter(p, x + 16, yy + 50, "Window", "QS_StartWin", 60, "s", fmt="fixed0", lw=130)
+    lamp(p, x + 16, yy + 84, "QS_StartInh", "state", st)
+    p.t(x + 38, yy + 82, 150, 18, "Start inhibited", size=13)
+    p.t(x + 200, yy + 82, 60, 18, "wait", size=12, color=DIM)
+    p.v(x + 236, yy + 80, 60, 20, "QS_StartWait", fmt="fixed0", size=14)
+    p.t(x + 300, yy + 82, 20, 18, "s", size=12, color=DIM)
+    p.gate = None
+
+
+def fp_valvepos(p, cfg, x, y, st):
+    """LibValvePos: fp_valve with the position block instead of Open / Close"""
+    L, j0 = "Z", y + 146
+    tab = lambda j: "%sFSELT = 6 AND %sFTAB = %d" % (D, D, j)
+    p.gate = tab(0)
+    p.t(x + 16, j0, 200, 14, "MODE", size=10, weight=700, color=DIM)
+    modes(p, x + 16, j0 + 18, FW - 32, L, [(1, "Man"), (2, "Auto")], st)
+    yy = bars(p, x + 16, j0 + 64, [("POSITION REF", "QZ_PosRef"), ("FEEDBACK", "QZ_Pos"), ("AUTO SET", "QZ_AutoPos")], st)
+    setter(p, x + 16, yy, "Position (Man)", "QZ_OpPos", 1, "%", big=10, lw=118, vw=50)
+    p.r(x + 12, yy - 4, FW - 24, 32, fill=STYLE[st]["card"], line=NONE, lw=0, visible=D + "QZ_Mode <> 1")
+    p.t(x + 16, yy + 4, FW - 32, 16, "Position by hand: in Man only", size=11, color=DIM, align="Center", visible=D + "QZ_Mode <> 1")
+    yy += 38
+    p.t(x + 16, yy, 120, 18, "Fail position", size=12, color=DIM)
+    p.v(x + 140, yy - 1, 50, 20, "QZ_FailPos", fmt="fixed0", size=13)
+    p.t(x + 194, yy, 20, 18, "%", size=12, color=DIM)
+    p.t(x + 230, yy, 90, 18, "deviation", size=12, color=DIM)
+    p.v(x + 310, yy - 1, 50, 20, "QZ_PosDev", size=13)
+    p.t(x + 364, yy, 20, 18, "%", size=12, color=DIM)
+    yy += 26
+    p.t(x + 16, yy, 120, 18, "To positioner", size=12, color=DIM)
+    p.v(x + 140, yy - 1, 50, 20, "QZ_Out", fmt="fixed1", size=13)
+    p.t(x + 194, yy, 20, 18, "%", size=12, color=DIM)
+    p.t(x + 230, yy, 160, 18, "Sim: held at fail pos.", size=11, color=DIM, visible=D + "QZ_Sim")
+    yy += 30
+    for lab, var, kind in (("Open (feedback)", "QZ_Opened", "on"), ("Closed (feedback)", "QZ_Closed", "on"),
+                           ("Between the end positions", "QZ_Travel", "state"), ("Interlocked", "QZ_IlkAct", "state"),
+                           ("Not following Auto (Track)", "QZ_Track", "state"), ("Fault (latched)", "QZ_Fault", "bad")):
+        lamp(p, x + 16, yy + 2, var, kind, st)
+        p.t(x + 38, yy, 200, 18, lab, size=13)
+        yy += 24
+    for code, txt in ((1, "position deviation"), (2, "feedback out of range")):
+        p.t(x + 160, yy - 24, 230, 18, "%d · %s" % (code, txt), size=13, weight=700, color=RED,
+            visible="%sQZ_Fault AND %sQZ_FaultCode = %d" % (D, D, code))
+    yy += 16
+    p.b(x + 16, yy, 120, 34, "Reset", write=(D + "FCMD", "3"), size=13)
+    p.b(x + 144, yy, 120, 34, "Ack", write=(D + "FCMD", "4"), size=13)
+    p.t(x + 274, yy + 8, 120, 18, "unacknowledged", size=11, weight=700, color=INK, visible=D + "QZ_Unack")
+    yy += 50
+    p.t(x + 16, yy + 6, 150, 16, "Simulation (Sim)", size=12, color=DIM)
+    toggle(p, x + 170, yy, "QZ_Sim", st)
+    p.gate = tab(1)
+    ilk_rows(p, cfg, x + 16, j0, "LibValvePos", [("Interlocks to the fail position", ["Ilk1", "Ilk2", "Ilk3", "Ilk4"])],
+             L, st, {"Ilk%d" % i: i for i in range(1, 5)})
+    p.gate = tab(2)
+    yy = alarm_rows(p, x + 16, j0, "LibValvePos", L, st)
+    p.b(x + 16, yy + 6, 120, 32, "Ack", write=(D + "FCMD", "4"), size=13)
+    yy += 56
+    p.t(x + 16, yy, 300, 14, "POSITION SUPERVISION", size=10, weight=700, color=DIM)
+    setter(p, x + 16, yy + 20, "Deviation limit", "QZ_DevLim", 1, "%")
+    setter(p, x + 16, yy + 50, "Deviation time", "QZ_DevTime", 1, "s")
+    yy += 90
+    p.t(x + 16, yy, 300, 14, "MOVEMENT AND SIMULATION", size=10, weight=700, color=DIM)
+    setter(p, x + 16, yy + 20, "Rate limit (0 = none)", "QZ_PosRate", 1, "%/s")
+    setter(p, x + 16, yy + 50, "Simulated lag", "QZ_SimLag", 1, "s")
+    yy += 90
+    p.t(x + 16, yy, 300, 14, "END POSITIONS FROM THE FEEDBACK", size=10, weight=700, color=DIM)
+    setter(p, x + 16, yy + 20, "Open at or above", "QZ_OpenLim", 1, "%")
+    setter(p, x + 16, yy + 50, "Closed at or below", "QZ_CloseLim", 1, "%")
+    p.t(x + 16, yy + 84, FW - 32, 16, "a parameter is out of range and was limited (ParLim)", size=11,
+        color=AMBER, visible=D + "QZ_ParLim")
+    p.gate = None
+
+
+def fp_total(p, cfg, x, y, st):
+    """LibTotal: day / batch total (resettable), grand total, flow; Run / Hold; reset of the day total; settings tab"""
+    L, j0 = "Q", y + 146
+    tab = lambda j: "%sFSELT = 7 AND %sFTAB = %d" % (D, D, j)
+    units = lambda xx, yy, w, h, size: [p.t(xx, yy, w, h, d.get("unit", ""), size=size, color=DIM,
+                                            visible="%sFSEL = %d" % (D, d["k"]))
+                                        for d in cfg["devices"] if d["type"] == "LibTotal"]
+    p.gate = tab(0)
+    p.t(x + 16, j0, 300, 14, "TOTAL OF THE DAY / BATCH", size=10, weight=700, color=DIM)
+    p.v(x + 16, j0 + 16, 220, 44, "QQ_TotalDay", fmt="fixed1", size=36, align="Left")
+    units(x + 244, j0 + 32, 80, 22, 16)
+    yy = j0 + 76
+    for lab, var, fmt in (("Grand total (never reset)", "QQ_Total", "fixed1"),
+                          ("Previous day / batch (last reset)", "QQ_TotalPrev", "fixed1"),
+                          ("Roll-overs of the grand total", "QQ_Rolls", None),
+                          ("Flow counted now", "QQ_FlowAct", "fixed2"),
+                          ("Preset (0 = none)", "QQ_Preset", "fixed1")):
+        p.t(x + 16, yy, 230, 18, lab, size=13, color=DIM)
+        p.v(x + 250, yy - 1, 110, 20, var, fmt=fmt, size=14)
+        yy += 26
+    yy += 6
+    for lab, var, kind in (("Adding", "QQ_Adding", "on"), ("Preset reached (Done)", "QQ_Done", "state"),
+                           ("Flow input bad", "QQ_FlowBad", "bad"), ("Substitute flow in use", "QQ_Subst", "state")):
+        lamp(p, x + 16, yy + 2, var, kind, st)
+        p.t(x + 38, yy, 220, 18, lab, size=13)
+        yy += 24
+    lamp_if(p, x + 16, yy + 2, "QQ_Sim", BLUE, st)
+    p.t(x + 38, yy, 220, 18, "Simulated (SimFlow counted)", size=13)
+    yy += 24
+    lamp_if(p, x + 16, yy + 2, "(NOT %sQQ_Run)" % D, AMBER, st)
+    p.t(x + 38, yy, 220, 18, "Held (Run off)", size=13)
+    yy += 34
+    p.t(x + 16, yy + 6, 150, 16, "Totalising", size=12, color=DIM)
+    toggle(p, x + 170, yy, "QQ_Run", st, off="Hold", on="Run", w=130, on_col=STYLE[st]["head"])
+    yy += 44
+    p.b(x + 16, yy, 180, 34, "Reset day total", write=(D + "FCMD", "3"), size=13)
+    p.b(x + 204, yy, 120, 34, "Ack", write=(D + "FCMD", "4"), size=13)
+    p.t(x + 16, yy + 40, FW - 32, 16, "reset: the day / batch total becomes the previous one and starts from 0;",
+        size=11, color=DIM)
+    p.t(x + 16, yy + 56, FW - 32, 16, "the grand total is never reset", size=11, color=DIM)
+    p.t(x + 16, yy + 76, 200, 18, "unacknowledged", size=11, weight=700, color=INK, visible=D + "QQ_Unack")
+    # ---- settings ----
+    p.gate = tab(1)
+    yy = j0
+    p.t(x + 16, yy, 300, 14, "TOTALISING", size=10, weight=700, color=DIM)
+    setter(p, x + 16, yy + 20, "Time base", "QQ_TimeBase", 1, "s", big=60, lw=118, vw=50)
+    p.t(x + 16, yy + 48, FW - 32, 14, "s per time unit of the flow: 1 per second, 60 per minute, 3600 per hour",
+        size=10, color=DIM)
+    # cut-off: a page button steps whole numbers only (a step of 0.1 on a REAL is refused), so fixed values
+    p.t(x + 16, yy + 74, 84, 18, "Cut-off", size=12, color=DIM)
+    p.v(x + 104, yy + 73, 50, 18, "QQ_Cutoff", fmt="fixed2", size=14)
+    for i, val in enumerate(("0", "0.05", "0.1", "0.5", "1")):
+        p.b(x + 166 + i * 44, yy + 70, 42, 24, val, write=(D + "QQ_Cutoff", val if "." in val else val + ".0"), size=11)
+    setter(p, x + 16, yy + 100, "Preset", "QQ_Preset", 10, "", big=100, lw=118, vw=50)
+    setter(p, x + 16, yy + 130, "Units per pulse", "QQ_PulseQty", 1, "", big=10, lw=118, vw=50)
+    yy += 170
+    p.t(x + 16, yy, 300, 14, "BAD INPUT", size=10, weight=700, color=DIM)
+    p.b(x + 16, yy + 18, 150, 28, "add nothing", write=(D + "QQ_BadMode", "0"), size=11)
+    p.b(x + 166, yy + 18, 150, 28, "add the substitute", write=(D + "QQ_BadMode", "1"), size=11)
+    for i, txt in enumerate(("add nothing", "add the substitute")):
+        on = "%sQQ_BadMode = %d" % (D, i)
+        p.r(x + 16 + i * 150, yy + 18, 150, 28, fill=SLATE, line=SLATE, visible=on)
+        p.t(x + 16 + i * 150, yy + 24, 150, 16, txt, size=11, weight=700, color=WHITE, align="Center", visible=on)
+    setter(p, x + 16, yy + 56, "Substitute flow", "QQ_SubstVal", 1, "", big=10, lw=118, vw=50)
+    yy += 96
+    p.t(x + 16, yy, 300, 14, "SIMULATION", size=10, weight=700, color=DIM)
+    p.t(x + 16, yy + 24, 150, 16, "Simulation (Sim)", size=12, color=DIM)
+    toggle(p, x + 170, yy + 18, "QQ_Sim", st)
+    setter(p, x + 16, yy + 52, "Simulated flow", "QQ_SimFlow", 1, "", big=10, lw=118, vw=50)
+    yy += 92
+    p.t(x + 16, yy, 120, 18, "Roll-over at", size=12, color=DIM)
+    p.v(x + 140, yy - 1, 120, 20, "QQ_RollOver", fmt=None, size=13)
+    units(x + 264, yy, 40, 18, 12)
+    yy += 24
+    p.t(x + 16, yy, 120, 18, "Pulses given", size=12, color=DIM)
+    p.v(x + 140, yy - 1, 120, 20, "QQ_Pulses", fmt=None, size=13)
+    yy += 34
+    p.t(x + 16, yy, 300, 14, "ALARM", size=10, weight=700, color=DIM)
+    yy = alarm_rows(p, x + 16, yy + 20, "LibTotal", L, st)
+    p.t(x + 16, yy + 6, FW - 32, 16, "a parameter is out of range and was limited (ParLim)", size=11,
+        color=AMBER, visible=D + "QQ_ParLim")
+    p.gate = None
+
+
 def faceplate(p, cfg, x, y, st):
     p.r(x, y, FW, FH, fill=CARD, line=LINE, radius=12, visible="%sFSEL = 0" % D)
     p.t(x, y + 380, FW, 22, "Click a symbol or a device", size=15, color=DIM, align="Center", visible="%sFSEL = 0" % D)
@@ -759,6 +1076,9 @@ def faceplate(p, cfg, x, y, st):
     fp_valve(p, cfg, x, y, st)
     fp_analog(p, cfg, x, y, st)
     fp_pid(p, cfg, x, y, st)
+    fp_vsd(p, cfg, x, y, st)
+    fp_valvepos(p, cfg, x, y, st)
+    fp_total(p, cfg, x, y, st)
 
 
 # ------------------------------------------------------------------------------------------------ page parts
@@ -789,9 +1109,10 @@ def banner(p, cfg, title, st=1):
 def device_list(p, cfg, x, y, w, h, st):
     p.card(x, y, w, h, "Devices")
     yy = y + 36
+    pitch = min(48, (h - 44) // len(cfg["devices"]))   # 48 up to 9 devices; 31 for the 15 of stage 5 (no text line)
     for d in cfg["devices"]:
         t, k = d["tag"], d["k"]
-        p.r(x + 8, yy - 3, w - 16, 44, fill="#FFE3F1F1", line="#FF0F8B8D", lw=1.5, radius=6, visible="%sFSEL = %d" % (D, k))
+        p.r(x + 8, yy - 3, w - 16, pitch - 4, fill="#FFE3F1F1", line="#FF0F8B8D", lw=1.5, radius=6, visible="%sFSEL = %d" % (D, k))
         if st == 1:                                  # style 1: no colour in the normal state, as the symbols
             S = STYLE[1]
             p.e(x + 18, yy + 4, 14, 14, fill=S["bg"], line=S["equip"], lw=1.5,
@@ -799,13 +1120,14 @@ def device_list(p, cfg, x, y, w, h, st):
         else:
             p.e(x + 18, yy + 4, 14, 14, fill=V2_COL[0][1], line=INK, lw=1, fill_by=(D + t + "_V2", V2_COL))
         p.t(x + 40, yy, 80, 18, t, size=14, weight=700)
-        p.t(x + 40, yy + 19, w - 60, 16, d.get("desc", ""), size=11, color=DIM)
+        if pitch >= 44:
+            p.t(x + 40, yy + 19, w - 60, 16, d.get("desc", ""), size=11, color=DIM)
         markers(p, x + 120, yy + 1, t, d["type"])
         for prio, col in PRIO_COL.items():
             p.r(x + w - 40, yy + 2, 22, 16, fill=col, line=col, radius=3,
                 visible="%s%s_AP = %d AND (NOT %s%s_AU OR %sBLINK)" % (D, t, prio, D, t, D))
-        p.click(x + 8, yy - 3, w - 16, 44, k)
-        yy += 48
+        p.click(x + 8, yy - 3, w - 16, pitch - 4, k)
+        yy += pitch
     assert yy <= y + h, yy
 
 

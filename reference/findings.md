@@ -604,3 +604,47 @@ library, no licence. It only publishes (no subscribe), QoS 0, one broker.
   must act: no alarm release, no reset, "no value" on the page instead of the last number (`examples/confroom`:
   `HB_IN`, `AHU_BAD`, the external values' `<NAME>_N` beat).
 - A variable named `SEL` (a standard function) gives a warning; `SELR`, `FSEL` do not.
+
+## Device library, second part: speed-controlled motor, positioning valve, totaliser (2026-12-11, virtual controller, firmware 2026.6.1)
+
+Example `examples/devlib` (blocks `LibMotorVsd`, `LibValvePos`, `LibTotal`; tests S1..S7, Z1..Z6, Q1..Q6, D5, RST5).
+
+- **A total is not one REAL.** A REAL has 24 bits: past 2 000 000 units its step is 0.25, and an addition of 0.03
+  per cycle is lost every cycle. Keep the whole units in a `DINT` and the remainder below one unit in a `REAL`
+  (`0 <= r < 1`); add to the remainder, carry whole units into the DINT each cycle (**proven**, test Q6: 0.3 per s
+  counted right at 2 200 000 units). Show `TO_REAL(whole) + remainder` on the page and give the whole units as
+  their own DINT output for whoever needs them exact. Both parts in `VAR RETAIN` (kept over a warm start, RST5).
+- **`TO_DINT` of a REAL: do not rely on the rounding direction.** Make the floor explicit:
+  `k := TO_DINT(r); IF TO_REAL(k) > r THEN k := k - 1; END_IF;`. Works whichever way the tool rounds.
+- **A roll-over takes whole turns** (`k := whole / roll; rolls := rolls + k; whole := whole - k * roll;`), not one
+  subtraction per cycle: an operator who sets the roll-over below the present total otherwise gets one roll
+  counted per cycle until it fits.
+- **Pulses owed, not pulses computed**: a pulse output of one cycle TRUE and one FALSE gives at most one pulse per
+  two cycles. Count what is owed, give it out over the next cycles, cap the debt (50 here) and show the cap as a
+  limited parameter (`ParLim`): the pulse quantity is too small for the flow.
+- **A speed-controlled motor is the motor block plus a ramp**, not a new state logic: the same modes, interlocks,
+  first-out, start limit and reset rules; the speed reference ramps, `RampStop` chooses "ramp down, then off" or
+  "off at once", and a safety trip always drops everything at once (S2). Speed limits out of order (max below
+  min) act as the minimum and are shown.
+- **A positioning valve's fault is reset only at its fail position** (feedback there): a reset with the valve
+  still away would send it straight back into the same deviation (Z3).
+- **The same pin names as the same library on another platform** (the TIA Portal one in the `tia-portal-skill`
+  repository, `examples/devlib`): rename in the block
+  whose names differ, one block at a time. A global search and replace over the sources broke nothing here only
+  because it was not done: `OpSp` is the speed set value in one block and the set point of the PID in another.
+- **Tests poll over REST directly** (`px.py`, about 50 ms a read): `pxe.sh read` / `set` take seconds each and are
+  for single looks. A test that needs the driver (`pxe.sh warmstart` in a restart test) takes its path from an
+  environment variable with the example's own place as default: a copy of the example in a work folder elsewhere
+  otherwise fails with file not found after it has already staged the test.
+- **After a test set a motor may refuse a hand start**: the start limit's history is retained and the tests
+  filled it. `StartInh` and the wait time on the faceplate say so; it is not a fault. For a picture, set
+  `MaxStarts` 0 and put it back.
+- **A generator that takes the controller's address from the environment** (`PLC_HOST`) writes it into
+  `program.json`: regenerate without it (`env -u PLC_HOST python3 gen.py`) before the folder is shared.
+- **Small REAL steps on the page**: `button(step=...)` steps whole numbers only; for a parameter like a cut-off
+  of 0.5 give a row of fixed-value buttons (`write=(var, "0.5")`).
+- **A device list that grows**: compute the row pitch from the card height and the number of devices and drop the
+  second text line below a pitch of 44 px (15 rows fit a 520 px card at 31 px); `assert` that the last row is
+  inside the card so the generator stops instead of drawing over the next card.
+- Pictures of a faceplate: select the device by writing the selection variable over REST (`M.FSEL`, `M.FTAB`),
+  then `pxe.sh shot` and crop the browser window; `pxe.sh hmi` again is not needed between pictures.

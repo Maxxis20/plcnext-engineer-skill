@@ -43,13 +43,31 @@ written has not been re-run from scratch.
 > by side: a grey high-performance one that only uses colour for abnormal states, and a traditional green / grey /
 > red one.
 
+## Second part (stage 5), given later as its own task
+
+> Add three types to the library, same rules, same faceplate pattern, names kept stable: `LibMotorVsd` (the motor
+> plus a speed reference in %, ramps up and down in %/s, speed limits, drive healthy and drive ready signals, a
+> speed deviation fault, a choice between ramp stop and stop at once; a safety trip always stops at once),
+> `LibValvePos` (a positioning valve: position reference 0..100 %, position feedback, deviation fault after a
+> time, fail position, interlocks; a fault is reset only with the valve at its fail position) and `LibTotal` (a
+> totaliser of a flow: a grand total that is never reset, a day / batch total with a reset that keeps the previous
+> one, low flow cut-off, bad input, pulse output, exact at large counts). Put the positioning valve between the
+> level controller and the tank outlet, a totaliser on the outflow, a spare speed-controlled pump, and one free
+> test instance per type. Tests as before.
+
+Built on 2026-12-11 with the pin names of the TIA Portal library of the same content (`tia-portal-skill`
+repository, `examples/devlib`), so one device list can serve both.
+
 ## What the builder added by hand that the prompt alone did not produce
 
 - The extra pins (README, "Pin tables as built"): `ParLim`, `Unack`, `OpAck`, the counters' set inputs, `TS`.
-- Free test instances (`TM1`, `TV1`, `TA1`, `TP1`) beside the demo devices, so single-device tests can write any
+- Free test instances (`TM1`, `TV1`, `TA1`, `TP1`; stage 5: `TS1`, `TZ1`, `TQ1`) beside the demo devices, so single-device tests can write any
   input.
 - The shared-faceplate pattern (selected device copied to page variables) and its known weakness.
 - Retention through `VAR RETAIN` sections (latches and history in the blocks, operator values in the caller), the
   rule that the plant model is called before the devices, on-delays that are never early with a stopwatch in the
   program to prove it, and a limited parameter shown instead of silently corrected: none of these came from the
   prompt, all from tests and checks.
+- Stage 5: the totals kept as whole units in a `DINT` plus a remainder in a `REAL` (a single REAL loses small
+  additions at large counts), a roll-over count, the cap on owed pulses, a second fault of the positioning valve
+  (feedback out of range).

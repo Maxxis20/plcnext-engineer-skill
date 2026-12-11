@@ -7,7 +7,7 @@
  "_bind": "A binding is an ST expression over other devices' pins (TAG.Pin), the plant model (T01.Pin) and the program's globals (RUN, SupplyOk); 'not', 'and', 'or' allowed. An input with no binding is a free program variable <TAG>_<Pin> that the page or a test writes.",
  "plant": {
   "tag": "T01", "type": "FB_TANK", "desc": "Tank 0.5 m2, 2.0 m (plant model)",
-  "bind": {"PumpQ": "P01.Out", "XvQ": "XV01.Out", "FcvCmd": "LIC01.Out", "Supply": "SupplyOk"},
+  "bind": {"PumpQ": "P01.Out", "XvQ": "XV01.Out", "FcvCmd": "FCV01.Out", "Supply": "SupplyOk"},
   "par": {"Lvl": 0.0}
  },
  "devices": [
@@ -46,6 +46,28 @@
    "ilk_text": {}},
   {"tag": "TP1", "type": "LibPid", "desc": "Test controller (inputs free for the tests)", "unit": "%", "test": true,
    "bind": {}, "par": {"OpMode": 1, "OpSp": 50.0, "Pv": 50.0},
+   "ilk_text": {}},
+  {"tag": "FCV01", "type": "LibValvePos", "desc": "Tank outlet control valve, fail closed",
+   "bind": {"AutoPos": "LIC01.Out", "PosFb": "T01.FcvPos"},
+   "par": {"OpMode": 2, "FailPos": 0.0},
+   "ilk_text": {}},
+  {"tag": "FQ01", "type": "LibTotal", "desc": "Tank T01 outflow total", "unit": "l",
+   "bind": {"Flow": "T01.Qout"},
+   "par": {"Cutoff": 0.05, "PulseQty": 10.0},
+   "ilk_text": {}},
+  {"tag": "P03", "type": "LibMotorVsd", "desc": "Spare feed pump on a drive (Off)",
+   "bind": {},
+   "par": {"OpMode": 0, "OvlOk": true, "OpSpd": 100.0},
+   "ilk_text": {}},
+  {"tag": "TS1", "type": "LibMotorVsd", "desc": "Test VSD motor (inputs free for the tests)", "test": true,
+   "bind": {}, "par": {"OpMode": 0, "OvlOk": true, "OpSpd": 50.0},
+   "ilk_text": {"SafIlk1": "Test safety interlock 1", "PrcIlk1": "Test process interlock 1",
+                "Perm1": "Test permissive 1"}},
+  {"tag": "TZ1", "type": "LibValvePos", "desc": "Test positioning valve (inputs free for the tests)", "test": true,
+   "bind": {}, "par": {"OpMode": 2, "FailPos": 0.0},
+   "ilk_text": {"Ilk1": "Test interlock 1", "Ilk2": "Test interlock 2"}},
+  {"tag": "TQ1", "type": "LibTotal", "desc": "Test totaliser (inputs free for the tests)", "unit": "l", "test": true,
+   "bind": {}, "par": {},
    "ilk_text": {}}
  ]
 }

@@ -1,0 +1,170 @@
+{
+ "test": "Q1",
+ "what": "totaliser: Flow 2.5 per s for about 20 s: Total and TotalDay both grow by 2.5 x dt (5 %), FlowAct 2.5, Adding, Status bit 0, not 8; OpReset: TotalDay 0, TotalPrev = TotalDay before, Total unchanged",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Total grows by 2.5 x dt within 5 %",
+   "ok": true,
+   "value": [
+    50.25,
+    20.1
+   ]
+  },
+  {
+   "check": "TotalDay grows by 2.5 x dt within 5 %",
+   "ok": true,
+   "value": [
+    50.25,
+    20.1
+   ]
+  },
+  {
+   "check": "FlowAct 2.5, Adding, Status bit 0, not 8",
+   "ok": true,
+   "value": {
+    "TQ1_FlowAct": 2.5,
+    "TQ1_Adding": true,
+    "TQ1_Status": 1,
+    "t": 13735.7
+   }
+  },
+  {
+   "check": "OpReset: TotalDay 0, TotalPrev = TotalDay before, OpReset cleared",
+   "ok": true,
+   "value": [
+    {
+     "TQ1_Total": 51.0,
+     "TQ1_TotalDay": 51.0,
+     "t": 13736.2
+    },
+    {
+     "TQ1_Total": 51.0,
+     "TQ1_TotalDay": 0.0,
+     "TQ1_TotalPrev": 51.0,
+     "TQ1_OpReset": false,
+     "t": 13736.8
+    }
+   ]
+  },
+  {
+   "check": "... Total unchanged (the grand total is never reset)",
+   "ok": true,
+   "value": [
+    51.0,
+    51.0
+   ]
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TQ1_BadMode",
+    "TQ1_Cutoff",
+    "TQ1_Flow",
+    "TQ1_FlowBad",
+    "TQ1_Preset",
+    "TQ1_PulseQty",
+    "TQ1_ResetIn",
+    "TQ1_RollOver",
+    "TQ1_Run",
+    "TQ1_Sim",
+    "TQ1_SimFlow",
+    "TQ1_SubstVal",
+    "TQ1_TimeBase"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 13714.4,
+   "set": {
+    "TQ1_Flow": 0.0,
+    "TQ1_FlowBad": false,
+    "TQ1_Run": true,
+    "TQ1_ResetIn": false,
+    "TQ1_Sim": false,
+    "TQ1_SimFlow": 0.0,
+    "TQ1_TimeBase": 1.0,
+    "TQ1_Cutoff": 0.0,
+    "TQ1_BadMode": 0,
+    "TQ1_SubstVal": 0.0,
+    "TQ1_Preset": 0.0,
+    "TQ1_RollOver": 1000000,
+    "TQ1_PulseQty": 10.0
+   }
+  },
+  {
+   "t": 13714.7,
+   "set": {
+    "TQ1_OpReset": true
+   }
+  },
+  {
+   "t": 13715.3,
+   "set": {
+    "TQ1_Flow": 2.5
+   }
+  },
+  {
+   "t": 13735.7,
+   "set": {
+    "TQ1_Flow": 0.0
+   }
+  },
+  {
+   "t": 13736.2,
+   "set": {
+    "TQ1_OpReset": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TQ1_Total": 0.75,
+   "TQ1_TotalDay": 0.75,
+   "t": 13715.6
+  },
+  {
+   "TQ1_Total": 51.0,
+   "TQ1_TotalDay": 51.0,
+   "t": 13735.7
+  },
+  {
+   "TQ1_FlowAct": 2.5,
+   "TQ1_Adding": true,
+   "TQ1_Status": 1,
+   "t": 13735.7
+  },
+  {
+   "TQ1_Total": 51.0,
+   "TQ1_TotalDay": 51.0,
+   "t": 13736.2
+  },
+  {
+   "TQ1_Total": 51.0,
+   "TQ1_TotalDay": 0.0,
+   "TQ1_TotalPrev": 51.0,
+   "TQ1_OpReset": false,
+   "t": 13736.8
+  }
+ ],
+ "restored": {
+  "TQ1_Flow": 0.0,
+  "TQ1_FlowBad": false,
+  "TQ1_Run": true,
+  "TQ1_ResetIn": false,
+  "TQ1_Sim": false,
+  "TQ1_SimFlow": 0.0,
+  "TQ1_TimeBase": 1.0,
+  "TQ1_Cutoff": 0.0,
+  "TQ1_BadMode": 0,
+  "TQ1_SubstVal": 0.0,
+  "TQ1_Preset": 0.0,
+  "TQ1_RollOver": 1000000,
+  "TQ1_PulseQty": 10.0
+ },
+ "when": "2026-12-11 03:26:18",
+ "build": "DEVLIB_233404"
+}

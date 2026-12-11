@@ -18,7 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROGRAM, INSTANCE = "MAIN", "M"
 
 # type: page letter, type number (FSELT), execution order (measurements first, controllers last)
-TYPES = {"LibAnalog": ("A", 3, 0), "LibValve": ("V", 2, 1), "LibMotor": ("M", 1, 2), "LibPid": ("P", 4, 3)}
+TYPES = {"LibAnalog": ("A", 3, 0), "LibValve": ("V", 2, 1), "LibMotor": ("M", 1, 2), "LibPid": ("P", 4, 3),
+         "LibTotal": ("Q", 7, 0), "LibValvePos": ("Z", 6, 1), "LibMotorVsd": ("S", 5, 2)}   # stage 5
 PLANT_TYPE = "FB_TANK"
 
 # alarms per type: (kind, condition over the device's program variables, priority 3 high / 2 medium / 1 low, text)
@@ -36,16 +37,29 @@ ALARMS = {
     "LibAnalog": [("hh", "{t}_AlmHH", 3, "high-high"), ("ll", "{t}_AlmLL", 3, "low-low"),
                   ("bad", "{t}_AlmBad", 3, "signal bad"), ("h", "{t}_AlmH", 2, "high"), ("l", "{t}_AlmL", 2, "low")],
     "LibPid": [("dev", "{t}_AlmDev", 2, "deviation")],
+    "LibValvePos": [("zf1", "{t}_Fault AND ({t}_FaultCode = 1)", 3, "position deviation"),
+                    ("zf2", "{t}_Fault AND ({t}_FaultCode = 2)", 3, "position feedback out of range")],
+    "LibTotal": [("qbad", "{t}_FlowBad AND NOT {t}_Sim", 2, "flow input bad (total uncertain)")],
 }
+# the VSD motor: the motor's alarm kinds (one kind = one text in the strip, see kinds()) plus its faults 5 and 6
+ALARMS["LibMotorVsd"] = (ALARMS["LibMotor"][:5]
+                         + [("mf5", "{t}_Fault AND ({t}_FaultCode = 5)", 3, "drive fault"),
+                            ("mf6", "{t}_Fault AND ({t}_FaultCode = 6)", 3, "speed deviation")]
+                         + ALARMS["LibMotor"][5:])
 # faceplate values the operator may change (written back to the selected device); everything else is shown only
 EDIT = {"LibMotor": ["FbTime", "FbLoss", "MaxStarts", "StartWin", "MaintHrs", "MaintStarts", "Sim"],
         "LibValve": ["TravTime", "Sim"],
         "LibAnalog": ["LimHH", "LimH", "LimL", "LimLL", "Hyst", "DlyHL", "DlyHHLL", "FiltT", "Supp", "Sim", "SimVal"],
-        "LibPid": ["OpSp", "OpOut", "Ti", "Td", "DevLim", "SpRate", "Sim"]}
+        "LibPid": ["OpSp", "OpOut", "Ti", "Td", "DevLim", "SpRate", "Sim"],
+        "LibMotorVsd": ["FbTime", "FbLoss", "MaxStarts", "StartWin", "MaintHrs", "MaintStarts", "Sim", "OpSpd", "SpdMin",
+                        "SpdMax", "RampUp", "RampDn", "RampStop", "SpdDevLim", "SpdDevTime", "AtSpdBand"],
+        "LibValvePos": ["OpPos", "DevLim", "DevTime", "OpenLim", "CloseLim", "PosRate", "SimLag", "Sim"],
+        "LibTotal": ["Run", "TimeBase", "Cutoff", "BadMode", "SubstVal", "Preset", "PulseQty", "Sim", "SimFlow"]}
 # kept over a stop / warm start of the program: the operator's mode and what an operator sets on a faceplate
 RETAINED = {t: ["OpMode"] + [n for n in e if n != "Sim"] for t, e in EDIT.items()}
 RETAINED["LibPid"] += ["Kp"]
 RETAINED["LibAnalog"] = [n for n in RETAINED["LibAnalog"] if n not in ("OpMode", "SimVal")]
+RETAINED["LibTotal"] = [n for n in RETAINED["LibTotal"] if n not in ("OpMode", "SimFlow")]
 # faceplate commands (M.FCMD, written by the page, applied to the selected device, then cleared)
 CMD = {1: "OpStart", 2: "OpStop", 3: "OpReset", 4: "OpAck", 5: "OpSvcDone", 6: "OpOpen", 7: "OpClose"}
 NSLOT = 6                                            # alarm strip rows
@@ -110,10 +124,12 @@ def load():
 
 def kinds():
     """global alarm kinds: [(kind, priority, text)], the page draws one text per kind"""
-    out = []
-    for typ in ("LibMotor", "LibValve", "LibAnalog", "LibPid"):
+    out, seen = [], set()
+    for typ in ("LibMotor", "LibValve", "LibAnalog", "LibPid", "LibMotorVsd", "LibValvePos", "LibTotal"):
         for kind, _, prio, text in ALARMS[typ]:
-            out.append((kind, prio, text))
+            if kind not in seen:                     # LibMotorVsd shares the motor's kinds: once each, numbers unchanged
+                seen.add(kind)
+                out.append((kind, prio, text))
     return out
 
 
@@ -170,7 +186,7 @@ def program(cfg):
     v("    FLOW_IN : BOOL { EHMI };\n    FLOW_OUT : BOOL { EHMI };")
     v("    (* --- shared faceplate: selected device, tab, command --- *)")
     v("    FSEL : INT { EHMI };  (* device shown (its place in devices.json), 0 = none *)")
-    v("    FSELT : INT { EHMI };  (* its type: 1 motor, 2 valve, 3 analog, 4 controller *)")
+    v("    FSELT : INT { EHMI };  (* its type: 1 motor, 2 valve, 3 analog, 4 controller, 5 VSD motor, 6 positioning valve, 7 totaliser *)")
     v("    FTAB : INT { EHMI };  (* faceplate tab *)")
     v("    FCMD : INT { EHMI };  (* command from the faceplate: 1 start, 2 stop, 3 reset, 4 ack, 5 service done, 6 open, 7 close, 10..13 mode *)")
     v("    ACK_ALL : BOOL { EHMI };  (* acknowledge every alarm *)")
@@ -380,10 +396,24 @@ xSwAold := xSwA;
                     c("IF AL%d THEN %s_AP := %d; END_IF;" % (n, t, prio))
         for n, *_ in mine:
             c("IF AU%d THEN %s_AU := TRUE; END_IF;" % (n, t))
-        if typ == "LibMotor":
+        if typ in ("LibMotor", "LibMotorVsd"):
             on, trav, flt, ilk = "%s_Running" % t, "%s_RunCmd" % t, "%s_Fault OR %s_Tripped" % (t, t), "%s_IlkAct" % t
-        elif typ == "LibValve":
+        elif typ in ("LibValve", "LibValvePos"):
             on, trav, flt, ilk = "%s_Opened" % t, "NOT %s_Closed" % t, "%s_Fault" % t, "%s_IlkAct" % t
+        elif typ == "LibTotal":                      # on while adding; "fault" while its input is bad; no Sim
+            c("""IF %s_Adding THEN
+    %s_V1 := 1;
+ELSE
+    %s_V1 := 0;
+END_IF;
+IF %s_FlowBad THEN
+    %s_V2 := 2;
+ELSIF %s_V1 = 1 THEN
+    %s_V2 := 1;
+ELSE
+    %s_V2 := 0;
+END_IF;""" % (t, t, t, t, t, t, t, t))
+            continue
         else:                                        # a measurement or a controller has no on / off state
             flt = "%s_Bad" % t if typ == "LibAnalog" else "%s_Forced" % t
             c("""%s_V1 := 0;
@@ -474,7 +504,8 @@ def main():
     names = [m.group(1).upper() for m in re.finditer(r"^\s+(\w+)\s*:", var, re.M)]
     dup = sorted({n for n in names if names.count(n) > 1})
     clash = sorted(set(names) & {"SEL", "LEN", "NEG", "RS", "DT", "T", "EN", "ENO", "IN", "OUT", "TIME", "DATE",
-                                 "LIBMOTOR", "LIBVALVE", "LIBANALOG", "LIBPID", PLANT_TYPE, PROGRAM})
+                                 "LIBMOTOR", "LIBVALVE", "LIBANALOG", "LIBPID", "LIBMOTORVSD", "LIBVALVEPOS",
+                                 "LIBTOTAL", PLANT_TYPE, PROGRAM})
     if dup or clash:
         sys.exit("MAIN: names clash (the tool compares names without case): %s" % ", ".join(dup + clash))
     d = os.path.join(HERE, "src", PROGRAM)
@@ -489,7 +520,8 @@ def main():
     spec = {
         "name": "DEVLIB",
         "base": cfg["controller"]["base"],
-        "pous": [{"name": p, "kind": "FunctionBlock"} for p in ("LibMotor", "LibValve", "LibAnalog", "LibPid", PLANT_TYPE)]
+        "pous": [{"name": p, "kind": "FunctionBlock"} for p in ("LibMotor", "LibValve", "LibAnalog", "LibPid",
+                                                                    "LibMotorVsd", "LibValvePos", "LibTotal", PLANT_TYPE)]
                 + [{"name": PROGRAM, "kind": "Program"}],
         "tasks": [{"name": "Cyclic100", "interval_ms": cfg["cycle_ms"], "instances": [{"name": INSTANCE, "program": PROGRAM}]}],
         "datalogger": sessions,

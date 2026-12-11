@@ -1,0 +1,373 @@
+{
+ "test": "Q5",
+ "what": "totaliser roll-over: RollOver set 3 units above the grand total, Flow 2: Rolls up by one, Total starts again below 3, TotalUnits its whole units; PulseQty 2, Flow 4 for 5 s: Pulses grows by TotalDay added / 2 (+-1.5); ParLim (Status bit 10): TimeBase 0, RollOver 0, BadMode 5, Cutoff -1",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Rolls up by one",
+   "ok": true,
+   "value": {
+    "TQ1_Total": 1e-06,
+    "TQ1_TotalUnits": 0,
+    "TQ1_Rolls": 1,
+    "t": 13783.9
+   }
+  },
+  {
+   "check": "Total started again below 3, TotalUnits = its whole units",
+   "ok": true,
+   "value": {
+    "TQ1_Total": 1e-06,
+    "TQ1_TotalUnits": 0,
+    "TQ1_Rolls": 1,
+    "t": 13783.9
+   }
+  },
+  {
+   "check": "Pulses grow by TotalDay added / PulseQty 2 (10.0), +-1.5",
+   "ok": true,
+   "value": [
+    10,
+    10.0
+   ]
+  },
+  {
+   "check": "in range: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "TimeBase 0.0: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "RollOver 0: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "BadMode 5: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "Cutoff -1.0: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "all back in range: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TQ1_BadMode",
+    "TQ1_Cutoff",
+    "TQ1_Flow",
+    "TQ1_FlowBad",
+    "TQ1_Preset",
+    "TQ1_PulseQty",
+    "TQ1_ResetIn",
+    "TQ1_RollOver",
+    "TQ1_Run",
+    "TQ1_Sim",
+    "TQ1_SimFlow",
+    "TQ1_SubstVal",
+    "TQ1_TimeBase"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 13781.3,
+   "set": {
+    "TQ1_Flow": 0.0,
+    "TQ1_FlowBad": false,
+    "TQ1_Run": true,
+    "TQ1_ResetIn": false,
+    "TQ1_Sim": false,
+    "TQ1_SimFlow": 0.0,
+    "TQ1_TimeBase": 1.0,
+    "TQ1_Cutoff": 0.0,
+    "TQ1_BadMode": 0,
+    "TQ1_SubstVal": 0.0,
+    "TQ1_Preset": 0.0,
+    "TQ1_RollOver": 1000000,
+    "TQ1_PulseQty": 10.0
+   }
+  },
+  {
+   "t": 13781.6,
+   "set": {
+    "TQ1_OpReset": true
+   }
+  },
+  {
+   "t": 13782.2,
+   "set": {
+    "TQ1_RollOver": 121
+   }
+  },
+  {
+   "t": 13782.5,
+   "set": {
+    "TQ1_Flow": 2.0
+   }
+  },
+  {
+   "t": 13783.9,
+   "set": {
+    "TQ1_Flow": 0.0
+   }
+  },
+  {
+   "t": 13784.0,
+   "set": {
+    "TQ1_RollOver": 1000000
+   }
+  },
+  {
+   "t": 13784.0,
+   "set": {
+    "TQ1_PulseQty": 2.0
+   }
+  },
+  {
+   "t": 13785.1,
+   "set": {
+    "TQ1_Flow": 4.0
+   }
+  },
+  {
+   "t": 13790.1,
+   "set": {
+    "TQ1_Flow": 0.0
+   }
+  },
+  {
+   "t": 13791.7,
+   "set": {
+    "TQ1_TimeBase": 0.0
+   }
+  },
+  {
+   "t": 13792.2,
+   "set": {
+    "TQ1_TimeBase": 1.0
+   }
+  },
+  {
+   "t": 13792.3,
+   "set": {
+    "TQ1_RollOver": 0
+   }
+  },
+  {
+   "t": 13792.8,
+   "set": {
+    "TQ1_RollOver": 1000000
+   }
+  },
+  {
+   "t": 13792.9,
+   "set": {
+    "TQ1_BadMode": 5
+   }
+  },
+  {
+   "t": 13793.5,
+   "set": {
+    "TQ1_BadMode": 0
+   }
+  },
+  {
+   "t": 13793.5,
+   "set": {
+    "TQ1_Cutoff": -1.0
+   }
+  },
+  {
+   "t": 13794.0,
+   "set": {
+    "TQ1_Cutoff": 0.0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TQ1_TotalUnits": 118,
+   "TQ1_Rolls": 0,
+   "t": 13782.1
+  },
+  {
+   "TQ1_Total": 118.400002,
+   "TQ1_TotalUnits": 118,
+   "TQ1_Rolls": 0,
+   "t": 13782.6
+  },
+  {
+   "TQ1_Total": 118.400002,
+   "TQ1_TotalUnits": 118,
+   "TQ1_Rolls": 0,
+   "t": 13782.6
+  },
+  {
+   "TQ1_Total": 118.599998,
+   "TQ1_TotalUnits": 118,
+   "TQ1_Rolls": 0,
+   "t": 13782.7
+  },
+  {
+   "TQ1_Total": 118.800003,
+   "TQ1_TotalUnits": 118,
+   "TQ1_Rolls": 0,
+   "t": 13782.8
+  },
+  {
+   "TQ1_Total": 119.0,
+   "TQ1_TotalUnits": 119,
+   "TQ1_Rolls": 0,
+   "t": 13782.9
+  },
+  {
+   "TQ1_Total": 119.200005,
+   "TQ1_TotalUnits": 119,
+   "TQ1_Rolls": 0,
+   "t": 13783.0
+  },
+  {
+   "TQ1_Total": 119.200005,
+   "TQ1_TotalUnits": 119,
+   "TQ1_Rolls": 0,
+   "t": 13783.0
+  },
+  {
+   "TQ1_Total": 119.400002,
+   "TQ1_TotalUnits": 119,
+   "TQ1_Rolls": 0,
+   "t": 13783.1
+  },
+  {
+   "TQ1_Total": 119.599998,
+   "TQ1_TotalUnits": 119,
+   "TQ1_Rolls": 0,
+   "t": 13783.2
+  },
+  {
+   "TQ1_Total": 119.800003,
+   "TQ1_TotalUnits": 119,
+   "TQ1_Rolls": 0,
+   "t": 13783.3
+  },
+  {
+   "TQ1_Total": 120.0,
+   "TQ1_TotalUnits": 120,
+   "TQ1_Rolls": 0,
+   "t": 13783.3
+  },
+  {
+   "TQ1_Total": 120.0,
+   "TQ1_TotalUnits": 120,
+   "TQ1_Rolls": 0,
+   "t": 13783.4
+  },
+  {
+   "TQ1_Total": 120.200005,
+   "TQ1_TotalUnits": 120,
+   "TQ1_Rolls": 0,
+   "t": 13783.5
+  },
+  {
+   "TQ1_Total": 120.400002,
+   "TQ1_TotalUnits": 120,
+   "TQ1_Rolls": 0,
+   "t": 13783.6
+  },
+  {
+   "TQ1_Total": 120.599998,
+   "TQ1_TotalUnits": 120,
+   "TQ1_Rolls": 0,
+   "t": 13783.7
+  },
+  {
+   "TQ1_Total": 120.599998,
+   "TQ1_TotalUnits": 120,
+   "TQ1_Rolls": 0,
+   "t": 13783.7
+  },
+  {
+   "TQ1_Total": 120.800003,
+   "TQ1_TotalUnits": 120,
+   "TQ1_Rolls": 0,
+   "t": 13783.8
+  },
+  {
+   "TQ1_Total": 1e-06,
+   "TQ1_TotalUnits": 0,
+   "TQ1_Rolls": 1,
+   "t": 13783.9
+  },
+  {
+   "TQ1_Pulses": 12,
+   "TQ1_TotalDay": 2.8,
+   "t": 13785.0
+  },
+  {
+   "TQ1_Pulses": 22,
+   "TQ1_TotalDay": 22.799999,
+   "t": 13791.1
+  },
+  {
+   "TQ1_ParLim": false,
+   "TQ1_Status": 256,
+   "t": 13791.7
+  },
+  {
+   "TQ1_ParLim": true,
+   "TQ1_Status": 1280,
+   "t": 13792.2
+  },
+  {
+   "TQ1_ParLim": true,
+   "TQ1_Status": 1280,
+   "t": 13792.8
+  },
+  {
+   "TQ1_ParLim": true,
+   "TQ1_Status": 1280,
+   "t": 13793.4
+  },
+  {
+   "TQ1_ParLim": true,
+   "TQ1_Status": 1280,
+   "t": 13794.0
+  },
+  {
+   "TQ1_ParLim": false,
+   "TQ1_Status": 256,
+   "t": 13794.6
+  }
+ ],
+ "restored": {
+  "TQ1_Flow": 0.0,
+  "TQ1_FlowBad": false,
+  "TQ1_Run": true,
+  "TQ1_ResetIn": false,
+  "TQ1_Sim": false,
+  "TQ1_SimFlow": 0.0,
+  "TQ1_TimeBase": 1.0,
+  "TQ1_Cutoff": 0.0,
+  "TQ1_BadMode": 0,
+  "TQ1_SubstVal": 0.0,
+  "TQ1_Preset": 0.0,
+  "TQ1_RollOver": 1000000,
+  "TQ1_PulseQty": 10.0
+ },
+ "when": "2026-12-11 03:27:16",
+ "build": "DEVLIB_233404"
+}

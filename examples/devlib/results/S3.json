@@ -1,0 +1,776 @@
+{
+ "test": "S3",
+ "what": "VSD limits (Sim, Man, RampUp / RampDn 0 = a step, no ParLim): OpSpd 90 with SpdMax 70 written back as 70, SpdRef 70 at once; OpSpd 10 -> SpdMin 30; Auto 55 -> Man runs on at 55 (OpSpd follows); SpdMax 25 below SpdMin 30: runs at 30, ParLim, Status bit 10; RampUp -1: ParLim",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "OpSpd 90: written back as SpdMax 70; ramps 0 are valid (no ParLim)",
+   "ok": true,
+   "value": {
+    "TS1_OpSpd": 70.0,
+    "TS1_ParLim": false,
+    "t": 13629.9
+   }
+  },
+  {
+   "check": "RampUp 0: SpdRef 70 at once (within 0.5 s of the run command; a 10 %/s ramp takes 7 s)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "OpSpd 10: written back as SpdMin 30, SpdRef 30 at once (RampDn 0, within 1 s)",
+   "ok": true,
+   "value": {
+    "TS1_RunCmd": true,
+    "TS1_Out": false,
+    "TS1_SpdRef": 30.0,
+    "TS1_SpdSp": 30.0,
+    "TS1_Spd": 70.0,
+    "TS1_AtSpeed": false,
+    "TS1_Running": false,
+    "TS1_Stopping": false,
+    "TS1_Fault": false,
+    "TS1_FaultCode": 0,
+    "TS1_Status": 40,
+    "TS1_OpSpd": 30.0,
+    "t": 13630.3
+   }
+  },
+  {
+   "check": "Auto: SpdRef = AutoSpd 55, OpSpd follows 55",
+   "ok": true,
+   "value": {
+    "TS1_RunCmd": true,
+    "TS1_Out": false,
+    "TS1_SpdRef": 55.0,
+    "TS1_SpdSp": 55.0,
+    "TS1_Spd": 30.0,
+    "TS1_AtSpeed": false,
+    "TS1_Running": false,
+    "TS1_Stopping": false,
+    "TS1_Fault": false,
+    "TS1_FaultCode": 0,
+    "TS1_Status": 32,
+    "TS1_OpSpd": 55.0,
+    "t": 13630.4
+   }
+  },
+  {
+   "check": "Auto -> Man: runs on at 55, OpSpd 55",
+   "ok": true,
+   "value": {
+    "TS1_RunCmd": true,
+    "TS1_Out": false,
+    "TS1_SpdRef": 55.0,
+    "TS1_SpdSp": 55.0,
+    "TS1_Spd": 55.0,
+    "TS1_AtSpeed": true,
+    "TS1_Running": true,
+    "TS1_Stopping": false,
+    "TS1_Fault": false,
+    "TS1_FaultCode": 0,
+    "TS1_Status": 41,
+    "TS1_OpSpd": 55.0,
+    "TS1_Mode": 1,
+    "t": 13632.0
+   }
+  },
+  {
+   "check": "SpdMax 25 below SpdMin 30: runs at SpdMin 30 (OpSpd too), ParLim, Status bit 10",
+   "ok": true,
+   "value": {
+    "TS1_SpdRef": 30.0,
+    "TS1_OpSpd": 30.0,
+    "TS1_ParLim": true,
+    "TS1_Status": 1065,
+    "TS1_RunCmd": true,
+    "t": 13632.6
+   }
+  },
+  {
+   "check": "SpdMax 70 again: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "RampUp -1: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TS1_AtSpdBand",
+    "TS1_AutoCmd",
+    "TS1_AutoSpd",
+    "TS1_DrvOk",
+    "TS1_DrvReady",
+    "TS1_FbLoss",
+    "TS1_FbTime",
+    "TS1_LocRem",
+    "TS1_LocStart",
+    "TS1_LocStop",
+    "TS1_MaxStarts",
+    "TS1_OpMode",
+    "TS1_OpSpd",
+    "TS1_OvlOk",
+    "TS1_Perm1",
+    "TS1_PrcIlk1",
+    "TS1_RampDn",
+    "TS1_RampStop",
+    "TS1_RampUp",
+    "TS1_ResetIn",
+    "TS1_RunFb",
+    "TS1_SafIlk1",
+    "TS1_Sim",
+    "TS1_SpdDevLim",
+    "TS1_SpdDevTime",
+    "TS1_SpdFb",
+    "TS1_SpdMax",
+    "TS1_SpdMin",
+    "TS1_StartWin"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 13628.5,
+   "set": {
+    "TS1_AutoCmd": false,
+    "TS1_RunFb": false,
+    "TS1_OvlOk": true,
+    "TS1_LocRem": true,
+    "TS1_LocStart": false,
+    "TS1_LocStop": true,
+    "TS1_ResetIn": false,
+    "TS1_SafIlk1": true,
+    "TS1_PrcIlk1": true,
+    "TS1_Perm1": true,
+    "TS1_Sim": false,
+    "TS1_OpMode": 0,
+    "TS1_FbTime": 5.0,
+    "TS1_FbLoss": 1.0,
+    "TS1_MaxStarts": 0,
+    "TS1_StartWin": 3600.0,
+    "TS1_AutoSpd": 100.0,
+    "TS1_SpdFb": 0.0,
+    "TS1_DrvOk": true,
+    "TS1_DrvReady": true,
+    "TS1_SpdMin": 20.0,
+    "TS1_SpdMax": 100.0,
+    "TS1_RampUp": 10.0,
+    "TS1_RampDn": 10.0,
+    "TS1_RampStop": false,
+    "TS1_SpdDevLim": 10.0,
+    "TS1_SpdDevTime": 10.0,
+    "TS1_AtSpdBand": 2.0,
+    "TS1_OpSpd": 50.0
+   }
+  },
+  {
+   "t": 13628.8,
+   "set": {
+    "TS1_OpReset": true
+   }
+  },
+  {
+   "t": 13629.4,
+   "set": {
+    "TS1_Sim": true,
+    "TS1_SpdMin": 30.0,
+    "TS1_SpdMax": 70.0,
+    "TS1_RampUp": 0.0,
+    "TS1_RampDn": 0.0,
+    "TS1_OpMode": 1
+   }
+  },
+  {
+   "t": 13629.4,
+   "set": {
+    "TS1_OpSpd": 90.0
+   }
+  },
+  {
+   "t": 13629.9,
+   "set": {
+    "TS1_OpStart": true
+   }
+  },
+  {
+   "t": 13630.2,
+   "set": {
+    "TS1_OpSpd": 10.0
+   }
+  },
+  {
+   "t": 13630.3,
+   "set": {
+    "TS1_AutoSpd": 55.0,
+    "TS1_AutoCmd": true
+   }
+  },
+  {
+   "t": 13630.3,
+   "set": {
+    "TS1_OpMode": 2
+   }
+  },
+  {
+   "t": 13630.4,
+   "set": {
+    "TS1_OpMode": 1
+   }
+  },
+  {
+   "t": 13632.0,
+   "set": {
+    "TS1_SpdMax": 25.0
+   }
+  },
+  {
+   "t": 13632.6,
+   "set": {
+    "TS1_SpdMax": 70.0
+   }
+  },
+  {
+   "t": 13633.1,
+   "set": {
+    "TS1_RampUp": -1.0
+   }
+  },
+  {
+   "t": 13633.7,
+   "set": {
+    "TS1_RampUp": 0.0
+   }
+  },
+  {
+   "t": 13633.7,
+   "set": {
+    "TS1_OpStop": true,
+    "TS1_AutoCmd": false
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TS1_OpSpd": 70.0,
+   "TS1_ParLim": false,
+   "t": 13629.9
+  },
+  {
+   "TS1_RunCmd": false,
+   "TS1_Out": false,
+   "TS1_SpdRef": 0.0,
+   "TS1_SpdSp": 70.0,
+   "TS1_Spd": 0.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "t": 13630.0
+  },
+  {
+   "TS1_RunCmd": false,
+   "TS1_Out": false,
+   "TS1_SpdRef": 0.0,
+   "TS1_SpdSp": 70.0,
+   "TS1_Spd": 0.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "t": 13630.0
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 70.0,
+   "TS1_SpdSp": 70.0,
+   "TS1_Spd": 0.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "t": 13630.1
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 70.0,
+   "TS1_SpdSp": 70.0,
+   "TS1_Spd": 0.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "t": 13630.1
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 70.0,
+   "TS1_SpdSp": 70.0,
+   "TS1_Spd": 70.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "TS1_OpSpd": 10.0,
+   "t": 13630.2
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 30.0,
+   "TS1_SpdSp": 30.0,
+   "TS1_Spd": 70.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "TS1_OpSpd": 30.0,
+   "t": 13630.3
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 30.0,
+   "TS1_SpdSp": 30.0,
+   "TS1_Spd": 70.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "TS1_OpSpd": 30.0,
+   "t": 13630.3
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 30.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 32,
+   "TS1_OpSpd": 55.0,
+   "t": 13630.4
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 32,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 2,
+   "t": 13630.5
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 32,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 2,
+   "t": 13630.5
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13630.6
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13630.7
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13630.8
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13630.8
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13630.9
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13631.0
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": false,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 40,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13631.0
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": true,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 41,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13631.1
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": true,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 41,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13631.2
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": true,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 41,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13631.3
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": true,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 41,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13631.3
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": true,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 41,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13631.4
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": true,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 41,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13631.5
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": true,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 41,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13631.6
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": true,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 41,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13631.6
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": true,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 41,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13631.7
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": true,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 41,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13631.8
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": true,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 41,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13631.9
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": false,
+   "TS1_SpdRef": 55.0,
+   "TS1_SpdSp": 55.0,
+   "TS1_Spd": 55.0,
+   "TS1_AtSpeed": true,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 41,
+   "TS1_OpSpd": 55.0,
+   "TS1_Mode": 1,
+   "t": 13632.0
+  },
+  {
+   "TS1_SpdRef": 30.0,
+   "TS1_OpSpd": 30.0,
+   "TS1_ParLim": true,
+   "TS1_Status": 1065,
+   "TS1_RunCmd": true,
+   "t": 13632.6
+  },
+  {
+   "TS1_ParLim": false,
+   "TS1_Status": 41,
+   "t": 13633.1
+  },
+  {
+   "TS1_ParLim": true,
+   "TS1_Status": 1065,
+   "t": 13633.7
+  },
+  {
+   "TS1_RunCmd": true,
+   "t": 13633.7
+  },
+  {
+   "TS1_RunCmd": false,
+   "t": 13633.8
+  }
+ ],
+ "restored": {
+  "TS1_AutoCmd": false,
+  "TS1_RunFb": false,
+  "TS1_OvlOk": true,
+  "TS1_LocRem": true,
+  "TS1_LocStart": false,
+  "TS1_LocStop": true,
+  "TS1_ResetIn": false,
+  "TS1_SafIlk1": true,
+  "TS1_PrcIlk1": true,
+  "TS1_Perm1": true,
+  "TS1_Sim": false,
+  "TS1_OpMode": 0,
+  "TS1_FbTime": 5.0,
+  "TS1_FbLoss": 1.0,
+  "TS1_MaxStarts": 6,
+  "TS1_StartWin": 3600.0,
+  "TS1_AutoSpd": 100.0,
+  "TS1_SpdFb": 0.0,
+  "TS1_DrvOk": true,
+  "TS1_DrvReady": true,
+  "TS1_SpdMin": 20.0,
+  "TS1_SpdMax": 100.0,
+  "TS1_RampUp": 10.0,
+  "TS1_RampDn": 10.0,
+  "TS1_RampStop": false,
+  "TS1_SpdDevLim": 10.0,
+  "TS1_SpdDevTime": 10.0,
+  "TS1_AtSpdBand": 2.0,
+  "TS1_OpSpd": 50.0
+ },
+ "when": "2026-12-11 03:24:35",
+ "build": "DEVLIB_233404"
+}

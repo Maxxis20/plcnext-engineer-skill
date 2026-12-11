@@ -1,0 +1,262 @@
+{
+ "test": "Q3",
+ "what": "totaliser bad input: FlowBad holds (nothing added, Unack, Status bits 1, 2, 6, not 8); OpAck clears bit 6 only; BadMode 1 counts SubstVal 4 (Subst, bit 2 off); Sim counts SimFlow 3 with FlowBad still 1 (bit 5, bits 1 and 2 off); a new bad input while Run is 0 is unacknowledged too",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "bad, BadMode 0: nothing added, FlowAct 0",
+   "ok": true,
+   "value": [
+    0.0,
+    0.0,
+    {
+     "TQ1_Status": 70,
+     "TQ1_Unack": true,
+     "TQ1_Subst": false,
+     "TQ1_FlowAct": 0.0,
+     "t": 13758.5
+    }
+   ]
+  },
+  {
+   "check": "Unack, not Subst; Status bits 1, 2, 6 set, 8 clear",
+   "ok": true,
+   "value": {
+    "TQ1_Status": 70,
+    "TQ1_Unack": true,
+    "TQ1_Subst": false,
+    "TQ1_FlowAct": 0.0,
+    "t": 13758.5
+   }
+  },
+  {
+   "check": "OpAck: Unack and bit 6 gone, bits 1 and 2 stay",
+   "ok": true,
+   "value": {
+    "TQ1_Status": 6,
+    "TQ1_Unack": false,
+    "t": 13759.1
+   }
+  },
+  {
+   "check": "BadMode 1: SubstVal 4 x dt within 5 %, Subst, FlowAct 4, bit 1 set, bit 2 clear",
+   "ok": true,
+   "value": [
+    16.4,
+    4.1,
+    {
+     "TQ1_Status": 3,
+     "TQ1_Subst": true,
+     "TQ1_FlowAct": 4.0,
+     "t": 13763.5
+    }
+   ]
+  },
+  {
+   "check": "Sim with FlowBad still 1: SimFlow 3 x dt within 5 %, FlowAct 3, Status bit 5, bits 1 and 2 clear",
+   "ok": true,
+   "value": [
+    12.300001,
+    4.1,
+    {
+     "TQ1_Status": 33,
+     "TQ1_FlowAct": 3.0,
+     "TQ1_Unack": false,
+     "t": 13767.9
+    }
+   ]
+  },
+  {
+   "check": "Run 0, FlowBad 1 again: unacknowledged (bit 6), bit 1",
+   "ok": true,
+   "value": {
+    "TQ1_Unack": true,
+    "TQ1_Status": 70,
+    "t": 13769.1
+   }
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TQ1_BadMode",
+    "TQ1_Cutoff",
+    "TQ1_Flow",
+    "TQ1_FlowBad",
+    "TQ1_Preset",
+    "TQ1_PulseQty",
+    "TQ1_ResetIn",
+    "TQ1_RollOver",
+    "TQ1_Run",
+    "TQ1_Sim",
+    "TQ1_SimFlow",
+    "TQ1_SubstVal",
+    "TQ1_TimeBase"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 13753.7,
+   "set": {
+    "TQ1_Flow": 0.0,
+    "TQ1_FlowBad": false,
+    "TQ1_Run": true,
+    "TQ1_ResetIn": false,
+    "TQ1_Sim": false,
+    "TQ1_SimFlow": 0.0,
+    "TQ1_TimeBase": 1.0,
+    "TQ1_Cutoff": 0.0,
+    "TQ1_BadMode": 0,
+    "TQ1_SubstVal": 0.0,
+    "TQ1_Preset": 0.0,
+    "TQ1_RollOver": 1000000,
+    "TQ1_PulseQty": 10.0
+   }
+  },
+  {
+   "t": 13754.0,
+   "set": {
+    "TQ1_OpReset": true
+   }
+  },
+  {
+   "t": 13754.6,
+   "set": {
+    "TQ1_Flow": 2.0
+   }
+  },
+  {
+   "t": 13755.1,
+   "set": {
+    "TQ1_FlowBad": true
+   }
+  },
+  {
+   "t": 13758.5,
+   "set": {
+    "TQ1_OpAck": true
+   }
+  },
+  {
+   "t": 13759.1,
+   "set": {
+    "TQ1_BadMode": 1,
+    "TQ1_SubstVal": 4.0
+   }
+  },
+  {
+   "t": 13763.5,
+   "set": {
+    "TQ1_BadMode": 0,
+    "TQ1_Sim": true,
+    "TQ1_SimFlow": 3.0
+   }
+  },
+  {
+   "t": 13767.9,
+   "set": {
+    "TQ1_Sim": false,
+    "TQ1_FlowBad": false,
+    "TQ1_Run": false
+   }
+  },
+  {
+   "t": 13768.2,
+   "set": {
+    "TQ1_OpAck": true
+   }
+  },
+  {
+   "t": 13768.6,
+   "set": {
+    "TQ1_FlowBad": true
+   }
+  },
+  {
+   "t": 13769.2,
+   "set": {
+    "TQ1_FlowBad": false
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TQ1_Total": 60.799999,
+   "TQ1_TotalDay": 1.0,
+   "t": 13755.5
+  },
+  {
+   "TQ1_Total": 60.799999,
+   "TQ1_TotalDay": 1.0,
+   "t": 13758.5
+  },
+  {
+   "TQ1_Status": 70,
+   "TQ1_Unack": true,
+   "TQ1_Subst": false,
+   "TQ1_FlowAct": 0.0,
+   "t": 13758.5
+  },
+  {
+   "TQ1_Status": 6,
+   "TQ1_Unack": false,
+   "t": 13759.1
+  },
+  {
+   "TQ1_Total": 62.0,
+   "TQ1_TotalDay": 2.2,
+   "t": 13759.4
+  },
+  {
+   "TQ1_Total": 78.400002,
+   "TQ1_TotalDay": 18.6,
+   "t": 13763.5
+  },
+  {
+   "TQ1_Status": 3,
+   "TQ1_Subst": true,
+   "TQ1_FlowAct": 4.0,
+   "t": 13763.5
+  },
+  {
+   "TQ1_Total": 79.300003,
+   "TQ1_TotalDay": 19.5,
+   "t": 13763.8
+  },
+  {
+   "TQ1_Total": 91.599998,
+   "TQ1_TotalDay": 31.800001,
+   "t": 13767.9
+  },
+  {
+   "TQ1_Status": 33,
+   "TQ1_FlowAct": 3.0,
+   "TQ1_Unack": false,
+   "t": 13767.9
+  },
+  {
+   "TQ1_Unack": true,
+   "TQ1_Status": 70,
+   "t": 13769.1
+  }
+ ],
+ "restored": {
+  "TQ1_Flow": 0.0,
+  "TQ1_FlowBad": false,
+  "TQ1_Run": true,
+  "TQ1_ResetIn": false,
+  "TQ1_Sim": false,
+  "TQ1_SimFlow": 0.0,
+  "TQ1_TimeBase": 1.0,
+  "TQ1_Cutoff": 0.0,
+  "TQ1_BadMode": 0,
+  "TQ1_SubstVal": 0.0,
+  "TQ1_Preset": 0.0,
+  "TQ1_RollOver": 1000000,
+  "TQ1_PulseQty": 10.0
+ },
+ "when": "2026-12-11 03:26:50",
+ "build": "DEVLIB_233404"
+}

@@ -23,7 +23,7 @@ VAR
     FLOW_OUT : BOOL { EHMI };
     (* --- shared faceplate: selected device, tab, command --- *)
     FSEL : INT { EHMI };  (* device shown (its place in devices.json), 0 = none *)
-    FSELT : INT { EHMI };  (* its type: 1 motor, 2 valve, 3 analog, 4 controller *)
+    FSELT : INT { EHMI };  (* its type: 1 motor, 2 valve, 3 analog, 4 controller, 5 VSD motor, 6 positioning valve, 7 totaliser *)
     FTAB : INT { EHMI };  (* faceplate tab *)
     FCMD : INT { EHMI };  (* command from the faceplate: 1 start, 2 stop, 3 reset, 4 ack, 5 service done, 6 open, 7 close, 10..13 mode *)
     ACK_ALL : BOOL { EHMI };  (* acknowledge every alarm *)
@@ -143,6 +143,50 @@ VAR
     AU37 : BOOL { EHMI };
     AL38 : BOOL { EHMI };
     AU38 : BOOL { EHMI };
+    AL39 : BOOL { EHMI };
+    AU39 : BOOL { EHMI };
+    AL40 : BOOL { EHMI };
+    AU40 : BOOL { EHMI };
+    AL41 : BOOL { EHMI };
+    AU41 : BOOL { EHMI };
+    AL42 : BOOL { EHMI };
+    AU42 : BOOL { EHMI };
+    AL43 : BOOL { EHMI };
+    AU43 : BOOL { EHMI };
+    AL44 : BOOL { EHMI };
+    AU44 : BOOL { EHMI };
+    AL45 : BOOL { EHMI };
+    AU45 : BOOL { EHMI };
+    AL46 : BOOL { EHMI };
+    AU46 : BOOL { EHMI };
+    AL47 : BOOL { EHMI };
+    AU47 : BOOL { EHMI };
+    AL48 : BOOL { EHMI };
+    AU48 : BOOL { EHMI };
+    AL49 : BOOL { EHMI };
+    AU49 : BOOL { EHMI };
+    AL50 : BOOL { EHMI };
+    AU50 : BOOL { EHMI };
+    AL51 : BOOL { EHMI };
+    AU51 : BOOL { EHMI };
+    AL52 : BOOL { EHMI };
+    AU52 : BOOL { EHMI };
+    AL53 : BOOL { EHMI };
+    AU53 : BOOL { EHMI };
+    AL54 : BOOL { EHMI };
+    AU54 : BOOL { EHMI };
+    AL55 : BOOL { EHMI };
+    AU55 : BOOL { EHMI };
+    AL56 : BOOL { EHMI };
+    AU56 : BOOL { EHMI };
+    AL57 : BOOL { EHMI };
+    AU57 : BOOL { EHMI };
+    AL58 : BOOL { EHMI };
+    AU58 : BOOL { EHMI };
+    AL59 : BOOL { EHMI };
+    AU59 : BOOL { EHMI };
+    AL60 : BOOL { EHMI };
+    AU60 : BOOL { EHMI };
     (* --- LT01 LibAnalog: Tank T01 level --- *)
     fbLT01 : LibAnalog;
     LT01_Raw : REAL := 0.0 { EHMI };  (* = T01.LtMa *)
@@ -215,6 +259,62 @@ VAR
     TA1_V1 : INT { EHMI };  (* style 1: 0 off / closed, 1 on / open, 2 starting / travelling *)
     TA1_V2 : INT { EHMI };  (* style 2: 0 off, 1 on, 2 fault, 3 interlocked, 4 simulated, 5 starting / travelling *)
     TA1pv : REAL { OutputPort };  (* trend; the chart prints this name as its legend: kept short *)
+    (* --- FQ01 LibTotal: Tank T01 outflow total --- *)
+    fbFQ01 : LibTotal;
+    FQ01_Flow : REAL := 0.0 { EHMI };  (* = T01.Qout *)
+    FQ01_FlowBad : BOOL := FALSE { EHMI };
+    FQ01_ResetIn : BOOL := FALSE { EHMI };
+    FQ01_Sim : BOOL := FALSE { EHMI };
+    FQ01_SimFlow : REAL := 0.0 { EHMI };
+    FQ01_RollOver : DINT := 1000000 { EHMI };
+    FQ01_OpReset : BOOL := FALSE { EHMI };
+    FQ01_OpAck : BOOL := FALSE { EHMI };
+    FQ01_Total : REAL := 0.0 { EHMI };
+    FQ01_TotalUnits : DINT := 0 { EHMI };
+    FQ01_TotalDay : REAL := 0.0 { EHMI };
+    FQ01_TotalPrev : REAL := 0.0 { EHMI };
+    FQ01_Rolls : DINT := 0 { EHMI };
+    FQ01_FlowAct : REAL := 0.0 { EHMI };
+    FQ01_Pulse : BOOL := FALSE { EHMI };
+    FQ01_Pulses : DINT := 0 { EHMI };
+    FQ01_Done : BOOL := FALSE { EHMI };
+    FQ01_Adding : BOOL := FALSE { EHMI };
+    FQ01_Subst : BOOL := FALSE { EHMI };
+    FQ01_ParLim : BOOL := FALSE { EHMI };
+    FQ01_Unack : BOOL := FALSE { EHMI };
+    FQ01_Status : INT := 0 { EHMI };
+    FQ01_AP : INT { EHMI };  (* highest active alarm priority *)
+    FQ01_AU : BOOL { EHMI };  (* an alarm not acknowledged *)
+    FQ01_V1 : INT { EHMI };  (* style 1: 0 off / closed, 1 on / open, 2 starting / travelling *)
+    FQ01_V2 : INT { EHMI };  (* style 2: 0 off, 1 on, 2 fault, 3 interlocked, 4 simulated, 5 starting / travelling *)
+    (* --- TQ1 LibTotal: Test totaliser (inputs free for the tests) --- *)
+    fbTQ1 : LibTotal;
+    TQ1_Flow : REAL := 0.0 { EHMI };
+    TQ1_FlowBad : BOOL := FALSE { EHMI };
+    TQ1_ResetIn : BOOL := FALSE { EHMI };
+    TQ1_Sim : BOOL := FALSE { EHMI };
+    TQ1_SimFlow : REAL := 0.0 { EHMI };
+    TQ1_RollOver : DINT := 1000000 { EHMI };
+    TQ1_OpReset : BOOL := FALSE { EHMI };
+    TQ1_OpAck : BOOL := FALSE { EHMI };
+    TQ1_Total : REAL := 0.0 { EHMI };
+    TQ1_TotalUnits : DINT := 0 { EHMI };
+    TQ1_TotalDay : REAL := 0.0 { EHMI };
+    TQ1_TotalPrev : REAL := 0.0 { EHMI };
+    TQ1_Rolls : DINT := 0 { EHMI };
+    TQ1_FlowAct : REAL := 0.0 { EHMI };
+    TQ1_Pulse : BOOL := FALSE { EHMI };
+    TQ1_Pulses : DINT := 0 { EHMI };
+    TQ1_Done : BOOL := FALSE { EHMI };
+    TQ1_Adding : BOOL := FALSE { EHMI };
+    TQ1_Subst : BOOL := FALSE { EHMI };
+    TQ1_ParLim : BOOL := FALSE { EHMI };
+    TQ1_Unack : BOOL := FALSE { EHMI };
+    TQ1_Status : INT := 0 { EHMI };
+    TQ1_AP : INT { EHMI };  (* highest active alarm priority *)
+    TQ1_AU : BOOL { EHMI };  (* an alarm not acknowledged *)
+    TQ1_V1 : INT { EHMI };  (* style 1: 0 off / closed, 1 on / open, 2 starting / travelling *)
+    TQ1_V2 : INT { EHMI };  (* style 2: 0 off, 1 on, 2 fault, 3 interlocked, 4 simulated, 5 starting / travelling *)
     (* --- XV01 LibValve: Tank outlet valve, fail closed --- *)
     fbXV01 : LibValve;
     XV01_AutoCmd : BOOL := FALSE { EHMI };  (* = RUN *)
@@ -281,6 +381,72 @@ VAR
     TV1_AU : BOOL { EHMI };  (* an alarm not acknowledged *)
     TV1_V1 : INT { EHMI };  (* style 1: 0 off / closed, 1 on / open, 2 starting / travelling *)
     TV1_V2 : INT { EHMI };  (* style 2: 0 off, 1 on, 2 fault, 3 interlocked, 4 simulated, 5 starting / travelling *)
+    (* --- FCV01 LibValvePos: Tank outlet control valve, fail closed --- *)
+    fbFCV01 : LibValvePos;
+    FCV01_AutoPos : REAL := 0.0 { EHMI };  (* = LIC01.Out *)
+    FCV01_PosFb : REAL := 0.0 { EHMI };  (* = T01.FcvPos *)
+    FCV01_Ilk1 : BOOL := TRUE { EHMI };
+    FCV01_Ilk2 : BOOL := TRUE { EHMI };
+    FCV01_Ilk3 : BOOL := TRUE { EHMI };
+    FCV01_Ilk4 : BOOL := TRUE { EHMI };
+    FCV01_ResetIn : BOOL := FALSE { EHMI };
+    FCV01_Sim : BOOL := FALSE { EHMI };
+    FCV01_FailPos : REAL := 0.0 { EHMI };
+    FCV01_OpReset : BOOL := FALSE { EHMI };
+    FCV01_OpAck : BOOL := FALSE { EHMI };
+    FCV01_PosRef : REAL := 0.0 { EHMI };
+    FCV01_Out : REAL := 0.0 { EHMI };
+    FCV01_Pos : REAL := 0.0 { EHMI };
+    FCV01_PosDev : REAL := 0.0 { EHMI };
+    FCV01_Opened : BOOL := FALSE { EHMI };
+    FCV01_Closed : BOOL := FALSE { EHMI };
+    FCV01_Travel : BOOL := FALSE { EHMI };
+    FCV01_Fault : BOOL := FALSE { EHMI };
+    FCV01_FaultCode : INT := 0 { EHMI };
+    FCV01_Track : BOOL := FALSE { EHMI };
+    FCV01_FirstOut : INT := 0 { EHMI };
+    FCV01_Mode : INT := 0 { EHMI };
+    FCV01_IlkAct : BOOL := FALSE { EHMI };
+    FCV01_ParLim : BOOL := FALSE { EHMI };
+    FCV01_Unack : BOOL := FALSE { EHMI };
+    FCV01_Status : INT := 0 { EHMI };
+    FCV01_AP : INT { EHMI };  (* highest active alarm priority *)
+    FCV01_AU : BOOL { EHMI };  (* an alarm not acknowledged *)
+    FCV01_V1 : INT { EHMI };  (* style 1: 0 off / closed, 1 on / open, 2 starting / travelling *)
+    FCV01_V2 : INT { EHMI };  (* style 2: 0 off, 1 on, 2 fault, 3 interlocked, 4 simulated, 5 starting / travelling *)
+    (* --- TZ1 LibValvePos: Test positioning valve (inputs free for the tests) --- *)
+    fbTZ1 : LibValvePos;
+    TZ1_AutoPos : REAL := 0.0 { EHMI };
+    TZ1_PosFb : REAL := 0.0 { EHMI };
+    TZ1_Ilk1 : BOOL := TRUE { EHMI };
+    TZ1_Ilk2 : BOOL := TRUE { EHMI };
+    TZ1_Ilk3 : BOOL := TRUE { EHMI };
+    TZ1_Ilk4 : BOOL := TRUE { EHMI };
+    TZ1_ResetIn : BOOL := FALSE { EHMI };
+    TZ1_Sim : BOOL := FALSE { EHMI };
+    TZ1_FailPos : REAL := 0.0 { EHMI };
+    TZ1_OpReset : BOOL := FALSE { EHMI };
+    TZ1_OpAck : BOOL := FALSE { EHMI };
+    TZ1_PosRef : REAL := 0.0 { EHMI };
+    TZ1_Out : REAL := 0.0 { EHMI };
+    TZ1_Pos : REAL := 0.0 { EHMI };
+    TZ1_PosDev : REAL := 0.0 { EHMI };
+    TZ1_Opened : BOOL := FALSE { EHMI };
+    TZ1_Closed : BOOL := FALSE { EHMI };
+    TZ1_Travel : BOOL := FALSE { EHMI };
+    TZ1_Fault : BOOL := FALSE { EHMI };
+    TZ1_FaultCode : INT := 0 { EHMI };
+    TZ1_Track : BOOL := FALSE { EHMI };
+    TZ1_FirstOut : INT := 0 { EHMI };
+    TZ1_Mode : INT := 0 { EHMI };
+    TZ1_IlkAct : BOOL := FALSE { EHMI };
+    TZ1_ParLim : BOOL := FALSE { EHMI };
+    TZ1_Unack : BOOL := FALSE { EHMI };
+    TZ1_Status : INT := 0 { EHMI };
+    TZ1_AP : INT { EHMI };  (* highest active alarm priority *)
+    TZ1_AU : BOOL { EHMI };  (* an alarm not acknowledged *)
+    TZ1_V1 : INT { EHMI };  (* style 1: 0 off / closed, 1 on / open, 2 starting / travelling *)
+    TZ1_V2 : INT { EHMI };  (* style 2: 0 off, 1 on, 2 fault, 3 interlocked, 4 simulated, 5 starting / travelling *)
     (* --- P01 LibMotor: Feed pump --- *)
     fbP01 : LibMotor;
     P01_AutoCmd : BOOL := FALSE { EHMI };  (* = RUN *)
@@ -446,6 +612,134 @@ VAR
     TM1_AU : BOOL { EHMI };  (* an alarm not acknowledged *)
     TM1_V1 : INT { EHMI };  (* style 1: 0 off / closed, 1 on / open, 2 starting / travelling *)
     TM1_V2 : INT { EHMI };  (* style 2: 0 off, 1 on, 2 fault, 3 interlocked, 4 simulated, 5 starting / travelling *)
+    (* --- P03 LibMotorVsd: Spare feed pump on a drive (Off) --- *)
+    fbP03 : LibMotorVsd;
+    P03_AutoCmd : BOOL := FALSE { EHMI };
+    P03_RunFb : BOOL := FALSE { EHMI };
+    P03_OvlOk : BOOL := TRUE { EHMI };
+    P03_LocRem : BOOL := TRUE { EHMI };
+    P03_LocStart : BOOL := FALSE { EHMI };
+    P03_LocStop : BOOL := TRUE { EHMI };
+    P03_ResetIn : BOOL := FALSE { EHMI };
+    P03_SafIlk1 : BOOL := TRUE { EHMI };
+    P03_SafIlk2 : BOOL := TRUE { EHMI };
+    P03_SafIlk3 : BOOL := TRUE { EHMI };
+    P03_SafIlk4 : BOOL := TRUE { EHMI };
+    P03_PrcIlk1 : BOOL := TRUE { EHMI };
+    P03_PrcIlk2 : BOOL := TRUE { EHMI };
+    P03_PrcIlk3 : BOOL := TRUE { EHMI };
+    P03_PrcIlk4 : BOOL := TRUE { EHMI };
+    P03_Perm1 : BOOL := TRUE { EHMI };
+    P03_Perm2 : BOOL := TRUE { EHMI };
+    P03_Perm3 : BOOL := TRUE { EHMI };
+    P03_Perm4 : BOOL := TRUE { EHMI };
+    P03_Sim : BOOL := FALSE { EHMI };
+    P03_AutoSpd : REAL := 100.0 { EHMI };
+    P03_SpdFb : REAL := 0.0 { EHMI };
+    P03_DrvOk : BOOL := TRUE { EHMI };
+    P03_DrvReady : BOOL := TRUE { EHMI };
+    P03_SetHrs : REAL := 0.0 { EHMI };
+    P03_SetHrsSvc : REAL := 0.0 { EHMI };
+    P03_SetStarts : DINT := 0 { EHMI };
+    P03_SetStartSvc : DINT := 0 { EHMI };
+    P03_OpStart : BOOL := FALSE { EHMI };
+    P03_OpStop : BOOL := FALSE { EHMI };
+    P03_OpSvcDone : BOOL := FALSE { EHMI };
+    P03_OpReset : BOOL := FALSE { EHMI };
+    P03_OpAck : BOOL := FALSE { EHMI };
+    P03_CntSet : BOOL := FALSE { EHMI };
+    P03_Out : BOOL := FALSE { EHMI };
+    P03_Running : BOOL := FALSE { EHMI };
+    P03_RunCmd : BOOL := FALSE { EHMI };
+    P03_SpdSp : REAL := 0.0 { EHMI };
+    P03_SpdRef : REAL := 0.0 { EHMI };
+    P03_Spd : REAL := 0.0 { EHMI };
+    P03_AtSpeed : BOOL := FALSE { EHMI };
+    P03_Stopping : BOOL := FALSE { EHMI };
+    P03_Fault : BOOL := FALSE { EHMI };
+    P03_FaultCode : INT := 0 { EHMI };
+    P03_Tripped : BOOL := FALSE { EHMI };
+    P03_FirstOut : INT := 0 { EHMI };
+    P03_StartInh : BOOL := FALSE { EHMI };
+    P03_StartWait : REAL := 0.0 { EHMI };
+    P03_ParLim : BOOL := FALSE { EHMI };
+    P03_Mode : INT := 0 { EHMI };
+    P03_IlkAct : BOOL := FALSE { EHMI };
+    P03_RunHrs : REAL := 0.0 { EHMI };
+    P03_RunHrsSvc : REAL := 0.0 { EHMI };
+    P03_Starts : DINT := 0 { EHMI };
+    P03_StartsSvc : DINT := 0 { EHMI };
+    P03_MaintDue : BOOL := FALSE { EHMI };
+    P03_Unack : BOOL := FALSE { EHMI };
+    P03_Status : INT := 0 { EHMI };
+    P03_AP : INT { EHMI };  (* highest active alarm priority *)
+    P03_AU : BOOL { EHMI };  (* an alarm not acknowledged *)
+    P03_V1 : INT { EHMI };  (* style 1: 0 off / closed, 1 on / open, 2 starting / travelling *)
+    P03_V2 : INT { EHMI };  (* style 2: 0 off, 1 on, 2 fault, 3 interlocked, 4 simulated, 5 starting / travelling *)
+    (* --- TS1 LibMotorVsd: Test VSD motor (inputs free for the tests) --- *)
+    fbTS1 : LibMotorVsd;
+    TS1_AutoCmd : BOOL := FALSE { EHMI };
+    TS1_RunFb : BOOL := FALSE { EHMI };
+    TS1_OvlOk : BOOL := TRUE { EHMI };
+    TS1_LocRem : BOOL := TRUE { EHMI };
+    TS1_LocStart : BOOL := FALSE { EHMI };
+    TS1_LocStop : BOOL := TRUE { EHMI };
+    TS1_ResetIn : BOOL := FALSE { EHMI };
+    TS1_SafIlk1 : BOOL := TRUE { EHMI };
+    TS1_SafIlk2 : BOOL := TRUE { EHMI };
+    TS1_SafIlk3 : BOOL := TRUE { EHMI };
+    TS1_SafIlk4 : BOOL := TRUE { EHMI };
+    TS1_PrcIlk1 : BOOL := TRUE { EHMI };
+    TS1_PrcIlk2 : BOOL := TRUE { EHMI };
+    TS1_PrcIlk3 : BOOL := TRUE { EHMI };
+    TS1_PrcIlk4 : BOOL := TRUE { EHMI };
+    TS1_Perm1 : BOOL := TRUE { EHMI };
+    TS1_Perm2 : BOOL := TRUE { EHMI };
+    TS1_Perm3 : BOOL := TRUE { EHMI };
+    TS1_Perm4 : BOOL := TRUE { EHMI };
+    TS1_Sim : BOOL := FALSE { EHMI };
+    TS1_AutoSpd : REAL := 100.0 { EHMI };
+    TS1_SpdFb : REAL := 0.0 { EHMI };
+    TS1_DrvOk : BOOL := TRUE { EHMI };
+    TS1_DrvReady : BOOL := TRUE { EHMI };
+    TS1_SetHrs : REAL := 0.0 { EHMI };
+    TS1_SetHrsSvc : REAL := 0.0 { EHMI };
+    TS1_SetStarts : DINT := 0 { EHMI };
+    TS1_SetStartSvc : DINT := 0 { EHMI };
+    TS1_OpStart : BOOL := FALSE { EHMI };
+    TS1_OpStop : BOOL := FALSE { EHMI };
+    TS1_OpSvcDone : BOOL := FALSE { EHMI };
+    TS1_OpReset : BOOL := FALSE { EHMI };
+    TS1_OpAck : BOOL := FALSE { EHMI };
+    TS1_CntSet : BOOL := FALSE { EHMI };
+    TS1_Out : BOOL := FALSE { EHMI };
+    TS1_Running : BOOL := FALSE { EHMI };
+    TS1_RunCmd : BOOL := FALSE { EHMI };
+    TS1_SpdSp : REAL := 0.0 { EHMI };
+    TS1_SpdRef : REAL := 0.0 { EHMI };
+    TS1_Spd : REAL := 0.0 { EHMI };
+    TS1_AtSpeed : BOOL := FALSE { EHMI };
+    TS1_Stopping : BOOL := FALSE { EHMI };
+    TS1_Fault : BOOL := FALSE { EHMI };
+    TS1_FaultCode : INT := 0 { EHMI };
+    TS1_Tripped : BOOL := FALSE { EHMI };
+    TS1_FirstOut : INT := 0 { EHMI };
+    TS1_StartInh : BOOL := FALSE { EHMI };
+    TS1_StartWait : REAL := 0.0 { EHMI };
+    TS1_ParLim : BOOL := FALSE { EHMI };
+    TS1_Mode : INT := 0 { EHMI };
+    TS1_IlkAct : BOOL := FALSE { EHMI };
+    TS1_RunHrs : REAL := 0.0 { EHMI };
+    TS1_RunHrsSvc : REAL := 0.0 { EHMI };
+    TS1_Starts : DINT := 0 { EHMI };
+    TS1_StartsSvc : DINT := 0 { EHMI };
+    TS1_MaintDue : BOOL := FALSE { EHMI };
+    TS1_Unack : BOOL := FALSE { EHMI };
+    TS1_Status : INT := 0 { EHMI };
+    TS1_AP : INT { EHMI };  (* highest active alarm priority *)
+    TS1_AU : BOOL { EHMI };  (* an alarm not acknowledged *)
+    TS1_V1 : INT { EHMI };  (* style 1: 0 off / closed, 1 on / open, 2 starting / travelling *)
+    TS1_V2 : INT { EHMI };  (* style 2: 0 off, 1 on, 2 fault, 3 interlocked, 4 simulated, 5 starting / travelling *)
     (* --- LIC01 LibPid: Tank T01 level control on FCV01 --- *)
     fbLIC01 : LibPid;
     LIC01_Pv : REAL := 0.0 { EHMI };  (* = LT01.Pv *)
@@ -528,7 +822,7 @@ VAR
     fbT01 : FB_TANK;
     T01_PumpQ : BOOL := FALSE { EHMI };  (* = P01.Out *)
     T01_XvQ : BOOL := FALSE { EHMI };  (* = XV01.Out *)
-    T01_FcvCmd : REAL := 0.0 { EHMI };  (* = LIC01.Out *)
+    T01_FcvCmd : REAL := 0.0 { EHMI };  (* = FCV01.Out *)
     T01_Supply : BOOL := TRUE { EHMI };  (* = SupplyOk *)
     T01_HkFbBlk : BOOL := FALSE { EHMI };
     T01_HkFbStk : BOOL := FALSE { EHMI };
@@ -756,6 +1050,189 @@ VAR
     QP_AU : BOOL { EHMI };
     QP_V1 : INT { EHMI };
     QP_V2 : INT { EHMI };
+    QQ_Flow : REAL { EHMI };
+    QQ_FlowBad : BOOL { EHMI };
+    QQ_Run : BOOL { EHMI };
+    QOQ_Run : BOOL;
+    QQ_ResetIn : BOOL { EHMI };
+    QQ_Sim : BOOL { EHMI };
+    QOQ_Sim : BOOL;
+    QQ_SimFlow : REAL { EHMI };
+    QOQ_SimFlow : REAL;
+    QQ_TimeBase : REAL { EHMI };
+    QOQ_TimeBase : REAL;
+    QQ_Cutoff : REAL { EHMI };
+    QOQ_Cutoff : REAL;
+    QQ_BadMode : INT { EHMI };
+    QOQ_BadMode : INT;
+    QQ_SubstVal : REAL { EHMI };
+    QOQ_SubstVal : REAL;
+    QQ_Preset : REAL { EHMI };
+    QOQ_Preset : REAL;
+    QQ_RollOver : DINT { EHMI };
+    QQ_PulseQty : REAL { EHMI };
+    QOQ_PulseQty : REAL;
+    QQ_OpReset : BOOL { EHMI };
+    QQ_OpAck : BOOL { EHMI };
+    QQ_Total : REAL { EHMI };
+    QQ_TotalUnits : DINT { EHMI };
+    QQ_TotalDay : REAL { EHMI };
+    QQ_TotalPrev : REAL { EHMI };
+    QQ_Rolls : DINT { EHMI };
+    QQ_FlowAct : REAL { EHMI };
+    QQ_Pulse : BOOL { EHMI };
+    QQ_Pulses : DINT { EHMI };
+    QQ_Done : BOOL { EHMI };
+    QQ_Adding : BOOL { EHMI };
+    QQ_Subst : BOOL { EHMI };
+    QQ_ParLim : BOOL { EHMI };
+    QQ_Unack : BOOL { EHMI };
+    QQ_Status : INT { EHMI };
+    QQ_AP : INT { EHMI };
+    QQ_AU : BOOL { EHMI };
+    QQ_V1 : INT { EHMI };
+    QQ_V2 : INT { EHMI };
+    QZ_AutoPos : REAL { EHMI };
+    QZ_PosFb : REAL { EHMI };
+    QZ_Ilk1 : BOOL { EHMI };
+    QZ_Ilk2 : BOOL { EHMI };
+    QZ_Ilk3 : BOOL { EHMI };
+    QZ_Ilk4 : BOOL { EHMI };
+    QZ_ResetIn : BOOL { EHMI };
+    QZ_Sim : BOOL { EHMI };
+    QOZ_Sim : BOOL;
+    QZ_FailPos : REAL { EHMI };
+    QZ_PosRate : REAL { EHMI };
+    QOZ_PosRate : REAL;
+    QZ_DevLim : REAL { EHMI };
+    QOZ_DevLim : REAL;
+    QZ_DevTime : REAL { EHMI };
+    QOZ_DevTime : REAL;
+    QZ_SimLag : REAL { EHMI };
+    QOZ_SimLag : REAL;
+    QZ_OpenLim : REAL { EHMI };
+    QOZ_OpenLim : REAL;
+    QZ_CloseLim : REAL { EHMI };
+    QOZ_CloseLim : REAL;
+    QZ_OpMode : INT { EHMI };
+    QZ_OpPos : REAL { EHMI };
+    QOZ_OpPos : REAL;
+    QZ_OpReset : BOOL { EHMI };
+    QZ_OpAck : BOOL { EHMI };
+    QZ_PosRef : REAL { EHMI };
+    QZ_Out : REAL { EHMI };
+    QZ_Pos : REAL { EHMI };
+    QZ_PosDev : REAL { EHMI };
+    QZ_Opened : BOOL { EHMI };
+    QZ_Closed : BOOL { EHMI };
+    QZ_Travel : BOOL { EHMI };
+    QZ_Fault : BOOL { EHMI };
+    QZ_FaultCode : INT { EHMI };
+    QZ_Track : BOOL { EHMI };
+    QZ_FirstOut : INT { EHMI };
+    QZ_Mode : INT { EHMI };
+    QZ_IlkAct : BOOL { EHMI };
+    QZ_ParLim : BOOL { EHMI };
+    QZ_Unack : BOOL { EHMI };
+    QZ_Status : INT { EHMI };
+    QZ_AP : INT { EHMI };
+    QZ_AU : BOOL { EHMI };
+    QZ_V1 : INT { EHMI };
+    QZ_V2 : INT { EHMI };
+    QS_AutoCmd : BOOL { EHMI };
+    QS_RunFb : BOOL { EHMI };
+    QS_OvlOk : BOOL { EHMI };
+    QS_LocRem : BOOL { EHMI };
+    QS_LocStart : BOOL { EHMI };
+    QS_LocStop : BOOL { EHMI };
+    QS_ResetIn : BOOL { EHMI };
+    QS_SafIlk1 : BOOL { EHMI };
+    QS_SafIlk2 : BOOL { EHMI };
+    QS_SafIlk3 : BOOL { EHMI };
+    QS_SafIlk4 : BOOL { EHMI };
+    QS_PrcIlk1 : BOOL { EHMI };
+    QS_PrcIlk2 : BOOL { EHMI };
+    QS_PrcIlk3 : BOOL { EHMI };
+    QS_PrcIlk4 : BOOL { EHMI };
+    QS_Perm1 : BOOL { EHMI };
+    QS_Perm2 : BOOL { EHMI };
+    QS_Perm3 : BOOL { EHMI };
+    QS_Perm4 : BOOL { EHMI };
+    QS_Sim : BOOL { EHMI };
+    QOS_Sim : BOOL;
+    QS_AutoSpd : REAL { EHMI };
+    QS_SpdFb : REAL { EHMI };
+    QS_DrvOk : BOOL { EHMI };
+    QS_DrvReady : BOOL { EHMI };
+    QS_FbTime : REAL { EHMI };
+    QOS_FbTime : REAL;
+    QS_FbLoss : REAL { EHMI };
+    QOS_FbLoss : REAL;
+    QS_MaxStarts : INT { EHMI };
+    QOS_MaxStarts : INT;
+    QS_StartWin : REAL { EHMI };
+    QOS_StartWin : REAL;
+    QS_MaintHrs : REAL { EHMI };
+    QOS_MaintHrs : REAL;
+    QS_MaintStarts : DINT { EHMI };
+    QOS_MaintStarts : DINT;
+    QS_SpdMin : REAL { EHMI };
+    QOS_SpdMin : REAL;
+    QS_SpdMax : REAL { EHMI };
+    QOS_SpdMax : REAL;
+    QS_RampUp : REAL { EHMI };
+    QOS_RampUp : REAL;
+    QS_RampDn : REAL { EHMI };
+    QOS_RampDn : REAL;
+    QS_RampStop : BOOL { EHMI };
+    QOS_RampStop : BOOL;
+    QS_SpdDevLim : REAL { EHMI };
+    QOS_SpdDevLim : REAL;
+    QS_SpdDevTime : REAL { EHMI };
+    QOS_SpdDevTime : REAL;
+    QS_AtSpdBand : REAL { EHMI };
+    QOS_AtSpdBand : REAL;
+    QS_SetHrs : REAL { EHMI };
+    QS_SetHrsSvc : REAL { EHMI };
+    QS_SetStarts : DINT { EHMI };
+    QS_SetStartSvc : DINT { EHMI };
+    QS_OpMode : INT { EHMI };
+    QS_OpStart : BOOL { EHMI };
+    QS_OpStop : BOOL { EHMI };
+    QS_OpSvcDone : BOOL { EHMI };
+    QS_OpReset : BOOL { EHMI };
+    QS_OpAck : BOOL { EHMI };
+    QS_CntSet : BOOL { EHMI };
+    QS_OpSpd : REAL { EHMI };
+    QOS_OpSpd : REAL;
+    QS_Out : BOOL { EHMI };
+    QS_Running : BOOL { EHMI };
+    QS_RunCmd : BOOL { EHMI };
+    QS_SpdSp : REAL { EHMI };
+    QS_SpdRef : REAL { EHMI };
+    QS_Spd : REAL { EHMI };
+    QS_AtSpeed : BOOL { EHMI };
+    QS_Stopping : BOOL { EHMI };
+    QS_Fault : BOOL { EHMI };
+    QS_FaultCode : INT { EHMI };
+    QS_Tripped : BOOL { EHMI };
+    QS_FirstOut : INT { EHMI };
+    QS_StartInh : BOOL { EHMI };
+    QS_StartWait : REAL { EHMI };
+    QS_ParLim : BOOL { EHMI };
+    QS_Mode : INT { EHMI };
+    QS_IlkAct : BOOL { EHMI };
+    QS_RunHrs : REAL { EHMI };
+    QS_RunHrsSvc : REAL { EHMI };
+    QS_Starts : DINT { EHMI };
+    QS_StartsSvc : DINT { EHMI };
+    QS_MaintDue : BOOL { EHMI };
+    QS_Unack : BOOL { EHMI };
+    QS_Status : INT { EHMI };
+    QS_AP : INT { EHMI };
+    QS_AU : BOOL { EHMI };
+    QS_V1 : INT { EHMI };
+    QS_V2 : INT { EHMI };
     QP_Kp10 : INT { EHMI };  (* Kp x 10: a page button steps whole numbers only *)
     QOP_Kp10 : INT;
 END_VAR
@@ -780,10 +1257,40 @@ VAR RETAIN
     TA1_Hyst : REAL := 1.0 { EHMI };
     TA1_DlyHL : REAL := 5.0 { EHMI };
     TA1_DlyHHLL : REAL := 2.0 { EHMI };
+    FQ01_Run : BOOL := TRUE { EHMI };
+    FQ01_TimeBase : REAL := 1.0 { EHMI };
+    FQ01_Cutoff : REAL := 0.05 { EHMI };
+    FQ01_BadMode : INT := 0 { EHMI };
+    FQ01_SubstVal : REAL := 0.0 { EHMI };
+    FQ01_Preset : REAL := 0.0 { EHMI };
+    FQ01_PulseQty : REAL := 10.0 { EHMI };
+    TQ1_Run : BOOL := TRUE { EHMI };
+    TQ1_TimeBase : REAL := 1.0 { EHMI };
+    TQ1_Cutoff : REAL := 0.0 { EHMI };
+    TQ1_BadMode : INT := 0 { EHMI };
+    TQ1_SubstVal : REAL := 0.0 { EHMI };
+    TQ1_Preset : REAL := 0.0 { EHMI };
+    TQ1_PulseQty : REAL := 10.0 { EHMI };
     XV01_TravTime : REAL := 15.0 { EHMI };
     XV01_OpMode : INT := 2 { EHMI };
     TV1_TravTime : REAL := 15.0 { EHMI };
     TV1_OpMode : INT := 2 { EHMI };
+    FCV01_PosRate : REAL := 0.0 { EHMI };
+    FCV01_DevLim : REAL := 10.0 { EHMI };
+    FCV01_DevTime : REAL := 15.0 { EHMI };
+    FCV01_SimLag : REAL := 2.0 { EHMI };
+    FCV01_OpenLim : REAL := 95.0 { EHMI };
+    FCV01_CloseLim : REAL := 5.0 { EHMI };
+    FCV01_OpMode : INT := 2 { EHMI };
+    FCV01_OpPos : REAL := 0.0 { EHMI };
+    TZ1_PosRate : REAL := 0.0 { EHMI };
+    TZ1_DevLim : REAL := 10.0 { EHMI };
+    TZ1_DevTime : REAL := 15.0 { EHMI };
+    TZ1_SimLag : REAL := 2.0 { EHMI };
+    TZ1_OpenLim : REAL := 95.0 { EHMI };
+    TZ1_CloseLim : REAL := 5.0 { EHMI };
+    TZ1_OpMode : INT := 2 { EHMI };
+    TZ1_OpPos : REAL := 0.0 { EHMI };
     P01_FbTime : REAL := 5.0 { EHMI };
     P01_FbLoss : REAL := 1.0 { EHMI };
     P01_MaxStarts : INT := 20 { EHMI };
@@ -805,6 +1312,38 @@ VAR RETAIN
     TM1_MaintHrs : REAL := 4000.0 { EHMI };
     TM1_MaintStarts : DINT := 10000 { EHMI };
     TM1_OpMode : INT := 0 { EHMI };
+    P03_FbTime : REAL := 5.0 { EHMI };
+    P03_FbLoss : REAL := 1.0 { EHMI };
+    P03_MaxStarts : INT := 6 { EHMI };
+    P03_StartWin : REAL := 3600.0 { EHMI };
+    P03_MaintHrs : REAL := 4000.0 { EHMI };
+    P03_MaintStarts : DINT := 10000 { EHMI };
+    P03_SpdMin : REAL := 20.0 { EHMI };
+    P03_SpdMax : REAL := 100.0 { EHMI };
+    P03_RampUp : REAL := 10.0 { EHMI };
+    P03_RampDn : REAL := 10.0 { EHMI };
+    P03_RampStop : BOOL := FALSE { EHMI };
+    P03_SpdDevLim : REAL := 10.0 { EHMI };
+    P03_SpdDevTime : REAL := 10.0 { EHMI };
+    P03_AtSpdBand : REAL := 2.0 { EHMI };
+    P03_OpMode : INT := 0 { EHMI };
+    P03_OpSpd : REAL := 100.0 { EHMI };
+    TS1_FbTime : REAL := 5.0 { EHMI };
+    TS1_FbLoss : REAL := 1.0 { EHMI };
+    TS1_MaxStarts : INT := 6 { EHMI };
+    TS1_StartWin : REAL := 3600.0 { EHMI };
+    TS1_MaintHrs : REAL := 4000.0 { EHMI };
+    TS1_MaintStarts : DINT := 10000 { EHMI };
+    TS1_SpdMin : REAL := 20.0 { EHMI };
+    TS1_SpdMax : REAL := 100.0 { EHMI };
+    TS1_RampUp : REAL := 10.0 { EHMI };
+    TS1_RampDn : REAL := 10.0 { EHMI };
+    TS1_RampStop : BOOL := FALSE { EHMI };
+    TS1_SpdDevLim : REAL := 10.0 { EHMI };
+    TS1_SpdDevTime : REAL := 10.0 { EHMI };
+    TS1_AtSpdBand : REAL := 2.0 { EHMI };
+    TS1_OpMode : INT := 0 { EHMI };
+    TS1_OpSpd : REAL := 50.0 { EHMI };
     LIC01_Kp : REAL := 2.0 { EHMI };
     LIC01_Ti : REAL := 120.0 { EHMI };
     LIC01_Td : REAL := 0.0 { EHMI };

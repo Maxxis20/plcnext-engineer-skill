@@ -313,7 +313,7 @@ device modules with Off / Manual / Auto, step chain, staged PI sequence with bum
 in ladder, alarm list, plant model, device panels on the page): `examples/ahu01`. Many instances of one
 function block type generated from a list, a second program linked to the first by ports, a floor plan page with
 one shared panel and a trend drawn by the page itself: `examples/confroom`. Reusable device blocks (motor, valve,
-analog, PID) with retained state, one faceplate per type bound to the selected device, and tests that count
+analog, PID, speed-controlled motor, positioning valve, totaliser) with retained state, one faceplate per type bound to the selected device, and tests that count
 cycles inside the controller: `examples/devlib`. Two rules from it: a "stage
 below at 100 %" stage-up timer must count only while that stage itself controls (a higher stage holds it at
 100 %), and a controller output into a strongly curved actuator (a heat recovery rotor's speed) should be the

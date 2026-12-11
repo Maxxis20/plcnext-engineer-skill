@@ -1,0 +1,243 @@
+{
+ "test": "Q6",
+ "what": "totaliser, small additions at a large count: TotalDay brought past 2 200 000 units (Flow 1 000 000 per s, PulseQty 0), then Flow 0.3 per s (0.03 per cycle: a single REAL there has a step of 0.25 and would lose every addition) adds 0.3 x dt over 20 s (5 %, +-0.5 for reading a REAL of that size); OpReset at the end. Total rolls over on the way (RollOver 1 000 000)",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "TotalDay past 2 200 000",
+   "ok": true,
+   "value": 2200000.0
+  },
+  {
+   "check": "Flow 0.3 at TotalDay 2200000: 0.3 x dt within 5 %, +-0.5",
+   "ok": true,
+   "value": [
+    6.0,
+    20.0
+   ]
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TQ1_BadMode",
+    "TQ1_Cutoff",
+    "TQ1_Flow",
+    "TQ1_FlowBad",
+    "TQ1_Preset",
+    "TQ1_PulseQty",
+    "TQ1_ResetIn",
+    "TQ1_RollOver",
+    "TQ1_Run",
+    "TQ1_Sim",
+    "TQ1_SimFlow",
+    "TQ1_SubstVal",
+    "TQ1_TimeBase"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 13795.2,
+   "set": {
+    "TQ1_Flow": 0.0,
+    "TQ1_FlowBad": false,
+    "TQ1_Run": true,
+    "TQ1_ResetIn": false,
+    "TQ1_Sim": false,
+    "TQ1_SimFlow": 0.0,
+    "TQ1_TimeBase": 1.0,
+    "TQ1_Cutoff": 0.0,
+    "TQ1_BadMode": 0,
+    "TQ1_SubstVal": 0.0,
+    "TQ1_Preset": 0.0,
+    "TQ1_RollOver": 1000000,
+    "TQ1_PulseQty": 10.0
+   }
+  },
+  {
+   "t": 13795.6,
+   "set": {
+    "TQ1_OpReset": true
+   }
+  },
+  {
+   "t": 13796.1,
+   "set": {
+    "TQ1_PulseQty": 0.0
+   }
+  },
+  {
+   "t": 13796.5,
+   "set": {
+    "TQ1_Flow": 1000000.0
+   }
+  },
+  {
+   "t": 13798.7,
+   "set": {
+    "TQ1_Flow": 0.3
+   }
+  },
+  {
+   "t": 13819.3,
+   "set": {
+    "TQ1_Flow": 0.0
+   }
+  },
+  {
+   "t": 13819.7,
+   "set": {
+    "TQ1_OpReset": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TQ1_TotalDay": 0.0,
+   "t": 13796.5
+  },
+  {
+   "TQ1_TotalDay": 100000.0,
+   "t": 13796.6
+  },
+  {
+   "TQ1_TotalDay": 200000.0,
+   "t": 13796.7
+  },
+  {
+   "TQ1_TotalDay": 200000.0,
+   "t": 13796.7
+  },
+  {
+   "TQ1_TotalDay": 300000.0,
+   "t": 13796.8
+  },
+  {
+   "TQ1_TotalDay": 400000.0,
+   "t": 13796.9
+  },
+  {
+   "TQ1_TotalDay": 500000.0,
+   "t": 13797.0
+  },
+  {
+   "TQ1_TotalDay": 500000.0,
+   "t": 13797.0
+  },
+  {
+   "TQ1_TotalDay": 600000.0,
+   "t": 13797.1
+  },
+  {
+   "TQ1_TotalDay": 700000.0,
+   "t": 13797.2
+  },
+  {
+   "TQ1_TotalDay": 800000.0,
+   "t": 13797.3
+  },
+  {
+   "TQ1_TotalDay": 800000.0,
+   "t": 13797.3
+  },
+  {
+   "TQ1_TotalDay": 900000.0,
+   "t": 13797.4
+  },
+  {
+   "TQ1_TotalDay": 1000000.0,
+   "t": 13797.5
+  },
+  {
+   "TQ1_TotalDay": 1100000.0,
+   "t": 13797.6
+  },
+  {
+   "TQ1_TotalDay": 1100000.0,
+   "t": 13797.6
+  },
+  {
+   "TQ1_TotalDay": 1200000.0,
+   "t": 13797.7
+  },
+  {
+   "TQ1_TotalDay": 1300000.0,
+   "t": 13797.8
+  },
+  {
+   "TQ1_TotalDay": 1400000.0,
+   "t": 13797.9
+  },
+  {
+   "TQ1_TotalDay": 1400000.0,
+   "t": 13797.9
+  },
+  {
+   "TQ1_TotalDay": 1500000.0,
+   "t": 13798.0
+  },
+  {
+   "TQ1_TotalDay": 1600000.0,
+   "t": 13798.1
+  },
+  {
+   "TQ1_TotalDay": 1700000.0,
+   "t": 13798.2
+  },
+  {
+   "TQ1_TotalDay": 1700000.0,
+   "t": 13798.2
+  },
+  {
+   "TQ1_TotalDay": 1800000.0,
+   "t": 13798.3
+  },
+  {
+   "TQ1_TotalDay": 1900000.0,
+   "t": 13798.4
+  },
+  {
+   "TQ1_TotalDay": 2000000.0,
+   "t": 13798.5
+  },
+  {
+   "TQ1_TotalDay": 2100000.0,
+   "t": 13798.6
+  },
+  {
+   "TQ1_TotalDay": 2100000.0,
+   "t": 13798.6
+  },
+  {
+   "TQ1_TotalDay": 2200000.0,
+   "t": 13798.7
+  },
+  {
+   "TQ1_TotalDay": 2200000.25,
+   "t": 13799.3
+  },
+  {
+   "TQ1_TotalDay": 2200006.25,
+   "t": 13819.3
+  }
+ ],
+ "restored": {
+  "TQ1_Flow": 0.0,
+  "TQ1_FlowBad": false,
+  "TQ1_Run": true,
+  "TQ1_ResetIn": false,
+  "TQ1_Sim": false,
+  "TQ1_SimFlow": 0.0,
+  "TQ1_TimeBase": 1.0,
+  "TQ1_Cutoff": 0.0,
+  "TQ1_BadMode": 0,
+  "TQ1_SubstVal": 0.0,
+  "TQ1_Preset": 0.0,
+  "TQ1_RollOver": 1000000,
+  "TQ1_PulseQty": 10.0
+ },
+ "when": "2026-12-11 03:27:41",
+ "build": "DEVLIB_233404"
+}
