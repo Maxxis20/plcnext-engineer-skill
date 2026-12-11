@@ -1,0 +1,27 @@
+{
+  "volumes": {"v1": 9.0, "v_main": 4.0, "wet_receiver": 3.0, "dry_receiver": 5.0},
+  "model": {"p_init": 650.0, "pipe_dp": 30.0, "pipe_q": 380.0, "leak_main": 10.0, "relief": 760.0},
+  "master": {
+    "sp_prod": 650.0, "sp_night": 580.0, "band": 20.0, "ramp_kpa_min": 2.0, "pre_min": 40.0,
+    "shift_start_h": 6.0, "shift_end_h": 22.0, "holidays": [],
+    "pi_kp": 1.5, "pi_ti": 20.0,
+    "up_delay": 20.0, "down_delay": 120.0, "up_margin": 5.0, "down_margin": 25.0, "d_filter": 10.0,
+    "antic_filter": 5.0, "antic_lead": 15.0, "antic_no_down": 5.0,
+    "low_stop": 30.0, "low_start": 10.0,
+    "rot_gap_h": 50.0, "rot_every_h": 24.0,
+    "rem_lo": 610.0, "rem_hi": 625.0, "rem_up": 5.0, "rem_down": 2.0, "rem_min": 620.0, "rem_max": 690.0, "rem_every": 60.0,
+    "pwr_wait": 10.0, "pwr_stagger": 15.0,
+    "alm_low_ofs": 50.0, "alm_low_delay": 10.0, "ilk_p": 550.0, "ilk_delay": 5.0, "ilk_reset": 600.0, "alm_high": 720.0
+  },
+  "compressor": {
+    "star_delta": 10.0, "min_load": 20.0, "min_unload": 20.0, "min_run": 300.0, "min_stop": 120.0,
+    "run_on": 240.0, "run_on_max": 900.0, "t_warn": 100.0, "t_alarm": 105.0, "cycles_max": 40, "service_overdue_h": 100.0
+  },
+  "dryers": {"q_nom": 400.0, "dew_target": 3.0, "dew_change": 7.0, "dew_change_delay": 600.0, "dew_alarm": 10.0,
+             "dew_alarm_delay": 300.0, "cool_down": 300.0, "power_kw": 4.0,
+             "dp_dryer": 15.0, "dp_filter": 5.0, "dp_warn": 35.0, "dp_alarm": 60.0, "drain_delay": 60.0},
+  "leak": {"p_ref": 650.0, "after_shift": 1800.0, "std_limit": 5.0, "window": 600.0, "alarm_factor": 1.15, "alarm_abs": 10.0,
+           "test_weekday": 5, "test_hour": 10.0, "test_p_min": 640.0, "test_p_abort": 560.0, "test_hall_abort": 450.0,
+           "test_settle": 10.0, "test_log": 120.0, "test_decay": 100.0},
+  "energy": {"price": 0.15, "target": 7.0, "heat_fraction": 0.75, "heat_price": 0.06, "hours_year": 4000.0}
+}

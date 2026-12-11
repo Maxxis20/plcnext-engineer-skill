@@ -1,0 +1,148 @@
+VAR_INPUT
+    ReqRun : BOOL;                  (* master: keep the machine running (loaded or idling) *)
+    ReqLoad : BOOL;                 (* master: deliver air *)
+    SpdReq : REAL;                  (* master: speed set value, % (variable speed machine) *)
+    Remote : BOOL;                  (* from the machine: in remote *)
+    Ready : BOOL;                   (* ready to start *)
+    RunFb : BOOL;                   (* motor running *)
+    LoadFb : BOOL;                  (* loaded: delivering air *)
+    FltIn : BOOL;                   (* package fault *)
+    WarnIn : BOOL;                  (* package warning *)
+    SvcIn : BOOL;                   (* the machine's own "service due" *)
+    Pwr : REAL;                     (* package power, kW *)
+    TOut : REAL;                    (* outlet temperature, degC *)
+    SpdFb : REAL;                   (* speed, % *)
+    Supply : BOOL := TRUE;          (* mains present *)
+    Vsd : BOOL;                     (* TRUE: variable speed machine, stops instead of unloading *)
+    MaxStarts : INT := 6;           (* starts in any 60 min (motor winding heating; rule of thumb, the maker's figure wins); at most 12 *)
+    TStar : REAL := 10.0;           (* s: star-delta start before the machine may load *)
+    MinLoad : REAL := 20.0;         (* s: minimum loaded (inlet valve and blow-down wear) *)
+    MinUnl : REAL := 20.0;          (* s: minimum unloaded *)
+    MinRun : REAL := 300.0;         (* s: minimum run after a start *)
+    MinStop : REAL := 120.0;        (* s: minimum stop before the next start *)
+    RunOn : REAL := 240.0;          (* s: idle run-on, unloaded, before the stop *)
+    RunOnMax : REAL := 900.0;       (* s: run-on while the start budget is nearly spent *)
+    TWarn : REAL := 100.0;          (* degC: outlet temperature warning *)
+    TAlm : REAL := 105.0;           (* degC: alarm, the machine is stopped *)
+    CycMax : INT := 40;             (* load cycles per hour above which "excessive cycling" is raised *)
+    SvcInt : REAL := 4000.0;        (* h: service interval by running hours *)
+    SvcOver : REAL := 100.0;        (* h: overdue by this much = warning *)
+    SetHrs : REAL;                  (* loaded hours taken over by OpHrsSet (and once at the very first start) *)
+    DayPulse : BOOL;                (* one call TRUE at midnight *)
+    TS : REAL := 0.1;               (* model seconds per call *)
+END_VAR
+
+VAR_IN_OUT
+    OpMode : INT;                   (* operator: 0 out of service, 1 local (the buttons below), 2 auto (the master) *)
+    OpStart : BOOL;                 (* local: start (pulse, the block clears it) *)
+    OpStop : BOOL;                  (* local: stop = run request off; the machine unloads, runs on and stops *)
+    OpLoad : BOOL;                  (* local: load *)
+    OpUnl : BOOL;                   (* local: unload *)
+    OpSpd : REAL;                   (* local: speed, % (variable speed machine) *)
+    OpReset : BOOL;                 (* fault reset (pulse) *)
+    OpSvcRst : BOOL;                (* service done: restarts the countdown (pulse) *)
+    OpHrsSet : BOOL;                (* hour preset: loaded hours := SetHrs (pulse) *)
+    EvRst : BOOL;                   (* tests: restart MinLoadSeen / MinUnlSeen (pulse) *)
+END_VAR
+
+VAR_OUTPUT
+    StartCmd : BOOL;                (* to the machine: run *)
+    LoadCmd : BOOL;                 (* to the machine: load *)
+    SpdOut : REAL;                  (* to the machine: speed set value, % *)
+    RstOut : BOOL;                  (* to the machine: reset (pulse) *)
+    Avail : BOOL;                   (* the master may count on it: auto, remote, ready, no fault *)
+    Running : BOOL;
+    Loaded : BOOL;
+    StartOk : BOOL;                 (* running, or a start would be allowed now (minimum stop over, start budget left) *)
+    State : INT;                    (* 0 stopped, 1 starting, 2 unloaded, 3 loaded, 4 fault, 5 out of service *)
+    Mode : INT;                     (* 0 out of service, 1 local, 2 auto *)
+    Step : INT;                     (* chain: 0 stopped, 1 star-delta start, 2 running unloaded, 3 loaded, 4 fault *)
+    StepTime : REAL;                (* s in the step *)
+    StepCond : INT;                 (* what the step waits for (see Code.st) *)
+    Fault : BOOL;                   (* latched, operator reset *)
+    FaultCode : INT;                (* 1 package fault, 2 outlet temperature, 3 no running feedback *)
+    StartsHr : INT;                 (* starts in the last 60 min *)
+    StartsTot : DINT;
+    BudgetLow : BOOL;               (* at most one start left in the hour: the run-on is RunOnMax *)
+    StartWait : REAL;               (* s until a start is allowed *)
+    RunOnLeft : REAL;               (* s of run-on left *)
+    CycHr : INT;                    (* load cycles in the last 60 min *)
+    HrsRun : REAL;                  (* h: motor running *)
+    HrsLoad : REAL;                 (* h: loaded *)
+    HrsUnl : REAL;                  (* h: running unloaded *)
+    SvcLeft : REAL;                 (* h until the service *)
+    SvcDue : BOOL;                  (* service due: the master ranks the machine last *)
+    Kwh : REAL;                     (* energy, total *)
+    KwhDay : REAL;
+    KwhPrev : REAL;
+    KwhUnl : REAL;                  (* energy while running unloaded, total *)
+    KwhUnlDay : REAL;
+    KwhUnlPrev : REAL;
+    AlmFault : BOOL;                (* package fault or no running feedback *)
+    AlmWarn : BOOL;
+    AlmTempW : BOOL;                (* outlet temperature at TWarn *)
+    AlmTempA : BOOL;                (* outlet temperature at TAlm: stopped *)
+    AlmRefused : BOOL;              (* a start is asked for and the start budget is spent *)
+    AlmCycling : BOOL;              (* more than CycMax load cycles in the last 60 min *)
+    AlmSvc : BOOL;                  (* service overdue by SvcOver *)
+    NLoad : DINT;                   (* load cycles, total *)
+    NRefused : INT;                 (* start requests refused by the start budget *)
+    MinLoadSeen : REAL := 9999.0;   (* shortest loaded period since EvRst, s *)
+    MinUnlSeen : REAL := 9999.0;    (* shortest unloaded period between two loaded ones since EvRst, s *)
+    EvRunOn : REAL;                 (* s: the last run-on before a stop *)
+END_VAR
+
+VAR
+    zFirst : BOOL;
+    zI : INT;
+    zN : INT;
+    zMode : INT;
+    zModeOld : INT := -1;
+    zRst : BOOL;
+    zRstT : REAL;
+    zLocRun : BOOL;
+    zLocLoad : BOOL;
+    zWantRun : BOOL;
+    zWantLoad : BOOL;
+    zPermit : BOOL;
+    zStep : INT;
+    zStepOld : INT := -1;
+    zStepT : REAL;
+    zStopT : REAL;
+    zRunT : REAL;
+    zLoadT : REAL;
+    zUnlT : REAL;
+    zOffT : REAL;
+    zWasLd : BOOL;
+    zLim : REAL;
+    zMax : INT;
+    zRefOld : BOOL;
+    zRef : BOOL;
+    zOld : REAL;
+    zFrac : REAL;
+    zTw : BOOL;
+    zKwh : LibTotal;
+    zKwhU : LibTotal;
+    zTR1 : BOOL;
+    zTA1 : BOOL;
+    zTR2 : BOOL;
+    zTA2 : BOOL;
+    zLA : ARRAY[1..48] OF REAL;     (* ages of the last load cycles, s *)
+END_VAR
+
+VAR RETAIN
+    (* kept over a stop / warm start: the fault latch, the start history, the counters *)
+    zrInit : BOOL;
+    zrFault : BOOL;
+    zrCode : INT;
+    zrSA : ARRAY[1..12] OF REAL;    (* ages of the last starts, newest first, s (1000000 = none) *)
+    zrStarts : DINT;
+    zrLoads : DINT;
+    zrRunSec : DINT;
+    zrLoadSec : DINT;
+    zrUnlSec : DINT;
+    zrSvcSec : DINT;                (* running seconds since the last service *)
+    zrFr1 : REAL;
+    zrFr2 : REAL;
+    zrFr3 : REAL;
+END_VAR

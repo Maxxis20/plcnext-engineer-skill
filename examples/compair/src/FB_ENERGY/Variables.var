@@ -1,0 +1,63 @@
+VAR_INPUT
+    PwrComp : REAL;                 (* all compressors, kW *)
+    PwrUnl : REAL;                  (* of it: machines running unloaded, kW *)
+    PwrDry : REAL;                  (* dryers, kW *)
+    Flow : REAL;                    (* station flow FT01, l/s free air *)
+    FlowBad : BOOL;
+    DayPulse : BOOL;                (* one call TRUE at midnight *)
+    MonPulse : BOOL;                (* one call TRUE when a month ends *)
+    Price : REAL := 0.15;           (* EUR/kWh *)
+    Target : REAL := 7.0;           (* kW per m3/min *)
+    HeatFrac : REAL := 0.75;        (* part of the compressor power recoverable as hot water *)
+    HeatPrice : REAL := 0.06;       (* EUR/kWh of heat *)
+    TS : REAL := 0.1;
+END_VAR
+
+VAR_IN_OUT
+    OpRst : BOOL;                   (* restart the comparison totals KwhTot, M3Tot, KwhUnlTot (pulse, the block clears it) *)
+END_VAR
+
+VAR_OUTPUT
+    Pwr : REAL;                     (* station power = compressors + dryers, kW *)
+    PAvg : REAL;                    (* compressor power, 1 min filter, kW *)
+    SpecNow : REAL;                 (* kW per m3/min, 1 min filter *)
+    SpecDay : REAL;                 (* today: 60 x kWh / m3 *)
+    SpecPrev : REAL;                (* yesterday *)
+    SpecHigh : BOOL;                (* SpecDay above Target *)
+    KwhDay : REAL;
+    KwhPrev : REAL;
+    M3Day : REAL;
+    M3Prev : REAL;
+    KwhUnlDay : REAL;               (* waste: energy of unloaded running *)
+    KwhUnlPrev : REAL;
+    HrsUnlDay : REAL;               (* machine hours unloaded today *)
+    CostDay : REAL;                 (* EUR *)
+    CostMon : REAL;
+    HeatKw : REAL;                  (* recoverable heat now *)
+    HeatKwhDay : REAL;
+    HeatEur : REAL;                 (* its value today *)
+    KwhTot : REAL;                  (* since OpRst *)
+    M3Tot : REAL;
+    KwhUnlTot : REAL;
+    SpecTot : REAL;                 (* 60 x KwhTot / M3Tot *)
+END_VAR
+
+VAR
+    k : INT;
+    zFirst : BOOL;
+    zA : REAL;                      (* factor of the 60 s first-order filter for one call *)
+    zRaw : REAL;                    (* specific power, unfiltered *)
+    zSpecOn : BOOL;                 (* the specific power filter holds a valid value *)
+    zRst : BOOL;                    (* OpRst taken over *)
+    (* the five totals: 1 kWh, 2 m3, 3 kWh unloaded, 4 h unloaded, 5 kWh heat *)
+    zRate : ARRAY[1..5] OF REAL;    (* per second: kW, m3/s, kW, 1 / 0, kW *)
+    zScl : ARRAY[1..5] OF REAL;     (* per-second units to the total's unit *)
+    zMin : ARRAY[1..5] OF REAL;     (* the running minute, per-second units *)
+    zDay : ARRAY[1..5] OF REAL;     (* today without the running minute *)
+    zHr : ARRAY[1..5] OF REAL;      (* the running hour, for the totals since OpRst *)
+    zTot : ARRAY[1..5] OF REAL;     (* since OpRst without the running hour *)
+    zMinT : REAL;
+    zHrT : REAL;
+    zV : REAL;
+    zCostMonC : REAL;               (* EUR of the days closed this month *)
+END_VAR

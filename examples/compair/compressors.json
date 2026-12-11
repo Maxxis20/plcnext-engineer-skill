@@ -1,0 +1,10 @@
+{
+  "compressors": [
+    {"id": 1, "tag": "C1", "vsd": false, "motor_kw": 30, "p_load": 33.0, "p_unl": 9.0, "fad": 85.0, "group": 30,
+     "max_starts": 6, "service_h": 4000, "cascade": {"load": 620, "unload": 670}},
+    {"id": 2, "tag": "C2", "vsd": false, "motor_kw": 55, "p_load": 60.0, "p_unl": 17.0, "fad": 165.0, "group": 55,
+     "max_starts": 6, "service_h": 4000, "cascade": {"load": 640, "unload": 690}},
+    {"id": 3, "tag": "C3", "vsd": true, "motor_kw": 45, "q_per_pct": 1.3, "n_min": 25.0, "p_zero": 4.0,
+     "p_per_ls": 0.354, "group": 0, "max_starts": 10, "service_h": 4000, "cascade": {"pi": 660}}
+  ]
+}

@@ -1,0 +1,103 @@
+{
+ "name": "COMPAIR",
+ "base": "VPLC2000X86-2026.0",
+ "pous": [
+  {
+   "name": "LibMotor",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "LibValve",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "LibAnalog",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "LibPid",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "LibTotal",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_CSIM",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_NET",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_COMP",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_MASTER",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_CASC",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_TREAT",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_LEAK",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_ENERGY",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "MAIN",
+   "kind": "Program"
+  }
+ ],
+ "tasks": [
+  {
+   "name": "Cyclic100",
+   "interval_ms": 100,
+   "instances": [
+    {
+     "name": "M",
+     "program": "MAIN"
+    }
+   ]
+  }
+ ],
+ "datalogger": [
+  {
+   "name": "Trend_P",
+   "sampling_ms": 1000,
+   "variables": [
+    "M.tP1",
+    "M.tSp",
+    "M.tPred"
+   ]
+  },
+  {
+   "name": "Trend_S",
+   "sampling_ms": 5000,
+   "variables": [
+    "M.tFlow",
+    "M.tPwr",
+    "M.tDew",
+    "M.tSel"
+   ]
+  }
+ ],
+ "target": {
+  "ip": "192.168.1.10"
+ },
+ "hmi_server": {
+  "login": false,
+  "rest": true
+ },
+ "hmi": "hmi.py"
+}

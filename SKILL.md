@@ -75,6 +75,9 @@ $P shot out.png               # screenshot of the whole desktop. Read the PNG.
   off, starting, or hung; the transport has already tried for a minute): nothing is wrong with the project or the
   controller. Try once more after two minutes; if it fails again, tell the user and do not go on.
 - A warning counts: `0 errors, 2 warnings` has meant two buttons that do nothing. Read `errors` and fix.
+- `write: cannot connect` with "Connection failed, no response from the controller" in the Online Log while
+  `check` says the controller answers: the project points at another address. Look at `target.ip` in
+  `program.json` first (a generator run without `PLC_HOST` wrote the default one); build and open again.
 - A full turn (build, open, write, look) costs about 5 minutes, nearly all of it `open` and `write`. So get as
   much right as you can before each `write`: read your own sources again, and lay the page out on paper.
 - Fix errors in the sources and build again: never edit the project in the tool, the next build overwrites it.
@@ -342,6 +345,10 @@ below at 100 %" stage-up timer must count only while that stage itself controls 
 wanted effect, with the speed from the inverse curve. A unit type instantiated per station with its plant model,
 step chains in ST (anti-ragging, supply restore, pump-down), a time-warp to x600 by sub-stepping, telemetry
 between stations with stale data, one faceplate for nine pumps and 17 scripted tests: `examples/pumpstn`.
+Machines chosen by demand from a generated selection table (one trim machine, fixed ones as base load, make-before-
+break, rotation, set-back, power return), a second plant copy as energy baseline, leak and hall tests, 19 scripted
+tests: `examples/compair`; read `reference/findings.md`, "Compressed air station", before writing any selection on a
+demand (hysteresis, dead zones, near-duplicate rows).
 
 ### Values into a database (ClickHouse)
 
@@ -436,7 +443,7 @@ def pages():
 - A controller that is switched off by a fault (P2 trip closes TV2) starts from 0 after the reset: its loop needs
   its settling time again. Plan the proof so nothing waits on that, or `wait` on the measured value.
 - `fill_by=(expression, [(threshold, colour), ...])`: colour of the highest threshold the value reaches. Works
-  for BOOL (0 / 1) and numbers.
+  for BOOL (0 / 1) and numbers. The expression may subtract (`"M.P - M.SP"`, proven): colour against a moving set value.
 - `visible="<expression>"`: ST expression, e.g. `M.ST = 2`, `NOT M.SUMMER`.
 - Text is one line and is **clipped at the box width**; it does not wrap. Arial needs about 0.45 x font size
   per character (a 23-character label at size 13 measured 126 px). Make boxes generous; a too wide box costs

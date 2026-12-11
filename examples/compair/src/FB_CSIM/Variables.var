@@ -1,0 +1,50 @@
+VAR_INPUT
+    Start : BOOL;                   (* run command from the control *)
+    LoadCmd : BOOL;                 (* load command (fixed machine: inlet valve open) *)
+    SpdSet : REAL;                  (* speed set value, % (variable speed machine) *)
+    Rst : BOOL;                     (* fault reset from the control, rising edge *)
+    PDis : REAL := 650.0;           (* discharge pressure, kPa gauge *)
+    Supply : BOOL := TRUE;          (* mains present *)
+    Vsd : BOOL;                     (* TRUE: variable speed machine *)
+    Fad : REAL := 85.0;             (* fixed machine: free air delivery loaded, l/s *)
+    PLoad : REAL := 33.0;           (* fixed machine: package power loaded at 650 kPa, kW *)
+    PUnl : REAL := 9.0;             (* fixed machine: package power unloaded, kW *)
+    QPct : REAL := 1.3;             (* variable machine: l/s per % speed *)
+    NMin : REAL := 25.0;            (* variable machine: minimum speed, % *)
+    PZero : REAL := 4.0;            (* variable machine: P = PZero + PPerLs x Q, kW *)
+    PPerLs : REAL := 0.354;
+    TStar : REAL := 10.0;           (* s: star-delta start, no air *)
+    InjFault : BOOL;                (* injections (tests): package fault *)
+    InjWarn : BOOL;                 (* package warning *)
+    InjSvc : BOOL;                  (* service due *)
+    InjNotRdy : BOOL;               (* not ready *)
+    InjFoul : BOOL;                 (* cooler fouled: outlet temperature + 30 K *)
+    InjLocal : BOOL;                (* key switch at the machine on local *)
+    TS : REAL := 0.1;               (* model seconds per call *)
+END_VAR
+
+VAR_OUTPUT
+    Remote : BOOL;                  (* in remote *)
+    Ready : BOOL;
+    Running : BOOL;                 (* motor running (from the start of the star-delta start) *)
+    Loaded : BOOL;                  (* delivering air *)
+    Fault : BOOL;                   (* package fault, held until Rst with the cause gone *)
+    Warn : BOOL;
+    SvcDue : BOOL;
+    Pwr : REAL;                     (* package power, kW *)
+    TOut : REAL := 25.0;            (* outlet temperature, degC *)
+    Spd : REAL;                     (* speed, % (variable machine; a fixed one shows 100 while running) *)
+    Q : REAL;                       (* free air delivery now, l/s *)
+END_VAR
+
+VAR
+    zRstOld : BOOL;                 (* Rst of the previous call (rising edge) *)
+    zSt : INT;                      (* 0 stopped, 1 starting (star-delta), 2 running *)
+    zStT : REAL;                    (* time in the start, s *)
+    zGo : BOOL;                     (* run permitted: Start AND Ready AND Remote *)
+    zTgt : REAL;                    (* variable machine: speed target, % *)
+    zP : REAL;                      (* power before the pressure factor, kW *)
+    zPf : REAL;                     (* pressure factor on the power *)
+    zLf : REAL;                     (* load fraction for the outlet temperature *)
+    zTT : REAL;                     (* outlet temperature target, degC *)
+END_VAR

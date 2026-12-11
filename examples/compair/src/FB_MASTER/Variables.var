@@ -1,0 +1,226 @@
+VAR_INPUT
+    Pv : REAL;                      (* station pressure PT01, kPa gauge *)
+    PvBad : BOOL;
+    P2 : REAL;                      (* far-end pressure PT02, kPa *)
+    P2Bad : BOOL;
+    Clk : REAL;                     (* model clock, s of the day *)
+    WDay : INT;                     (* 0 = Monday .. 6 = Sunday *)
+    Holiday : BOOL;                 (* today is in the holiday calendar *)
+    ProdIn : BOOL;                  (* "production" input: production outside the schedule *)
+    Supply : BOOL := TRUE;          (* mains present *)
+    PidOut : REAL;                  (* output of the pressure controller, % speed *)
+    TestSp : BOOL;                  (* a hall leak test asks for the production set value *)
+    TrimSpd : REAL;                 (* speed of the trim machine, % *)
+    Has1 : BOOL;                    (* machine 1: exists *)
+    Vsd1 : BOOL;                    (* variable speed = the trim machine (exactly one) *)
+    Fad1 : REAL;                    (* l/s: loaded delivery (trim machine: at 100 % speed) *)
+    Grp1 : INT;                     (* rotation group: machines of equal size and group take turns *)
+    Avail1 : BOOL;                  (* auto, remote, ready, no fault *)
+    Run1 : BOOL;                    (* motor running *)
+    Loaded1 : BOOL;                 (* delivering *)
+    LHrs1 : REAL;                   (* loaded hours *)
+    SvcDue1 : BOOL;                 (* service due: ranked last *)
+    Has2 : BOOL;                    (* machine 2: exists *)
+    Vsd2 : BOOL;                    (* variable speed = the trim machine (exactly one) *)
+    Fad2 : REAL;                    (* l/s: loaded delivery (trim machine: at 100 % speed) *)
+    Grp2 : INT;                     (* rotation group: machines of equal size and group take turns *)
+    Avail2 : BOOL;                  (* auto, remote, ready, no fault *)
+    Run2 : BOOL;                    (* motor running *)
+    Loaded2 : BOOL;                 (* delivering *)
+    LHrs2 : REAL;                   (* loaded hours *)
+    SvcDue2 : BOOL;                 (* service due: ranked last *)
+    Has3 : BOOL;                    (* machine 3: exists *)
+    Vsd3 : BOOL;                    (* variable speed = the trim machine (exactly one) *)
+    Fad3 : REAL;                    (* l/s: loaded delivery (trim machine: at 100 % speed) *)
+    Grp3 : INT;                     (* rotation group: machines of equal size and group take turns *)
+    Avail3 : BOOL;                  (* auto, remote, ready, no fault *)
+    Run3 : BOOL;                    (* motor running *)
+    Loaded3 : BOOL;                 (* delivering *)
+    LHrs3 : REAL;                   (* loaded hours *)
+    SvcDue3 : BOOL;                 (* service due: ranked last *)
+    Has4 : BOOL;                    (* machine 4: exists *)
+    Vsd4 : BOOL;                    (* variable speed = the trim machine (exactly one) *)
+    Fad4 : REAL;                    (* l/s: loaded delivery (trim machine: at 100 % speed) *)
+    Grp4 : INT;                     (* rotation group: machines of equal size and group take turns *)
+    Avail4 : BOOL;                  (* auto, remote, ready, no fault *)
+    Run4 : BOOL;                    (* motor running *)
+    Loaded4 : BOOL;                 (* delivering *)
+    LHrs4 : REAL;                   (* loaded hours *)
+    SvcDue4 : BOOL;                 (* service due: ranked last *)
+    Has5 : BOOL;                    (* machine 5: exists *)
+    Vsd5 : BOOL;                    (* variable speed = the trim machine (exactly one) *)
+    Fad5 : REAL;                    (* l/s: loaded delivery (trim machine: at 100 % speed) *)
+    Grp5 : INT;                     (* rotation group: machines of equal size and group take turns *)
+    Avail5 : BOOL;                  (* auto, remote, ready, no fault *)
+    Run5 : BOOL;                    (* motor running *)
+    Loaded5 : BOOL;                 (* delivering *)
+    LHrs5 : REAL;                   (* loaded hours *)
+    SvcDue5 : BOOL;                 (* service due: ranked last *)
+    NMin : REAL := 25.0;            (* trim machine: minimum speed, % *)
+    SpProd : REAL := 650.0;         (* kPa: set value in production *)
+    SpNight : REAL := 580.0;        (* kPa: set-back outside production *)
+    Band : REAL := 20.0;            (* kPa: one common band, set value +- Band *)
+    RampRate : REAL := 2.0;         (* kPa/min: set value ramp *)
+    PreMin : REAL := 40.0;          (* min before the shift: the ramp up starts *)
+    ShiftStart : REAL := 21600.0;   (* s of the day, Monday to Friday *)
+    ShiftEnd : REAL := 79200.0;
+    UpDly : REAL := 20.0;           (* s: demand above the row's limit before a machine is added *)
+    NearDup : REAL := 10.0;         (* l/s: a combination this close to one with fewer machines is left out *)
+    SetDly : REAL := 60.0;          (* s after a row change before the demand may change the row again *)
+    UpSpd : REAL := 95.0;           (* % trim speed at least, for an up on the demand *)
+    DnDly : REAL := 120.0;          (* s: demand below the row's limit before one is taken off *)
+    UpMargin : REAL := 5.0;         (* l/s below the top of the trim window: up *)
+    DnMargin : REAL := 10.0;        (* l/s below the top of the trim window of the row below: down *)
+    DemFilt : REAL := 10.0;         (* s: filter of the demand *)
+    VStore : REAL := 9.0;           (* m3: receivers and header at the station pressure (storage term of the demand) *)
+    SlopeFilt : REAL := 5.0;        (* s: filter of dp/dt *)
+    TLead : REAL := 15.0;           (* s: look-ahead = start + star-delta + load *)
+    NoDown : REAL := 5.0;           (* kPa: no down while the predicted pressure is more than this below the set value *)
+    LowStop : REAL := 30.0;         (* kPa above the set value: the trim machine stops at minimum speed (low demand) *)
+    LowStart : REAL := 10.0;        (* kPa below the set value: it starts again *)
+    RotGap : REAL := 50.0;          (* h: the lead of a group changes when the gap in loaded hours exceeds this *)
+    RotEvery : REAL := 24.0;        (* h: at most one change in this time *)
+    RemLo : REAL := 610.0;          (* remote set value: PT02 below this -> RemUp more *)
+    RemHi : REAL := 625.0;          (* PT02 above this -> RemDn less *)
+    RemUp : REAL := 5.0;
+    RemDn : REAL := 2.0;
+    RemMin : REAL := 620.0;
+    RemMax : REAL := 690.0;
+    RemEvery : REAL := 60.0;        (* s *)
+    PwrWait : REAL := 10.0;         (* s after the mains are back *)
+    PwrStag : REAL := 15.0;         (* s between two starts (supply inrush) *)
+    LowOfs : REAL := 50.0;          (* low pressure alarm: this far below the set value for LowDly *)
+    LowDly : REAL := 10.0;
+    IlkP : REAL := 550.0;           (* production interlock: below this for IlkDly in production *)
+    IlkDly : REAL := 5.0;
+    IlkRst : REAL := 600.0;         (* interlock off above this *)
+    HighP : REAL := 720.0;          (* high pressure alarm *)
+    TS : REAL := 0.1;               (* model seconds per call *)
+END_VAR
+
+VAR_IN_OUT
+    OpRemEn : BOOL;                 (* operator: remote set value from PT02 enabled *)
+    StatRst : BOOL;                 (* tests: restart the band statistics (pulse, the block clears it) *)
+END_VAR
+
+VAR_OUTPUT
+    ReqRun1 : BOOL;                 (* to machine 1 *)
+    ReqLoad1 : BOOL;
+    Rank1 : INT;                    (* place in the order of its group, 1 = lead *)
+    ReqRun2 : BOOL;                 (* to machine 2 *)
+    ReqLoad2 : BOOL;
+    Rank2 : INT;                    (* place in the order of its group, 1 = lead *)
+    ReqRun3 : BOOL;                 (* to machine 3 *)
+    ReqLoad3 : BOOL;
+    Rank3 : INT;                    (* place in the order of its group, 1 = lead *)
+    ReqRun4 : BOOL;                 (* to machine 4 *)
+    ReqLoad4 : BOOL;
+    Rank4 : INT;                    (* place in the order of its group, 1 = lead *)
+    ReqRun5 : BOOL;                 (* to machine 5 *)
+    ReqLoad5 : BOOL;
+    Rank5 : INT;                    (* place in the order of its group, 1 = lead *)
+    Sp : REAL := 650.0;             (* set value in force (ramped), kPa *)
+    SpTgt : REAL := 650.0;          (* where the ramp goes *)
+    RemSp : REAL := 650.0;          (* production set value after the remote correction *)
+    Prod : BOOL;                    (* production: schedule or input *)
+    Sched : BOOL;                   (* the schedule alone *)
+    TrkOn : BOOL;                   (* to the pressure controller: track while the trim machine does not deliver *)
+    TrkVal : REAL := 25.0;
+    Dem : REAL;                     (* demand: loaded deliveries + trim flow, filtered, l/s *)
+    DpDt : REAL;                    (* filtered slope of the pressure, kPa/s *)
+    PPred : REAL := 650.0;          (* pressure predicted TLead ahead *)
+    Base : REAL;                    (* fixed base wanted now, l/s *)
+    Comb : INT;                     (* machines wanted loaded, as bits: 1 = machine 1, 2 = machine 2, 4 = machine 3 .. *)
+    UpAt : REAL;                    (* demand above this adds a machine, l/s (-1 = no row above) *)
+    DnAt : REAL;                    (* demand below this takes one off (-1 = no row below) *)
+    UpT : REAL;                     (* s the up condition has held *)
+    DnT : REAL;
+    Ctl : INT;                      (* 0 normal, 1 low demand: trim machine stopped, 2 no trim machine: band switching, 3 power return, 4 no mains *)
+    PwrStep : INT;                  (* power return chain: 0 normal, 1 no mains, 2 wait, 3 staggered starts *)
+    PwrTime : REAL;
+    PwrCond : INT;                  (* 0 nothing, 1 mains back, 2 the wait PwrWait, 3 the next start PwrStag *)
+    PwrRel : INT;                   (* machines released to start so far *)
+    Ilk : BOOL;                     (* production interlock output: the plant stops what would make scrap *)
+    AlmLow : BOOL;
+    AlmHigh : BOOL;
+    AlmNoComp : BOOL;               (* every compressor unavailable *)
+    AlmNoTrim : BOOL;               (* trim machine unavailable *)
+    AlmP2Bad : BOOL;                (* PT02 bad: set value back to SpProd *)
+    NUp : INT;                      (* rows up, count *)
+    NDn : INT;
+    NSwap : INT;                    (* lead changes by rotation *)
+    EvIlkT : REAL;                  (* s from "below IlkP" to the interlock output, last time *)
+    StT : REAL;                     (* band statistics since StatRst: s *)
+    StIn : REAL;                    (* s inside set value +- Band *)
+    StMin : REAL;                   (* lowest pressure *)
+    StMax : REAL;                   (* highest pressure *)
+END_VAR
+
+VAR
+    zFirst : BOOL;
+    i : INT;
+    j : INT;
+    k : INT;
+    m : INT;
+    zT : INT;                       (* index of the trim machine, 0 = none *)
+    zNF : INT;                      (* fixed machines *)
+    zNM : INT;                      (* combinations of them: 2 ^ zNF *)
+    aHas : ARRAY[1..5] OF BOOL;
+    aVsd : ARRAY[1..5] OF BOOL;
+    aFad : ARRAY[1..5] OF REAL;
+    aGrp : ARRAY[1..5] OF INT;
+    aAv : ARRAY[1..5] OF BOOL;
+    aRun : ARRAY[1..5] OF BOOL;
+    aLd : ARRAY[1..5] OF BOOL;
+    aHrs : ARRAY[1..5] OF REAL;
+    aSvc : ARRAY[1..5] OF BOOL;
+    aWant : ARRAY[1..5] OF BOOL;    (* fixed machines wanted loaded: the row in force *)
+    aReq : ARRAY[1..5] OF BOOL;     (* what is asked of each machine now *)
+    aFi : ARRAY[1..4] OF INT;       (* the fixed machines' indices *)
+    mBase : ARRAY[0..15] OF REAL;   (* per combination: its fixed base *)
+    mOk : ARRAY[0..15] OF BOOL;     (* every member available *)
+    mCnt : ARRAY[0..15] OF INT;     (* number of fixed machines *)
+    mDup : ARRAY[0..15] OF BOOL;    (* left out: near-duplicate of one with fewer machines *)
+    mScore : ARRAY[0..15] OF INT;   (* starts needed x 1000 + ranks: lower is better *)
+    zTrimAv : BOOL;
+    zTrimOn : BOOL := TRUE;
+    zTrimMax : REAL;
+    zSched : BOOL;
+    zPre : BOOL;
+    zRemT : REAL;
+    zStepKpa : REAL;
+    zPvOld : REAL;
+    zQ : REAL;
+    zBase : REAL;
+    zLower : REAL;
+    zHigher : REAL;
+    zNew : REAL;
+    zGo : INT;                      (* 0 stay, 1 up, 2 down, 3 choose again for the demand *)
+    zBest : INT;
+    zSubst : BOOL;
+    zAntT : REAL;
+    zHiT : REAL;
+    zMbbT : REAL;
+    zSetT : REAL := 1000.0;         (* s since the last row change *)
+    zAllLd : BOOL;
+    zAllRun : BOOL;
+    zFbT : REAL;
+    zPwrOld : INT := -1;
+    zRelT : REAL;
+    zNeed : INT;
+    zOrd : INT;
+    zLowT : REAL;
+    zIlkT : REAL;
+    zHighT : REAL;
+    zAny : BOOL;
+    zBit : INT;
+    zCnt : INT;
+    zSwap : INT;
+END_VAR
+
+VAR RETAIN
+    (* kept over a stop / warm start: the rotation order and the time of the last lead change *)
+    zrInit : BOOL;
+    zrRank : ARRAY[1..5] OF INT;
+    zrRotT : REAL;
+END_VAR

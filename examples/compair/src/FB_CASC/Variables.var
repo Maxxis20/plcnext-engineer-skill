@@ -1,0 +1,27 @@
+VAR_INPUT
+    P : REAL;                       (* pressure at the machine's own switch, kPa *)
+    Vsd : BOOL;                     (* TRUE: variable speed machine on its own pressure controller *)
+    PLoadAt : REAL := 640.0;        (* fixed machine: load below this *)
+    PUnlAt : REAL := 690.0;         (* unload above this *)
+    PiSp : REAL := 660.0;           (* variable machine: set value of its own controller *)
+    Kp : REAL := 1.5;               (* % speed per kPa *)
+    Ti : REAL := 20.0;              (* s *)
+    NMin : REAL := 25.0;            (* minimum speed, % *)
+    RunOn : REAL := 600.0;          (* s unloaded before the stop *)
+    RunFb : BOOL;
+    Supply : BOOL := TRUE;
+    TS : REAL := 0.1;
+END_VAR
+
+VAR_OUTPUT
+    Start : BOOL;
+    LoadCmd : BOOL;
+    SpdSet : REAL := 25.0;
+END_VAR
+
+VAR
+    zI : REAL;
+    zE : REAL;
+    zU : REAL;
+    zOffT : REAL;
+END_VAR

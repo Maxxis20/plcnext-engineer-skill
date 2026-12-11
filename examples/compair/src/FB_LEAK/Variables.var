@@ -1,0 +1,192 @@
+VAR_INPUT
+    Flow : REAL;                    (* station flow FT01, l/s *)
+    FlowBad : BOOL;
+    P1 : REAL;                      (* PT01, kPa *)
+    P2 : REAL;                      (* PT02, kPa *)
+    DpDt : REAL;                    (* filtered slope of PT01, kPa/s *)
+    HV1 : REAL;                     (* hall 1: pipe volume, m3 (0 = no such hall) *)
+    HP1 : REAL;                     (* hall 1 pressure after the zone valve, kPa *)
+    ZvOpened1 : BOOL;               (* zone valve 1 at the open end *)
+    ZvClosed1 : BOOL;               (* at the closed end *)
+    HV2 : REAL;                     (* hall 2: pipe volume, m3 (0 = no such hall) *)
+    HP2 : REAL;                     (* hall 2 pressure after the zone valve, kPa *)
+    ZvOpened2 : BOOL;               (* zone valve 2 at the open end *)
+    ZvClosed2 : BOOL;               (* at the closed end *)
+    HV3 : REAL;                     (* hall 3: pipe volume, m3 (0 = no such hall) *)
+    HP3 : REAL;                     (* hall 3 pressure after the zone valve, kPa *)
+    ZvOpened3 : BOOL;               (* zone valve 3 at the open end *)
+    ZvClosed3 : BOOL;               (* at the closed end *)
+    HV4 : REAL;                     (* hall 4: pipe volume, m3 (0 = no such hall) *)
+    HP4 : REAL;                     (* hall 4 pressure after the zone valve, kPa *)
+    ZvOpened4 : BOOL;               (* zone valve 4 at the open end *)
+    ZvClosed4 : BOOL;               (* at the closed end *)
+    Prod : BOOL;                    (* production (schedule or input), from the master *)
+    ProdIn : BOOL;                  (* the production input alone: aborts a hall test at once *)
+    Clk : REAL;                     (* s of the day *)
+    WDay : INT;                     (* 0 = Monday *)
+    DayNo : DINT;
+    DayPulse : BOOL;                (* one call TRUE at midnight *)
+    PRef : REAL := 650.0;
+    AfterShift : REAL := 1800.0;    (* s without production before the leak rate counts *)
+    StdLim : REAL := 5.0;           (* l/s: FT01 steady = standard deviation below this over Win *)
+    Win : REAL := 600.0;
+    SlopeLim : REAL := 0.3;         (* kPa/s: and the pressure not moving faster than this (the slope is compensated, see Code.st) *)
+    VMain : REAL := 4.0;            (* m3: volume of the main, for that compensation *)
+    AlmFac : REAL := 1.15;          (* alarm above this x the median of the last 4 weeks *)
+    AlmAbs : REAL := 10.0;          (* or this many l/s above it *)
+    TestWDay : INT := 5;            (* hall test: Saturday *)
+    TestHour : REAL := 10.0;
+    TestPMin : REAL := 640.0;       (* PT02 at least this to start a hall *)
+    TestPAbort : REAL := 560.0;     (* abort below this at PT02 *)
+    TestHAbort : REAL := 450.0;     (* abort below this in the hall *)
+    TestSettle : REAL := 10.0;
+    TestLog : REAL := 120.0;
+    TestDecay : REAL := 100.0;      (* kPa: end of the log when the hall has lost this much *)
+    TS : REAL := 0.1;
+END_VAR
+
+VAR_IN_OUT
+    OpTest : BOOL;                  (* operator: start the hall test (pulse, the block clears it) *)
+    OpAbort : BOOL;                 (* operator: abort (pulse) *)
+    OpWeek : BOOL;                  (* tests: close the week now (pulse) *)
+END_VAR
+
+VAR_OUTPUT
+    TestSp : BOOL;                  (* to the master: hold the production set value (the test needs pressure) *)
+    ZvClose1 : BOOL;                (* the test closes zone valve 1 *)
+    HLeak1 : REAL;                  (* last result of hall 1, l/s at 650 kPa *)
+    HDay1 : DINT := -1;             (* model day of that result, -1 = none *)
+    ZvClose2 : BOOL;                (* the test closes zone valve 2 *)
+    HLeak2 : REAL;                  (* last result of hall 2, l/s at 650 kPa *)
+    HDay2 : DINT := -1;             (* model day of that result, -1 = none *)
+    ZvClose3 : BOOL;                (* the test closes zone valve 3 *)
+    HLeak3 : REAL;                  (* last result of hall 3, l/s at 650 kPa *)
+    HDay3 : DINT := -1;             (* model day of that result, -1 = none *)
+    ZvClose4 : BOOL;                (* the test closes zone valve 4 *)
+    HLeak4 : REAL;                  (* last result of hall 4, l/s at 650 kPa *)
+    HDay4 : DINT := -1;             (* model day of that result, -1 = none *)
+    TStep : INT;                    (* hall test chain: 0 idle, 1 pressure, 2 close, 3 settle, 4 log, 5 reopen, 6 next hall, 9 abort: reopen *)
+    TTime : REAL;
+    TCond : INT;
+    THall : INT;                    (* hall under test *)
+    TEnd : INT;                     (* how the last test ended: 1 done, 2 production, 3 PT02 low, 4 hall low, 5 operator, 6 time-out, 7 valve *)
+    TIlk : INT;                     (* start interlock: 0 free, 1 production, 2 running, 3 a zone valve not open *)
+    NTest : INT;                    (* tests done *)
+    AbortT : REAL;                  (* s from the abort to the valve open, last abort *)
+    MainLeak : REAL;                (* total leak - halls, l/s *)
+    LeakOk : BOOL;                  (* the leak rate is being measured now *)
+    LeakNow : REAL;                 (* average of this week's measurement so far, l/s at 650 kPa *)
+    FlowAvg : REAL;                 (* FT01 mean over Win *)
+    FlowStd : REAL;                 (* and its standard deviation *)
+    NSamp : DINT;                   (* samples in this week's measurement *)
+    ProdAvg : REAL;                 (* mean FT01 in this week's production hours *)
+    LeakPct : REAL;                 (* last finished week: leak in % of the production mean *)
+    NWeeks : INT;                   (* finished weeks kept, at most 52 *)
+    W1 : REAL;                      (* finished weeks, 1 = the newest: leak l/s *)
+    WP1 : REAL;                     (* and % *)
+    W2 : REAL;                      (* finished weeks, 1 = the newest: leak l/s *)
+    WP2 : REAL;                     (* and % *)
+    W3 : REAL;                      (* finished weeks, 1 = the newest: leak l/s *)
+    WP3 : REAL;                     (* and % *)
+    W4 : REAL;                      (* finished weeks, 1 = the newest: leak l/s *)
+    WP4 : REAL;                     (* and % *)
+    W5 : REAL;                      (* finished weeks, 1 = the newest: leak l/s *)
+    WP5 : REAL;                     (* and % *)
+    W6 : REAL;                      (* finished weeks, 1 = the newest: leak l/s *)
+    WP6 : REAL;                     (* and % *)
+    W7 : REAL;                      (* finished weeks, 1 = the newest: leak l/s *)
+    WP7 : REAL;                     (* and % *)
+    W8 : REAL;                      (* finished weeks, 1 = the newest: leak l/s *)
+    WP8 : REAL;                     (* and % *)
+    W9 : REAL;                      (* finished weeks, 1 = the newest: leak l/s *)
+    WP9 : REAL;                     (* and % *)
+    W10 : REAL;                      (* finished weeks, 1 = the newest: leak l/s *)
+    WP10 : REAL;                     (* and % *)
+    W11 : REAL;                      (* finished weeks, 1 = the newest: leak l/s *)
+    WP11 : REAL;                     (* and % *)
+    W12 : REAL;                      (* finished weeks, 1 = the newest: leak l/s *)
+    WP12 : REAL;                     (* and % *)
+    Median4 : REAL;                 (* median of the four weeks before the newest *)
+    AlmThr : REAL;                  (* alarm threshold from it *)
+    AlmLeak : BOOL;                 (* the newest week is above the threshold *)
+END_VAR
+
+VAR
+    i : INT;
+    j : INT;
+    k : INT;
+    zFirst : BOOL;
+    (* numbered pins as arrays *)
+    zHV : ARRAY[1..4] OF REAL;
+    zHP : ARRAY[1..4] OF REAL;
+    zZvO : ARRAY[1..4] OF BOOL;
+    zZvC : ARRAY[1..4] OF BOOL;
+    zZvCl : ARRAY[1..4] OF BOOL;
+    (* the hall under test, read safely *)
+    zHVt : REAL;
+    zHPt : REAL;
+    zZvOt : BOOL;
+    zZvCt : BOOL;
+    (* operator pulses *)
+    zTest : BOOL;
+    zAbort : BOOL;
+    zWeek : BOOL;
+    (* flow statistics: ring of samples 10 s apart *)
+    zRing : ARRAY[1..60] OF REAL;
+    zRi : INT;                      (* slot of the newest sample *)
+    zRCnt : INT;                    (* samples in the ring *)
+    zRSize : INT;                   (* ring length Win / 10 *)
+    zRSizeOld : INT;
+    zSmpT : REAL;
+    zTick : BOOL;                   (* a sample is taken in this call *)
+    zSum : REAL;
+    zDev : REAL;
+    (* leak rate conditions *)
+    zNoProdT : REAL;                (* s without production *)
+    zPostT : REAL;                  (* s since the hall test chain is idle *)
+    zAllOpen : BOOL;                (* every existing zone valve open *)
+    zNorm : REAL;
+    (* weekly values *)
+    zW : ARRAY[1..12] OF REAL;
+    zWP : ARRAY[1..12] OF REAL;
+    zMed : ARRAY[1..4] OF REAL;
+    zM : INT;
+    zTmp : REAL;
+    (* hall test chain *)
+    zTestS : REAL;                  (* start time, s of the day *)
+    zClkOld : REAL;
+    zStartReq : BOOL;
+    zTOld : INT;
+    zTNext : INT;
+    zEnt : BOOL;                    (* first call of a step *)
+    zAbCode : INT;
+    zNext : INT;
+    zPs : REAL;                     (* hall pressure at the start of the log *)
+    zPe : REAL;
+    zDtL : REAL;
+    zQ : REAL;
+    zHSum : REAL;                   (* sum of the hall results of this test *)
+    zSetT : REAL;                   (* s the valve is open again after a hall *)
+    zTotal : REAL;
+END_VAR
+
+VAR RETAIN
+    (* kept over a stop / warm start; the outputs are written from them every call *)
+    zrInit : BOOL;
+    zrWk : ARRAY[1..52] OF REAL;    (* weekly leak, l/s at PRef, 1 = newest *)
+    zrWp : ARRAY[1..52] OF REAL;    (* weekly leak, % of the production mean *)
+    zrNWk : INT;
+    zrHLeak : ARRAY[1..4] OF REAL;
+    zrHDay : ARRAY[1..4] OF DINT;
+    zrNTest : INT;
+    zrMain : REAL;
+    (* sums of the running week: an hourly part and the rest of the week (keeps REAL precision) *)
+    zrLkSum : REAL;
+    zrLkA : REAL;
+    zrLkN : DINT;
+    zrPrSum : REAL;
+    zrPrA : REAL;
+    zrPrT : REAL;
+    zrPrTA : REAL;
+    zrChT : REAL;
+END_VAR

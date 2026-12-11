@@ -1,0 +1,128 @@
+VAR_INPUT
+    Dew : REAL;                     (* pressure dew point after the dryers, degC *)
+    DewBad : BOOL;
+    Flow : REAL;                    (* station flow FT01, l/s *)
+    PAvg : REAL;                    (* compressor power, 1 min average, kW (filter cost) *)
+    Dpf1 : REAL;                    (* filter differential pressures, kPa *)
+    Dpf2 : REAL;
+    Av1 : BOOL;                     (* dryer 1 available: in Auto, no fault *)
+    Run1 : BOOL;                    (* dryer 1 running feedback *)
+    DvOpened1 : BOOL;               (* dryer 1 valves at the open end *)
+    Av2 : BOOL;                     (* dryer 2 available: in Auto, no fault *)
+    Run2 : BOOL;                    (* dryer 2 running feedback *)
+    DvOpened2 : BOOL;               (* dryer 2 valves at the open end *)
+    BvOpened : BOOL;                (* bypass valve not closed *)
+    Drain1 : BOOL;                  (* drain alarm contact (1 wet receiver, 2 / 3 dryers, 4 / 5 filters) *)
+    Drain2 : BOOL;                  (* drain alarm contact (1 wet receiver, 2 / 3 dryers, 4 / 5 filters) *)
+    Drain3 : BOOL;                  (* drain alarm contact (1 wet receiver, 2 / 3 dryers, 4 / 5 filters) *)
+    Drain4 : BOOL;                  (* drain alarm contact (1 wet receiver, 2 / 3 dryers, 4 / 5 filters) *)
+    Drain5 : BOOL;                  (* drain alarm contact (1 wet receiver, 2 / 3 dryers, 4 / 5 filters) *)
+    IsoWet1 : BOOL;                 (* hall 1: isolate on wet air (data file) *)
+    IsoWet2 : BOOL;                 (* hall 2: isolate on wet air (data file) *)
+    IsoWet3 : BOOL;                 (* hall 3: isolate on wet air (data file) *)
+    IsoWet4 : BOOL;                 (* hall 4: isolate on wet air (data file) *)
+    Supply : BOOL := TRUE;
+    DewChg : REAL := 7.0;           (* degC: changeover above this for DewChgDly *)
+    DewChgDly : REAL := 600.0;
+    DewAlm : REAL := 10.0;          (* degC: alarm above this for DewAlmDly *)
+    DewAlmDly : REAL := 300.0;
+    CoolT : REAL := 300.0;          (* s: both dryers run together (refrigerant cool-down) *)
+    DrainDly : REAL := 60.0;        (* s: drain contact -> fault *)
+    DryQ : REAL := 400.0;           (* l/s: nominal flow of a dryer (clean filter drop is DpFil at this flow) *)
+    DpFil : REAL := 5.0;            (* kPa: clean filter at DryQ *)
+    HYear : REAL := 4000.0;         (* running hours per year for the cost note *)
+    Price : REAL := 0.15;           (* EUR/kWh *)
+    TS : REAL := 0.1;
+END_VAR
+
+VAR_IN_OUT
+    OpSwap : BOOL;                  (* operator: change the duty dryer (pulse, the block clears it) *)
+    OpByp : BOOL;                   (* operator: ask for the bypass (pulse); needs OpBypCfm within 10 s *)
+    OpBypCfm : BOOL;                (* operator: confirm the bypass (pulse) *)
+    OpBypClose : BOOL;              (* operator: close the bypass (pulse) *)
+    IsoEn1 : BOOL;                  (* operator: hall 1 isolation on wet air enabled *)
+    OpIsoRst1 : BOOL;               (* operator: reopen hall 1 (pulse) *)
+    IsoEn2 : BOOL;                  (* operator: hall 2 isolation on wet air enabled *)
+    OpIsoRst2 : BOOL;               (* operator: reopen hall 2 (pulse) *)
+    IsoEn3 : BOOL;                  (* operator: hall 3 isolation on wet air enabled *)
+    OpIsoRst3 : BOOL;               (* operator: reopen hall 3 (pulse) *)
+    IsoEn4 : BOOL;                  (* operator: hall 4 isolation on wet air enabled *)
+    OpIsoRst4 : BOOL;               (* operator: reopen hall 4 (pulse) *)
+    StatRst : BOOL;                 (* tests: restart DewPeak (pulse) *)
+END_VAR
+
+VAR_OUTPUT
+    Req1 : BOOL;                    (* run request to dryer 1 / 2 *)
+    Req2 : BOOL;
+    DvReq1 : BOOL := TRUE;          (* open request to the valves of dryer 1 / 2 *)
+    DvReq2 : BOOL;
+    BvReq : BOOL;                   (* open request to the bypass valve *)
+    Duty : INT := 1;                (* duty dryer, 1 / 2 *)
+    ChStep : INT;                   (* changeover chain: 0 steady, 1 start standby, 2 both run (cool-down), 3 close the old duty, 4 stop it *)
+    ChTime : REAL;                  (* s in the step *)
+    ChCond : INT;                   (* what the step waits for (see Code.st) *)
+    ChCause : INT;                  (* cause of the last changeover: 1 dew point, 2 duty fault, 3 operator *)
+    NChg : INT;                     (* changeovers done *)
+    EvChgT : REAL;                  (* s from the cause to the standby's run request, last changeover *)
+    HallOk1 : BOOL := TRUE;         (* hall 1 may be open (FALSE: isolated on wet air, operator reopens) *)
+    HallOk2 : BOOL := TRUE;         (* hall 2 may be open (FALSE: isolated on wet air, operator reopens) *)
+    HallOk3 : BOOL := TRUE;         (* hall 3 may be open (FALSE: isolated on wet air, operator reopens) *)
+    HallOk4 : BOOL := TRUE;         (* hall 4 may be open (FALSE: isolated on wet air, operator reopens) *)
+    AlmDew : BOOL;                  (* dew point above DewAlm for DewAlmDly *)
+    AlmNoDry : BOOL;                (* no dryer available *)
+    AlmByp : BOOL;                  (* bypass open *)
+    BypArm : BOOL;                  (* bypass asked, waiting for the confirmation *)
+    BypOk : BOOL;                   (* bypass allowed now: both dryers unavailable *)
+    NBypRef : INT;                  (* bypass requests refused *)
+    AlmDrain1 : BOOL;
+    AlmDrain2 : BOOL;
+    AlmDrain3 : BOOL;
+    AlmDrain4 : BOOL;
+    AlmDrain5 : BOOL;
+    DpClean : REAL;                 (* kPa: what a clean filter would show at the present flow *)
+    Cost1 : REAL;                   (* EUR/year: extra energy from filter 1 / 2 above clean *)
+    Cost2 : REAL;
+    DewPeak : REAL;                 (* highest dew point since StatRst *)
+END_VAR
+
+VAR
+    i : INT;
+    zFirst : BOOL;
+    (* numbered pins as arrays *)
+    zAv : ARRAY[1..2] OF BOOL;      (* dryer available *)
+    zRun : ARRAY[1..2] OF BOOL;     (* dryer running *)
+    zDvOp : ARRAY[1..2] OF BOOL;    (* dryer valves at the open end *)
+    zReq : ARRAY[1..2] OF BOOL;     (* run request out *)
+    zDv : ARRAY[1..2] OF BOOL;      (* valve open request out *)
+    zDrain : ARRAY[1..5] OF BOOL;
+    zDrT : ARRAY[1..5] OF REAL;     (* s the drain contact is on *)
+    zAlmDr : ARRAY[1..5] OF BOOL;
+    zIsoWet : ARRAY[1..4] OF BOOL;
+    zIsoEn : ARRAY[1..4] OF BOOL;
+    zIsoRst : ARRAY[1..4] OF BOOL;
+    zHallOk : ARRAY[1..4] OF BOOL;
+    (* changeover *)
+    zSb : INT;                      (* standby of the present duty *)
+    zFrom : INT;                    (* old duty during a changeover *)
+    zTo : INT;                      (* new duty during a changeover *)
+    zChOld : INT;                   (* step of the last call (step entry) *)
+    zChNext : INT;
+    zCause : INT;                   (* cause present now: 0 none, 1 dew point, 2 duty not available, 3 operator *)
+    zPend : BOOL;                   (* a cause waits in step 0 *)
+    zPendOld : BOOL;
+    zCauseT : REAL;                 (* s since the cause was recognised *)
+    zDewChgT : REAL;                (* s above DewChg *)
+    zDewAlmT : REAL;                (* s above DewAlm *)
+    zDewOld : BOOL;                 (* AlmDew of the last call (rising edge) *)
+    (* bypass *)
+    zBypOpen : BOOL;
+    zArmT : REAL;
+    (* operator pulses, taken over and cleared *)
+    zSwap : BOOL;
+    zBypAsk : BOOL;
+    zBypCfm : BOOL;
+    zBypCls : BOOL;
+    zStatRst : BOOL;
+    (* filters *)
+    zRatio : REAL;
+END_VAR

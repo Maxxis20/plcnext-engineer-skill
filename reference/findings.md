@@ -682,3 +682,45 @@ over REST).
   change in 10 min with a pump at full speed) fired during a storm: the weir held the level still with every pump
   at full speed, and the overflow volume was then logged as invalid. Found by the storm test, fixed by pausing the
   check while the overflow sensor is on. Test such a check with the plant at that limit.
+- **A demand figure built from what the machines deliver needs the storage term** (compressed air station, three
+  compressors on one receiver; **proven** by its step test). Demand = delivery of the loaded machines read too
+  high while the receivers refilled after a step up (one machine too many was added, then minutes above the band)
+  and could not rise above the capacity of the row in force. Corrected by what the volume stores, demand =
+  delivery - 1000 x V x dp/dt / p0 (l/s, V m3, kPa/s, p0 101.3 kPa), the pressure stayed in the band on every
+  step. The same holds for any "supply = demand" estimate over a buffer (a tank level, a thermal store).
+- **A mains failure in the plant model is no device fault**: give a motor block the supply as a process interlock
+  (stops, no latch, runs again by itself). Without it the running dryer latched "feedback lost" and the standby
+  "no feedback after start" during a simulated outage, and a later duty fault found no standby available.
+
+## Compressed air station: selection on the demand, energy against a baseline (2026-12-11, virtual controller, firmware 2026.6.1)
+
+`examples/compair`: three compressors (two fixed, one variable speed trimming) under one master, dryers, leak and
+energy monitoring, and a second copy of the plant under a plain cascade for comparison.
+
+- **A combination chosen from the demand hunts when the demand's mean sits between an up and a down point**
+  (**proven**). With 5..7 l/s between them, a noisy evening demand made the master swap two machines every 10..20
+  min for hours, each swap leaving one machine running unloaded (20 kWh in 3.5 h). A demand estimate also rides
+  the switching transient (a machine starting, another running on, the receivers refilling) for about a minute.
+  What held: no decision on the demand for 60 s after a change; up on the demand only with the trim machine at 95 %
+  or more; up / down timers that count down again instead of resetting on a brief crossing (the decision follows
+  the mean, a real step still switches after the delay); a wider down margin. Find it with a steady probe (a fixed
+  demand between the points, count the changes in an hour), not only with a day test.
+- **A down point below the row's own low end makes a dead zone** (**proven**, a step test failed on it): there the
+  trim machine sits at its minimum and the pressure only creeps up until a "too high" rule steps down. Keep the
+  down point at least at base + trim minimum.
+- **Leave near-duplicate combinations out**: with a twin of the small machine, two small ones made 170 l/s against
+  the large one's 165; as a row of its own, "next higher base" swapped one machine for two to gain 5 l/s. A
+  combination that an available one with fewer machines matches within 10 l/s is not a row; it comes back when the
+  smaller one is unavailable.
+- **Do the arithmetic before chasing an energy target against a baseline**: the baseline's trim machine held its
+  own set value only 27 kPa above the master; at 0.065 % per kPa that is 1.75 %, and the lower pressure also cuts
+  the leak flow, which lowers the delivered m3 as well, so specific power (kWh per m3) improved 1.3 % while kWh fell
+  2.3 %. A "3 % better" target was out of reach with the plant's own numbers.
+- **Page `fill_by` takes an expression with subtraction** (**proven** live): `("M.TRL1 - M.M_Sp", [(-1000, orange),
+  (-20, blue)])` colours a bar against a moving set value. Fixed thresholds against a fixed band showed a healthy
+  pressure orange once the set value moved.
+- **Tests**: a test that holds the production input must wait for the production set value after a download (the
+  program starts at its initial values, here the night set value, then ramps); a run-on begun while a test settles
+  counts in the next part unless the part waits for the machine to stop; end a long run on elapsed model time as
+  well as on the clock (one day run missed its clock condition and ran 3.7 model days); set a stimulus that acts
+  through a square law (a filter's drop with the flow) from the measured response, not from one flow reading.
