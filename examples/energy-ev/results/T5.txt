@@ -1,0 +1,17 @@
+T5  build EEV_141139  2026-12-12 16:32  wall 248 s
+
+T5: priority and strategy, 15 A for three cars (building 135 A).
+    (a) CH01 class 1, CH02 and CH03 class 2, 20 model min at WARP 10 (a rotation): the class-1 car is never paused
+        while a class-2 car charges (LM_VIOL, counted each second, stays at its value; CH01 never paused), and the
+        class-2 cars did rotate (a pause happened).
+    (b) earliest-departure-first: departures CH01 +3 h, CH02 +1 h, CH03 +2 h, plugged CH01, CH03, CH02: the latest
+        departure (CH01) is paused, the earliest (CH02) charges.
+    (c) first-come, same plug order: the latest arrival (CH02) is paused, the first arrival (CH01) charges.
+    (b) and (c) differ only in the strategy and give different cars a pause: the selector moves a value.
+
+PASS  (a) class 1 never paused while class 2 charges: expected LM_VIOL unchanged, CH01 0 pauses, got VIOL 0 -> 0, CH01 0 pauses
+PASS  (a) the class-2 cars rotated: expected >= 2 pauses between CH02 and CH03, got 2
+PASS  (b) earliest-departure-first: CH01 paused, CH02 charging: expected CH01 state 3, CH02 state 2, got {'CH01': 3, 'CH02': 2, 'CH03': 2}
+PASS  (c) first-come: CH02 paused, CH01 charging: expected CH02 state 3, CH01 state 2, got {'CH01': 2, 'CH02': 3, 'CH03': 2}
+
+OVERALL PASS (4 of 4 checks)

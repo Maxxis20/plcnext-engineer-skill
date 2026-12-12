@@ -1,0 +1,9 @@
+T11  build EEV_141139  2026-12-12 14:15  wall 9 s
+
+T11: departure infeasible: CH05 plugs at 10:00 with 40 kWh wanted in 3 h (11 kW gives 33 kWh): "at risk"
+    within one 1 s cycle of the plug-in, and the car charges at once (state 2 within 90 s).
+
+PASS  at risk within one cycle: expected RISK, SMODE 3, replan <= 1 s after the plug-in, got (True, 3, 1)
+PASS  charges at once: expected state 2 within 90 s, got 2
+
+OVERALL PASS (2 of 2 checks)

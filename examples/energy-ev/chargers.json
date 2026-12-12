@@ -1,0 +1,113 @@
+{
+ "_comment": "One entry per charger. rotation: which grid phase charger phase 1 / 2 / 3 is wired to. max_a: charger maximum, A. failsafe_a: the current the charger holds by itself when the controller's link is lost (set in the charger; 16 if unknown). class: 1 fleet / urgent, 2 normal, 3 surplus or cheap hours only. binding: 'model' = the bench's plant model (FB_CAR); a real charger would be read over Modbus TCP or an OCPP gateway into the same pins.",
+ "chargers": [
+  {
+   "id": "CH01",
+   "name": "Bay 1",
+   "rotation": "L1L2L3",
+   "max_a": 16,
+   "failsafe_a": 6,
+   "class": 1,
+   "binding": "model"
+  },
+  {
+   "id": "CH02",
+   "name": "Bay 2",
+   "rotation": "L2L3L1",
+   "max_a": 16,
+   "failsafe_a": 6,
+   "class": 1,
+   "binding": "model"
+  },
+  {
+   "id": "CH03",
+   "name": "Bay 3",
+   "rotation": "L3L1L2",
+   "max_a": 16,
+   "failsafe_a": 6,
+   "class": 2,
+   "binding": "model"
+  },
+  {
+   "id": "CH04",
+   "name": "Bay 4",
+   "rotation": "L1L2L3",
+   "max_a": 16,
+   "failsafe_a": 6,
+   "class": 2,
+   "binding": "model"
+  },
+  {
+   "id": "CH05",
+   "name": "Bay 5",
+   "rotation": "L2L3L1",
+   "max_a": 16,
+   "failsafe_a": 6,
+   "class": 2,
+   "binding": "model"
+  },
+  {
+   "id": "CH06",
+   "name": "Bay 6",
+   "rotation": "L3L1L2",
+   "max_a": 16,
+   "failsafe_a": 6,
+   "class": 2,
+   "binding": "model"
+  },
+  {
+   "id": "CH07",
+   "name": "Bay 7",
+   "rotation": "L1L2L3",
+   "max_a": 16,
+   "failsafe_a": 6,
+   "class": 2,
+   "binding": "model"
+  },
+  {
+   "id": "CH08",
+   "name": "Bay 8",
+   "rotation": "L2L3L1",
+   "max_a": 16,
+   "failsafe_a": 6,
+   "class": 2,
+   "binding": "model"
+  },
+  {
+   "id": "CH09",
+   "name": "Bay 9",
+   "rotation": "L3L1L2",
+   "max_a": 16,
+   "failsafe_a": 6,
+   "class": 2,
+   "binding": "model"
+  },
+  {
+   "id": "CH10",
+   "name": "Bay 10",
+   "rotation": "L1L2L3",
+   "max_a": 16,
+   "failsafe_a": 6,
+   "class": 2,
+   "binding": "model"
+  },
+  {
+   "id": "CH11",
+   "name": "Bay 11",
+   "rotation": "L2L3L1",
+   "max_a": 16,
+   "failsafe_a": 6,
+   "class": 3,
+   "binding": "model"
+  },
+  {
+   "id": "CH12",
+   "name": "Bay 12",
+   "rotation": "L3L1L2",
+   "max_a": 16,
+   "failsafe_a": 6,
+   "class": 3,
+   "binding": "model"
+  }
+ ]
+}

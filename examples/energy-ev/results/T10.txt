@@ -1,0 +1,19 @@
+T10  build EEV_141139  2026-12-12 15:41  wall 797 s
+
+T10: cheapest hours by hand. CH05 alone (three-phase, SOC 20 %), plugs model day 0 (the profile's today) at
+    18:00, departs tomorrow 07:00. 22 kWh -> plan tomorrow 02:00 and 03:00, 11.0 kWh each (spot 2.4, 2.2); 30 kWh
+    -> those plus 8.0 kWh at 04:00 (2.6), planned spot cost 71.4 c. Then the night at WARP 60: the session log
+    line has 30.0 kWh (+-0.1), its spot cost matches the plan (71.4 c +-0.5 %), departure met; the car charged
+    only in the planned hours.
+
+PASS  22 kWh: plan: expected {26: 11.0, 27: 11.0} (tomorrow 02:00, 03:00), got {26: 11.0, 27: 11.0}
+PASS  22 kWh: waiting for the planned hours: expected SMODE 2, state 1, got (2, 1)
+PASS  30 kWh: plan: expected {26: 11.0, 27: 11.0, 28: 8.0}, got {26: 11.0, 27: 11.0, 28: 8.0}
+PASS  30 kWh: planned spot cost: expected 71.40 c, got 71.40 c
+PASS  one log line: expected count + 1, charger 5, got (11, 12, 5)
+PASS  energy: expected 30.0 +- 0.1 kWh, got 29.968 kWh
+PASS  logged spot cost against the plan: expected 71.4 c +- 0.5 %, got 71.37 c
+PASS  departure met: expected DEP 1, got 1
+PASS  charged only in the planned hours: expected hours 2, 3, 4 of tomorrow, got [2, 3, 4]
+
+OVERALL PASS (9 of 9 checks)

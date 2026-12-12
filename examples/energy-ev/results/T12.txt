@@ -1,0 +1,17 @@
+T12  build EEV_141139  2026-12-12 15:49  wall 432 s
+
+T12: peak limit 100 kW, one clock hour from 02:00 (night, the profile's cheap hour: hot water heats to 70
+    degC). Running: CH05 (class 2) and CH11 (class 3) charging, hot water 18 kW, heating 1 (15 kW), ventilation;
+    about 85 kW. Minute 10: +30 kW (115 kW); minute 40: back. Pass: stages shed in ladder order (rising numbers),
+    restored in reverse; no stage restored before its minimum off, none shed longer than its maximum off, none shed
+    again inside its minimum on; the clock hour's import <= 100.0 kWh. WARP 10.
+
+PASS  something was shed (the step acted): expected >= 1 shed, got [1, 2]
+PASS  shed in ladder order: expected rising stage numbers, got [1, 2]
+PASS  restored in reverse: expected falling stage numbers, every shed stage back, got [2, 1]
+PASS  minimum off / maximum off / minimum on kept: expected no violation, got none
+PASS  clock hour's import: expected <= 100.0 kWh, got 81.57 kWh
+note: load before the step: 67.1 kW
+note: events (stage, model s after 02:00): [(1, 714), (2, 774), (-2, 1992), (-1, 2112)]
+
+OVERALL PASS (5 of 5 checks)

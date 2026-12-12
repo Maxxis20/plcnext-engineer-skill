@@ -1,0 +1,31 @@
+VAR_INPUT
+    M1 : REAL;                      (* main meter, A per grid phase *)
+    M2 : REAL;
+    M3 : REAL;
+    Upd : DINT;                     (* the meter's update counter: moves with every new reading *)
+    BadSt : BOOL;                   (* the meter's own status: bad *)
+    StaleS : REAL := 5.0;           (* s without a new reading = lost *)
+    GoodS : REAL := 30.0;           (* s of good readings before the dynamic budget returns *)
+    Lo : REAL := -400.0;            (* plausible range, A *)
+    Hi : REAL := 400.0;
+    NowS : DINT;                    (* model clock, s *)
+    TS : REAL := 0.1;
+END_VAR
+
+VAR_OUTPUT
+    OK : BOOL;                      (* dynamic budget allowed *)
+    IsBad : BOOL;                     (* a reading is bad now: stale, bad status or out of range *)
+    Alm : BOOL;                     (* main meter lost (static budget) *)
+    Cause : INT;                    (* 0 none, 1 stale, 2 bad status, 3 out of range *)
+    StaleT : REAL;                  (* s since the last new reading *)
+    GoodT : REAL;                   (* s of good readings *)
+    TBadS : DINT;                   (* model s the meter was last declared bad (-1 never) *)
+    TOkS : DINT;                    (* model s the dynamic budget last came back (-1 never) *)
+END_VAR
+
+VAR
+    zUpdOld : DINT;
+    zFirst : BOOL;
+    zBadOld : BOOL;
+    zOkOld : BOOL;
+END_VAR

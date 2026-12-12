@@ -1,0 +1,17 @@
+T16  build EEV_141139  2026-12-12 16:01  wall 762 s
+
+T16: counters. (a) import register preset 3 kWh below its maximum (entered as a meter replacement, so the
+    jump is not refused): it wraps within the hour; one roll-over counted, no alarm, and the booked import of
+    the whole run equals the model's own energy within 0.5 %. (b) a full model day at WARP 120 with cars charging:
+    sub-meters + unmetered (2 kW x 24 h) against consumption (import - export + PV), the previous day's booked
+    energies, within 0.5 %. (c) the PV register swapped to a new meter at 500 Wh without a replacement: nothing
+    negative booked, alarm; the replacement entered: alarm off, booking goes on.
+
+PASS  (a) one roll-over, no alarm: expected ROLLS + 1, ALM never, got (0, 1, False)
+PASS  (a) booked import against the model: expected within 0.5 % (and > 100 kWh), got 1126813 vs 1126826 Wh (0.001 %)
+PASS  (b) sub-meters + unmetered against consumption: expected within 0.5 % (EV > 0, PV > 0), got 1513573 vs 1513573 Wh (0.000 %)
+PASS  (c) swap: alarm, nothing negative booked: expected ALM, TOT not below before, REJ up, got (True, 470.06500244140625, 470.06500244140625, 6)
+PASS  (c) replacement entered: alarm off, booking on: expected ALM off, TOT grows, got (False, 470.06500244140625, 472.9620056152344)
+note: previous day (model day 1), Wh: {'MT_IMP_PDAY': 1116291, 'MT_EXP_PDAY': 0, 'MT_PV_PDAY': 397282, 'MT_HVAC_PDAY': 695217, 'MT_LIGHT_PDAY': 533205, 'MT_KIT_PDAY': 82000, 'MT_EV_PDAY': 143221, 'MT_LIFT_PDAY': 11930}
+
+OVERALL PASS (5 of 5 checks)

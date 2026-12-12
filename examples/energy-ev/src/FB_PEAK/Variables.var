@@ -1,0 +1,69 @@
+VAR_INPUT
+    Tick : BOOL;                    (* one call TRUE per model second *)
+    NowS : DINT;                    (* model clock, s *)
+    ImpKW : REAL;                   (* main power, kW, import positive (export negative) *)
+    LimitKW : REAL := 120.0;        (* peak limit, kW (clock-period mean) *)
+    PeriodMin : INT := 60;          (* the billing period, min (60 or 15), fixed on the clock *)
+    ShedMarg : REAL := 2.0;         (* shed when the forecast is above limit - this %, ... *)
+    ShedDly : REAL := 60.0;         (* ... for this long, s *)
+    RestMarg : REAL := 5.0;         (* restore when forecast + stage kW x t_rem / T is below limit - this %, ... *)
+    RestDly : REAL := 120.0;        (* ... for this long, s *)
+    FreezeS : REAL := 120.0;        (* no decision in the last s of the period *)
+    RaiseToPeak : BOOL;             (* raise the limit to the month's peak so far (a lower peak costs nothing) *)
+    MonthPeakKW : REAL;             (* the month's highest period mean so far, kW *)
+    NSt : INT;                      (* stages in the ladder, 1..8 *)
+END_VAR
+
+VAR_IN_OUT
+    StKW : ARRAY[1..8] OF REAL;     (* what each stage frees now, kW (EV stages: measured by the caller) *)
+    StAvail : ARRAY[1..8] OF BOOL;  (* the stage has something to shed now (a class-3 offer, a load that is on) *)
+    StMinOff : ARRAY[1..8] OF REAL; (* s *)
+    StMaxOff : ARRAY[1..8] OF REAL; (* s, 0 = none *)
+    StMinOn : ARRAY[1..8] OF REAL;  (* s after a restore before the stage may be shed again *)
+    Shed : ARRAY[1..8] OF BOOL;     (* result: the stage is shed *)
+    StState : ARRAY[1..8] OF INT;   (* result: 0 on, 1 shed, 2 shed and past its minimum off, 3 back after its maximum off (stays on this period), 4 min on running, 5 nothing to shed *)
+    StT : ARRAY[1..8] OF REAL;      (* result: countdown shown with the state, s (min off left, max off left, min on left) *)
+END_VAR
+
+VAR_OUTPUT
+    EKWh : REAL;                    (* import energy of the running period, kWh *)
+    P1m : REAL;                     (* mean import of the last 60 s, kW *)
+    Fc : REAL;                      (* forecast mean of the period, kW *)
+    Lim : REAL;                     (* the limit in force, kW *)
+    TRem : REAL;                    (* s left in the period *)
+    Step : INT;                     (* the ladder's step: stages shed *)
+    ShedT : REAL;                   (* s the shed condition has held *)
+    RestT : REAL;                   (* s the restore condition has held *)
+    Frozen : BOOL;                  (* last FreezeS of the period: no decisions *)
+    AlmNotReach : BOOL;             (* ladder exhausted and still over the limit: "peak limit not reachable" *)
+    LastPeriodKWh : REAL;           (* energy of the last complete period, kWh *)
+    MaxPeriodKWh : REAL;            (* highest period energy since the last reset of this output (tests write 0 by ResetMax) *)
+    Sheds : DINT;
+    Restores : DINT;
+    EvN : INT;                      (* events in EvLog *)
+END_VAR
+
+VAR_IN_OUT
+    ResetMax : BOOL;                (* test: clear MaxPeriodKWh, EvLog (pulse, the block clears it) *)
+    EvLog : ARRAY[1..16] OF INT;    (* the ladder's decisions in order: +k shed stage k, -k restored, 100 + k back at its maximum off *)
+    EvT : ARRAY[1..16] OF DINT;     (* model s of each decision *)
+END_VAR
+
+VAR
+    i : INT;
+    k : INT;
+    pS : DINT;
+    pos : DINT;
+    lastS : DINT;
+    first : BOOL;
+    ring : ARRAY[0..59] OF REAL;
+    ri : INT;
+    rsum : REAL;
+    offS : ARRAY[1..8] OF REAL;     (* s shed *)
+    onS : ARRAY[1..8] OF REAL;      (* s since the last restore *)
+    back : ARRAY[1..8] OF BOOL;     (* returned at max off: not shed again this period *)
+    kwL : ARRAY[1..8] OF REAL;      (* kW of the stage latched at its shed *)
+    zLim : REAL;
+    j : INT;
+    want : BOOL;
+END_VAR

@@ -1,0 +1,18 @@
+T9  build EEV_141139  2026-12-12 17:01  wall 684 s
+
+T9: a weekday with 12 cars at WARP 60. Cars arrive 07:00..09:00 with departures 15:00..18:00 and 8..30 kWh
+    (two class 1, two class 3 per chargers.json; three single-phase). Pass: never above the fuse (250 A), the main
+    above I_set + 1 A for no run longer than 10 s (judged by the monitor: total time over, last time over); every
+    feasible departure met (each car the scheduler planned: session log, the kWh reached before the departure),
+    the at-risk ones listed with what they got, and at least one car
+    planned rather than at once (otherwise the scheduler was not tested).
+
+PASS  never above the fuse: expected max < 250 A, got 225.0 A
+PASS  no run above I_set + 1 A longer than 10 s: expected longest run <= 10 s, got 0.0 s (0 s over in all)
+PASS  12 sessions logged: expected 12, got 12
+PASS  the scheduler planned cars (not all at once): expected >= 1 session never at risk, got ['CH07', 'CH02', 'CH09', 'CH01']
+PASS  every feasible departure met: each car the scheduler planned (never at risk): expected none missed, got none
+note: sessions (dep met, at risk, kWh): {'CH12': (1, True, 29.97), 'CH08': (0, True, 11.93), 'CH04': (1, True, 19.96), 'CH11': (0, True, 21.91), 'CH07': (1, False, 7.97), 'CH03': (1, True, 14.97), 'CH10': (1, True, 19.97), 'CH06': (1, True, 29.97), 'CH02': (1, False, 11.97), 'CH09': (1, False, 14.97), 'CH05': (1, True, 24.97), 'CH01': (1, False, 7.97)}; called at risk while plugged: ['CH03', 'CH04', 'CH05', 'CH06', 'CH08', 'CH10', 'CH11', 'CH12']
+note: at risk and missed (the day asks 220 kWh against the peak limit's EV capacity; an at-risk car charges at once and is listed, as the task's T9 says): {'CH08': '11.93 of 12 kWh', 'CH11': '21.91 of 25 kWh'}
+
+OVERALL PASS (5 of 5 checks)

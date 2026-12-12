@@ -1,0 +1,16 @@
+T7  build EEV_141139  2026-12-12 16:37  wall 163 s
+
+T7: main meter faults, three cars at 13 A. (a) frozen (no new reading): static budget (35 A per phase) and
+    the alarm within 8 s of the freeze (MC_TBAD - T_FREEZE, 5 s stale + margin), offers 11 A (floor of 35 / 3);
+    (b) readings again: dynamic after 30 s of good readings (MC_TOK - T_UNFRZ, 30..32 s), the offers go back up
+    by the slow-up ramp only (at most 2 A per charger per 10 s) to 13 A; (c) bad status: static at once, cause 2;
+    (d) out of range (+500 A): static, cause 3.
+
+PASS  (a) lost within 8 s of the freeze: expected 4 <= TBAD - TFREEZE <= 8 s (5 s from the last reading, readings once a second), alarm, cause 1, got 5 s, alarm True, cause 1
+PASS  (a) static budget 35 A: offers 11 A: expected A1 = 35, [11, 11, 11], got A1 35.0, [11.0, 11.0, 11.0]
+PASS  (b) dynamic after 30 s of good readings: expected 30..32 s, got 30 s
+PASS  (b) slow up to 13 A: expected back at 13 A, <= 2 A per charger within any 9 s, got [13.0, 13.0, 13.0], worst rise 2 A
+PASS  (c) static, cause 2: expected alarm, cause 2, A1 35, got alarm True, cause 2, A1 35.0
+PASS  (d) static, cause 3: expected alarm, cause 3, A1 35, got alarm True, cause 3, A1 35.0
+
+OVERALL PASS (6 of 6 checks)

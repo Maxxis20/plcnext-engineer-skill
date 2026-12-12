@@ -1,0 +1,61 @@
+VAR_INPUT
+    Reg : DINT;                     (* register reading, whole Wh, 0..RegMax, then 0 again *)
+    RegMax : DINT := 99999999;      (* largest register value (an 8-digit register) *)
+    MaxKW : REAL;                   (* largest plausible power of this meter, kW (0: only a standing register fits) *)
+    Tick : BOOL;                    (* one call TRUE per model second: a reading is judged *)
+    NowS : DINT;                    (* model clock, s since Monday 00:00 of week 0 *)
+    HourP : BOOL;                   (* one call: a clock hour begins *)
+    DayP : BOOL;                    (* one call: a day begins *)
+    MonthP : BOOL;                  (* one call: a month begins *)
+    Grace : REAL := 60.0;           (* s after a start in which every reading becomes the base, silently *)
+    GapMax : DINT := 900;           (* s: the plausibility limit grows with the time since the last booked reading up to this *)
+END_VAR
+
+VAR_IN_OUT
+    ReplOld : DINT;                 (* meter replacement: the old meter's final reading, Wh *)
+    ReplNew : DINT;                 (* meter replacement: the new meter's start reading, Wh *)
+    ReplApply : BOOL;               (* pulse: book the replacement (the block clears it) *)
+END_VAR
+
+VAR_OUTPUT
+    TotKWh : DINT;                  (* booked total, whole kWh (exact) *)
+    TotWh : INT;                    (* booked total, the Wh above TotKWh, 0..999 *)
+    TotKWhR : REAL;                 (* booked total, kWh, for display only (7 digits) *)
+    HourWh : DINT;                  (* booked in the running clock hour *)
+    PrevHourWh : DINT;              (* booked in the last complete hour *)
+    DayWh : DINT;
+    PrevDayWh : DINT;
+    MonthWh : DINT;
+    PrevMonthWh : DINT;
+    Flag : BOOL;                    (* the running hour has a refused reading (or began with the alarm on) *)
+    PrevFlag : BOOL;                (* Flag of the last complete hour *)
+    Alm : BOOL;                     (* a reading was refused; until a reading fits again or a replacement is applied *)
+    Rolls : DINT;                   (* register roll-overs booked *)
+    Rejects : DINT;                 (* readings refused (one per second while refused) *)
+    Last : DINT;                    (* last accepted reading (the base), Wh *)
+    DeltaWh : DINT;                 (* booked in this call (for the KPI block), Wh *)
+    TRollS : DINT;                  (* model s of the last roll-over (-1 none) *)
+    TRejS : DINT;                   (* model s of the last refused reading (-1 none) *)
+    InGrace : BOOL;                 (* the start grace is running: readings become the base *)
+END_VAR
+
+VAR
+    zFirst : BOOL;                  (* FALSE in the first call after a start *)
+    zUp : REAL;                     (* s counted since the start, up to Grace + 1 *)
+    zSince : DINT;                  (* s since the last reading that booked something *)
+    zEl : DINT;                     (* zSince, at most GapMax *)
+    zLim : REAL;                    (* largest step that fits now, Wh *)
+    zD : DINT;                      (* the step of this reading, Wh *)
+    zA : DINT;
+    zB : DINT;                      (* to book in this call, Wh, never negative *)
+    zK : DINT;
+    zOk : BOOL;
+    zRoll : BOOL;
+    zBooked : BOOL;                 (* something was booked since the start (a 0 base is then never replaced) *)
+END_VAR
+
+VAR RETAIN
+    zrKWh : DINT;                   (* booked total, whole kWh *)
+    zrWh : DINT;                    (* booked total, Wh above zrKWh, 0..999 *)
+    zrRolls : DINT;
+END_VAR

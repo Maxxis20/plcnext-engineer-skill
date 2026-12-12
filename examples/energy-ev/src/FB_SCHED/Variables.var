@@ -1,0 +1,83 @@
+VAR_INPUT
+    N : INT;                        (* chargers, 1..16 *)
+    Tick : BOOL;                    (* one call TRUE per model second: plans only on it *)
+    NowS : DINT;                    (* model s since Monday 00:00 of week 0 *)
+    Valid : BOOL;                   (* prices usable and no tomorrow-missing alarm; FALSE: every car at once *)
+    Version : DINT;                 (* FB_SPOT.Version: a new price array *)
+    LimitKW : REAL := 120.0;        (* peak limit, kW (mean of the clock hour) *)
+    CapMargin : REAL := 0.05;       (* EV capacity = LimitKW x (1 - CapMargin) - building forecast *)
+    P3 : REAL := 11.0;              (* expected power of a three-phase car (or phases not yet learnt), kW *)
+    P1 : REAL := 3.7;               (* expected power of a single-phase car, kW *)
+    Signal : INT;                   (* FB_SPOT.Signal: 0 normal, 1 cheap, 2 expensive *)
+    CapA : REAL := 16.0;            (* the cap given while a car may charge, A *)
+    LeadKWh : REAL := 0.05;         (* stop this much early: the car runs on for a few seconds after a stop *)
+END_VAR
+
+VAR_IN_OUT
+    Pr : ARRAY[0..47] OF REAL;      (* FB_SPOT.Pr: spot by hour, [0] = today 00:00 *)
+    Kn : ARRAY[0..47] OF BOOL;      (* FB_SPOT.Kn *)
+    BldFc : ARRAY[0..47] OF REAL;   (* forecast building load by hour index, kW *)
+    Plug : ARRAY[1..16] OF BOOL;    (* a session is active *)
+    Cls : ARRAY[1..16] OF INT;      (* 1 fleet / urgent .. 3 surplus or cheap only *)
+    Dep : ARRAY[1..16] OF DINT;     (* departure, model s; -1 unknown *)
+    ReqKWh : ARRAY[1..16] OF REAL;  (* kWh wanted in this session; 0 unknown *)
+    SessKWh : ARRAY[1..16] OF REAL; (* kWh delivered in this session *)
+    PhK : ARRAY[1..16] OF BOOL;     (* the car's phases are learnt *)
+    Single : ARRAY[1..16] OF BOOL;  (* a single-phase car (valid with PhK) *)
+    CapS : ARRAY[1..16] OF REAL;    (* out: schedule cap, A: 0 hold, CapA may charge *)
+    Risk : ARRAY[1..16] OF BOOL;    (* out: departure at risk *)
+    Mode : ARRAY[1..16] OF INT;     (* out: 0 no session, 1 at once, 2 planned, 3 at risk (at once), 4 class 3 cheap hours only, 5 done *)
+    PlanKWh : ARRAY[1..768] OF REAL;    (* out: plan, charger i hour index h (0..47) at (i - 1) * 48 + h + 1, kWh *)
+    PlanCost : ARRAY[1..16] OF REAL;    (* out: planned spot cost of the remaining kWh, c (known hours only) *)
+END_VAR
+
+VAR_OUTPUT
+    Replans : DINT;                 (* plans made *)
+    LastS : DINT;                   (* model s of the last plan *)
+    PlanBase : DINT;                (* model s of hour index 0 of the plan (00:00 of the plan's day) *)
+    HourIdx : INT;                  (* running hour index into the plan, -1 outside *)
+    NPlanned : INT;                 (* cars in mode 2 *)
+    NRisk : INT;                    (* cars at risk *)
+    NAtOnce : INT;                  (* cars charging at once (mode 1 or 3, or every car while not valid) *)
+    NDone : INT;                    (* cars done *)
+END_VAR
+
+VAR
+    zInit : BOOL;
+    zRe : BOOL;
+    zVer : DINT;
+    zValid : BOOL;
+    zHrAbs : DINT;
+    zPlug : ARRAY[1..16] OF BOOL;
+    zDep : ARRAY[1..16] OF DINT;
+    zReq : ARRAY[1..16] OF REAL;
+    zPhK : ARRAY[1..16] OF BOOL;
+    zUsed : ARRAY[1..16] OF BOOL;
+    zHrKWh : ARRAY[1..16] OF REAL;  (* SessKWh at the start of the running hour or of the plan *)
+    zHrIdx : ARRAY[1..16] OF INT;   (* the hour index zHrKWh belongs to *)
+    zCap : ARRAY[0..47] OF REAL;    (* EV capacity left per hour, kWh *)
+    zE : ARRAY[0..47] OF REAL;      (* what the car being planned can take per hour, kWh *)
+    zCh : ARRAY[0..47] OF BOOL;     (* hour chosen for the car being planned *)
+    zRisk : BOOL;
+    i : INT;
+    h : INT;
+    b : INT;
+    k : INT;
+    it : INT;
+    it2 : INT;
+    best : INT;
+    hNow : INT;
+    hEnd : INT;
+    hc : INT;
+    nowRel : DINT;
+    dRel : DINT;
+    s0 : DINT;
+    s1 : DINT;
+    frac0 : REAL;
+    fr : REAL;
+    pw : REAL;
+    rem : REAL;
+    need : REAL;
+    take : REAL;
+    beyond : REAL;
+END_VAR

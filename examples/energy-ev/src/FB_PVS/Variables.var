@@ -1,0 +1,39 @@
+VAR_INPUT
+    N : INT;
+    Tick : BOOL;                    (* one call TRUE per model second *)
+    ExportKW : REAL;                (* net export at the main, kW, signed (negative while importing) *)
+    StartKW3 : REAL := 4.1;         (* start at this surplus or more (6 A x 3 x 230 V), kW ... *)
+    StartKW1 : REAL := 1.4;         (* ... single-phase car *)
+    StopKW3 : REAL := 3.5;          (* stop below this, kW ... *)
+    StopKW1 : REAL := 1.2;          (* ... single-phase car *)
+    StartS : REAL := 300.0;         (* the start level must hold this long, s *)
+    StopS : REAL := 600.0;          (* below the stop level this long ends the PV session, s *)
+    MaxA : REAL := 16.0;
+END_VAR
+
+VAR_IN_OUT
+    Mode : ARRAY[1..16] OF INT;     (* per charger: 0 off, 1 surplus only, 2 blend (6 A from the grid, the surplus on top) *)
+    Plug : ARRAY[1..16] OF BOOL;    (* a car is there and wants current *)
+    EvKW : ARRAY[1..16] OF REAL;    (* the charger's power now, kW *)
+    Single : ARRAY[1..16] OF BOOL;
+    CapPV : ARRAY[1..16] OF REAL;   (* out: the current PV mode allows, A *)
+    Act : ARRAY[1..16] OF BOOL;     (* out: PV session active (start level held StartS) *)
+    StT : ARRAY[1..16] OF REAL;     (* out: s the start level has held *)
+    SpT : ARRAY[1..16] OF REAL;     (* out: s below the stop level *)
+END_VAR
+
+VAR_OUTPUT
+    SurplusKW : REAL;               (* export + the power of the cars in PV mode, kW *)
+    LeftKW : REAL;                  (* surplus not handed out, kW *)
+END_VAR
+
+VAR
+    i : INT;
+    rem : REAL;
+    vph : REAL;
+    a : REAL;
+    k : DINT;
+    stk : REAL;
+    spk : REAL;
+    cap : REAL;
+END_VAR

@@ -1,0 +1,13 @@
+T4  build EEV_141139  2026-12-12 16:28  wall 600 s
+
+T4: fair rotation. Building 135 A: 15 A left for three cars. Pass: two at 7 A and one paused (60 s after
+    the plug-in, WARP 1); then 90 model minutes at WARP 10 from the plug-in: every car charged 60 +- 15 min, no
+    completed pause under 2 min, the cars' energies within 20 % of each other.
+
+PASS  two at 7 A, one paused: expected [0, 7, 7], one in state 3, got [0.0, 7.0, 7.0], states [3, 2, 2]
+PASS  each charged 60 +- 15 min of 90: expected 45..75 min each, got ['60.0', '60.1', '60.1']
+PASS  no pause under 2 min: expected >= 120 s (shortest completed pause per car), got ['900', '900', '900']
+PASS  energies within 20 %: expected (max - min) / max <= 20 %, got ['4.78', '4.74', '4.78'] kWh, 0.8 %
+note: model minutes run: 90.1, rotations 15, forced pauses 3
+
+OVERALL PASS (4 of 4 checks)

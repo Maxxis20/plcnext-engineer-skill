@@ -1,0 +1,76 @@
+VAR_INPUT
+    Src : INT := 1;                 (* 0 live from the MQTT price bridge, 1 the built-in profile *)
+    Tick : BOOL;                    (* one call TRUE per model second: all work is done on it *)
+    NowS : DINT;                    (* model s since Monday 00:00 of week 0 *)
+    LiveOK : BOOL;                  (* live: broker connected, a complete message read, bridge valid, its beat moved within 60 s *)
+    LiveHour : INT;                 (* live: the bridge's running local hour 0..23 (LiveP[0] belongs to it) *)
+    LiveKnown : INT;                (* live: hours known from the running one, 1..48 *)
+    ForceInvalid : BOOL;            (* test: the price array is not valid *)
+    TomMissing : BOOL;              (* test, profile mode: tomorrow not yet published *)
+    ProfDay : DINT;                 (* model day on which the profile's today applies; the next day its tomorrow; then they alternate *)
+    MarginC : REAL := 0.5;          (* retail margin, c/kWh *)
+    NetC : REAL := 3.2;             (* network energy fee, c/kWh *)
+    TaxC : REAL := 2.8;             (* electricity tax, c/kWh *)
+    ExpFeeC : REAL := 0.3;          (* export credited at spot minus this, c/kWh *)
+    CheapRank : INT := 6;           (* normal -> cheap at rank <= this *)
+    CheapLeave : INT := 8;          (* cheap -> normal at rank above this *)
+    ExpRank : INT := 19;            (* normal -> expensive at rank >= this (less the hours missing of 24) *)
+    ExpLeave : INT := 17;           (* expensive -> normal at rank below this (less the hours missing of 24) *)
+    MinSpread : REAL := 3.0;        (* max - min of the next 24 h below this: all normal, c/kWh *)
+    HwNormal : REAL := 60.0;        (* hot water set value, degC *)
+    HwCheap : REAL := 70.0;
+    HwExp : REAL := 55.0;           (* expensive: heater blocked while above 55 degC *)
+    PreCoolK : REAL := 1.0;         (* cooling set value offset, K *)
+    AlmTomH : INT := 18;            (* tomorrow still missing at or after this hour: alarm *)
+END_VAR
+
+VAR_IN_OUT
+    LiveP : ARRAY[0..47] OF REAL;   (* live prices, c/kWh, [0] = the bridge's running hour *)
+    ProfToday : ARRAY[0..23] OF REAL;   (* built-in profile, c/kWh *)
+    ProfTom : ARRAY[0..23] OF REAL;
+    Pr : ARRAY[0..47] OF REAL;      (* out: spot by hour, c/kWh; [0] = today 00:00 of the model day, [24] = tomorrow 00:00 *)
+    Kn : ARRAY[0..47] OF BOOL;      (* out: the hour's price is known *)
+END_VAR
+
+VAR_OUTPUT
+    Valid : BOOL;                   (* the prices are usable *)
+    PNow : REAL;                    (* spot of the running hour, c/kWh (0 when unknown) *)
+    CostNow : REAL;                 (* spot + margin + network fee + tax, c/kWh *)
+    ExpNow : REAL;                  (* export credit: spot - export fee, c/kWh *)
+    Rank : INT;                     (* rank of the running hour in the known hours of the next 24 h, 1 = cheapest; 0 unknown *)
+    Signal : INT;                   (* shiftable loads: 0 normal, 1 cheap, 2 expensive *)
+    Spread : REAL;                  (* max - min of the known hours of the next 24 h, c/kWh *)
+    PMin : REAL;                    (* lowest of them *)
+    PMax : REAL;                    (* highest of them *)
+    HwSet : REAL;                   (* hot water thermostat set value, degC *)
+    PreCool : REAL;                 (* cooling set value offset, K: -PreCoolK cheap, +PreCoolK expensive *)
+    AlmInvalid : BOOL;              (* the price array is not valid *)
+    AlmTomMissing : BOOL;           (* tomorrow's prices still missing at or after AlmTomH *)
+    Plaus : BOOL;                   (* every known hour inside -50..+400 c/kWh *)
+    TomKnown : BOOL;                (* all 24 hours of tomorrow are known *)
+    NKnown : INT;                   (* known hours of the 48 *)
+    NWin : INT;                     (* known hours of the next 24 h (from the running one) *)
+    Version : DINT;                 (* +1 whenever Pr, Kn or Valid change: the scheduler replans on it *)
+    DayNow : DINT;                  (* model day *)
+    HourNow : INT;                  (* model hour 0..23 *)
+    Shifts : DINT;                  (* midnight shifts done (live) *)
+    Drops : DINT;                   (* the array dropped or rebuilt after a clock jump or a source change *)
+END_VAR
+
+VAR
+    zInit : BOOL;
+    zDay : DINT;
+    zSrc : INT;
+    zValid : BOOL;
+    zChg : BOOL;
+    zSig : INT;
+    zK : DINT;
+    zEven : BOOL;
+    zP : REAL;
+    zB : BOOL;
+    zErk : INT;
+    zElv : INT;
+    i : INT;
+    j : INT;
+    nLess : INT;
+END_VAR

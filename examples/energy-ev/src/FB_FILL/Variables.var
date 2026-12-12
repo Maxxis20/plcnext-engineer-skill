@@ -1,0 +1,44 @@
+VAR_INPUT
+    N : INT;                        (* chargers in the arrays, 1..16 *)
+    A1 : REAL;                      (* available EV current on grid phase L1, A *)
+    A2 : REAL;
+    A3 : REAL;
+END_VAR
+
+VAR_IN_OUT
+    Inc : ARRAY[1..16] OF BOOL;     (* taking part (candidate, not paused) *)
+    Cap : ARRAY[1..16] OF REAL;     (* the charger's own cap: car request, charger max, peak / schedule / PV budgets, A *)
+    U1 : ARRAY[1..16] OF BOOL;      (* uses grid phase L1 *)
+    U2 : ARRAY[1..16] OF BOOL;
+    U3 : ARRAY[1..16] OF BOOL;
+    Alloc : ARRAY[1..16] OF REAL;   (* result, A (whole A; 0 for those not taking part) *)
+END_VAR
+
+VAR_OUTPUT
+    Fail : BOOL;                    (* the share fell below 6 A: someone must pause *)
+    FailP : INT;                    (* the grid phase where it fell (1..3) *)
+    P1 : REAL;                      (* planned EV current per grid phase, A *)
+    P2 : REAL;
+    P3 : REAL;
+END_VAR
+
+VAR
+    i : INT;
+    it : INT;
+    go : BOOL;
+    r1 : REAL;
+    r2 : REAL;
+    r3 : REAL;
+    n1 : INT;
+    n2 : INT;
+    n3 : INT;
+    s : REAL;
+    smin : REAL;
+    pm : INT;
+    cm : REAL;
+    ci : INT;
+    a : REAL;
+    k : DINT;
+    dn : ARRAY[1..16] OF BOOL;
+    up : BOOL;
+END_VAR

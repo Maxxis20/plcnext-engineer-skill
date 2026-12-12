@@ -1,0 +1,40 @@
+VAR_INPUT
+    Plug : BOOL;                    (* test input: a car is plugged in *)
+    Phases : INT := 3;              (* the car charges on 1 or 3 phases (a single-phase car uses charger phase CarPh) *)
+    CarPh : INT := 1;               (* the charger phase a single-phase car uses, 1..3 *)
+    CarMaxA : REAL := 16.0;         (* the car's own maximum current, A *)
+    SocStart : REAL := 20.0;        (* SOC at plug-in, % *)
+    BatKWh : REAL := 60.0;          (* battery, kWh *)
+    Offer : REAL;                   (* pilot current offered by the controller, A *)
+    Enable : BOOL;                  (* charging enabled by the controller *)
+    CommsCut : BOOL;                (* test: the charger's link to the controller is cut; the charger then holds its failsafe current *)
+    FailsafeA : REAL := 6.0;        (* the charger's own failsafe current, A *)
+    FaultSim : BOOL;                (* test: the charger reports a fault (pilot state E/F) and stops *)
+    TS : REAL := 0.1;               (* model seconds per call *)
+END_VAR
+
+VAR_OUTPUT
+    Plugged : BOOL;                 (* to the controller: a car is connected (pilot state B or C) *)
+    ReqA : REAL;                    (* the car's requested current, A; 0 = full *)
+    I1 : REAL;                      (* actual current on charger phase 1, A *)
+    I2 : REAL;
+    I3 : REAL;
+    EWh : REAL;                     (* session energy register, Wh (starts at 0 at plug-in) *)
+    Beat : DINT;                    (* heartbeat: counts once per second while the link is up *)
+    Fault : BOOL;                   (* fault reported by the charger *)
+    Soc : REAL;                     (* state of charge, % *)
+    IAct : REAL;                    (* current per used phase, A *)
+    Pilot : REAL;                   (* the pilot the car sees (failsafe while the link is cut), A *)
+END_VAR
+
+VAR
+    zPlugOld : BOOL;
+    zPend : REAL;                   (* pilot change waiting for the dead time *)
+    zPendT : REAL;
+    zCmd : REAL;                    (* pilot after the dead time *)
+    zWake : REAL;                   (* s the car has been offered current while not drawing *)
+    zHad : BOOL;                    (* the car has charged in this session (a pause then needs the wake-up) *)
+    zBeatT : REAL;
+    zTgt : REAL;
+    zP : REAL;
+END_VAR

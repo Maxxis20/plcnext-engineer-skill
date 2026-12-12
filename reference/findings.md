@@ -724,3 +724,62 @@ energy monitoring, and a second copy of the plant under a plain cascade for comp
   counts in the next part unless the part waits for the machine to stop; end a long run on elapsed model time as
   well as on the clock (one day run missed its clock condition and ran 3.7 model days); set a stimulus that acts
   through a square law (a filter's drop with the flow) from the measured response, not from one flow reading.
+
+## Energy management and EV charging: arrays into blocks, runtime exceptions, tests that must move a value (2026-12-12, virtual controller, firmware 2026.6.1)
+
+`examples/energy-ev`: twelve chargers of one type, dynamic load management per phase, peak limit with a shedding
+ladder, spot price (bridge or profile), EV scheduler, PV surplus, metering; 19 POUs, about 3000 lines of generated
+ST, 1569 `{ EHMI }` variables, 350 kB project.
+
+- **`AND` / `OR` do not short-circuit** (**proven**, the hard way): `IF j > 0 AND offS[j] >= x THEN` evaluates
+  `offS[0]` when `j` is 0. It compiles with 0 errors, 0 warnings; at run time the task throws, the cockpit's FAIL
+  lamp goes red, RUN stays green and every variable stands still (REST keeps answering with frozen values, so a
+  test only sees "the clock does not move"). Put the index inside the IF: `IF j > 0 THEN ok := offS[j] >= x;
+  END_IF;`. Grep a block for `> 0 AND .*\[` before the first write.
+- **Where the exception is**: Cockpit > Notifications, the row `Arp.Plc.Esm.Exception` (sender ESM); double-click
+  it and the text below names the exception, the program, the task and the block (`IndexOutOfRangeException ...
+  at .FB_PEAK.__Process`). `pxe.sh click` on "Notifications", `vm.sh gui "dclick x y"` on the row, then `shot`.
+  Engineer's Online Log also shows it, as `MSG_ONL0156 Array index out of range.` followed by `MSG_ONL0153 A
+  runtime exception occurred on the device.` (the same code MSG_ONL0156 also appears with harmless text after a
+  write: read the description). After a write, check that the model clock moves before starting a test.
+- **Arrays into a block by `VAR_IN_OUT`** (**proven**): `ARRAY[1..16] OF BOOL / INT / DINT / REAL` and
+  `ARRAY[1..768] OF REAL`, `ARRAY[0..47]`, from program variables into a block, and from a block's own `VAR`
+  arrays into an inner block's `VAR_IN_OUT` (the load management hands its working copies to the water-fill
+  block). The program declares the arrays once; no copy per call. 22 array pins on one block compile.
+- **More ST** (**proven**, compiled and ran): `SIN`, `LIMIT`, `SEL(cond, a, b)` as a function in an expression,
+  `MIN` / `MAX` nested, `DINT` `MOD` / `/` for a calendar, a Park-Miller random generator in `DINT` with Schrage's
+  method (no overflow), `WHILE` with an iteration cap, `CASE` with one branch per charger (12 branches of 60 lines).
+- **A variable named `TP`** gives the warning "named like a program organization unit" (`TP` is the pulse timer).
+  The skill's `FB_MQTT_SUB` has one (its transmit position); in a copy rename it (`TXPOS`, 14 places).
+- **One control cycle per model second at every warp**: the plant and the blocks run `NSUB` sub-steps per task
+  cycle, and the load management runs only in the sub-step where the model second rolls over (`TICK`). Its 1 s
+  loop stays a 1 s loop at x60 (12 chargers, x120 = 24 sub-steps per 100 ms cycle, CPU load stayed in single
+  digits). A platform that scales one tick by the warp turns the same loop into a 6 s loop at x60.
+- **Latch the evidence**: delays are judged on model-second stamps the program writes at the moment (plug-in,
+  offer at its maximum, comms declared lost, meter declared bad, dynamic again, a test step applied, each shed and
+  restore of the ladder with its time). A REST poll only samples. A delay counted from a heartbeat that moves once
+  a second is 9..10 s after the cut for a 10 s timeout: the test bound starts at the last beat, not at the cut.
+- **A check must move a value**: each test first shows the stimulus acted (the main above the set value after a
+  step, an energy above 0, a car paused, the class selector giving different cars a pause) before it judges the
+  reaction.
+- **State carried from one test part to the next** (**seen**): a "scarcity episode" (charged minutes counted for
+  fair rotation) outlived the unplugging of every car, so the next part's first car carried 10 s of "charged
+  minutes" and was paused first. Fixed in the logic (no candidate left ends the episode at once), not in the test.
+- **A plant model can make a requirement unreachable**: with the task's car (2 s dead time, 3 s first-order
+  lag), the main cannot come within 1 A of the set value 10 s after a 29 A step whatever the control does (1 s
+  tick + 2 s + 3 x ln 29 = 13 s; measured 11 s). Work the model's own response out before calling a test failed,
+  and say so in the result.
+- **Keep a test off a rounding edge** (**seen**): a budget of exactly 28 A for two cars (14 A each, rounded down to
+  whole amperes) came out as 27.99 A on the next build, because a lagging car model approaches its 6 A
+  failsafe current and never reaches it: 13 A each, test failed after passing once. Pick the stimulus so the
+  expected share has margin on both sides (29 A -> 14.5 -> 14 A).
+- **Time a reaction from where its input crossed the level, not from the write** (**seen**): the model's cloud has
+  a 30 s filter, so the PV surplus fell below the 3.5 kW stop level about 20 s after `S_CLOUD` was written; the
+  "ends after 10 min" check timed from the write read 623 s. Time it from the first sample below the level.
+- **Check the scenario's other consumers of the same input** (**seen**): a PV test at 13:00 on an odd model day
+  fell into the price profile's cheap hour; the hot water heaters (price-driven, +18 kW) started and took the
+  surplus away. Choose the day / hour so only the block under test reacts.
+- **Subagents beside the bench** wrote the spot price / scheduler, the metering / KPI / session log and the
+  four pages offline (each with a Python reference model or a preview render); every block compiled 0 / 0 at the
+  first full build. Give them the pins of the caller (names, types, call order, Tick and TS conventions) in the
+  subagent's prompt; keep the one caller on the controller.

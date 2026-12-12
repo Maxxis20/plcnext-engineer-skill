@@ -1,0 +1,79 @@
+VAR_INPUT
+    Plugged : BOOL;                 (* from the charger: a car is connected *)
+    ReqA : REAL;                    (* from the charger: the car's requested current, A (0 = full) *)
+    I1 : REAL;                      (* from the charger: actual current on charger phase 1, A *)
+    I2 : REAL;
+    I3 : REAL;
+    EWh : REAL;                     (* from the charger: session energy register, Wh *)
+    Beat : DINT;                    (* from the charger: heartbeat, moves with every new reading *)
+    FaultIn : BOOL;                 (* from the charger: fault (pilot state E / F) *)
+    Rot : INT := 1;                 (* phase rotation: 1 L1L2L3, 2 L2L3L1, 3 L3L1L2 (charger phase 1 on grid L1 / L2 / L3) *)
+    MaxA : REAL := 16.0;            (* charger maximum current, A *)
+    Enabled : BOOL := TRUE;         (* operator: charger in service *)
+    Alloc : REAL;                   (* load management: the current this charger may have, A (lowest of all budgets) *)
+    LmPause : BOOL;                 (* load management: paused *)
+    UpOK : BOOL;                    (* load management: headroom on this charger's phases has stayed above 2 A for 30 s *)
+    Episode : BOOL;                 (* load management: a scarcity episode is running (some car paused) *)
+    EpReset : BOOL;                 (* load management: the episode ended, charged minutes back to 0 *)
+    CommsT : REAL := 10.0;          (* s without a new heartbeat = comms lost *)
+    RampS : REAL := 10.0;           (* s per ramp step *)
+    RampA : REAL := 2.0;            (* A per ramp step *)
+    NowS : DINT;                    (* model clock, s *)
+    TS : REAL := 0.1;               (* model seconds per call *)
+END_VAR
+
+VAR_OUTPUT
+    State : INT;                    (* 0 available, 1 waiting, 2 charging, 3 paused, 4 full, 5 fault, 6 comms lost (IEC 61851-1 A / B / C / B / B / E-F / -) *)
+    Offer : REAL;                   (* to the charger: offered current, 0 or 6..MaxA, whole A *)
+    Enable : BOOL;                  (* to the charger: enable *)
+    Cand : BOOL;                    (* plugged, enabled, requesting, no fault, comms ok: a candidate for current *)
+    Lost : BOOL;                    (* comms lost: the load management reserves the failsafe current *)
+    G1 : REAL;                      (* actual current on GRID phase L1, A (through the rotation) *)
+    G2 : REAL;
+    G3 : REAL;
+    U1 : BOOL;                      (* uses grid phase L1 (all three until the car's phases are learnt) *)
+    U2 : BOOL;
+    U3 : BOOL;
+    PhKnown : BOOL;                 (* the car's phases are learnt (10 s of charging, phases above 1 A) *)
+    Single : BOOL;                  (* a single-phase car *)
+    NPh : INT;                      (* phases in use now (above 1 A actual) *)
+    ArrS : DINT;                    (* arrival, model s *)
+    SessKWh : REAL;                 (* session energy from the charger's register, kWh *)
+    EstKWh : REAL;                  (* own estimate from the currents x 230 V, kWh *)
+    ChgS : REAL;                    (* s charged in this session *)
+    RunS : REAL;                    (* s since this charging run started *)
+    PauseS : REAL;                  (* s since the pause started *)
+    ChMin : REAL;                   (* minutes charged in this scarcity episode *)
+    NPause : INT;                   (* pauses in this session *)
+    MinPauseS : REAL;               (* shortest completed pause in this session, s (999999 = none) *)
+    TPlugS : DINT;                  (* model s of the plug-in *)
+    TChgS : DINT;                   (* model s of the first charging in this session (-1 none) *)
+    TMaxS : DINT;                   (* model s the offer first reached MaxA in this session (-1 none) *)
+    TLostS : DINT;                  (* model s comms were declared lost (latched) *)
+    LogCnt : DINT;                  (* sessions ended (one log line each) *)
+    LastKWh : REAL;                 (* last ended session: register kWh *)
+    LastEstKWh : REAL;              (* last ended session: own estimate kWh *)
+    LastStart : DINT;               (* last ended session: plug-in, model s *)
+    LastEnd : DINT;                 (* last ended session: unplug, model s *)
+    LastPauses : INT;               (* last ended session: pauses *)
+    Trail : DINT;                   (* the last states, one digit each, newest last (e.g. 12 = waiting, then charging) *)
+    AlmComms : BOOL;
+    AlmFault : BOOL;
+END_VAR
+
+VAR
+    zPlugOld : BOOL;
+    zBeatOld : DINT;
+    zBeatT : REAL;
+    zLostOld : BOOL;
+    zTgt : REAL;
+    zK : DINT;
+    zUpT : REAL;
+    zPrev : INT;
+    zHad : BOOL;
+    zLearnT : REAL;
+    zFirst : BOOL;
+    zL1 : BOOL;                     (* learnt: the car uses grid L1 *)
+    zL2 : BOOL;
+    zL3 : BOOL;
+END_VAR

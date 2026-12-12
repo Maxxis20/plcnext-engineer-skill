@@ -1,0 +1,45 @@
+VAR_INPUT
+    Enable : BOOL;                  (* TRUE: subscribe (the live price source is chosen) *)
+    BrokerIP : STRING;
+    BrokerPort : UINT := 1883;
+    ClientId : STRING;
+    Topic : STRING[120];            (* spot/<AREA>/flat60 of the price bridge *)
+    TS : REAL := 0.1;               (* s per call: the task cycle (wall time, not model time) *)
+END_VAR
+
+VAR_IN_OUT
+    LiveP : ARRAY[0..47] OF REAL;   (* out: the running hour (0) and the upcoming ones, c/kWh *)
+END_VAR
+
+VAR_OUTPUT
+    Connected : BOOL;
+    MqState : INT;
+    Msgs : UDINT;
+    OK : BOOL;                      (* connected, a complete message read, the bridge says valid, its beat moved within 60 s *)
+    Hour : INT;                     (* the bridge's running local hour *)
+    Known : INT;                    (* hours known from the running one *)
+    TomOK : BOOL;                   (* tomorrow's prices published *)
+    BeatAge : REAL;                 (* s since the bridge's beat last moved *)
+END_VAR
+
+VAR
+    MQ : FB_MQTT_SUB;
+    JN : FB_JSON_NUM;
+    BUF : ARRAY[0..2047] OF BYTE;
+    BLEN : INT;
+    KEY : STRING;
+    DIG : STRING := '0123456789';
+    HV : ARRAY[0..4] OF REAL;
+    HF : ARRAY[0..4] OF BOOL;
+    TA : ARRAY[0..47] OF REAL;
+    PARSING : BOOL;
+    PK : INT;
+    PKN : INT;
+    I : INT;
+    J : INT;
+    TKNOWN : INT;
+    DATA_OK : BOOL;
+    SRC_VALID : BOOL;
+    BEAT : INT;
+    BEAT_OLD : INT;
+END_VAR

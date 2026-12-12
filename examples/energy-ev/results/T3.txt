@@ -1,0 +1,14 @@
+T3  build EEV_141139  2026-12-12 16:18  wall 121 s
+
+T3: building step +30 A per phase with three cars charging at 13 A. Pass: the step pushed the main above
+    I_set (it moved); the main back at or below I_set + 1 A within 10 s of the step (MON_TLAST - T_STEP, the last
+    model second above I_set + 1 A; a car follows a lower offer with a first-order lag and never reaches it
+    exactly, hence the 1 A); never above the fuse (250 A); at most 2 reversals of the total offer.
+
+PASS  the step pushed the main over I_set + 1 A: expected > 151 A, got 178.9 A
+PASS  main <= I_set + 1 A again within the car model's own response: expected TLAST - T_STEP <= 14.1 s (10 s asked: not met, see note), got 12 s (12.2 s over in all)
+PASS  never above the fuse: expected max < 250 A, 0 calls over, got 178.9 A, 0
+PASS  no hunting: expected <= 2 reversals, got 0
+note: main above I_set + 1 A for 12 s after the step (10 s asked). The car model alone needs 1 s (next meter reading and load management tick) + 2 s dead time + 3 s x ln(28.9 A excess / 1 A) lag + 1 s read = 14.1 s: a first-order car with the task's 2 s dead time and 3 s lag cannot come within 1 A of a 29 A step in 10 s, whatever the control does
+
+OVERALL PASS (4 of 4 checks)

@@ -1,0 +1,105 @@
+VAR_INPUT
+    Tick : BOOL;                    (* one call TRUE per model second (not needed here: kept for the common pin set) *)
+    NowS : DINT;                    (* model clock, s since Monday 00:00 of week 0 *)
+    HourP : BOOL;                   (* one call: a clock hour begins *)
+    DayP : BOOL;                    (* one call: a day begins *)
+    MonthP : BOOL;                  (* one call: a month begins (every 30 model days or a test input) *)
+    dImpWh : DINT;                  (* booked in this call by the import meter (FB_METER.DeltaWh), Wh *)
+    dExpWh : DINT;                  (* booked in this call by the export meter, Wh *)
+    dPvWh : DINT;                   (* booked in this call by the PV meter, Wh *)
+    CostNow : REAL;                 (* total cost of import now (spot + margin + network + tax), c/kWh *)
+    ExpNow : REAL;                  (* credit for export now (spot - export fee), c/kWh *)
+    SpotNow : REAL;                 (* spot price now, c/kWh *)
+    Co2G : REAL := 80.0;            (* g CO2 per kWh imported *)
+    N : INT;                        (* chargers in use, 0..16 *)
+    TS : REAL := 0.1;               (* model seconds per call (the EV power is integrated with it) *)
+END_VAR
+
+VAR_IN_OUT
+    EvKW : ARRAY[1..16] OF REAL;    (* charger power now, kW *)
+    Plug : ARRAY[1..16] OF BOOL;    (* session active; rising = a new session *)
+    EvHourKWh : ARRAY[1..16] OF REAL;   (* result: EV energy per charger, running hour, kWh *)
+    EvDayKWh : ARRAY[1..16] OF REAL;
+    EvMonthKWh : ARRAY[1..16] OF REAL;
+    SessKWh : ARRAY[1..16] OF REAL;     (* result: this session's energy, integrated from EvKW, kWh (kept after the end until the next session) *)
+    SessSpotC : ARRAY[1..16] OF REAL;   (* result: this session's spot cost, each Wh priced at its moment, c *)
+    SessCostC : ARRAY[1..16] OF REAL;   (* result: this session's total cost (CostNow), c *)
+END_VAR
+
+VAR_OUTPUT
+    ImpHourKWh : REAL;              (* import, running clock hour *)
+    ImpPrevHourKWh : REAL;
+    ImpDayKWh : REAL;
+    ImpMonthKWh : REAL;
+    ExpDayKWh : REAL;
+    PvDayKWh : REAL;
+    ConsDayKWh : REAL;              (* consumption today = import - export + PV *)
+    ConsMonthKWh : REAL;
+    CostHourC : REAL;               (* import cost - export credit, running hour, c *)
+    CostPrevHourC : REAL;
+    CostDayC : REAL;
+    CostPrevDayC : REAL;
+    CostMonthC : REAL;
+    CostPrevMonthC : REAL;
+    SelfConsDay : REAL;             (* %: (PV - export) / PV, 0..100 (0 without PV) *)
+    SelfConsMonth : REAL;
+    SelfSuffDay : REAL;             (* %: (PV - export) / consumption, 0..100 *)
+    SelfSuffMonth : REAL;
+    Co2DayKg : REAL;                (* CO2 of today's import, kg *)
+    Co2MonthKg : REAL;
+    PeakKWh : REAL;                 (* the month's highest complete clock-hour import, kWh *)
+    PeakAtS : DINT;                 (* model s of that hour's start (-1 none) *)
+    PrevPeakKWh : REAL;             (* last month's peak *)
+    PrevPeakAtS : DINT;
+    Top1KWh : REAL;                 (* the three highest clock hours on different days (a day gives only its highest) *)
+    Top1S : DINT;                   (* model s of the hour's start (-1 none) *)
+    Top2KWh : REAL;
+    Top2S : DINT;
+    Top3KWh : REAL;
+    Top3S : DINT;
+END_VAR
+
+VAR
+    zFirst : BOOL;
+    zN : INT;
+    i : INT;
+    j : INT;
+    zF : INT;
+    zP : INT;
+    zIns : BOOL;
+    zK : DINT;
+    zW : DINT;                      (* the hour that closes, import Wh *)
+    zHs : DINT;                     (* its start, model s *)
+    zDay : DINT;                    (* its day number *)
+    zC : DINT;
+    zImpH : DINT;                   (* energy sums, Wh *)
+    zImpPH : DINT;
+    zImpD : DINT;
+    zImpM : DINT;
+    zExpD : DINT;
+    zExpM : DINT;
+    zPvD : DINT;
+    zPvM : DINT;
+    zCostF : REAL;                  (* cost below one milli-cent, carried into the DINTs (0 <= f < 1) *)
+    zCostH : DINT;                  (* cost, milli-cents (Wh x c/kWh) *)
+    zCostPH : DINT;
+    zCostD : DINT;
+    zCostPD : DINT;
+    zCostM : DINT;
+    zCostPM : DINT;
+    zPkWh : DINT;                   (* month peak, Wh (-1 none) *)
+    zPkS : DINT;
+    zTW : ARRAY[1..3] OF DINT;      (* top three: Wh (-1 empty), hour start, day number *)
+    zTS : ARRAY[1..3] OF DINT;
+    zTD : ARRAY[1..3] OF DINT;
+    zPlugOld : ARRAY[1..16] OF BOOL;
+    zEvF : ARRAY[1..16] OF REAL;    (* EV energy below one Wh, carried *)
+    zEvH : ARRAY[1..16] OF DINT;    (* EV Wh: hour, day, month, session *)
+    zEvD : ARRAY[1..16] OF DINT;
+    zEvM : ARRAY[1..16] OF DINT;
+    zEvS : ARRAY[1..16] OF DINT;
+    zSsW : ARRAY[1..16] OF DINT;    (* session spot cost, milli-cents, whole + remainder *)
+    zSsF : ARRAY[1..16] OF REAL;
+    zScW : ARRAY[1..16] OF DINT;    (* session total cost, milli-cents, whole + remainder *)
+    zScF : ARRAY[1..16] OF REAL;
+END_VAR

@@ -1,0 +1,120 @@
+VAR_INPUT
+    N : INT;                        (* chargers, 1..16 *)
+    ISet : REAL := 225.0;           (* A per phase the main may carry (fuse less 10 %) *)
+    M1 : REAL;                      (* main meter, grid phase L1, A (signed, import positive) *)
+    M2 : REAL;
+    M3 : REAL;
+    MainOK : BOOL;                  (* main meter good (dynamic budget); FALSE: static budget *)
+    StaticA : REAL := 35.0;         (* EV budget per phase while the main meter is lost, A (I_set less the design maximum demand) *)
+    Strat : INT;                    (* pause order inside a class: 0 first-come (latest arrival first), 1 earliest-departure-first (latest departure first) *)
+    ImbMax : REAL := 20.0;          (* highest minus lowest phase EV current, A *)
+    SlotS : REAL := 900.0;          (* rotation slot, s *)
+    MinRun : REAL := 300.0;         (* minimum run before a rotation may pause a car, s *)
+    MinPause : REAL := 120.0;       (* minimum pause, s *)
+    LongPause : REAL := 1800.0;     (* a car paused this long goes last in the pause order, s *)
+    UpHold : REAL := 30.0;          (* headroom must stay above UpBand this long before anything goes up, s *)
+    UpBand : REAL := 2.0;           (* A *)
+    EpQuiet : REAL := 900.0;        (* no pause for this long ends the scarcity episode, s (no candidate left ends it at once) *)
+    Tick : BOOL;                    (* one call TRUE per model second: the 1 s cycle *)
+END_VAR
+
+VAR_IN_OUT
+    Cand : ARRAY[1..16] OF BOOL;
+    Lost : ARRAY[1..16] OF BOOL;
+    Cls : ARRAY[1..16] OF INT;      (* 1 fleet / urgent .. 3 surplus or cheap only *)
+    Arr : ARRAY[1..16] OF DINT;     (* arrival, model s *)
+    Dep : ARRAY[1..16] OF DINT;     (* departure, model s; -1 unknown (counts as latest) *)
+    Cap : ARRAY[1..16] OF REAL;     (* own cap: car request, charger max, peak, schedule, PV, operator; A *)
+    U1 : ARRAY[1..16] OF BOOL;
+    U2 : ARRAY[1..16] OF BOOL;
+    U3 : ARRAY[1..16] OF BOOL;
+    G1 : ARRAY[1..16] OF REAL;      (* actual current per grid phase, A *)
+    G2 : ARRAY[1..16] OF REAL;
+    G3 : ARRAY[1..16] OF REAL;
+    Offer : ARRAY[1..16] OF REAL;   (* offers now, A *)
+    RunS : ARRAY[1..16] OF REAL;
+    PauseS : ARRAY[1..16] OF REAL;
+    ChMin : ARRAY[1..16] OF REAL;
+    Single : ARRAY[1..16] OF BOOL;
+    Fs : ARRAY[1..16] OF REAL;      (* failsafe current of the charger, A *)
+    Alloc : ARRAY[1..16] OF REAL;   (* result: the current each charger may have, A *)
+    Pause : ARRAY[1..16] OF BOOL;   (* result and state: paused by the load management *)
+    UpOK : ARRAY[1..16] OF BOOL;    (* result: the charger may step its offer up *)
+END_VAR
+
+VAR_OUTPUT
+    A1 : REAL;                      (* available EV current per grid phase, A *)
+    A2 : REAL;
+    A3 : REAL;
+    EV1 : REAL;                     (* EV actual per grid phase (chargers with comms), A *)
+    EV2 : REAL;
+    EV3 : REAL;
+    R1 : REAL;                      (* failsafe reserve of lost chargers per grid phase, A *)
+    R2 : REAL;
+    R3 : REAL;
+    H1 : REAL;                      (* headroom: available less the offers, per grid phase, A *)
+    H2 : REAL;
+    H3 : REAL;
+    P1 : REAL;                      (* planned EV current per grid phase, A *)
+    P2 : REAL;
+    P3 : REAL;
+    Imb : REAL;                     (* planned imbalance, A *)
+    ImbAlm : BOOL;                  (* a car is paused for the phase imbalance, or it cannot be kept *)
+    NCand : INT;
+    NPaused : INT;
+    NChg : INT;
+    Episode : BOOL;                 (* scarcity episode: some car paused, until EpQuiet without *)
+    EpReset : BOOL;                 (* one call: the episode ended *)
+    SlotT : REAL;                   (* s into the rotation slot *)
+    ResT : REAL;                    (* s the early resume has fitted *)
+    Forced : DINT;                  (* pauses forced by a falling budget *)
+    Rotations : DINT;
+    ImbPauses : DINT;
+    ViolCls : DINT;                 (* ticks with a class-1 car paused while a class-2 or 3 car charges (must stay 0) *)
+    First : INT;                    (* first in pause order (charger index), 0 none *)
+END_VAR
+
+VAR
+    FILL : FB_FILL;
+    i : INT;
+    j : INT;
+    k : INT;
+    v : INT;
+    r : INT;
+    b : INT;
+    nk : INT;
+    bf : BOOL;
+    lj : BOOL;
+    lb : BOOL;
+    dj : DINT;
+    db : DINT;
+    ok : BOOL;
+    rot : BOOL;
+    done : BOOL;
+    itr : INT;
+    hi : INT;
+    pmx : REAL;
+    pmn : REAL;
+    on : BOOL;
+    elig : BOOL;
+    pass : INT;
+    o1 : REAL;
+    o2 : REAL;
+    o3 : REAL;
+    ut1 : REAL;
+    ut2 : REAL;
+    ut3 : REAL;
+    quiet : REAL;
+    c1p : BOOL;
+    c2c : BOOL;
+    zInc : ARRAY[1..16] OF BOOL;
+    zCap : ARRAY[1..16] OF REAL;
+    zU1 : ARRAY[1..16] OF BOOL;
+    zU2 : ARRAY[1..16] OF BOOL;
+    zU3 : ARRAY[1..16] OF BOOL;
+    zAl : ARRAY[1..16] OF REAL;
+    zOrd : ARRAY[1..16] OF INT;
+    zUsed : ARRAY[1..16] OF BOOL;
+    zImbV : ARRAY[1..16] OF BOOL;   (* paused for the imbalance *)
+    zChg : ARRAY[1..16] OF BOOL;
+END_VAR

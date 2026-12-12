@@ -1,0 +1,17 @@
+T1  build EEV_141139  2026-12-12 16:15  wall 116 s
+
+T1: single car. CH01 alone (three-phase, SOC 20 %), I_set 150 A, building 110 A.
+    Pass: the state goes waiting -> charging (trail ...12); the offer reaches 16 A within 90 s of the plug-in
+    (CH01_TMAX - CH01_TPLUG, latched); after the unplug exactly one new log line; the session kWh (charger register)
+    is above 0.2 kWh and within 1 % of the test's own integration of the sampled current and of the type's own
+    estimate.
+
+PASS  waiting then charging: expected trail ends ...12 (1 waiting, 2 charging), got 121012
+PASS  16 A within 90 s of the plug-in: expected 0 < TMAX - TPLUG <= 90 s, got 51 s
+PASS  one log line: expected LOG + 1, got 2 -> 3
+PASS  energy moved: expected > 0.2 kWh, got 0.2706 kWh
+PASS  session kWh against the sampled current: expected within 1 %, got 0.2706 vs 0.2693 kWh (0.48 %)
+PASS  session kWh against the type's estimate: expected within 1 %, got 0.2706 vs 0.2706 kWh (0.001 %)
+note: the register, the estimate and the battery all come from the one model current; the sampled integration is the independent view (wall time = model time at WARP 1)
+
+OVERALL PASS (6 of 6 checks)

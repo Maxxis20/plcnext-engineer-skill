@@ -1,0 +1,11 @@
+VAR_INPUT
+    KW : REAL;                      (* power on the line, kW; the sign gives the direction *)
+END_VAR
+
+VAR_OUTPUT
+    Ph : INT;                       (* mark phase 0..3, -1 = no flow (marks hidden) *)
+END_VAR
+
+VAR
+    acc : REAL;
+END_VAR

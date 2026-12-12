@@ -1,0 +1,112 @@
+VAR_INPUT
+    Tick : BOOL;                    (* one call TRUE per model second *)
+    NowS : DINT;                    (* model clock, s since Monday 00:00 *)
+    TS : REAL := 0.1;               (* model seconds per call *)
+    NightKW : REAL := 25.0;         (* base load, weekday night and weekend, kW *)
+    DayKW : REAL := 90.0;           (* base load, weekday DayFrom..DayTo, kW *)
+    DayFrom : REAL := 8.0;
+    DayTo : REAL := 17.0;
+    KitKW : REAL := 30.0;           (* kitchen, weekday KitFrom..KitTo (1 kW otherwise), kW *)
+    KitFrom : REAL := 11.0;
+    KitTo : REAL := 13.0;
+    LiftKW : REAL := 8.0;           (* a lift run, kW *)
+    LiftS : REAL := 20.0;           (* s per run *)
+    LiftPerH : REAL := 12.0;        (* runs per hour on average (random start) *)
+    UnmKW : REAL := 2.0;            (* unmetered loads, kW *)
+    NoisePct : REAL := 5.0;         (* +- %, filtered 60 s *)
+    CosPhi : REAL := 0.95;
+    ShHvac : REAL := 0.55;          (* share of the base load on the HVAC meter; the rest is lighting *)
+    StepKW : REAL;                  (* test: added to the base load (HVAC meter), kW *)
+    NoNoise : BOOL;                 (* test: no noise, no lift runs *)
+    Kwp : REAL := 60.0;
+    Loss : REAL := 0.85;
+    SunRise : REAL := 6.0;          (* h *)
+    DayLen : REAL := 14.0;          (* h *)
+    Cloud : REAL;                   (* 0 clear .. 1 overcast, filtered 30 s *)
+    HwSet : REAL := 60.0;           (* hot water set value, degC: the thermostat is on below HwSet - 5, off at HwSet *)
+    HwShed : BOOL;                  (* peak ladder: hot water heaters off *)
+    HwDrawKW : REAL := 4.0;         (* hot water drawn, weekday day (1/3 of it otherwise), kW *)
+    EhDem1 : BOOL;                  (* test: electric heating 1 wants heat *)
+    EhDem2 : BOOL;
+    EhDem3 : BOOL;
+    EhShed1 : BOOL;                 (* peak ladder: heating off *)
+    EhShed2 : BOOL;
+    EhShed3 : BOOL;
+    VentOn : BOOL := TRUE;
+    VentSetback : BOOL;             (* peak ladder: ventilation to 70 % speed *)
+    E1 : REAL;                      (* EV current per grid phase, A *)
+    E2 : REAL;
+    E3 : REAL;
+    RegMax : DINT := 99999999;      (* the registers count 0..RegMax Wh, then 0 *)
+END_VAR
+
+VAR_IN_OUT
+    BldFc : ARRAY[0..47] OF REAL;   (* out: forecast building power per hour (today 00..23, tomorrow), kW *)
+    SetIdx : INT;                   (* test: register 1..8 to set (then 0) *)
+    SetVal : DINT;                  (* test: the value it is set to, Wh *)
+END_VAR
+
+VAR_OUTPUT
+    Wd : INT;                       (* weekday 0 Monday .. 6 Sunday *)
+    HourF : REAL;                   (* hour of the day, 0..24 *)
+    BaseKW : REAL;
+    HvacKW : REAL;                  (* sub-meters, kW *)
+    LightKW : REAL;
+    KitchKW : REAL;
+    LiftsKW : REAL;
+    UnmetKW : REAL;
+    HwKW : REAL;                    (* hot water heaters (on the HVAC meter) *)
+    EhKW : REAL;                    (* electric heating (on the HVAC meter) *)
+    VentKW : REAL;                  (* ventilation (on the HVAC meter) *)
+    BldKW : REAL;                   (* building without EV, kW *)
+    EvKW : REAL;                    (* EV, kW *)
+    PvKW : REAL;
+    ImpKW : REAL;                   (* main, kW, import positive *)
+    B1 : REAL;                      (* building current per phase, A (L1 +10 %, L3 -10 %) *)
+    B2 : REAL;
+    B3 : REAL;
+    I1 : REAL;                      (* main current per phase, A, signed (import positive) *)
+    I2 : REAL;
+    I3 : REAL;
+    TankT : REAL;                   (* hot water tank, degC *)
+    HwOn : BOOL;
+    EhOn1 : BOOL;
+    EhOn2 : BOOL;
+    EhOn3 : BOOL;
+    CloudF : REAL;
+    RegImp : DINT;                  (* registers, Wh (index for SetIdx in brackets) [1] *)
+    RegExp : DINT;                  (* [2] *)
+    RegPv : DINT;                   (* [3] *)
+    RegHvac : DINT;                 (* [4] *)
+    RegLight : DINT;                (* [5] *)
+    RegKit : DINT;                  (* [6] *)
+    RegEv : DINT;                   (* [7] *)
+    RegLift : DINT;                 (* [8] *)
+    TrueWh : ARRAY[1..8] OF DINT;   (* the model's own energy per register since the start, whole Wh, no wrap and no test setting: the truth for tests *)
+END_VAR
+
+VAR
+    first : BOOL;
+    seed : DINT := 12345;
+    hi : DINT;
+    lo : DINT;
+    rnd : REAL;
+    noise : REAL;
+    ntgt : REAL;
+    liftT : REAL;
+    day : DINT;
+    h : INT;
+    hh : REAL;
+    x : REAL;
+    s : REAL;
+    f : REAL;
+    iph : REAL;
+    hOld : INT := -1;
+    acc : ARRAY[1..8] OF REAL;      (* Wh not yet in the register *)
+    reg : ARRAY[1..8] OF DINT;
+    k : INT;
+    w : DINT;
+    p : ARRAY[1..8] OF REAL;
+    dd : DINT;
+    wdd : DINT;
+END_VAR

@@ -1,0 +1,16 @@
+T8  build EEV_141139  2026-12-12 16:43  wall 99 s
+
+T8: one charger's comms cut. (a) three cars at 13 A, CH02's link cut (its car then holds the charger's
+    failsafe 6 A): CH02 declared lost within 13 s of the cut (CH02_TLOST - CH02_TCUT, 10 s + margin), alarm,
+    6 A reserved on each phase, the others redistributed: building 109 A (not 110: 28 A would sit exactly on the
+    rounding edge of 2 x 14 A, and a car's lag leaves 27.99 A), A = 150 - (109 + 6 A of CH02 in "main minus EV") -
+    6 A reserve = 29 A, 14 A each (13 A before the cut); the main stays at or below I_set + 1 A. (b) an idle charger
+    (CH03, nothing plugged) cut: its 6 A reserved too.
+
+PASS  (a) lost within 13 s: expected 9 <= TLOST - TCUT <= 13 s (10 s from the last heartbeat, one a second), alarm, state 6, got 10 s, alarm True, state 6
+PASS  (a) failsafe reserved on its phases: expected R1..R3 = 6 A, got [6.0, 6.0, 6.0]
+PASS  (a) the others redistributed: expected CH01, CH03 at 14 A, got [14.0, 14.0]
+PASS  (a) main <= I_set + 1 A: expected <= 151 A, got 145.14 A
+PASS  (b) idle charger lost: 6 A reserved: expected state 6, R = 6 A, got state 6, [6.0, 6.0, 6.0]
+
+OVERALL PASS (5 of 5 checks)

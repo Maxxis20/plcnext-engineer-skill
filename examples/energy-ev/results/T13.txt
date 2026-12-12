@@ -1,0 +1,14 @@
+T13  build EEV_141139  2026-12-12 15:21  wall 424 s
+
+T13: interlocks. (a) limit 15 kW against about 100 kW (below what is left with every stage shed): the
+    ladder sheds everything it has, then "peak limit not reachable"; the kitchen, lifts and the unmetered loads
+    (never shed) stay on. (b) the fuse budget tight
+    (I_set 8 A above the building on L1): CH05 at 6 A with stage 2 (every EV to 6 A) shed; the limit is lifted and
+    the stage restored: the peak cap goes back to 16 A, the offer stays at what the fuse allows (<= 8 A).
+
+PASS  (a) ladder exhausted -> alarm: expected ALMNR, no stage left with something to shed, got alarm True, step 6, left []
+PASS  (a) never-shed loads on: expected kitchen >= 1 kW, unmetered 2 kW, got (1.0, 2.0)
+PASS  (b) stage 2 shed, CH05 at 6 A: expected PK_SHED2, offer 6, got (True, 6.0)
+PASS  (b) restored: cap 16, offer held by the fuse: expected CAPPK 16, offer <= 8 A, alloc = floor(A1), got cap 16, max offer 8, alloc 8, A1 8.0
+
+OVERALL PASS (4 of 4 checks)

@@ -194,6 +194,9 @@ END_VAR
 - Not tried in ST: `TIME` and the standard timers (`TON`; proven in a diagram), structs. If you need them, write
   a small test POU first and read the errors. Timers can be avoided by counting seconds with the cycle time
   (`acc := acc + TS;`).
+- **`AND` / `OR` do not short-circuit**: `IF j > 0 AND a[j] > x` indexes `a[0]` and the task halts at run time
+  (0 errors at compile; FAIL lamp, values frozen; the cause is in Cockpit > Notifications, `reference/findings.md`,
+  "Energy management"). Index only inside the IF.
 - Names are not case sensitive: a local `rT` clashes with an input `RT`. Retained variables go in their own section `VAR RETAIN ... END_VAR`
   (`{ Retain }` is not a pragma; proven over Stop and warm start, `reference/findings.md`, "A device library"); `DINT` arithmetic, `LN`, `EXP`, `SQRT`, `CASE ... ELSE` and `RTC.YEAR / MONTH / DAY` are proven
   (`reference/findings.md`, "Two programs in one project").
@@ -349,6 +352,9 @@ Machines chosen by demand from a generated selection table (one trim machine, fi
 break, rotation, set-back, power return), a second plant copy as energy baseline, leak and hall tests, 19 scripted
 tests: `examples/compair`; read `reference/findings.md`, "Compressed air station", before writing any selection on a
 demand (hysteresis, dead zones, near-duplicate rows).
+Twelve EV chargers of one type with per-phase load management (water-fill in a block that takes arrays by
+`VAR_IN_OUT`), a peak limit with a shedding ladder as a step chain, spot price from a bridge, an EV scheduler, PV
+surplus, metering with roll-over and meter replacement, four pages, 16 scripted tests: `examples/energy-ev`.
 
 ### Values into a database (ClickHouse)
 

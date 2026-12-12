@@ -1,0 +1,102 @@
+{
+ "name": "EEV",
+ "base": "VPLC2000X86-2026.0",
+ "pous": [
+  {
+   "name": "FB_CAR",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_CHARGER",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_FILL",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_LM",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_MCHK",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_MON",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_MQTT_SUB",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_JSON_NUM",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_PRICEIN",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_SITE",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_SPOT",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_PEAK",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_SCHED",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_PVS",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_METER",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_KPI",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_SLOG",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_FLOW",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "MAIN",
+   "kind": "Program"
+  }
+ ],
+ "tasks": [
+  {
+   "name": "Cyclic100",
+   "interval_ms": 100,
+   "instances": [
+    {
+     "name": "M",
+     "program": "MAIN"
+    }
+   ]
+  }
+ ],
+ "target": {
+  "ip": "192.168.1.10"
+ },
+ "hmi_server": {
+  "login": false,
+  "rest": true
+ },
+ "hmi": "hmi.py"
+}

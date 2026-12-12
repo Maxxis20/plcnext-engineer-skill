@@ -1,0 +1,16 @@
+T14  build EEV_141139  2026-12-12 16:50  wall 435 s
+
+T14: PV surplus. Sunday 12:55 (an even model day: the profile's "today" prices, no cheap hour that would
+    start the hot water heaters; sun at its height at 13:00 with the model's 06:00 sunrise and 14 h day), building
+    30 kW, PV about 51 kW: CH05 in surplus-only mode. Pass: the PV session starts 300 s (+-2) after the surplus is
+    there; cloud 0.9: once the surplus is below 3.5 kW the current is 0 at once and the PV session ends 600 s
+    (-2..+10) later; EV energy taken from the grid
+    <= 2 % of the EV energy. Then blend mode with the cloud: CH05 holds 6 A. WARP 5.
+
+PASS  start after 5 min: expected 298..305 s, got 301 s (surplus 21.0 kW)
+PASS  charging on the surplus: expected 16 A, got 16.0
+PASS  cloud: current 0, PV session ends after 10 min: expected offer 0 from 2 s after the surplus fell below 3.5 kW; ends 598..610 s after that, got 599 s (cloud set +24 s before), offers [0.0]
+PASS  EV grid import: expected <= 2 % of the EV energy (EV energy > 1 kWh), got 0.022 of 2.78 kWh (0.79 %)
+PASS  blend: holds 6 A under the cloud: expected offer 6, got 6.0
+
+OVERALL PASS (5 of 5 checks)

@@ -1,0 +1,34 @@
+VAR_INPUT
+    Arm : BOOL;                     (* rising edge: start a new observation (clears everything) *)
+    M1 : REAL;                      (* main, A per grid phase *)
+    M2 : REAL;
+    M3 : REAL;
+    E1 : REAL;                      (* EV actual per grid phase, A *)
+    E2 : REAL;
+    E3 : REAL;
+    ISet : REAL;
+    Fuse : REAL := 250.0;           (* fuse rating, A *)
+    Tol : REAL := 1.0;              (* a main above ISet + Tol counts as over *)
+    OfferSum : REAL;                (* sum of all offers, A *)
+    NowS : DINT;
+    TS : REAL := 0.1;
+END_VAR
+
+VAR_OUTPUT
+    ArmS : DINT;                    (* model s of the arm *)
+    MaxM : REAL;                    (* highest main of any phase since the arm, A *)
+    OverFuse : DINT;                (* calls with a main above the fuse rating *)
+    OverS : REAL;                   (* s with a main above ISet + Tol *)
+    TLastOver : DINT;               (* model s a main was last above ISet + Tol (-1 never) *)
+    MaxImbAct : REAL;               (* highest actual EV phase imbalance, A *)
+    Revs : INT;
+    MaxRunS : REAL;                 (* longest continuous run above ISet + Tol, s *)                     (* reversals of the total offer (down after up or up after down) *)
+END_VAR
+
+VAR
+    zArmOld : BOOL;
+    zLast : REAL;
+    zDir : INT;
+    m : REAL;
+    runT : REAL;
+END_VAR

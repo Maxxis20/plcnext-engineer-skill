@@ -1,0 +1,231 @@
+{
+ "_comment": "The site around the chargers. grid: the connection (3 x 250 A, 400 V), the set value the main may carry (fuse less 10 %: meter error, unmetered loads, fuse ageing; rule of thumb), the static EV budget while the main meter is lost (I_set less the building's design maximum demand of 190 A), the phase imbalance limit (rule of thumb: some grid codes cap single-phase loads at 4.6 kVA, about 20 A), the building current of the stage A bench.",
+ "grid": {
+  "fuse": 250,
+  "i_set": 225,
+  "static_a": 35,
+  "imbalance_a": 20,
+  "bench_building_a": 110
+ },
+ "peak": {
+  "_comment": "Peak power limit on the clock hour (fixed window: the network operator bills energy per clock hour; Nordic network power tariffs commonly bill the month's highest hourly average). Limit about 70 % of the 173 kVA connection. Shed at forecast > limit - 2 % for 60 s, restore when forecast + stage kW x t_rem / T < limit - 5 % for 120 s, nothing decided in the last 2 min.",
+  "limit_kw": 120,
+  "period_min": 60,
+  "shed_margin_pct": 2,
+  "shed_delay_s": 60,
+  "restore_margin_pct": 5,
+  "restore_delay_s": 120,
+  "freeze_last_s": 120,
+  "raise_to_month_peak": false
+ },
+ "ladder": [
+  {
+   "name": "EV class 3 to 0",
+   "kind": "ev3",
+   "kw": 0,
+   "min_off_min": 0,
+   "max_off_min": 0,
+   "min_on_min": 0
+  },
+  {
+   "name": "All EV to 6 A",
+   "kind": "ev6",
+   "kw": 0,
+   "min_off_min": 0,
+   "max_off_min": 0,
+   "min_on_min": 0
+  },
+  {
+   "name": "Hot water heaters 2 x 9 kW",
+   "kind": "load",
+   "load": "HW",
+   "kw": 18,
+   "min_off_min": 5,
+   "max_off_min": 60,
+   "min_on_min": 0
+  },
+  {
+   "name": "Heating 1, 15 kW",
+   "kind": "load",
+   "load": "EH1",
+   "kw": 15,
+   "min_off_min": 5,
+   "max_off_min": 30,
+   "min_on_min": 10
+  },
+  {
+   "name": "Heating 2, 15 kW",
+   "kind": "load",
+   "load": "EH2",
+   "kw": 15,
+   "min_off_min": 5,
+   "max_off_min": 30,
+   "min_on_min": 10
+  },
+  {
+   "name": "Heating 3, 15 kW",
+   "kind": "load",
+   "load": "EH3",
+   "kw": 15,
+   "min_off_min": 5,
+   "max_off_min": 30,
+   "min_on_min": 10
+  },
+  {
+   "name": "Ventilation to 70 % speed",
+   "kind": "load",
+   "load": "VENT",
+   "kw": 10,
+   "min_off_min": 0,
+   "max_off_min": 30,
+   "min_on_min": 0
+  }
+ ],
+ "_ladder_comment": "One entry per shedding stage, shed in this order and restored in reverse. kw: what the stage frees (EV stages: measured at the shed). Ventilation at 70 % speed takes about a third of the power (fan law: 0.7^3 = 0.34), 10 of 15 kW. Never shed: lifts, emergency lighting, fire and smoke systems, server room, kitchen (they have no stage).",
+ "price": {
+  "_comment": "Spot price, c/kWh (1 c/kWh = 10 EUR/MWh). Plausible -50..+400 c/kWh (-500..+4000 EUR/MWh). Cost = spot + margin + network energy fee + tax; export credited at spot minus a fee. The profile is the task's built-in test profile, used when PRICE_SRC = 1.",
+  "margin_c": 0.5,
+  "network_c": 3.2,
+  "tax_c": 2.8,
+  "export_fee_c": 0.3,
+  "co2_g_kwh": 80,
+  "today": [
+   4.1,
+   3.8,
+   3.5,
+   3.2,
+   3.4,
+   4.0,
+   6.5,
+   11.0,
+   14.2,
+   12.0,
+   9.5,
+   8.0,
+   7.2,
+   6.8,
+   7.0,
+   8.5,
+   11.5,
+   16.0,
+   19.5,
+   18.0,
+   13.0,
+   9.0,
+   6.0,
+   4.8
+  ],
+  "tomorrow": [
+   3.9,
+   3.1,
+   2.4,
+   2.2,
+   2.6,
+   3.3,
+   7.0,
+   12.5,
+   15.0,
+   12.8,
+   10.0,
+   8.6,
+   7.5,
+   -0.5,
+   -1.2,
+   0.8,
+   10.5,
+   17.5,
+   21.0,
+   19.0,
+   14.0,
+   9.5,
+   6.2,
+   5.0
+  ],
+  "cheap_rank": 6,
+  "cheap_leave": 8,
+  "exp_rank": 19,
+  "exp_leave": 17,
+  "min_spread_c": 3.0,
+  "hw_set": {
+   "normal": 60,
+   "cheap": 70,
+   "expensive_block_above": 55
+  },
+  "precool_k": 1.0,
+  "tomorrow_missing_alarm_h": 18,
+  "mqtt": {
+   "topic": "spot/FI/flat60",
+   "port": 1883,
+   "client_id": "plc-eev-1"
+  }
+ },
+ "pv": {
+  "_comment": "60 kWp x 0.85 losses x sin(pi (t - sunrise) / day length)^1.5 x (1 - 0.75 cloud), cloud filtered 30 s. Surplus mode: start at >= 4.1 kW (6 A x 3 x 230 V; 1.4 kW single-phase) for 5 min, stop below 3.5 kW (1.2 kW single-phase) for 10 min.",
+  "kwp": 60,
+  "losses": 0.85,
+  "sunrise_h": 6.0,
+  "day_h": 14.0,
+  "start_kw3": 4.1,
+  "start_kw1": 1.4,
+  "stop_kw3": 3.5,
+  "stop_kw1": 1.2,
+  "start_s": 300,
+  "stop_s": 600
+ },
+ "building": {
+  "_comment": "Weekday 25 kW night, 90 kW 08..17, kitchen +30 kW 11..13, lifts 8 kW pulses of 20 s at random, 2 kW unmetered; +-5 % noise filtered 60 s; phases L1 +10 %, L2 0, L3 -10 %; cos phi 0.95. Split over the sub-meters by share.",
+  "night_kw": 25,
+  "day_kw": 90,
+  "day_from_h": 8,
+  "day_to_h": 17,
+  "kitchen_kw": 30,
+  "kitchen_from_h": 11,
+  "kitchen_to_h": 13,
+  "lift_kw": 8,
+  "lift_s": 20,
+  "lift_per_h": 12,
+  "unmetered_kw": 2,
+  "noise_pct": 5,
+  "cosphi": 0.95,
+  "share": {
+   "HVAC": 0.45,
+   "LIGHT": 0.3,
+   "OTHER": 0.25
+  }
+ },
+ "meters": [
+  {
+   "id": "IMP",
+   "name": "Main import"
+  },
+  {
+   "id": "EXP",
+   "name": "Main export"
+  },
+  {
+   "id": "PV",
+   "name": "PV"
+  },
+  {
+   "id": "HVAC",
+   "name": "HVAC"
+  },
+  {
+   "id": "LIGHT",
+   "name": "Lighting"
+  },
+  {
+   "id": "KIT",
+   "name": "Kitchen"
+  },
+  {
+   "id": "EV",
+   "name": "EV"
+  },
+  {
+   "id": "LIFT",
+   "name": "Lifts"
+  }
+ ],
+ "_meters_comment": "Registers in whole Wh (DINT), maximum 99 999 999 Wh then 0 (a common 8-digit register). Roll-over: a negative delta with the old value above 90 % of the maximum adds the maximum; any other negative delta, or one above 1.2 x max power x time, is not booked (hour flagged, alarm) until a meter replacement is entered."
+}

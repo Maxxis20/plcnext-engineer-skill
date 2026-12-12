@@ -1,0 +1,18 @@
+T6  build EEV_141139  2026-12-12 16:34  wall 107 s
+
+T6: single-phase cars on rotated chargers (CH01 L1L2L3, CH02 L2L3L1, CH03 L3L1L2; the car on charger phase 1).
+    (a) 40 A per phase, the three cars learn their phases (10 s), then L1 gets +30 A of building (A1 = 10 A):
+        each car's current is on its own grid phase (L1, L2, L3); CH01 (on L1) offered 10 A, the others 16 A;
+        the main of every phase stays at or below I_set; the EV imbalance stays at or below 20 A.
+    (b) imbalance limit 10 A: two single-phase cars on grid L1 (CH01 phase 1, CH02 phase 3), each capped at 6 A:
+        both charge until their phases are learnt, then one pauses (12 A on L1, 0 on L2 / L3 > 10 A) and the
+        imbalance alarm is on.
+
+PASS  (a) mapping: CH01 on L1, CH02 on L2, CH03 on L3: expected current only on that phase, got {'CH01': [10.0, 0.0, 0.0], 'CH02': [0.0, 15.5, 0.0], 'CH03': [0.0, 0.0, 15.5]}
+PASS  (a) per-phase budgets: CH01 10 A (A1 = 10), others 16 A: expected [10, 16, 16], got [10.0, 16.0, 16.0]
+PASS  (a) main per phase <= I_set: expected <= 150.0 A, got 150.00 A
+PASS  (a) EV imbalance <= 20 A: expected <= 20 A (and > 0: unequal phases), got 5.6 A
+PASS  (b) both charged before their phases were known: expected both state 2 at 8 s, got [2, 2]
+PASS  (b) one paused, imbalance alarm: expected one state 3, LM_IMBALM, LM_IMBP + 1, got [3, 2], alarm True, 11 -> 12
+
+OVERALL PASS (6 of 6 checks)

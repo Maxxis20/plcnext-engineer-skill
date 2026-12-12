@@ -1,0 +1,11 @@
+T15  build EEV_141139  2026-12-12 14:15  wall 25 s
+
+T15: prices not valid. CH05 planned (plugs day 0 18:00, departs 07:00, 22 kWh: waiting). (a) not valid:
+    alarm, signal normal, the car charges at once (scheduler mode 1, state 2) within 5 s; (b) valid again: the plan
+    is back (mode 2, waiting); (c) tomorrow not published: no alarm at 17:59, the alarm at 18:00.
+
+PASS  (a) not valid: alarm, normal, at once: expected ALMINV, signal 0, SMODE 1, state 2 within 5 s, got (True, 0, 1, 2, 1)
+PASS  (b) valid again: plan back: expected SMODE 2, state 1, got (2, 1)
+PASS  (c) tomorrow missing: alarm from 18:00: expected no alarm at 17:59, alarm at 18:00, got (False, True)
+
+OVERALL PASS (3 of 3 checks)

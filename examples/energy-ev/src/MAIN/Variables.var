@@ -1,0 +1,1735 @@
+VAR
+    WARP : INT := 1 { EHMI };  (* time-warp 1..120 *)
+    NSUB : INT := 1 { EHMI };  (* calls per task cycle *)
+    DTS : REAL := 0.1 { EHMI };  (* model s per call *)
+    iSub : INT;
+    CLKS : DINT := 0 { EHMI };  (* model clock, s since Monday 00:00 of week 0 *)
+    CLKF : REAL := 0.0;
+    CLK_SET : DINT := -1 { EHMI };  (* test: set the model clock, s (then back to -1) *)
+    TICK : BOOL;
+    ISET : REAL := 225.0 { EHMI };  (* A per phase the main may carry *)
+    FUSE : REAL := 250.0 { EHMI };  (* main fuse, A *)
+    STATIC_A : REAL := 35.0 { EHMI };  (* EV budget per phase, main meter lost *)
+    IMB_MAX : REAL := 20.0 { EHMI };  (* phase imbalance limit, A *)
+    STRAT : INT := 0 { EHMI };  (* 0 first-come, 1 earliest-departure-first *)
+    BLD_BASE : REAL := 110.0 { EHMI };  (* model: building current per phase, A *)
+    BLD_STEP : REAL := 0.0 { EHMI };  (* model: step on every phase, A (test) *)
+    T_STEP : DINT := -1 { EHMI };  (* model s the last step was applied *)
+    BLD_D1 : REAL := 0.0 { EHMI };  (* model: extra building current on L1, A (test) *)
+    BLD_D2 : REAL := 0.0 { EHMI };
+    BLD_D3 : REAL := 0.0 { EHMI };
+    BLD1 : REAL { EHMI };  (* model: building L1, A *)
+    BLD2 : REAL { EHMI };
+    BLD3 : REAL { EHMI };
+    MT1 : REAL { EHMI };  (* model: true main current L1, A *)
+    MT2 : REAL { EHMI };
+    MT3 : REAL { EHMI };
+    MAIN1 : REAL { EHMI };  (* main meter reading L1, A *)
+    MAIN2 : REAL { EHMI };
+    MAIN3 : REAL { EHMI };
+    MAIN_UPD : DINT { EHMI };  (* main meter update counter *)
+    MAIN_FREEZE : BOOL { EHMI };  (* test: the meter stops updating *)
+    MAIN_BADST : BOOL { EHMI };  (* test: the meter reports bad status *)
+    MAIN_OFFS : REAL := 0.0 { EHMI };  (* test: added to the readings, A *)
+    T_FREEZE : DINT := -1 { EHMI };  (* model s the freeze was applied *)
+    T_UNFRZ : DINT := -1 { EHMI };  (* model s the freeze was lifted *)
+    MC_OK : BOOL { EHMI };  (* main meter good: dynamic budget *)
+    MC_ALM : BOOL { EHMI };  (* alarm: main meter lost, static budget *)
+    MC_CAUSE : INT { EHMI };  (* 1 stale, 2 status, 3 range *)
+    MC_TBAD : DINT { EHMI };  (* model s declared bad *)
+    MC_TOK : DINT { EHMI };  (* model s dynamic again *)
+    MC_GOODT : REAL { EHMI };  (* s of good readings *)
+    MON_ARM : BOOL { EHMI };  (* test: arm the monitor (rising edge) *)
+    MON_TOL : REAL := 1.0 { EHMI };  (* test: a main above ISET + this counts as over, A *)
+    MON_ARMS : DINT { EHMI };
+    MON_MAXM : REAL { EHMI };  (* highest main since the arm, A *)
+    MON_OVERFUSE : DINT { EHMI };  (* calls above the fuse *)
+    MON_OVERS : REAL { EHMI };  (* s above ISet + 1 A *)
+    MON_TLAST : DINT { EHMI };  (* model s last above ISet + 1 A *)
+    MON_IMB : REAL { EHMI };  (* highest actual EV imbalance, A *)
+    MON_REVS : INT { EHMI };  (* reversals of the total offer *)
+    MON_MAXRUN : REAL { EHMI };  (* longest run above ISet + tol, s *)
+    OFFER_SUM : REAL { EHMI };  (* sum of the offers, A *)
+    EV_KW : REAL { EHMI };  (* EV power, kW *)
+    LM_A1 : REAL { EHMI };
+    LM_A2 : REAL { EHMI };
+    LM_A3 : REAL { EHMI };
+    LM_EV1 : REAL { EHMI };
+    LM_EV2 : REAL { EHMI };
+    LM_EV3 : REAL { EHMI };
+    LM_R1 : REAL { EHMI };
+    LM_R2 : REAL { EHMI };
+    LM_R3 : REAL { EHMI };
+    LM_H1 : REAL { EHMI };
+    LM_H2 : REAL { EHMI };
+    LM_H3 : REAL { EHMI };
+    LM_P1 : REAL { EHMI };
+    LM_P2 : REAL { EHMI };
+    LM_P3 : REAL { EHMI };
+    LM_IMB : REAL { EHMI };
+    LM_SLOTT : REAL { EHMI };
+    LM_REST : REAL { EHMI };
+    LM_NCAND : INT { EHMI };
+    LM_NPAUSED : INT { EHMI };
+    LM_NCHG : INT { EHMI };
+    LM_FIRST : INT { EHMI };
+    LM_FORCED : DINT { EHMI };
+    LM_ROT : DINT { EHMI };
+    LM_IMBP : DINT { EHMI };
+    LM_VIOL : DINT { EHMI };
+    LM_IMBALM : BOOL { EHMI };
+    LM_EPISODE : BOOL { EHMI };
+    (* ---- stage B: the site ---- *)
+    BLD_MODE : INT := 1 { EHMI };  (* 0 flat bench building (stage A tests), 1 the site model *)
+    DAYN : DINT { EHMI };  (* model day *)
+    HOUR : INT { EHMI };  (* model hour *)
+    MINU : INT { EHMI };  (* model minute *)
+    WDAY : INT { EHMI };  (* weekday 0 Monday *)
+    MONTHD : INT { EHMI };  (* days into the model month (30 days) *)
+    MONTH_ROLL : BOOL { EHMI };  (* test: start a new month now *)
+    HOURP : BOOL;
+    DAYP : BOOL;
+    MONTHP : BOOL;
+    xHour : INT := -1;
+    xDay : DINT := -1;
+    S_NIGHTKW : REAL := 25.0 { EHMI };  (* model: base load at night, kW *)
+    S_DAYKW : REAL := 90.0 { EHMI };  (* model: base load by day, kW *)
+    S_STEPKW : REAL := 0.0 { EHMI };  (* model: step on the base load, kW (test) *)
+    S_NONOISE : BOOL { EHMI };  (* model: no noise, no lift runs (test) *)
+    S_CLOUD : REAL := 0.0 { EHMI };  (* model: cloud 0..1 *)
+    S_EHDEM1 : BOOL { EHMI };  (* model: heating 1 wants heat *)
+    S_EHDEM2 : BOOL { EHMI };
+    S_EHDEM3 : BOOL { EHMI };
+    S_VENTON : BOOL := TRUE { EHMI };  (* model: ventilation running *)
+    REG_SETIDX : INT := 0 { EHMI };  (* test: register 1..8 to set *)
+    REG_SETVAL : DINT := 0 { EHMI };  (* test: value, Wh *)
+    EVA1 : REAL { EHMI };  (* EV current on grid L1 (model), A *)
+    EVA2 : REAL { EHMI };
+    EVA3 : REAL { EHMI };
+    S_BLDKW : REAL { EHMI };
+    S_PVKW : REAL { EHMI };
+    S_IMPKW : REAL { EHMI };
+    S_EVKW : REAL { EHMI };
+    S_HVACKW : REAL { EHMI };
+    S_LIGHTKW : REAL { EHMI };
+    S_KITKW : REAL { EHMI };
+    S_LIFTKW : REAL { EHMI };
+    S_UNMKW : REAL { EHMI };
+    S_HWKW : REAL { EHMI };
+    S_EHKW : REAL { EHMI };
+    S_VENTKW : REAL { EHMI };
+    S_TANKT : REAL { EHMI };
+    S_CLOUDF : REAL { EHMI };
+    S_HWSET : REAL { EHMI };
+    S_HWON : BOOL { EHMI };
+    S_EHON1 : BOOL { EHMI };
+    S_EHON2 : BOOL { EHMI };
+    S_EHON3 : BOOL { EHMI };
+    S_VENTSB : BOOL { EHMI };
+    REG_IMP : DINT { EHMI };  (* register Main import, Wh *)
+    TRUE_IMP : DINT { EHMI };  (* model truth Main import, Wh *)
+    REG_EXP : DINT { EHMI };  (* register Main export, Wh *)
+    TRUE_EXP : DINT { EHMI };  (* model truth Main export, Wh *)
+    REG_PV : DINT { EHMI };  (* register PV, Wh *)
+    TRUE_PV : DINT { EHMI };  (* model truth PV, Wh *)
+    REG_HVAC : DINT { EHMI };  (* register HVAC, Wh *)
+    TRUE_HVAC : DINT { EHMI };  (* model truth HVAC, Wh *)
+    REG_LIGHT : DINT { EHMI };  (* register Lighting, Wh *)
+    TRUE_LIGHT : DINT { EHMI };  (* model truth Lighting, Wh *)
+    REG_KIT : DINT { EHMI };  (* register Kitchen, Wh *)
+    TRUE_KIT : DINT { EHMI };  (* model truth Kitchen, Wh *)
+    REG_EV : DINT { EHMI };  (* register EV, Wh *)
+    TRUE_EV : DINT { EHMI };  (* model truth EV, Wh *)
+    REG_LIFT : DINT { EHMI };  (* register Lifts, Wh *)
+    TRUE_LIFT : DINT { EHMI };  (* model truth Lifts, Wh *)
+    EV_KWH : REAL := 0.0 { EHMI };  (* test: EV energy since reset, kWh *)
+    EVGRID_KWH : REAL := 0.0 { EHMI };  (* test: EV energy taken from the grid since reset, kWh *)
+    PRICE_SRC : INT := 1 { EHMI };  (* price source: 0 the bridge (MQTT), 1 the built-in profile *)
+    PI_OK : BOOL { EHMI };  (* bridge: connected, complete, valid, beat moving *)
+    PI_CONN : BOOL { EHMI };
+    PI_STATE : INT { EHMI };
+    PI_MSGS : UDINT { EHMI };
+    PI_HOUR : INT { EHMI };
+    PI_KNOWN : INT { EHMI };
+    PI_TOMOK : BOOL { EHMI };
+    SP_FORCEINV : BOOL { EHMI };  (* test: prices not valid *)
+    SP_TOMMISS : BOOL { EHMI };  (* test: tomorrow not published (profile) *)
+    SP_PROFDAY : DINT := 0 { EHMI };  (* model day on which the profile's today applies *)
+    SP_VALID : BOOL { EHMI };
+    SP_ALMINV : BOOL { EHMI };
+    SP_ALMTOM : BOOL { EHMI };
+    SP_PNOW : REAL { EHMI };
+    SP_COSTNOW : REAL { EHMI };
+    SP_EXPNOW : REAL { EHMI };
+    SP_SPREAD : REAL { EHMI };
+    SP_PMIN : REAL { EHMI };
+    SP_PMAX : REAL { EHMI };
+    SP_RANK : INT { EHMI };
+    SP_SIGNAL : INT { EHMI };
+    SP_NKNOWN : INT { EHMI };
+    SP_VERSION : DINT { EHMI };
+    SP_PRECOOL : REAL { EHMI };
+    PK_LIMIT : REAL := 120.0 { EHMI };  (* peak limit, kW *)
+    PK_PERIOD : INT := 60 { EHMI };  (* period, min (60 / 15) *)
+    PK_RAISE : BOOL := FALSE { EHMI };  (* raise the limit to the month's peak *)
+    PK_RESETMAX : BOOL { EHMI };  (* test: clear the period maximum and the event log *)
+    PK_EKWH : REAL { EHMI };
+    PK_P1M : REAL { EHMI };
+    PK_FC : REAL { EHMI };
+    PK_LIM : REAL { EHMI };
+    PK_TREM : REAL { EHMI };
+    PK_STEP : INT { EHMI };
+    PK_SHEDT : REAL { EHMI };
+    PK_RESTT : REAL { EHMI };
+    PK_FROZEN : BOOL { EHMI };
+    PK_ALMNR : BOOL { EHMI };
+    PK_LASTKWH : REAL { EHMI };
+    PK_MAXKWH : REAL { EHMI };
+    PK_SHEDS : DINT { EHMI };
+    PK_RESTS : DINT { EHMI };
+    PK_EVN : INT { EHMI };
+    PK_FCPCT : REAL { EHMI };
+    PK_SHED1 : BOOL { EHMI };
+    PK_ST1 : INT { EHMI };
+    PK_T1 : REAL { EHMI };
+    PK_KW1 : REAL { EHMI };
+    PK_AV1 : BOOL { EHMI };
+    PK_SHED2 : BOOL { EHMI };
+    PK_ST2 : INT { EHMI };
+    PK_T2 : REAL { EHMI };
+    PK_KW2 : REAL { EHMI };
+    PK_AV2 : BOOL { EHMI };
+    PK_SHED3 : BOOL { EHMI };
+    PK_ST3 : INT { EHMI };
+    PK_T3 : REAL { EHMI };
+    PK_KW3 : REAL { EHMI };
+    PK_AV3 : BOOL { EHMI };
+    PK_SHED4 : BOOL { EHMI };
+    PK_ST4 : INT { EHMI };
+    PK_T4 : REAL { EHMI };
+    PK_KW4 : REAL { EHMI };
+    PK_AV4 : BOOL { EHMI };
+    PK_SHED5 : BOOL { EHMI };
+    PK_ST5 : INT { EHMI };
+    PK_T5 : REAL { EHMI };
+    PK_KW5 : REAL { EHMI };
+    PK_AV5 : BOOL { EHMI };
+    PK_SHED6 : BOOL { EHMI };
+    PK_ST6 : INT { EHMI };
+    PK_T6 : REAL { EHMI };
+    PK_KW6 : REAL { EHMI };
+    PK_AV6 : BOOL { EHMI };
+    PK_SHED7 : BOOL { EHMI };
+    PK_ST7 : INT { EHMI };
+    PK_T7 : REAL { EHMI };
+    PK_KW7 : REAL { EHMI };
+    PK_AV7 : BOOL { EHMI };
+    PK_EV1 : INT { EHMI };
+    PK_EVT1 : DINT { EHMI };
+    PK_EV2 : INT { EHMI };
+    PK_EVT2 : DINT { EHMI };
+    PK_EV3 : INT { EHMI };
+    PK_EVT3 : DINT { EHMI };
+    PK_EV4 : INT { EHMI };
+    PK_EVT4 : DINT { EHMI };
+    PK_EV5 : INT { EHMI };
+    PK_EVT5 : DINT { EHMI };
+    PK_EV6 : INT { EHMI };
+    PK_EVT6 : DINT { EHMI };
+    PK_EV7 : INT { EHMI };
+    PK_EVT7 : DINT { EHMI };
+    PK_EV8 : INT { EHMI };
+    PK_EVT8 : DINT { EHMI };
+    PK_EV9 : INT { EHMI };
+    PK_EVT9 : DINT { EHMI };
+    PK_EV10 : INT { EHMI };
+    PK_EVT10 : DINT { EHMI };
+    PK_EV11 : INT { EHMI };
+    PK_EVT11 : DINT { EHMI };
+    PK_EV12 : INT { EHMI };
+    PK_EVT12 : DINT { EHMI };
+    PK_EV13 : INT { EHMI };
+    PK_EVT13 : DINT { EHMI };
+    PK_EV14 : INT { EHMI };
+    PK_EVT14 : DINT { EHMI };
+    PK_EV15 : INT { EHMI };
+    PK_EVT15 : DINT { EHMI };
+    PK_EV16 : INT { EHMI };
+    PK_EVT16 : DINT { EHMI };
+    MT_IMP_ROLD : DINT := 0 { EHMI };  (* meter replacement: old meter's final reading, Wh *)
+    MT_IMP_RNEW : DINT := 0 { EHMI };  (* meter replacement: new meter's start reading, Wh *)
+    MT_IMP_RAPPLY : BOOL { EHMI };  (* meter replacement: apply (pulse) *)
+    MT_IMP_TOT : REAL { EHMI };
+    MT_IMP_HOUR : DINT { EHMI };
+    MT_IMP_PHOUR : DINT { EHMI };
+    MT_IMP_DAY : DINT { EHMI };
+    MT_IMP_PDAY : DINT { EHMI };
+    MT_IMP_MONTH : DINT { EHMI };
+    MT_IMP_FLAG : BOOL { EHMI };
+    MT_IMP_PFLAG : BOOL { EHMI };
+    MT_IMP_ALM : BOOL { EHMI };
+    MT_IMP_ROLLS : DINT { EHMI };
+    MT_IMP_REJ : DINT { EHMI };
+    MT_IMP_LAST : DINT { EHMI };
+    MT_EXP_ROLD : DINT := 0 { EHMI };  (* meter replacement: old meter's final reading, Wh *)
+    MT_EXP_RNEW : DINT := 0 { EHMI };  (* meter replacement: new meter's start reading, Wh *)
+    MT_EXP_RAPPLY : BOOL { EHMI };  (* meter replacement: apply (pulse) *)
+    MT_EXP_TOT : REAL { EHMI };
+    MT_EXP_HOUR : DINT { EHMI };
+    MT_EXP_PHOUR : DINT { EHMI };
+    MT_EXP_DAY : DINT { EHMI };
+    MT_EXP_PDAY : DINT { EHMI };
+    MT_EXP_MONTH : DINT { EHMI };
+    MT_EXP_FLAG : BOOL { EHMI };
+    MT_EXP_PFLAG : BOOL { EHMI };
+    MT_EXP_ALM : BOOL { EHMI };
+    MT_EXP_ROLLS : DINT { EHMI };
+    MT_EXP_REJ : DINT { EHMI };
+    MT_EXP_LAST : DINT { EHMI };
+    MT_PV_ROLD : DINT := 0 { EHMI };  (* meter replacement: old meter's final reading, Wh *)
+    MT_PV_RNEW : DINT := 0 { EHMI };  (* meter replacement: new meter's start reading, Wh *)
+    MT_PV_RAPPLY : BOOL { EHMI };  (* meter replacement: apply (pulse) *)
+    MT_PV_TOT : REAL { EHMI };
+    MT_PV_HOUR : DINT { EHMI };
+    MT_PV_PHOUR : DINT { EHMI };
+    MT_PV_DAY : DINT { EHMI };
+    MT_PV_PDAY : DINT { EHMI };
+    MT_PV_MONTH : DINT { EHMI };
+    MT_PV_FLAG : BOOL { EHMI };
+    MT_PV_PFLAG : BOOL { EHMI };
+    MT_PV_ALM : BOOL { EHMI };
+    MT_PV_ROLLS : DINT { EHMI };
+    MT_PV_REJ : DINT { EHMI };
+    MT_PV_LAST : DINT { EHMI };
+    MT_HVAC_ROLD : DINT := 0 { EHMI };  (* meter replacement: old meter's final reading, Wh *)
+    MT_HVAC_RNEW : DINT := 0 { EHMI };  (* meter replacement: new meter's start reading, Wh *)
+    MT_HVAC_RAPPLY : BOOL { EHMI };  (* meter replacement: apply (pulse) *)
+    MT_HVAC_TOT : REAL { EHMI };
+    MT_HVAC_HOUR : DINT { EHMI };
+    MT_HVAC_PHOUR : DINT { EHMI };
+    MT_HVAC_DAY : DINT { EHMI };
+    MT_HVAC_PDAY : DINT { EHMI };
+    MT_HVAC_MONTH : DINT { EHMI };
+    MT_HVAC_FLAG : BOOL { EHMI };
+    MT_HVAC_PFLAG : BOOL { EHMI };
+    MT_HVAC_ALM : BOOL { EHMI };
+    MT_HVAC_ROLLS : DINT { EHMI };
+    MT_HVAC_REJ : DINT { EHMI };
+    MT_HVAC_LAST : DINT { EHMI };
+    MT_LIGHT_ROLD : DINT := 0 { EHMI };  (* meter replacement: old meter's final reading, Wh *)
+    MT_LIGHT_RNEW : DINT := 0 { EHMI };  (* meter replacement: new meter's start reading, Wh *)
+    MT_LIGHT_RAPPLY : BOOL { EHMI };  (* meter replacement: apply (pulse) *)
+    MT_LIGHT_TOT : REAL { EHMI };
+    MT_LIGHT_HOUR : DINT { EHMI };
+    MT_LIGHT_PHOUR : DINT { EHMI };
+    MT_LIGHT_DAY : DINT { EHMI };
+    MT_LIGHT_PDAY : DINT { EHMI };
+    MT_LIGHT_MONTH : DINT { EHMI };
+    MT_LIGHT_FLAG : BOOL { EHMI };
+    MT_LIGHT_PFLAG : BOOL { EHMI };
+    MT_LIGHT_ALM : BOOL { EHMI };
+    MT_LIGHT_ROLLS : DINT { EHMI };
+    MT_LIGHT_REJ : DINT { EHMI };
+    MT_LIGHT_LAST : DINT { EHMI };
+    MT_KIT_ROLD : DINT := 0 { EHMI };  (* meter replacement: old meter's final reading, Wh *)
+    MT_KIT_RNEW : DINT := 0 { EHMI };  (* meter replacement: new meter's start reading, Wh *)
+    MT_KIT_RAPPLY : BOOL { EHMI };  (* meter replacement: apply (pulse) *)
+    MT_KIT_TOT : REAL { EHMI };
+    MT_KIT_HOUR : DINT { EHMI };
+    MT_KIT_PHOUR : DINT { EHMI };
+    MT_KIT_DAY : DINT { EHMI };
+    MT_KIT_PDAY : DINT { EHMI };
+    MT_KIT_MONTH : DINT { EHMI };
+    MT_KIT_FLAG : BOOL { EHMI };
+    MT_KIT_PFLAG : BOOL { EHMI };
+    MT_KIT_ALM : BOOL { EHMI };
+    MT_KIT_ROLLS : DINT { EHMI };
+    MT_KIT_REJ : DINT { EHMI };
+    MT_KIT_LAST : DINT { EHMI };
+    MT_EV_ROLD : DINT := 0 { EHMI };  (* meter replacement: old meter's final reading, Wh *)
+    MT_EV_RNEW : DINT := 0 { EHMI };  (* meter replacement: new meter's start reading, Wh *)
+    MT_EV_RAPPLY : BOOL { EHMI };  (* meter replacement: apply (pulse) *)
+    MT_EV_TOT : REAL { EHMI };
+    MT_EV_HOUR : DINT { EHMI };
+    MT_EV_PHOUR : DINT { EHMI };
+    MT_EV_DAY : DINT { EHMI };
+    MT_EV_PDAY : DINT { EHMI };
+    MT_EV_MONTH : DINT { EHMI };
+    MT_EV_FLAG : BOOL { EHMI };
+    MT_EV_PFLAG : BOOL { EHMI };
+    MT_EV_ALM : BOOL { EHMI };
+    MT_EV_ROLLS : DINT { EHMI };
+    MT_EV_REJ : DINT { EHMI };
+    MT_EV_LAST : DINT { EHMI };
+    MT_LIFT_ROLD : DINT := 0 { EHMI };  (* meter replacement: old meter's final reading, Wh *)
+    MT_LIFT_RNEW : DINT := 0 { EHMI };  (* meter replacement: new meter's start reading, Wh *)
+    MT_LIFT_RAPPLY : BOOL { EHMI };  (* meter replacement: apply (pulse) *)
+    MT_LIFT_TOT : REAL { EHMI };
+    MT_LIFT_HOUR : DINT { EHMI };
+    MT_LIFT_PHOUR : DINT { EHMI };
+    MT_LIFT_DAY : DINT { EHMI };
+    MT_LIFT_PDAY : DINT { EHMI };
+    MT_LIFT_MONTH : DINT { EHMI };
+    MT_LIFT_FLAG : BOOL { EHMI };
+    MT_LIFT_PFLAG : BOOL { EHMI };
+    MT_LIFT_ALM : BOOL { EHMI };
+    MT_LIFT_ROLLS : DINT { EHMI };
+    MT_LIFT_REJ : DINT { EHMI };
+    MT_LIFT_LAST : DINT { EHMI };
+    KP_IMPH : REAL { EHMI };
+    KP_IMPPH : REAL { EHMI };
+    KP_IMPD : REAL { EHMI };
+    KP_IMPM : REAL { EHMI };
+    KP_EXPD : REAL { EHMI };
+    KP_PVD : REAL { EHMI };
+    KP_CONSD : REAL { EHMI };
+    KP_CONSM : REAL { EHMI };
+    KP_COSTH : REAL { EHMI };
+    KP_COSTPH : REAL { EHMI };
+    KP_COSTD : REAL { EHMI };
+    KP_COSTPD : REAL { EHMI };
+    KP_COSTM : REAL { EHMI };
+    KP_SCD : REAL { EHMI };
+    KP_SCM : REAL { EHMI };
+    KP_SSD : REAL { EHMI };
+    KP_SSM : REAL { EHMI };
+    KP_CO2D : REAL { EHMI };
+    KP_PEAK : REAL { EHMI };
+    KP_TOP1 : REAL { EHMI };
+    KP_TOP2 : REAL { EHMI };
+    KP_TOP3 : REAL { EHMI };
+    KP_PEAKS : DINT { EHMI };
+    KP_TOP1S : DINT { EHMI };
+    KP_TOP2S : DINT { EHMI };
+    KP_TOP3S : DINT { EHMI };
+    SL_PAGE : INT := 0 { EHMI };  (* session log page 0..19 *)
+    SL_COUNT : DINT { EHMI };
+    SL_STORED : INT { EHMI };
+    SL_1_NO : DINT { EHMI };
+    SL_1_CH : INT { EHMI };
+    SL_1_START : DINT { EHMI };
+    SL_1_END : DINT { EHMI };
+    SL_1_KWH : REAL { EHMI };
+    SL_1_SPOT : REAL { EHMI };
+    SL_1_COST : REAL { EHMI };
+    SL_1_PAUSES : INT { EHMI };
+    SL_1_DEP : INT { EHMI };
+    SL_1_RISK : BOOL { EHMI };
+    SL_2_NO : DINT { EHMI };
+    SL_2_CH : INT { EHMI };
+    SL_2_START : DINT { EHMI };
+    SL_2_END : DINT { EHMI };
+    SL_2_KWH : REAL { EHMI };
+    SL_2_SPOT : REAL { EHMI };
+    SL_2_COST : REAL { EHMI };
+    SL_2_PAUSES : INT { EHMI };
+    SL_2_DEP : INT { EHMI };
+    SL_2_RISK : BOOL { EHMI };
+    SL_3_NO : DINT { EHMI };
+    SL_3_CH : INT { EHMI };
+    SL_3_START : DINT { EHMI };
+    SL_3_END : DINT { EHMI };
+    SL_3_KWH : REAL { EHMI };
+    SL_3_SPOT : REAL { EHMI };
+    SL_3_COST : REAL { EHMI };
+    SL_3_PAUSES : INT { EHMI };
+    SL_3_DEP : INT { EHMI };
+    SL_3_RISK : BOOL { EHMI };
+    SL_4_NO : DINT { EHMI };
+    SL_4_CH : INT { EHMI };
+    SL_4_START : DINT { EHMI };
+    SL_4_END : DINT { EHMI };
+    SL_4_KWH : REAL { EHMI };
+    SL_4_SPOT : REAL { EHMI };
+    SL_4_COST : REAL { EHMI };
+    SL_4_PAUSES : INT { EHMI };
+    SL_4_DEP : INT { EHMI };
+    SL_4_RISK : BOOL { EHMI };
+    SL_5_NO : DINT { EHMI };
+    SL_5_CH : INT { EHMI };
+    SL_5_START : DINT { EHMI };
+    SL_5_END : DINT { EHMI };
+    SL_5_KWH : REAL { EHMI };
+    SL_5_SPOT : REAL { EHMI };
+    SL_5_COST : REAL { EHMI };
+    SL_5_PAUSES : INT { EHMI };
+    SL_5_DEP : INT { EHMI };
+    SL_5_RISK : BOOL { EHMI };
+    SL_6_NO : DINT { EHMI };
+    SL_6_CH : INT { EHMI };
+    SL_6_START : DINT { EHMI };
+    SL_6_END : DINT { EHMI };
+    SL_6_KWH : REAL { EHMI };
+    SL_6_SPOT : REAL { EHMI };
+    SL_6_COST : REAL { EHMI };
+    SL_6_PAUSES : INT { EHMI };
+    SL_6_DEP : INT { EHMI };
+    SL_6_RISK : BOOL { EHMI };
+    SL_7_NO : DINT { EHMI };
+    SL_7_CH : INT { EHMI };
+    SL_7_START : DINT { EHMI };
+    SL_7_END : DINT { EHMI };
+    SL_7_KWH : REAL { EHMI };
+    SL_7_SPOT : REAL { EHMI };
+    SL_7_COST : REAL { EHMI };
+    SL_7_PAUSES : INT { EHMI };
+    SL_7_DEP : INT { EHMI };
+    SL_7_RISK : BOOL { EHMI };
+    SL_8_NO : DINT { EHMI };
+    SL_8_CH : INT { EHMI };
+    SL_8_START : DINT { EHMI };
+    SL_8_END : DINT { EHMI };
+    SL_8_KWH : REAL { EHMI };
+    SL_8_SPOT : REAL { EHMI };
+    SL_8_COST : REAL { EHMI };
+    SL_8_PAUSES : INT { EHMI };
+    SL_8_DEP : INT { EHMI };
+    SL_8_RISK : BOOL { EHMI };
+    SL_9_NO : DINT { EHMI };
+    SL_9_CH : INT { EHMI };
+    SL_9_START : DINT { EHMI };
+    SL_9_END : DINT { EHMI };
+    SL_9_KWH : REAL { EHMI };
+    SL_9_SPOT : REAL { EHMI };
+    SL_9_COST : REAL { EHMI };
+    SL_9_PAUSES : INT { EHMI };
+    SL_9_DEP : INT { EHMI };
+    SL_9_RISK : BOOL { EHMI };
+    SL_10_NO : DINT { EHMI };
+    SL_10_CH : INT { EHMI };
+    SL_10_START : DINT { EHMI };
+    SL_10_END : DINT { EHMI };
+    SL_10_KWH : REAL { EHMI };
+    SL_10_SPOT : REAL { EHMI };
+    SL_10_COST : REAL { EHMI };
+    SL_10_PAUSES : INT { EHMI };
+    SL_10_DEP : INT { EHMI };
+    SL_10_RISK : BOOL { EHMI };
+    PV_SURPLUS : REAL { EHMI };  (* export + PV-mode EV, kW *)
+    SC_REPLANS : DINT { EHMI };
+    SC_NRISK : INT { EHMI };
+    SC_LASTS : DINT { EHMI };
+    PR0 : REAL { EHMI };
+    KN0 : BOOL { EHMI };
+    PL0 : REAL { EHMI };
+    PR1 : REAL { EHMI };
+    KN1 : BOOL { EHMI };
+    PL1 : REAL { EHMI };
+    PR2 : REAL { EHMI };
+    KN2 : BOOL { EHMI };
+    PL2 : REAL { EHMI };
+    PR3 : REAL { EHMI };
+    KN3 : BOOL { EHMI };
+    PL3 : REAL { EHMI };
+    PR4 : REAL { EHMI };
+    KN4 : BOOL { EHMI };
+    PL4 : REAL { EHMI };
+    PR5 : REAL { EHMI };
+    KN5 : BOOL { EHMI };
+    PL5 : REAL { EHMI };
+    PR6 : REAL { EHMI };
+    KN6 : BOOL { EHMI };
+    PL6 : REAL { EHMI };
+    PR7 : REAL { EHMI };
+    KN7 : BOOL { EHMI };
+    PL7 : REAL { EHMI };
+    PR8 : REAL { EHMI };
+    KN8 : BOOL { EHMI };
+    PL8 : REAL { EHMI };
+    PR9 : REAL { EHMI };
+    KN9 : BOOL { EHMI };
+    PL9 : REAL { EHMI };
+    PR10 : REAL { EHMI };
+    KN10 : BOOL { EHMI };
+    PL10 : REAL { EHMI };
+    PR11 : REAL { EHMI };
+    KN11 : BOOL { EHMI };
+    PL11 : REAL { EHMI };
+    PR12 : REAL { EHMI };
+    KN12 : BOOL { EHMI };
+    PL12 : REAL { EHMI };
+    PR13 : REAL { EHMI };
+    KN13 : BOOL { EHMI };
+    PL13 : REAL { EHMI };
+    PR14 : REAL { EHMI };
+    KN14 : BOOL { EHMI };
+    PL14 : REAL { EHMI };
+    PR15 : REAL { EHMI };
+    KN15 : BOOL { EHMI };
+    PL15 : REAL { EHMI };
+    PR16 : REAL { EHMI };
+    KN16 : BOOL { EHMI };
+    PL16 : REAL { EHMI };
+    PR17 : REAL { EHMI };
+    KN17 : BOOL { EHMI };
+    PL17 : REAL { EHMI };
+    PR18 : REAL { EHMI };
+    KN18 : BOOL { EHMI };
+    PL18 : REAL { EHMI };
+    PR19 : REAL { EHMI };
+    KN19 : BOOL { EHMI };
+    PL19 : REAL { EHMI };
+    PR20 : REAL { EHMI };
+    KN20 : BOOL { EHMI };
+    PL20 : REAL { EHMI };
+    PR21 : REAL { EHMI };
+    KN21 : BOOL { EHMI };
+    PL21 : REAL { EHMI };
+    PR22 : REAL { EHMI };
+    KN22 : BOOL { EHMI };
+    PL22 : REAL { EHMI };
+    PR23 : REAL { EHMI };
+    KN23 : BOOL { EHMI };
+    PL23 : REAL { EHMI };
+    PR24 : REAL { EHMI };
+    KN24 : BOOL { EHMI };
+    PL24 : REAL { EHMI };
+    PR25 : REAL { EHMI };
+    KN25 : BOOL { EHMI };
+    PL25 : REAL { EHMI };
+    PR26 : REAL { EHMI };
+    KN26 : BOOL { EHMI };
+    PL26 : REAL { EHMI };
+    PR27 : REAL { EHMI };
+    KN27 : BOOL { EHMI };
+    PL27 : REAL { EHMI };
+    PR28 : REAL { EHMI };
+    KN28 : BOOL { EHMI };
+    PL28 : REAL { EHMI };
+    PR29 : REAL { EHMI };
+    KN29 : BOOL { EHMI };
+    PL29 : REAL { EHMI };
+    PR30 : REAL { EHMI };
+    KN30 : BOOL { EHMI };
+    PL30 : REAL { EHMI };
+    PR31 : REAL { EHMI };
+    KN31 : BOOL { EHMI };
+    PL31 : REAL { EHMI };
+    PR32 : REAL { EHMI };
+    KN32 : BOOL { EHMI };
+    PL32 : REAL { EHMI };
+    PR33 : REAL { EHMI };
+    KN33 : BOOL { EHMI };
+    PL33 : REAL { EHMI };
+    PR34 : REAL { EHMI };
+    KN34 : BOOL { EHMI };
+    PL34 : REAL { EHMI };
+    PR35 : REAL { EHMI };
+    KN35 : BOOL { EHMI };
+    PL35 : REAL { EHMI };
+    PR36 : REAL { EHMI };
+    KN36 : BOOL { EHMI };
+    PL36 : REAL { EHMI };
+    PR37 : REAL { EHMI };
+    KN37 : BOOL { EHMI };
+    PL37 : REAL { EHMI };
+    PR38 : REAL { EHMI };
+    KN38 : BOOL { EHMI };
+    PL38 : REAL { EHMI };
+    PR39 : REAL { EHMI };
+    KN39 : BOOL { EHMI };
+    PL39 : REAL { EHMI };
+    PR40 : REAL { EHMI };
+    KN40 : BOOL { EHMI };
+    PL40 : REAL { EHMI };
+    PR41 : REAL { EHMI };
+    KN41 : BOOL { EHMI };
+    PL41 : REAL { EHMI };
+    PR42 : REAL { EHMI };
+    KN42 : BOOL { EHMI };
+    PL42 : REAL { EHMI };
+    PR43 : REAL { EHMI };
+    KN43 : BOOL { EHMI };
+    PL43 : REAL { EHMI };
+    PR44 : REAL { EHMI };
+    KN44 : BOOL { EHMI };
+    PL44 : REAL { EHMI };
+    PR45 : REAL { EHMI };
+    KN45 : BOOL { EHMI };
+    PL45 : REAL { EHMI };
+    PR46 : REAL { EHMI };
+    KN46 : BOOL { EHMI };
+    PL46 : REAL { EHMI };
+    PR47 : REAL { EHMI };
+    KN47 : BOOL { EHMI };
+    PL47 : REAL { EHMI };
+    (* ---- the page ---- *)
+    FSEL : INT := 0 { EHMI };  (* charger of the pop-up, 0 closed *)
+    P_DEPCMD : INT := 0 { EHMI };  (* pop-up: 1 departure +1 h, 2 -1 h, 3 unknown *)
+    P_ST : INT { EHMI };
+    P_NPH : INT { EHMI };
+    P_NPAUSE : INT { EHMI };
+    P_SMODE : INT { EHMI };
+    P_DEPHR : INT { EHMI };
+    P_DEPMI : INT { EHMI };
+    P_CLS : INT { EHMI };
+    P_PVMODE : INT { EHMI };
+    P_OFFER : REAL { EHMI };
+    P_ALLOC : REAL { EHMI };
+    P_CAP : REAL { EHMI };
+    P_G1 : REAL { EHMI };
+    P_G2 : REAL { EHMI };
+    P_G3 : REAL { EHMI };
+    P_KWH : REAL { EHMI };
+    P_SOC : REAL { EHMI };
+    P_DEPH : REAL { EHMI };
+    P_SCOSTE : REAL { EHMI };
+    P_PLANCE : REAL { EHMI };
+    P_REQKWH : REAL { EHMI };
+    P_SINGLE : BOOL { EHMI };
+    P_RISK : BOOL { EHMI };
+    P_ALC : BOOL { EHMI };
+    P_ALF : BOOL { EHMI };
+    P_PAUSE : BOOL { EHMI };
+    P_PVACT : BOOL { EHMI };
+    P_DEPTOM : BOOL { EHMI };
+    P_PL0 : REAL { EHMI };
+    PC0 : INT { EHMI };
+    P_PL1 : REAL { EHMI };
+    PC1 : INT { EHMI };
+    P_PL2 : REAL { EHMI };
+    PC2 : INT { EHMI };
+    P_PL3 : REAL { EHMI };
+    PC3 : INT { EHMI };
+    P_PL4 : REAL { EHMI };
+    PC4 : INT { EHMI };
+    P_PL5 : REAL { EHMI };
+    PC5 : INT { EHMI };
+    P_PL6 : REAL { EHMI };
+    PC6 : INT { EHMI };
+    P_PL7 : REAL { EHMI };
+    PC7 : INT { EHMI };
+    P_PL8 : REAL { EHMI };
+    PC8 : INT { EHMI };
+    P_PL9 : REAL { EHMI };
+    PC9 : INT { EHMI };
+    P_PL10 : REAL { EHMI };
+    PC10 : INT { EHMI };
+    P_PL11 : REAL { EHMI };
+    PC11 : INT { EHMI };
+    P_PL12 : REAL { EHMI };
+    PC12 : INT { EHMI };
+    P_PL13 : REAL { EHMI };
+    PC13 : INT { EHMI };
+    P_PL14 : REAL { EHMI };
+    PC14 : INT { EHMI };
+    P_PL15 : REAL { EHMI };
+    PC15 : INT { EHMI };
+    P_PL16 : REAL { EHMI };
+    PC16 : INT { EHMI };
+    P_PL17 : REAL { EHMI };
+    PC17 : INT { EHMI };
+    P_PL18 : REAL { EHMI };
+    PC18 : INT { EHMI };
+    P_PL19 : REAL { EHMI };
+    PC19 : INT { EHMI };
+    P_PL20 : REAL { EHMI };
+    PC20 : INT { EHMI };
+    P_PL21 : REAL { EHMI };
+    PC21 : INT { EHMI };
+    P_PL22 : REAL { EHMI };
+    PC22 : INT { EHMI };
+    P_PL23 : REAL { EHMI };
+    PC23 : INT { EHMI };
+    P_PL24 : REAL { EHMI };
+    PC24 : INT { EHMI };
+    P_PL25 : REAL { EHMI };
+    PC25 : INT { EHMI };
+    P_PL26 : REAL { EHMI };
+    PC26 : INT { EHMI };
+    P_PL27 : REAL { EHMI };
+    PC27 : INT { EHMI };
+    P_PL28 : REAL { EHMI };
+    PC28 : INT { EHMI };
+    P_PL29 : REAL { EHMI };
+    PC29 : INT { EHMI };
+    P_PL30 : REAL { EHMI };
+    PC30 : INT { EHMI };
+    P_PL31 : REAL { EHMI };
+    PC31 : INT { EHMI };
+    P_PL32 : REAL { EHMI };
+    PC32 : INT { EHMI };
+    P_PL33 : REAL { EHMI };
+    PC33 : INT { EHMI };
+    P_PL34 : REAL { EHMI };
+    PC34 : INT { EHMI };
+    P_PL35 : REAL { EHMI };
+    PC35 : INT { EHMI };
+    P_PL36 : REAL { EHMI };
+    PC36 : INT { EHMI };
+    P_PL37 : REAL { EHMI };
+    PC37 : INT { EHMI };
+    P_PL38 : REAL { EHMI };
+    PC38 : INT { EHMI };
+    P_PL39 : REAL { EHMI };
+    PC39 : INT { EHMI };
+    P_PL40 : REAL { EHMI };
+    PC40 : INT { EHMI };
+    P_PL41 : REAL { EHMI };
+    PC41 : INT { EHMI };
+    P_PL42 : REAL { EHMI };
+    PC42 : INT { EHMI };
+    P_PL43 : REAL { EHMI };
+    PC43 : INT { EHMI };
+    P_PL44 : REAL { EHMI };
+    PC44 : INT { EHMI };
+    P_PL45 : REAL { EHMI };
+    PC45 : INT { EHMI };
+    P_PL46 : REAL { EHMI };
+    PC46 : INT { EHMI };
+    P_PL47 : REAL { EHMI };
+    PC47 : INT { EHMI };
+    SH0 : BOOL { EHMI };
+    SH1 : BOOL { EHMI };
+    SH2 : BOOL { EHMI };
+    SH3 : BOOL { EHMI };
+    SH4 : BOOL { EHMI };
+    SH5 : BOOL { EHMI };
+    SH6 : BOOL { EHMI };
+    SH7 : BOOL { EHMI };
+    SH8 : BOOL { EHMI };
+    SH9 : BOOL { EHMI };
+    SH10 : BOOL { EHMI };
+    SH11 : BOOL { EHMI };
+    SH12 : BOOL { EHMI };
+    SH13 : BOOL { EHMI };
+    SH14 : BOOL { EHMI };
+    SH15 : BOOL { EHMI };
+    SH16 : BOOL { EHMI };
+    SH17 : BOOL { EHMI };
+    SH18 : BOOL { EHMI };
+    SH19 : BOOL { EHMI };
+    SH20 : BOOL { EHMI };
+    SH21 : BOOL { EHMI };
+    SH22 : BOOL { EHMI };
+    SH23 : BOOL { EHMI };
+    FL_GRID : INT { EHMI };
+    FL_PV : INT { EHMI };
+    FL_BLD : INT { EHMI };
+    FL_EV : INT { EHMI };
+    KP_PEAKD : INT { EHMI };
+    KP_PEAKH : INT { EHMI };
+    KP_PEAKMI : INT { EHMI };
+    AL_N : INT { EHMI };
+    AL_CH : INT { EHMI };
+    KP_COSTDE : REAL { EHMI };
+    KP_COSTME : REAL { EHMI };
+    PK_TREMM : REAL { EHMI };
+    PK_TM1 : REAL { EHMI };
+    PK_TM2 : REAL { EHMI };
+    PK_TM3 : REAL { EHMI };
+    PK_TM4 : REAL { EHMI };
+    PK_TM5 : REAL { EHMI };
+    PK_TM6 : REAL { EHMI };
+    PK_TM7 : REAL { EHMI };
+    (* CH01 Bay 1, L1L2L3 *)
+    CH01_EN : BOOL := TRUE { EHMI };  (* in service *)
+    CH01_CLS : INT := 1 { EHMI };  (* class 1 fleet .. 3 surplus / cheap only *)
+    CH01_MAXA : REAL := 16.0 { EHMI };  (* charger maximum, A *)
+    CH01_FSA : REAL := 6.0 { EHMI };  (* failsafe current, A *)
+    CH01_CAPOP : REAL := 16.0 { EHMI };  (* operator cap, A *)
+    CH01_DEP : DINT := -1 { EHMI };  (* departure, model s (-1 unknown) *)
+    CH01_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    CH01_PH : INT := 3 { EHMI };  (* model: car phases 1 / 3 *)
+    CH01_CARPH : INT := 1 { EHMI };  (* model: charger phase a single-phase car uses *)
+    CH01_CARMAX : REAL := 16.0 { EHMI };  (* model: car maximum current, A *)
+    CH01_SOC0 : REAL := 20.0 { EHMI };  (* model: SOC at plug-in, % *)
+    CH01_CUT : BOOL { EHMI };  (* model: comms cut *)
+    CH01_FLT : BOOL { EHMI };  (* model: charger fault *)
+    CH01_ST : INT { EHMI };  (* state 0..6 *)
+    CH01_OFFER : REAL { EHMI };  (* offered current, A *)
+    CH01_ALLOC : REAL { EHMI };  (* allocation of the load management, A *)
+    CH01_PAUSE : BOOL { EHMI };  (* paused by the load management *)
+    CH01_CAP : REAL { EHMI };  (* own cap, A *)
+    CH01_I : REAL { EHMI };  (* actual current per used phase, A *)
+    CH01_G1 : REAL { EHMI };  (* actual on grid L1, A *)
+    CH01_G2 : REAL { EHMI };  (* actual on grid L2, A *)
+    CH01_G3 : REAL { EHMI };  (* actual on grid L3, A *)
+    CH01_REQ : REAL { EHMI };  (* car request, A *)
+    CH01_SOC : REAL { EHMI };  (* SOC, % *)
+    CH01_KWH : REAL { EHMI };  (* session kWh (register) *)
+    CH01_EST : REAL { EHMI };  (* session kWh (own estimate) *)
+    CH01_CHGS : REAL { EHMI };  (* s charged this session *)
+    CH01_RUNS : REAL { EHMI };  (* s into this charging run *)
+    CH01_PAUSES : REAL { EHMI };  (* s into this pause *)
+    CH01_CHMIN : REAL { EHMI };  (* minutes charged in this episode *)
+    CH01_NPAUSE : INT { EHMI };  (* pauses this session *)
+    CH01_MINPS : REAL { EHMI };  (* shortest completed pause, s *)
+    CH01_ARR : DINT { EHMI };  (* arrival, model s *)
+    CH01_TPLUG : DINT { EHMI };  (* model s of the plug-in *)
+    CH01_TCHG : DINT { EHMI };  (* model s of the first charging *)
+    CH01_TMAX : DINT { EHMI };  (* model s the offer reached MaxA *)
+    CH01_TLOST : DINT { EHMI };  (* model s comms declared lost *)
+    CH01_TCUT : DINT := -1 { EHMI };  (* model s the comms cut was applied (test) *)
+    CH01_LOG : DINT { EHMI };  (* sessions ended *)
+    CH01_LKWH : REAL { EHMI };  (* last session kWh (register) *)
+    CH01_LEST : REAL { EHMI };  (* last session kWh (estimate) *)
+    CH01_PHK : BOOL { EHMI };  (* phases learnt *)
+    CH01_SINGLE : BOOL { EHMI };  (* single-phase car *)
+    CH01_NPH : INT { EHMI };  (* phases in use *)
+    CH01_UP : BOOL { EHMI };  (* may step up *)
+    CH01_TRAIL : DINT { EHMI };  (* last states, newest last *)
+    CH01_ALC : BOOL { EHMI };  (* alarm: comms lost *)
+    CH01_ALF : BOOL { EHMI };  (* alarm: fault *)
+    CH01_REQKWH : REAL := 0.0 { EHMI };  (* kWh wanted by the departure (0 unknown) *)
+    CH01_PVMODE : INT := 0 { EHMI };  (* 0 off, 1 PV surplus only, 2 blend *)
+    CH01_CAPPK : REAL { EHMI };  (* cap of the peak ladder, A *)
+    CH01_CAPE : REAL { EHMI };  (* cap of schedule / PV, A *)
+    CH01_CAPPV : REAL { EHMI };  (* cap of PV mode, A *)
+    CH01_PVACT : BOOL { EHMI };  (* PV session active *)
+    CH01_SMODE : INT { EHMI };  (* scheduler: 0 none, 1 at once, 2 planned, 3 at risk, 4 cheap only, 5 done *)
+    CH01_RISK : BOOL { EHMI };  (* departure at risk *)
+    CH01_PLANC : REAL { EHMI };  (* planned spot cost, c *)
+    CH01_DEPH : REAL { EHMI };  (* hours to the departure (-1 none) *)
+    CH01_EVHK : REAL { EHMI };  (* EV kWh this hour *)
+    CH01_EVDK : REAL { EHMI };  (* EV kWh today *)
+    CH01_EVMK : REAL { EHMI };  (* EV kWh this month *)
+    CH01_SSPOT : REAL { EHMI };  (* session spot cost, c *)
+    CH01_SCOST : REAL { EHMI };  (* session total cost, c *)
+    (* CH02 Bay 2, L2L3L1 *)
+    CH02_EN : BOOL := TRUE { EHMI };  (* in service *)
+    CH02_CLS : INT := 1 { EHMI };  (* class 1 fleet .. 3 surplus / cheap only *)
+    CH02_MAXA : REAL := 16.0 { EHMI };  (* charger maximum, A *)
+    CH02_FSA : REAL := 6.0 { EHMI };  (* failsafe current, A *)
+    CH02_CAPOP : REAL := 16.0 { EHMI };  (* operator cap, A *)
+    CH02_DEP : DINT := -1 { EHMI };  (* departure, model s (-1 unknown) *)
+    CH02_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    CH02_PH : INT := 3 { EHMI };  (* model: car phases 1 / 3 *)
+    CH02_CARPH : INT := 1 { EHMI };  (* model: charger phase a single-phase car uses *)
+    CH02_CARMAX : REAL := 16.0 { EHMI };  (* model: car maximum current, A *)
+    CH02_SOC0 : REAL := 20.0 { EHMI };  (* model: SOC at plug-in, % *)
+    CH02_CUT : BOOL { EHMI };  (* model: comms cut *)
+    CH02_FLT : BOOL { EHMI };  (* model: charger fault *)
+    CH02_ST : INT { EHMI };  (* state 0..6 *)
+    CH02_OFFER : REAL { EHMI };  (* offered current, A *)
+    CH02_ALLOC : REAL { EHMI };  (* allocation of the load management, A *)
+    CH02_PAUSE : BOOL { EHMI };  (* paused by the load management *)
+    CH02_CAP : REAL { EHMI };  (* own cap, A *)
+    CH02_I : REAL { EHMI };  (* actual current per used phase, A *)
+    CH02_G1 : REAL { EHMI };  (* actual on grid L1, A *)
+    CH02_G2 : REAL { EHMI };  (* actual on grid L2, A *)
+    CH02_G3 : REAL { EHMI };  (* actual on grid L3, A *)
+    CH02_REQ : REAL { EHMI };  (* car request, A *)
+    CH02_SOC : REAL { EHMI };  (* SOC, % *)
+    CH02_KWH : REAL { EHMI };  (* session kWh (register) *)
+    CH02_EST : REAL { EHMI };  (* session kWh (own estimate) *)
+    CH02_CHGS : REAL { EHMI };  (* s charged this session *)
+    CH02_RUNS : REAL { EHMI };  (* s into this charging run *)
+    CH02_PAUSES : REAL { EHMI };  (* s into this pause *)
+    CH02_CHMIN : REAL { EHMI };  (* minutes charged in this episode *)
+    CH02_NPAUSE : INT { EHMI };  (* pauses this session *)
+    CH02_MINPS : REAL { EHMI };  (* shortest completed pause, s *)
+    CH02_ARR : DINT { EHMI };  (* arrival, model s *)
+    CH02_TPLUG : DINT { EHMI };  (* model s of the plug-in *)
+    CH02_TCHG : DINT { EHMI };  (* model s of the first charging *)
+    CH02_TMAX : DINT { EHMI };  (* model s the offer reached MaxA *)
+    CH02_TLOST : DINT { EHMI };  (* model s comms declared lost *)
+    CH02_TCUT : DINT := -1 { EHMI };  (* model s the comms cut was applied (test) *)
+    CH02_LOG : DINT { EHMI };  (* sessions ended *)
+    CH02_LKWH : REAL { EHMI };  (* last session kWh (register) *)
+    CH02_LEST : REAL { EHMI };  (* last session kWh (estimate) *)
+    CH02_PHK : BOOL { EHMI };  (* phases learnt *)
+    CH02_SINGLE : BOOL { EHMI };  (* single-phase car *)
+    CH02_NPH : INT { EHMI };  (* phases in use *)
+    CH02_UP : BOOL { EHMI };  (* may step up *)
+    CH02_TRAIL : DINT { EHMI };  (* last states, newest last *)
+    CH02_ALC : BOOL { EHMI };  (* alarm: comms lost *)
+    CH02_ALF : BOOL { EHMI };  (* alarm: fault *)
+    CH02_REQKWH : REAL := 0.0 { EHMI };  (* kWh wanted by the departure (0 unknown) *)
+    CH02_PVMODE : INT := 0 { EHMI };  (* 0 off, 1 PV surplus only, 2 blend *)
+    CH02_CAPPK : REAL { EHMI };  (* cap of the peak ladder, A *)
+    CH02_CAPE : REAL { EHMI };  (* cap of schedule / PV, A *)
+    CH02_CAPPV : REAL { EHMI };  (* cap of PV mode, A *)
+    CH02_PVACT : BOOL { EHMI };  (* PV session active *)
+    CH02_SMODE : INT { EHMI };  (* scheduler: 0 none, 1 at once, 2 planned, 3 at risk, 4 cheap only, 5 done *)
+    CH02_RISK : BOOL { EHMI };  (* departure at risk *)
+    CH02_PLANC : REAL { EHMI };  (* planned spot cost, c *)
+    CH02_DEPH : REAL { EHMI };  (* hours to the departure (-1 none) *)
+    CH02_EVHK : REAL { EHMI };  (* EV kWh this hour *)
+    CH02_EVDK : REAL { EHMI };  (* EV kWh today *)
+    CH02_EVMK : REAL { EHMI };  (* EV kWh this month *)
+    CH02_SSPOT : REAL { EHMI };  (* session spot cost, c *)
+    CH02_SCOST : REAL { EHMI };  (* session total cost, c *)
+    (* CH03 Bay 3, L3L1L2 *)
+    CH03_EN : BOOL := TRUE { EHMI };  (* in service *)
+    CH03_CLS : INT := 2 { EHMI };  (* class 1 fleet .. 3 surplus / cheap only *)
+    CH03_MAXA : REAL := 16.0 { EHMI };  (* charger maximum, A *)
+    CH03_FSA : REAL := 6.0 { EHMI };  (* failsafe current, A *)
+    CH03_CAPOP : REAL := 16.0 { EHMI };  (* operator cap, A *)
+    CH03_DEP : DINT := -1 { EHMI };  (* departure, model s (-1 unknown) *)
+    CH03_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    CH03_PH : INT := 3 { EHMI };  (* model: car phases 1 / 3 *)
+    CH03_CARPH : INT := 1 { EHMI };  (* model: charger phase a single-phase car uses *)
+    CH03_CARMAX : REAL := 16.0 { EHMI };  (* model: car maximum current, A *)
+    CH03_SOC0 : REAL := 20.0 { EHMI };  (* model: SOC at plug-in, % *)
+    CH03_CUT : BOOL { EHMI };  (* model: comms cut *)
+    CH03_FLT : BOOL { EHMI };  (* model: charger fault *)
+    CH03_ST : INT { EHMI };  (* state 0..6 *)
+    CH03_OFFER : REAL { EHMI };  (* offered current, A *)
+    CH03_ALLOC : REAL { EHMI };  (* allocation of the load management, A *)
+    CH03_PAUSE : BOOL { EHMI };  (* paused by the load management *)
+    CH03_CAP : REAL { EHMI };  (* own cap, A *)
+    CH03_I : REAL { EHMI };  (* actual current per used phase, A *)
+    CH03_G1 : REAL { EHMI };  (* actual on grid L1, A *)
+    CH03_G2 : REAL { EHMI };  (* actual on grid L2, A *)
+    CH03_G3 : REAL { EHMI };  (* actual on grid L3, A *)
+    CH03_REQ : REAL { EHMI };  (* car request, A *)
+    CH03_SOC : REAL { EHMI };  (* SOC, % *)
+    CH03_KWH : REAL { EHMI };  (* session kWh (register) *)
+    CH03_EST : REAL { EHMI };  (* session kWh (own estimate) *)
+    CH03_CHGS : REAL { EHMI };  (* s charged this session *)
+    CH03_RUNS : REAL { EHMI };  (* s into this charging run *)
+    CH03_PAUSES : REAL { EHMI };  (* s into this pause *)
+    CH03_CHMIN : REAL { EHMI };  (* minutes charged in this episode *)
+    CH03_NPAUSE : INT { EHMI };  (* pauses this session *)
+    CH03_MINPS : REAL { EHMI };  (* shortest completed pause, s *)
+    CH03_ARR : DINT { EHMI };  (* arrival, model s *)
+    CH03_TPLUG : DINT { EHMI };  (* model s of the plug-in *)
+    CH03_TCHG : DINT { EHMI };  (* model s of the first charging *)
+    CH03_TMAX : DINT { EHMI };  (* model s the offer reached MaxA *)
+    CH03_TLOST : DINT { EHMI };  (* model s comms declared lost *)
+    CH03_TCUT : DINT := -1 { EHMI };  (* model s the comms cut was applied (test) *)
+    CH03_LOG : DINT { EHMI };  (* sessions ended *)
+    CH03_LKWH : REAL { EHMI };  (* last session kWh (register) *)
+    CH03_LEST : REAL { EHMI };  (* last session kWh (estimate) *)
+    CH03_PHK : BOOL { EHMI };  (* phases learnt *)
+    CH03_SINGLE : BOOL { EHMI };  (* single-phase car *)
+    CH03_NPH : INT { EHMI };  (* phases in use *)
+    CH03_UP : BOOL { EHMI };  (* may step up *)
+    CH03_TRAIL : DINT { EHMI };  (* last states, newest last *)
+    CH03_ALC : BOOL { EHMI };  (* alarm: comms lost *)
+    CH03_ALF : BOOL { EHMI };  (* alarm: fault *)
+    CH03_REQKWH : REAL := 0.0 { EHMI };  (* kWh wanted by the departure (0 unknown) *)
+    CH03_PVMODE : INT := 0 { EHMI };  (* 0 off, 1 PV surplus only, 2 blend *)
+    CH03_CAPPK : REAL { EHMI };  (* cap of the peak ladder, A *)
+    CH03_CAPE : REAL { EHMI };  (* cap of schedule / PV, A *)
+    CH03_CAPPV : REAL { EHMI };  (* cap of PV mode, A *)
+    CH03_PVACT : BOOL { EHMI };  (* PV session active *)
+    CH03_SMODE : INT { EHMI };  (* scheduler: 0 none, 1 at once, 2 planned, 3 at risk, 4 cheap only, 5 done *)
+    CH03_RISK : BOOL { EHMI };  (* departure at risk *)
+    CH03_PLANC : REAL { EHMI };  (* planned spot cost, c *)
+    CH03_DEPH : REAL { EHMI };  (* hours to the departure (-1 none) *)
+    CH03_EVHK : REAL { EHMI };  (* EV kWh this hour *)
+    CH03_EVDK : REAL { EHMI };  (* EV kWh today *)
+    CH03_EVMK : REAL { EHMI };  (* EV kWh this month *)
+    CH03_SSPOT : REAL { EHMI };  (* session spot cost, c *)
+    CH03_SCOST : REAL { EHMI };  (* session total cost, c *)
+    (* CH04 Bay 4, L1L2L3 *)
+    CH04_EN : BOOL := TRUE { EHMI };  (* in service *)
+    CH04_CLS : INT := 2 { EHMI };  (* class 1 fleet .. 3 surplus / cheap only *)
+    CH04_MAXA : REAL := 16.0 { EHMI };  (* charger maximum, A *)
+    CH04_FSA : REAL := 6.0 { EHMI };  (* failsafe current, A *)
+    CH04_CAPOP : REAL := 16.0 { EHMI };  (* operator cap, A *)
+    CH04_DEP : DINT := -1 { EHMI };  (* departure, model s (-1 unknown) *)
+    CH04_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    CH04_PH : INT := 3 { EHMI };  (* model: car phases 1 / 3 *)
+    CH04_CARPH : INT := 1 { EHMI };  (* model: charger phase a single-phase car uses *)
+    CH04_CARMAX : REAL := 16.0 { EHMI };  (* model: car maximum current, A *)
+    CH04_SOC0 : REAL := 20.0 { EHMI };  (* model: SOC at plug-in, % *)
+    CH04_CUT : BOOL { EHMI };  (* model: comms cut *)
+    CH04_FLT : BOOL { EHMI };  (* model: charger fault *)
+    CH04_ST : INT { EHMI };  (* state 0..6 *)
+    CH04_OFFER : REAL { EHMI };  (* offered current, A *)
+    CH04_ALLOC : REAL { EHMI };  (* allocation of the load management, A *)
+    CH04_PAUSE : BOOL { EHMI };  (* paused by the load management *)
+    CH04_CAP : REAL { EHMI };  (* own cap, A *)
+    CH04_I : REAL { EHMI };  (* actual current per used phase, A *)
+    CH04_G1 : REAL { EHMI };  (* actual on grid L1, A *)
+    CH04_G2 : REAL { EHMI };  (* actual on grid L2, A *)
+    CH04_G3 : REAL { EHMI };  (* actual on grid L3, A *)
+    CH04_REQ : REAL { EHMI };  (* car request, A *)
+    CH04_SOC : REAL { EHMI };  (* SOC, % *)
+    CH04_KWH : REAL { EHMI };  (* session kWh (register) *)
+    CH04_EST : REAL { EHMI };  (* session kWh (own estimate) *)
+    CH04_CHGS : REAL { EHMI };  (* s charged this session *)
+    CH04_RUNS : REAL { EHMI };  (* s into this charging run *)
+    CH04_PAUSES : REAL { EHMI };  (* s into this pause *)
+    CH04_CHMIN : REAL { EHMI };  (* minutes charged in this episode *)
+    CH04_NPAUSE : INT { EHMI };  (* pauses this session *)
+    CH04_MINPS : REAL { EHMI };  (* shortest completed pause, s *)
+    CH04_ARR : DINT { EHMI };  (* arrival, model s *)
+    CH04_TPLUG : DINT { EHMI };  (* model s of the plug-in *)
+    CH04_TCHG : DINT { EHMI };  (* model s of the first charging *)
+    CH04_TMAX : DINT { EHMI };  (* model s the offer reached MaxA *)
+    CH04_TLOST : DINT { EHMI };  (* model s comms declared lost *)
+    CH04_TCUT : DINT := -1 { EHMI };  (* model s the comms cut was applied (test) *)
+    CH04_LOG : DINT { EHMI };  (* sessions ended *)
+    CH04_LKWH : REAL { EHMI };  (* last session kWh (register) *)
+    CH04_LEST : REAL { EHMI };  (* last session kWh (estimate) *)
+    CH04_PHK : BOOL { EHMI };  (* phases learnt *)
+    CH04_SINGLE : BOOL { EHMI };  (* single-phase car *)
+    CH04_NPH : INT { EHMI };  (* phases in use *)
+    CH04_UP : BOOL { EHMI };  (* may step up *)
+    CH04_TRAIL : DINT { EHMI };  (* last states, newest last *)
+    CH04_ALC : BOOL { EHMI };  (* alarm: comms lost *)
+    CH04_ALF : BOOL { EHMI };  (* alarm: fault *)
+    CH04_REQKWH : REAL := 0.0 { EHMI };  (* kWh wanted by the departure (0 unknown) *)
+    CH04_PVMODE : INT := 0 { EHMI };  (* 0 off, 1 PV surplus only, 2 blend *)
+    CH04_CAPPK : REAL { EHMI };  (* cap of the peak ladder, A *)
+    CH04_CAPE : REAL { EHMI };  (* cap of schedule / PV, A *)
+    CH04_CAPPV : REAL { EHMI };  (* cap of PV mode, A *)
+    CH04_PVACT : BOOL { EHMI };  (* PV session active *)
+    CH04_SMODE : INT { EHMI };  (* scheduler: 0 none, 1 at once, 2 planned, 3 at risk, 4 cheap only, 5 done *)
+    CH04_RISK : BOOL { EHMI };  (* departure at risk *)
+    CH04_PLANC : REAL { EHMI };  (* planned spot cost, c *)
+    CH04_DEPH : REAL { EHMI };  (* hours to the departure (-1 none) *)
+    CH04_EVHK : REAL { EHMI };  (* EV kWh this hour *)
+    CH04_EVDK : REAL { EHMI };  (* EV kWh today *)
+    CH04_EVMK : REAL { EHMI };  (* EV kWh this month *)
+    CH04_SSPOT : REAL { EHMI };  (* session spot cost, c *)
+    CH04_SCOST : REAL { EHMI };  (* session total cost, c *)
+    (* CH05 Bay 5, L2L3L1 *)
+    CH05_EN : BOOL := TRUE { EHMI };  (* in service *)
+    CH05_CLS : INT := 2 { EHMI };  (* class 1 fleet .. 3 surplus / cheap only *)
+    CH05_MAXA : REAL := 16.0 { EHMI };  (* charger maximum, A *)
+    CH05_FSA : REAL := 6.0 { EHMI };  (* failsafe current, A *)
+    CH05_CAPOP : REAL := 16.0 { EHMI };  (* operator cap, A *)
+    CH05_DEP : DINT := -1 { EHMI };  (* departure, model s (-1 unknown) *)
+    CH05_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    CH05_PH : INT := 3 { EHMI };  (* model: car phases 1 / 3 *)
+    CH05_CARPH : INT := 1 { EHMI };  (* model: charger phase a single-phase car uses *)
+    CH05_CARMAX : REAL := 16.0 { EHMI };  (* model: car maximum current, A *)
+    CH05_SOC0 : REAL := 20.0 { EHMI };  (* model: SOC at plug-in, % *)
+    CH05_CUT : BOOL { EHMI };  (* model: comms cut *)
+    CH05_FLT : BOOL { EHMI };  (* model: charger fault *)
+    CH05_ST : INT { EHMI };  (* state 0..6 *)
+    CH05_OFFER : REAL { EHMI };  (* offered current, A *)
+    CH05_ALLOC : REAL { EHMI };  (* allocation of the load management, A *)
+    CH05_PAUSE : BOOL { EHMI };  (* paused by the load management *)
+    CH05_CAP : REAL { EHMI };  (* own cap, A *)
+    CH05_I : REAL { EHMI };  (* actual current per used phase, A *)
+    CH05_G1 : REAL { EHMI };  (* actual on grid L1, A *)
+    CH05_G2 : REAL { EHMI };  (* actual on grid L2, A *)
+    CH05_G3 : REAL { EHMI };  (* actual on grid L3, A *)
+    CH05_REQ : REAL { EHMI };  (* car request, A *)
+    CH05_SOC : REAL { EHMI };  (* SOC, % *)
+    CH05_KWH : REAL { EHMI };  (* session kWh (register) *)
+    CH05_EST : REAL { EHMI };  (* session kWh (own estimate) *)
+    CH05_CHGS : REAL { EHMI };  (* s charged this session *)
+    CH05_RUNS : REAL { EHMI };  (* s into this charging run *)
+    CH05_PAUSES : REAL { EHMI };  (* s into this pause *)
+    CH05_CHMIN : REAL { EHMI };  (* minutes charged in this episode *)
+    CH05_NPAUSE : INT { EHMI };  (* pauses this session *)
+    CH05_MINPS : REAL { EHMI };  (* shortest completed pause, s *)
+    CH05_ARR : DINT { EHMI };  (* arrival, model s *)
+    CH05_TPLUG : DINT { EHMI };  (* model s of the plug-in *)
+    CH05_TCHG : DINT { EHMI };  (* model s of the first charging *)
+    CH05_TMAX : DINT { EHMI };  (* model s the offer reached MaxA *)
+    CH05_TLOST : DINT { EHMI };  (* model s comms declared lost *)
+    CH05_TCUT : DINT := -1 { EHMI };  (* model s the comms cut was applied (test) *)
+    CH05_LOG : DINT { EHMI };  (* sessions ended *)
+    CH05_LKWH : REAL { EHMI };  (* last session kWh (register) *)
+    CH05_LEST : REAL { EHMI };  (* last session kWh (estimate) *)
+    CH05_PHK : BOOL { EHMI };  (* phases learnt *)
+    CH05_SINGLE : BOOL { EHMI };  (* single-phase car *)
+    CH05_NPH : INT { EHMI };  (* phases in use *)
+    CH05_UP : BOOL { EHMI };  (* may step up *)
+    CH05_TRAIL : DINT { EHMI };  (* last states, newest last *)
+    CH05_ALC : BOOL { EHMI };  (* alarm: comms lost *)
+    CH05_ALF : BOOL { EHMI };  (* alarm: fault *)
+    CH05_REQKWH : REAL := 0.0 { EHMI };  (* kWh wanted by the departure (0 unknown) *)
+    CH05_PVMODE : INT := 0 { EHMI };  (* 0 off, 1 PV surplus only, 2 blend *)
+    CH05_CAPPK : REAL { EHMI };  (* cap of the peak ladder, A *)
+    CH05_CAPE : REAL { EHMI };  (* cap of schedule / PV, A *)
+    CH05_CAPPV : REAL { EHMI };  (* cap of PV mode, A *)
+    CH05_PVACT : BOOL { EHMI };  (* PV session active *)
+    CH05_SMODE : INT { EHMI };  (* scheduler: 0 none, 1 at once, 2 planned, 3 at risk, 4 cheap only, 5 done *)
+    CH05_RISK : BOOL { EHMI };  (* departure at risk *)
+    CH05_PLANC : REAL { EHMI };  (* planned spot cost, c *)
+    CH05_DEPH : REAL { EHMI };  (* hours to the departure (-1 none) *)
+    CH05_EVHK : REAL { EHMI };  (* EV kWh this hour *)
+    CH05_EVDK : REAL { EHMI };  (* EV kWh today *)
+    CH05_EVMK : REAL { EHMI };  (* EV kWh this month *)
+    CH05_SSPOT : REAL { EHMI };  (* session spot cost, c *)
+    CH05_SCOST : REAL { EHMI };  (* session total cost, c *)
+    (* CH06 Bay 6, L3L1L2 *)
+    CH06_EN : BOOL := TRUE { EHMI };  (* in service *)
+    CH06_CLS : INT := 2 { EHMI };  (* class 1 fleet .. 3 surplus / cheap only *)
+    CH06_MAXA : REAL := 16.0 { EHMI };  (* charger maximum, A *)
+    CH06_FSA : REAL := 6.0 { EHMI };  (* failsafe current, A *)
+    CH06_CAPOP : REAL := 16.0 { EHMI };  (* operator cap, A *)
+    CH06_DEP : DINT := -1 { EHMI };  (* departure, model s (-1 unknown) *)
+    CH06_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    CH06_PH : INT := 3 { EHMI };  (* model: car phases 1 / 3 *)
+    CH06_CARPH : INT := 1 { EHMI };  (* model: charger phase a single-phase car uses *)
+    CH06_CARMAX : REAL := 16.0 { EHMI };  (* model: car maximum current, A *)
+    CH06_SOC0 : REAL := 20.0 { EHMI };  (* model: SOC at plug-in, % *)
+    CH06_CUT : BOOL { EHMI };  (* model: comms cut *)
+    CH06_FLT : BOOL { EHMI };  (* model: charger fault *)
+    CH06_ST : INT { EHMI };  (* state 0..6 *)
+    CH06_OFFER : REAL { EHMI };  (* offered current, A *)
+    CH06_ALLOC : REAL { EHMI };  (* allocation of the load management, A *)
+    CH06_PAUSE : BOOL { EHMI };  (* paused by the load management *)
+    CH06_CAP : REAL { EHMI };  (* own cap, A *)
+    CH06_I : REAL { EHMI };  (* actual current per used phase, A *)
+    CH06_G1 : REAL { EHMI };  (* actual on grid L1, A *)
+    CH06_G2 : REAL { EHMI };  (* actual on grid L2, A *)
+    CH06_G3 : REAL { EHMI };  (* actual on grid L3, A *)
+    CH06_REQ : REAL { EHMI };  (* car request, A *)
+    CH06_SOC : REAL { EHMI };  (* SOC, % *)
+    CH06_KWH : REAL { EHMI };  (* session kWh (register) *)
+    CH06_EST : REAL { EHMI };  (* session kWh (own estimate) *)
+    CH06_CHGS : REAL { EHMI };  (* s charged this session *)
+    CH06_RUNS : REAL { EHMI };  (* s into this charging run *)
+    CH06_PAUSES : REAL { EHMI };  (* s into this pause *)
+    CH06_CHMIN : REAL { EHMI };  (* minutes charged in this episode *)
+    CH06_NPAUSE : INT { EHMI };  (* pauses this session *)
+    CH06_MINPS : REAL { EHMI };  (* shortest completed pause, s *)
+    CH06_ARR : DINT { EHMI };  (* arrival, model s *)
+    CH06_TPLUG : DINT { EHMI };  (* model s of the plug-in *)
+    CH06_TCHG : DINT { EHMI };  (* model s of the first charging *)
+    CH06_TMAX : DINT { EHMI };  (* model s the offer reached MaxA *)
+    CH06_TLOST : DINT { EHMI };  (* model s comms declared lost *)
+    CH06_TCUT : DINT := -1 { EHMI };  (* model s the comms cut was applied (test) *)
+    CH06_LOG : DINT { EHMI };  (* sessions ended *)
+    CH06_LKWH : REAL { EHMI };  (* last session kWh (register) *)
+    CH06_LEST : REAL { EHMI };  (* last session kWh (estimate) *)
+    CH06_PHK : BOOL { EHMI };  (* phases learnt *)
+    CH06_SINGLE : BOOL { EHMI };  (* single-phase car *)
+    CH06_NPH : INT { EHMI };  (* phases in use *)
+    CH06_UP : BOOL { EHMI };  (* may step up *)
+    CH06_TRAIL : DINT { EHMI };  (* last states, newest last *)
+    CH06_ALC : BOOL { EHMI };  (* alarm: comms lost *)
+    CH06_ALF : BOOL { EHMI };  (* alarm: fault *)
+    CH06_REQKWH : REAL := 0.0 { EHMI };  (* kWh wanted by the departure (0 unknown) *)
+    CH06_PVMODE : INT := 0 { EHMI };  (* 0 off, 1 PV surplus only, 2 blend *)
+    CH06_CAPPK : REAL { EHMI };  (* cap of the peak ladder, A *)
+    CH06_CAPE : REAL { EHMI };  (* cap of schedule / PV, A *)
+    CH06_CAPPV : REAL { EHMI };  (* cap of PV mode, A *)
+    CH06_PVACT : BOOL { EHMI };  (* PV session active *)
+    CH06_SMODE : INT { EHMI };  (* scheduler: 0 none, 1 at once, 2 planned, 3 at risk, 4 cheap only, 5 done *)
+    CH06_RISK : BOOL { EHMI };  (* departure at risk *)
+    CH06_PLANC : REAL { EHMI };  (* planned spot cost, c *)
+    CH06_DEPH : REAL { EHMI };  (* hours to the departure (-1 none) *)
+    CH06_EVHK : REAL { EHMI };  (* EV kWh this hour *)
+    CH06_EVDK : REAL { EHMI };  (* EV kWh today *)
+    CH06_EVMK : REAL { EHMI };  (* EV kWh this month *)
+    CH06_SSPOT : REAL { EHMI };  (* session spot cost, c *)
+    CH06_SCOST : REAL { EHMI };  (* session total cost, c *)
+    (* CH07 Bay 7, L1L2L3 *)
+    CH07_EN : BOOL := TRUE { EHMI };  (* in service *)
+    CH07_CLS : INT := 2 { EHMI };  (* class 1 fleet .. 3 surplus / cheap only *)
+    CH07_MAXA : REAL := 16.0 { EHMI };  (* charger maximum, A *)
+    CH07_FSA : REAL := 6.0 { EHMI };  (* failsafe current, A *)
+    CH07_CAPOP : REAL := 16.0 { EHMI };  (* operator cap, A *)
+    CH07_DEP : DINT := -1 { EHMI };  (* departure, model s (-1 unknown) *)
+    CH07_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    CH07_PH : INT := 3 { EHMI };  (* model: car phases 1 / 3 *)
+    CH07_CARPH : INT := 1 { EHMI };  (* model: charger phase a single-phase car uses *)
+    CH07_CARMAX : REAL := 16.0 { EHMI };  (* model: car maximum current, A *)
+    CH07_SOC0 : REAL := 20.0 { EHMI };  (* model: SOC at plug-in, % *)
+    CH07_CUT : BOOL { EHMI };  (* model: comms cut *)
+    CH07_FLT : BOOL { EHMI };  (* model: charger fault *)
+    CH07_ST : INT { EHMI };  (* state 0..6 *)
+    CH07_OFFER : REAL { EHMI };  (* offered current, A *)
+    CH07_ALLOC : REAL { EHMI };  (* allocation of the load management, A *)
+    CH07_PAUSE : BOOL { EHMI };  (* paused by the load management *)
+    CH07_CAP : REAL { EHMI };  (* own cap, A *)
+    CH07_I : REAL { EHMI };  (* actual current per used phase, A *)
+    CH07_G1 : REAL { EHMI };  (* actual on grid L1, A *)
+    CH07_G2 : REAL { EHMI };  (* actual on grid L2, A *)
+    CH07_G3 : REAL { EHMI };  (* actual on grid L3, A *)
+    CH07_REQ : REAL { EHMI };  (* car request, A *)
+    CH07_SOC : REAL { EHMI };  (* SOC, % *)
+    CH07_KWH : REAL { EHMI };  (* session kWh (register) *)
+    CH07_EST : REAL { EHMI };  (* session kWh (own estimate) *)
+    CH07_CHGS : REAL { EHMI };  (* s charged this session *)
+    CH07_RUNS : REAL { EHMI };  (* s into this charging run *)
+    CH07_PAUSES : REAL { EHMI };  (* s into this pause *)
+    CH07_CHMIN : REAL { EHMI };  (* minutes charged in this episode *)
+    CH07_NPAUSE : INT { EHMI };  (* pauses this session *)
+    CH07_MINPS : REAL { EHMI };  (* shortest completed pause, s *)
+    CH07_ARR : DINT { EHMI };  (* arrival, model s *)
+    CH07_TPLUG : DINT { EHMI };  (* model s of the plug-in *)
+    CH07_TCHG : DINT { EHMI };  (* model s of the first charging *)
+    CH07_TMAX : DINT { EHMI };  (* model s the offer reached MaxA *)
+    CH07_TLOST : DINT { EHMI };  (* model s comms declared lost *)
+    CH07_TCUT : DINT := -1 { EHMI };  (* model s the comms cut was applied (test) *)
+    CH07_LOG : DINT { EHMI };  (* sessions ended *)
+    CH07_LKWH : REAL { EHMI };  (* last session kWh (register) *)
+    CH07_LEST : REAL { EHMI };  (* last session kWh (estimate) *)
+    CH07_PHK : BOOL { EHMI };  (* phases learnt *)
+    CH07_SINGLE : BOOL { EHMI };  (* single-phase car *)
+    CH07_NPH : INT { EHMI };  (* phases in use *)
+    CH07_UP : BOOL { EHMI };  (* may step up *)
+    CH07_TRAIL : DINT { EHMI };  (* last states, newest last *)
+    CH07_ALC : BOOL { EHMI };  (* alarm: comms lost *)
+    CH07_ALF : BOOL { EHMI };  (* alarm: fault *)
+    CH07_REQKWH : REAL := 0.0 { EHMI };  (* kWh wanted by the departure (0 unknown) *)
+    CH07_PVMODE : INT := 0 { EHMI };  (* 0 off, 1 PV surplus only, 2 blend *)
+    CH07_CAPPK : REAL { EHMI };  (* cap of the peak ladder, A *)
+    CH07_CAPE : REAL { EHMI };  (* cap of schedule / PV, A *)
+    CH07_CAPPV : REAL { EHMI };  (* cap of PV mode, A *)
+    CH07_PVACT : BOOL { EHMI };  (* PV session active *)
+    CH07_SMODE : INT { EHMI };  (* scheduler: 0 none, 1 at once, 2 planned, 3 at risk, 4 cheap only, 5 done *)
+    CH07_RISK : BOOL { EHMI };  (* departure at risk *)
+    CH07_PLANC : REAL { EHMI };  (* planned spot cost, c *)
+    CH07_DEPH : REAL { EHMI };  (* hours to the departure (-1 none) *)
+    CH07_EVHK : REAL { EHMI };  (* EV kWh this hour *)
+    CH07_EVDK : REAL { EHMI };  (* EV kWh today *)
+    CH07_EVMK : REAL { EHMI };  (* EV kWh this month *)
+    CH07_SSPOT : REAL { EHMI };  (* session spot cost, c *)
+    CH07_SCOST : REAL { EHMI };  (* session total cost, c *)
+    (* CH08 Bay 8, L2L3L1 *)
+    CH08_EN : BOOL := TRUE { EHMI };  (* in service *)
+    CH08_CLS : INT := 2 { EHMI };  (* class 1 fleet .. 3 surplus / cheap only *)
+    CH08_MAXA : REAL := 16.0 { EHMI };  (* charger maximum, A *)
+    CH08_FSA : REAL := 6.0 { EHMI };  (* failsafe current, A *)
+    CH08_CAPOP : REAL := 16.0 { EHMI };  (* operator cap, A *)
+    CH08_DEP : DINT := -1 { EHMI };  (* departure, model s (-1 unknown) *)
+    CH08_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    CH08_PH : INT := 3 { EHMI };  (* model: car phases 1 / 3 *)
+    CH08_CARPH : INT := 1 { EHMI };  (* model: charger phase a single-phase car uses *)
+    CH08_CARMAX : REAL := 16.0 { EHMI };  (* model: car maximum current, A *)
+    CH08_SOC0 : REAL := 20.0 { EHMI };  (* model: SOC at plug-in, % *)
+    CH08_CUT : BOOL { EHMI };  (* model: comms cut *)
+    CH08_FLT : BOOL { EHMI };  (* model: charger fault *)
+    CH08_ST : INT { EHMI };  (* state 0..6 *)
+    CH08_OFFER : REAL { EHMI };  (* offered current, A *)
+    CH08_ALLOC : REAL { EHMI };  (* allocation of the load management, A *)
+    CH08_PAUSE : BOOL { EHMI };  (* paused by the load management *)
+    CH08_CAP : REAL { EHMI };  (* own cap, A *)
+    CH08_I : REAL { EHMI };  (* actual current per used phase, A *)
+    CH08_G1 : REAL { EHMI };  (* actual on grid L1, A *)
+    CH08_G2 : REAL { EHMI };  (* actual on grid L2, A *)
+    CH08_G3 : REAL { EHMI };  (* actual on grid L3, A *)
+    CH08_REQ : REAL { EHMI };  (* car request, A *)
+    CH08_SOC : REAL { EHMI };  (* SOC, % *)
+    CH08_KWH : REAL { EHMI };  (* session kWh (register) *)
+    CH08_EST : REAL { EHMI };  (* session kWh (own estimate) *)
+    CH08_CHGS : REAL { EHMI };  (* s charged this session *)
+    CH08_RUNS : REAL { EHMI };  (* s into this charging run *)
+    CH08_PAUSES : REAL { EHMI };  (* s into this pause *)
+    CH08_CHMIN : REAL { EHMI };  (* minutes charged in this episode *)
+    CH08_NPAUSE : INT { EHMI };  (* pauses this session *)
+    CH08_MINPS : REAL { EHMI };  (* shortest completed pause, s *)
+    CH08_ARR : DINT { EHMI };  (* arrival, model s *)
+    CH08_TPLUG : DINT { EHMI };  (* model s of the plug-in *)
+    CH08_TCHG : DINT { EHMI };  (* model s of the first charging *)
+    CH08_TMAX : DINT { EHMI };  (* model s the offer reached MaxA *)
+    CH08_TLOST : DINT { EHMI };  (* model s comms declared lost *)
+    CH08_TCUT : DINT := -1 { EHMI };  (* model s the comms cut was applied (test) *)
+    CH08_LOG : DINT { EHMI };  (* sessions ended *)
+    CH08_LKWH : REAL { EHMI };  (* last session kWh (register) *)
+    CH08_LEST : REAL { EHMI };  (* last session kWh (estimate) *)
+    CH08_PHK : BOOL { EHMI };  (* phases learnt *)
+    CH08_SINGLE : BOOL { EHMI };  (* single-phase car *)
+    CH08_NPH : INT { EHMI };  (* phases in use *)
+    CH08_UP : BOOL { EHMI };  (* may step up *)
+    CH08_TRAIL : DINT { EHMI };  (* last states, newest last *)
+    CH08_ALC : BOOL { EHMI };  (* alarm: comms lost *)
+    CH08_ALF : BOOL { EHMI };  (* alarm: fault *)
+    CH08_REQKWH : REAL := 0.0 { EHMI };  (* kWh wanted by the departure (0 unknown) *)
+    CH08_PVMODE : INT := 0 { EHMI };  (* 0 off, 1 PV surplus only, 2 blend *)
+    CH08_CAPPK : REAL { EHMI };  (* cap of the peak ladder, A *)
+    CH08_CAPE : REAL { EHMI };  (* cap of schedule / PV, A *)
+    CH08_CAPPV : REAL { EHMI };  (* cap of PV mode, A *)
+    CH08_PVACT : BOOL { EHMI };  (* PV session active *)
+    CH08_SMODE : INT { EHMI };  (* scheduler: 0 none, 1 at once, 2 planned, 3 at risk, 4 cheap only, 5 done *)
+    CH08_RISK : BOOL { EHMI };  (* departure at risk *)
+    CH08_PLANC : REAL { EHMI };  (* planned spot cost, c *)
+    CH08_DEPH : REAL { EHMI };  (* hours to the departure (-1 none) *)
+    CH08_EVHK : REAL { EHMI };  (* EV kWh this hour *)
+    CH08_EVDK : REAL { EHMI };  (* EV kWh today *)
+    CH08_EVMK : REAL { EHMI };  (* EV kWh this month *)
+    CH08_SSPOT : REAL { EHMI };  (* session spot cost, c *)
+    CH08_SCOST : REAL { EHMI };  (* session total cost, c *)
+    (* CH09 Bay 9, L3L1L2 *)
+    CH09_EN : BOOL := TRUE { EHMI };  (* in service *)
+    CH09_CLS : INT := 2 { EHMI };  (* class 1 fleet .. 3 surplus / cheap only *)
+    CH09_MAXA : REAL := 16.0 { EHMI };  (* charger maximum, A *)
+    CH09_FSA : REAL := 6.0 { EHMI };  (* failsafe current, A *)
+    CH09_CAPOP : REAL := 16.0 { EHMI };  (* operator cap, A *)
+    CH09_DEP : DINT := -1 { EHMI };  (* departure, model s (-1 unknown) *)
+    CH09_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    CH09_PH : INT := 3 { EHMI };  (* model: car phases 1 / 3 *)
+    CH09_CARPH : INT := 1 { EHMI };  (* model: charger phase a single-phase car uses *)
+    CH09_CARMAX : REAL := 16.0 { EHMI };  (* model: car maximum current, A *)
+    CH09_SOC0 : REAL := 20.0 { EHMI };  (* model: SOC at plug-in, % *)
+    CH09_CUT : BOOL { EHMI };  (* model: comms cut *)
+    CH09_FLT : BOOL { EHMI };  (* model: charger fault *)
+    CH09_ST : INT { EHMI };  (* state 0..6 *)
+    CH09_OFFER : REAL { EHMI };  (* offered current, A *)
+    CH09_ALLOC : REAL { EHMI };  (* allocation of the load management, A *)
+    CH09_PAUSE : BOOL { EHMI };  (* paused by the load management *)
+    CH09_CAP : REAL { EHMI };  (* own cap, A *)
+    CH09_I : REAL { EHMI };  (* actual current per used phase, A *)
+    CH09_G1 : REAL { EHMI };  (* actual on grid L1, A *)
+    CH09_G2 : REAL { EHMI };  (* actual on grid L2, A *)
+    CH09_G3 : REAL { EHMI };  (* actual on grid L3, A *)
+    CH09_REQ : REAL { EHMI };  (* car request, A *)
+    CH09_SOC : REAL { EHMI };  (* SOC, % *)
+    CH09_KWH : REAL { EHMI };  (* session kWh (register) *)
+    CH09_EST : REAL { EHMI };  (* session kWh (own estimate) *)
+    CH09_CHGS : REAL { EHMI };  (* s charged this session *)
+    CH09_RUNS : REAL { EHMI };  (* s into this charging run *)
+    CH09_PAUSES : REAL { EHMI };  (* s into this pause *)
+    CH09_CHMIN : REAL { EHMI };  (* minutes charged in this episode *)
+    CH09_NPAUSE : INT { EHMI };  (* pauses this session *)
+    CH09_MINPS : REAL { EHMI };  (* shortest completed pause, s *)
+    CH09_ARR : DINT { EHMI };  (* arrival, model s *)
+    CH09_TPLUG : DINT { EHMI };  (* model s of the plug-in *)
+    CH09_TCHG : DINT { EHMI };  (* model s of the first charging *)
+    CH09_TMAX : DINT { EHMI };  (* model s the offer reached MaxA *)
+    CH09_TLOST : DINT { EHMI };  (* model s comms declared lost *)
+    CH09_TCUT : DINT := -1 { EHMI };  (* model s the comms cut was applied (test) *)
+    CH09_LOG : DINT { EHMI };  (* sessions ended *)
+    CH09_LKWH : REAL { EHMI };  (* last session kWh (register) *)
+    CH09_LEST : REAL { EHMI };  (* last session kWh (estimate) *)
+    CH09_PHK : BOOL { EHMI };  (* phases learnt *)
+    CH09_SINGLE : BOOL { EHMI };  (* single-phase car *)
+    CH09_NPH : INT { EHMI };  (* phases in use *)
+    CH09_UP : BOOL { EHMI };  (* may step up *)
+    CH09_TRAIL : DINT { EHMI };  (* last states, newest last *)
+    CH09_ALC : BOOL { EHMI };  (* alarm: comms lost *)
+    CH09_ALF : BOOL { EHMI };  (* alarm: fault *)
+    CH09_REQKWH : REAL := 0.0 { EHMI };  (* kWh wanted by the departure (0 unknown) *)
+    CH09_PVMODE : INT := 0 { EHMI };  (* 0 off, 1 PV surplus only, 2 blend *)
+    CH09_CAPPK : REAL { EHMI };  (* cap of the peak ladder, A *)
+    CH09_CAPE : REAL { EHMI };  (* cap of schedule / PV, A *)
+    CH09_CAPPV : REAL { EHMI };  (* cap of PV mode, A *)
+    CH09_PVACT : BOOL { EHMI };  (* PV session active *)
+    CH09_SMODE : INT { EHMI };  (* scheduler: 0 none, 1 at once, 2 planned, 3 at risk, 4 cheap only, 5 done *)
+    CH09_RISK : BOOL { EHMI };  (* departure at risk *)
+    CH09_PLANC : REAL { EHMI };  (* planned spot cost, c *)
+    CH09_DEPH : REAL { EHMI };  (* hours to the departure (-1 none) *)
+    CH09_EVHK : REAL { EHMI };  (* EV kWh this hour *)
+    CH09_EVDK : REAL { EHMI };  (* EV kWh today *)
+    CH09_EVMK : REAL { EHMI };  (* EV kWh this month *)
+    CH09_SSPOT : REAL { EHMI };  (* session spot cost, c *)
+    CH09_SCOST : REAL { EHMI };  (* session total cost, c *)
+    (* CH10 Bay 10, L1L2L3 *)
+    CH10_EN : BOOL := TRUE { EHMI };  (* in service *)
+    CH10_CLS : INT := 2 { EHMI };  (* class 1 fleet .. 3 surplus / cheap only *)
+    CH10_MAXA : REAL := 16.0 { EHMI };  (* charger maximum, A *)
+    CH10_FSA : REAL := 6.0 { EHMI };  (* failsafe current, A *)
+    CH10_CAPOP : REAL := 16.0 { EHMI };  (* operator cap, A *)
+    CH10_DEP : DINT := -1 { EHMI };  (* departure, model s (-1 unknown) *)
+    CH10_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    CH10_PH : INT := 3 { EHMI };  (* model: car phases 1 / 3 *)
+    CH10_CARPH : INT := 1 { EHMI };  (* model: charger phase a single-phase car uses *)
+    CH10_CARMAX : REAL := 16.0 { EHMI };  (* model: car maximum current, A *)
+    CH10_SOC0 : REAL := 20.0 { EHMI };  (* model: SOC at plug-in, % *)
+    CH10_CUT : BOOL { EHMI };  (* model: comms cut *)
+    CH10_FLT : BOOL { EHMI };  (* model: charger fault *)
+    CH10_ST : INT { EHMI };  (* state 0..6 *)
+    CH10_OFFER : REAL { EHMI };  (* offered current, A *)
+    CH10_ALLOC : REAL { EHMI };  (* allocation of the load management, A *)
+    CH10_PAUSE : BOOL { EHMI };  (* paused by the load management *)
+    CH10_CAP : REAL { EHMI };  (* own cap, A *)
+    CH10_I : REAL { EHMI };  (* actual current per used phase, A *)
+    CH10_G1 : REAL { EHMI };  (* actual on grid L1, A *)
+    CH10_G2 : REAL { EHMI };  (* actual on grid L2, A *)
+    CH10_G3 : REAL { EHMI };  (* actual on grid L3, A *)
+    CH10_REQ : REAL { EHMI };  (* car request, A *)
+    CH10_SOC : REAL { EHMI };  (* SOC, % *)
+    CH10_KWH : REAL { EHMI };  (* session kWh (register) *)
+    CH10_EST : REAL { EHMI };  (* session kWh (own estimate) *)
+    CH10_CHGS : REAL { EHMI };  (* s charged this session *)
+    CH10_RUNS : REAL { EHMI };  (* s into this charging run *)
+    CH10_PAUSES : REAL { EHMI };  (* s into this pause *)
+    CH10_CHMIN : REAL { EHMI };  (* minutes charged in this episode *)
+    CH10_NPAUSE : INT { EHMI };  (* pauses this session *)
+    CH10_MINPS : REAL { EHMI };  (* shortest completed pause, s *)
+    CH10_ARR : DINT { EHMI };  (* arrival, model s *)
+    CH10_TPLUG : DINT { EHMI };  (* model s of the plug-in *)
+    CH10_TCHG : DINT { EHMI };  (* model s of the first charging *)
+    CH10_TMAX : DINT { EHMI };  (* model s the offer reached MaxA *)
+    CH10_TLOST : DINT { EHMI };  (* model s comms declared lost *)
+    CH10_TCUT : DINT := -1 { EHMI };  (* model s the comms cut was applied (test) *)
+    CH10_LOG : DINT { EHMI };  (* sessions ended *)
+    CH10_LKWH : REAL { EHMI };  (* last session kWh (register) *)
+    CH10_LEST : REAL { EHMI };  (* last session kWh (estimate) *)
+    CH10_PHK : BOOL { EHMI };  (* phases learnt *)
+    CH10_SINGLE : BOOL { EHMI };  (* single-phase car *)
+    CH10_NPH : INT { EHMI };  (* phases in use *)
+    CH10_UP : BOOL { EHMI };  (* may step up *)
+    CH10_TRAIL : DINT { EHMI };  (* last states, newest last *)
+    CH10_ALC : BOOL { EHMI };  (* alarm: comms lost *)
+    CH10_ALF : BOOL { EHMI };  (* alarm: fault *)
+    CH10_REQKWH : REAL := 0.0 { EHMI };  (* kWh wanted by the departure (0 unknown) *)
+    CH10_PVMODE : INT := 0 { EHMI };  (* 0 off, 1 PV surplus only, 2 blend *)
+    CH10_CAPPK : REAL { EHMI };  (* cap of the peak ladder, A *)
+    CH10_CAPE : REAL { EHMI };  (* cap of schedule / PV, A *)
+    CH10_CAPPV : REAL { EHMI };  (* cap of PV mode, A *)
+    CH10_PVACT : BOOL { EHMI };  (* PV session active *)
+    CH10_SMODE : INT { EHMI };  (* scheduler: 0 none, 1 at once, 2 planned, 3 at risk, 4 cheap only, 5 done *)
+    CH10_RISK : BOOL { EHMI };  (* departure at risk *)
+    CH10_PLANC : REAL { EHMI };  (* planned spot cost, c *)
+    CH10_DEPH : REAL { EHMI };  (* hours to the departure (-1 none) *)
+    CH10_EVHK : REAL { EHMI };  (* EV kWh this hour *)
+    CH10_EVDK : REAL { EHMI };  (* EV kWh today *)
+    CH10_EVMK : REAL { EHMI };  (* EV kWh this month *)
+    CH10_SSPOT : REAL { EHMI };  (* session spot cost, c *)
+    CH10_SCOST : REAL { EHMI };  (* session total cost, c *)
+    (* CH11 Bay 11, L2L3L1 *)
+    CH11_EN : BOOL := TRUE { EHMI };  (* in service *)
+    CH11_CLS : INT := 3 { EHMI };  (* class 1 fleet .. 3 surplus / cheap only *)
+    CH11_MAXA : REAL := 16.0 { EHMI };  (* charger maximum, A *)
+    CH11_FSA : REAL := 6.0 { EHMI };  (* failsafe current, A *)
+    CH11_CAPOP : REAL := 16.0 { EHMI };  (* operator cap, A *)
+    CH11_DEP : DINT := -1 { EHMI };  (* departure, model s (-1 unknown) *)
+    CH11_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    CH11_PH : INT := 3 { EHMI };  (* model: car phases 1 / 3 *)
+    CH11_CARPH : INT := 1 { EHMI };  (* model: charger phase a single-phase car uses *)
+    CH11_CARMAX : REAL := 16.0 { EHMI };  (* model: car maximum current, A *)
+    CH11_SOC0 : REAL := 20.0 { EHMI };  (* model: SOC at plug-in, % *)
+    CH11_CUT : BOOL { EHMI };  (* model: comms cut *)
+    CH11_FLT : BOOL { EHMI };  (* model: charger fault *)
+    CH11_ST : INT { EHMI };  (* state 0..6 *)
+    CH11_OFFER : REAL { EHMI };  (* offered current, A *)
+    CH11_ALLOC : REAL { EHMI };  (* allocation of the load management, A *)
+    CH11_PAUSE : BOOL { EHMI };  (* paused by the load management *)
+    CH11_CAP : REAL { EHMI };  (* own cap, A *)
+    CH11_I : REAL { EHMI };  (* actual current per used phase, A *)
+    CH11_G1 : REAL { EHMI };  (* actual on grid L1, A *)
+    CH11_G2 : REAL { EHMI };  (* actual on grid L2, A *)
+    CH11_G3 : REAL { EHMI };  (* actual on grid L3, A *)
+    CH11_REQ : REAL { EHMI };  (* car request, A *)
+    CH11_SOC : REAL { EHMI };  (* SOC, % *)
+    CH11_KWH : REAL { EHMI };  (* session kWh (register) *)
+    CH11_EST : REAL { EHMI };  (* session kWh (own estimate) *)
+    CH11_CHGS : REAL { EHMI };  (* s charged this session *)
+    CH11_RUNS : REAL { EHMI };  (* s into this charging run *)
+    CH11_PAUSES : REAL { EHMI };  (* s into this pause *)
+    CH11_CHMIN : REAL { EHMI };  (* minutes charged in this episode *)
+    CH11_NPAUSE : INT { EHMI };  (* pauses this session *)
+    CH11_MINPS : REAL { EHMI };  (* shortest completed pause, s *)
+    CH11_ARR : DINT { EHMI };  (* arrival, model s *)
+    CH11_TPLUG : DINT { EHMI };  (* model s of the plug-in *)
+    CH11_TCHG : DINT { EHMI };  (* model s of the first charging *)
+    CH11_TMAX : DINT { EHMI };  (* model s the offer reached MaxA *)
+    CH11_TLOST : DINT { EHMI };  (* model s comms declared lost *)
+    CH11_TCUT : DINT := -1 { EHMI };  (* model s the comms cut was applied (test) *)
+    CH11_LOG : DINT { EHMI };  (* sessions ended *)
+    CH11_LKWH : REAL { EHMI };  (* last session kWh (register) *)
+    CH11_LEST : REAL { EHMI };  (* last session kWh (estimate) *)
+    CH11_PHK : BOOL { EHMI };  (* phases learnt *)
+    CH11_SINGLE : BOOL { EHMI };  (* single-phase car *)
+    CH11_NPH : INT { EHMI };  (* phases in use *)
+    CH11_UP : BOOL { EHMI };  (* may step up *)
+    CH11_TRAIL : DINT { EHMI };  (* last states, newest last *)
+    CH11_ALC : BOOL { EHMI };  (* alarm: comms lost *)
+    CH11_ALF : BOOL { EHMI };  (* alarm: fault *)
+    CH11_REQKWH : REAL := 0.0 { EHMI };  (* kWh wanted by the departure (0 unknown) *)
+    CH11_PVMODE : INT := 0 { EHMI };  (* 0 off, 1 PV surplus only, 2 blend *)
+    CH11_CAPPK : REAL { EHMI };  (* cap of the peak ladder, A *)
+    CH11_CAPE : REAL { EHMI };  (* cap of schedule / PV, A *)
+    CH11_CAPPV : REAL { EHMI };  (* cap of PV mode, A *)
+    CH11_PVACT : BOOL { EHMI };  (* PV session active *)
+    CH11_SMODE : INT { EHMI };  (* scheduler: 0 none, 1 at once, 2 planned, 3 at risk, 4 cheap only, 5 done *)
+    CH11_RISK : BOOL { EHMI };  (* departure at risk *)
+    CH11_PLANC : REAL { EHMI };  (* planned spot cost, c *)
+    CH11_DEPH : REAL { EHMI };  (* hours to the departure (-1 none) *)
+    CH11_EVHK : REAL { EHMI };  (* EV kWh this hour *)
+    CH11_EVDK : REAL { EHMI };  (* EV kWh today *)
+    CH11_EVMK : REAL { EHMI };  (* EV kWh this month *)
+    CH11_SSPOT : REAL { EHMI };  (* session spot cost, c *)
+    CH11_SCOST : REAL { EHMI };  (* session total cost, c *)
+    (* CH12 Bay 12, L3L1L2 *)
+    CH12_EN : BOOL := TRUE { EHMI };  (* in service *)
+    CH12_CLS : INT := 3 { EHMI };  (* class 1 fleet .. 3 surplus / cheap only *)
+    CH12_MAXA : REAL := 16.0 { EHMI };  (* charger maximum, A *)
+    CH12_FSA : REAL := 6.0 { EHMI };  (* failsafe current, A *)
+    CH12_CAPOP : REAL := 16.0 { EHMI };  (* operator cap, A *)
+    CH12_DEP : DINT := -1 { EHMI };  (* departure, model s (-1 unknown) *)
+    CH12_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    CH12_PH : INT := 3 { EHMI };  (* model: car phases 1 / 3 *)
+    CH12_CARPH : INT := 1 { EHMI };  (* model: charger phase a single-phase car uses *)
+    CH12_CARMAX : REAL := 16.0 { EHMI };  (* model: car maximum current, A *)
+    CH12_SOC0 : REAL := 20.0 { EHMI };  (* model: SOC at plug-in, % *)
+    CH12_CUT : BOOL { EHMI };  (* model: comms cut *)
+    CH12_FLT : BOOL { EHMI };  (* model: charger fault *)
+    CH12_ST : INT { EHMI };  (* state 0..6 *)
+    CH12_OFFER : REAL { EHMI };  (* offered current, A *)
+    CH12_ALLOC : REAL { EHMI };  (* allocation of the load management, A *)
+    CH12_PAUSE : BOOL { EHMI };  (* paused by the load management *)
+    CH12_CAP : REAL { EHMI };  (* own cap, A *)
+    CH12_I : REAL { EHMI };  (* actual current per used phase, A *)
+    CH12_G1 : REAL { EHMI };  (* actual on grid L1, A *)
+    CH12_G2 : REAL { EHMI };  (* actual on grid L2, A *)
+    CH12_G3 : REAL { EHMI };  (* actual on grid L3, A *)
+    CH12_REQ : REAL { EHMI };  (* car request, A *)
+    CH12_SOC : REAL { EHMI };  (* SOC, % *)
+    CH12_KWH : REAL { EHMI };  (* session kWh (register) *)
+    CH12_EST : REAL { EHMI };  (* session kWh (own estimate) *)
+    CH12_CHGS : REAL { EHMI };  (* s charged this session *)
+    CH12_RUNS : REAL { EHMI };  (* s into this charging run *)
+    CH12_PAUSES : REAL { EHMI };  (* s into this pause *)
+    CH12_CHMIN : REAL { EHMI };  (* minutes charged in this episode *)
+    CH12_NPAUSE : INT { EHMI };  (* pauses this session *)
+    CH12_MINPS : REAL { EHMI };  (* shortest completed pause, s *)
+    CH12_ARR : DINT { EHMI };  (* arrival, model s *)
+    CH12_TPLUG : DINT { EHMI };  (* model s of the plug-in *)
+    CH12_TCHG : DINT { EHMI };  (* model s of the first charging *)
+    CH12_TMAX : DINT { EHMI };  (* model s the offer reached MaxA *)
+    CH12_TLOST : DINT { EHMI };  (* model s comms declared lost *)
+    CH12_TCUT : DINT := -1 { EHMI };  (* model s the comms cut was applied (test) *)
+    CH12_LOG : DINT { EHMI };  (* sessions ended *)
+    CH12_LKWH : REAL { EHMI };  (* last session kWh (register) *)
+    CH12_LEST : REAL { EHMI };  (* last session kWh (estimate) *)
+    CH12_PHK : BOOL { EHMI };  (* phases learnt *)
+    CH12_SINGLE : BOOL { EHMI };  (* single-phase car *)
+    CH12_NPH : INT { EHMI };  (* phases in use *)
+    CH12_UP : BOOL { EHMI };  (* may step up *)
+    CH12_TRAIL : DINT { EHMI };  (* last states, newest last *)
+    CH12_ALC : BOOL { EHMI };  (* alarm: comms lost *)
+    CH12_ALF : BOOL { EHMI };  (* alarm: fault *)
+    CH12_REQKWH : REAL := 0.0 { EHMI };  (* kWh wanted by the departure (0 unknown) *)
+    CH12_PVMODE : INT := 0 { EHMI };  (* 0 off, 1 PV surplus only, 2 blend *)
+    CH12_CAPPK : REAL { EHMI };  (* cap of the peak ladder, A *)
+    CH12_CAPE : REAL { EHMI };  (* cap of schedule / PV, A *)
+    CH12_CAPPV : REAL { EHMI };  (* cap of PV mode, A *)
+    CH12_PVACT : BOOL { EHMI };  (* PV session active *)
+    CH12_SMODE : INT { EHMI };  (* scheduler: 0 none, 1 at once, 2 planned, 3 at risk, 4 cheap only, 5 done *)
+    CH12_RISK : BOOL { EHMI };  (* departure at risk *)
+    CH12_PLANC : REAL { EHMI };  (* planned spot cost, c *)
+    CH12_DEPH : REAL { EHMI };  (* hours to the departure (-1 none) *)
+    CH12_EVHK : REAL { EHMI };  (* EV kWh this hour *)
+    CH12_EVDK : REAL { EHMI };  (* EV kWh today *)
+    CH12_EVMK : REAL { EHMI };  (* EV kWh this month *)
+    CH12_SSPOT : REAL { EHMI };  (* session spot cost, c *)
+    CH12_SCOST : REAL { EHMI };  (* session total cost, c *)
+END_VAR
+
+VAR
+    SITE : FB_SITE;
+    PI : FB_PRICEIN;
+    SP : FB_SPOT;
+    PK : FB_PEAK;
+    SC : FB_SCHED;
+    PVS : FB_PVS;
+    xInit : BOOL;
+    aLiveP : ARRAY[0..47] OF REAL;
+    aProfT : ARRAY[0..23] OF REAL;
+    aProfM : ARRAY[0..23] OF REAL;
+    aPr : ARRAY[0..47] OF REAL;
+    aKn : ARRAY[0..47] OF BOOL;
+    aBldFc : ARRAY[0..47] OF REAL;
+    apkKW : ARRAY[1..8] OF REAL;
+    apkAv : ARRAY[1..8] OF BOOL;
+    apkMinOff : ARRAY[1..8] OF REAL;
+    apkMaxOff : ARRAY[1..8] OF REAL;
+    apkMinOn : ARRAY[1..8] OF REAL;
+    apkShed : ARRAY[1..8] OF BOOL;
+    apkSt : ARRAY[1..8] OF INT;
+    apkT : ARRAY[1..8] OF REAL;
+    apkLog : ARRAY[1..16] OF INT;
+    apkEvT : ARRAY[1..16] OF DINT;
+    asPlug : ARRAY[1..16] OF BOOL;
+    asReq : ARRAY[1..16] OF REAL;
+    asKWh : ARRAY[1..16] OF REAL;
+    asPhK : ARRAY[1..16] OF BOOL;
+    asCapS : ARRAY[1..16] OF REAL;
+    asRisk : ARRAY[1..16] OF BOOL;
+    asMode : ARRAY[1..16] OF INT;
+    asCost : ARRAY[1..16] OF REAL;
+    asPlan : ARRAY[1..768] OF REAL;
+    apvMode : ARRAY[1..16] OF INT;
+    apvPlug : ARRAY[1..16] OF BOOL;
+    apvKW : ARRAY[1..16] OF REAL;
+    apvCap : ARRAY[1..16] OF REAL;
+    apvAct : ARRAY[1..16] OF BOOL;
+    apvStT : ARRAY[1..16] OF REAL;
+    apvSpT : ARRAY[1..16] OF REAL;
+    MTR_IMP : FB_METER;
+    MTR_EXP : FB_METER;
+    MTR_PV : FB_METER;
+    MTR_HVAC : FB_METER;
+    MTR_LIGHT : FB_METER;
+    MTR_KIT : FB_METER;
+    MTR_EV : FB_METER;
+    MTR_LIFT : FB_METER;
+    KP : FB_KPI;
+    SL : FB_SLOG;
+    slEv : BOOL;
+    slCh : INT;
+    slStart : DINT;
+    slEnd : DINT;
+    slKWh : REAL;
+    slSpot : REAL;
+    slCost : REAL;
+    slPauses : INT;
+    slDep : INT;
+    slRisk : BOOL;
+    akEvH : ARRAY[1..16] OF REAL;
+    akEvD : ARRAY[1..16] OF REAL;
+    akEvM : ARRAY[1..16] OF REAL;
+    akSess : ARRAY[1..16] OF REAL;
+    akSpot : ARRAY[1..16] OF REAL;
+    akCost : ARRAY[1..16] OF REAL;
+    axRisk : ARRAY[1..16] OF BOOL;
+    aXLog : ARRAY[1..16] OF DINT;
+    aXDone : ARRAY[1..16] OF DINT;    (* model s the session's kWh were reached, -1 not yet *)
+    aXPlug : ARRAY[1..16] OF BOOL;
+    iB : INT;
+    hB : INT;
+    xB : REAL;
+    FLG : FB_FLOW;
+    FLP : FB_FLOW;
+    FLB : FB_FLOW;
+    FLE : FB_FLOW;
+    xSel : INT;
+    xNew : BOOL;
+    xCls : INT;
+    xPv : INT;
+    xReq : REAL;
+    xPcVer : DINT := -1;
+    nB : INT;
+    dB : INT;
+    jB : INT;
+    aPc : ARRAY[0..47] OF INT;
+    aSh : ARRAY[0..23] OF BOOL;
+    LM : FB_LM;
+    MC : FB_MCHK;
+    MON : FB_MON;
+    CH01 : FB_CHARGER;
+    CAR01 : FB_CAR;
+    CH02 : FB_CHARGER;
+    CAR02 : FB_CAR;
+    CH03 : FB_CHARGER;
+    CAR03 : FB_CAR;
+    CH04 : FB_CHARGER;
+    CAR04 : FB_CAR;
+    CH05 : FB_CHARGER;
+    CAR05 : FB_CAR;
+    CH06 : FB_CHARGER;
+    CAR06 : FB_CAR;
+    CH07 : FB_CHARGER;
+    CAR07 : FB_CAR;
+    CH08 : FB_CHARGER;
+    CAR08 : FB_CAR;
+    CH09 : FB_CHARGER;
+    CAR09 : FB_CAR;
+    CH10 : FB_CHARGER;
+    CAR10 : FB_CAR;
+    CH11 : FB_CHARGER;
+    CAR11 : FB_CAR;
+    CH12 : FB_CHARGER;
+    CAR12 : FB_CAR;
+    aCand : ARRAY[1..16] OF BOOL;
+    aLost : ARRAY[1..16] OF BOOL;
+    aCls : ARRAY[1..16] OF INT;
+    aArr : ARRAY[1..16] OF DINT;
+    aDep : ARRAY[1..16] OF DINT;
+    aCap : ARRAY[1..16] OF REAL;
+    aU1 : ARRAY[1..16] OF BOOL;
+    aU2 : ARRAY[1..16] OF BOOL;
+    aU3 : ARRAY[1..16] OF BOOL;
+    aG1 : ARRAY[1..16] OF REAL;
+    aG2 : ARRAY[1..16] OF REAL;
+    aG3 : ARRAY[1..16] OF REAL;
+    aOff : ARRAY[1..16] OF REAL;
+    aRunS : ARRAY[1..16] OF REAL;
+    aPauseS : ARRAY[1..16] OF REAL;
+    aChMin : ARRAY[1..16] OF REAL;
+    aSingle : ARRAY[1..16] OF BOOL;
+    aFs : ARRAY[1..16] OF REAL;
+    aAlloc : ARRAY[1..16] OF REAL;
+    aPause : ARRAY[1..16] OF BOOL;
+    aUpOK : ARRAY[1..16] OF BOOL;
+    xCutOld : ARRAY[1..16] OF BOOL;
+    xStepOld : REAL;
+    xFrzOld : BOOL;
+    xMtrT : REAL;
+END_VAR

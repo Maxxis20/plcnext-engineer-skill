@@ -1,0 +1,12 @@
+T2  build EEV_141139  2026-12-12 16:16  wall 73 s
+
+T2: equal share. Three three-phase cars plugged together, 40 A available per phase (I_set 150 A, building
+    110 A). Pass: each offered 13 A (floor of 40 / 3) within 60 s of the plug-in; the planned and the actual EV
+    current per phase never above 40 A; the main never above I_set.
+
+PASS  13 A each within 60 s: expected <= 60 s, got 41 s
+PASS  planned EV per phase: expected <= 40 A, got 39.0 A
+PASS  actual EV per phase: expected <= 40 A (and > 38: the share is used), got 39.00 A
+PASS  main never above I_set: expected <= 150.0 A, got 149.00 A
+
+OVERALL PASS (4 of 4 checks)
