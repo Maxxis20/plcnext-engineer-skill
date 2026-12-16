@@ -1,0 +1,26 @@
+VAR_INPUT
+    Doy : INT := 1;           (* day of year N *)
+    TodH : REAL;              (* wall clock hour incl. fraction *)
+    Lat : REAL := 60.17;      (* latitude phi, deg north *)
+    Lon : REAL := 24.94;      (* longitude lambda, deg, east + *)
+    ZoneH : REAL := 2.0;      (* offset of the wall clock from UTC, h, summer time included *)
+END_VAR
+VAR_OUTPUT
+    Decl : REAL;              (* declination d, deg *)
+    EoT : REAL;               (* equation of time E, min *)
+    Noon : REAL;              (* solar noon, wall clock h *)
+    Rise : REAL;              (* sunrise, wall clock h *)
+    SunSet : REAL;            (* sunset, wall clock h *)
+    Polar : INT;              (* 0 normal, 1 polar day (sun never sets), 2 polar night *)
+    Elev : REAL;              (* sun elevation now, deg *)
+END_VAR
+VAR
+    rad : REAL := 0.0174532925;
+    b : REAL;
+    cw : REAL;
+    w0 : REAL;
+    hw : REAL;
+    sh : REAL;
+    xDoy : INT := -1;
+    xZone : REAL := -99.0;
+END_VAR

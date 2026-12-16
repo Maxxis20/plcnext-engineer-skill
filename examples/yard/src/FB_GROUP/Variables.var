@@ -1,0 +1,57 @@
+VAR_INPUT
+    N : INT;                   (* places 1..32 *)
+    LimitKW : REAL := 18.0;    (* feeder limit (or less, from the site budget), kW *)
+    CabKW : REAL := 1.5;       (* planned kW of a cabin socket *)
+    Tick : BOOL;               (* once per model second: the limit's cycle *)
+    NowS : DINT;               (* model s *)
+    MaxStarts : INT := 2;      (* at most this many contactor closes ... *)
+    StartsS : DINT := 10;      (* ... within this many s *)
+    SliceS : DINT := 600;      (* rotation: the set is planned again every slice while a unit waits *)
+    BinS : DINT := 1800;       (* departures within one bin count as equally close *)
+END_VAR
+VAR_IN_OUT
+    Rq : ARRAY[1..32] OF BOOL;       (* engine heater requests *)
+    CabRq : ARRAY[1..32] OF BOOL;    (* cabin socket requests *)
+    DepS : ARRAY[1..32] OF DINT;     (* departure of the session, s *)
+    PlanKW : ARRAY[1..32] OF REAL;   (* planned engine heater kW, 0 = no load *)
+    Served : ARRAY[1..32] OF REAL;   (* s heated in this session *)
+    Grant : ARRAY[1..32] OF BOOL;
+    CabGrant : ARRAY[1..32] OF BOOL;
+END_VAR
+VAR_OUTPUT
+    PlanSum : REAL;            (* planned kW of the granted units *)
+    NWait : INT;               (* units requesting without a grant *)
+    NGrant : INT;              (* units granted *)
+    Rotations : DINT;          (* slices that re-planned the set *)
+    LastRot : DINT;            (* model s of the last rotation *)
+    RotIn : INT;               (* units the last rotation started *)
+    RotOut : INT;              (* units the last rotation stopped *)
+    Starts : DINT;             (* contactor closes granted *)
+    Drops : DINT;              (* grants taken back over the limit *)
+    MaxBurst : INT;            (* most starts seen within StartsS *)
+END_VAR
+VAR
+    ord : ARRAY[1..64] OF INT;
+    want : ARRAY[1..64] OF BOOL;
+    st : ARRAY[1..8] OF DINT;
+    nU : INT;
+    u : INT;
+    a : INT;
+    b : INT;
+    j : INT;
+    i : INT;
+    tmp : INT;
+    better : BOOL;
+    kwA : REAL;
+    sumW : REAL;
+    tSlice : DINT;
+    nStart : INT;
+    g : BOOL;
+    ca : INT;
+    cb : INT;
+    ba : DINT;
+    bb : DINT;
+    sa : REAL;
+    sb : REAL;
+    xInit : BOOL;
+END_VAR

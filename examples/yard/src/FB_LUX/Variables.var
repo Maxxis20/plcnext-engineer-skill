@@ -1,0 +1,25 @@
+VAR_INPUT
+    Lux : REAL;                (* lux sensor, lx *)
+    Elev : REAL;               (* sun elevation (astronomical clock), deg *)
+    DarkLx : REAL := 20.0;     (* dark below ... *)
+    DarkS : REAL := 120.0;     (* ... for this long *)
+    LightLx : REAL := 40.0;    (* light above ... *)
+    LightS : REAL := 300.0;    (* ... for this long *)
+    FltLx : REAL := 5.0;       (* sensor fault: below this ... *)
+    FltS : REAL := 7200.0;     (* ... for this long ... *)
+    FltElev : REAL := 10.0;    (* ... while the sun is above this *)
+    TS : REAL := 0.1;
+END_VAR
+VAR_IN_OUT
+    Reset : BOOL;              (* operator reset of the fault; cleared by the block *)
+END_VAR
+VAR_OUTPUT
+    Dark : BOOL;               (* the lux sensor says dark *)
+    Fault : BOOL;              (* lux sensor fault (snow on it): the groups run on the clock alone *)
+    Ok : BOOL;                 (* the sensor is used *)
+    TFlt : REAL;               (* s the fault condition has held *)
+END_VAR
+VAR
+    tD : REAL;
+    tL : REAL;
+END_VAR

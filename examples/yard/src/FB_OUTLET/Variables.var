@@ -1,0 +1,109 @@
+VAR_INPUT
+    Tout : REAL;               (* outdoor temperature, degC (shared) *)
+    WallS : DINT;              (* model wall clock, s since 1970 *)
+    Dow : INT;                 (* 0 Monday .. 6 Sunday *)
+    DepMo : INT := -1;         (* departure per weekday, minute of the day, -1 = no heating that day *)
+    DepTu : INT := -1;
+    DepWe : INT := -1;
+    DepTh : INT := -1;
+    DepFr : INT := -1;
+    DepSa : INT := -1;
+    DepSu : INT := -1;
+    HasCab : BOOL;             (* a cabin heater socket on a second contactor *)
+    Meter : INT;               (* 0 none, 1 current, 2 energy *)
+    Enabled : BOOL := TRUE;
+    I : REAL;                  (* the place's current, A (Meter 1) *)
+    ERegWh : DINT;             (* the place's energy register, whole Wh (Meter 2) *)
+    Grant : BOOL;              (* from the group limit: the engine heater may run *)
+    CabGrant : BOOL;           (* from the group limit: the cabin socket may run *)
+    Month : INT := 1;          (* 1..12 of the model clock *)
+    NewMonth : BOOL;           (* one call at the month change *)
+    Jumped : BOOL;             (* one call: the clock was set *)
+    TS : REAL := 0.1;          (* model s per call *)
+END_VAR
+VAR_IN_OUT
+    Par : ARRAY[1..23] OF REAL;  (* shared parameters, the list at the top of Code.st *)
+    OneOff : INT;              (* "leaving at", minute of the day, -1 none; cleared when used *)
+    ManOn : BOOL;              (* forced on (operator), capped by MaxOnH; cleared at the cap *)
+    Reset : BOOL;              (* operator reset of the overload trip; cleared by the block *)
+END_VAR
+VAR_OUTPUT
+    Rq : BOOL;                 (* request to run the engine heater (to the group limit) *)
+    CabRq : BOOL;              (* request to run the cabin socket *)
+    HeatOut : BOOL;            (* heating contactor *)
+    CabOut : BOOL;             (* cabin contactor *)
+    State : INT;               (* 0 no departure, 1 waiting, 2 heating, 3 queued, 4 forced on, 5 no load, 6 overload, 7 max on-time, 8 disabled, 9 warm *)
+    Cold : BOOL;               (* cold enough to heat (hysteresis) *)
+    Lead : REAL;               (* lead time now, h *)
+    DepS : DINT;               (* wall s of the session's departure, -1 none *)
+    OnS : DINT;                (* wall s the heating starts *)
+    ToDep : REAL;              (* minutes to departure, -1 none *)
+    Window : BOOL;             (* inside departure - lead .. departure + AfterMin *)
+    PlanKW : REAL;             (* planned engine heater kW for the group limit, 0 = share freed *)
+    PkW : REAL;                (* power now, kW (measured, or estimated without a current meter) *)
+    NoLoad : BOOL;             (* note: on, current below NoLoadA for NoLoadS *)
+    MaxNote : BOOL;            (* note: the session hit the maximum on-time *)
+    Ovl : BOOL;                (* alarm: overload trip, latched until Reset *)
+    Est : BOOL;                (* the energy is estimated (no meter) *)
+    SessS : REAL;              (* s on in this session *)
+    Waited : REAL;             (* s requested but not granted in this session *)
+    TOnS : DINT;                (* wall s of the last contactor close *)
+    TOffS : DINT;               (* wall s of the last contactor open *)
+    TOvl : DINT;               (* wall s of the last overload trip *)
+    TNl : DINT;                (* wall s of the last no load note *)
+    NOn : DINT;                (* contactor closes *)
+    OneOffDay : DINT;          (* day (since 1970) the one-off is for, -1 none *)
+    EThis : REAL;              (* kWh this month *)
+    ELast : REAL;              (* kWh last month *)
+END_VAR
+VAR RETAIN
+    eWh : ARRAY[1..12] OF DINT; (* whole Wh per month for billing *)
+    eRem : REAL;               (* Wh below one, of the running month *)
+END_VAR
+VAR
+    CT1 : REAL;
+    CT2 : REAL;
+    CT3 : REAL;
+    CT4 : REAL;
+    CT5 : REAL;
+    CH1 : REAL;
+    CH2 : REAL;
+    CH3 : REAL;
+    CH4 : REAL;
+    CH5 : REAL;
+    NoneC : REAL;
+    HystK : REAL;
+    AfterMin : REAL;
+    CabMin : REAL;
+    CabBelow : REAL;
+    CabKW : REAL;
+    MaxOnH : REAL;
+    NoLoadA : REAL;
+    NoLoadS : REAL;
+    OvlA : REAL;
+    OvlS : REAL;
+    EstKW : REAL;
+    GraceS : REAL;
+    xOO : INT := -1;
+    ooUsed : DINT := -1;       (* the day a one-off was used on *)
+    xHeat : BOOL;
+    xSess : BOOL;
+    xDep : DINT := -2;
+    tmOvl : REAL;
+    tmNl : REAL;
+    tOnFor : REAL;
+    done : BOOL;
+    sess : BOOL;
+    cabWin : BOOL;
+    today : DINT;
+    tod : DINT;
+    cand : DINT;
+    dm : INT;
+    k : INT;
+    m : INT;
+    pm : INT;
+    dE : REAL;
+    lastE : DINT;
+    kWh : DINT;
+    eInit : BOOL;
+END_VAR

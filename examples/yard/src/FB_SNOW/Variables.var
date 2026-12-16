@@ -1,0 +1,51 @@
+VAR_INPUT
+    TSlab : REAL;                 (* ground (slab) temperature, degC *)
+    Wet : BOOL;                (* moisture / snow sensor *)
+    Tout : REAL;               (* outdoor temperature, degC *)
+    Snowing : BOOL;            (* precipitation input: it snows *)
+    FltTs : BOOL;              (* ground sensor fault (bad status) *)
+    FltWet : BOOL;             (* moisture sensor fault *)
+    KW : REAL := 18.0;         (* installed power, kW *)
+    Kind : INT;                (* output: 0 contactor steps, 1 thyristor 0..100 %, 2 hydronic valve 0..100 % *)
+    NSteps : INT := 4;          (* contactor steps (Kind 0) *)
+    OnC : REAL := 3.0;         (* melt below, when wet *)
+    OffC : REAL := 4.0;        (* heat off above *)
+    AfterMin : REAL := 60.0;   (* after-run after the sensor went dry *)
+    CutLo : REAL := -15.0;     (* off below this outdoor temperature ... *)
+    CutHi : REAL := -14.0;     (* ... back above this *)
+    HoldEn : BOOL;             (* idle hold option (off by default) *)
+    HoldC : REAL := -2.0;      (* idle hold slab temperature *)
+    HoldMax : REAL := 3.0;     (* idle hold only while outdoor is CutLo .. HoldMax *)
+    FbC : REAL := 2.0;         (* fallback: on below this outdoor temperature while it snows *)
+    MaxPct : REAL := 100.0;    (* from the site budget: 50 while shed *)
+    PriceExp : BOOL;           (* expensive price: no idle hold *)
+    TS : REAL := 0.1;
+END_VAR
+VAR_OUTPUT
+    Step : INT;                (* 0 idle, 1 hold, 2 melting, 3 after-run, 4 blocked (too cold), 5 fallback (sensor fault) *)
+    StepS : REAL;              (* s in the step *)
+    Heat : BOOL;               (* the step wants heat now (thermostat) *)
+    Pct : REAL;                (* output 0..100 % (thyristor / valve), or steps x 100 / NSteps *)
+    StepsOn : INT;             (* contactor steps on (Kind 0) *)
+    PowKW : REAL;              (* heating power commanded, kW *)
+    Melting : BOOL;            (* melting or after-run: the budget may not switch it off *)
+    Alm : BOOL;                (* sensor fault: running on the fallback *)
+    AfterLeft : REAL;          (* after-run left, min *)
+    KWh : REAL;                (* energy, kWh *)
+    OnH : REAL;                (* hours with heat on *)
+    TStart : DINT;             (* number of melting starts *)
+END_VAR
+VAR
+    cut : BOOL;
+    flt : BOOL;
+    th : BOOL;
+    tAfter : REAL;
+    nxt : INT;
+    p : REAL;
+    k : INT;
+    onS : DINT;
+    remS : REAL;
+    eWh : DINT;
+    remE : REAL;
+    kk : DINT;
+END_VAR

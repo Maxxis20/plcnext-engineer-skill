@@ -1,0 +1,78 @@
+VAR_INPUT
+    SlotIdx : INT := -1;       (* live laundry slot 0..4, -1 none *)
+    SlotApt : INT;             (* its apartment (stair x 100 + number), 0 empty *)
+    Tag : INT;                 (* door tag reader: apartment id of the last tag shown *)
+    TagN : DINT;               (* counts up with every tag shown *)
+    I1 : REAL;                 (* machine currents, A: washer 1, washer 2, tumble dryer, drying cabinet *)
+    I2 : REAL;
+    I3 : REAL;
+    I4 : REAL;
+    Wh1 : DINT;                (* their sub-meter registers, whole Wh *)
+    Wh2 : DINT;
+    Wh3 : DINT;
+    Wh4 : DINT;
+    RH : REAL;                 (* drying room humidity, %RH *)
+    ShedDry : BOOL;            (* the site budget holds the drying heater off *)
+    PriceExp : BOOL;           (* expensive price: the drying heater waits, at most HoldMin *)
+    RunA : REAL := 0.5;        (* a machine runs above this current *)
+    StopS : REAL := 60.0;      (* ... and has stopped after this long below it *)
+    FinishMin : REAL := 60.0;  (* a running machine may finish this long past the slot's end *)
+    RhOn : REAL := 50.0;
+    RhOff : REAL := 45.0;
+    RunOnMin : REAL := 30.0;   (* drying room fan run-on after each slot *)
+    MaxH : REAL := 4.0;        (* drying at most this long after the slot *)
+    HoldMin : REAL := 120.0;
+    WallS : DINT;
+    TS : REAL := 0.1;
+END_VAR
+VAR_OUTPUT
+    En1 : BOOL;                (* enable contactors of the machines *)
+    En2 : BOOL;
+    En3 : BOOL;
+    En4 : BOOL;
+    Run1 : BOOL;
+    Run2 : BOOL;
+    Run3 : BOOL;
+    Run4 : BOOL;
+    Step : INT;                (* laundry: 0 idle, 1 slot booked (waiting for the tag), 2 enabled, 3 finishing (past the end), 4 wrong tag shown *)
+    StepS : REAL;
+    SesApt : INT;              (* apartment of the running booking *)
+    SesWh : DINT;              (* its energy so far, Wh *)
+    LastApt : INT;             (* the last closed booking: apartment ... *)
+    LastWh : DINT;             (* ... and its energy, Wh *)
+    NBook : DINT;              (* bookings closed *)
+    NTagBad : DINT;            (* wrong tags shown *)
+    TEnd : DINT;               (* wall s the last slot ended *)
+    TOffAll : DINT;            (* wall s the last machine was disabled *)
+    DStep : INT;               (* drying room: 0 idle, 1 slot, 2 run-on, 3 drying, 4 held (expensive) *)
+    DStepS : REAL;
+    Fan : BOOL;
+    Heater : BOOL;
+    Humid : BOOL;              (* RH above RhOn, until below RhOff *)
+    AfterS : REAL;             (* s since the last booked slot ended *)
+END_VAR
+VAR RETAIN
+    EApt : ARRAY[1..27] OF DINT;   (* Wh per apartment, all bookings *)
+END_VAR
+VAR
+    xSlot : INT := -1;
+    xApt : INT;
+    xTagN : DINT;
+    xInit : BOOL;
+    ses : BOOL;
+    ended : BOOL;
+    tFin : REAL;
+    tS1 : REAL;
+    tS2 : REAL;
+    tS3 : REAL;
+    tS4 : REAL;
+    l1 : DINT;
+    l2 : DINT;
+    l3 : DINT;
+    l4 : DINT;
+    tHold : REAL;
+    dNext : INT;
+    nxt : INT;
+    ai : INT;
+    bookedEnd : BOOL;
+END_VAR

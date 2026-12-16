@@ -1,0 +1,52 @@
+VAR_INPUT
+    Mask : INT;                (* today's booked slots: bit k = slot k (FirstH + k) booked *)
+    FirstH : INT := 17;        (* first slot's hour *)
+    NSlots : INT := 5;
+    TodS : DINT;               (* wall clock second of the day *)
+    WallS : DINT;              (* wall clock, s since 1970 *)
+    HeatupMin : REAL := 50.0;  (* start at slot start - heat-up time *)
+    SetC : REAL := 80.0;       (* set value at the room sensor *)
+    HystK : REAL := 1.0;       (* heater on below SetC - HystK, off above SetC + HystK *)
+    MaxH : REAL := 6.0;        (* safety maximum on-time per session *)
+    TripC : REAL := 100.0;     (* room above -> off, latched *)
+    Temp : REAL;               (* room temperature, degC *)
+    TempBad : BOOL;            (* room sensor fault *)
+    DoorClosed : BOOL := TRUE; (* door contact *)
+    Shed : BOOL;               (* the site budget holds the heater off *)
+    TS : REAL := 0.1;
+END_VAR
+VAR_IN_OUT
+    Reset : BOOL;              (* operator reset of the trip; cleared by the block *)
+END_VAR
+VAR_OUTPUT
+    Step : INT;                (* 0 idle, 1 pre-heat, 2 in slot, 3 no start (door open), 4 trip, 5 maximum on-time *)
+    StepS : REAL;              (* s in the step *)
+    HeatOn : BOOL;             (* heater contactor *)
+    BlkS : DINT;               (* next / running block of contiguous booked slots: start, s of day (-1 none) *)
+    BlkE : DINT;               (* its end *)
+    SesE : DINT;               (* end of the running session, s of day *)
+    StartAt : DINT;            (* timed start of the next block, s of day *)
+    NoteDoor : BOOL;           (* the door was open at the timed start: no start for this block *)
+    Alm : BOOL;                (* trip: over temperature or sensor fault, latched *)
+    Cause : INT;               (* 1 over temperature, 2 sensor fault *)
+    OnS : REAL;                (* s since the session started *)
+    TStart : DINT;             (* wall s the session started (heater on) *)
+    TEnd : DINT;               (* wall s the session ended *)
+    THeat : DINT;              (* wall s the heater last switched on *)
+    TOffH : DINT;              (* wall s the heater last switched off *)
+    TTrip : DINT;              (* wall s of the last trip *)
+    NStart : DINT;             (* sessions started *)
+END_VAR
+VAR
+    k : INT;
+    p2 : INT;
+    cs : DINT;
+    ce : DINT;
+    s0 : DINT;
+    found : BOOL;
+    bk : BOOL;
+    nxt : INT;
+    th : BOOL;
+    xHeat : BOOL;
+    trip : BOOL;
+END_VAR

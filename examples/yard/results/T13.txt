@@ -1,0 +1,15 @@
+T13  build YARD_144257  bench controller  2026-12-16 15:30  wall 152 s
+
+T13: sauna interlocks (TESTS 13). (a) In the Tuesday 18:00 slot the model forces 105 degC -> off within 5 s
+    (SA_TTRIP), latched: still off when the temperature is back, on again only after reset. (b) Wednesday 20:00 slot
+    (C5) with the door open at the timed start 19:10 -> no start, note; the door closed at 19:20 -> still no start for
+    this slot.
+
+PASS  in the slot: expected step 2, got 2
+PASS  105 degC -> off within 5 s, latched alarm: expected <= 5 s, heat 0, got 0 s, heat False, cause 1
+PASS  temperature back: still off (latched): expected step 4, heat 0, got step 4, heat False
+PASS  reset -> on again in the slot: expected step 2, got 2
+PASS  door open at 19:10 -> no start, note: expected step 3, NOTE 1, heat 0, got step 3, note True, heat False
+PASS  door closed later: no start for this slot: expected heat never on until 21:00, got heat seen False
+
+OVERALL PASS (6 of 6 checks)

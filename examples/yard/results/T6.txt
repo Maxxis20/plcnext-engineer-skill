@@ -1,0 +1,19 @@
+T6  build YARD_144257  bench controller  2026-12-16 15:12  wall 933 s
+
+T6: billing (TESTS 6). One simulated month: every morning of December 2026 from 05:00 to 09:40 at WARP 600 (the
+    clock jumps over the rest of the day), -15 degC, the data file's departures. Per place, the month's kWh against
+    the model's own integral (Pxx_TRUEWH): current and energy meters within 2 %; places without a meter (on-time x
+    0.6 kW, marked estimated) against 10 % (the model's heater is 0.55 kW). Then the roll-over: 31 December 23:59 ->
+    1 January: last month = December's value, this month starts at 0 and counts January's first morning.
+
+PASS  month change Nov -> Dec cleared December: expected ETHIS 0 each, got max 0.000
+PASS  current meters: month kWh against the model: expected within 2 %, every place > 0 kWh, got worst P10 39.374 vs 39.374 kWh (+0.00 %)
+PASS  energy meters: month kWh against the model: expected within 2 %, every place > 0 kWh, got worst P18 22.098 vs 22.099 kWh (-0.00 %)
+PASS  none meters: month kWh against the model: expected within 10 %, every place > 0 kWh, got worst P20 28.176 vs 25.828 kWh (+9.09 %)
+PASS  places without a meter marked estimated: expected EST 1 exactly for meter none, got 
+PASS  roll-over: last month = December: expected ELAST = December's ETHIS each, got 
+PASS  roll-over: this month from 0: expected ETHIS < 0.01 kWh each, got max 0.0000
+PASS  January counts its own energy, December kept: expected P01 ETHIS > 0, ELAST unchanged, got 1.708 kWh, 39.278
+note: December kWh per place (billed / model): P01 39.28/39.28, P02 22.13/22.13, P03 37.60/37.60, P04 22.13/22.13, P05 39.14/39.14, P06 24.73/24.73, P07 39.28/39.28, P08 22.13/22.13, P09 22.13/22.13, P10 39.37/39.37, P11 22.10/22.10, P12 18.28/18.28, P13 39.28/39.28, P14 25.98/25.98, P15 15.81/15.81, P16 39.34/39.34, P17 22.13/22.13, P18 22.10/22.10, P19 41.35/39.34, P20 28.18/25.83, P21 24.11/22.10, P22 20.69/18.97, P23 41.25/39.24, P24 24.07/22.06
+
+OVERALL PASS (8 of 8 checks)

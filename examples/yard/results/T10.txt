@@ -1,0 +1,15 @@
+T10  build YARD_144257  bench controller  2026-12-16 15:25  wall 73 s
+
+T10: garage staging (TESTS 10). Monday 23:30 (no minimum air change), zone 1 CO held: 35 ppm -> stage 1 within 60 s,
+    zone 2 untouched; 55 -> stage 2; 80 -> gas alarm after 60 s and the entrance lamp flashing; back down: 45 ppm keeps
+    stage 2 (above 0.8 x 50), 35 -> stage 1 only after 10 min in stage 2, 20 -> off only after 10 min in stage 1. WARP 5.
+
+PASS  35 ppm -> stage 1 within 60 s: expected <= 60 s, got 1
+PASS  55 ppm -> stage 2: expected stage 2, got 2
+PASS  80 ppm -> alarm after 60 s, lamp flashing: expected 60..65 s, lamp mode 2, got 62 s, mode 2
+PASS  45 ppm keeps stage 2 (hysteresis): expected stage 2, got 2
+PASS  35 ppm -> stage 1 after the minimum stage time: expected 600..602 s in stage 2, got after 600.5 s in stage 2
+PASS  20 ppm -> off after 10 min in stage 1: expected 600..602 s in stage 1, got after 600.0 s in stage 1
+PASS  zone 2 untouched: expected highest stage 0, got 0
+
+OVERALL PASS (7 of 7 checks)

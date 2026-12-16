@@ -1,0 +1,24 @@
+VAR_INPUT
+    Plug : BOOL;               (* a car plugged into the engine heater socket *)
+    CabPlug : BOOL := TRUE;    (* the cabin heater plugged (places with a cabin socket) *)
+    HeatOn : BOOL;             (* heating contactor *)
+    CabOn : BOOL;              (* cabin contactor *)
+    NoLoadInj : BOOL;          (* test: heater broken / breaker tripped: no current *)
+    OvlInj : BOOL;             (* test: a fault draws OvlA (14 A) *)
+    HeaterKW : REAL := 0.55;
+    CabKW : REAL := 1.5;
+    OvlA : REAL := 14.0;
+    Volt : REAL := 230.0;
+    TS : REAL := 0.1;
+END_VAR
+VAR_OUTPUT
+    I : REAL;                  (* current of the place, A *)
+    PkW : REAL;                (* true power, kW *)
+    RegWh : DINT;              (* energy register, whole Wh (an energy meter) *)
+    TrueWh : DINT;             (* the model's own integral, whole Wh (for the billing test) *)
+    TrueRem : REAL;            (* and its remainder, Wh *)
+END_VAR
+VAR
+    r : REAL;
+    k : DINT;
+END_VAR

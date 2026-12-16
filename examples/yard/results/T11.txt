@@ -1,0 +1,10 @@
+T11  build YARD_144257  bench controller  2026-12-16 15:25  wall 25 s
+
+T11: garage sensor fault (TESTS 11). Monday 23:30, clean air: zone 1 NO2 sensor bad status -> stage 2 and the fault
+    alarm, the entrance lamp steady; out of range likewise; cleared -> back down after the minimum stage time.
+
+PASS  NO2 bad status -> stage 2, alarm, lamp steady: expected stage 2, ALMF 1, mode 1, got 2, True, 1
+PASS  NO2 out of range -> stays stage 2, alarm: expected stage 2, ALMF 1, got 2, True
+PASS  cleared -> alarm off, back to 0: expected stage 0, ALMF 0, got 0, False
+
+OVERALL PASS (3 of 3 checks)

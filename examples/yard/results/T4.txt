@@ -1,0 +1,16 @@
+T4  build YARD_144257  bench controller  2026-12-16 14:53  wall 47 s
+
+T4: load supervision (TESTS 4). P01 alone, -7 degC, Monday 06:05 (heating since 06:00, current meter, no cabin
+    before 06:30). (a) No load injected: note within 70 s of the injection (P01_TNL), the place's planned share freed
+    (GRP_PLAN 0.6 -> 0 kW). (b) Overload injected: off within 6 s (P01_TOVL), alarm; off while the overload is removed
+    (latched, the interlock), on again only after reset. WARP 2.
+
+PASS  heating with load: expected HEAT 1, I > 2 A, plan 0.6 kW, got True, 2.39 A, 0.60 kW
+PASS  no load note within 70 s: expected <= 70 s, got 70
+PASS  share freed: expected GRP_PLAN 0 kW, got 0.0
+PASS  load again: note cleared: expected NOLOAD 0, got False
+PASS  overload: off within 6 s, alarm: expected <= 6 s, got 5
+PASS  interlock: stays off after the fault is gone: expected HEAT 0, OVL 1, state 6, got False, True, 6
+PASS  reset: heating again: expected HEAT 1, OVL 0, got True, False
+
+OVERALL PASS (7 of 7 checks)

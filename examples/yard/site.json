@@ -1,0 +1,55 @@
+{
+ "note": "Parameters of the yard (the task's numbers; 'design' marks a choice of this build). Every value becomes the initial value of a program variable, editable at runtime; a new start value needs python3 gen.py.",
+ "outlet": {
+  "curve_t": [5.0, 0.0, -5.0, -10.0, -20.0],
+  "curve_h": [0.5, 0.5, 1.0, 1.0, 2.0],
+  "curve_note": "lead time h at the outdoor temperature, linear between the points, 2 h below the last; none at >= +5 degC, back below +4 (1 K hysteresis): rule of thumb of the common Finnish energy advice",
+  "none_c": 5.0, "hyst_k": 1.0, "after_min": 15, "cabin_min": 30, "cabin_below_c": 0.0, "cabin_kw": 1.5,
+  "max_on_h": 3.0, "noload_a": 0.3, "noload_s": 60, "ovl_a": 12.0, "ovl_s": 5, "est_kw": 0.6, "grace_s": 10,
+  "grace_note": "design: load supervision starts 10 s after the contactor closed",
+  "feeder_kw": 18.0, "max_starts": 2, "starts_s": 10, "slice_min": 10,
+  "model": {"heater_kw": 0.55, "cabin_kw": 1.5, "volt": 230.0}
+ },
+ "snow": [
+  {"id": "RAMP", "name": "Garage ramp", "area_m2": 60, "kw": 18.0, "kind": 0, "steps": 4},
+  {"id": "ENTR", "name": "Main entrance", "area_m2": 20, "kw": 6.0, "kind": 1, "steps": 1}
+ ],
+ "snow_note": "kind 0 contactor steps (steps of them), 1 thyristor 0..100 %, 2 hydronic valve 0..100 % (heat taken as proportional to the opening). 300 W/m2: a usual electric design value, rule of thumb",
+ "snow_set": {"on_c": 3.0, "off_c": 4.0, "after_min": 60, "cut_lo_c": -15.0, "cut_hi_c": -14.0, "hold_c": -2.0,
+              "hold_max_c": 3.0, "fb_c": 2.0},
+ "slab": {"u": 15.0, "c": 81000.0, "latent": 334000.0, "dry_mm_h": 0.2, "dry_above_c": 2.0, "film_max_mm": 0.2,
+          "film_note": "design: the water film keeps at most 0.2 mm, the rest drains (with all melt water kept, drying at 0.2 mm/h would keep the surface wet for hours)"},
+ "light": {"on_min": 15, "off_min": 15, "dark_lx": 20.0, "dark_s": 120, "light_lx": 40.0, "light_s": 300,
+           "flt_lx": 5.0, "flt_s": 7200, "flt_elev": 10.0, "night_from_h": 23, "night_to_h": 5, "yard_night_pct": 30.0,
+           "stair_hold_s": 180, "stair_night_pct": 10.0, "lamp_flt_ratio": 0.7, "lamp_flt_s": 60, "learn_h": 10.0},
+ "garage": [
+  {"id": "Z1", "name": "Garage zone 1", "area_m2": 2500, "height_m": 2.5, "fan_kw": 4.0},
+  {"id": "Z2", "name": "Garage zone 2", "area_m2": 2500, "height_m": 2.5, "fan_kw": 4.0}
+ ],
+ "garage_set": {"co1": 30.0, "co2": 50.0, "coa": 75.0, "no1": 0.5, "no2": 1.0, "noa": 2.0, "down": 0.8,
+                "min_stage_s": 600, "alarm_s": 60, "air_from_h": 6, "air_to_h": 22, "air_min": 20,
+                "co_max": 300.0, "no_max": 20.0, "q100_m3s": 4.0},
+ "garage_note": "thresholds: rule of thumb from common garage practice; a real project takes them from its ventilation design and the local code",
+ "garage_model": {"leak_ach": 0.2, "co_g": 5.0, "no_g": 0.2, "co_mg": 1.15, "no_mg": 1.88, "co_bg": 0.2, "no_bg": 0.02,
+                  "leak_note": "design: 0.2 air changes per hour of leakage, otherwise a still garage fills without limit"},
+ "sauna": {"kw": 9.0, "set_c": 80.0, "hyst_k": 1.0, "heatup_min": 50.0, "max_h": 6.0, "trip_c": 100.0,
+           "first_h": 17, "slots": 5,
+           "model": {"c": 290000.0, "ua": 75.0, "ua_door": 150.0, "amb": 20.0}},
+ "laundry": {
+  "slot_h": [7, 10, 13, 16, 19], "slot_len_h": 3, "run_a": 0.5, "finish_min": 60, "stop_s": 60,
+  "stop_note": "design: a machine counts as stopped after 60 s below 0.5 A (a washer pauses between its steps)",
+  "machines": [
+   {"id": "W1", "name": "Washer 1", "prog_min": 60, "high_a": 9.0, "high_min": 20, "low_a": 1.5},
+   {"id": "W2", "name": "Washer 2", "prog_min": 60, "high_a": 9.0, "high_min": 20, "low_a": 1.5},
+   {"id": "D1", "name": "Tumble dryer", "prog_min": 50, "high_a": 11.0, "high_min": 50, "low_a": 11.0},
+   {"id": "C1", "name": "Drying cabinet", "prog_min": 90, "high_a": 9.0, "high_min": 90, "low_a": 9.0}
+  ],
+  "dry": {"rh_on": 50.0, "rh_off": 45.0, "run_on_min": 30, "max_h": 4.0, "heater_kw": 2.0, "fan_kw": 0.15,
+          "price_hold_min": 120, "price_note": "design: an expensive price holds the drying heater back at most 120 min"}
+ },
+ "site": {"p_max_kw": 120.0, "shed_s": 10, "restore_s": 30, "min_off_s": 300, "snow_max_s": 1800, "margin_kw": 2.0,
+          "base_kw": 20.0, "shed_note": "design: over P_max for 10 s sheds the next step, one step per 10 s",
+          "ladder": ["EV to 6 A", "EV paused", "Drying heater", "Sauna", "Outlets", "Snow to 50 %"]},
+ "price": {"stale_s": 7200, "normal": 1},
+ "ev": {"points": ["EV1", "EV2", "EV3", "EV4"], "max_a": 16.0, "min_a": 6.0}
+}

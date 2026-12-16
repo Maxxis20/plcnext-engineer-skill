@@ -1,0 +1,94 @@
+{
+ "name": "YARD",
+ "base": "VPLC2000X86-2026.0",
+ "pous": [
+  {
+   "name": "FB_CLOCK",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_SUN",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_OUTLET",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_OUTSIM",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_GROUP",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_SNOW",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_SLAB",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_LUX",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_LIGHT",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_GARAGE",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_GAS",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_SAUNA",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_SAUNASIM",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_LAUNDRY",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_LAUSIM",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "FB_SITE",
+   "kind": "FunctionBlock"
+  },
+  {
+   "name": "MAIN",
+   "kind": "Program"
+  }
+ ],
+ "tasks": [
+  {
+   "name": "Cyclic100",
+   "interval_ms": 100,
+   "instances": [
+    {
+     "name": "M",
+     "program": "MAIN"
+    }
+   ]
+  }
+ ],
+ "target": {
+  "ip": "192.168.1.10"
+ },
+ "hmi_server": {
+  "login": false,
+  "rest": true
+ },
+ "hmi": "hmi.py"
+}

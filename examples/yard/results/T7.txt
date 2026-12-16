@@ -1,0 +1,21 @@
+T7  build YARD_144257  bench controller  2026-12-16 15:14  wall 153 s
+
+T7: snow melting truth table, both zones (TESTS 7). Each case from a slab at the outdoor temperature, dry; WARP 120.
+    (a) cold + dry: -5 degC, no precipitation, 30 min -> off. (b) cold + wet: -5 degC, snow 2 mm/h for 1 h -> melting;
+    the surface clear (no snow, no water) within 2 h of the snow stopping; after-run 60 min after dry; then off.
+    (c) warm + wet: +5 degC, rain 1 mm/h, 30 min -> off. (d) very cold: -18 degC, snow 1 mm/h, 30 min -> off (blocked).
+
+PASS  (a) RAMP cold + dry: off: expected never heats, got max 0 %
+PASS  (a) ENTR cold + dry: off: expected never heats, got max 0 %
+PASS  (b) RAMP cold + wet: melting: expected step 2, heat, got steps seen [2]
+PASS  (b) ENTR cold + wet: melting: expected step 2, heat, got steps seen [2]
+PASS  (b) RAMP surface clear within 2 h of the snow stopping: expected <= 7200 s, got 5292
+PASS  (b) RAMP after-run 60 min after dry, then off: expected 3600 +-120 s, got 3600
+PASS  (b) ENTR surface clear within 2 h of the snow stopping: expected <= 7200 s, got 5292
+PASS  (b) ENTR after-run 60 min after dry, then off: expected 3600 +-120 s, got 3600
+PASS  (c) RAMP warm + wet (rain): off: expected never heats, got max 0 %, wet True
+PASS  (c) ENTR warm + wet (rain): off: expected never heats, got max 0 %, wet True
+PASS  (d) RAMP very cold + snow: off (blocked): expected never heats, step 4, got max 0 %, steps [4]
+PASS  (d) ENTR very cold + snow: off (blocked): expected never heats, step 4, got max 0 %, steps [4]
+
+OVERALL PASS (12 of 12 checks)

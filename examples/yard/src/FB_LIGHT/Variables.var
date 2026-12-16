@@ -1,0 +1,48 @@
+VAR_INPUT
+    Kind : INT;                (* 0 plain, 1 yard, 2 stair *)
+    TodH : REAL;               (* wall clock hour *)
+    Rise : REAL;               (* sunrise, wall clock h *)
+    SunSet : REAL;             (* sunset, wall clock h *)
+    OnMin : REAL := 15.0;      (* on at sunset + this *)
+    OffMin : REAL := 15.0;     (* off at sunrise - this *)
+    LuxDark : BOOL;            (* the lux sensor says dark *)
+    LuxOk : BOOL := TRUE;      (* the lux sensor is good *)
+    NightFrom : REAL := 23.0;  (* yard: dimmed from ... *)
+    NightTo : REAL := 5.0;     (* ... to, wall clock h *)
+    NightPct : REAL := 30.0;
+    HoldS : REAL := 180.0;     (* stair: 100 % for this long after PIR / button *)
+    StairPct : REAL := 10.0;   (* stair: orientation light at night *)
+    I : REAL;                  (* the group's current, A *)
+    FltRatio : REAL := 0.7;    (* lamp fault below this share of the learned current ... *)
+    FltS : REAL := 60.0;       (* ... for this long *)
+    LearnH : REAL := 10.0;     (* nominal current learned over the first lit hours *)
+    TS : REAL := 0.1;
+END_VAR
+VAR_IN_OUT
+    Pir : BOOL;                (* presence or push button (stair), cleared by the block *)
+    Reset : BOOL;              (* lamp fault reset *)
+END_VAR
+VAR_OUTPUT
+    Level : REAL;              (* 0..100 % *)
+    Lit : BOOL;
+    Dark : BOOL;               (* the clock or the lux sensor says dark *)
+    ClockDark : BOOL;
+    Mode : INT;                (* 0 off, 1 on, 2 dimmed (night / orientation), 3 stair hold *)
+    HoldLeft : REAL;           (* s of the stair hold *)
+    BurnH : REAL;              (* lit hours *)
+    Learned : BOOL;
+    Inom : REAL;               (* learned current at 100 %, A *)
+    Alm : BOOL;                (* lamp fault *)
+END_VAR
+VAR RETAIN
+    learnS : DINT;             (* whole lit s while learning *)
+    burnS : DINT;              (* whole lit s *)
+    rem : REAL;                (* lit s below one *)
+    InomR : REAL;              (* running mean of the current per 100 % *)
+END_VAR
+VAR
+    night : BOOL;
+    tHold : REAL;
+    tF : REAL;
+    k : DINT;
+END_VAR

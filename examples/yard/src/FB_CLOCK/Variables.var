@@ -1,0 +1,53 @@
+VAR_INPUT
+    TS : REAL := 0.1;         (* model seconds per call, at most 1.0 *)
+    Zone : INT := 2;          (* standard time = UTC + Zone h *)
+    DstEU : BOOL := TRUE;     (* summer time by the European rule *)
+END_VAR
+VAR_IN_OUT
+    SetReq : BOOL;            (* set the clock to SetY..SetMi (local wall time); cleared by the block *)
+    SetY : INT;
+    SetMo : INT;
+    SetD : INT;
+    SetH : INT;
+    SetMi : INT;
+END_VAR
+VAR_OUTPUT
+    StdS : DINT;              (* model time, standard time, s since 1970-01-01: never jumps by summer time *)
+    WallS : DINT;             (* model time, local wall clock (summer time included), s since 1970-01-01 *)
+    WallDays : DINT;          (* days since 1970-01-01 of the wall clock *)
+    TodS : DINT;              (* wall clock second of the day *)
+    TodH : REAL;              (* wall clock hour of the day incl. fraction *)
+    Hour : INT;
+    Minute : INT;
+    Dow : INT;                (* 0 Monday .. 6 Sunday *)
+    Doy : INT;                (* day of year 1..366 *)
+    Year : INT;
+    Month : INT;
+    MDay : INT;
+    Dst : BOOL;
+    Tick : BOOL;              (* TRUE in the call where the model second rolls over *)
+    NewDay : BOOL;            (* one call: the date changed (also by a set) *)
+    NewMonth : BOOL;          (* one call: the month changed (also by a set) *)
+    Jumped : BOOL;            (* one call: the clock was set *)
+END_VAR
+VAR
+    xFrac : REAL;
+    xLastDay : DINT := -1;
+    xLastMon : INT := -1;
+    xFirst : BOOL := TRUE;
+    dY : DINT;
+    dM : DINT;
+    dMp : DINT;
+    dEra : DINT;
+    dYoe : DINT;
+    dDoy : DINT;
+    dDoe : DINT;
+    dDays : DINT;
+    dWall : DINT;
+    dBase : DINT;
+    dOn : DINT;
+    dOff : DINT;
+    dZ : DINT;
+    dJan1 : DINT;
+    xDo : BOOL;
+END_VAR

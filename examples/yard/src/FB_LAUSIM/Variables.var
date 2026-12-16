@@ -1,0 +1,48 @@
+VAR_INPUT
+    En1 : BOOL;                (* enable contactors *)
+    En2 : BOOL;
+    En3 : BOOL;
+    En4 : BOOL;
+    Fan : BOOL;                (* drying room fan *)
+    Heater : BOOL;             (* drying room heater *)
+    RhHold : REAL := -1.0;     (* test: hold the drying room at this %RH (-1 off) *)
+    Volt : REAL := 230.0;
+    TS : REAL := 0.1;
+END_VAR
+VAR_IN_OUT
+    Start1 : BOOL;             (* test: a user starts the machine's program (works only while enabled) *)
+    Start2 : BOOL;
+    Start3 : BOOL;
+    Start4 : BOOL;
+END_VAR
+VAR_OUTPUT
+    I1 : REAL;
+    I2 : REAL;
+    I3 : REAL;
+    I4 : REAL;
+    Wh1 : DINT;                (* sub-meter registers *)
+    Wh2 : DINT;
+    Wh3 : DINT;
+    Wh4 : DINT;
+    TrueWh : REAL;             (* the model's integral of all four, Wh *)
+    PkW : REAL;                (* machines, kW *)
+    RH : REAL;                 (* drying room, %RH *)
+    Wetness : REAL;            (* laundry hanging, 0..1 *)
+    Left1 : REAL;              (* program time left, min *)
+    Left2 : REAL;
+    Left3 : REAL;
+    Left4 : REAL;
+END_VAR
+VAR
+    t1 : REAL;
+    t2 : REAL;
+    t3 : REAL;
+    t4 : REAL;
+    r1 : REAL;
+    r2 : REAL;
+    r3 : REAL;
+    r4 : REAL;
+    k : DINT;
+    tau : REAL;
+    xInit : BOOL;
+END_VAR

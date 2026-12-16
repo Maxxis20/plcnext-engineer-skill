@@ -1,0 +1,16 @@
+T5  build YARD_144257  bench controller  2026-12-16 14:56  wall 172 s
+
+T5: group limit (TESTS 5). All 24 places plugged, departure 07:00 for all on Monday 14 December, -25 degC (lead 2 h,
+    cabin sockets in the last 30 min), feeder limit 18 kW. From 04:30 to 07:20 at WARP 60: the measured outlet power is
+    never over the limit longer than 10 s (GRP_MAXOVER, kept by the program), at most 2 contactor closes within any 10 s
+    (GRP_BURST), every place heated >= 60 min before 07:00 (Pxx_SESS at 07:00), rotation log (GRP_ROT, the grants in
+    the CSV).
+
+PASS  demand above the limit (the limit must act): expected > 18 kW asked, got 22 waiting at most
+PASS  never over the limit longer than 10 s: expected <= 10 s, got 0.0 s, highest 16.20 kW
+PASS  at most 2 starts within 10 s: expected <= 2, got 2
+PASS  every place heated >= 60 min before 07:00: expected >= 3600 s each, got lowest 7101 s (P23_SESS)
+PASS  rotation log: expected rotations > 0, got 3
+note: heated s per place at 07:00: P01 7211, P02 7211, P03 7201, P04 7201, P05 7191, P06 7191, P07 7181, P08 7181, P09 7171, P10 7171, P11 7161, P12 7161, P13 7151, P14 7151, P15 7141, P16 7141, P17 7131, P18 7131, P19 7121, P20 7121, P21 7111, P22 7111, P23 7101, P24 7101
+
+OVERALL PASS (5 of 5 checks)

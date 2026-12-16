@@ -1,0 +1,33 @@
+VAR_INPUT
+    Speed : REAL;              (* extract fan, % *)
+    Q100 : REAL := 4.0;        (* m3/s at 100 % *)
+    Vol : REAL := 6250.0;      (* m3 (2500 m2 x 2.5 m) *)
+    LeakAch : REAL := 0.2;     (* air changes per hour of leakage *)
+    MovesH : REAL;             (* car movements per hour *)
+    CoG : REAL := 5.0;         (* g CO per movement (cold start, rule of thumb) *)
+    NoG : REAL := 0.2;         (* g NO2 per movement *)
+    CoMg : REAL := 1.15;       (* mg/m3 per ppm *)
+    NoMg : REAL := 1.88;
+    CoBg : REAL := 0.2;        (* outdoor air, ppm *)
+    NoBg : REAL := 0.02;
+    CoHold : REAL := -1.0;     (* test: hold the CO at this ppm (-1 off) *)
+    NoHold : REAL := -1.0;
+    CoBadInj : BOOL;           (* test: the CO sensor reports bad status *)
+    NoBadInj : BOOL;
+    CoRngInj : BOOL;           (* test: the CO sensor reads out of range *)
+    NoRngInj : BOOL;
+    TS : REAL := 0.1;
+END_VAR
+VAR_OUTPUT
+    CO : REAL;                 (* sensor reading, ppm *)
+    NO2 : REAL;
+    CoBad : BOOL;
+    NoBad : BOOL;
+    CoTrue : REAL;             (* the zone's concentration, ppm *)
+    NoTrue : REAL;
+    PkW : REAL;                (* fan power (cube law, 4 kW at 100 %) *)
+END_VAR
+VAR
+    k : REAL;
+    xInit : BOOL;
+END_VAR

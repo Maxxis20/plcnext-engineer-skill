@@ -1,0 +1,14 @@
+{
+ "note": "One entry per lighting group (the LIGHTGROUP type). kind: yard (30 % 23:00-05:00), stair (PIR or push button 100 % for 3 min, else 10 % at night, off by day), plain (on by the clock or the lux sensor). nominal_w: installed lamp power; the plant model's current = level / 100 x nominal_w / 230 V.",
+ "site": {"lat": 60.17, "lon": 24.94, "zone_h": 2, "dst_eu": true},
+ "groups": [
+  {"id": "YARDA", "name": "Yard A", "kind": "yard", "nominal_w": 600},
+  {"id": "YARDB", "name": "Yard B", "kind": "yard", "nominal_w": 600},
+  {"id": "PATH", "name": "Path", "kind": "yard", "nominal_w": 300},
+  {"id": "FACADE", "name": "Facade", "kind": "plain", "nominal_w": 800},
+  {"id": "GARENT", "name": "Garage entrance", "kind": "plain", "nominal_w": 200},
+  {"id": "STAIRA", "name": "Stair A", "kind": "stair", "nominal_w": 150},
+  {"id": "STAIRB", "name": "Stair B", "kind": "stair", "nominal_w": 150},
+  {"id": "STAIRC", "name": "Stair C", "kind": "stair", "nominal_w": 150}
+ ]
+}

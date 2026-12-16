@@ -1,0 +1,11 @@
+T12  build YARD_144257  bench controller  2026-12-16 15:28  wall 157 s
+
+T12: sauna slot (TESTS 12). Tuesday 15 December, slot 18:00 booked (the data file: B1), the room at 20 degC: on at
+    17:10 (+-1 min, SA_TSTART), >= 75 degC at 18:00, off at 19:00 (+-1 min, SA_TEND). WARP 60.
+
+PASS  booking: Tuesday 18:00 only: expected 17: 0, 18: booked, 19: 0, got 0 / 201 / 0
+PASS  on at 17:10: expected 17:10 +-60 s, got Tue 15.12. 17:10:00
+PASS  >= 75 degC at 18:00: expected >= 75, got 80.9
+PASS  off at 19:00: expected 19:00 +-60 s, got Tue 15.12. 19:00:00
+
+OVERALL PASS (4 of 4 checks)

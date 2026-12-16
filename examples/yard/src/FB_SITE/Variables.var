@@ -1,0 +1,62 @@
+VAR_INPUT
+    PSite : REAL;              (* main meter, kW *)
+    PEv : REAL;                (* the flexible loads now, kW: EV points *)
+    PDry : REAL;               (* drying heater *)
+    PSauna : REAL;             (* sauna heater *)
+    POut : REAL;               (* outlets *)
+    PSnow : REAL;              (* snow melting, both zones *)
+    DemEv : BOOL;              (* demand: an EV point plugged *)
+    DemDry : BOOL;             (* the drying room asks for heat *)
+    DemSauna : BOOL;           (* the sauna is in a session *)
+    DemOut : BOOL;             (* an outlet requests *)
+    DemSnow : BOOL;            (* a zone melts *)
+    PMax : REAL := 120.0;      (* site limit, kW (under the main fuse with margin) *)
+    ShedS : REAL := 10.0;      (* over PMax this long -> the next step (design) *)
+    RestoreS : REAL := 30.0;   (* restore one step per this, when it fits *)
+    MinOffS : REAL := 300.0;   (* a shed step stays shed at least this long *)
+    SnowMaxS : REAL := 1800.0; (* melting at 50 % at most this long *)
+    Margin : REAL := 2.0;      (* a restore must leave this much, kW *)
+    FeederKW : REAL := 18.0;   (* outlet feeder *)
+    EvMax : REAL := 16.0;
+    EvMin : REAL := 6.0;
+    Price : INT := 1;          (* written from outside: 0 cheap, 1 normal, 2 expensive ... *)
+    PriceBeat : DINT;          (* ... with this counted up at each write *)
+    StaleS : REAL := 7200.0;   (* no write this long -> normal *)
+    NowS : DINT;
+    TS : REAL := 0.1;
+END_VAR
+VAR_IN_OUT
+    TShed : ARRAY[1..6] OF DINT;   (* model s each step was last shed *)
+    TRest : ARRAY[1..6] OF DINT;   (* model s each step was last restored *)
+    BudReset : BOOL;               (* operator: end the episode (snow lock-out) *)
+END_VAR
+VAR_OUTPUT
+    L : INT;                   (* ladder: steps shed 0..6: 1 EV to 6 A, 2 EV paused, 3 drying heater, 4 sauna, 5 outlets, 6 snow to 50 % *)
+    StepS : REAL;              (* s since the last change *)
+    Avail : REAL;              (* available for the flexible loads, kW *)
+    Over : BOOL;               (* P_site above P_max *)
+    OverS : REAL;              (* s above P_max in a row *)
+    FitS : REAL;               (* s the next restore has fitted *)
+    EvA : REAL;                (* EV set current, A (0 = paused) *)
+    DryOff : BOOL;
+    SaunaOff : BOOL;
+    OutCap : REAL;             (* outlet group limit, kW *)
+    SnowPct : REAL;            (* snow melting at most, % *)
+    SnowLock : BOOL;           (* snow was at 50 % for SnowMaxS: back to 100 %, out of the ladder for this episode *)
+    AlmBudget : BOOL;          (* over the limit with nothing left to shed *)
+    PriceEff : INT;            (* the price used: 0 cheap, 1 normal, 2 expensive *)
+    Stale : BOOL;
+    PriceAge : REAL;           (* s since the last write *)
+    KwStep : REAL;             (* kW the top shed step held at its shed *)
+    NShed : DINT;
+    NRest : DINT;
+END_VAR
+VAR
+    kW : ARRAY[1..6] OF REAL;
+    tSnow : REAL;
+    xBeat : DINT;
+    xInit : BOOL;
+    flex : REAL;
+    dem : BOOL;
+    j : INT;
+END_VAR

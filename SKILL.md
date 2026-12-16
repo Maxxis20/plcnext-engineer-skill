@@ -223,6 +223,13 @@ END_VAR
   them the step was read back (x15: 2 calls of 0.75 s), no test ran there. A plain `WARP / 10` would give 1.5 s
   per call at x15: round up.
 - With no I/O modules, put a plant model in a function block and feed the controller from it (`SIM` switch).
+- **No long expressions**: one assignment summing 50 `SEL(x, 0, 1)` compiled with 0 errors at `open` and then
+  failed `write` at native code generation (`E1001 ... critical internal error`, `CILC0001`, only in `pxe.sh
+  errors`). Count with one `IF x THEN n := n + 1; END_IF;` per term. After any failed `write`, read `pxe.sh errors`.
+- **Run the logic offline before the first build** when the program carries its own plant model:
+  `examples/yard/offline/stsim.py` runs the program's own ST (no short-circuit, bounds, overflow, case clashes as on
+  the controller); the tests run against it unchanged. It proves the logic, not the tool (`reference/findings.md`,
+  "Housing yard").
 
 ### I/O modules and ports
 
@@ -355,6 +362,9 @@ demand (hysteresis, dead zones, near-duplicate rows).
 Twelve EV chargers of one type with per-phase load management (water-fill in a block that takes arrays by
 `VAR_IN_OUT`), a peak limit with a shedding ladder as a step chain, spot price from a bridge, an EV scheduler, PV
 surplus, metering with roll-over and meter replacement, four pages, 16 scripted tests: `examples/energy-ev`.
+A housing company's yard (24 car heating outlets of one type with a feeder group limit and rotation, snow melting,
+lighting on an astronomical clock, garage, booked sauna and laundry, a site budget ladder; a model clock with a
+date and summer time, x600; three pages and one outlet pop-up; 16 tests that also run offline): `examples/yard`.
 
 ### Values into a database (ClickHouse)
 

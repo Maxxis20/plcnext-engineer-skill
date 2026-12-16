@@ -1,0 +1,98 @@
+{
+ "note": "Weekly booking table, the start values of the program's booking variables (editable at runtime on the booking page or over REST; a new start value needs python3 gen.py). Sauna: 1 h slots Mon-Sat 17:00-22:00. Laundry: 3 h slots 07, 10, 13, 16, 19 every day. Value: an apartment (stair letter A-C and number 1-9) or null.",
+ "sauna": {
+  "mon": {
+   "17": null,
+   "18": "A3",
+   "19": "A3",
+   "20": null,
+   "21": null
+  },
+  "tue": {
+   "17": null,
+   "18": "B1",
+   "19": null,
+   "20": null,
+   "21": null
+  },
+  "wed": {
+   "17": null,
+   "18": null,
+   "19": null,
+   "20": "C5",
+   "21": null
+  },
+  "thu": {
+   "17": "A7",
+   "18": null,
+   "19": null,
+   "20": null,
+   "21": "C2"
+  },
+  "fri": {
+   "17": "B4",
+   "18": null,
+   "19": null,
+   "20": null,
+   "21": null
+  },
+  "sat": {
+   "17": null,
+   "18": null,
+   "19": "A1",
+   "20": "B6",
+   "21": null
+  }
+ },
+ "laundry": {
+  "mon": {
+   "7": null,
+   "10": "B2",
+   "13": null,
+   "16": null,
+   "19": null
+  },
+  "tue": {
+   "7": null,
+   "10": null,
+   "13": null,
+   "16": "C3",
+   "19": null
+  },
+  "wed": {
+   "7": "A5",
+   "10": null,
+   "13": null,
+   "16": null,
+   "19": null
+  },
+  "thu": {
+   "7": "A6",
+   "10": null,
+   "13": null,
+   "16": null,
+   "19": "B8"
+  },
+  "fri": {
+   "7": null,
+   "10": null,
+   "13": "C1",
+   "16": null,
+   "19": null
+  },
+  "sat": {
+   "7": null,
+   "10": null,
+   "13": "B5",
+   "16": null,
+   "19": null
+  },
+  "sun": {
+   "7": null,
+   "10": "A2",
+   "13": null,
+   "16": null,
+   "19": null
+  }
+ }
+}

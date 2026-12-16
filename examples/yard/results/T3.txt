@@ -1,0 +1,11 @@
+T3  build YARD_144257  bench controller  2026-12-16 14:53  wall 39 s
+
+T3: maximum on-time (TESTS 3). P01 alone, -7 degC, Monday 10:00 (no departure window until Tuesday 06:00):
+    forced on -> the contactor opens after 3 h +-1 min (P01_TOFF - P01_TON), the max on-time note is set and the forced
+    request cleared.
+
+PASS  forced on: heating: expected contactor closed, state 4, got True, state 4
+PASS  off after 3 h: expected 10800 +-60 s, got 10800
+PASS  note and forced request cleared: expected MAXN 1, MAN 0, state 7 or 1, got True, False, 7
+
+OVERALL PASS (3 of 3 checks)

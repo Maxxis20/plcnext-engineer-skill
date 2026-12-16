@@ -1,0 +1,12 @@
+T8  build YARD_144257  bench controller  2026-12-16 15:15  wall 4 s
+
+T8: ground sensor fault (TESTS 8). Ramp zone, -5 degC, snow 2 mm/h: ground sensor fault injected -> fallback
+    (step 5) and alarm; heat while it snows below +2 degC; no heat when the snow stops (fallback has no slab
+    temperature); +3 degC and snowing: no heat; fault cleared -> normal operation (alarm off).
+
+PASS  fault: fallback and alarm, heat while snowing: expected step 5, ALM 1, heat, got step 5, ALM True, 100.0 %
+PASS  fallback: no heat without snowfall: expected 0 %, got 0.0
+PASS  fallback: no heat at +3 degC: expected 0 %, got 0.0
+PASS  fault cleared: normal again: expected step 0 or 2, ALM 0, got step 2, ALM False
+
+OVERALL PASS (4 of 4 checks)

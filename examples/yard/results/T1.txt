@@ -1,0 +1,16 @@
+T1  build YARD_144257  bench controller  2026-12-16 14:48  wall 168 s
+
+T1: lead time from the outdoor temperature (the full prompt, TESTS 1). P01 alone (the other places out of service),
+    departure 07:00 on Monday 14 December 2026. At +2, -7 and -25 degC: on at 06:30, 06:00, 05:00 (+-1 min), off 07:15
+    (+-1 min), judged on the contactor's latched edge times P01_TON / P01_TOFF. At +6 degC: no heating that morning.
+    WARP 300 (1 s per call).
+
+PASS  +2 degC: on at 06:30: expected 06:30 +-60 s, got Mon 14.12. 06:30:01
+PASS  +2 degC: off at 07:15: expected 07:15 +-60 s, got Mon 14.12. 07:15:00
+PASS  -7 degC: on at 06:00: expected 06:00 +-60 s, got Mon 14.12. 06:00:01
+PASS  -7 degC: off at 07:15: expected 07:15 +-60 s, got Mon 14.12. 07:15:00
+PASS  -25 degC: on at 05:00: expected 05:00 +-60 s, got Mon 14.12. 05:00:01
+PASS  -25 degC: off at 07:15: expected 07:15 +-60 s, got Mon 14.12. 07:15:00
+PASS  +6 degC: no heating: expected no contactor close, state warm (9), got closes 0, state 9
+
+OVERALL PASS (7 of 7 checks)

@@ -1,0 +1,13 @@
+T2  build YARD_144257  bench controller  2026-12-16 14:52  wall 214 s
+
+T2: one-off departure (TESTS 2). P01 alone, -7 degC (lead 1 h), Monday 14 December 04:00, one-off "leaving at
+    05:40" written: on at 04:40, off 05:55 (+-1 min); the weekday time 07:00 is not used that day (no second close on
+    Monday), the one-off is cleared after use; on Tuesday the weekday time again: on at 06:00.
+
+PASS  one-off: on at 04:40: expected 04:40 +-60 s, got Mon 14.12. 04:40:01
+PASS  one-off: off at 05:55: expected 05:55 +-60 s, got Mon 14.12. 05:55:00
+PASS  one-off cleared after use: expected -1, got -1
+PASS  Monday's weekday time 07:00 not used: expected 1 close on Monday, got 1
+PASS  Tuesday: weekday time again, on at 06:00: expected 06:00 +-60 s, got Tue 15.12. 06:00:01
+
+OVERALL PASS (5 of 5 checks)

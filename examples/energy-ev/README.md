@@ -124,7 +124,7 @@ The pages draw 12 bays; a 13th needs a row in `hmi.py`.
 ```bash
 cd examples/energy-ev
 PLC_HOST=<controller> EEV_MQTT_HOST=<broker> python3 gen.py    # program.json + src/MAIN; prints the target
-../../scripts/pxe.sh build examples/energy-ev && pxe.sh open .../EEV.plcnx2 && pxe.sh write
+../../scripts/pxe.sh build . && pxe.sh open .../EEV.plcnx2 && pxe.sh write
 PXC_URL=https://<controller> EEV_BUILD=<project name> python3 tests.py T1     # stage A tests
 PXC_URL=https://<controller> EEV_BUILD=<project name> python3 tests_b.py T10  # stage B tests
 python3 hmi_preview.py                                          # the pages offline, img/preview/

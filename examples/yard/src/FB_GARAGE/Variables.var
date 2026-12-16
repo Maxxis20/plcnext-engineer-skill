@@ -1,0 +1,47 @@
+VAR_INPUT
+    CO : REAL;                 (* ppm *)
+    NO2 : REAL;                (* ppm *)
+    CoBad : BOOL;              (* sensor reports bad status *)
+    NoBad : BOOL;
+    TodH : REAL;               (* wall clock hour *)
+    Minute : INT;              (* wall clock minute *)
+    CoT1 : REAL := 30.0;        (* stage 1 at CO >= *)
+    CoT2 : REAL := 50.0;        (* stage 2 at CO >= *)
+    CoTA : REAL := 75.0;        (* alarm at CO >= ... *)
+    NoT1 : REAL := 0.5;
+    NoT2 : REAL := 1.0;
+    NoTA : REAL := 2.0;
+    Down : REAL := 0.8;        (* down a stage below Down x the threshold *)
+    MinStageS : REAL := 600.0; (* at least this long in a stage before going down *)
+    AlarmS : REAL := 60.0;     (* ... for this long *)
+    AirFrom : REAL := 6.0;     (* minimum air change: stage 1 ... *)
+    AirTo : REAL := 22.0;      (* ... from AirFrom to AirTo ... *)
+    AirMin : REAL := 20.0;     (* ... for the first AirMin minutes of every hour *)
+    CoMax : REAL := 300.0;     (* sensor range; outside it = fault *)
+    NoMax : REAL := 20.0;
+    TS : REAL := 0.1;
+END_VAR
+VAR_OUTPUT
+    Stage : INT;               (* 0 off, 1 50 %, 2 100 % *)
+    StageS : REAL;             (* s in the stage *)
+    Why : INT;                 (* the stage's reason: 0 clean, 1 gas, 2 minimum air change, 3 sensor fault, 4 minimum stage time *)
+    Speed : REAL;              (* fan speed, % *)
+    AlmGas : BOOL;             (* CO or NO2 above the alarm level for AlarmS *)
+    AlmFlt : BOOL;             (* a sensor fault: stage 2 *)
+    CoOk : BOOL;
+    NoOk : BOOL;
+    TUp : DINT;                (* stage changes up *)
+    TDown : DINT;              (* stage changes down *)
+    LastS : REAL;              (* s spent in the stage left at the last change *)
+    StageMax : INT;            (* highest stage since the last Clear *)
+END_VAR
+VAR_IN_OUT
+    Clear : BOOL;              (* test: clear StageMax *)
+END_VAR
+VAR
+    gas : INT;
+    tgt : INT;
+    air : BOOL;
+    tA : REAL;
+    tC : REAL;
+END_VAR

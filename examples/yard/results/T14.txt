@@ -1,0 +1,19 @@
+T14  build YARD_144257  bench controller  2026-12-16 15:36  wall 315 s
+
+T14: laundry (TESTS 14). Tuesday 15 December, slot 16-19 booked by C3 (303). A wrong tag (A1) -> no enable; the
+    right tag -> enabled; washer 1 started at 16:10 and at 18:30; at 19:00 the running washer keeps its enable and
+    finishes (19:30), the others are disabled at once; all off by 20:00. Drying room after the slot: fan run-on 30 min,
+    then fan and heater while RH > 50 % (held 60 %RH), off below 45 % (held 44 %RH). Energy of the booking against the
+    model's sub-meter integral within 2 %.
+
+PASS  slot live, booked by C3: expected slot 3, apt 303, step 1, got slot 3, apt 303, step 1
+PASS  wrong tag -> no enable: expected EN1 0, step 4, NBAD +1, got False, 4, 1
+PASS  right tag -> enabled: expected EN1 1, step 2, got True, 2
+PASS  slot ended: the running washer keeps its enable, the others off: expected EN1 1, EN2 0, step 3, got True, False, 3
+PASS  washer finishes past the end, all off by +60 min: expected TOFF - TEND <= 3600 s, got 1866
+PASS  energy of the booking within 2 %: expected +-2 %, got 1839 Wh vs 1840 Wh (-0.05 %)
+PASS  drying room: fan run-on 30 min after the slot: expected step 2 with the fan until 19:30, got step 2 seen True, fan True, then step 3 at Tue 15.12. 19:31:16
+PASS  RH 60 %: fan and heater: expected FAN 1, HEAT 1, got True, True
+PASS  RH 44 %: off: expected FAN 0, HEAT 0, step 0, got False, False, 0
+
+OVERALL PASS (9 of 9 checks)

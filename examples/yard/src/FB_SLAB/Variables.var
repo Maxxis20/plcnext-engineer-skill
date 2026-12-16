@@ -1,0 +1,27 @@
+VAR_INPUT
+    PkW : REAL;                (* heating power, kW *)
+    Area : REAL := 60.0;       (* m2 *)
+    Tout : REAL;               (* degC *)
+    FallMmH : REAL;            (* precipitation, mm/h water equivalent *)
+    Rain : BOOL;               (* precipitation type: rain (FALSE: snow) *)
+    U : REAL := 15.0;          (* W/(m2 K) to the outdoor air *)
+    C : REAL := 81000.0;       (* J/(m2 K), about 40 mm of concrete over the cables *)
+    Latent : REAL := 334000.0; (* J/kg; 1 mm water = 1 kg/m2 *)
+    DryMmH : REAL := 0.2;      (* the water film dries this fast ... *)
+    DryAbove : REAL := 2.0;    (* ... above this slab temperature *)
+    FilmMax : REAL := 0.2;     (* mm the film keeps; the rest drains *)
+    Init : BOOL;               (* test: slab to the outdoor temperature, dry *)
+    TS : REAL := 0.1;
+END_VAR
+VAR_OUTPUT
+    TSlab : REAL;                 (* slab temperature, degC *)
+    SnowMm : REAL;             (* snow layer, mm water equivalent *)
+    WaterMm : REAL;            (* water film, mm *)
+    Wet : BOOL;                (* moisture sensor: a layer > 0 *)
+END_VAR
+VAR
+    q : REAL;
+    ex : REAL;
+    melt : REAL;
+    xInit : BOOL;
+END_VAR

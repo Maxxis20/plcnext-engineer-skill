@@ -1,0 +1,17 @@
+T15  build YARD_144257  bench controller  2026-12-16 15:38  wall 140 s
+
+T15: site budget (TESTS 15). Tuesday 15 December 20:10, -10 degC and snowing 2 mm/h: all 24 places leaving at 21:00
+    (one-off; heating from 20:00), the sauna in a booked session (19-21 added to the table), the drying room heating
+    (RH held 60 % after the 16-19 laundry slot), four EV points plugged at 16 A, both snow zones melting. P_max lowered
+    to 40 kW: shed EV to 6 A, EV paused, drying, sauna, outlets, then snow to 50 % in that order (ST_TSH1..6), melting
+    never below 50 % while it melts (ST_MINSNOW); P_max back to 200 kW: restored in reverse (ST_TRS6..1), one step per
+    >= 30 s, each after >= 5 min off. WARP 5.
+
+PASS  everything demands: expected EV, drying, outlets, snow > 0 kW, sauna in session, got EV 44.2, dry 2.0, sauna step 2 (0.0 kW now), outlets 13.2, snow 24.0, site 107.1 kW
+PASS  shed EV 6 A, EV paused, drying, sauna, outlets, snow 50 % in that order: expected 6 steps, times rising, got 20:10:20, 20:10:30, 20:10:40, 20:10:50, 20:11:00, 20:11:10
+PASS  melting kept >= 50 %: expected >= 50 %, got 50.0
+PASS  loads shed: expected EV 0 A, drying off, sauna heater off, got EV 0 A, dry False, sauna 0.0 kW
+PASS  restored in reverse: expected 6 steps, step 6 first, got 20:19:09, 20:18:39, 20:18:09, 20:17:39, 20:17:09, 20:16:39
+PASS  one step per >= 30 s, each >= 5 min off: expected gaps >= 30 s, off >= 300 s, got gaps [30, 30, 30, 30, 30], off [529, 489, 449, 409, 369, 329]
+
+OVERALL PASS (6 of 6 checks)

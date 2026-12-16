@@ -1,0 +1,1942 @@
+VAR
+    (* ---- time base, model clock ---- *)
+    WARP : INT := 1 { EHMI };  (* time-warp 1..600 *)
+    NSUB : INT := 1 { EHMI };  (* calls per task cycle *)
+    DTS : REAL := 0.1 { EHMI };  (* model s per call *)
+    iSub : INT;
+    CLK_SET : BOOL := TRUE { EHMI };  (* test / operator: set the model clock to CLK_SY..CLK_SMI (wall time) *)
+    CLK_SY : INT := 2026 { EHMI };
+    CLK_SMO : INT := 12 { EHMI };
+    CLK_SD : INT := 14 { EHMI };
+    CLK_SH : INT := 4 { EHMI };
+    CLK_SMI : INT := 0 { EHMI };
+    CLK_STD : DINT { EHMI };  (* model s, standard time *)
+    CLK_WALL : DINT { EHMI };  (* model s, wall clock *)
+    CLK_TOD : DINT { EHMI };  (* second of the day *)
+    CLK_H : INT { EHMI };
+    CLK_MI : INT { EHMI };
+    CLK_DOW : INT { EHMI };  (* 0 Monday *)
+    CLK_DOY : INT { EHMI };
+    CLK_Y : INT { EHMI };
+    CLK_MO : INT { EHMI };
+    CLK_D : INT { EHMI };
+    CLK_DST : BOOL { EHMI };
+    CLK_TODH : REAL { EHMI };
+    CLK_JUMPS : DINT { EHMI };  (* clock sets *)
+    (* ---- weather model and test inputs ---- *)
+    WX_TOUT : REAL := -8.0 { EHMI };  (* outdoor temperature, degC *)
+    WX_FALL : REAL := 0.0 { EHMI };  (* precipitation, mm/h water *)
+    WX_RAIN : BOOL { EHMI };  (* precipitation type rain (else snow) *)
+    WX_CLOUD : REAL := 0.2 { EHMI };  (* cloud 0..1 *)
+    WX_LUXF : REAL := -1.0 { EHMI };  (* test: lux sensor forced, lx (-1 off) *)
+    WX_LUX : REAL { EHMI };  (* lux sensor *)
+    WX_LUXM : REAL { EHMI };  (* lux of the model *)
+    WX_SNOWING : BOOL { EHMI };  (* precipitation input: snowing *)
+    WX_ELEV : REAL { EHMI };  (* model: sun elevation, deg *)
+    (* ---- astronomical clock (control) ---- *)
+    SUN_LAT : REAL := 60.17 { EHMI };
+    SUN_LON : REAL := 24.94 { EHMI };
+    SUN_ZONE : INT := 2 { EHMI };
+    SUN_DSTEU : BOOL := TRUE { EHMI };
+    SUN_RISE : REAL { EHMI };  (* sunrise, wall h *)
+    SUN_SET : REAL { EHMI };  (* sunset, wall h *)
+    SUN_NOON : REAL { EHMI };
+    SUN_ELEV : REAL { EHMI };
+    SUN_POLAR : INT { EHMI };
+    SUN_DECL : REAL { EHMI };
+    SUN_EOT : REAL { EHMI };
+    SUN_RH : INT { EHMI };
+    SUN_RM : INT { EHMI };
+    SUN_SH : INT { EHMI };
+    SUN_SM : INT { EHMI };
+    (* ---- outlet parameters (shared) ---- *)
+    OC_T1 : REAL := 5.0 { EHMI };  (* lead curve point 1, degC *)
+    OC_H1 : REAL := 0.5 { EHMI };  (* lead at it, h *)
+    OC_T2 : REAL := 0.0 { EHMI };  (* lead curve point 2, degC *)
+    OC_H2 : REAL := 0.5 { EHMI };  (* lead at it, h *)
+    OC_T3 : REAL := -5.0 { EHMI };  (* lead curve point 3, degC *)
+    OC_H3 : REAL := 1.0 { EHMI };  (* lead at it, h *)
+    OC_T4 : REAL := -10.0 { EHMI };  (* lead curve point 4, degC *)
+    OC_H4 : REAL := 1.0 { EHMI };  (* lead at it, h *)
+    OC_T5 : REAL := -20.0 { EHMI };  (* lead curve point 5, degC *)
+    OC_H5 : REAL := 2.0 { EHMI };  (* lead at it, h *)
+    OC_NONE : REAL := 5.0 { EHMI };
+    OC_HYST : REAL := 1.0 { EHMI };
+    OC_AFTER : REAL := 15.0 { EHMI };
+    OC_CABMIN : REAL := 30.0 { EHMI };
+    OC_CABBELOW : REAL := 0.0 { EHMI };
+    OC_CABKW : REAL := 1.5 { EHMI };
+    OC_MAXH : REAL := 3.0 { EHMI };
+    OC_NLA : REAL := 0.3 { EHMI };
+    OC_NLS : REAL := 60.0 { EHMI };
+    OC_OVA : REAL := 12.0 { EHMI };
+    OC_OVS : REAL := 5.0 { EHMI };
+    OC_EST : REAL := 0.6 { EHMI };
+    OC_GRACE : REAL := 10.0 { EHMI };
+    OC_FEEDER : REAL := 18.0 { EHMI };
+    OC_STARTS : INT := 2 { EHMI };
+    OC_STARTSS : DINT := 10 { EHMI };
+    OC_SLICE : DINT := 600 { EHMI };
+    OC_HKW : REAL := 0.55 { EHMI };  (* model: engine heater, kW *)
+    (* ---- group limit ---- *)
+    GRP_LIM : REAL { EHMI };  (* limit in force, kW *)
+    GRP_PLAN : REAL { EHMI };  (* planned kW granted *)
+    GRP_KW : REAL { EHMI };  (* measured outlet power, kW *)
+    GRP_NWAIT : INT { EHMI };
+    GRP_NGR : INT { EHMI };
+    GRP_ROT : DINT { EHMI };  (* rotations *)
+    GRP_LROT : DINT { EHMI };
+    GRP_RIN : INT { EHMI };
+    GRP_ROUT : INT { EHMI };
+    GRP_STARTS : DINT { EHMI };
+    GRP_DROPS : DINT { EHMI };
+    GRP_BURST : INT { EHMI };  (* most starts within 10 s *)
+    GRP_OVERS : REAL { EHMI };  (* test: s the measured power has been over the limit in a row *)
+    GRP_MAXOVER : REAL { EHMI };  (* test: longest run over the limit, s *)
+    GRP_MAXKW : REAL { EHMI };  (* test: highest measured kW *)
+    GRP_MONCLR : BOOL { EHMI };  (* test: clear the monitor *)
+    (* P01, apartment A6, meter current, cabin socket DO25, contactor DO01 *)
+    P01_DMO : INT := 420 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P01_DTU : INT := 420 { EHMI };
+    P01_DWE : INT := 420 { EHMI };
+    P01_DTH : INT := 420 { EHMI };
+    P01_DFR : INT := 420 { EHMI };
+    P01_DSA : INT := -1 { EHMI };
+    P01_DSU : INT := -1 { EHMI };
+    P01_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P01_MAN : BOOL { EHMI };  (* forced on *)
+    P01_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P01_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P01_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P01_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P01_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P01_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P01_ST : INT { EHMI };  (* state *)
+    P01_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P01_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P01_RQ : BOOL { EHMI };
+    P01_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P01_I : REAL { EHMI };  (* current, A *)
+    P01_KW : REAL { EHMI };  (* power, kW *)
+    P01_LEAD : REAL { EHMI };  (* lead, h *)
+    P01_TODEP : REAL { EHMI };  (* min to departure *)
+    P01_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P01_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P01_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P01_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P01_TOVL : DINT { EHMI };
+    P01_TNL : DINT { EHMI };
+    P01_NON : DINT { EHMI };  (* contactor closes *)
+    P01_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P01_ELAST : REAL { EHMI };  (* kWh last month *)
+    P01_EST : BOOL { EHMI };  (* estimated *)
+    P01_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P01_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P01_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P01_SESS : REAL { EHMI };  (* s on this session *)
+    P01_WAIT : REAL { EHMI };  (* s waited this session *)
+    P01_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P01_TRUER : REAL { EHMI };
+    P01_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P02, apartment B3, meter current, contactor DO02 *)
+    P02_DMO : INT := 435 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P02_DTU : INT := 435 { EHMI };
+    P02_DWE : INT := 435 { EHMI };
+    P02_DTH : INT := 435 { EHMI };
+    P02_DFR : INT := 435 { EHMI };
+    P02_DSA : INT := -1 { EHMI };
+    P02_DSU : INT := -1 { EHMI };
+    P02_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P02_MAN : BOOL { EHMI };  (* forced on *)
+    P02_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P02_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P02_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P02_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P02_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P02_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P02_ST : INT { EHMI };  (* state *)
+    P02_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P02_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P02_RQ : BOOL { EHMI };
+    P02_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P02_I : REAL { EHMI };  (* current, A *)
+    P02_KW : REAL { EHMI };  (* power, kW *)
+    P02_LEAD : REAL { EHMI };  (* lead, h *)
+    P02_TODEP : REAL { EHMI };  (* min to departure *)
+    P02_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P02_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P02_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P02_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P02_TOVL : DINT { EHMI };
+    P02_TNL : DINT { EHMI };
+    P02_NON : DINT { EHMI };  (* contactor closes *)
+    P02_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P02_ELAST : REAL { EHMI };  (* kWh last month *)
+    P02_EST : BOOL { EHMI };  (* estimated *)
+    P02_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P02_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P02_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P02_SESS : REAL { EHMI };  (* s on this session *)
+    P02_WAIT : REAL { EHMI };  (* s waited this session *)
+    P02_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P02_TRUER : REAL { EHMI };
+    P02_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P03, apartment B8, meter current, cabin socket DO27, contactor DO03 *)
+    P03_DMO : INT := 450 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P03_DTU : INT := 450 { EHMI };
+    P03_DWE : INT := 450 { EHMI };
+    P03_DTH : INT := 450 { EHMI };
+    P03_DFR : INT := 450 { EHMI };
+    P03_DSA : INT := 540 { EHMI };
+    P03_DSU : INT := -1 { EHMI };
+    P03_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P03_MAN : BOOL { EHMI };  (* forced on *)
+    P03_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P03_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P03_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P03_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P03_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P03_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P03_ST : INT { EHMI };  (* state *)
+    P03_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P03_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P03_RQ : BOOL { EHMI };
+    P03_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P03_I : REAL { EHMI };  (* current, A *)
+    P03_KW : REAL { EHMI };  (* power, kW *)
+    P03_LEAD : REAL { EHMI };  (* lead, h *)
+    P03_TODEP : REAL { EHMI };  (* min to departure *)
+    P03_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P03_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P03_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P03_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P03_TOVL : DINT { EHMI };
+    P03_TNL : DINT { EHMI };
+    P03_NON : DINT { EHMI };  (* contactor closes *)
+    P03_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P03_ELAST : REAL { EHMI };  (* kWh last month *)
+    P03_EST : BOOL { EHMI };  (* estimated *)
+    P03_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P03_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P03_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P03_SESS : REAL { EHMI };  (* s on this session *)
+    P03_WAIT : REAL { EHMI };  (* s waited this session *)
+    P03_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P03_TRUER : REAL { EHMI };
+    P03_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P04, apartment C5, meter current, contactor DO04 *)
+    P04_DMO : INT := 465 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P04_DTU : INT := 465 { EHMI };
+    P04_DWE : INT := 465 { EHMI };
+    P04_DTH : INT := 465 { EHMI };
+    P04_DFR : INT := 465 { EHMI };
+    P04_DSA : INT := -1 { EHMI };
+    P04_DSU : INT := -1 { EHMI };
+    P04_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P04_MAN : BOOL { EHMI };  (* forced on *)
+    P04_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P04_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P04_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P04_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P04_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P04_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P04_ST : INT { EHMI };  (* state *)
+    P04_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P04_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P04_RQ : BOOL { EHMI };
+    P04_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P04_I : REAL { EHMI };  (* current, A *)
+    P04_KW : REAL { EHMI };  (* power, kW *)
+    P04_LEAD : REAL { EHMI };  (* lead, h *)
+    P04_TODEP : REAL { EHMI };  (* min to departure *)
+    P04_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P04_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P04_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P04_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P04_TOVL : DINT { EHMI };
+    P04_TNL : DINT { EHMI };
+    P04_NON : DINT { EHMI };  (* contactor closes *)
+    P04_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P04_ELAST : REAL { EHMI };  (* kWh last month *)
+    P04_EST : BOOL { EHMI };  (* estimated *)
+    P04_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P04_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P04_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P04_SESS : REAL { EHMI };  (* s on this session *)
+    P04_WAIT : REAL { EHMI };  (* s waited this session *)
+    P04_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P04_TRUER : REAL { EHMI };
+    P04_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P05, apartment A2, meter current, cabin socket DO29, contactor DO05 *)
+    P05_DMO : INT := 390 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P05_DTU : INT := 390 { EHMI };
+    P05_DWE : INT := 390 { EHMI };
+    P05_DTH : INT := 390 { EHMI };
+    P05_DFR : INT := 390 { EHMI };
+    P05_DSA : INT := -1 { EHMI };
+    P05_DSU : INT := -1 { EHMI };
+    P05_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P05_MAN : BOOL { EHMI };  (* forced on *)
+    P05_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P05_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P05_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P05_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P05_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P05_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P05_ST : INT { EHMI };  (* state *)
+    P05_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P05_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P05_RQ : BOOL { EHMI };
+    P05_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P05_I : REAL { EHMI };  (* current, A *)
+    P05_KW : REAL { EHMI };  (* power, kW *)
+    P05_LEAD : REAL { EHMI };  (* lead, h *)
+    P05_TODEP : REAL { EHMI };  (* min to departure *)
+    P05_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P05_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P05_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P05_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P05_TOVL : DINT { EHMI };
+    P05_TNL : DINT { EHMI };
+    P05_NON : DINT { EHMI };  (* contactor closes *)
+    P05_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P05_ELAST : REAL { EHMI };  (* kWh last month *)
+    P05_EST : BOOL { EHMI };  (* estimated *)
+    P05_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P05_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P05_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P05_SESS : REAL { EHMI };  (* s on this session *)
+    P05_WAIT : REAL { EHMI };  (* s waited this session *)
+    P05_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P05_TRUER : REAL { EHMI };
+    P05_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P06, apartment C1, meter current, contactor DO06 *)
+    P06_DMO : INT := 480 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P06_DTU : INT := 480 { EHMI };
+    P06_DWE : INT := 480 { EHMI };
+    P06_DTH : INT := 480 { EHMI };
+    P06_DFR : INT := 480 { EHMI };
+    P06_DSA : INT := 600 { EHMI };
+    P06_DSU : INT := -1 { EHMI };
+    P06_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P06_MAN : BOOL { EHMI };  (* forced on *)
+    P06_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P06_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P06_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P06_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P06_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P06_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P06_ST : INT { EHMI };  (* state *)
+    P06_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P06_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P06_RQ : BOOL { EHMI };
+    P06_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P06_I : REAL { EHMI };  (* current, A *)
+    P06_KW : REAL { EHMI };  (* power, kW *)
+    P06_LEAD : REAL { EHMI };  (* lead, h *)
+    P06_TODEP : REAL { EHMI };  (* min to departure *)
+    P06_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P06_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P06_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P06_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P06_TOVL : DINT { EHMI };
+    P06_TNL : DINT { EHMI };
+    P06_NON : DINT { EHMI };  (* contactor closes *)
+    P06_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P06_ELAST : REAL { EHMI };  (* kWh last month *)
+    P06_EST : BOOL { EHMI };  (* estimated *)
+    P06_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P06_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P06_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P06_SESS : REAL { EHMI };  (* s on this session *)
+    P06_WAIT : REAL { EHMI };  (* s waited this session *)
+    P06_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P06_TRUER : REAL { EHMI };
+    P06_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P07, apartment B6, meter current, cabin socket DO31, contactor DO07 *)
+    P07_DMO : INT := 420 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P07_DTU : INT := 420 { EHMI };
+    P07_DWE : INT := 420 { EHMI };
+    P07_DTH : INT := 420 { EHMI };
+    P07_DFR : INT := 420 { EHMI };
+    P07_DSA : INT := -1 { EHMI };
+    P07_DSU : INT := -1 { EHMI };
+    P07_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P07_MAN : BOOL { EHMI };  (* forced on *)
+    P07_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P07_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P07_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P07_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P07_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P07_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P07_ST : INT { EHMI };  (* state *)
+    P07_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P07_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P07_RQ : BOOL { EHMI };
+    P07_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P07_I : REAL { EHMI };  (* current, A *)
+    P07_KW : REAL { EHMI };  (* power, kW *)
+    P07_LEAD : REAL { EHMI };  (* lead, h *)
+    P07_TODEP : REAL { EHMI };  (* min to departure *)
+    P07_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P07_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P07_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P07_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P07_TOVL : DINT { EHMI };
+    P07_TNL : DINT { EHMI };
+    P07_NON : DINT { EHMI };  (* contactor closes *)
+    P07_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P07_ELAST : REAL { EHMI };  (* kWh last month *)
+    P07_EST : BOOL { EHMI };  (* estimated *)
+    P07_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P07_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P07_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P07_SESS : REAL { EHMI };  (* s on this session *)
+    P07_WAIT : REAL { EHMI };  (* s waited this session *)
+    P07_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P07_TRUER : REAL { EHMI };
+    P07_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P08, apartment A9, meter current, contactor DO08 *)
+    P08_DMO : INT := 450 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P08_DTU : INT := 450 { EHMI };
+    P08_DWE : INT := 450 { EHMI };
+    P08_DTH : INT := 450 { EHMI };
+    P08_DFR : INT := 450 { EHMI };
+    P08_DSA : INT := -1 { EHMI };
+    P08_DSU : INT := -1 { EHMI };
+    P08_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P08_MAN : BOOL { EHMI };  (* forced on *)
+    P08_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P08_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P08_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P08_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P08_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P08_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P08_ST : INT { EHMI };  (* state *)
+    P08_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P08_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P08_RQ : BOOL { EHMI };
+    P08_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P08_I : REAL { EHMI };  (* current, A *)
+    P08_KW : REAL { EHMI };  (* power, kW *)
+    P08_LEAD : REAL { EHMI };  (* lead, h *)
+    P08_TODEP : REAL { EHMI };  (* min to departure *)
+    P08_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P08_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P08_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P08_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P08_TOVL : DINT { EHMI };
+    P08_TNL : DINT { EHMI };
+    P08_NON : DINT { EHMI };  (* contactor closes *)
+    P08_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P08_ELAST : REAL { EHMI };  (* kWh last month *)
+    P08_EST : BOOL { EHMI };  (* estimated *)
+    P08_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P08_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P08_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P08_SESS : REAL { EHMI };  (* s on this session *)
+    P08_WAIT : REAL { EHMI };  (* s waited this session *)
+    P08_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P08_TRUER : REAL { EHMI };
+    P08_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P09, apartment C7, meter current, contactor DO09 *)
+    P09_DMO : INT := 405 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P09_DTU : INT := 405 { EHMI };
+    P09_DWE : INT := 405 { EHMI };
+    P09_DTH : INT := 405 { EHMI };
+    P09_DFR : INT := 405 { EHMI };
+    P09_DSA : INT := -1 { EHMI };
+    P09_DSU : INT := -1 { EHMI };
+    P09_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P09_MAN : BOOL { EHMI };  (* forced on *)
+    P09_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P09_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P09_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P09_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P09_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P09_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P09_ST : INT { EHMI };  (* state *)
+    P09_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P09_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P09_RQ : BOOL { EHMI };
+    P09_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P09_I : REAL { EHMI };  (* current, A *)
+    P09_KW : REAL { EHMI };  (* power, kW *)
+    P09_LEAD : REAL { EHMI };  (* lead, h *)
+    P09_TODEP : REAL { EHMI };  (* min to departure *)
+    P09_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P09_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P09_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P09_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P09_TOVL : DINT { EHMI };
+    P09_TNL : DINT { EHMI };
+    P09_NON : DINT { EHMI };  (* contactor closes *)
+    P09_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P09_ELAST : REAL { EHMI };  (* kWh last month *)
+    P09_EST : BOOL { EHMI };  (* estimated *)
+    P09_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P09_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P09_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P09_SESS : REAL { EHMI };  (* s on this session *)
+    P09_WAIT : REAL { EHMI };  (* s waited this session *)
+    P09_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P09_TRUER : REAL { EHMI };
+    P09_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P10, apartment B1, meter current, cabin socket DO34, contactor DO10 *)
+    P10_DMO : INT := 495 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P10_DTU : INT := 495 { EHMI };
+    P10_DWE : INT := 495 { EHMI };
+    P10_DTH : INT := 495 { EHMI };
+    P10_DFR : INT := 495 { EHMI };
+    P10_DSA : INT := -1 { EHMI };
+    P10_DSU : INT := -1 { EHMI };
+    P10_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P10_MAN : BOOL { EHMI };  (* forced on *)
+    P10_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P10_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P10_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P10_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P10_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P10_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P10_ST : INT { EHMI };  (* state *)
+    P10_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P10_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P10_RQ : BOOL { EHMI };
+    P10_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P10_I : REAL { EHMI };  (* current, A *)
+    P10_KW : REAL { EHMI };  (* power, kW *)
+    P10_LEAD : REAL { EHMI };  (* lead, h *)
+    P10_TODEP : REAL { EHMI };  (* min to departure *)
+    P10_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P10_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P10_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P10_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P10_TOVL : DINT { EHMI };
+    P10_TNL : DINT { EHMI };
+    P10_NON : DINT { EHMI };  (* contactor closes *)
+    P10_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P10_ELAST : REAL { EHMI };  (* kWh last month *)
+    P10_EST : BOOL { EHMI };  (* estimated *)
+    P10_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P10_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P10_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P10_SESS : REAL { EHMI };  (* s on this session *)
+    P10_WAIT : REAL { EHMI };  (* s waited this session *)
+    P10_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P10_TRUER : REAL { EHMI };
+    P10_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P11, apartment A4, meter current, contactor DO11 *)
+    P11_DMO : INT := 420 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P11_DTU : INT := 420 { EHMI };
+    P11_DWE : INT := 420 { EHMI };
+    P11_DTH : INT := 420 { EHMI };
+    P11_DFR : INT := 420 { EHMI };
+    P11_DSA : INT := -1 { EHMI };
+    P11_DSU : INT := -1 { EHMI };
+    P11_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P11_MAN : BOOL { EHMI };  (* forced on *)
+    P11_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P11_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P11_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P11_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P11_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P11_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P11_ST : INT { EHMI };  (* state *)
+    P11_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P11_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P11_RQ : BOOL { EHMI };
+    P11_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P11_I : REAL { EHMI };  (* current, A *)
+    P11_KW : REAL { EHMI };  (* power, kW *)
+    P11_LEAD : REAL { EHMI };  (* lead, h *)
+    P11_TODEP : REAL { EHMI };  (* min to departure *)
+    P11_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P11_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P11_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P11_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P11_TOVL : DINT { EHMI };
+    P11_TNL : DINT { EHMI };
+    P11_NON : DINT { EHMI };  (* contactor closes *)
+    P11_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P11_ELAST : REAL { EHMI };  (* kWh last month *)
+    P11_EST : BOOL { EHMI };  (* estimated *)
+    P11_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P11_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P11_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P11_SESS : REAL { EHMI };  (* s on this session *)
+    P11_WAIT : REAL { EHMI };  (* s waited this session *)
+    P11_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P11_TRUER : REAL { EHMI };
+    P11_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P12, apartment C3, meter current, contactor DO12 *)
+    P12_DMO : INT := -1 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P12_DTU : INT := 540 { EHMI };
+    P12_DWE : INT := 540 { EHMI };
+    P12_DTH : INT := 540 { EHMI };
+    P12_DFR : INT := 540 { EHMI };
+    P12_DSA : INT := -1 { EHMI };
+    P12_DSU : INT := -1 { EHMI };
+    P12_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P12_MAN : BOOL { EHMI };  (* forced on *)
+    P12_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P12_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P12_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P12_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P12_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P12_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P12_ST : INT { EHMI };  (* state *)
+    P12_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P12_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P12_RQ : BOOL { EHMI };
+    P12_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P12_I : REAL { EHMI };  (* current, A *)
+    P12_KW : REAL { EHMI };  (* power, kW *)
+    P12_LEAD : REAL { EHMI };  (* lead, h *)
+    P12_TODEP : REAL { EHMI };  (* min to departure *)
+    P12_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P12_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P12_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P12_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P12_TOVL : DINT { EHMI };
+    P12_TNL : DINT { EHMI };
+    P12_NON : DINT { EHMI };  (* contactor closes *)
+    P12_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P12_ELAST : REAL { EHMI };  (* kWh last month *)
+    P12_EST : BOOL { EHMI };  (* estimated *)
+    P12_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P12_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P12_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P12_SESS : REAL { EHMI };  (* s on this session *)
+    P12_WAIT : REAL { EHMI };  (* s waited this session *)
+    P12_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P12_TRUER : REAL { EHMI };
+    P12_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P13, apartment B9, meter energy, cabin socket DO37, contactor DO13 *)
+    P13_DMO : INT := 435 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P13_DTU : INT := 435 { EHMI };
+    P13_DWE : INT := 435 { EHMI };
+    P13_DTH : INT := 435 { EHMI };
+    P13_DFR : INT := 435 { EHMI };
+    P13_DSA : INT := -1 { EHMI };
+    P13_DSU : INT := -1 { EHMI };
+    P13_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P13_MAN : BOOL { EHMI };  (* forced on *)
+    P13_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P13_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P13_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P13_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P13_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P13_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P13_ST : INT { EHMI };  (* state *)
+    P13_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P13_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P13_RQ : BOOL { EHMI };
+    P13_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P13_I : REAL { EHMI };  (* current, A *)
+    P13_KW : REAL { EHMI };  (* power, kW *)
+    P13_LEAD : REAL { EHMI };  (* lead, h *)
+    P13_TODEP : REAL { EHMI };  (* min to departure *)
+    P13_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P13_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P13_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P13_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P13_TOVL : DINT { EHMI };
+    P13_TNL : DINT { EHMI };
+    P13_NON : DINT { EHMI };  (* contactor closes *)
+    P13_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P13_ELAST : REAL { EHMI };  (* kWh last month *)
+    P13_EST : BOOL { EHMI };  (* estimated *)
+    P13_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P13_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P13_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P13_SESS : REAL { EHMI };  (* s on this session *)
+    P13_WAIT : REAL { EHMI };  (* s waited this session *)
+    P13_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P13_TRUER : REAL { EHMI };
+    P13_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P14, apartment A1, meter energy, contactor DO14 *)
+    P14_DMO : INT := 465 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P14_DTU : INT := 465 { EHMI };
+    P14_DWE : INT := 465 { EHMI };
+    P14_DTH : INT := 465 { EHMI };
+    P14_DFR : INT := 465 { EHMI };
+    P14_DSA : INT := 510 { EHMI };
+    P14_DSU : INT := -1 { EHMI };
+    P14_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P14_MAN : BOOL { EHMI };  (* forced on *)
+    P14_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P14_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P14_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P14_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P14_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P14_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P14_ST : INT { EHMI };  (* state *)
+    P14_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P14_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P14_RQ : BOOL { EHMI };
+    P14_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P14_I : REAL { EHMI };  (* current, A *)
+    P14_KW : REAL { EHMI };  (* power, kW *)
+    P14_LEAD : REAL { EHMI };  (* lead, h *)
+    P14_TODEP : REAL { EHMI };  (* min to departure *)
+    P14_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P14_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P14_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P14_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P14_TOVL : DINT { EHMI };
+    P14_TNL : DINT { EHMI };
+    P14_NON : DINT { EHMI };  (* contactor closes *)
+    P14_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P14_ELAST : REAL { EHMI };  (* kWh last month *)
+    P14_EST : BOOL { EHMI };  (* estimated *)
+    P14_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P14_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P14_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P14_SESS : REAL { EHMI };  (* s on this session *)
+    P14_WAIT : REAL { EHMI };  (* s waited this session *)
+    P14_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P14_TRUER : REAL { EHMI };
+    P14_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P15, apartment C8, meter energy, contactor DO15 *)
+    P15_DMO : INT := 360 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P15_DTU : INT := 360 { EHMI };
+    P15_DWE : INT := 360 { EHMI };
+    P15_DTH : INT := 360 { EHMI };
+    P15_DFR : INT := 360 { EHMI };
+    P15_DSA : INT := -1 { EHMI };
+    P15_DSU : INT := -1 { EHMI };
+    P15_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P15_MAN : BOOL { EHMI };  (* forced on *)
+    P15_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P15_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P15_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P15_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P15_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P15_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P15_ST : INT { EHMI };  (* state *)
+    P15_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P15_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P15_RQ : BOOL { EHMI };
+    P15_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P15_I : REAL { EHMI };  (* current, A *)
+    P15_KW : REAL { EHMI };  (* power, kW *)
+    P15_LEAD : REAL { EHMI };  (* lead, h *)
+    P15_TODEP : REAL { EHMI };  (* min to departure *)
+    P15_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P15_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P15_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P15_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P15_TOVL : DINT { EHMI };
+    P15_TNL : DINT { EHMI };
+    P15_NON : DINT { EHMI };  (* contactor closes *)
+    P15_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P15_ELAST : REAL { EHMI };  (* kWh last month *)
+    P15_EST : BOOL { EHMI };  (* estimated *)
+    P15_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P15_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P15_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P15_SESS : REAL { EHMI };  (* s on this session *)
+    P15_WAIT : REAL { EHMI };  (* s waited this session *)
+    P15_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P15_TRUER : REAL { EHMI };
+    P15_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P16, apartment B4, meter energy, cabin socket DO40, contactor DO16 *)
+    P16_DMO : INT := 450 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P16_DTU : INT := 450 { EHMI };
+    P16_DWE : INT := 450 { EHMI };
+    P16_DTH : INT := 450 { EHMI };
+    P16_DFR : INT := 450 { EHMI };
+    P16_DSA : INT := -1 { EHMI };
+    P16_DSU : INT := -1 { EHMI };
+    P16_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P16_MAN : BOOL { EHMI };  (* forced on *)
+    P16_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P16_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P16_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P16_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P16_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P16_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P16_ST : INT { EHMI };  (* state *)
+    P16_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P16_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P16_RQ : BOOL { EHMI };
+    P16_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P16_I : REAL { EHMI };  (* current, A *)
+    P16_KW : REAL { EHMI };  (* power, kW *)
+    P16_LEAD : REAL { EHMI };  (* lead, h *)
+    P16_TODEP : REAL { EHMI };  (* min to departure *)
+    P16_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P16_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P16_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P16_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P16_TOVL : DINT { EHMI };
+    P16_TNL : DINT { EHMI };
+    P16_NON : DINT { EHMI };  (* contactor closes *)
+    P16_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P16_ELAST : REAL { EHMI };  (* kWh last month *)
+    P16_EST : BOOL { EHMI };  (* estimated *)
+    P16_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P16_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P16_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P16_SESS : REAL { EHMI };  (* s on this session *)
+    P16_WAIT : REAL { EHMI };  (* s waited this session *)
+    P16_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P16_TRUER : REAL { EHMI };
+    P16_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P17, apartment A7, meter energy, contactor DO17 *)
+    P17_DMO : INT := 480 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P17_DTU : INT := 480 { EHMI };
+    P17_DWE : INT := 480 { EHMI };
+    P17_DTH : INT := 480 { EHMI };
+    P17_DFR : INT := 480 { EHMI };
+    P17_DSA : INT := -1 { EHMI };
+    P17_DSU : INT := -1 { EHMI };
+    P17_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P17_MAN : BOOL { EHMI };  (* forced on *)
+    P17_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P17_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P17_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P17_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P17_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P17_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P17_ST : INT { EHMI };  (* state *)
+    P17_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P17_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P17_RQ : BOOL { EHMI };
+    P17_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P17_I : REAL { EHMI };  (* current, A *)
+    P17_KW : REAL { EHMI };  (* power, kW *)
+    P17_LEAD : REAL { EHMI };  (* lead, h *)
+    P17_TODEP : REAL { EHMI };  (* min to departure *)
+    P17_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P17_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P17_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P17_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P17_TOVL : DINT { EHMI };
+    P17_TNL : DINT { EHMI };
+    P17_NON : DINT { EHMI };  (* contactor closes *)
+    P17_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P17_ELAST : REAL { EHMI };  (* kWh last month *)
+    P17_EST : BOOL { EHMI };  (* estimated *)
+    P17_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P17_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P17_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P17_SESS : REAL { EHMI };  (* s on this session *)
+    P17_WAIT : REAL { EHMI };  (* s waited this session *)
+    P17_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P17_TRUER : REAL { EHMI };
+    P17_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P18, apartment C2, meter energy, contactor DO18 *)
+    P18_DMO : INT := 420 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P18_DTU : INT := 420 { EHMI };
+    P18_DWE : INT := 420 { EHMI };
+    P18_DTH : INT := 420 { EHMI };
+    P18_DFR : INT := 420 { EHMI };
+    P18_DSA : INT := -1 { EHMI };
+    P18_DSU : INT := -1 { EHMI };
+    P18_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P18_MAN : BOOL { EHMI };  (* forced on *)
+    P18_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P18_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P18_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P18_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P18_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P18_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P18_ST : INT { EHMI };  (* state *)
+    P18_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P18_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P18_RQ : BOOL { EHMI };
+    P18_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P18_I : REAL { EHMI };  (* current, A *)
+    P18_KW : REAL { EHMI };  (* power, kW *)
+    P18_LEAD : REAL { EHMI };  (* lead, h *)
+    P18_TODEP : REAL { EHMI };  (* min to departure *)
+    P18_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P18_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P18_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P18_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P18_TOVL : DINT { EHMI };
+    P18_TNL : DINT { EHMI };
+    P18_NON : DINT { EHMI };  (* contactor closes *)
+    P18_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P18_ELAST : REAL { EHMI };  (* kWh last month *)
+    P18_EST : BOOL { EHMI };  (* estimated *)
+    P18_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P18_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P18_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P18_SESS : REAL { EHMI };  (* s on this session *)
+    P18_WAIT : REAL { EHMI };  (* s waited this session *)
+    P18_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P18_TRUER : REAL { EHMI };
+    P18_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P19, apartment B5, meter none, cabin socket DO43, contactor DO19 *)
+    P19_DMO : INT := 435 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P19_DTU : INT := 435 { EHMI };
+    P19_DWE : INT := 435 { EHMI };
+    P19_DTH : INT := 435 { EHMI };
+    P19_DFR : INT := 435 { EHMI };
+    P19_DSA : INT := -1 { EHMI };
+    P19_DSU : INT := -1 { EHMI };
+    P19_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P19_MAN : BOOL { EHMI };  (* forced on *)
+    P19_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P19_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P19_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P19_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P19_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P19_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P19_ST : INT { EHMI };  (* state *)
+    P19_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P19_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P19_RQ : BOOL { EHMI };
+    P19_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P19_I : REAL { EHMI };  (* current, A *)
+    P19_KW : REAL { EHMI };  (* power, kW *)
+    P19_LEAD : REAL { EHMI };  (* lead, h *)
+    P19_TODEP : REAL { EHMI };  (* min to departure *)
+    P19_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P19_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P19_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P19_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P19_TOVL : DINT { EHMI };
+    P19_TNL : DINT { EHMI };
+    P19_NON : DINT { EHMI };  (* contactor closes *)
+    P19_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P19_ELAST : REAL { EHMI };  (* kWh last month *)
+    P19_EST : BOOL { EHMI };  (* estimated *)
+    P19_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P19_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P19_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P19_SESS : REAL { EHMI };  (* s on this session *)
+    P19_WAIT : REAL { EHMI };  (* s waited this session *)
+    P19_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P19_TRUER : REAL { EHMI };
+    P19_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P20, apartment A3, meter none, contactor DO20 *)
+    P20_DMO : INT := 510 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P20_DTU : INT := 510 { EHMI };
+    P20_DWE : INT := 510 { EHMI };
+    P20_DTH : INT := 510 { EHMI };
+    P20_DFR : INT := 510 { EHMI };
+    P20_DSA : INT := 570 { EHMI };
+    P20_DSU : INT := -1 { EHMI };
+    P20_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P20_MAN : BOOL { EHMI };  (* forced on *)
+    P20_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P20_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P20_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P20_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P20_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P20_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P20_ST : INT { EHMI };  (* state *)
+    P20_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P20_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P20_RQ : BOOL { EHMI };
+    P20_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P20_I : REAL { EHMI };  (* current, A *)
+    P20_KW : REAL { EHMI };  (* power, kW *)
+    P20_LEAD : REAL { EHMI };  (* lead, h *)
+    P20_TODEP : REAL { EHMI };  (* min to departure *)
+    P20_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P20_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P20_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P20_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P20_TOVL : DINT { EHMI };
+    P20_TNL : DINT { EHMI };
+    P20_NON : DINT { EHMI };  (* contactor closes *)
+    P20_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P20_ELAST : REAL { EHMI };  (* kWh last month *)
+    P20_EST : BOOL { EHMI };  (* estimated *)
+    P20_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P20_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P20_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P20_SESS : REAL { EHMI };  (* s on this session *)
+    P20_WAIT : REAL { EHMI };  (* s waited this session *)
+    P20_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P20_TRUER : REAL { EHMI };
+    P20_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P21, apartment C9, meter none, contactor DO21 *)
+    P21_DMO : INT := 465 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P21_DTU : INT := 465 { EHMI };
+    P21_DWE : INT := 465 { EHMI };
+    P21_DTH : INT := 465 { EHMI };
+    P21_DFR : INT := 465 { EHMI };
+    P21_DSA : INT := -1 { EHMI };
+    P21_DSU : INT := -1 { EHMI };
+    P21_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P21_MAN : BOOL { EHMI };  (* forced on *)
+    P21_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P21_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P21_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P21_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P21_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P21_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P21_ST : INT { EHMI };  (* state *)
+    P21_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P21_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P21_RQ : BOOL { EHMI };
+    P21_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P21_I : REAL { EHMI };  (* current, A *)
+    P21_KW : REAL { EHMI };  (* power, kW *)
+    P21_LEAD : REAL { EHMI };  (* lead, h *)
+    P21_TODEP : REAL { EHMI };  (* min to departure *)
+    P21_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P21_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P21_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P21_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P21_TOVL : DINT { EHMI };
+    P21_TNL : DINT { EHMI };
+    P21_NON : DINT { EHMI };  (* contactor closes *)
+    P21_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P21_ELAST : REAL { EHMI };  (* kWh last month *)
+    P21_EST : BOOL { EHMI };  (* estimated *)
+    P21_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P21_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P21_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P21_SESS : REAL { EHMI };  (* s on this session *)
+    P21_WAIT : REAL { EHMI };  (* s waited this session *)
+    P21_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P21_TRUER : REAL { EHMI };
+    P21_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P22, apartment B2, meter none, contactor DO22 *)
+    P22_DMO : INT := 375 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P22_DTU : INT := 375 { EHMI };
+    P22_DWE : INT := 375 { EHMI };
+    P22_DTH : INT := 375 { EHMI };
+    P22_DFR : INT := 375 { EHMI };
+    P22_DSA : INT := -1 { EHMI };
+    P22_DSU : INT := -1 { EHMI };
+    P22_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P22_MAN : BOOL { EHMI };  (* forced on *)
+    P22_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P22_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P22_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P22_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P22_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P22_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P22_ST : INT { EHMI };  (* state *)
+    P22_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P22_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P22_RQ : BOOL { EHMI };
+    P22_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P22_I : REAL { EHMI };  (* current, A *)
+    P22_KW : REAL { EHMI };  (* power, kW *)
+    P22_LEAD : REAL { EHMI };  (* lead, h *)
+    P22_TODEP : REAL { EHMI };  (* min to departure *)
+    P22_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P22_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P22_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P22_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P22_TOVL : DINT { EHMI };
+    P22_TNL : DINT { EHMI };
+    P22_NON : DINT { EHMI };  (* contactor closes *)
+    P22_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P22_ELAST : REAL { EHMI };  (* kWh last month *)
+    P22_EST : BOOL { EHMI };  (* estimated *)
+    P22_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P22_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P22_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P22_SESS : REAL { EHMI };  (* s on this session *)
+    P22_WAIT : REAL { EHMI };  (* s waited this session *)
+    P22_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P22_TRUER : REAL { EHMI };
+    P22_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P23, apartment A8, meter none, cabin socket DO47, contactor DO23 *)
+    P23_DMO : INT := 450 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P23_DTU : INT := 450 { EHMI };
+    P23_DWE : INT := 450 { EHMI };
+    P23_DTH : INT := 450 { EHMI };
+    P23_DFR : INT := 450 { EHMI };
+    P23_DSA : INT := -1 { EHMI };
+    P23_DSU : INT := -1 { EHMI };
+    P23_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P23_MAN : BOOL { EHMI };  (* forced on *)
+    P23_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P23_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P23_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P23_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P23_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P23_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P23_ST : INT { EHMI };  (* state *)
+    P23_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P23_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P23_RQ : BOOL { EHMI };
+    P23_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P23_I : REAL { EHMI };  (* current, A *)
+    P23_KW : REAL { EHMI };  (* power, kW *)
+    P23_LEAD : REAL { EHMI };  (* lead, h *)
+    P23_TODEP : REAL { EHMI };  (* min to departure *)
+    P23_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P23_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P23_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P23_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P23_TOVL : DINT { EHMI };
+    P23_TNL : DINT { EHMI };
+    P23_NON : DINT { EHMI };  (* contactor closes *)
+    P23_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P23_ELAST : REAL { EHMI };  (* kWh last month *)
+    P23_EST : BOOL { EHMI };  (* estimated *)
+    P23_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P23_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P23_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P23_SESS : REAL { EHMI };  (* s on this session *)
+    P23_WAIT : REAL { EHMI };  (* s waited this session *)
+    P23_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P23_TRUER : REAL { EHMI };
+    P23_OOD : DINT { EHMI };  (* one-off for day *)
+    (* P24, apartment C4, meter none, contactor DO24 *)
+    P24_DMO : INT := 420 { EHMI };  (* departure mon, minute of the day, -1 none *)
+    P24_DTU : INT := 420 { EHMI };
+    P24_DWE : INT := 420 { EHMI };
+    P24_DTH : INT := 420 { EHMI };
+    P24_DFR : INT := 420 { EHMI };
+    P24_DSA : INT := -1 { EHMI };
+    P24_DSU : INT := -1 { EHMI };
+    P24_ONEOFF : INT := -1 { EHMI };  (* leaving at (one-off), minute of the day, -1 none *)
+    P24_MAN : BOOL { EHMI };  (* forced on *)
+    P24_RST : BOOL { EHMI };  (* reset of the overload trip *)
+    P24_EN : BOOL := TRUE { EHMI };  (* in service *)
+    P24_CABEN : BOOL := TRUE { EHMI };  (* cabin allowance on *)
+    P24_PLUG : BOOL := TRUE { EHMI };  (* model: car plugged *)
+    P24_NLI : BOOL { EHMI };  (* model: no load injected *)
+    P24_OVI : BOOL { EHMI };  (* model: overload injected *)
+    P24_ST : INT { EHMI };  (* state *)
+    P24_HEAT : BOOL { EHMI };  (* heating contactor *)
+    P24_CAB : BOOL { EHMI };  (* cabin contactor *)
+    P24_RQ : BOOL { EHMI };
+    P24_GR : BOOL { EHMI };  (* grant of the group limit *)
+    P24_I : REAL { EHMI };  (* current, A *)
+    P24_KW : REAL { EHMI };  (* power, kW *)
+    P24_LEAD : REAL { EHMI };  (* lead, h *)
+    P24_TODEP : REAL { EHMI };  (* min to departure *)
+    P24_DEPS : DINT { EHMI };  (* wall s of the departure *)
+    P24_ONS : DINT { EHMI };  (* wall s heating starts *)
+    P24_TON : DINT { EHMI };  (* wall s contactor closed *)
+    P24_TOFF : DINT { EHMI };  (* wall s contactor opened *)
+    P24_TOVL : DINT { EHMI };
+    P24_TNL : DINT { EHMI };
+    P24_NON : DINT { EHMI };  (* contactor closes *)
+    P24_ETHIS : REAL { EHMI };  (* kWh this month *)
+    P24_ELAST : REAL { EHMI };  (* kWh last month *)
+    P24_EST : BOOL { EHMI };  (* estimated *)
+    P24_NOLOAD : BOOL { EHMI };  (* note: no load *)
+    P24_MAXN : BOOL { EHMI };  (* note: max on-time *)
+    P24_OVL : BOOL { EHMI };  (* alarm: overload *)
+    P24_SESS : REAL { EHMI };  (* s on this session *)
+    P24_WAIT : REAL { EHMI };  (* s waited this session *)
+    P24_TRUEWH : DINT { EHMI };  (* model: true energy, Wh *)
+    P24_TRUER : REAL { EHMI };
+    P24_OOD : DINT { EHMI };  (* one-off for day *)
+    (* ---- snow zones ---- *)
+    SN_ON_C : REAL := 3.0 { EHMI };
+    SN_OFF_C : REAL := 4.0 { EHMI };
+    SN_AFTER_MIN : REAL := 60.0 { EHMI };
+    SN_CUT_LO_C : REAL := -15.0 { EHMI };
+    SN_CUT_HI_C : REAL := -14.0 { EHMI };
+    SN_HOLD_C : REAL := -2.0 { EHMI };
+    SN_HOLD_MAX_C : REAL := 3.0 { EHMI };
+    SN_FB_C : REAL := 2.0 { EHMI };
+    (* SN_RAMP Garage ramp, 60 m2, 18 kW, output kind 0 *)
+    SN_RAMP_KIND : INT := 0 { EHMI };  (* 0 steps, 1 thyristor, 2 valve *)
+    SN_RAMP_HOLDEN : BOOL := FALSE { EHMI };  (* idle hold *)
+    SN_RAMP_FTS : BOOL { EHMI };  (* model: ground sensor fault *)
+    SN_RAMP_FWET : BOOL { EHMI };  (* model: moisture sensor fault *)
+    SN_RAMP_INIT : BOOL { EHMI };  (* model: slab to outdoor, dry *)
+    SN_RAMP_STEP : INT { EHMI };
+    SN_RAMP_STEPS : REAL { EHMI };
+    SN_RAMP_HEAT : BOOL { EHMI };
+    SN_RAMP_PCT : REAL { EHMI };
+    SN_RAMP_STON : INT { EHMI };
+    SN_RAMP_KW : REAL { EHMI };
+    SN_RAMP_MELT : BOOL { EHMI };
+    SN_RAMP_ALM : BOOL { EHMI };
+    SN_RAMP_AFTER : REAL { EHMI };
+    SN_RAMP_KWH : REAL { EHMI };
+    SN_RAMP_ONH : REAL { EHMI };
+    SN_RAMP_NSTART : DINT { EHMI };
+    SN_RAMP_TS : REAL { EHMI };
+    SN_RAMP_SNOWMM : REAL { EHMI };
+    SN_RAMP_WATMM : REAL { EHMI };
+    SN_RAMP_WET : BOOL { EHMI };
+    (* SN_ENTR Main entrance, 20 m2, 6 kW, output kind 1 *)
+    SN_ENTR_KIND : INT := 1 { EHMI };  (* 0 steps, 1 thyristor, 2 valve *)
+    SN_ENTR_HOLDEN : BOOL := FALSE { EHMI };  (* idle hold *)
+    SN_ENTR_FTS : BOOL { EHMI };  (* model: ground sensor fault *)
+    SN_ENTR_FWET : BOOL { EHMI };  (* model: moisture sensor fault *)
+    SN_ENTR_INIT : BOOL { EHMI };  (* model: slab to outdoor, dry *)
+    SN_ENTR_STEP : INT { EHMI };
+    SN_ENTR_STEPS : REAL { EHMI };
+    SN_ENTR_HEAT : BOOL { EHMI };
+    SN_ENTR_PCT : REAL { EHMI };
+    SN_ENTR_STON : INT { EHMI };
+    SN_ENTR_KW : REAL { EHMI };
+    SN_ENTR_MELT : BOOL { EHMI };
+    SN_ENTR_ALM : BOOL { EHMI };
+    SN_ENTR_AFTER : REAL { EHMI };
+    SN_ENTR_KWH : REAL { EHMI };
+    SN_ENTR_ONH : REAL { EHMI };
+    SN_ENTR_NSTART : DINT { EHMI };
+    SN_ENTR_TS : REAL { EHMI };
+    SN_ENTR_SNOWMM : REAL { EHMI };
+    SN_ENTR_WATMM : REAL { EHMI };
+    SN_ENTR_WET : BOOL { EHMI };
+    (* ---- lighting ---- *)
+    LS_ON_MIN : REAL := 15.0 { EHMI };
+    LS_OFF_MIN : REAL := 15.0 { EHMI };
+    LS_DARK_LX : REAL := 20.0 { EHMI };
+    LS_DARK_S : REAL := 120.0 { EHMI };
+    LS_LIGHT_LX : REAL := 40.0 { EHMI };
+    LS_LIGHT_S : REAL := 300.0 { EHMI };
+    LS_FLT_LX : REAL := 5.0 { EHMI };
+    LS_FLT_S : REAL := 7200.0 { EHMI };
+    LS_FLT_ELEV : REAL := 10.0 { EHMI };
+    LS_NIGHT_FROM_H : REAL := 23.0 { EHMI };
+    LS_NIGHT_TO_H : REAL := 5.0 { EHMI };
+    LS_YARD_NIGHT_PCT : REAL := 30.0 { EHMI };
+    LS_STAIR_HOLD_S : REAL := 180.0 { EHMI };
+    LS_STAIR_NIGHT_PCT : REAL := 10.0 { EHMI };
+    LS_LAMP_FLT_RATIO : REAL := 0.7 { EHMI };
+    LS_LAMP_FLT_S : REAL := 60.0 { EHMI };
+    LS_LEARN_H : REAL := 10.0 { EHMI };
+    LUX_DARK : BOOL { EHMI };
+    LUX_FLT : BOOL { EHMI };  (* alarm: lux sensor fault *)
+    LUX_OK : BOOL { EHMI };
+    LUX_TFLT : REAL { EHMI };
+    LUX_RST : BOOL { EHMI };
+    (* LT_YARDA Yard A, yard, 600 W *)
+    LT_YARDA_PIR : BOOL { EHMI };  (* presence / push button *)
+    LT_YARDA_RST : BOOL { EHMI };
+    LT_YARDA_FAIL : REAL := 0.0 { EHMI };  (* model: share of lamps failed 0..1 *)
+    LT_YARDA_LVL : REAL { EHMI };
+    LT_YARDA_LIT : BOOL { EHMI };
+    LT_YARDA_MODE : INT { EHMI };
+    LT_YARDA_HOLD : REAL { EHMI };
+    LT_YARDA_BURN : REAL { EHMI };
+    LT_YARDA_LRN : BOOL { EHMI };
+    LT_YARDA_INOM : REAL { EHMI };
+    LT_YARDA_ALM : BOOL { EHMI };
+    LT_YARDA_I : REAL { EHMI };
+    LT_YARDA_CDARK : BOOL { EHMI };
+    LT_YARDA_DARK : BOOL { EHMI };
+    LT_YARDA_TON : DINT { EHMI };
+    LT_YARDA_TOFF : DINT { EHMI };
+    (* LT_YARDB Yard B, yard, 600 W *)
+    LT_YARDB_PIR : BOOL { EHMI };  (* presence / push button *)
+    LT_YARDB_RST : BOOL { EHMI };
+    LT_YARDB_FAIL : REAL := 0.0 { EHMI };  (* model: share of lamps failed 0..1 *)
+    LT_YARDB_LVL : REAL { EHMI };
+    LT_YARDB_LIT : BOOL { EHMI };
+    LT_YARDB_MODE : INT { EHMI };
+    LT_YARDB_HOLD : REAL { EHMI };
+    LT_YARDB_BURN : REAL { EHMI };
+    LT_YARDB_LRN : BOOL { EHMI };
+    LT_YARDB_INOM : REAL { EHMI };
+    LT_YARDB_ALM : BOOL { EHMI };
+    LT_YARDB_I : REAL { EHMI };
+    LT_YARDB_CDARK : BOOL { EHMI };
+    LT_YARDB_DARK : BOOL { EHMI };
+    LT_YARDB_TON : DINT { EHMI };
+    LT_YARDB_TOFF : DINT { EHMI };
+    (* LT_PATH Path, yard, 300 W *)
+    LT_PATH_PIR : BOOL { EHMI };  (* presence / push button *)
+    LT_PATH_RST : BOOL { EHMI };
+    LT_PATH_FAIL : REAL := 0.0 { EHMI };  (* model: share of lamps failed 0..1 *)
+    LT_PATH_LVL : REAL { EHMI };
+    LT_PATH_LIT : BOOL { EHMI };
+    LT_PATH_MODE : INT { EHMI };
+    LT_PATH_HOLD : REAL { EHMI };
+    LT_PATH_BURN : REAL { EHMI };
+    LT_PATH_LRN : BOOL { EHMI };
+    LT_PATH_INOM : REAL { EHMI };
+    LT_PATH_ALM : BOOL { EHMI };
+    LT_PATH_I : REAL { EHMI };
+    LT_PATH_CDARK : BOOL { EHMI };
+    LT_PATH_DARK : BOOL { EHMI };
+    LT_PATH_TON : DINT { EHMI };
+    LT_PATH_TOFF : DINT { EHMI };
+    (* LT_FACADE Facade, plain, 800 W *)
+    LT_FACADE_PIR : BOOL { EHMI };  (* presence / push button *)
+    LT_FACADE_RST : BOOL { EHMI };
+    LT_FACADE_FAIL : REAL := 0.0 { EHMI };  (* model: share of lamps failed 0..1 *)
+    LT_FACADE_LVL : REAL { EHMI };
+    LT_FACADE_LIT : BOOL { EHMI };
+    LT_FACADE_MODE : INT { EHMI };
+    LT_FACADE_HOLD : REAL { EHMI };
+    LT_FACADE_BURN : REAL { EHMI };
+    LT_FACADE_LRN : BOOL { EHMI };
+    LT_FACADE_INOM : REAL { EHMI };
+    LT_FACADE_ALM : BOOL { EHMI };
+    LT_FACADE_I : REAL { EHMI };
+    LT_FACADE_CDARK : BOOL { EHMI };
+    LT_FACADE_DARK : BOOL { EHMI };
+    LT_FACADE_TON : DINT { EHMI };
+    LT_FACADE_TOFF : DINT { EHMI };
+    (* LT_GARENT Garage entrance, plain, 200 W *)
+    LT_GARENT_PIR : BOOL { EHMI };  (* presence / push button *)
+    LT_GARENT_RST : BOOL { EHMI };
+    LT_GARENT_FAIL : REAL := 0.0 { EHMI };  (* model: share of lamps failed 0..1 *)
+    LT_GARENT_LVL : REAL { EHMI };
+    LT_GARENT_LIT : BOOL { EHMI };
+    LT_GARENT_MODE : INT { EHMI };
+    LT_GARENT_HOLD : REAL { EHMI };
+    LT_GARENT_BURN : REAL { EHMI };
+    LT_GARENT_LRN : BOOL { EHMI };
+    LT_GARENT_INOM : REAL { EHMI };
+    LT_GARENT_ALM : BOOL { EHMI };
+    LT_GARENT_I : REAL { EHMI };
+    LT_GARENT_CDARK : BOOL { EHMI };
+    LT_GARENT_DARK : BOOL { EHMI };
+    LT_GARENT_TON : DINT { EHMI };
+    LT_GARENT_TOFF : DINT { EHMI };
+    (* LT_STAIRA Stair A, stair, 150 W *)
+    LT_STAIRA_PIR : BOOL { EHMI };  (* presence / push button *)
+    LT_STAIRA_RST : BOOL { EHMI };
+    LT_STAIRA_FAIL : REAL := 0.0 { EHMI };  (* model: share of lamps failed 0..1 *)
+    LT_STAIRA_LVL : REAL { EHMI };
+    LT_STAIRA_LIT : BOOL { EHMI };
+    LT_STAIRA_MODE : INT { EHMI };
+    LT_STAIRA_HOLD : REAL { EHMI };
+    LT_STAIRA_BURN : REAL { EHMI };
+    LT_STAIRA_LRN : BOOL { EHMI };
+    LT_STAIRA_INOM : REAL { EHMI };
+    LT_STAIRA_ALM : BOOL { EHMI };
+    LT_STAIRA_I : REAL { EHMI };
+    LT_STAIRA_CDARK : BOOL { EHMI };
+    LT_STAIRA_DARK : BOOL { EHMI };
+    LT_STAIRA_TON : DINT { EHMI };
+    LT_STAIRA_TOFF : DINT { EHMI };
+    (* LT_STAIRB Stair B, stair, 150 W *)
+    LT_STAIRB_PIR : BOOL { EHMI };  (* presence / push button *)
+    LT_STAIRB_RST : BOOL { EHMI };
+    LT_STAIRB_FAIL : REAL := 0.0 { EHMI };  (* model: share of lamps failed 0..1 *)
+    LT_STAIRB_LVL : REAL { EHMI };
+    LT_STAIRB_LIT : BOOL { EHMI };
+    LT_STAIRB_MODE : INT { EHMI };
+    LT_STAIRB_HOLD : REAL { EHMI };
+    LT_STAIRB_BURN : REAL { EHMI };
+    LT_STAIRB_LRN : BOOL { EHMI };
+    LT_STAIRB_INOM : REAL { EHMI };
+    LT_STAIRB_ALM : BOOL { EHMI };
+    LT_STAIRB_I : REAL { EHMI };
+    LT_STAIRB_CDARK : BOOL { EHMI };
+    LT_STAIRB_DARK : BOOL { EHMI };
+    LT_STAIRB_TON : DINT { EHMI };
+    LT_STAIRB_TOFF : DINT { EHMI };
+    (* LT_STAIRC Stair C, stair, 150 W *)
+    LT_STAIRC_PIR : BOOL { EHMI };  (* presence / push button *)
+    LT_STAIRC_RST : BOOL { EHMI };
+    LT_STAIRC_FAIL : REAL := 0.0 { EHMI };  (* model: share of lamps failed 0..1 *)
+    LT_STAIRC_LVL : REAL { EHMI };
+    LT_STAIRC_LIT : BOOL { EHMI };
+    LT_STAIRC_MODE : INT { EHMI };
+    LT_STAIRC_HOLD : REAL { EHMI };
+    LT_STAIRC_BURN : REAL { EHMI };
+    LT_STAIRC_LRN : BOOL { EHMI };
+    LT_STAIRC_INOM : REAL { EHMI };
+    LT_STAIRC_ALM : BOOL { EHMI };
+    LT_STAIRC_I : REAL { EHMI };
+    LT_STAIRC_CDARK : BOOL { EHMI };
+    LT_STAIRC_DARK : BOOL { EHMI };
+    LT_STAIRC_TON : DINT { EHMI };
+    LT_STAIRC_TOFF : DINT { EHMI };
+    (* ---- garage ---- *)
+    GS_CO1 : REAL := 30.0 { EHMI };
+    GS_CO2 : REAL := 50.0 { EHMI };
+    GS_COA : REAL := 75.0 { EHMI };
+    GS_NO1 : REAL := 0.5 { EHMI };
+    GS_NO2 : REAL := 1.0 { EHMI };
+    GS_NOA : REAL := 2.0 { EHMI };
+    GS_DOWN : REAL := 0.8 { EHMI };
+    GS_MIN_STAGE_S : REAL := 600.0 { EHMI };
+    GS_ALARM_S : REAL := 60.0 { EHMI };
+    GS_AIR_FROM_H : REAL := 6.0 { EHMI };
+    GS_AIR_TO_H : REAL := 22.0 { EHMI };
+    GS_AIR_MIN : REAL := 20.0 { EHMI };
+    GS_CO_MAX : REAL := 300.0 { EHMI };
+    GS_NO_MAX : REAL := 20.0 { EHMI };
+    GS_Q100_M3S : REAL := 4.0 { EHMI };
+    GAR_PH : BOOL { EHMI };  (* page: fan blade phase, toggles every 0.5 s *)
+    GAR_LAMP : BOOL { EHMI };  (* entrance alarm lamp *)
+    GAR_LMODE : INT { EHMI };  (* 0 off, 1 steady (fault), 2 flashing (gas) *)
+    (* Z1 Garage zone 1 *)
+    Z1_MOVES : REAL := 0.0 { EHMI };  (* model: car movements per hour *)
+    Z1_COH : REAL := -1.0 { EHMI };  (* model: hold CO, ppm (-1 off) *)
+    Z1_NOH : REAL := -1.0 { EHMI };  (* model: hold NO2, ppm *)
+    Z1_COBAD : BOOL { EHMI };
+    Z1_NOBAD : BOOL { EHMI };
+    Z1_CORNG : BOOL { EHMI };
+    Z1_NORNG : BOOL { EHMI };
+    Z1_CLR : BOOL { EHMI };
+    Z1_CO : REAL { EHMI };
+    Z1_NO : REAL { EHMI };
+    Z1_STG : INT { EHMI };
+    Z1_STGS : REAL { EHMI };
+    Z1_WHY : INT { EHMI };
+    Z1_SPD : REAL { EHMI };
+    Z1_ALMG : BOOL { EHMI };
+    Z1_ALMF : BOOL { EHMI };
+    Z1_COOK : BOOL { EHMI };
+    Z1_NOOK : BOOL { EHMI };
+    Z1_UP : DINT { EHMI };
+    Z1_DOWN : DINT { EHMI };
+    Z1_SMAX : INT { EHMI };
+    Z1_KW : REAL { EHMI };
+    Z1_LASTS : REAL { EHMI };
+    (* Z2 Garage zone 2 *)
+    Z2_MOVES : REAL := 0.0 { EHMI };  (* model: car movements per hour *)
+    Z2_COH : REAL := -1.0 { EHMI };  (* model: hold CO, ppm (-1 off) *)
+    Z2_NOH : REAL := -1.0 { EHMI };  (* model: hold NO2, ppm *)
+    Z2_COBAD : BOOL { EHMI };
+    Z2_NOBAD : BOOL { EHMI };
+    Z2_CORNG : BOOL { EHMI };
+    Z2_NORNG : BOOL { EHMI };
+    Z2_CLR : BOOL { EHMI };
+    Z2_CO : REAL { EHMI };
+    Z2_NO : REAL { EHMI };
+    Z2_STG : INT { EHMI };
+    Z2_STGS : REAL { EHMI };
+    Z2_WHY : INT { EHMI };
+    Z2_SPD : REAL { EHMI };
+    Z2_ALMG : BOOL { EHMI };
+    Z2_ALMF : BOOL { EHMI };
+    Z2_COOK : BOOL { EHMI };
+    Z2_NOOK : BOOL { EHMI };
+    Z2_UP : DINT { EHMI };
+    Z2_DOWN : DINT { EHMI };
+    Z2_SMAX : INT { EHMI };
+    Z2_KW : REAL { EHMI };
+    Z2_LASTS : REAL { EHMI };
+    (* ---- sauna ---- *)
+    SA_KWI : REAL := 9.0 { EHMI };  (* heater, kW *)
+    SA_SET : REAL := 80.0 { EHMI };
+    SA_HYST : REAL := 1.0 { EHMI };
+    SA_HEATUP : REAL := 50.0 { EHMI };  (* heat-up time, min *)
+    SA_MAXH : REAL := 6.0 { EHMI };
+    SA_TRIP : REAL := 100.0 { EHMI };
+    SA_RST : BOOL { EHMI };  (* reset of the trip *)
+    SA_DOOR : BOOL { EHMI };  (* model: door open *)
+    SA_FORCE : REAL := -100.0 { EHMI };  (* model: hold the room at, degC (-100 off) *)
+    SA_BADI : BOOL { EHMI };  (* model: sensor fault *)
+    SA_MASK : INT { EHMI };  (* today's booked slots, bit per slot *)
+    SA_STEP : INT { EHMI };
+    SA_STEPS : REAL { EHMI };
+    SA_HEAT : BOOL { EHMI };
+    SA_T : REAL { EHMI };
+    SA_BLKS : DINT { EHMI };
+    SA_BLKE : DINT { EHMI };
+    SA_SESE : DINT { EHMI };
+    SA_START : DINT { EHMI };
+    SA_NOTE : BOOL { EHMI };
+    SA_ALM : BOOL { EHMI };
+    SA_CAUSE : INT { EHMI };
+    SA_ONS : REAL { EHMI };
+    SA_TSTART : DINT { EHMI };
+    SA_TEND : DINT { EHMI };
+    SA_THEAT : DINT { EHMI };
+    SA_TOFFH : DINT { EHMI };
+    SA_TTRIP : DINT { EHMI };
+    SA_NSTART : DINT { EHMI };
+    SA_KW : REAL { EHMI };
+    SA_STH : INT { EHMI };
+    SA_STM : INT { EHMI };
+    SA_APT : INT { EHMI };
+    SA_APTS : INT { EHMI };
+    SA_APTN : INT { EHMI };
+    SA_TR0 : REAL { EHMI };  (* trend, newest *)
+    SA_TR1 : REAL { EHMI };  (* trend: room temperature 5 min ago *)
+    SA_TR2 : REAL { EHMI };  (* trend: room temperature 10 min ago *)
+    SA_TR3 : REAL { EHMI };  (* trend: room temperature 15 min ago *)
+    SA_TR4 : REAL { EHMI };  (* trend: room temperature 20 min ago *)
+    SA_TR5 : REAL { EHMI };  (* trend: room temperature 25 min ago *)
+    SA_TR6 : REAL { EHMI };  (* trend: room temperature 30 min ago *)
+    SA_TR7 : REAL { EHMI };  (* trend: room temperature 35 min ago *)
+    SA_TR8 : REAL { EHMI };  (* trend: room temperature 40 min ago *)
+    SA_TR9 : REAL { EHMI };  (* trend: room temperature 45 min ago *)
+    SA_TR10 : REAL { EHMI };  (* trend: room temperature 50 min ago *)
+    SA_TR11 : REAL { EHMI };  (* trend: room temperature 55 min ago *)
+    SA_TR12 : REAL { EHMI };  (* trend: room temperature 60 min ago *)
+    (* ---- laundry, drying room ---- *)
+    LA_TAG : INT { EHMI };  (* model: door tag shown (apartment) *)
+    LA_TAGN : DINT { EHMI };  (* model: counts tags shown *)
+    LA_RHH : REAL := -1.0 { EHMI };  (* model: hold drying room RH (-1 off) *)
+    DR_RHON : REAL := 50.0 { EHMI };
+    DR_RHOFF : REAL := 45.0 { EHMI };
+    DR_RUNON : REAL := 30.0 { EHMI };
+    DR_MAXH : REAL := 4.0 { EHMI };
+    DR_HOLD : REAL := 120.0 { EHMI };
+    DR_HKW : REAL := 2.0 { EHMI };
+    DR_FKW : REAL := 0.15 { EHMI };
+    LA_START1 : BOOL { EHMI };  (* model: start Washer 1 *)
+    LA_EN1 : BOOL { EHMI };
+    LA_RUN1 : BOOL { EHMI };
+    LA_I1 : REAL { EHMI };
+    LA_LEFT1 : REAL { EHMI };
+    LA_START2 : BOOL { EHMI };  (* model: start Washer 2 *)
+    LA_EN2 : BOOL { EHMI };
+    LA_RUN2 : BOOL { EHMI };
+    LA_I2 : REAL { EHMI };
+    LA_LEFT2 : REAL { EHMI };
+    LA_START3 : BOOL { EHMI };  (* model: start Tumble dryer *)
+    LA_EN3 : BOOL { EHMI };
+    LA_RUN3 : BOOL { EHMI };
+    LA_I3 : REAL { EHMI };
+    LA_LEFT3 : REAL { EHMI };
+    LA_START4 : BOOL { EHMI };  (* model: start Drying cabinet *)
+    LA_EN4 : BOOL { EHMI };
+    LA_RUN4 : BOOL { EHMI };
+    LA_I4 : REAL { EHMI };
+    LA_LEFT4 : REAL { EHMI };
+    LA_SLOT : INT { EHMI };
+    LA_APT : INT { EHMI };
+    LA_STEP : INT { EHMI };
+    LA_STEPS : REAL { EHMI };
+    LA_SAPT : INT { EHMI };
+    LA_SWH : DINT { EHMI };
+    LA_LAPT : INT { EHMI };
+    LA_LWH : DINT { EHMI };
+    LA_NBOOK : DINT { EHMI };
+    LA_NBAD : DINT { EHMI };
+    LA_TEND : DINT { EHMI };
+    LA_TOFF : DINT { EHMI };
+    LA_TRUEWH : REAL { EHMI };
+    LA_KW : REAL { EHMI };
+    LA_APTS : INT { EHMI };
+    LA_APTN : INT { EHMI };
+    LA_SAPTS : INT { EHMI };
+    LA_SAPTN : INT { EHMI };
+    LA_LAPTS : INT { EHMI };
+    LA_LAPTN : INT { EHMI };
+    DR_STEP : INT { EHMI };
+    DR_STEPS : REAL { EHMI };
+    DR_FAN : BOOL { EHMI };
+    DR_HEAT : BOOL { EHMI };
+    DR_HUMID : BOOL { EHMI };
+    DR_AFTER : REAL { EHMI };
+    DR_RH : REAL { EHMI };
+    DR_KW : REAL { EHMI };
+    (* ---- site budget, price, EV points ---- *)
+    ST_PMAX : REAL := 120.0 { EHMI };  (* site limit, kW *)
+    ST_BASE : REAL := 20.0 { EHMI };  (* model: base load, kW *)
+    ST_PRICE : INT := 1 { EHMI };  (* price from outside: 0 cheap, 1 normal, 2 expensive *)
+    ST_BEAT : DINT { EHMI };  (* count up at each price write *)
+    ST_BRST : BOOL { EHMI };  (* end the budget episode *)
+    ST_PSITE : REAL { EHMI };  (* main meter, kW *)
+    ST_L : INT { EHMI };
+    ST_STEPS : REAL { EHMI };
+    ST_AVAIL : REAL { EHMI };
+    ST_OVER : BOOL { EHMI };
+    ST_OVERS : REAL { EHMI };
+    ST_FITS : REAL { EHMI };
+    ST_EVA : REAL { EHMI };
+    ST_DRYOFF : BOOL { EHMI };
+    ST_SAOFF : BOOL { EHMI };
+    ST_OUTCAP : REAL { EHMI };
+    ST_SNOWPCT : REAL { EHMI };
+    ST_SNOWLOCK : BOOL { EHMI };
+    ST_ALM : BOOL { EHMI };
+    ST_PEFF : INT { EHMI };
+    ST_STALE : BOOL { EHMI };
+    ST_PAGE : REAL { EHMI };
+    ST_KWSTEP : REAL { EHMI };
+    ST_NSHED : DINT { EHMI };
+    ST_NREST : DINT { EHMI };
+    ST_PEV : REAL { EHMI };
+    ST_PDRY : REAL { EHMI };
+    ST_PSA : REAL { EHMI };
+    ST_POUT : REAL { EHMI };
+    ST_PSNOW : REAL { EHMI };
+    ST_PLIGHT : REAL { EHMI };
+    ST_PGAR : REAL { EHMI };
+    ST_PLA : REAL { EHMI };
+    ST_FLEX : REAL { EHMI };
+    ST_MINSNOW : REAL { EHMI };
+    ST_TSH1 : DINT { EHMI };
+    ST_TRS1 : DINT { EHMI };
+    ST_TSH2 : DINT { EHMI };
+    ST_TRS2 : DINT { EHMI };
+    ST_TSH3 : DINT { EHMI };
+    ST_TRS3 : DINT { EHMI };
+    ST_TSH4 : DINT { EHMI };
+    ST_TRS4 : DINT { EHMI };
+    ST_TSH5 : DINT { EHMI };
+    ST_TRS5 : DINT { EHMI };
+    ST_TSH6 : DINT { EHMI };
+    ST_TRS6 : DINT { EHMI };
+    EV1_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    EV1_A : REAL { EHMI };  (* set current, A *)
+    EV1_KW : REAL { EHMI };
+    EV2_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    EV2_A : REAL { EHMI };  (* set current, A *)
+    EV2_KW : REAL { EHMI };
+    EV3_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    EV3_A : REAL { EHMI };  (* set current, A *)
+    EV3_KW : REAL { EHMI };
+    EV4_PLUG : BOOL { EHMI };  (* model: car plugged *)
+    EV4_A : REAL { EHMI };  (* set current, A *)
+    EV4_KW : REAL { EHMI };
+    (* ---- booking table (editable at runtime): apartment = stair x 100 + number, 0 empty ---- *)
+    SB_0_17 : INT := 0 { EHMI };  (* sauna mon 17:00 *)
+    SB_0_18 : INT := 103 { EHMI };
+    SB_0_19 : INT := 103 { EHMI };
+    SB_0_20 : INT := 0 { EHMI };
+    SB_0_21 : INT := 0 { EHMI };
+    SB_1_17 : INT := 0 { EHMI };  (* sauna tue 17:00 *)
+    SB_1_18 : INT := 201 { EHMI };
+    SB_1_19 : INT := 0 { EHMI };
+    SB_1_20 : INT := 0 { EHMI };
+    SB_1_21 : INT := 0 { EHMI };
+    SB_2_17 : INT := 0 { EHMI };  (* sauna wed 17:00 *)
+    SB_2_18 : INT := 0 { EHMI };
+    SB_2_19 : INT := 0 { EHMI };
+    SB_2_20 : INT := 305 { EHMI };
+    SB_2_21 : INT := 0 { EHMI };
+    SB_3_17 : INT := 107 { EHMI };  (* sauna thu 17:00 *)
+    SB_3_18 : INT := 0 { EHMI };
+    SB_3_19 : INT := 0 { EHMI };
+    SB_3_20 : INT := 0 { EHMI };
+    SB_3_21 : INT := 302 { EHMI };
+    SB_4_17 : INT := 204 { EHMI };  (* sauna fri 17:00 *)
+    SB_4_18 : INT := 0 { EHMI };
+    SB_4_19 : INT := 0 { EHMI };
+    SB_4_20 : INT := 0 { EHMI };
+    SB_4_21 : INT := 0 { EHMI };
+    SB_5_17 : INT := 0 { EHMI };  (* sauna sat 17:00 *)
+    SB_5_18 : INT := 0 { EHMI };
+    SB_5_19 : INT := 101 { EHMI };
+    SB_5_20 : INT := 206 { EHMI };
+    SB_5_21 : INT := 0 { EHMI };
+    LB_0_0 : INT := 0 { EHMI };  (* laundry mon 07:00 *)
+    LB_0_1 : INT := 202 { EHMI };
+    LB_0_2 : INT := 0 { EHMI };
+    LB_0_3 : INT := 0 { EHMI };
+    LB_0_4 : INT := 0 { EHMI };
+    LB_1_0 : INT := 0 { EHMI };  (* laundry tue 07:00 *)
+    LB_1_1 : INT := 0 { EHMI };
+    LB_1_2 : INT := 0 { EHMI };
+    LB_1_3 : INT := 303 { EHMI };
+    LB_1_4 : INT := 0 { EHMI };
+    LB_2_0 : INT := 105 { EHMI };  (* laundry wed 07:00 *)
+    LB_2_1 : INT := 0 { EHMI };
+    LB_2_2 : INT := 0 { EHMI };
+    LB_2_3 : INT := 0 { EHMI };
+    LB_2_4 : INT := 0 { EHMI };
+    LB_3_0 : INT := 106 { EHMI };  (* laundry thu 07:00 *)
+    LB_3_1 : INT := 0 { EHMI };
+    LB_3_2 : INT := 0 { EHMI };
+    LB_3_3 : INT := 0 { EHMI };
+    LB_3_4 : INT := 208 { EHMI };
+    LB_4_0 : INT := 0 { EHMI };  (* laundry fri 07:00 *)
+    LB_4_1 : INT := 0 { EHMI };
+    LB_4_2 : INT := 301 { EHMI };
+    LB_4_3 : INT := 0 { EHMI };
+    LB_4_4 : INT := 0 { EHMI };
+    LB_5_0 : INT := 0 { EHMI };  (* laundry sat 07:00 *)
+    LB_5_1 : INT := 0 { EHMI };
+    LB_5_2 : INT := 205 { EHMI };
+    LB_5_3 : INT := 0 { EHMI };
+    LB_5_4 : INT := 0 { EHMI };
+    LB_6_0 : INT := 0 { EHMI };  (* laundry sun 07:00 *)
+    LB_6_1 : INT := 102 { EHMI };
+    LB_6_2 : INT := 0 { EHMI };
+    LB_6_3 : INT := 0 { EHMI };
+    LB_6_4 : INT := 0 { EHMI };
+    BSEL : INT := 0 { EHMI };  (* booking page: selected cell (1..30 sauna, 31..65 laundry), 0 none *)
+    BCMD : INT := 0 { EHMI };  (* booking page: 1..3 stair A..C, 11..19 number, 99 clear; cleared by the program *)
+    BSELV : INT { EHMI };  (* value of the selected cell *)
+    BSELS : INT { EHMI };
+    BSELN : INT { EHMI };
+    SB_0_17S : INT { EHMI };
+    SB_0_17N : INT { EHMI };
+    SB_0_18S : INT { EHMI };
+    SB_0_18N : INT { EHMI };
+    SB_0_19S : INT { EHMI };
+    SB_0_19N : INT { EHMI };
+    SB_0_20S : INT { EHMI };
+    SB_0_20N : INT { EHMI };
+    SB_0_21S : INT { EHMI };
+    SB_0_21N : INT { EHMI };
+    SB_1_17S : INT { EHMI };
+    SB_1_17N : INT { EHMI };
+    SB_1_18S : INT { EHMI };
+    SB_1_18N : INT { EHMI };
+    SB_1_19S : INT { EHMI };
+    SB_1_19N : INT { EHMI };
+    SB_1_20S : INT { EHMI };
+    SB_1_20N : INT { EHMI };
+    SB_1_21S : INT { EHMI };
+    SB_1_21N : INT { EHMI };
+    SB_2_17S : INT { EHMI };
+    SB_2_17N : INT { EHMI };
+    SB_2_18S : INT { EHMI };
+    SB_2_18N : INT { EHMI };
+    SB_2_19S : INT { EHMI };
+    SB_2_19N : INT { EHMI };
+    SB_2_20S : INT { EHMI };
+    SB_2_20N : INT { EHMI };
+    SB_2_21S : INT { EHMI };
+    SB_2_21N : INT { EHMI };
+    SB_3_17S : INT { EHMI };
+    SB_3_17N : INT { EHMI };
+    SB_3_18S : INT { EHMI };
+    SB_3_18N : INT { EHMI };
+    SB_3_19S : INT { EHMI };
+    SB_3_19N : INT { EHMI };
+    SB_3_20S : INT { EHMI };
+    SB_3_20N : INT { EHMI };
+    SB_3_21S : INT { EHMI };
+    SB_3_21N : INT { EHMI };
+    SB_4_17S : INT { EHMI };
+    SB_4_17N : INT { EHMI };
+    SB_4_18S : INT { EHMI };
+    SB_4_18N : INT { EHMI };
+    SB_4_19S : INT { EHMI };
+    SB_4_19N : INT { EHMI };
+    SB_4_20S : INT { EHMI };
+    SB_4_20N : INT { EHMI };
+    SB_4_21S : INT { EHMI };
+    SB_4_21N : INT { EHMI };
+    SB_5_17S : INT { EHMI };
+    SB_5_17N : INT { EHMI };
+    SB_5_18S : INT { EHMI };
+    SB_5_18N : INT { EHMI };
+    SB_5_19S : INT { EHMI };
+    SB_5_19N : INT { EHMI };
+    SB_5_20S : INT { EHMI };
+    SB_5_20N : INT { EHMI };
+    SB_5_21S : INT { EHMI };
+    SB_5_21N : INT { EHMI };
+    LB_0_0S : INT { EHMI };
+    LB_0_0N : INT { EHMI };
+    LB_0_1S : INT { EHMI };
+    LB_0_1N : INT { EHMI };
+    LB_0_2S : INT { EHMI };
+    LB_0_2N : INT { EHMI };
+    LB_0_3S : INT { EHMI };
+    LB_0_3N : INT { EHMI };
+    LB_0_4S : INT { EHMI };
+    LB_0_4N : INT { EHMI };
+    LB_1_0S : INT { EHMI };
+    LB_1_0N : INT { EHMI };
+    LB_1_1S : INT { EHMI };
+    LB_1_1N : INT { EHMI };
+    LB_1_2S : INT { EHMI };
+    LB_1_2N : INT { EHMI };
+    LB_1_3S : INT { EHMI };
+    LB_1_3N : INT { EHMI };
+    LB_1_4S : INT { EHMI };
+    LB_1_4N : INT { EHMI };
+    LB_2_0S : INT { EHMI };
+    LB_2_0N : INT { EHMI };
+    LB_2_1S : INT { EHMI };
+    LB_2_1N : INT { EHMI };
+    LB_2_2S : INT { EHMI };
+    LB_2_2N : INT { EHMI };
+    LB_2_3S : INT { EHMI };
+    LB_2_3N : INT { EHMI };
+    LB_2_4S : INT { EHMI };
+    LB_2_4N : INT { EHMI };
+    LB_3_0S : INT { EHMI };
+    LB_3_0N : INT { EHMI };
+    LB_3_1S : INT { EHMI };
+    LB_3_1N : INT { EHMI };
+    LB_3_2S : INT { EHMI };
+    LB_3_2N : INT { EHMI };
+    LB_3_3S : INT { EHMI };
+    LB_3_3N : INT { EHMI };
+    LB_3_4S : INT { EHMI };
+    LB_3_4N : INT { EHMI };
+    LB_4_0S : INT { EHMI };
+    LB_4_0N : INT { EHMI };
+    LB_4_1S : INT { EHMI };
+    LB_4_1N : INT { EHMI };
+    LB_4_2S : INT { EHMI };
+    LB_4_2N : INT { EHMI };
+    LB_4_3S : INT { EHMI };
+    LB_4_3N : INT { EHMI };
+    LB_4_4S : INT { EHMI };
+    LB_4_4N : INT { EHMI };
+    LB_5_0S : INT { EHMI };
+    LB_5_0N : INT { EHMI };
+    LB_5_1S : INT { EHMI };
+    LB_5_1N : INT { EHMI };
+    LB_5_2S : INT { EHMI };
+    LB_5_2N : INT { EHMI };
+    LB_5_3S : INT { EHMI };
+    LB_5_3N : INT { EHMI };
+    LB_5_4S : INT { EHMI };
+    LB_5_4N : INT { EHMI };
+    LB_6_0S : INT { EHMI };
+    LB_6_0N : INT { EHMI };
+    LB_6_1S : INT { EHMI };
+    LB_6_1N : INT { EHMI };
+    LB_6_2S : INT { EHMI };
+    LB_6_2N : INT { EHMI };
+    LB_6_3S : INT { EHMI };
+    LB_6_3N : INT { EHMI };
+    LB_6_4S : INT { EHMI };
+    LB_6_4N : INT { EHMI };
+    (* ---- outlet pop-up: one view for every place, bound to the copies P_* of the selected place OSEL ---- *)
+    OSEL : INT := 0 { EHMI };  (* selected place 1..N, 0 = pop-up closed *)
+    P_DCMD : INT := 0 { EHMI };  (* pop-up: day x 10 + 1 (+15 min), 2 (-15 min), 3 (none), 4 (07:00, not on the page); cleared *)
+    P_OCMD : INT := 0 { EHMI };  (* pop-up: one-off 1 +15 min, 2 -15 min, 3 clear, 4 now + 1 h; cleared *)
+    P_CMD : INT := 0 { EHMI };  (* pop-up: 1 forced on, 2 forced off, 3 reset, 4 cabin allowance on / off, 5 in / out of service; cleared *)
+    P_NUM : INT { EHMI };
+    P_APTS : INT { EHMI };
+    P_APTN : INT { EHMI };
+    P_METER : INT { EHMI };
+    P_HASCAB : BOOL { EHMI };
+    P_D0H : INT { EHMI };
+    P_D0M : INT { EHMI };
+    P_D0N : BOOL { EHMI };  (* no departure that day *)
+    P_D1H : INT { EHMI };
+    P_D1M : INT { EHMI };
+    P_D1N : BOOL { EHMI };  (* no departure that day *)
+    P_D2H : INT { EHMI };
+    P_D2M : INT { EHMI };
+    P_D2N : BOOL { EHMI };  (* no departure that day *)
+    P_D3H : INT { EHMI };
+    P_D3M : INT { EHMI };
+    P_D3N : BOOL { EHMI };  (* no departure that day *)
+    P_D4H : INT { EHMI };
+    P_D4M : INT { EHMI };
+    P_D4N : BOOL { EHMI };  (* no departure that day *)
+    P_D5H : INT { EHMI };
+    P_D5M : INT { EHMI };
+    P_D5N : BOOL { EHMI };  (* no departure that day *)
+    P_D6H : INT { EHMI };
+    P_D6M : INT { EHMI };
+    P_D6N : BOOL { EHMI };  (* no departure that day *)
+    P_OOH : INT { EHMI };
+    P_OOM : INT { EHMI };
+    P_OON : BOOL { EHMI };
+    P_OOTOM : BOOL { EHMI };  (* the one-off is for tomorrow *)
+    P_DEPH : INT { EHMI };
+    P_DEPM : INT { EHMI };
+    P_DEPN : BOOL { EHMI };
+    P_ONH : INT { EHMI };
+    P_ONM : INT { EHMI };
+    P_ST : INT { EHMI };
+    P_HEAT : BOOL { EHMI };
+    P_CAB : BOOL { EHMI };
+    P_I : REAL { EHMI };
+    P_KW : REAL { EHMI };
+    P_LEAD : REAL { EHMI };
+    P_TODEP : REAL { EHMI };
+    P_ETHIS : REAL { EHMI };
+    P_ELAST : REAL { EHMI };
+    P_EST : BOOL { EHMI };
+    P_NOLOAD : BOOL { EHMI };
+    P_MAXN : BOOL { EHMI };
+    P_OVL : BOOL { EHMI };
+    P_SESS : REAL { EHMI };
+    P_MAN : BOOL { EHMI };
+    P_EN : BOOL { EHMI };
+    P_CABEN : BOOL { EHMI };
+    P_PLUG : BOOL { EHMI };
+    P_GR : BOOL { EHMI };
+    AL_N : INT { EHMI };  (* active alarms *)
+    NT_N : INT { EHMI };  (* active notes *)
+    OUT_NHEAT : INT { EHMI };
+    OUT_NPLUG : INT { EHMI };
+END_VAR
+
+VAR
+    CLK : FB_CLOCK;
+    SUNC : FB_SUN;           (* astronomical clock of the control *)
+    SUNM : FB_SUN;           (* the model's sun (lux) *)
+    GRP : FB_GROUP;
+    P01 : FB_OUTLET;
+    MP01 : FB_OUTSIM;
+    P02 : FB_OUTLET;
+    MP02 : FB_OUTSIM;
+    P03 : FB_OUTLET;
+    MP03 : FB_OUTSIM;
+    P04 : FB_OUTLET;
+    MP04 : FB_OUTSIM;
+    P05 : FB_OUTLET;
+    MP05 : FB_OUTSIM;
+    P06 : FB_OUTLET;
+    MP06 : FB_OUTSIM;
+    P07 : FB_OUTLET;
+    MP07 : FB_OUTSIM;
+    P08 : FB_OUTLET;
+    MP08 : FB_OUTSIM;
+    P09 : FB_OUTLET;
+    MP09 : FB_OUTSIM;
+    P10 : FB_OUTLET;
+    MP10 : FB_OUTSIM;
+    P11 : FB_OUTLET;
+    MP11 : FB_OUTSIM;
+    P12 : FB_OUTLET;
+    MP12 : FB_OUTSIM;
+    P13 : FB_OUTLET;
+    MP13 : FB_OUTSIM;
+    P14 : FB_OUTLET;
+    MP14 : FB_OUTSIM;
+    P15 : FB_OUTLET;
+    MP15 : FB_OUTSIM;
+    P16 : FB_OUTLET;
+    MP16 : FB_OUTSIM;
+    P17 : FB_OUTLET;
+    MP17 : FB_OUTSIM;
+    P18 : FB_OUTLET;
+    MP18 : FB_OUTSIM;
+    P19 : FB_OUTLET;
+    MP19 : FB_OUTSIM;
+    P20 : FB_OUTLET;
+    MP20 : FB_OUTSIM;
+    P21 : FB_OUTLET;
+    MP21 : FB_OUTSIM;
+    P22 : FB_OUTLET;
+    MP22 : FB_OUTSIM;
+    P23 : FB_OUTLET;
+    MP23 : FB_OUTSIM;
+    P24 : FB_OUTLET;
+    MP24 : FB_OUTSIM;
+    aRq : ARRAY[1..32] OF BOOL;
+    aCab : ARRAY[1..32] OF BOOL;
+    aDep : ARRAY[1..32] OF DINT;
+    aPlan : ARRAY[1..32] OF REAL;
+    aServ : ARRAY[1..32] OF REAL;
+    aGr : ARRAY[1..32] OF BOOL;
+    aCGr : ARRAY[1..32] OF BOOL;
+    aOPar : ARRAY[1..23] OF REAL;
+    LUX : FB_LUX;
+    SA : FB_SAUNA;
+    SAM : FB_SAUNASIM;
+    LA : FB_LAUNDRY;
+    LAM : FB_LAUSIM;
+    SITE : FB_SITE;
+    aTSh : ARRAY[1..6] OF DINT;
+    aTRs : ARRAY[1..6] OF DINT;
+    SNRAMP : FB_SNOW;
+    SLRAMP : FB_SLAB;
+    SNENTR : FB_SNOW;
+    SLENTR : FB_SLAB;
+    LYARDA : FB_LIGHT;
+    LYARDB : FB_LIGHT;
+    LPATH : FB_LIGHT;
+    LFACADE : FB_LIGHT;
+    LGARENT : FB_LIGHT;
+    LSTAIRA : FB_LIGHT;
+    LSTAIRB : FB_LIGHT;
+    LSTAIRC : FB_LIGHT;
+    GZ1 : FB_GARAGE;
+    GMZ1 : FB_GAS;
+    GZ2 : FB_GARAGE;
+    GMZ2 : FB_GAS;
+    xSel : INT;
+    xNew : BOOL;
+    dd : ARRAY[0..6] OF INT;
+    oo : INT;
+    ood : DINT;
+    pd : INT;
+    pk : INT;
+    pch : BOOL;
+    bv : INT;
+    bch : BOOL;
+    xFlash : INT;
+    xTr : REAL;
+    iTr : INT;
+    xLit : ARRAY[1..16] OF BOOL;
+END_VAR

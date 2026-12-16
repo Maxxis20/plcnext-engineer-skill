@@ -1,0 +1,22 @@
+VAR_INPUT
+    HeatOn : BOOL;
+    KW : REAL := 9.0;
+    C : REAL := 290000.0;      (* J/K *)
+    UA : REAL := 75.0;         (* W/K *)
+    UADoor : REAL := 150.0;    (* W/K added while the door is open (design) *)
+    Amb : REAL := 20.0;        (* degC *)
+    DoorOpen : BOOL;           (* test: the door *)
+    ForceC : REAL := -100.0;   (* test: hold the room at this temperature (-100 off) *)
+    BadInj : BOOL;             (* test: the sensor reports a fault *)
+    TS : REAL := 0.1;
+END_VAR
+VAR_OUTPUT
+    Temp : REAL;               (* room sensor, degC *)
+    Bad : BOOL;
+    DoorClosed : BOOL;
+    PkW : REAL;
+END_VAR
+VAR
+    xInit : BOOL;
+    uaE : REAL;
+END_VAR

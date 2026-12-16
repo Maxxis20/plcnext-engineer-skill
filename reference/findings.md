@@ -783,3 +783,39 @@ ST, 1569 `{ EHMI }` variables, 350 kB project.
   four pages offline (each with a Python reference model or a preview render); every block compiled 0 / 0 at the
   first full build. Give them the pins of the caller (names, types, call order, Tick and TS conventions) in the
   subagent's prompt; keep the one caller on the controller.
+
+## Housing yard: native code generation limit, an offline ST runner, clock sets (2026-12-16, virtual controller, firmware 2026.6.1)
+
+`examples/yard`: 24 car heating outlets of one type, a feeder group limit, snow zones, lighting on an astronomical
+clock, garage, sauna, laundry, a site budget; 17 POUs, about 3900 lines of generated ST in `MAIN`, 1786 `{ EHMI }`
+variables, three pages of up to 900 objects.
+
+- **`open` says 0 errors, `write` fails at native code generation** (**seen**, three writes): `write: controller
+  does not report <name>`, the old project stays; the reason is only in the Error List after the write
+  (`pxe.sh errors`): `E1001: [MAIN].MAIN.__Process() IL_182CD : critical internal error` and `CILC0001 Error
+  during generating native code`. The IL offset moved with the code before it (by the bytes removed), so it was a
+  statement, not a size limit. The cause: one assignment summing 50 `SEL(x, 0, 1)` terms (an alarm count). Written
+  as 50 lines `IF x THEN n := n + 1; END_IF;` it built and ran. Splitting a 24-branch `CASE` into `IF`s and moving
+  23 shared pins into one array (both done first) did not cure it. Rule: no expression with more than about ten
+  function calls; after a failed `write` read `pxe.sh errors`.
+- **More ST proven** (compiled and ran): `ACOS`, `ASIN`, `EXP`, `COS` on REAL; `CASE` label lists (`2, 3:`);
+  `FOR k := -1 TO 1`; a selection sort over `ARRAY[1..64] OF INT` once per model second; an `ARRAY[1..23] OF REAL`
+  of shared parameters into 24 instances by `VAR_IN_OUT`; `CASE` nested in `CASE`; `VAR RETAIN` arrays of DINT in
+  a block (billing per month).
+- **A pin named `TOn`** gives "named like a program organization unit" (`TON`): names are not case sensitive.
+  Stamps as `TOnS` / `TOffS`.
+- **Run the program's ST offline first** (`examples/yard/offline/stsim.py`): it translates every POU of `src/` into
+  Python and runs it at about 3000 model seconds per second; the example's tests run unchanged against it
+  (`YARD_BENCH=sim`). AND / OR without short-circuit, bounds-checked arrays, INT / DINT overflow and names that
+  differ only in case are errors there, as on the controller. All 16 tests passed there before the first build; it
+  found five logic faults and eight test faults. REAL is a 64 bit float there: sums that rely on 32 bit REAL
+  are not caught (keep them as whole units plus a remainder anyway). It proves the logic, not the tool: the
+  native code generation fault above passed it.
+- **A clock set back** makes stored stamps lie in the future: "starts in the last 10 s" counted every old start
+  as recent and nothing was granted for hours. An age from a stamp ahead of now is old. Day memories ("today's
+  departure already replaced") must be cleared by the clock's "set" pulse.
+- **Model clock in standard time, wall clock derived**: timers and stamps on standard time (never jumps), schedules
+  and the astronomical clock on the wall clock with European summer time; checked against Python's calendar for
+  leap days, year ends and both change days.
+- **Astronomical clock** with the simplified formulas (declination, equation of time, -0.833 deg): within 6.3 min of
+  the NOAA solar calculator over 30 days of March / April at 60 N; 21 December 09:24 / 15:13.

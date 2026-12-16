@@ -1,0 +1,12 @@
+T16  build YARD_144257  bench controller  2026-12-16 15:39  wall 76 s
+
+T16: price (TESTS 16). Monday 14 December 06:10, -8 degC, P01 heating, ramp idle hold enabled (-5 degC, dry), EV1
+    plugged. Expensive (2) -> idle hold blocked, EV 6 A, P01 unchanged; cheap (0) -> EV 16 A, idle hold back; no write
+    for 2 h (WARP 600) -> stale, normal (1).
+
+PASS  normal: hold, EV 16 A, P01 heating: expected step 1, 16 A, heat 1, got 1, 16.0, True
+PASS  expensive: idle hold blocked, EV 6 A, P01 unchanged: expected step 0, 6 A, heat 1, got 0, 6.0, True
+PASS  cheap: EV 16 A, hold back: expected 16 A, step 1, got 16.0, 1
+PASS  no write for 2 h -> stale, normal: expected STALE 1, PEFF 1 at 7200 s, got True, 1 after 7200 s
+
+OVERALL PASS (4 of 4 checks)
