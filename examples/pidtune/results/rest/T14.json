@@ -1,0 +1,73 @@
+{
+ "test": "T14",
+ "what": "independence: tuner T1 in Relay does not move loop T2's output or tuning; a second start on a running tuner is refused; the two tuners of the plant group never run at the same time",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build DHTUNE_201651 (page REST interface, real time, no time-warp)",
+ "commit": "a67f7b1",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-23 21:56",
+ "checks": [
+  {
+   "check": "T1 in Relay",
+   "value": 3,
+   "limit": "= 3",
+   "pass": true
+  },
+  {
+   "check": "second start on T1 while it runs: refused 17, T1 still in Relay",
+   "value": [
+    17,
+    3
+   ],
+   "limit": "= (17, 3)",
+   "pass": true
+  },
+  {
+   "check": "start on T2 while T1 (same plant group) runs: refused 16, T2 idle, not driving",
+   "value": [
+    16,
+    0,
+    false
+   ],
+   "limit": "= (16, 0, False)",
+   "pass": true
+  },
+  {
+   "check": "T2's actuator while T1 drives its own: spread, %",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "T2's PV meanwhile: spread, K",
+   "value": 0.122,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "T2's tuning untouched",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "refused_second": {
+   "T1_STEP": 3,
+   "T1_REFUSED": 17
+  },
+  "refused_group": {
+   "T2_STEP": 0,
+   "T2_REFUSED": 16,
+   "T2_SEL": false
+  },
+  "t2_spread": {
+   "T2_OMAX": 25.13156,
+   "T2_OMIN": 25.13156,
+   "T2_RMAX": 45.65903,
+   "T2_RMIN": 45.53683
+  }
+ },
+ "verdict": "PASS"
+}

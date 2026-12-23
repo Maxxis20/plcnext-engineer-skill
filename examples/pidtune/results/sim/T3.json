@@ -1,0 +1,82 @@
+{
+ "test": "T3",
+ "what": "no jump: the output moves by d at the start, back at Out0 at the end, the PID takes over within 1 %, tuning untouched",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "c6d4cd8",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-23 20:20",
+ "checks": [
+  {
+   "check": "output change at the relay start = d, |J0| - d, %",
+   "value": 0.0,
+   "limit": "..0.1",
+   "pass": true
+  },
+  {
+   "check": "first PID output after the hand-back - Out0, %",
+   "value": 0.0,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "Kp untouched",
+   "value": 2.0,
+   "limit": "= 2.0",
+   "pass": true
+  },
+  {
+   "check": "Ti untouched",
+   "value": 120.0,
+   "limit": "= 120.0",
+   "pass": true
+  },
+  {
+   "check": "Td untouched",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  },
+  {
+   "check": "PID in Auto again",
+   "value": 2,
+   "limit": "= 2",
+   "pass": true
+  },
+  {
+   "check": "PID no longer tracks",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "STEP": 4,
+  "SEQ": 1234,
+  "KU": 6.696939,
+  "TU": 47.8,
+  "AMP": 1.965874,
+  "HZ": 0.5,
+  "DZ": 10.0,
+  "OUT0": 49.99883,
+  "CYC": 4,
+  "HMIN": 23.9,
+  "J0": 9.999891,
+  "JB": 0.0,
+  "REASON": 0,
+  "REFUSED": 0,
+  "PKP": 2.092794,
+  "PTI": 105.16,
+  "PTD": 0.0,
+  "RUNT": 258.2,
+  "RMAX": 51.97071,
+  "RMIN": 48.02989,
+  "KP": 2.0,
+  "TI": 120.0,
+  "TD": 0.0,
+  "NOISE": 9.919052e-06,
+  "CLAMP": false
+ },
+ "verdict": "PASS"
+}

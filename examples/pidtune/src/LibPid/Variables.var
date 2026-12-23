@@ -1,0 +1,73 @@
+VAR_INPUT
+    Pv : REAL;                      (* measured value, EU *)
+    PvBad : BOOL;                   (* its quality *)
+    SpExt : REAL;                   (* set value of the master (Cas) *)
+    TrkOn : BOOL;                   (* tracking: output = TrkVal *)
+    TrkVal : REAL;
+    Sim : BOOL;                     (* the block takes a first-order loop-back of its own output as PV *)
+    Kp : REAL := 2.0;               (* gain, % output per % error (demo loop, see README) *)
+    Ti : REAL := 120.0;             (* integral time, s; 0 = no I *)
+    Td : REAL;                      (* derivative time, s; on the PV, filtered Td / 10 *)
+    Dir : BOOL := TRUE;             (* TRUE direct: e = Pv - Sp; FALSE reverse: e = Sp - Pv *)
+    PvLo : REAL;                    (* PV span for the error in % *)
+    PvHi : REAL := 100.0;
+    SpLo : REAL := 10.0;            (* set value limits *)
+    SpHi : REAL := 90.0;
+    SpRate : REAL := 10.0;          (* set value ramp, EU per minute; 0 = off *)
+    OutLo : REAL;                   (* output limits in Auto / Cas, % *)
+    OutHi : REAL := 100.0;
+    BadAct : INT := 1;              (* bad PV in Auto / Cas: 0 hold the output, 1 SafeOut *)
+    SafeOut : REAL;                 (* % *)
+    DevLim : REAL := 10.0;          (* deviation alarm, % of span *)
+    DevDly : REAL := 60.0;          (* s *)
+    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+END_VAR
+
+VAR_IN_OUT
+    OpMode : INT;                   (* operator: 1 Man, 2 Auto, 3 Cas *)
+    OpSp : REAL;                    (* operator: internal set value (Auto) *)
+    OpOut : REAL;                   (* operator: manual output, % *)
+    OpReset : BOOL;                 (* operator: reset = acknowledge (pulse); nothing else is latched here *)
+    OpAck : BOOL;                   (* operator: acknowledge (pulse) *)
+END_VAR
+
+VAR_OUTPUT
+    Out : REAL;                  (* output, % *)
+    Sp : REAL;                      (* ramped set value in force *)
+    Mode : INT;                     (* 1 Man, 2 Auto, 3 Cas *)
+    Forced : BOOL;                  (* forced by a bad PV (Auto / Cas) *)
+    AtLim : BOOL;                   (* output at OutLo or OutHi in Auto / Cas *)
+    Err : REAL;                     (* error e, % of span, sign per Dir *)
+    Trk : BOOL;                     (* tracking now *)
+    PvUsed : REAL;                  (* the PV the block works with (Pv, or the loop-back in Sim) *)
+    AlmDev : BOOL;                  (* deviation alarm *)
+    ParLim : BOOL;                  (* a parameter was limited: PvHi <= PvLo, SpLo > SpHi, OutLo > OutHi *)
+    Unack : BOOL;
+    Status : INT;                   (* bits: 1 bad PV, 2 forced, 3 manual, 5 sim, 6 unack, 8 tracking, 9 cascade, 10 parameter limited *)
+END_VAR
+
+VAR
+    zSpan : REAL;
+    zTgt : REAL;
+    zStep : REAL;
+    zInit : BOOL;
+    zModeOld : INT := -1;
+    zX : REAL;                      (* PV used *)
+    zXOld : REAL;
+    zE : REAL;
+    zDx : REAL;
+    zDr : REAL;
+    zD : REAL;                      (* derivative part, already with the sign that adds to the output *)
+    zI : REAL;
+    zU : REAL;
+    zPid : BOOL;
+    zPidOld : BOOL;
+    zBad : BOOL;
+    zDevT : REAL;
+    zSimX : REAL;                   (* loop-back PV in % of span *)
+    zDevOld : BOOL;
+    zSpLo : REAL;
+    zSpHi : REAL;
+    zOutLo : REAL;
+    zOutHi : REAL;
+END_VAR

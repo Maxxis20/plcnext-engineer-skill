@@ -1,0 +1,19 @@
+{
+  "comment": "Stage 3: one tuner per control loop of the district heating example (dh-ex2), bound by name to its program variables. Both loops share the district heating plant: one group, never tuned at the same time.",
+  "loops": [
+    {"tag": "T1", "text": "TC1 domestic hot water, TE1 by TV1", "group": "DH",
+     "bind": {"pv": "TE1", "pv_in": "TE1_IN", "pv_bad": "TE1_FAULT", "sp": "DHW_SP", "out": "TV1", "act": "TV1_OUT",
+              "auto": "P1_RUN AND NOT TE1_FAULT", "dir": false, "pv_lo": 0.0, "pv_hi": 100.0,
+              "pband": "DHW_PID_P", "ti": "DHW_PID_I"},
+     "tune": {"d": 10.0, "h": 0.5, "tmax": 1800.0, "guard": 10.0, "rule": 1,
+              "kp_min": 0.1, "kp_max": 20.0, "ti_min": 5.0, "ti_max": 3600.0},
+     "test": {"band": 1.0, "step": "DHW_SP", "step_k": 5.0}},
+    {"tag": "T2", "text": "TC2 heating supply, TE2A by TV2", "group": "DH",
+     "bind": {"pv": "TE2A", "pv_in": "TE2A_IN", "pv_bad": "TE2A_FAULT", "sp": "HEAT_SP", "out": "TV2", "act": "TV2_OUT",
+              "auto": "P2_RUN AND NOT TE2A_FAULT AND NOT P2_FAULT", "dir": false, "pv_lo": 0.0, "pv_hi": 100.0,
+              "pband": "HEAT_PID_P", "ti": "HEAT_PID_I"},
+     "tune": {"d": 10.0, "h": 0.5, "tmax": 1800.0, "guard": 10.0, "rule": 1,
+              "kp_min": 0.1, "kp_max": 20.0, "ti_min": 5.0, "ti_max": 3600.0},
+     "test": {"band": 1.0, "step": "CRV_N20 CRV_0", "step_k": 5.0}}
+  ]
+}

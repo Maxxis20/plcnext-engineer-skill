@@ -1,0 +1,33 @@
+VAR_INPUT
+    U : REAL;                       (* controller output, % *)
+    K : REAL := 1.0;                (* plant gain, % of span per % of output *)
+    Tau : REAL := 60.0;             (* time constant, s *)
+    L : REAL := 10.0;               (* dead time, s (at most 599 calls) *)
+    Uref : REAL := 50.0;            (* the output at the working point: GainF acts around it *)
+    Load : REAL;                    (* offset of the PV, % of span (a disturbance step = a change of Load) *)
+    GainF : REAL := 1.0;            (* test: gain factor around Uref (x 5) *)
+    Stuck : BOOL;                   (* test: the valve stays where it is *)
+    NoiseA : REAL;                  (* test: PV noise, +- % of span, uniform *)
+    Seed : DINT := 1;
+    TS : REAL := 0.1;
+END_VAR
+
+VAR_OUTPUT
+    Y : REAL;                       (* PV, % of span, with the noise *)
+    YClean : REAL;                  (* without the noise *)
+END_VAR
+
+VAR
+    zBuf : ARRAY[0..599] OF REAL;
+    zW : INT;                       (* write index *)
+    zR : INT;
+    zN : INT;
+    zU : REAL;
+    zUs : REAL;                     (* the valve while stuck *)
+    zStuckOld : BOOL;
+    zSeed : DINT;
+    zInit : BOOL;
+    zUe : REAL;
+    zYss : REAL;
+    i : INT;
+END_VAR

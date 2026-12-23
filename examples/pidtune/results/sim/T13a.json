@@ -1,0 +1,91 @@
+{
+ "test": "T13a",
+ "what": "record: the plant as dh-ex2 has it (no dead time): the relay swing stays under 2 h, both loops end in reason 10, no proposal",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "c6d4cd8",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-23 20:20",
+ "checks": [
+  {
+   "check": "T1: Aborted with reason 10 (swing under twice the hysteresis: no dead time)",
+   "value": [
+    9,
+    10
+   ],
+   "limit": "= (9, 10)",
+   "pass": true
+  },
+  {
+   "check": "T1: tuning untouched",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "T2: Aborted with reason 10 (swing under twice the hysteresis: no dead time)",
+   "value": [
+    9,
+    10
+   ],
+   "limit": "= (9, 10)",
+   "pass": true
+  },
+  {
+   "check": "T2: tuning untouched",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "T1": {
+   "STEP": 9,
+   "SEQ": 1239,
+   "REASON": 10,
+   "REFUSED": 0,
+   "KU": 0.0,
+   "TU": 0.0,
+   "AMP": 0.0,
+   "HZ": 0.5,
+   "DZ": 10.0,
+   "OUT0": 39.02526,
+   "CYC": 4,
+   "HMIN": 1.3,
+   "PPB": 0.0,
+   "PTI": 0.0,
+   "PKPN": 0.0,
+   "KPN": 1.666667,
+   "CHPB": 0.0,
+   "CHTI": 0.0,
+   "CLAMP": false,
+   "JB": 0.8599331,
+   "RUNT": 47.4
+  },
+  "T2": {
+   "STEP": 9,
+   "SEQ": 1239,
+   "REASON": 10,
+   "REFUSED": 0,
+   "KU": 0.0,
+   "TU": 0.0,
+   "AMP": 0.0,
+   "HZ": 0.5,
+   "DZ": 10.0,
+   "OUT0": 23.58649,
+   "CYC": 4,
+   "HMIN": 4.1,
+   "PPB": 0.0,
+   "PTI": 0.0,
+   "PKPN": 0.0,
+   "KPN": 2.5,
+   "CHPB": 0.0,
+   "CHTI": 0.0,
+   "CLAMP": false,
+   "JB": 1.2542,
+   "RUNT": 82.2
+  }
+ },
+ "verdict": "PASS"
+}

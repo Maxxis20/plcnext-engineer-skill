@@ -1,0 +1,76 @@
+{
+ "test": "T11",
+ "what": "noise +- 0.3 % of span on the PV: h rises to 3 x noise, no half cycle shorter than L, result inside the T1 limits widened by a quarter (Ku 4.4..13.75, Tu 28.8..70 s)",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "c6d4cd8",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-23 20:20",
+ "checks": [
+  {
+   "check": "Result",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "noise measured, % of span (0.3 injected)",
+   "value": 0.304,
+   "limit": "0.2..0.35",
+   "pass": true
+  },
+  {
+   "check": "h = 3 x the measured noise, %",
+   "value": 0.911,
+   "limit": "0.6..1.05",
+   "pass": true
+  },
+  {
+   "check": "no half cycle shorter than L = 10 s, shortest",
+   "value": 25.7,
+   "limit": "10.0..",
+   "pass": true
+  },
+  {
+   "check": "Ku",
+   "value": 5.944,
+   "limit": "4.4..13.75",
+   "pass": true
+  },
+  {
+   "check": "Tu, s",
+   "value": 52.167,
+   "limit": "28.8..70.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "STEP": 4,
+  "SEQ": 1234,
+  "KU": 5.944373,
+  "TU": 52.16667,
+  "AMP": 2.32749,
+  "HZ": 0.910697,
+  "DZ": 10.0,
+  "OUT0": 50.10585,
+  "CYC": 4,
+  "HMIN": 25.7,
+  "J0": -9.705778,
+  "JB": 0.0,
+  "REASON": 0,
+  "REFUSED": 0,
+  "PKP": 1.857616,
+  "PTI": 114.7667,
+  "PTD": 0.0,
+  "RUNT": 255.5,
+  "RMAX": 53.0731,
+  "RMIN": 38.74651,
+  "KP": 2.0,
+  "TI": 120.0,
+  "TD": 0.0,
+  "NOISE": 0.3035657,
+  "CLAMP": false
+ },
+ "verdict": "PASS"
+}

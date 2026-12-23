@@ -1,0 +1,24 @@
+{
+  "comment": "One entry per loop: a LibPid with its tuner (LibTune). Model loops A and B (see PROMPT.md), R = model A reverse acting (a cooling loop: direct-acting PID). Adding a loop = one entry plus python3 gen.py.",
+  "task_ms": 100,
+  "loops": [
+    {"tag": "A", "text": "Model A, heating circuit like", "group": "MA",
+     "model": {"K": 1.0, "tau": 60.0, "L": 10.0, "uref": 50.0, "load": 0.0, "seed": 11},
+     "pid": {"dir": false, "pv_lo": 0.0, "pv_hi": 100.0, "unit": "%", "sp": 50.0, "kp": 2.0, "ti": 120.0, "td": 0.0,
+             "out_lo": 0.0, "out_hi": 100.0},
+     "tune": {"d": 10.0, "h": 0.5, "tmax": 1800.0, "guard": 10.0, "rule": 1,
+              "kp_min": 0.1, "kp_max": 20.0, "ti_min": 5.0, "ti_max": 3600.0}},
+    {"tag": "B", "text": "Model B, fast, high gain", "group": "MB",
+     "model": {"K": 2.0, "tau": 20.0, "L": 5.0, "uref": 25.0, "load": 0.0, "seed": 23},
+     "pid": {"dir": false, "pv_lo": 0.0, "pv_hi": 100.0, "unit": "%", "sp": 50.0, "kp": 2.0, "ti": 120.0, "td": 0.0,
+             "out_lo": 0.0, "out_hi": 100.0},
+     "tune": {"d": 10.0, "h": 0.5, "tmax": 1800.0, "guard": 10.0, "rule": 1,
+              "kp_min": 0.1, "kp_max": 20.0, "ti_min": 5.0, "ti_max": 3600.0}},
+    {"tag": "R", "text": "Model A reverse acting (cooling)", "group": "MR",
+     "model": {"K": -1.0, "tau": 60.0, "L": 10.0, "uref": 50.0, "load": 100.0, "seed": 37},
+     "pid": {"dir": true, "pv_lo": 0.0, "pv_hi": 100.0, "unit": "%", "sp": 50.0, "kp": 2.0, "ti": 120.0, "td": 0.0,
+             "out_lo": 0.0, "out_hi": 100.0},
+     "tune": {"d": 10.0, "h": 0.5, "tmax": 1800.0, "guard": 10.0, "rule": 1,
+              "kp_min": 0.1, "kp_max": 20.0, "ti_min": 5.0, "ti_max": 3600.0}}
+  ]
+}

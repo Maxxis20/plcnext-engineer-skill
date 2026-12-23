@@ -1,0 +1,24 @@
+VAR_INPUT
+    Clear : BOOL;                   (* pulse: a new test begins *)
+    Rec : BOOL;                     (* record now (the test runs) *)
+    E : REAL;                       (* error, % of span *)
+    U : REAL;                       (* output, % *)
+    Iv0 : REAL := 1.0;              (* s per point at the start *)
+    TS : REAL := 0.1;
+END_VAR
+
+VAR_IN_OUT
+    PE : ARRAY[1..120] OF REAL;     (* error per point (the caller's array) *)
+    PU : ARRAY[1..120] OF REAL;     (* output per point *)
+END_VAR
+
+VAR_OUTPUT
+    N : INT;                        (* points recorded *)
+    Iv : REAL := 1.0;               (* s per point now: doubled each time the 120 points are full *)
+END_VAR
+
+VAR
+    zT : REAL;
+    k : INT;
+    zInit : BOOL;
+END_VAR

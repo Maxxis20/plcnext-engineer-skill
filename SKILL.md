@@ -190,7 +190,9 @@ END_VAR
   (`FB_IEEE`).
 - System variables of the firmware are declared `VAR_EXTERNAL` in the program and used like any variable
   (**proven** with the Profinet device's `PND_S1_INPUTS : PND_IO_512;`, a 512 byte array indexed `[0]..[511]`,
-  and `PND_S1_VALID_DATA_CYCLE : BOOL;`, `reference/profinet.md`).
+  and `PND_S1_VALID_DATA_CYCLE : BOOL;`, `reference/profinet.md`). A system variable declared in `VAR` instead
+  is a new, empty variable of the same name: no error, no warning, it reads 0 (`RTC` in `VAR` gave a log stamped
+  00.00 00:00 until it moved to `VAR_EXTERNAL`, `examples/pidtune`).
 - Not tried in ST: `TIME` and the standard timers (`TON`; proven in a diagram), structs. If you need them, write
   a small test POU first and read the errors. Timers can be avoided by counting seconds with the cycle time
   (`acc := acc + TS;`).
@@ -204,6 +206,10 @@ END_VAR
   (`Out` as an output pin is proven to compile). A
   variable named like a function or POU (`NEG`, `RS`) gives a warning; one named `LEN` clashes with `LEN`. A
   program instance named `D` is refused ("Invalid program instance name"); `DRV` works.
+- **A pin named like a standard function or a firmware enumeration value compiles with a warning only**: `Sel`
+  gave "The variable 'SEL' was named like a program organization unit that does already exist", `Abort`
+  "identifier 'Abort' is ambiguous ... enumeration value" (`examples/pidtune` renamed them `Drive`, `Cancel`).
+  Avoid `SEL`, `MUX`, `MAX`, `MIN`, `LIMIT`, `MOVE`, `Abort` as names; read the warnings `open` prints every time.
 - `%%ENV:NAME%%` anywhere in a source is replaced at build time with the environment variable `NAME` (the build
   stops when it is not set): for a password the program itself needs, such as a database client's. Build
   through the secret manager's runner; the built `.plcnx2` then holds the value, so never commit or share it.
@@ -221,7 +227,9 @@ END_VAR
   cycle. Proven at x600 (`examples/pumpstn`: 27 block instances in one 100 ms task, 60 sub-steps of 1.0 s per
   cycle, 18060 model seconds in 30 s of wall time). The tests ran at x1..x10 and at multiples of 10 only; between
   them the step was read back (x15: 2 calls of 0.75 s), no test ran there. A plain `WARP / 10` would give 1.5 s
-  per call at x15: round up.
+  per call at x15: round up. Sub-step the plant model, the controller and anything that measures them together:
+  a PID auto-tuner run at x10 this way gave the x1 result to 3 digits on its plain loops, within 3 % where noise or guard timing count (`examples/pidtune`, 0.1 s steps, at most
+  50 per cycle); a warp that only scales `TS` changes the measured period and so the tuning.
 - With no I/O modules, put a plant model in a function block and feed the controller from it (`SIM` switch).
 - **No long expressions**: one assignment summing 50 `SEL(x, 0, 1)` compiled with 0 errors at `open` and then
   failed `write` at native code generation (`E1001 ... critical internal error`, `CILC0001`, only in `pxe.sh
@@ -229,7 +237,8 @@ END_VAR
 - **Run the logic offline before the first build** when the program carries its own plant model:
   `examples/yard/offline/stsim.py` runs the program's own ST (no short-circuit, bounds, overflow, case clashes as on
   the controller); the tests run against it unchanged. It proves the logic, not the tool (`reference/findings.md`,
-  "Housing yard").
+  "Housing yard"). For it, an array a block fills is a `VAR_IN_OUT` owned by the program (it cannot index
+  `fb.PE[i]` from outside), and a comment inside a declaration block stays on one line.
 
 ### I/O modules and ports
 
@@ -365,6 +374,17 @@ surplus, metering with roll-over and meter replacement, four pages, 16 scripted 
 A housing company's yard (24 car heating outlets of one type with a feeder group limit and rotation, snow melting,
 lighting on an astronomical clock, garage, booked sauna and laundry, a site budget ladder; a model clock with a
 date and summer time, x600; three pages and one outlet pop-up; 16 tests that also run offline): `examples/yard`.
+A relay PID auto-tuner (Åström-Hägglund: Check, Settle, Relay, Result; guards, abort reasons, the operator
+applies or discards the proposal, Undo; one shared pop-up with the test's trend; 15 of 15 tests (T1..T14 and T13a) offline and on a virtual
+controller), bound to model loops and to the two loops of `examples/dh-ex2` without changing its blocks:
+`examples/pidtune`. Its rule: **a helper that acts on a loop (tuner, logger) is bound, never built in**. Keep the
+maths in one block without platform calls and write one binding block per PID type, generated from a list
+(`loops.json`); the target's code stays untouched. A PID with a tracking input (`LibPid`: `TrkOn` / `TrkVal`) is
+held during the test. One without it (the example's `FB_PI`) gets a selector on its output line: the PID
+integrates on meanwhile and its output jumps when it takes over again (1.4 % / 2.8 % there): say so. Unit
+conversion belongs in the binding, with one worked number in the README: the tuner gives `Kp` in % output per %
+of span, a proportional band in engineering units is span / `Kp` (100 K / 2.193 = 45.6 K), `Ti` is seconds on both
+sides.
 
 ### Values into a database (ClickHouse)
 
@@ -499,6 +519,16 @@ def pages():
   correction.
 - For a page that looks finished (palette, cards, status banner, step chips, checklist, mode switch, interlock
   ladder, bars): `reference/hmi-design.md`, with `examples/pump-sequence/a/hmi.py`.
+- **One pop-up for many instances**: the info button writes the instance number to one variable (`PSEL`); the
+  program copies that instance's values into page variables (`Q_*`) every cycle and writes operator edits back,
+  with a lock (`PLOCK`) while an edit is open (else the next copy overwrites it); commands go through one integer
+  (`Q_CMD`) that the program clears. The pop-up is drawn once (`examples/pidtune/hmi.py`, `gen.py`).
+- **A trend of a test, drawn by the page**: the eHMI trend chart records only while its page is shown. For a
+  trend that starts with the test, keep up to 120 points in program arrays (`TuneTrend`: interval doubling and
+  decimation when full) and draw each point as a dot: a coloured column that `grow`s with the value and a mask
+  column in the background colour above it, up to value minus the dot size. Put the columns on whole pixels and
+  the masks 1 px wider on each side, or the browser leaves a thin line from every dot down to the axis.
+- Start a pop-up below the page's title bar or cover it fully: never cut a title in half.
 - A light / dark look: a BOOL in the program, two buttons that write it, `fill_by=(var, [(0, light), (1, dark)])`
   on the areas, and each text twice with `visible=` (`examples/modbus-rtu-room-sensor/hmi.py`, helper `both`).
 
@@ -553,6 +583,15 @@ what each tool did: `reference/mcp.md`. It cannot write: writing and testing sta
 - A test in several parts starts each part from a defined still state (stations stopped, rested), or its checks
   ignore what the part before left running: a fault injected while the pump the previous part had just started
   was still running failed a test once.
+- **A test limit respects the controller's own dead zone**: "settled within 0.3 K" never came true on a PI with
+  a 0.5 K dead zone; use dead zone plus a margin and say so in the test's text.
+- `write` once printed `write: ok` and exited 1 (its state check failed while the program ran, checked over
+  REST): after an exit 1 read `write:` and `program:` before deciding. A generator that writes `program.json`
+  keeps the existing target unless `PLC_HOST` is set (else a run without it moves the project to the default
+  address and the next `write` cannot connect).
+- A virtual controller's REST interface may be reachable through its host's forwarded port when its own network
+  is not routed to the workstation: point the test bench there (`PXC_URL=https://<host>:<port>` in
+  `examples/pidtune/px.py`); nothing else changes.
 - Say plainly what was checked on the controller and what was only compiled.
 
 ## Where things are

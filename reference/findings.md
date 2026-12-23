@@ -819,3 +819,26 @@ variables, three pages of up to 900 objects.
   leap days, year ends and both change days.
 - **Astronomical clock** with the simplified formulas (declination, equation of time, -0.833 deg): within 6.3 min of
   the NOAA solar calculator over 30 days of March / April at 60 N; 21 December 09:24 / 15:13.
+
+## PID auto-tuner: binding, warnings, page trend (2026-12-23, virtual controller, firmware 2026.6.1)
+
+`examples/pidtune`. Proven on the controller unless marked.
+
+- Pin names `Sel` and `Abort` compile with a warning only ("The variable 'SEL' was named like a program
+  organization unit that does already exist"; "identifier 'Abort' is ambiguous ... enumeration value"). Renamed
+  `Drive` and `Cancel`; the warnings went away.
+- `RTC` declared in `VAR` instead of `VAR_EXTERNAL`: no error, no warning, every field reads 0 (log stamped
+  00.00 00:00). In `VAR_EXTERNAL` it reads the controller clock, which is UTC.
+- A tuner sub-stepped with plant and PID at `WARP` 10 (0.1 s steps) gave the same `Ku`, `Tu` as at x1 offline to
+  3 digits (model A: 6.70, 47.8 s).
+- A page trend as dots (coloured `grow` column plus a mask column per point, 120 points): with columns at
+  fractional x positions and masks exactly as wide as the columns the browser leaves a thin line from every dot
+  to the axis. Whole-pixel columns and masks 1 px wider on each side remove it (checked in the browser).
+- `pxe.sh write` once printed `write: ok` and exited 1 while the program ran (checked over REST): the exit code
+  alone is not the verdict.
+- A virtual controller's REST interface was reachable through its host's forwarded port when its own network was
+  not routed to the workstation; the test bench only needed `PXC_URL`.
+- Seen offline only (the offline runner): an array output of a block cannot be indexed from outside
+  (`fb.PE[i]`); a comment spanning lines inside a declaration block is refused.
+- A PI with a 0.5 K dead zone stays up to 0.5 K away from its set value: settle checks need dead zone plus margin.
+

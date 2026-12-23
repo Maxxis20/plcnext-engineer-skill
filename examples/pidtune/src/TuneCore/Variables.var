@@ -1,0 +1,96 @@
+VAR_INPUT
+    Start : BOOL;                   (* pulse: start a test (from Idle, Result or Aborted) *)
+    Cancel : BOOL;                  (* pulse: abort a running test; in Result / Aborted: close (back to Idle) *)
+    E : REAL;                       (* error, % of the PV span, positive = the output must rise (either direction) *)
+    U : REAL;                       (* the controller's output now, % *)
+    OutLo : REAL;                   (* the controller's output limits, % *)
+    OutHi : REAL := 100.0;
+    Auto : BOOL;                    (* the controller is in automatic *)
+    PvBad : BOOL;                   (* the PV is bad *)
+    Held : BOOL;                    (* the output is interlocked or tracked by something else *)
+    GroupBusy : BOOL;               (* another tuner of the same group runs *)
+    D0 : REAL := 10.0;              (* relay amplitude d, % of output *)
+    H0 : REAL := 0.5;               (* relay hysteresis h, % of span (at least 3 x the measured noise) *)
+    TSet : REAL := 30.0;            (* s steady before the first step *)
+    Band : REAL := 2.0;             (* steady: |E| below this, % of span *)
+    TMax : REAL := 1800.0;          (* s from Start to a result, else abort *)
+    Guard : REAL := 10.0;           (* PV guard, % of span either side of the set value *)
+    Rule : INT := 1;                (* 1 calm PI (Tyreus-Luyben), 2 fast PI (Ziegler-Nichols), 3 PID (Tyreus-Luyben) *)
+    KpMin : REAL := 0.1;
+    KpMax : REAL := 20.0;
+    TiMin : REAL := 5.0;            (* s *)
+    TiMax : REAL := 3600.0;         (* s *)
+    TS : REAL := 0.1;               (* s per call *)
+END_VAR
+
+VAR_OUTPUT
+    Step : INT;                     (* 0 Idle, 1 Check, 2 Settle, 3 Relay, 4 Result, 9 Aborted *)
+    StepT : REAL;                   (* s in this step *)
+    RunT : REAL;                    (* s since Start *)
+    Running : BOOL;                 (* step 1, 2 or 3 *)
+    TrkOn : BOOL;                   (* drive the controller's output: tracking on *)
+    TrkVal : REAL;                  (* the output to track, % *)
+    Cycle : INT;                    (* full relay cycles counted (the first one is discarded) *)
+    Good : INT;                     (* cycles of the last three that were measured, 0..3 *)
+    Progress : REAL;                (* 0..100 % of the test *)
+    SetT : REAL;                    (* s steady in Settle *)
+    Out0 : REAL;                    (* mean output in Settle, % *)
+    Dz : REAL;                      (* relay amplitude used, % *)
+    Hz : REAL;                      (* hysteresis used, % of span *)
+    Noise : REAL;                   (* noise measured in Settle, % of span (peak) *)
+    HalfMin : REAL;                 (* shortest half cycle of the test, s *)
+    Ku : REAL;                      (* ultimate gain, % output per % of span *)
+    Tu : REAL;                      (* ultimate period, s *)
+    Amp : REAL;                     (* half peak-to-peak amplitude a, % of span *)
+    PKp : REAL;                     (* proposal by Rule, normalised *)
+    PTi : REAL;                     (* s *)
+    PTd : REAL;                     (* s *)
+    Clamp : BOOL;                   (* the proposal was clamped to KpMin..KpMax / TiMin..TiMax *)
+    Valid : BOOL;                   (* a result exists (kept over a restart) *)
+    Reason : INT;                   (* abort: 1 operator 2 PV bad 3 guard 4 time-out 5 mode 6 held 7 not repeatable 8 not steady 9 limit 10 a < 2 h *)
+    Refused : INT;                  (* start refused: 11 not Auto 12 PV bad 14 output near limit 15 held 16 group busy 17 running *)
+    Event : INT;                    (* one call: 1 started, 2 result, 3 aborted, 4 refused *)
+END_VAR
+
+VAR
+    zHi : BOOL;                     (* relay high *)
+    zUp : BOOL;                     (* an up-switch has been seen *)
+    zTUp : REAL;                    (* RunT at the last up-switch *)
+    zTSw : REAL;                    (* RunT at the last switch *)
+    zEMax : REAL;
+    zEMin : REAL;
+    zP1 : REAL;                     (* the last three periods and amplitudes *)
+    zP2 : REAL;
+    zP3 : REAL;
+    zA1 : REAL;
+    zA2 : REAL;
+    zA3 : REAL;
+    zPm : REAL;
+    zAm : REAL;
+    zSumU : REAL;
+    zNU : REAL;
+    zEF : REAL;                     (* slow-filtered E for the noise measure *)
+    zN : REAL;
+    zNHi : REAL;
+    zNLo : REAL;
+    zNIni : BOOL;
+    zAb : INT;                      (* abort reason found in this call *)
+    zHB : BOOL;                     (* hand back at Out0 (the tuner drove the output) *)
+    zSw : BOOL;
+    zSwUp : BOOL;
+    zSw1 : BOOL;                    (* a switch has been seen in this test *)
+    zOk : BOOL;
+    zX : REAL;
+    zStepOld : INT := -1;
+    zFirst : BOOL := TRUE;
+END_VAR
+
+VAR RETAIN
+    rKu : REAL;
+    rTu : REAL;
+    rAmp : REAL;
+    rH : REAL;
+    rD : REAL;
+    rOut0 : REAL;
+    rValid : BOOL;
+END_VAR

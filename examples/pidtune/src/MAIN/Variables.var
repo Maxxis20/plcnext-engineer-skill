@@ -1,0 +1,607 @@
+VAR
+    WARP : INT := 1 { EHMI };          (* time-warp 1..50: sub-steps of one task cycle per cycle *)
+    NSUB : INT;
+    DTS : REAL := 0.1;                (* model seconds per sub-step *)
+    iSub : INT;
+    CLKS : DINT { EHMI };             (* model clock, whole seconds *)
+    CLKF : REAL;
+    CLK : REAL { EHMI };              (* model clock, s (display) *)
+    DATEN : DINT { EHMI };            (* YYYYMMDD of the controller clock *)
+    TIMEN : INT { EHMI };             (* hhmm *)
+    xInit : BOOL;
+    (* ---- loop A: Model A, heating circuit like ---- *)
+    A_M : FB_FOPDT;
+    A_C : LibPid;
+    A_T : LibTune;
+    A_TR : TuneTrend;
+    A_PE : ARRAY[1..120] OF REAL;      (* trend of the last test: error, output *)
+    A_PU : ARRAY[1..120] OF REAL;
+    A_PV : REAL { EHMI };  (* PV, EU *)
+    A_SP : REAL { EHMI };  (* set value in force, EU *)
+    A_OUT : REAL { EHMI };  (* controller output, % *)
+    A_ERR : REAL { EHMI };  (* error, % of span *)
+    A_MODE : INT := 1 { EHMI };  (* operator: 1 Man, 2 Auto, 3 Cas (Auto after the first cycle) *)
+    A_OPSP : REAL := 50.0 { EHMI };  (* operator: set value *)
+    A_OPOUT : REAL := 50.0 { EHMI };  (* operator: manual output *)
+    A_RST : BOOL { EHMI };  (* operator: reset (pulse) *)
+    A_ACK : BOOL { EHMI };  (* operator: acknowledge (pulse) *)
+    A_KP : REAL := 2.0 { EHMI };  (* tuning in force: gain, % per % of span *)
+    A_TI : REAL := 120.0 { EHMI };  (* integral time, s *)
+    A_TD : REAL := 0.0 { EHMI };  (* derivative time, s *)
+    A_TRK : BOOL { EHMI };  (* the controller tracks (the tuner drives) *)
+    A_RULE : INT := 1 { EHMI };  (* tuner: 1 calm PI, 2 fast PI, 3 PID *)
+    A_CMD : INT { EHMI };  (* tuner: 1 start, 2 abort / close, 3 apply, 4 undo *)
+    A_TMAX : REAL := 1800.0 { EHMI };  (* tuner: time limit of a test, s *)
+    A_D0 : REAL := 10.0 { EHMI };  (* tuner: relay amplitude, % *)
+    A_STEP : INT { EHMI };  (* tuner step: 0 Idle, 1 Check, 2 Settle, 3 Relay, 4 Result, 9 Aborted *)
+    A_STEPT : REAL { EHMI };  (* s in the step *)
+    A_RUNT : REAL { EHMI };  (* s since Start *)
+    A_TUNE : BOOL { EHMI };  (* a test runs (the TUNE marker) *)
+    A_CYC : INT { EHMI };  (* relay cycles *)
+    A_GOOD : INT { EHMI };  (* measured cycles, 0..3 *)
+    A_PROG : REAL { EHMI };  (* progress, % *)
+    A_SETT : REAL { EHMI };  (* s steady in Settle *)
+    A_OUT0 : REAL { EHMI };  (* mean output before the test, % *)
+    A_DZ : REAL { EHMI };  (* relay amplitude used, % *)
+    A_HZ : REAL { EHMI };  (* hysteresis used, % of span *)
+    A_NOISE : REAL { EHMI };  (* noise measured, % of span *)
+    A_HMIN : REAL { EHMI };  (* shortest half cycle, s *)
+    A_KU : REAL { EHMI };  (* ultimate gain *)
+    A_TU : REAL { EHMI };  (* ultimate period, s *)
+    A_AMP : REAL { EHMI };  (* amplitude a, % of span *)
+    A_PKP : REAL { EHMI };  (* proposal *)
+    A_PTI : REAL { EHMI };
+    A_PTD : REAL { EHMI };
+    A_CHKP : REAL { EHMI };  (* change, % *)
+    A_CHTI : REAL { EHMI };
+    A_CHTD : REAL { EHMI };
+    A_CLAMP : BOOL { EHMI };  (* proposal clamped *)
+    A_VALID : BOOL { EHMI };  (* a result exists *)
+    A_REASON : INT { EHMI };  (* abort reason *)
+    A_REFUSED : INT { EHMI };  (* start refused, reason *)
+    A_OKP : REAL { EHMI };  (* values before the last Apply *)
+    A_OTI : REAL { EHMI };
+    A_OTD : REAL { EHMI };
+    A_HASOLD : BOOL { EHMI };  (* Undo possible *)
+    A_TDATE : DINT { EHMI };  (* last result, YYYYMMDD *)
+    A_TTIME : INT { EHMI };  (* last result, hhmm *)
+    A_SWING : REAL { EHMI };  (* expected PV swing, +- % of span *)
+    A_PVBAD : BOOL { EHMI };  (* test: PV bad *)
+    A_GAINF : REAL := 1.0 { EHMI };  (* test: plant gain factor *)
+    A_STUCK : BOOL { EHMI };  (* test: valve stuck *)
+    A_NOISEA : REAL { EHMI };  (* test: PV noise, +- % of span *)
+    A_LOAD : REAL := 0.0 { EHMI };  (* test: plant load offset, % of span *)
+    A_ILK : BOOL { EHMI };  (* test: output interlocked by another function *)
+    A_SEQ : DINT { EHMI };  (* rec: steps since the last start, as digits *)
+    A_J0 : REAL { EHMI };  (* rec: output change at the relay start, % *)
+    A_JB : REAL { EHMI };  (* rec: first controller output after the hand-back minus Out0, % *)
+    A_REC : BOOL { EHMI };  (* rec: reset the step-response recorder (pulse) *)
+    A_RMAX : REAL { EHMI };  (* rec: highest PV since REC, % of span *)
+    A_RMIN : REAL { EHMI };  (* rec: lowest PV since REC, % of span *)
+    A_RT : REAL { EHMI };  (* rec: s since REC *)
+    A_TOUT : REAL { EHMI };  (* rec: last time the PV was outside SP +- 0.5 % of span, s since REC *)
+    A_TX : REAL { EHMI };  (* rec: first time the error was outside the PV guard since REC, s (0 none) *)
+    A_TA : REAL { EHMI };  (* rec: time of the last abort since REC, s *)
+    A_EMX : REAL { EHMI };  (* rec: largest error while the tuner drove, since REC, % of span *)
+    A_EVN : DINT { EHMI };  (* rec: tuner events counted *)
+    A_LEV : INT { EHMI };  (* rec: last tuner event *)
+    A_zStep : INT;
+    A_zTrk : BOOL;
+    A_zU : REAL;
+    A_zP : REAL;
+    (* ---- loop B: Model B, fast, high gain ---- *)
+    B_M : FB_FOPDT;
+    B_C : LibPid;
+    B_T : LibTune;
+    B_TR : TuneTrend;
+    B_PE : ARRAY[1..120] OF REAL;      (* trend of the last test: error, output *)
+    B_PU : ARRAY[1..120] OF REAL;
+    B_PV : REAL { EHMI };  (* PV, EU *)
+    B_SP : REAL { EHMI };  (* set value in force, EU *)
+    B_OUT : REAL { EHMI };  (* controller output, % *)
+    B_ERR : REAL { EHMI };  (* error, % of span *)
+    B_MODE : INT := 1 { EHMI };  (* operator: 1 Man, 2 Auto, 3 Cas (Auto after the first cycle) *)
+    B_OPSP : REAL := 50.0 { EHMI };  (* operator: set value *)
+    B_OPOUT : REAL := 25.0 { EHMI };  (* operator: manual output *)
+    B_RST : BOOL { EHMI };  (* operator: reset (pulse) *)
+    B_ACK : BOOL { EHMI };  (* operator: acknowledge (pulse) *)
+    B_KP : REAL := 2.0 { EHMI };  (* tuning in force: gain, % per % of span *)
+    B_TI : REAL := 120.0 { EHMI };  (* integral time, s *)
+    B_TD : REAL := 0.0 { EHMI };  (* derivative time, s *)
+    B_TRK : BOOL { EHMI };  (* the controller tracks (the tuner drives) *)
+    B_RULE : INT := 1 { EHMI };  (* tuner: 1 calm PI, 2 fast PI, 3 PID *)
+    B_CMD : INT { EHMI };  (* tuner: 1 start, 2 abort / close, 3 apply, 4 undo *)
+    B_TMAX : REAL := 1800.0 { EHMI };  (* tuner: time limit of a test, s *)
+    B_D0 : REAL := 10.0 { EHMI };  (* tuner: relay amplitude, % *)
+    B_STEP : INT { EHMI };  (* tuner step: 0 Idle, 1 Check, 2 Settle, 3 Relay, 4 Result, 9 Aborted *)
+    B_STEPT : REAL { EHMI };  (* s in the step *)
+    B_RUNT : REAL { EHMI };  (* s since Start *)
+    B_TUNE : BOOL { EHMI };  (* a test runs (the TUNE marker) *)
+    B_CYC : INT { EHMI };  (* relay cycles *)
+    B_GOOD : INT { EHMI };  (* measured cycles, 0..3 *)
+    B_PROG : REAL { EHMI };  (* progress, % *)
+    B_SETT : REAL { EHMI };  (* s steady in Settle *)
+    B_OUT0 : REAL { EHMI };  (* mean output before the test, % *)
+    B_DZ : REAL { EHMI };  (* relay amplitude used, % *)
+    B_HZ : REAL { EHMI };  (* hysteresis used, % of span *)
+    B_NOISE : REAL { EHMI };  (* noise measured, % of span *)
+    B_HMIN : REAL { EHMI };  (* shortest half cycle, s *)
+    B_KU : REAL { EHMI };  (* ultimate gain *)
+    B_TU : REAL { EHMI };  (* ultimate period, s *)
+    B_AMP : REAL { EHMI };  (* amplitude a, % of span *)
+    B_PKP : REAL { EHMI };  (* proposal *)
+    B_PTI : REAL { EHMI };
+    B_PTD : REAL { EHMI };
+    B_CHKP : REAL { EHMI };  (* change, % *)
+    B_CHTI : REAL { EHMI };
+    B_CHTD : REAL { EHMI };
+    B_CLAMP : BOOL { EHMI };  (* proposal clamped *)
+    B_VALID : BOOL { EHMI };  (* a result exists *)
+    B_REASON : INT { EHMI };  (* abort reason *)
+    B_REFUSED : INT { EHMI };  (* start refused, reason *)
+    B_OKP : REAL { EHMI };  (* values before the last Apply *)
+    B_OTI : REAL { EHMI };
+    B_OTD : REAL { EHMI };
+    B_HASOLD : BOOL { EHMI };  (* Undo possible *)
+    B_TDATE : DINT { EHMI };  (* last result, YYYYMMDD *)
+    B_TTIME : INT { EHMI };  (* last result, hhmm *)
+    B_SWING : REAL { EHMI };  (* expected PV swing, +- % of span *)
+    B_PVBAD : BOOL { EHMI };  (* test: PV bad *)
+    B_GAINF : REAL := 1.0 { EHMI };  (* test: plant gain factor *)
+    B_STUCK : BOOL { EHMI };  (* test: valve stuck *)
+    B_NOISEA : REAL { EHMI };  (* test: PV noise, +- % of span *)
+    B_LOAD : REAL := 0.0 { EHMI };  (* test: plant load offset, % of span *)
+    B_ILK : BOOL { EHMI };  (* test: output interlocked by another function *)
+    B_SEQ : DINT { EHMI };  (* rec: steps since the last start, as digits *)
+    B_J0 : REAL { EHMI };  (* rec: output change at the relay start, % *)
+    B_JB : REAL { EHMI };  (* rec: first controller output after the hand-back minus Out0, % *)
+    B_REC : BOOL { EHMI };  (* rec: reset the step-response recorder (pulse) *)
+    B_RMAX : REAL { EHMI };  (* rec: highest PV since REC, % of span *)
+    B_RMIN : REAL { EHMI };  (* rec: lowest PV since REC, % of span *)
+    B_RT : REAL { EHMI };  (* rec: s since REC *)
+    B_TOUT : REAL { EHMI };  (* rec: last time the PV was outside SP +- 0.5 % of span, s since REC *)
+    B_TX : REAL { EHMI };  (* rec: first time the error was outside the PV guard since REC, s (0 none) *)
+    B_TA : REAL { EHMI };  (* rec: time of the last abort since REC, s *)
+    B_EMX : REAL { EHMI };  (* rec: largest error while the tuner drove, since REC, % of span *)
+    B_EVN : DINT { EHMI };  (* rec: tuner events counted *)
+    B_LEV : INT { EHMI };  (* rec: last tuner event *)
+    B_zStep : INT;
+    B_zTrk : BOOL;
+    B_zU : REAL;
+    B_zP : REAL;
+    (* ---- loop R: Model A reverse acting (cooling) ---- *)
+    R_M : FB_FOPDT;
+    R_C : LibPid;
+    R_T : LibTune;
+    R_TR : TuneTrend;
+    R_PE : ARRAY[1..120] OF REAL;      (* trend of the last test: error, output *)
+    R_PU : ARRAY[1..120] OF REAL;
+    R_PV : REAL { EHMI };  (* PV, EU *)
+    R_SP : REAL { EHMI };  (* set value in force, EU *)
+    R_OUT : REAL { EHMI };  (* controller output, % *)
+    R_ERR : REAL { EHMI };  (* error, % of span *)
+    R_MODE : INT := 1 { EHMI };  (* operator: 1 Man, 2 Auto, 3 Cas (Auto after the first cycle) *)
+    R_OPSP : REAL := 50.0 { EHMI };  (* operator: set value *)
+    R_OPOUT : REAL := 50.0 { EHMI };  (* operator: manual output *)
+    R_RST : BOOL { EHMI };  (* operator: reset (pulse) *)
+    R_ACK : BOOL { EHMI };  (* operator: acknowledge (pulse) *)
+    R_KP : REAL := 2.0 { EHMI };  (* tuning in force: gain, % per % of span *)
+    R_TI : REAL := 120.0 { EHMI };  (* integral time, s *)
+    R_TD : REAL := 0.0 { EHMI };  (* derivative time, s *)
+    R_TRK : BOOL { EHMI };  (* the controller tracks (the tuner drives) *)
+    R_RULE : INT := 1 { EHMI };  (* tuner: 1 calm PI, 2 fast PI, 3 PID *)
+    R_CMD : INT { EHMI };  (* tuner: 1 start, 2 abort / close, 3 apply, 4 undo *)
+    R_TMAX : REAL := 1800.0 { EHMI };  (* tuner: time limit of a test, s *)
+    R_D0 : REAL := 10.0 { EHMI };  (* tuner: relay amplitude, % *)
+    R_STEP : INT { EHMI };  (* tuner step: 0 Idle, 1 Check, 2 Settle, 3 Relay, 4 Result, 9 Aborted *)
+    R_STEPT : REAL { EHMI };  (* s in the step *)
+    R_RUNT : REAL { EHMI };  (* s since Start *)
+    R_TUNE : BOOL { EHMI };  (* a test runs (the TUNE marker) *)
+    R_CYC : INT { EHMI };  (* relay cycles *)
+    R_GOOD : INT { EHMI };  (* measured cycles, 0..3 *)
+    R_PROG : REAL { EHMI };  (* progress, % *)
+    R_SETT : REAL { EHMI };  (* s steady in Settle *)
+    R_OUT0 : REAL { EHMI };  (* mean output before the test, % *)
+    R_DZ : REAL { EHMI };  (* relay amplitude used, % *)
+    R_HZ : REAL { EHMI };  (* hysteresis used, % of span *)
+    R_NOISE : REAL { EHMI };  (* noise measured, % of span *)
+    R_HMIN : REAL { EHMI };  (* shortest half cycle, s *)
+    R_KU : REAL { EHMI };  (* ultimate gain *)
+    R_TU : REAL { EHMI };  (* ultimate period, s *)
+    R_AMP : REAL { EHMI };  (* amplitude a, % of span *)
+    R_PKP : REAL { EHMI };  (* proposal *)
+    R_PTI : REAL { EHMI };
+    R_PTD : REAL { EHMI };
+    R_CHKP : REAL { EHMI };  (* change, % *)
+    R_CHTI : REAL { EHMI };
+    R_CHTD : REAL { EHMI };
+    R_CLAMP : BOOL { EHMI };  (* proposal clamped *)
+    R_VALID : BOOL { EHMI };  (* a result exists *)
+    R_REASON : INT { EHMI };  (* abort reason *)
+    R_REFUSED : INT { EHMI };  (* start refused, reason *)
+    R_OKP : REAL { EHMI };  (* values before the last Apply *)
+    R_OTI : REAL { EHMI };
+    R_OTD : REAL { EHMI };
+    R_HASOLD : BOOL { EHMI };  (* Undo possible *)
+    R_TDATE : DINT { EHMI };  (* last result, YYYYMMDD *)
+    R_TTIME : INT { EHMI };  (* last result, hhmm *)
+    R_SWING : REAL { EHMI };  (* expected PV swing, +- % of span *)
+    R_PVBAD : BOOL { EHMI };  (* test: PV bad *)
+    R_GAINF : REAL := 1.0 { EHMI };  (* test: plant gain factor *)
+    R_STUCK : BOOL { EHMI };  (* test: valve stuck *)
+    R_NOISEA : REAL { EHMI };  (* test: PV noise, +- % of span *)
+    R_LOAD : REAL := 100.0 { EHMI };  (* test: plant load offset, % of span *)
+    R_ILK : BOOL { EHMI };  (* test: output interlocked by another function *)
+    R_SEQ : DINT { EHMI };  (* rec: steps since the last start, as digits *)
+    R_J0 : REAL { EHMI };  (* rec: output change at the relay start, % *)
+    R_JB : REAL { EHMI };  (* rec: first controller output after the hand-back minus Out0, % *)
+    R_REC : BOOL { EHMI };  (* rec: reset the step-response recorder (pulse) *)
+    R_RMAX : REAL { EHMI };  (* rec: highest PV since REC, % of span *)
+    R_RMIN : REAL { EHMI };  (* rec: lowest PV since REC, % of span *)
+    R_RT : REAL { EHMI };  (* rec: s since REC *)
+    R_TOUT : REAL { EHMI };  (* rec: last time the PV was outside SP +- 0.5 % of span, s since REC *)
+    R_TX : REAL { EHMI };  (* rec: first time the error was outside the PV guard since REC, s (0 none) *)
+    R_TA : REAL { EHMI };  (* rec: time of the last abort since REC, s *)
+    R_EMX : REAL { EHMI };  (* rec: largest error while the tuner drove, since REC, % of span *)
+    R_EVN : DINT { EHMI };  (* rec: tuner events counted *)
+    R_LEV : INT { EHMI };  (* rec: last tuner event *)
+    R_zStep : INT;
+    R_zTrk : BOOL;
+    R_zU : REAL;
+    R_zP : REAL;
+    (* ---- the shared pop-up: PSEL = loop number (0 closed), Q_* = the selected loop ---- *)
+    PSEL : INT { EHMI };               (* selected loop, 0 = pop-up closed *)
+    PSELO : INT;
+    PLOCK : REAL;                      (* s: no write-back just after the selection changed *)
+    xWr : BOOL;
+    Q_PV : REAL { EHMI };
+    Q_SP : REAL { EHMI };
+    Q_OUT : REAL { EHMI };
+    Q_MODE : INT { EHMI };
+    Q_KP : REAL { EHMI };
+    Q_TI : REAL { EHMI };
+    Q_TD : REAL { EHMI };
+    Q_TRK : BOOL { EHMI };
+    Q_RULE : INT { EHMI };
+    Q_STEP : INT { EHMI };
+    Q_STEPT : REAL { EHMI };
+    Q_RUNT : REAL { EHMI };
+    Q_TUNE : BOOL { EHMI };
+    Q_CYC : INT { EHMI };
+    Q_GOOD : INT { EHMI };
+    Q_PROG : REAL { EHMI };
+    Q_SETT : REAL { EHMI };
+    Q_OUT0 : REAL { EHMI };
+    Q_DZ : REAL { EHMI };
+    Q_HZ : REAL { EHMI };
+    Q_NOISE : REAL { EHMI };
+    Q_KU : REAL { EHMI };
+    Q_TU : REAL { EHMI };
+    Q_AMP : REAL { EHMI };
+    Q_PKP : REAL { EHMI };
+    Q_PTI : REAL { EHMI };
+    Q_PTD : REAL { EHMI };
+    Q_CHKP : REAL { EHMI };
+    Q_CHTI : REAL { EHMI };
+    Q_CHTD : REAL { EHMI };
+    Q_CLAMP : BOOL { EHMI };
+    Q_VALID : BOOL { EHMI };
+    Q_REASON : INT { EHMI };
+    Q_REFUSED : INT { EHMI };
+    Q_OKP : REAL { EHMI };
+    Q_OTI : REAL { EHMI };
+    Q_OTD : REAL { EHMI };
+    Q_HASOLD : BOOL { EHMI };
+    Q_SWING : REAL { EHMI };
+    Q_D0 : REAL { EHMI };
+    Q_TMAX : REAL { EHMI };
+    Q_KP100 : INT { EHMI };            (* Kp x 100: page buttons step whole numbers only *)
+    Q_TI1 : INT { EHMI };              (* Ti, s *)
+    Q_TD1 : INT { EHMI };              (* Td, s *)
+    Q_RULEW : INT { EHMI };            (* rule chosen on the page *)
+    zKP100 : INT;
+    zTI1 : INT;
+    zTD1 : INT;
+    zRULEW : INT;
+    Q_CMD : INT { EHMI };              (* page: 1 start, 2 abort / close, 3 apply, 4 undo, 11 Man, 12 Auto *)
+    Q_ASK : BOOL { EHMI };             (* page: the start question is open *)
+    Q_TAB : INT := 1 { EHMI };         (* page: tab of the pop-up (version 2) *)
+    Q_DIR : BOOL { EHMI };
+    Q_OLO : REAL { EHMI };
+    Q_OHI : REAL { EHMI };
+    Q_GUARD : REAL { EHMI };
+    Q_TY : INT { EHMI };               (* last result: year, month, day, hour, minute *)
+    Q_TMO : INT { EHMI };
+    Q_TDY : INT { EHMI };
+    Q_THH : INT { EHMI };
+    Q_TMI : INT { EHMI };
+    Q_TRN : INT { EHMI };              (* trend points *)
+    Q_TRW : REAL { EHMI };             (* trend window, s *)
+    zDate : DINT;
+    zTime : INT;
+    Q_E1 : REAL { EHMI };
+    Q_E2 : REAL { EHMI };
+    Q_E3 : REAL { EHMI };
+    Q_E4 : REAL { EHMI };
+    Q_E5 : REAL { EHMI };
+    Q_E6 : REAL { EHMI };
+    Q_E7 : REAL { EHMI };
+    Q_E8 : REAL { EHMI };
+    Q_E9 : REAL { EHMI };
+    Q_E10 : REAL { EHMI };
+    Q_E11 : REAL { EHMI };
+    Q_E12 : REAL { EHMI };
+    Q_E13 : REAL { EHMI };
+    Q_E14 : REAL { EHMI };
+    Q_E15 : REAL { EHMI };
+    Q_E16 : REAL { EHMI };
+    Q_E17 : REAL { EHMI };
+    Q_E18 : REAL { EHMI };
+    Q_E19 : REAL { EHMI };
+    Q_E20 : REAL { EHMI };
+    Q_E21 : REAL { EHMI };
+    Q_E22 : REAL { EHMI };
+    Q_E23 : REAL { EHMI };
+    Q_E24 : REAL { EHMI };
+    Q_E25 : REAL { EHMI };
+    Q_E26 : REAL { EHMI };
+    Q_E27 : REAL { EHMI };
+    Q_E28 : REAL { EHMI };
+    Q_E29 : REAL { EHMI };
+    Q_E30 : REAL { EHMI };
+    Q_E31 : REAL { EHMI };
+    Q_E32 : REAL { EHMI };
+    Q_E33 : REAL { EHMI };
+    Q_E34 : REAL { EHMI };
+    Q_E35 : REAL { EHMI };
+    Q_E36 : REAL { EHMI };
+    Q_E37 : REAL { EHMI };
+    Q_E38 : REAL { EHMI };
+    Q_E39 : REAL { EHMI };
+    Q_E40 : REAL { EHMI };
+    Q_E41 : REAL { EHMI };
+    Q_E42 : REAL { EHMI };
+    Q_E43 : REAL { EHMI };
+    Q_E44 : REAL { EHMI };
+    Q_E45 : REAL { EHMI };
+    Q_E46 : REAL { EHMI };
+    Q_E47 : REAL { EHMI };
+    Q_E48 : REAL { EHMI };
+    Q_E49 : REAL { EHMI };
+    Q_E50 : REAL { EHMI };
+    Q_E51 : REAL { EHMI };
+    Q_E52 : REAL { EHMI };
+    Q_E53 : REAL { EHMI };
+    Q_E54 : REAL { EHMI };
+    Q_E55 : REAL { EHMI };
+    Q_E56 : REAL { EHMI };
+    Q_E57 : REAL { EHMI };
+    Q_E58 : REAL { EHMI };
+    Q_E59 : REAL { EHMI };
+    Q_E60 : REAL { EHMI };
+    Q_E61 : REAL { EHMI };
+    Q_E62 : REAL { EHMI };
+    Q_E63 : REAL { EHMI };
+    Q_E64 : REAL { EHMI };
+    Q_E65 : REAL { EHMI };
+    Q_E66 : REAL { EHMI };
+    Q_E67 : REAL { EHMI };
+    Q_E68 : REAL { EHMI };
+    Q_E69 : REAL { EHMI };
+    Q_E70 : REAL { EHMI };
+    Q_E71 : REAL { EHMI };
+    Q_E72 : REAL { EHMI };
+    Q_E73 : REAL { EHMI };
+    Q_E74 : REAL { EHMI };
+    Q_E75 : REAL { EHMI };
+    Q_E76 : REAL { EHMI };
+    Q_E77 : REAL { EHMI };
+    Q_E78 : REAL { EHMI };
+    Q_E79 : REAL { EHMI };
+    Q_E80 : REAL { EHMI };
+    Q_E81 : REAL { EHMI };
+    Q_E82 : REAL { EHMI };
+    Q_E83 : REAL { EHMI };
+    Q_E84 : REAL { EHMI };
+    Q_E85 : REAL { EHMI };
+    Q_E86 : REAL { EHMI };
+    Q_E87 : REAL { EHMI };
+    Q_E88 : REAL { EHMI };
+    Q_E89 : REAL { EHMI };
+    Q_E90 : REAL { EHMI };
+    Q_E91 : REAL { EHMI };
+    Q_E92 : REAL { EHMI };
+    Q_E93 : REAL { EHMI };
+    Q_E94 : REAL { EHMI };
+    Q_E95 : REAL { EHMI };
+    Q_E96 : REAL { EHMI };
+    Q_E97 : REAL { EHMI };
+    Q_E98 : REAL { EHMI };
+    Q_E99 : REAL { EHMI };
+    Q_E100 : REAL { EHMI };
+    Q_E101 : REAL { EHMI };
+    Q_E102 : REAL { EHMI };
+    Q_E103 : REAL { EHMI };
+    Q_E104 : REAL { EHMI };
+    Q_E105 : REAL { EHMI };
+    Q_E106 : REAL { EHMI };
+    Q_E107 : REAL { EHMI };
+    Q_E108 : REAL { EHMI };
+    Q_E109 : REAL { EHMI };
+    Q_E110 : REAL { EHMI };
+    Q_E111 : REAL { EHMI };
+    Q_E112 : REAL { EHMI };
+    Q_E113 : REAL { EHMI };
+    Q_E114 : REAL { EHMI };
+    Q_E115 : REAL { EHMI };
+    Q_E116 : REAL { EHMI };
+    Q_E117 : REAL { EHMI };
+    Q_E118 : REAL { EHMI };
+    Q_E119 : REAL { EHMI };
+    Q_E120 : REAL { EHMI };
+    Q_U1 : REAL { EHMI };
+    Q_U2 : REAL { EHMI };
+    Q_U3 : REAL { EHMI };
+    Q_U4 : REAL { EHMI };
+    Q_U5 : REAL { EHMI };
+    Q_U6 : REAL { EHMI };
+    Q_U7 : REAL { EHMI };
+    Q_U8 : REAL { EHMI };
+    Q_U9 : REAL { EHMI };
+    Q_U10 : REAL { EHMI };
+    Q_U11 : REAL { EHMI };
+    Q_U12 : REAL { EHMI };
+    Q_U13 : REAL { EHMI };
+    Q_U14 : REAL { EHMI };
+    Q_U15 : REAL { EHMI };
+    Q_U16 : REAL { EHMI };
+    Q_U17 : REAL { EHMI };
+    Q_U18 : REAL { EHMI };
+    Q_U19 : REAL { EHMI };
+    Q_U20 : REAL { EHMI };
+    Q_U21 : REAL { EHMI };
+    Q_U22 : REAL { EHMI };
+    Q_U23 : REAL { EHMI };
+    Q_U24 : REAL { EHMI };
+    Q_U25 : REAL { EHMI };
+    Q_U26 : REAL { EHMI };
+    Q_U27 : REAL { EHMI };
+    Q_U28 : REAL { EHMI };
+    Q_U29 : REAL { EHMI };
+    Q_U30 : REAL { EHMI };
+    Q_U31 : REAL { EHMI };
+    Q_U32 : REAL { EHMI };
+    Q_U33 : REAL { EHMI };
+    Q_U34 : REAL { EHMI };
+    Q_U35 : REAL { EHMI };
+    Q_U36 : REAL { EHMI };
+    Q_U37 : REAL { EHMI };
+    Q_U38 : REAL { EHMI };
+    Q_U39 : REAL { EHMI };
+    Q_U40 : REAL { EHMI };
+    Q_U41 : REAL { EHMI };
+    Q_U42 : REAL { EHMI };
+    Q_U43 : REAL { EHMI };
+    Q_U44 : REAL { EHMI };
+    Q_U45 : REAL { EHMI };
+    Q_U46 : REAL { EHMI };
+    Q_U47 : REAL { EHMI };
+    Q_U48 : REAL { EHMI };
+    Q_U49 : REAL { EHMI };
+    Q_U50 : REAL { EHMI };
+    Q_U51 : REAL { EHMI };
+    Q_U52 : REAL { EHMI };
+    Q_U53 : REAL { EHMI };
+    Q_U54 : REAL { EHMI };
+    Q_U55 : REAL { EHMI };
+    Q_U56 : REAL { EHMI };
+    Q_U57 : REAL { EHMI };
+    Q_U58 : REAL { EHMI };
+    Q_U59 : REAL { EHMI };
+    Q_U60 : REAL { EHMI };
+    Q_U61 : REAL { EHMI };
+    Q_U62 : REAL { EHMI };
+    Q_U63 : REAL { EHMI };
+    Q_U64 : REAL { EHMI };
+    Q_U65 : REAL { EHMI };
+    Q_U66 : REAL { EHMI };
+    Q_U67 : REAL { EHMI };
+    Q_U68 : REAL { EHMI };
+    Q_U69 : REAL { EHMI };
+    Q_U70 : REAL { EHMI };
+    Q_U71 : REAL { EHMI };
+    Q_U72 : REAL { EHMI };
+    Q_U73 : REAL { EHMI };
+    Q_U74 : REAL { EHMI };
+    Q_U75 : REAL { EHMI };
+    Q_U76 : REAL { EHMI };
+    Q_U77 : REAL { EHMI };
+    Q_U78 : REAL { EHMI };
+    Q_U79 : REAL { EHMI };
+    Q_U80 : REAL { EHMI };
+    Q_U81 : REAL { EHMI };
+    Q_U82 : REAL { EHMI };
+    Q_U83 : REAL { EHMI };
+    Q_U84 : REAL { EHMI };
+    Q_U85 : REAL { EHMI };
+    Q_U86 : REAL { EHMI };
+    Q_U87 : REAL { EHMI };
+    Q_U88 : REAL { EHMI };
+    Q_U89 : REAL { EHMI };
+    Q_U90 : REAL { EHMI };
+    Q_U91 : REAL { EHMI };
+    Q_U92 : REAL { EHMI };
+    Q_U93 : REAL { EHMI };
+    Q_U94 : REAL { EHMI };
+    Q_U95 : REAL { EHMI };
+    Q_U96 : REAL { EHMI };
+    Q_U97 : REAL { EHMI };
+    Q_U98 : REAL { EHMI };
+    Q_U99 : REAL { EHMI };
+    Q_U100 : REAL { EHMI };
+    Q_U101 : REAL { EHMI };
+    Q_U102 : REAL { EHMI };
+    Q_U103 : REAL { EHMI };
+    Q_U104 : REAL { EHMI };
+    Q_U105 : REAL { EHMI };
+    Q_U106 : REAL { EHMI };
+    Q_U107 : REAL { EHMI };
+    Q_U108 : REAL { EHMI };
+    Q_U109 : REAL { EHMI };
+    Q_U110 : REAL { EHMI };
+    Q_U111 : REAL { EHMI };
+    Q_U112 : REAL { EHMI };
+    Q_U113 : REAL { EHMI };
+    Q_U114 : REAL { EHMI };
+    Q_U115 : REAL { EHMI };
+    Q_U116 : REAL { EHMI };
+    Q_U117 : REAL { EHMI };
+    Q_U118 : REAL { EHMI };
+    Q_U119 : REAL { EHMI };
+    Q_U120 : REAL { EHMI };
+    L1_LP : INT { EHMI };             (* event log line 1: loop number, event, reason, date, time *)
+    L1_EV : INT { EHMI };
+    L1_RS : INT { EHMI };
+    L1_MO : INT { EHMI };
+    L1_DY : INT { EHMI };
+    L1_HH : INT { EHMI };
+    L1_MI : INT { EHMI };
+    L2_LP : INT { EHMI };             (* event log line 2: loop number, event, reason, date, time *)
+    L2_EV : INT { EHMI };
+    L2_RS : INT { EHMI };
+    L2_MO : INT { EHMI };
+    L2_DY : INT { EHMI };
+    L2_HH : INT { EHMI };
+    L2_MI : INT { EHMI };
+    L3_LP : INT { EHMI };             (* event log line 3: loop number, event, reason, date, time *)
+    L3_EV : INT { EHMI };
+    L3_RS : INT { EHMI };
+    L3_MO : INT { EHMI };
+    L3_DY : INT { EHMI };
+    L3_HH : INT { EHMI };
+    L3_MI : INT { EHMI };
+    L4_LP : INT { EHMI };             (* event log line 4: loop number, event, reason, date, time *)
+    L4_EV : INT { EHMI };
+    L4_RS : INT { EHMI };
+    L4_MO : INT { EHMI };
+    L4_DY : INT { EHMI };
+    L4_HH : INT { EHMI };
+    L4_MI : INT { EHMI };
+    L5_LP : INT { EHMI };             (* event log line 5: loop number, event, reason, date, time *)
+    L5_EV : INT { EHMI };
+    L5_RS : INT { EHMI };
+    L5_MO : INT { EHMI };
+    L5_DY : INT { EHMI };
+    L5_HH : INT { EHMI };
+    L5_MI : INT { EHMI };
+    L6_LP : INT { EHMI };             (* event log line 6: loop number, event, reason, date, time *)
+    L6_EV : INT { EHMI };
+    L6_RS : INT { EHMI };
+    L6_MO : INT { EHMI };
+    L6_DY : INT { EHMI };
+    L6_HH : INT { EHMI };
+    L6_MI : INT { EHMI };
+END_VAR
+VAR_EXTERNAL
+    RTC : RTC_TYPE;                   (* controller clock (UTC), system variable: VAR_EXTERNAL, a plain VAR stays 0 *) (* ONLINE *)
+END_VAR

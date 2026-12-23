@@ -1,0 +1,94 @@
+VAR_INPUT
+    Pv : REAL;                      (* the loop's PV, EU *)
+    PvBad : BOOL;
+    Sp : REAL;                      (* the PI's set value, EU *)
+    Out : REAL;                     (* the PI's own output, % (what the actuator gets while the tuner does not drive) *)
+    Auto : BOOL;                    (* the PI controls (its ENABLE); FALSE stops a test like a mode change *)
+    OutLo : REAL;                   (* the PID's output limits, % *)
+    OutHi : REAL := 100.0;
+    Dir : BOOL;                     (* TRUE direct (output up lowers the PV); FALSE reverse, as a heating PI *)
+    PvLo : REAL;                    (* the PID's PV span *)
+    PvHi : REAL := 100.0;
+    Ilk : BOOL;                     (* the output is interlocked or tracked by another function *)
+    GroupBusy : BOOL;               (* another tuner of the same plant group runs *)
+    D0 : REAL := 10.0;              (* relay amplitude, % *)
+    H0 : REAL := 0.5;               (* hysteresis, % of span *)
+    TSet : REAL := 30.0;            (* s *)
+    Band : REAL := 2.0;             (* % of span *)
+    TMax : REAL := 1800.0;          (* s *)
+    Guard : REAL := 10.0;           (* % of span *)
+    KpMin : REAL := 0.1;
+    KpMax : REAL := 20.0;
+    TiMin : REAL := 5.0;
+    TiMax : REAL := 3600.0;
+    DateNow : DINT;                 (* YYYYMMDD, for the time of the last tuning *)
+    TimeNow : INT;                  (* hhmm *)
+    TS : REAL := 0.1;
+END_VAR
+
+VAR_IN_OUT
+    Pband : REAL;                   (* the PI's proportional band, EU (gain = 100 / Pband % per EU): Apply / Undo only *)
+    Ti : REAL;                      (* the PI's integral time, s *)
+    Cmd : INT;                      (* operator: 1 start, 2 abort / close, 3 apply, 4 undo; cleared here *)
+    Rule : INT;                     (* 1 calm PI, 2 fast PI (3 PID is set back to 1: the PI has no D) *)
+END_VAR
+
+VAR_OUTPUT
+    Drive : BOOL;                     (* the selector: TRUE = the actuator gets DriveVal, not the PI's output *)
+    DriveVal : REAL;
+    Step : INT;
+    StepT : REAL;
+    RunT : REAL;
+    Running : BOOL;                 (* also the TUNE marker on the plant page *)
+    Cycle : INT;
+    Good : INT;
+    Progress : REAL;
+    SetT : REAL;
+    Out0 : REAL;
+    Dz : REAL;
+    Hz : REAL;
+    Noise : REAL;
+    HalfMin : REAL;
+    Ku : REAL;
+    Tu : REAL;
+    Amp : REAL;
+    PPband : REAL;                  (* proposal in the PI's own units: band, EU *)
+    PTi : REAL;
+    PKpN : REAL;                    (* proposal normalised, % per % of span *)
+    KpN : REAL;                     (* present gain normalised *)
+    ChPb : REAL;                    (* change against the present values, % *)
+    ChTi : REAL;
+    Clamp : BOOL;
+    Valid : BOOL;
+    Reason : INT;
+    Refused : INT;
+    Event : INT;                    (* one call: 1 started, 2 result, 3 aborted, 4 refused, 5 applied, 6 undone *)
+    OldPb : REAL;                   (* the values before the last Apply (Undo puts them back) *)
+    OldTi : REAL;
+    HasOld : BOOL;
+    TDate : DINT;                   (* last result: YYYYMMDD, hhmm *)
+    TTime : INT;
+    Swing : REAL;                   (* expected PV swing, +- % of span, for the start question *)
+END_VAR
+
+VAR
+    zCore : TuneCore;
+    zSpan : REAL;
+    zE : REAL;
+    zStart : BOOL;
+    zAbort : BOOL;
+    zClose : BOOL;
+    zFirst : BOOL := TRUE;
+END_VAR
+
+VAR RETAIN
+    rPb : REAL;
+    rTi : REAL;
+    rSet : BOOL;
+    rRule : INT;
+    rOldPb : REAL;
+    rOldTi : REAL;
+    rHasOld : BOOL;
+    rDate : DINT;
+    rTime : INT;
+END_VAR
