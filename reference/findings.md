@@ -453,8 +453,17 @@ default in Git Bash on Windows, `proxmox` elsewhere.
   - A command that does not end by itself blocks the next one (`mosquitto_sub.exe -W` does not end under the
     guest agent; `-C <n>` does).
   - The guest agent can be away for a while without the VM being down (**seen**: minutes after a boot, and at
-    odd moments under load): `vm.sh` asks again for a minute, then says `vm.sh: the Engineer machine does not
-    answer`. A command the agent never took was not run, so asking again is safe.
+    odd moments under load): `vm.sh` asks again for a minute, then ends with `vm.sh: MAY HAVE STARTED: the Engineer
+    machine does not answer`, exit code 121. The agent can go quiet after it has started the command (fault 1
+    below), and `vm.sh` cannot tell that from a request that never arrived. The tries within one call are safe
+    (they carry the same token), but a new call has a new token and would run the command a second time: look at
+    the state the command was meant to change before you send it again. (Until a review of 2026-12-25 the message
+    said the command did not reach the machine and could be sent again: wrong for the case of fault 1.) The same
+    holds for a call that fails in another way after the request was sent: the connection to the Proxmox host
+    lost, or an answer that cannot be read. These also end with `MAY HAVE STARTED`, exit code 121. Only when the
+    host refuses the call because the VM is not running or does not exist does `vm.sh` say `guest exec failed,
+    nothing was started`, exit code 1. Before, every such failure ended with `guest exec failed`, exit code 1, and
+    said nothing about whether the command had run.
   - Two faults in that retry and in timed-out commands, found 2026-12-25 on the VM of another skill built on
     this transport, under load, and fixed here the same day (the same transport is copied into every skill of
     this family):
@@ -488,11 +497,17 @@ default in Git Bash on Windows, `proxmox` elsewhere.
     prints no marker and also ends with `WRONG ANSWER` (125), although it never ran (the PowerShell error follows
     the message); and a `pipe` script cannot begin with `using` or `#requires`, which must come first. `ps` and
     `ui` run the script from a file and are not affected. Exit code 125 also comes when the token file cannot be
-    written (nothing ran). These codes belong to this transport: a script of your own that exits 124, 125 or 126
-    looks the same, so go by the message, not the code alone.
+    written (nothing ran). These codes belong to this transport: a script of your own that exits 121, 124, 125 or
+    126 looks the same, so go by the message (on stdout or stderr), not the code alone.
     **Proven** 2026-12-25, offline with a stand-in for the Proxmox host, and live on the Engineer VM: a command
     that slept 20 s under an agent that waited 5 s, with a stand-in that let the first request through and then
-    played the quiet agent, was refused on the retry (`ALREADY STARTED`, 126) and ran exactly once; a timed-out
+    played the quiet agent, was refused on the retry (`ALREADY STARTED`, 126) and ran exactly once. The quiet
+    agent was simulated, also in the live test, and the retry came while the first run was going on; a retry in
+    the moment the first one is starting is not proven live (the token file is created with `CreateNew`, which
+    only one of two requests can do). Offline only: a stand-in that lets the first request through and then
+    stays quiet for every try ends with `MAY HAVE STARTED` (121) after six identical requests; a connection lost,
+    no answer at all and an answer cut off each end with 121 after one request, and a VM that is not running or
+    does not exist with `nothing was started` (1). A timed-out
     `ps` (124) followed by four other commands gave each of them its own output; a timed-out `ui` (124) made the
     next `ui` end with `BUSY` (125), and the one after it, once the first had ended, its own output; a 900 kB file
     went up and came back identical. Live after the review, same day: a 2.5 MB file (four pieces), then a 1.6 MB

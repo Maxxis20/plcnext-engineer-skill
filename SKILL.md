@@ -71,10 +71,15 @@ $P shot out.png               # screenshot of the whole desktop. Read the PNG.
   240 s for `open`; the others finish within 30 s. One `wait` per call, of at most 150 s; wait again if needed.
   If your harness moves a long call to the background, wait for its result: never start another command against
   the Engineer machine while one runs.
-- A command that ends with `vm.sh: the Engineer machine does not answer` did not reach the machine at all (it is
-  off, starting, or hung; the transport has already tried for a minute): nothing is wrong with the project or the
-  controller. Try once more after two minutes; if it fails again, tell the user and do not go on.
 - Proxmox transport only, go by the message (a script of your own may exit with the same codes):
+  - `MAY HAVE STARTED: the Engineer machine does not answer` (121): the guest agent was quiet for a minute (the
+    machine is off, starting, hung or under load); nothing is wrong with the project or the controller. The first
+    request may have started the command before the agent went quiet, and a new call would run it a second time.
+    Wait two minutes, then look at the state it was meant to change (a file, a window, `errors`, `vm.sh shot`), and
+    send it again only if it did not happen. If the machine still does not answer, tell the user and do not go on.
+    The same `MAY HAVE STARTED` (121) comes when the connection to the Proxmox host broke during the call or the
+    answer could not be read: look before you send it again, the same way. `guest exec failed, nothing was
+    started` (1) means the host refused the call (the VM is not running or does not exist): nothing ran.
   - `ALREADY STARTED` (126), `TIMEOUT` (124; from `ui`: `TIMEOUT (still running in the desktop session ...)`),
     `WRONG ANSWER` (125): the command may be running or have run, and its output is lost. Never send it again
     blindly: look first at the state it was meant to change (a file, a window, `errors`), wait for a running one

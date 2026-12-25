@@ -48,19 +48,31 @@ SSH=(ssh -o BatchMode=yes -o ControlMaster=auto -o "ControlPath=/tmp/plcvm-%r@%h
 
 # guest exec with stdin, prints stdout, stderr to stderr, returns the guest exit code
 gx() { # gx <timeout> <command...>   (stdin is passed to the command)
-  local t=$1 in out err try; shift; in=$(cat); err=$(mktemp)
-  for try in 1 2 3 4 5 6; do          # a guest agent that is not running was not given the command: asking again is safe
+  local t=$1 in out err try quiet=0; shift; in=$(cat); err=$(mktemp)
+  # "guest agent is not running" usually means the command was not given, but under load the agent can also go quiet
+  # after it has started it. Asking again within this call is safe only because of the token (guard).
+  for try in 1 2 3 4 5 6; do
     out=$(printf '%s' "$in" | "${SSH[@]}" "qm guest exec $VMID --pass-stdin 1 --timeout $t -- $*" 2>"$err") && break
     grep -q "guest agent is not running" "$err" || break
     [ $try = 6 ] || sleep 10
   done
-  if [ -z "$out" ] && [ -s "$err" ] && ! grep -q "guest agent is not running" "$err"; then
-    echo "vm.sh: guest exec failed: $(head -1 "$err")" >&2; rm -f "$err"; return 1; fi
+  grep -q "guest agent is not running" "$err" && quiet=1
+  if [ -z "$out" ] && [ -s "$err" ] && [ $quiet = 0 ]; then
+    if grep -qE "VM [0-9]+ is not running|does not exist" "$err"; then     # refused by the node: nothing reached the guest
+      echo "vm.sh: guest exec failed, nothing was started: $(head -1 "$err")" >&2; rm -f "$err"; return 1; fi
+    # any other failure (the connection to the node lost, qm ended badly) can come after the request reached the guest
+    echo "vm.sh: MAY HAVE STARTED: guest exec failed ($(head -1 "$err")). The request may have reached the Engineer machine:" \
+         "look at the state the command was meant to change before you send it again" >&2; rm -f "$err"; return 121; fi
   grep -v "guest agent is not running" "$err" >&2 || true; rm -f "$err"
   printf '%s' "$out" | python3 -c '
 import sys, json, re, base64
 try: d = json.load(sys.stdin)
-except ValueError: sys.exit("vm.sh: the Engineer machine does not answer (guest agent not running for a minute: the VM is off, starting or hung)")
+except ValueError:   # the first request may still have started the command, and a new call has a new token
+    if sys.argv[2] != "1": sys.stderr.write("vm.sh: MAY HAVE STARTED: the answer of the Engineer machine could not be read. The command"
+                                            " may have run: look at the state it was meant to change before you send it again\n"); sys.exit(121)
+    sys.stderr.write("vm.sh: MAY HAVE STARTED: the Engineer machine does not answer (guest agent not running for a minute: the VM is off,"
+                     " starting, hung or under load). The first request may have started the command before the agent went quiet:"
+                     " look at the state it was meant to change before you send it again\n"); sys.exit(121)
 if "exitcode" not in d and not d.get("exited"):
     sys.stderr.write("vm.sh: TIMEOUT, the command still runs in the guest (pid %s), its output is lost\n" % d.get("pid")); sys.exit(124)
 out = d.get("out-data", "").replace("\r\n", "\n")
@@ -78,7 +90,7 @@ if want:
 sys.stdout.write(out)
 if err.strip(): sys.stderr.write(err + "\n")
 if d.get("out-truncated") or d.get("err-truncated"): sys.stderr.write("vm.sh: OUTPUT TRUNCATED by the guest agent\n")
-sys.exit(d.get("exitcode", 1))' "$*"
+sys.exit(d.get("exitcode", 1))' "$*" "$quiet"
 }
 
 # The guest agent can go quiet under load after it has started a command, and gx then asks again. The token, one per call,
