@@ -12,6 +12,7 @@
 #   vm.sh gui 'click x y' 'keys {F5}' ...   mouse/keyboard on the desktop (see win/gui.ps1), then a screenshot path
 #   vm.sh uia 'invoke <id>' 'find <regex>' ...  Engineer controls by UI Automation id (see win/uia.ps1)
 #   vm.sh key <qemu key> ...          proxmox only: console keys, e.g. ret, esc, ctrl-alt-delete
+#   vm.sh stopui                      proxmox only: end a ui script that hangs (after BUSY), in the middle of its work
 #
 # 'ui' needs a user logged on at the screen. One ui command at a time.
 set -euo pipefail
@@ -34,8 +35,8 @@ if [ "$PXE_TRANSPORT" = local ]; then            # ---- on the Engineer machine 
     gui)   shift; powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(w "$S/win/gui.ps1")" "$@" </dev/null | tr -d '\r'; sleep 1
            "$0" shot "${PLCVM_SHOT:-${TMPDIR:-/tmp}/pxe-gui.png}" ;;
     uia)   shift; powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(w "$S/win/uia.ps1")" "$@" </dev/null | tr -d '\r' ;;
-    key)   echo "vm.sh key: only with the proxmox transport" >&2; exit 2 ;;
-    *) sed -n 2,16p "$0"; exit 2 ;;
+    key|stopui) echo "vm.sh $1: only with the proxmox transport" >&2; exit 2 ;;
+    *) sed -n 2,17p "$0"; exit 2 ;;
   esac
   exit
 fi
@@ -57,28 +58,54 @@ gx() { # gx <timeout> <command...>   (stdin is passed to the command)
     echo "vm.sh: guest exec failed: $(head -1 "$err")" >&2; rm -f "$err"; return 1; fi
   grep -v "guest agent is not running" "$err" >&2 || true; rm -f "$err"
   printf '%s' "$out" | python3 -c '
-import sys, json
+import sys, json, re, base64
 try: d = json.load(sys.stdin)
 except ValueError: sys.exit("vm.sh: the Engineer machine does not answer (guest agent not running for a minute: the VM is off, starting or hung)")
-sys.stdout.write(d.get("out-data", "").replace("\r\n", "\n"))
-e = "\n".join(l for l in d.get("err-data", "").splitlines() if not l.startswith(("#< CLIXML", "<Objs")))
-if e.strip(): sys.stderr.write(e + "\n")
+if "exitcode" not in d and not d.get("exited"):
+    sys.stderr.write("vm.sh: TIMEOUT, the command still runs in the guest (pid %s), its output is lost\n" % d.get("pid")); sys.exit(124)
+out = d.get("out-data", "").replace("\r\n", "\n")
+err = "\n".join(l for l in d.get("err-data", "").splitlines() if not l.startswith(("#< CLIXML", "<Objs")))
+# The result of a command that timed out stays in the guest agent; a later command that gets the same process id was
+# answered with it once. Every script therefore prints its own marker first (pse), and another answer is refused.
+m = re.search(r"-EncodedCommand (\S+)", sys.argv[1])
+want = m and re.search(r"#ans-\d+-\d+-\d+", base64.b64decode(m.group(1)).decode("utf-16le"))
+if want:
+    first, _, rest = out.partition("\n")
+    if first.strip().lstrip("\ufeff") != want.group(0):     # a byte-order mark may come before the first line
+        sys.stderr.write("vm.sh: WRONG ANSWER: the guest agent gave no marker of this command; it may have run (its output is lost),"
+                         " or it did not parse and never ran (the PowerShell error, if any, follows)\n" + err + "\n"); sys.exit(125)
+    out = rest
+sys.stdout.write(out)
+if err.strip(): sys.stderr.write(err + "\n")
 if d.get("out-truncated") or d.get("err-truncated"): sys.stderr.write("vm.sh: OUTPUT TRUNCATED by the guest agent\n")
-sys.exit(d.get("exitcode", 1))'
+sys.exit(d.get("exitcode", 1))' "$*"
 }
 
+# The guest agent can go quiet under load after it has started a command, and gx then asks again. The token, one per call,
+# makes the second request a refusal instead of a second run (a setup once started three times without it).
+guard() { cat <<PS
+\$t='C:\\agentwork\\plcnext\\run\\tok-$(date +%s)-$$-$RANDOM'; New-Item -ItemType Directory -Force (Split-Path \$t) | Out-Null
+try { [IO.File]::Open(\$t,'CreateNew').Close() } catch { if(Test-Path \$t){ 'ALREADY STARTED: the guest agent lost contact after the start; this command was not run twice, its output is lost'; exit 126 }; 'the token file could not be written, nothing was run: ' + \$_.Exception.Message; exit 125 }
+Get-ChildItem (Split-Path \$t) -Filter 'tok-*' | ? { \$_.LastWriteTime -lt (Get-Date).AddDays(-1) } | Remove-Item -Force -ErrorAction SilentlyContinue
+PS
+}
 enc() { printf '%s' "$1" | iconv -f utf-8 -t utf-16le | base64 | tr -d '\n'; }
-pse() { echo "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand $(enc "$1")"; }
+pse() { echo "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand $(enc "$(mark)$1")"; }
+mark() { echo "[Console]::Out.WriteLine('#ans-$(date +%s)-$$-$RANDOM'); "; }
 
 put() { # put <local> <win path>: base64 over stdin in 700 kB pieces
-  local src=$1 dst=$2 first=1 part
+  local src=$1 dst=$2 part off=0 want have
   local tmp; tmp=$(mktemp -d); split -b 700000 "$src" "$tmp/p."   # the guest agent takes 1 MiB of input per call: 700 kB is 933 kB as base64
-  for part in "$tmp"/p.*; do
-    local mode; [ $first = 1 ] && mode=Create || mode=Append; first=0
-    base64 < "$part" | tr -d '\n' | gx 120 "$(pse "\$d=[Convert]::FromBase64String([Console]::In.ReadToEnd()); New-Item -ItemType Directory -Force (Split-Path '$dst') | Out-Null; \$f=[IO.File]::Open('$dst','$mode'); \$f.Write(\$d,0,\$d.Length); \$f.Close()")"
+  for part in "$tmp"/p.*; do   # each piece goes to its own offset and none cuts the file: a repeated or late piece does no harm
+    [ -e "$part" ] || continue                       # an empty file has no pieces
+    base64 < "$part" | tr -d '\n' | gx 120 "$(pse "\$d=[Convert]::FromBase64String([Console]::In.ReadToEnd()); New-Item -ItemType Directory -Force (Split-Path '$dst') | Out-Null; \$f=[IO.File]::Open('$dst','OpenOrCreate'); \$null=\$f.Seek($off,'Begin'); \$f.Write(\$d,0,\$d.Length); \$f.Close()")" || { rm -rf "$tmp"; echo "vm.sh put: $dst is not complete" >&2; return 1; }
+    off=$((off + $(wc -c < "$part")))
   done
-  [ $first = 1 ] && : | gx 60 "$(pse "New-Item -ItemType File -Force '$dst' | Out-Null")"
   rm -rf "$tmp"
+  # what an older, longer file left behind is cut off; then the content is compared: the size alone would hide a missing piece
+  want=$(shasum -a 256 "$src" | cut -c1-64)
+  have=$(: | gx 120 "$(pse "New-Item -ItemType Directory -Force (Split-Path '$dst') | Out-Null; \$f=[IO.File]::Open('$dst','OpenOrCreate'); \$f.SetLength($off); \$f.Close(); (Get-FileHash -LiteralPath '$dst' -Algorithm SHA256).Hash.ToLower()")" | tr -d '\r\n ')
+  [ "$want" = "$have" ] || { echo "vm.sh put: $dst differs from $src after the copy" >&2; return 1; }
 }
 get() { # get <win path> <local>: base64 in 240 kB pieces
   local src=$1 dst=$2 off=0 n=240000 len   # small pieces: the guest agent drops larger outputs
@@ -88,6 +115,7 @@ get() { # get <win path> <local>: base64 in 240 kB pieces
     : | gx 120 "$(pse "\$f=[IO.File]::OpenRead('$src'); \$null=\$f.Seek($off,'Begin'); \$b=New-Object byte[] $n; \$r=\$f.Read(\$b,0,$n); \$f.Close(); [Convert]::ToBase64String(\$b,0,\$r)")" | base64 -d >> "$dst"
     off=$((off + n))
   done
+  [ "$(wc -c < "$dst" | tr -d ' ')" = "$len" ] || { echo "vm.sh get: $dst has $(wc -c < "$dst" | tr -d ' ') bytes, expected ${len:-unknown}" >&2; return 1; }
 }
 once() { # once <local> <win path>: put, unless this exact file went up in the last hour
   local h m; h=$(shasum "$1" | cut -c1-16); m="/tmp/plcvm-$VMID-$(basename "$1")-$h"
@@ -98,29 +126,33 @@ script() { local s=${1:-}; [ "$s" = - ] && s=$(cat); printf '%s' "$s"; }
 
 case "${1:-}" in
   ps)  s=$(script "${2:-}")
-       printf '%s' "$s" | base64 | tr -d '\n' | gx "${3:-120}" "$(pse '$w="C:\agentwork\plcnext\run"; New-Item -ItemType Directory -Force $w | Out-Null; [IO.File]::WriteAllText("$w\sys.ps1", [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd())), (New-Object Text.UTF8Encoding $true)); & "$w\sys.ps1"; exit $LASTEXITCODE')" ;;
+       printf '%s' "$s" | base64 | tr -d '\n' | gx "${3:-120}" "$(pse "$(guard)"$'\n''$w="C:\agentwork\plcnext\run"; New-Item -ItemType Directory -Force $w | Out-Null; [IO.File]::WriteAllText("$w\sys.ps1", [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd())), (New-Object Text.UTF8Encoding $true)); & "$w\sys.ps1"; exit $LASTEXITCODE')" ;;
   ui)  s=$(script "${2:-}")                        # the script travels on stdin of the same guest call that runs it
        wrap=$(sed -e "s/@USER@/$WUSER/" -e "s/@SECS@/${3:-120}/" <<'PS'
 $w='C:\agentwork\plcnext\run'; New-Item -ItemType Directory -Force $w | Out-Null
-Remove-Item "$w\ui.out","$w\ui.done" -ErrorAction SilentlyContinue
+# a fresh output file per call: a timed-out run still writes to its own file, never into the answer of the next call,
+# and a program started by the script (Engineer) may keep the handle of its output file open for as long as it runs
+$id = [DateTime]::Now.ToString('HHmmssfff'); $out = "$w\ui-$id.out"; $done = "$w\ui-$id.done"
+Get-ChildItem $w -Filter 'ui-*' | ? { $_.LastWriteTime -lt (Get-Date).AddHours(-6) } | Remove-Item -Force -ErrorAction SilentlyContinue
+if((Get-ScheduledTask -TaskName 'plcnext-agent-ui' -ErrorAction SilentlyContinue).State -eq 'Running'){ 'BUSY: the previous ui command is still running in the desktop session; this one started nothing. Look with: vm.sh shot. If the old one hangs, end it in the middle of its work with: vm.sh stopui'; exit 125 }
 [IO.File]::WriteAllText("$w\ui.ps1", [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd())), (New-Object Text.UTF8Encoding $true))
+# hidden through wscript: a visible console would take the focus and sit on top of what the script clicks
+Set-Content "$w\ui.vbs" ('CreateObject("WScript.Shell").Run "cmd /c " & WScript.Arguments(0), 0, True') -Encoding ASCII
+Set-Content "$w\ui.cmd" ('powershell -NoProfile -ExecutionPolicy Bypass -File "' + $w + '\ui.ps1" > "' + $out + '" 2>&1 & echo done > "' + $done + '"') -Encoding ASCII
 if(-not (Get-ScheduledTask -TaskName 'plcnext-agent-ui' -ErrorAction SilentlyContinue)){
-  # hidden through wscript: a visible console would take the focus and sit on top of what the script clicks
-  Set-Content "$w\ui.vbs" ('CreateObject("WScript.Shell").Run "cmd /c " & WScript.Arguments(0), 0, True') -Encoding ASCII
-  Set-Content "$w\ui.cmd" ('powershell -NoProfile -ExecutionPolicy Bypass -File "' + $w + '\ui.ps1" > "' + $w + '\ui.out" 2>&1 & echo done > "' + $w + '\ui.done"') -Encoding ASCII
   $a = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument ('//B //Nologo "' + $w + '\ui.vbs" "' + $w + '\ui.cmd"')
   $p = New-ScheduledTaskPrincipal -UserId '@USER@' -LogonType Interactive -RunLevel Highest
   Register-ScheduledTask -TaskName 'plcnext-agent-ui' -Action $a -Principal $p -Force | Out-Null
 }
 Start-ScheduledTask -TaskName 'plcnext-agent-ui'
 $end=(Get-Date).AddSeconds(@SECS@)
-while(-not (Test-Path "$w\ui.done") -and (Get-Date) -lt $end){ Start-Sleep -Milliseconds 150 }
-if(Test-Path "$w\ui.out"){ Get-Content "$w\ui.out" }
-if(-not (Test-Path "$w\ui.done")){ 'TIMEOUT (still running in the desktop session)'; exit 124 }
+while(-not (Test-Path $done) -and (Get-Date) -lt $end){ Start-Sleep -Milliseconds 150 }
+if(Test-Path $out){ Get-Content $out }
+if(-not (Test-Path $done)){ "TIMEOUT (still running in the desktop session; its output so far is above, the rest goes to $out)"; exit 124 }
 PS
 )
-       printf '%s' "$s" | base64 | tr -d '\n' | gx $(( ${3:-120} + 30 )) "$(pse "$wrap")" ;;
-  pipe) gx "$2" "$(pse "$3")" ;;                   # caller's stdin -> the PowerShell process
+       printf '%s' "$s" | base64 | tr -d '\n' | gx $(( ${3:-120} + 30 )) "$(pse "$(guard)"$'\n'"$wrap")" ;;
+  pipe) gx "$2" "$(pse "$(guard)"$'\n'"$3")" ;;                   # caller's stdin -> the PowerShell process
   put) put "$2" "$3" ;;
   get) get "$2" "$3" ;;
   shot) out=${2:-${TMPDIR:-/tmp}/vm$VMID-$(date +%H%M%S).png}
@@ -134,5 +166,8 @@ PS
        args=""; for a in "$@"; do args="$args '${a//\'/\'\'}'"; done
        "$0" ui "& '$WORK\\run\\uia.ps1' $args" 90 ;;
   key) shift; for k in "$@"; do "${SSH[@]}" "qm sendkey $VMID $k"; done ;;
-  *) sed -n 2,16p "$0"; exit 2 ;;
+  stopui) # ends the script itself: stopping only the scheduled task frees ui but leaves the script running (and clicking).
+          # Programs the script started stay. The task then ends by itself.
+       : | gx 40 "$(pse "\$p = @(Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | ? CommandLine -like '*\\plcnext\\run\\ui.ps1*'); \$p | % { Stop-Process -Id \$_.ProcessId -Force -ErrorAction SilentlyContinue }; \"ended: \$(\$p.Count)\"")" ;;
+  *) sed -n 2,17p "$0"; exit 2 ;;
 esac

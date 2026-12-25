@@ -74,6 +74,15 @@ $P shot out.png               # screenshot of the whole desktop. Read the PNG.
 - A command that ends with `vm.sh: the Engineer machine does not answer` did not reach the machine at all (it is
   off, starting, or hung; the transport has already tried for a minute): nothing is wrong with the project or the
   controller. Try once more after two minutes; if it fails again, tell the user and do not go on.
+- Proxmox transport only, go by the message (a script of your own may exit with the same codes):
+  - `ALREADY STARTED` (126), `TIMEOUT` (124; from `ui`: `TIMEOUT (still running in the desktop session ...)`),
+    `WRONG ANSWER` (125): the command may be running or have run, and its output is lost. Never send it again
+    blindly: look first at the state it was meant to change (a file, a window, `errors`), wait for a running one
+    to end, then go on. `WRONG ANSWER` with a PowerShell parser error after it: the script never ran; fix it.
+  - `BUSY` (125): this call started nothing; the previous `ui` script still runs. Look at the screen (`vm.sh
+    shot`); if it hangs, `vm.sh stopui` ends it in the middle of its work (programs it started stay open).
+    Not `Stop-ScheduledTask`: that frees `ui` but leaves the script running, and it can still click.
+  - `the token file could not be written, nothing was run` (125): nothing ran; see the reason after it.
 - A warning counts: `0 errors, 2 warnings` has meant two buttons that do nothing. Read `errors` and fix.
 - `write: cannot connect` with "Connection failed, no response from the controller" in the Online Log while
   `check` says the controller answers: the project points at another address. Look at `target.ip` in

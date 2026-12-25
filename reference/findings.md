@@ -455,6 +455,51 @@ default in Git Bash on Windows, `proxmox` elsewhere.
   - The guest agent can be away for a while without the VM being down (**seen**: minutes after a boot, and at
     odd moments under load): `vm.sh` asks again for a minute, then says `vm.sh: the Engineer machine does not
     answer`. A command the agent never took was not run, so asking again is safe.
+  - Two faults in that retry and in timed-out commands, found 2026-12-25 on the VM of another skill built on
+    this transport, under load, and fixed here the same day (the same transport is copied into every skill of
+    this family):
+    1. **A command could run twice.** The guest agent sometimes takes a command, starts it, and then stops
+       answering. `vm.sh` read the silence as "not taken" and sent the same command again, so it ran a second time
+       (one installer was started three times). Now every call carries its own token: the script first creates a
+       file named after the token, and refuses to go on if that file is already there. A repeated request
+       therefore ends with `ALREADY STARTED ... this command was not run twice, its output is lost` and exit
+       code 126; the first run goes on in the guest. Applies to `ps`, `ui`, `pipe` (and through `ui` to `gui`
+       and `uia`). `put` opens the file without truncating it and writes each piece at its own offset, so a
+       late repeat of any piece writes the same bytes again; it stops at the first piece that fails, and at the
+       end it sets the file's length (cutting what an older, longer file left behind) and compares a SHA-256 of
+       the whole file in the guest with the local one. A size check alone would not do: a missing piece in the
+       middle is filled with zeros and the size still comes out right. `get` checks the size of what it fetched.
+    2. **A call could return the output of an earlier command, with exit code 0.** The guest agent keeps the result
+       of a command that timed out, and a later command could be answered with it. Every command now prints its own
+       marker as its first line, and `vm.sh` refuses an answer without it: `vm.sh: WRONG ANSWER`, exit code 125. A
+       command still running when its time is up now ends with `vm.sh: TIMEOUT, the command still runs in the
+       guest`, exit code 124, instead of an empty answer with exit code 1. The `ui` path had the same fault of its
+       own: it used one fixed output file, so the next `ui` call could wait for and print what a timed-out one
+       wrote. Each call now has its own output file, and a call that finds the previous one still running ends with
+       `BUSY`, exit code 125, without starting anything. A `ui` script that hangs (a dialog, a wait that never ends)
+       keeps every later `ui`, `gui` and `uia` at `BUSY`: look at the screen, and if it is truly stuck end it with
+       `vm.sh stopui`, which ends the PowerShell process that runs `run\ui.ps1` (in the middle of its work; programs
+       it started stay open), and the task then ends by itself. Stopping only the scheduled task is not enough: the
+       task ends and `ui` is free again, but the script goes on and can still click. **Proven** live the same day: a
+       `ui` script that wrote a line every 3 s went on writing after `Stop-ScheduledTask` (6 lines, 12 s later 10,
+       the task already `Ready`); `vm.sh stopui` ended it (`ended: 1`, no line after that), the next `ui` call ran
+       normally, and `stopui` with nothing running says `ended: 0`.
+    The limits of the marker: it is the first statement of the command, so a `pipe` script that does not parse
+    prints no marker and also ends with `WRONG ANSWER` (125), although it never ran (the PowerShell error follows
+    the message); and a `pipe` script cannot begin with `using` or `#requires`, which must come first. `ps` and
+    `ui` run the script from a file and are not affected. Exit code 125 also comes when the token file cannot be
+    written (nothing ran). These codes belong to this transport: a script of your own that exits 124, 125 or 126
+    looks the same, so go by the message, not the code alone.
+    **Proven** 2026-12-25, offline with a stand-in for the Proxmox host, and live on the Engineer VM: a command
+    that slept 20 s under an agent that waited 5 s, with a stand-in that let the first request through and then
+    played the quiet agent, was refused on the retry (`ALREADY STARTED`, 126) and ran exactly once; a timed-out
+    `ps` (124) followed by four other commands gave each of them its own output; a timed-out `ui` (124) made the
+    next `ui` end with `BUSY` (125), and the one after it, once the first had ended, its own output; a 900 kB file
+    went up and came back identical. Live after the review, same day: a 2.5 MB file (four pieces), then a 1.6 MB
+    file over it (the rest of the longer one was cut), came back identical; an empty file over a full one and an
+    empty file in a new folder both ended with 0 bytes. The first try of the four pieces met a leftover result in
+    the guest agent (`skipping result from other PID ... left in QGA buffer`, from the host's own tools): `put`
+    stopped at that piece with `is not complete`, exit code 1, and the try after it went through.
   - A VM that really hangs (**seen**: no answer for minutes while the host calls it running): reset it from the
     host (`qm reset <id>`), wait for the desktop session, `pxe.sh start`. What was open in Engineer is lost; the
     controller is not affected and keeps running its program. A Windows clock that stands still is not proof:
