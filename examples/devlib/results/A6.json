@@ -26,7 +26,7 @@
     "TA1_ParLim": true,
     "TA1_Status": 1024,
     "TA1_Pv": 0.0,
-    "t": 1024.7
+    "t": 877.7
    }
   },
   {
@@ -41,7 +41,7 @@
     "TA1_Pv": 50.0,
     "TA1_Bad": true,
     "TA1_Unack": false,
-    "t": 1027.5
+    "t": 880.5
    }
   },
   {
@@ -65,7 +65,7 @@
  ],
  "stimulus": [
   {
-   "t": 1021.5,
+   "t": 874.4,
    "set": {
     "TA1_Raw": 12.0,
     "TA1_Supp": false,
@@ -81,51 +81,51 @@
    }
   },
   {
-   "t": 1021.5,
+   "t": 874.4,
    "set": {
     "TA1_OpReset": true
    }
   },
   {
-   "t": 1023.1,
+   "t": 876.0,
    "set": {
     "TA1_LimH": 95.0
    }
   },
   {
-   "t": 1023.6,
+   "t": 876.6,
    "set": {
     "TA1_LimH": 80.0,
     "TA1_LimLL": 25.0
    }
   },
   {
-   "t": 1024.2,
+   "t": 877.1,
    "set": {
     "TA1_LimLL": 10.0,
     "TA1_RawHi": 4.0
    }
   },
   {
-   "t": 1024.7,
+   "t": 877.7,
    "set": {
     "TA1_RawHi": 20.0
    }
   },
   {
-   "t": 1026.3,
+   "t": 879.3,
    "set": {
     "TA1_Raw": 3.0
    }
   },
   {
-   "t": 1026.9,
+   "t": 879.9,
    "set": {
     "TA1_OpReset": true
    }
   },
   {
-   "t": 1027.5,
+   "t": 880.5,
    "set": {
     "TA1_Raw": 12.0
    }
@@ -136,63 +136,67 @@
    "TA1_ParLim": false,
    "TA1_Status": 0,
    "TA1_Pv": 50.0,
-   "t": 1023.0
+   "t": 876.0
   },
   {
    "TA1_ParLim": true,
    "TA1_Status": 1024,
    "TA1_Pv": 50.0,
-   "t": 1023.6
+   "t": 876.6
   },
   {
    "TA1_ParLim": true,
    "TA1_Status": 1024,
    "TA1_Pv": 50.0,
-   "t": 1024.2
+   "t": 877.1
   },
   {
    "TA1_ParLim": true,
    "TA1_Status": 1024,
    "TA1_Pv": 0.0,
-   "t": 1024.7
+   "t": 877.7
   },
   {
    "TA1_ParLim": false,
    "TA1_Status": 0,
    "TA1_Pv": 50.0,
-   "t": 1025.3
+   "t": 878.2
   },
   {
    "TA1_Bad": false,
-   "t": 1026.4
+   "t": 879.3
   },
   {
    "TA1_Bad": false,
-   "t": 1026.4
+   "t": 879.4
   },
   {
    "TA1_Bad": false,
-   "t": 1026.5
+   "t": 879.5
   },
   {
    "TA1_Bad": false,
-   "t": 1026.6
+   "t": 879.5
   },
   {
    "TA1_Bad": false,
-   "t": 1026.7
+   "t": 879.6
   },
   {
    "TA1_Bad": false,
-   "t": 1026.7
+   "t": 879.7
   },
   {
    "TA1_Bad": false,
-   "t": 1026.8
+   "t": 879.8
+  },
+  {
+   "TA1_Bad": false,
+   "t": 879.8
   },
   {
    "TA1_Bad": true,
-   "t": 1026.9
+   "t": 879.9
   }
  ],
  "restored": {
@@ -209,6 +213,6 @@
   "TA1_DlyHL": 5.0,
   "TA1_DlyHHLL": 2.0
  },
- "when": "2026-12-10 20:33:59",
- "build": "DEVLIB_200915"
+ "when": "2026-12-26 13:21:28",
+ "build": "DEVLIB_125101"
 }

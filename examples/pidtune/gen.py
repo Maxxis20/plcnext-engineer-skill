@@ -37,6 +37,11 @@ def loop_vars(lp):
         ("TI", "REAL", f(p["ti"]), "integral time, s"),
         ("TD", "REAL", f(p["td"]), "derivative time, s"),
         ("TRK", "BOOL", None, "the controller tracks (the tuner drives)"),
+        ("OLO", "REAL", f(p["out_lo"]), "controller: output limits, %"),
+        ("OHI", "REAL", f(p["out_hi"]), ""),
+        ("PVLO", "REAL", f(p["pv_lo"]), "controller: PV span, EU"),
+        ("PVHI", "REAL", f(p["pv_hi"]), ""),
+        ("DIR", "BOOL", "TRUE" if p["dir"] else None, "controller: direct (e = PV - SP)"),
         ("RULE", "INT", str(t["rule"]), "tuner: 1 calm PI, 2 fast PI, 3 PID"),
         ("CMD", "INT", None, "tuner: 1 start, 2 abort / close, 3 apply, 4 undo"),
         ("TMAX", "REAL", f(t["tmax"]), "tuner: time limit of a test, s"),
@@ -212,8 +217,8 @@ def panel_out():
         C.append("IF PSEL = %d THEN" % k)
         for n, src, _ in PANEL:
             C.append("    Q_%s := %s_%s;" % (n, T, src))
-        C += ["    Q_DIR := %s;" % ("TRUE" if p["dir"] else "FALSE"),
-              "    Q_OLO := %s;" % f(p["out_lo"]), "    Q_OHI := %s;" % f(p["out_hi"]),
+        C += ["    Q_DIR := %s_DIR;" % T,
+              "    Q_OLO := %s_OLO;" % T, "    Q_OHI := %s_OHI;" % T,
               "    Q_GUARD := %s;" % f(t["guard"]),
               "    zDate := %s_TDATE;" % T, "    zTime := %s_TTIME;" % T,
               "    Q_TRN := %s_TR.N;" % T, "    Q_TRW := %s_TR.Iv * 120.0;" % T]
@@ -309,8 +314,8 @@ def main():
         C.append("    %s_PV := %s + %s_M.Y * %s;" % (T, f(p["pv_lo"]), T, f(span / 100.0)))
         C.append("    %s_T(Pv := %s_PV, PvBad := %s_PVBAD, Sp := %s_C.Sp, Out := %s_C.Out, Mode := %s_C.Mode,"
                  % (T, T, T, T, T, T))
-        C.append("        OutLo := %s, OutHi := %s, Dir := %s, PvLo := %s, PvHi := %s, Ilk := %s_ILK, GroupBusy := %s,"
-                 % (f(p["out_lo"]), f(p["out_hi"]), "TRUE" if p["dir"] else "FALSE", f(p["pv_lo"]), f(p["pv_hi"]), T, busy))
+        C.append("        OutLo := %s_OLO, OutHi := %s_OHI, Dir := %s_DIR, PvLo := %s_PVLO, PvHi := %s_PVHI, Ilk := %s_ILK, GroupBusy := %s,"
+                 % (T, T, T, T, T, T, busy))
         C.append("        D0 := %s_D0, H0 := %s, TMax := %s_TMAX, Guard := %s, KpMin := %s, KpMax := %s, TiMin := %s, TiMax := %s,"
                  % (T, f(t["h"]), T, f(t["guard"]), f(t["kp_min"]), f(t["kp_max"]), f(t["ti_min"]), f(t["ti_max"])))
         C.append("        DateNow := DATEN, TimeNow := TIMEN, TS := DTS,")
@@ -318,10 +323,10 @@ def main():
         C.append("    %s_zU := %s_C.Out;" % (T, T))
         C.append("    %s_C(Pv := %s_PV, PvBad := %s_PVBAD, TrkOn := %s_T.TrkOn, TrkVal := %s_T.TrkVal,"
                  % (T, T, T, T, T))
-        C.append("        Kp := %s_KP, Ti := %s_TI, Td := %s_TD, Dir := %s, PvLo := %s, PvHi := %s,"
-                 % (T, T, T, "TRUE" if p["dir"] else "FALSE", f(p["pv_lo"]), f(p["pv_hi"])))
-        C.append("        SpLo := %s, SpHi := %s, SpRate := 0.0, OutLo := %s, OutHi := %s, BadAct := 0, TS := DTS,"
-                 % (f(p["pv_lo"]), f(p["pv_hi"]), f(p["out_lo"]), f(p["out_hi"])))
+        C.append("        Kp := %s_KP, Ti := %s_TI, Td := %s_TD, Dir := %s_DIR, PvLo := %s_PVLO, PvHi := %s_PVHI,"
+                 % (T, T, T, T, T, T))
+        C.append("        SpLo := %s_PVLO, SpHi := %s_PVHI, SpRate := 0.0, OutLo := %s_OLO, OutHi := %s_OHI, BadAct := 0, TS := DTS,"
+                 % (T, T, T, T))
         C.append("        OpMode := %s_MODE, OpSp := %s_OPSP, OpOut := %s_OPOUT, OpReset := %s_RST, OpAck := %s_ACK);"
                  % (T, T, T, T, T))
         C.append("    %s_TR(Clear := %s_T.Event = 1, Rec := %s_T.Running, E := (%s_PV - %s_C.Sp) / %s * 100.0, U := %s_C.Out, TS := DTS,"

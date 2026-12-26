@@ -71,3 +71,27 @@ VAR
     zOutLo : REAL;
     zOutHi : REAL;
 END_VAR
+
+VAR RETAIN
+    (* number guards: written by guards.py *)
+    zGd : BOOL;                     (* a parameter pin was no number in this call: ParLim *)
+    zgSpExt : REAL := 0.0;
+    zgTrkVal : REAL := 0.0;
+    zgKp : REAL := 2.0;
+    zgTi : REAL := 120.0;
+    zgTd : REAL := 0.0;
+    zgPvLo : REAL := 0.0;
+    zgPvHi : REAL := 100.0;
+    zgSpLo : REAL := 10.0;
+    zgSpHi : REAL := 90.0;
+    zgSpRate : REAL := 10.0;
+    zgOutLo : REAL := 0.0;
+    zgOutHi : REAL := 100.0;
+    zgSafeOut : REAL := 0.0;
+    zgDevLim : REAL := 10.0;
+    zgDevDly : REAL := 60.0;
+    zgTS : REAL := 0.1;
+    zgOpSp : REAL := 0.0;
+    zgOpOut : REAL := 0.0;
+    (* end of the number guards *)
+END_VAR

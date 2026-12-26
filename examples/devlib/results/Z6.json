@@ -7,7 +7,7 @@
   {
    "check": "Pos at 63 % of the step (31.6) after about SimLag 2 s (1.0 .. 3.5)",
    "ok": true,
-   "value": 2.2
+   "value": 2.3
   },
   {
    "check": "above 45 (90 %) about 6 s after the step",
@@ -17,7 +17,7 @@
   {
    "check": "while it moves: Pos below PosRef 50, Status bits 5 and 8",
    "ok": true,
-   "value": 81
+   "value": 80
   },
   {
    "check": "Out held at FailPos 0, no fault",
@@ -34,7 +34,7 @@
    "ok": true,
    "value": {
     "TZ1_Out": 100.0,
-    "t": 13712.3
+    "t": 1734.9
    }
   },
   {
@@ -70,7 +70,7 @@
  ],
  "stimulus": [
   {
-   "t": 13704.0,
+   "t": 1726.6,
    "set": {
     "TZ1_AutoPos": 0.0,
     "TZ1_PosFb": 0.0,
@@ -89,44 +89,44 @@
    }
   },
   {
-   "t": 13704.4,
+   "t": 1726.9,
    "set": {
     "TZ1_OpReset": true
    }
   },
   {
-   "t": 13704.9,
+   "t": 1727.5,
    "set": {
     "TZ1_Sim": true
    }
   },
   {
-   "t": 13705.5,
+   "t": 1728.1,
    "set": {
     "TZ1_AutoPos": 50.0
    }
   },
   {
-   "t": 13711.7,
+   "t": 1734.3,
    "set": {
     "TZ1_FailPos": 150.0
    }
   },
   {
-   "t": 13712.3,
+   "t": 1734.9,
    "set": {
     "TZ1_FailPos": 0.0,
     "TZ1_CloseLim": 96.0
    }
   },
   {
-   "t": 13712.8,
+   "t": 1735.5,
    "set": {
     "TZ1_CloseLim": 5.0
    }
   },
   {
-   "t": 13713.4,
+   "t": 1736.1,
    "set": {
     "TZ1_AutoPos": 0.0
    }
@@ -141,7 +141,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 32,
-   "t": 13705.5
+   "t": 1728.1
   },
   {
    "TZ1_PosRef": 50.0,
@@ -151,7 +151,17 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 288,
-   "t": 13705.6
+   "t": 1728.2
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 0.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 288,
+   "t": 1728.2
   },
   {
    "TZ1_PosRef": 50.0,
@@ -161,7 +171,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13705.7
+   "t": 1728.3
   },
   {
    "TZ1_PosRef": 50.0,
@@ -171,7 +181,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13705.8
+   "t": 1728.4
   },
   {
    "TZ1_PosRef": 50.0,
@@ -181,7 +191,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13705.9
+   "t": 1728.5
   },
   {
    "TZ1_PosRef": 50.0,
@@ -191,7 +201,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13705.9
+   "t": 1728.5
   },
   {
    "TZ1_PosRef": 50.0,
@@ -201,7 +211,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13706.0
+   "t": 1728.6
   },
   {
    "TZ1_PosRef": 50.0,
@@ -211,17 +221,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13706.1
-  },
-  {
-   "TZ1_PosRef": 50.0,
-   "TZ1_Out": 0.0,
-   "TZ1_Pos": 10.823692,
-   "TZ1_Track": false,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 289,
-   "t": 13706.1
+   "t": 1728.7
   },
   {
    "TZ1_PosRef": 50.0,
@@ -231,7 +231,17 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13706.2
+   "t": 1728.8
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 12.689231,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 289,
+   "t": 1728.8
   },
   {
    "TZ1_PosRef": 50.0,
@@ -241,7 +251,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13706.3
+   "t": 1728.9
   },
   {
    "TZ1_PosRef": 50.0,
@@ -251,17 +261,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13706.4
-  },
-  {
-   "TZ1_PosRef": 50.0,
-   "TZ1_Out": 0.0,
-   "TZ1_Pos": 16.158033,
-   "TZ1_Track": false,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 289,
-   "t": 13706.4
+   "t": 1729.0
   },
   {
    "TZ1_PosRef": 50.0,
@@ -271,7 +271,17 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13706.5
+   "t": 1729.1
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 17.769556,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 289,
+   "t": 1729.1
   },
   {
    "TZ1_PosRef": 50.0,
@@ -281,7 +291,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13706.6
+   "t": 1729.2
   },
   {
    "TZ1_PosRef": 50.0,
@@ -291,17 +301,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13706.7
-  },
-  {
-   "TZ1_PosRef": 50.0,
-   "TZ1_Out": 0.0,
-   "TZ1_Pos": 20.766037,
-   "TZ1_Track": false,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 289,
-   "t": 13706.7
+   "t": 1729.3
   },
   {
    "TZ1_PosRef": 50.0,
@@ -311,7 +311,17 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13706.8
+   "t": 1729.4
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 22.158131,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 289,
+   "t": 1729.4
   },
   {
    "TZ1_PosRef": 50.0,
@@ -321,7 +331,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13706.9
+   "t": 1729.5
   },
   {
    "TZ1_PosRef": 50.0,
@@ -331,17 +341,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13707.0
-  },
-  {
-   "TZ1_PosRef": 50.0,
-   "TZ1_Out": 0.0,
-   "TZ1_Pos": 24.746605,
-   "TZ1_Track": false,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 289,
-   "t": 13707.0
+   "t": 1729.6
   },
   {
    "TZ1_PosRef": 50.0,
@@ -351,7 +351,17 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13707.1
+   "t": 1729.7
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 25.949148,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 289,
+   "t": 1729.7
   },
   {
    "TZ1_PosRef": 50.0,
@@ -361,7 +371,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13707.2
+   "t": 1729.8
   },
   {
    "TZ1_PosRef": 50.0,
@@ -371,17 +381,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13707.3
-  },
-  {
-   "TZ1_PosRef": 50.0,
-   "TZ1_Out": 0.0,
-   "TZ1_Pos": 28.185169,
-   "TZ1_Track": false,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 289,
-   "t": 13707.3
+   "t": 1729.9
   },
   {
    "TZ1_PosRef": 50.0,
@@ -391,7 +391,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13707.4
+   "t": 1730.0
   },
   {
    "TZ1_PosRef": 50.0,
@@ -401,7 +401,17 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13707.5
+   "t": 1730.1
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 30.213305,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 289,
+   "t": 1730.1
   },
   {
    "TZ1_PosRef": 50.0,
@@ -411,7 +421,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13707.6
+   "t": 1730.2
   },
   {
    "TZ1_PosRef": 50.0,
@@ -421,7 +431,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13707.7
+   "t": 1730.3
   },
   {
    "TZ1_PosRef": 50.0,
@@ -431,17 +441,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13707.7
-  },
-  {
-   "TZ1_PosRef": 50.0,
-   "TZ1_Out": 0.0,
-   "TZ1_Pos": 32.052883,
-   "TZ1_Track": false,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 289,
-   "t": 13707.7
+   "t": 1730.3
   },
   {
    "TZ1_PosRef": 50.0,
@@ -451,7 +451,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13707.8
+   "t": 1730.4
   },
   {
    "TZ1_PosRef": 50.0,
@@ -461,7 +461,17 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13707.9
+   "t": 1730.5
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 33.721436,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 289,
+   "t": 1730.5
   },
   {
    "TZ1_PosRef": 50.0,
@@ -471,17 +481,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13708.0
-  },
-  {
-   "TZ1_PosRef": 50.0,
-   "TZ1_Out": 0.0,
-   "TZ1_Pos": 34.496605,
-   "TZ1_Track": false,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 289,
-   "t": 13708.0
+   "t": 1730.6
   },
   {
    "TZ1_PosRef": 50.0,
@@ -491,7 +491,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13708.1
+   "t": 1730.7
   },
   {
    "TZ1_PosRef": 50.0,
@@ -501,7 +501,17 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13708.2
+   "t": 1730.8
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 35.937965,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 289,
+   "t": 1730.8
   },
   {
    "TZ1_PosRef": 50.0,
@@ -511,7 +521,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13708.3
+   "t": 1730.9
   },
   {
    "TZ1_PosRef": 50.0,
@@ -521,17 +531,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13708.4
-  },
-  {
-   "TZ1_PosRef": 50.0,
-   "TZ1_Out": 0.0,
-   "TZ1_Pos": 37.245319,
-   "TZ1_Track": false,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 289,
-   "t": 13708.4
+   "t": 1731.0
   },
   {
    "TZ1_PosRef": 50.0,
@@ -541,7 +541,17 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13708.5
+   "t": 1731.1
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 37.852684,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 289,
+   "t": 1731.1
   },
   {
    "TZ1_PosRef": 50.0,
@@ -551,7 +561,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13708.6
+   "t": 1731.2
   },
   {
    "TZ1_PosRef": 50.0,
@@ -561,17 +571,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13708.7
-  },
-  {
-   "TZ1_PosRef": 50.0,
-   "TZ1_Out": 0.0,
-   "TZ1_Pos": 38.982029,
-   "TZ1_Track": false,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 289,
-   "t": 13708.7
+   "t": 1731.3
   },
   {
    "TZ1_PosRef": 50.0,
@@ -581,7 +581,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13708.8
+   "t": 1731.4
   },
   {
    "TZ1_PosRef": 50.0,
@@ -591,7 +591,17 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13708.9
+   "t": 1731.5
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 40.006374,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 289,
+   "t": 1731.5
   },
   {
    "TZ1_PosRef": 50.0,
@@ -601,17 +611,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13709.0
-  },
-  {
-   "TZ1_PosRef": 50.0,
-   "TZ1_Out": 0.0,
-   "TZ1_Pos": 40.482262,
-   "TZ1_Track": false,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 289,
-   "t": 13709.0
+   "t": 1731.6
   },
   {
    "TZ1_PosRef": 50.0,
@@ -621,7 +621,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13709.1
+   "t": 1731.7
   },
   {
    "TZ1_PosRef": 50.0,
@@ -631,7 +631,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13709.2
+   "t": 1731.8
   },
   {
    "TZ1_PosRef": 50.0,
@@ -641,7 +641,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13709.3
+   "t": 1731.9
   },
   {
    "TZ1_PosRef": 50.0,
@@ -651,7 +651,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13709.3
+   "t": 1731.9
   },
   {
    "TZ1_PosRef": 50.0,
@@ -661,7 +661,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13709.4
+   "t": 1732.0
   },
   {
    "TZ1_PosRef": 50.0,
@@ -671,7 +671,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13709.5
+   "t": 1732.1
   },
   {
    "TZ1_PosRef": 50.0,
@@ -681,7 +681,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13709.6
+   "t": 1732.2
   },
   {
    "TZ1_PosRef": 50.0,
@@ -691,7 +691,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13709.6
+   "t": 1732.2
   },
   {
    "TZ1_PosRef": 50.0,
@@ -701,7 +701,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13709.7
+   "t": 1732.3
   },
   {
    "TZ1_PosRef": 50.0,
@@ -711,7 +711,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13709.8
+   "t": 1732.4
   },
   {
    "TZ1_PosRef": 50.0,
@@ -721,17 +721,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13709.9
-  },
-  {
-   "TZ1_PosRef": 50.0,
-   "TZ1_Out": 0.0,
-   "TZ1_Pos": 43.864784,
-   "TZ1_Track": false,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 289,
-   "t": 13709.9
+   "t": 1732.5
   },
   {
    "TZ1_PosRef": 50.0,
@@ -741,7 +731,17 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13710.0
+   "t": 1732.6
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 44.156937,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 289,
+   "t": 1732.6
   },
   {
    "TZ1_PosRef": 50.0,
@@ -751,7 +751,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13710.1
+   "t": 1732.7
   },
   {
    "TZ1_PosRef": 50.0,
@@ -761,7 +761,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13710.2
+   "t": 1732.8
   },
   {
    "TZ1_PosRef": 50.0,
@@ -771,7 +771,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13710.2
+   "t": 1732.8
   },
   {
    "TZ1_PosRef": 50.0,
@@ -781,7 +781,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13710.3
+   "t": 1732.9
   },
   {
    "TZ1_PosRef": 50.0,
@@ -791,17 +791,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13710.4
-  },
-  {
-   "TZ1_PosRef": 50.0,
-   "TZ1_Out": 0.0,
-   "TZ1_Pos": 45.192898,
-   "TZ1_Track": false,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 289,
-   "t": 13710.4
+   "t": 1733.0
   },
   {
    "TZ1_PosRef": 50.0,
@@ -811,7 +801,17 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13710.5
+   "t": 1733.1
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 45.421806,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 289,
+   "t": 1733.1
   },
   {
    "TZ1_PosRef": 50.0,
@@ -821,7 +821,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13710.6
+   "t": 1733.2
   },
   {
    "TZ1_PosRef": 50.0,
@@ -831,7 +831,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13710.7
+   "t": 1733.3
   },
   {
    "TZ1_PosRef": 50.0,
@@ -841,7 +841,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13710.8
+   "t": 1733.4
   },
   {
    "TZ1_PosRef": 50.0,
@@ -851,7 +851,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13710.8
+   "t": 1733.4
   },
   {
    "TZ1_PosRef": 50.0,
@@ -861,7 +861,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13710.9
+   "t": 1733.5
   },
   {
    "TZ1_PosRef": 50.0,
@@ -871,7 +871,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13711.0
+   "t": 1733.6
   },
   {
    "TZ1_PosRef": 50.0,
@@ -881,7 +881,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13711.1
+   "t": 1733.7
   },
   {
    "TZ1_PosRef": 50.0,
@@ -891,7 +891,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13711.1
+   "t": 1733.7
   },
   {
    "TZ1_PosRef": 50.0,
@@ -901,7 +901,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13711.2
+   "t": 1733.8
   },
   {
    "TZ1_PosRef": 50.0,
@@ -911,7 +911,17 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13711.3
+   "t": 1733.9
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 46.901295,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 289,
+   "t": 1733.9
   },
   {
    "TZ1_PosRef": 50.0,
@@ -921,17 +931,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13711.4
-  },
-  {
-   "TZ1_PosRef": 50.0,
-   "TZ1_Out": 0.0,
-   "TZ1_Pos": 47.048851,
-   "TZ1_Track": false,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 289,
-   "t": 13711.4
+   "t": 1734.0
   },
   {
    "TZ1_PosRef": 50.0,
@@ -941,7 +941,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13711.5
+   "t": 1734.1
   },
   {
    "TZ1_PosRef": 50.0,
@@ -951,7 +951,7 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13711.6
+   "t": 1734.2
   },
   {
    "TZ1_PosRef": 50.0,
@@ -961,26 +961,26 @@
    "TZ1_Fault": false,
    "TZ1_FaultCode": 0,
    "TZ1_Status": 289,
-   "t": 13711.7
+   "t": 1734.3
   },
   {
    "TZ1_ParLim": true,
    "TZ1_Status": 1313,
-   "t": 13712.3
+   "t": 1734.9
   },
   {
    "TZ1_Out": 100.0,
-   "t": 13712.3
+   "t": 1734.9
   },
   {
    "TZ1_ParLim": true,
    "TZ1_Status": 1313,
-   "t": 13712.8
+   "t": 1735.5
   },
   {
    "TZ1_ParLim": false,
    "TZ1_Status": 289,
-   "t": 13713.4
+   "t": 1736.0
   }
  ],
  "restored": {
@@ -999,6 +999,6 @@
   "TZ1_OpenLim": 95.0,
   "TZ1_CloseLim": 5.0
  },
- "when": "2026-12-11 03:25:55",
- "build": "DEVLIB_233404"
+ "when": "2026-12-26 13:35:44",
+ "build": "DEVLIB_125101"
 }

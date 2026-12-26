@@ -120,3 +120,16 @@ VAR RETAIN
     zSec : DINT;                    (* run seconds, total *)
     zSecSvc : DINT;                 (* run seconds since service *)
 END_VAR
+
+VAR RETAIN
+    (* number guards: written by guards.py *)
+    zGd : BOOL;                     (* a parameter pin was no number in this call: ParLim *)
+    zgFbTime : REAL := 5.0;
+    zgFbLoss : REAL := 1.0;
+    zgStartWin : REAL := 3600.0;
+    zgMaintHrs : REAL := 4000.0;
+    zgSetHrs : REAL := 0.0;
+    zgSetHrsSvc : REAL := 0.0;
+    zgTS : REAL := 0.1;
+    (* end of the number guards *)
+END_VAR

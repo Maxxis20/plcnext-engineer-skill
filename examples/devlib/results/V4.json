@@ -11,7 +11,7 @@
     "TV1_Out": true,
     "TV1_OpenCmd": false,
     "TV1_Closed": true,
-    "t": 876.7
+    "t": 729.4
    }
   },
   {
@@ -21,7 +21,7 @@
     "TV1_Out": false,
     "TV1_OpenCmd": true,
     "TV1_IlkAct": true,
-    "t": 876.8
+    "t": 729.6
    }
   },
   {
@@ -30,7 +30,7 @@
    "value": {
     "TV1_Fault": false,
     "TV1_Out": true,
-    "t": 878.9
+    "t": 731.7
    }
   },
   {
@@ -51,7 +51,7 @@
  ],
  "stimulus": [
   {
-   "t": 875.1,
+   "t": 727.8,
    "set": {
     "TV1_AutoCmd": false,
     "TV1_ZSO": false,
@@ -64,45 +64,45 @@
    }
   },
   {
-   "t": 875.1,
+   "t": 727.8,
    "set": {
     "TV1_OpReset": true
    }
   },
   {
-   "t": 875.6,
+   "t": 728.4,
    "set": {
     "TV1_FailPos": true
    }
   },
   {
-   "t": 876.7,
+   "t": 729.4,
    "set": {
     "TV1_Ilk1": false
    }
   },
   {
-   "t": 876.8,
+   "t": 729.6,
    "set": {
     "TV1_ZSC": false,
     "TV1_ZSO": true
    }
   },
   {
-   "t": 876.8,
+   "t": 729.7,
    "set": {
     "TV1_Ilk1": true
    }
   },
   {
-   "t": 877.9,
+   "t": 730.7,
    "set": {
     "TV1_ZSO": false,
     "TV1_ZSC": true
    }
   },
   {
-   "t": 878.9,
+   "t": 731.8,
    "set": {
     "TV1_FailPos": false
    }
@@ -113,13 +113,19 @@
    "TV1_Out": true,
    "TV1_OpenCmd": false,
    "TV1_IlkAct": false,
-   "t": 876.7
+   "t": 729.5
+  },
+  {
+   "TV1_Out": true,
+   "TV1_OpenCmd": false,
+   "TV1_IlkAct": false,
+   "t": 729.5
   },
   {
    "TV1_Out": false,
    "TV1_OpenCmd": true,
    "TV1_IlkAct": true,
-   "t": 876.8
+   "t": 729.6
   }
  ],
  "restored": {
@@ -133,6 +139,6 @@
   "TV1_OpMode": 2,
   "TV1_TravTime": 15.0
  },
- "when": "2026-12-10 20:31:31",
- "build": "DEVLIB_200915"
+ "when": "2026-12-26 13:19:00",
+ "build": "DEVLIB_125101"
 }

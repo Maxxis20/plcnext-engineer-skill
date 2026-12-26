@@ -4,6 +4,240 @@
    Bumpless: the first cycle in control sets I = Out - Kp x e (+ D); entering Man copies Out to OpOut;
    leaving Cas copies Sp to OpSp. Anti-windup by conditional integration. *)
 
+(* ---- number guards: written by guards.py, do not edit by hand ---- *)
+(* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)
+zGd := FALSE;
+IF (SpExt > -1.1E12) AND (SpExt < 1.1E12) THEN
+    zgSpExt := SpExt;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSpExt > -1.1E12) AND (zgSpExt < 1.1E12)) THEN
+        zgSpExt := 0.0;
+    END_IF;
+END_IF;
+IF (TrkVal > -1.1E12) AND (TrkVal < 1.1E12) THEN
+    zgTrkVal := TrkVal;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgTrkVal > -1.1E12) AND (zgTrkVal < 1.1E12)) THEN
+        zgTrkVal := 0.0;
+    END_IF;
+END_IF;
+IF (Kp > -1.1E12) AND (Kp < 1.1E12) THEN
+    zgKp := Kp;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgKp > -1.1E12) AND (zgKp < 1.1E12)) THEN
+        zgKp := 2.0;
+    END_IF;
+END_IF;
+IF (Ti > -1.1E12) AND (Ti < 1.1E12) THEN
+    zgTi := Ti;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgTi > -1.1E12) AND (zgTi < 1.1E12)) THEN
+        zgTi := 120.0;
+    END_IF;
+END_IF;
+IF (Td > -1.1E12) AND (Td < 1.1E12) THEN
+    zgTd := Td;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgTd > -1.1E12) AND (zgTd < 1.1E12)) THEN
+        zgTd := 0.0;
+    END_IF;
+END_IF;
+IF (PvLo > -1.1E12) AND (PvLo < 1.1E12) THEN
+    zgPvLo := PvLo;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgPvLo > -1.1E12) AND (zgPvLo < 1.1E12)) THEN
+        zgPvLo := 0.0;
+    END_IF;
+END_IF;
+IF (PvHi > -1.1E12) AND (PvHi < 1.1E12) THEN
+    zgPvHi := PvHi;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgPvHi > -1.1E12) AND (zgPvHi < 1.1E12)) THEN
+        zgPvHi := 100.0;
+    END_IF;
+END_IF;
+IF (SpLo > -1.1E12) AND (SpLo < 1.1E12) THEN
+    zgSpLo := SpLo;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSpLo > -1.1E12) AND (zgSpLo < 1.1E12)) THEN
+        zgSpLo := 10.0;
+    END_IF;
+END_IF;
+IF (SpHi > -1.1E12) AND (SpHi < 1.1E12) THEN
+    zgSpHi := SpHi;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSpHi > -1.1E12) AND (zgSpHi < 1.1E12)) THEN
+        zgSpHi := 90.0;
+    END_IF;
+END_IF;
+IF (SpRate > -1.1E12) AND (SpRate < 1.1E12) THEN
+    zgSpRate := SpRate;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSpRate > -1.1E12) AND (zgSpRate < 1.1E12)) THEN
+        zgSpRate := 10.0;
+    END_IF;
+END_IF;
+IF (OutLo > -1.1E12) AND (OutLo < 1.1E12) THEN
+    zgOutLo := OutLo;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgOutLo > -1.1E12) AND (zgOutLo < 1.1E12)) THEN
+        zgOutLo := 0.0;
+    END_IF;
+END_IF;
+IF (OutHi > -1.1E12) AND (OutHi < 1.1E12) THEN
+    zgOutHi := OutHi;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgOutHi > -1.1E12) AND (zgOutHi < 1.1E12)) THEN
+        zgOutHi := 100.0;
+    END_IF;
+END_IF;
+IF (SafeOut > -1.1E12) AND (SafeOut < 1.1E12) THEN
+    zgSafeOut := SafeOut;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSafeOut > -1.1E12) AND (zgSafeOut < 1.1E12)) THEN
+        zgSafeOut := 0.0;
+    END_IF;
+END_IF;
+IF (DevLim > -3.0E38) AND (DevLim < 3.0E38) THEN
+    zgDevLim := DevLim;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgDevLim > -3.0E38) AND (zgDevLim < 3.0E38)) THEN
+        zgDevLim := 10.0;
+    END_IF;
+END_IF;
+IF (DevDly > -1.1E12) AND (DevDly < 1.1E12) THEN
+    zgDevDly := DevDly;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgDevDly > -1.1E12) AND (zgDevDly < 1.1E12)) THEN
+        zgDevDly := 60.0;
+    END_IF;
+END_IF;
+IF (TS > 0.0005) AND (TS < 60.0) THEN
+    zgTS := TS;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgTS > 0.0005) AND (zgTS < 60.0)) THEN
+        zgTS := 0.1;
+    END_IF;
+END_IF;
+IF (OpSp > -1.1E12) AND (OpSp < 1.1E12) THEN
+    zgOpSp := OpSp;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgOpSp > -1.1E12) AND (zgOpSp < 1.1E12)) THEN
+        zgOpSp := 0.0;
+    END_IF;
+    OpSp := zgOpSp;
+END_IF;
+IF (OpOut > -1.1E12) AND (OpOut < 1.1E12) THEN
+    zgOpOut := OpOut;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgOpOut > -1.1E12) AND (zgOpOut < 1.1E12)) THEN
+        zgOpOut := 0.0;
+    END_IF;
+    OpOut := zgOpOut;
+END_IF;
+(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)
+IF NOT ((Out > -1.1E12) AND (Out < 1.1E12)) THEN
+    Out := 0.0;
+    Out := OpOut;                (* the last output (OpOut follows it outside Man) *)
+    zPidOld := FALSE;
+END_IF;
+IF NOT ((Sp > -1.1E12) AND (Sp < 1.1E12)) THEN
+    Sp := 0.0;
+    IF (zgSpRate > 0.0) AND (PvUsed > -1.1E12) AND (PvUsed < 1.1E12) THEN
+        Sp := PvUsed;                (* a ramp goes on from the measurement *)
+    ELSIF (zTgt > -1.1E12) AND (zTgt < 1.1E12) THEN
+        Sp := zTgt;
+    ELSE
+        zInit := FALSE;
+    END_IF;
+    zPidOld := FALSE;
+END_IF;
+IF NOT ((Err > -1.1E12) AND (Err < 1.1E12)) THEN
+    Err := 0.0;
+END_IF;
+IF NOT ((PvUsed > -1.1E12) AND (PvUsed < 1.1E12)) THEN
+    PvUsed := 0.0;
+END_IF;
+IF NOT ((zSpan > -1.1E12) AND (zSpan < 1.1E12)) THEN
+    zSpan := 0.0;
+END_IF;
+IF NOT ((zTgt > -1.1E12) AND (zTgt < 1.1E12)) THEN
+    zTgt := 0.0;
+END_IF;
+IF NOT ((zStep > -1.1E12) AND (zStep < 1.1E12)) THEN
+    zStep := 0.0;
+END_IF;
+IF NOT ((zX > -1.1E12) AND (zX < 1.1E12)) THEN
+    zX := 0.0;
+END_IF;
+IF NOT ((zXOld > -1.1E12) AND (zXOld < 1.1E12)) THEN
+    zXOld := 0.0;
+    IF (PvUsed > -1.1E12) AND (PvUsed < 1.1E12) THEN
+        zXOld := PvUsed;
+    ELSIF (zX > -1.1E12) AND (zX < 1.1E12) THEN
+        zXOld := zX;
+    ELSE
+        zInit := FALSE;
+    END_IF;
+END_IF;
+IF NOT ((zE > -1.1E12) AND (zE < 1.1E12)) THEN
+    zE := 0.0;
+END_IF;
+IF NOT ((zDx > -1.1E12) AND (zDx < 1.1E12)) THEN
+    zDx := 0.0;
+END_IF;
+IF NOT ((zDr > -1.1E12) AND (zDr < 1.1E12)) THEN
+    zDr := 0.0;
+END_IF;
+IF NOT ((zD > -1.1E12) AND (zD < 1.1E12)) THEN
+    zD := 0.0;
+END_IF;
+IF NOT ((zI > -1.1E12) AND (zI < 1.1E12)) THEN
+    zI := 0.0;
+    zPidOld := FALSE;
+END_IF;
+IF NOT ((zU > -1.1E12) AND (zU < 1.1E12)) THEN
+    zU := 0.0;
+END_IF;
+IF NOT ((zDevT > -1.1E12) AND (zDevT < 1.1E12)) THEN
+    zDevT := 0.0;
+END_IF;
+IF NOT ((zSimX > -1.1E12) AND (zSimX < 1.1E12)) THEN
+    zSimX := 0.0;
+END_IF;
+IF NOT ((zSpLo > -1.1E12) AND (zSpLo < 1.1E12)) THEN
+    zSpLo := 0.0;
+END_IF;
+IF NOT ((zSpHi > -1.1E12) AND (zSpHi < 1.1E12)) THEN
+    zSpHi := 0.0;
+END_IF;
+IF NOT ((zOutLo > -1.1E12) AND (zOutLo < 1.1E12)) THEN
+    zOutLo := 0.0;
+END_IF;
+IF NOT ((zOutHi > -1.1E12) AND (zOutHi < 1.1E12)) THEN
+    zOutHi := 0.0;
+END_IF;
+(* ---- end of the number guards ---- *)
+
+
 IF OpAck OR OpReset THEN             (* a reset only acknowledges here: nothing is latched *)
     Unack := FALSE;
     OpAck := FALSE;
@@ -14,20 +248,21 @@ IF (OpMode < 1) OR (OpMode > 3) THEN
 END_IF;
 (* ---- parameters the block can work with: limited and shown (ParLim) ---- *)
 ParLim := FALSE;
-zSpan := PvHi - PvLo;
+IF zGd THEN ParLim := TRUE; END_IF;   (* guards.py: a parameter that was no number shows *)
+zSpan := zgPvHi - zgPvLo;
 IF zSpan < 0.001 THEN                (* no span, or upside down: 100 *)
     zSpan := 100.0;
     ParLim := TRUE;
 END_IF;
-zSpLo := SpLo;
-zSpHi := SpHi;
+zSpLo := zgSpLo;
+zSpHi := zgSpHi;
 IF zSpLo > zSpHi THEN                (* set value limits out of order: the PV span *)
-    zSpLo := PvLo;
-    zSpHi := PvLo + zSpan;
+    zSpLo := zgPvLo;
+    zSpHi := zgPvLo + zSpan;
     ParLim := TRUE;
 END_IF;
-zOutLo := OutLo;
-zOutHi := OutHi;
+zOutLo := zgOutLo;
+zOutHi := zgOutHi;
 IF zOutLo > zOutHi THEN              (* output limits out of order: 0..100 *)
     zOutLo := 0.0;
     zOutHi := 100.0;
@@ -48,17 +283,22 @@ Mode := OpMode;
 
 (* ---- PV: measured, or in Sim a first-order loop-back of the output (30 s, gain 1, sign so the loop is stable) ---- *)
 IF Sim THEN
-    zSimX := zSimX + (Out - zSimX) * TS / 30.0;
+    zSimX := zSimX + (Out - zSimX) * zgTS / 30.0;
     IF Dir THEN
-        zX := PvLo + (100.0 - zSimX) * zSpan / 100.0;
+        zX := zgPvLo + (100.0 - zSimX) * zSpan / 100.0;
     ELSE
-        zX := PvLo + zSimX * zSpan / 100.0;
+        zX := zgPvLo + zSimX * zSpan / 100.0;
     END_IF;
     zBad := FALSE;
 ELSE
     zSimX := Out;
-    zX := Pv;
-    zBad := PvBad;
+    IF (Pv > -1.1E12) AND (Pv < 1.1E12) THEN
+        zX := Pv;
+        zBad := PvBad;
+    ELSE
+        zX := zXOld;                 (* a PV that is no number is a bad PV: the last one, and BadAct acts *)
+        zBad := TRUE;
+    END_IF;
 END_IF;
 PvUsed := zX;
 
@@ -70,7 +310,7 @@ IF OpSp < zSpLo THEN
     OpSp := zSpLo;
 END_IF;
 IF OpMode = 3 THEN
-    zTgt := SpExt;
+    zTgt := zgSpExt;
 ELSE
     zTgt := OpSp;
 END_IF;
@@ -85,8 +325,8 @@ IF NOT zInit THEN
     zXOld := zX;
     zInit := TRUE;
 END_IF;
-IF SpRate > 0.0 THEN
-    zStep := SpRate / 60.0 * TS;
+IF zgSpRate > 0.0 THEN
+    zStep := zgSpRate / 60.0 * zgTS;
     IF Sp < zTgt - zStep THEN
         Sp := Sp + zStep;
     ELSIF Sp > zTgt + zStep THEN
@@ -108,9 +348,9 @@ ELSE
 END_IF;
 zXOld := zX;
 Err := zE;
-IF (Td > 0.0) AND (TS > 0.0) AND NOT zBad THEN
-    zDr := Kp * Td * zDx / TS;
-    zD := zD + (zDr - zD) * TS / (Td / 10.0 + TS);
+IF (zgTd > 0.0) AND (zgTS > 0.0) AND NOT zBad THEN
+    zDr := zgKp * zgTd * zDx / zgTS;
+    zD := zD + (zDr - zD) * zgTS / (zgTd / 10.0 + zgTS);
 ELSE
     zD := 0.0;
 END_IF;
@@ -120,12 +360,12 @@ Trk := TrkOn;
 Forced := zBad AND (OpMode >= 2) AND NOT TrkOn;
 zPid := FALSE;
 IF TrkOn THEN
-    zU := TrkVal;
+    zU := zgTrkVal;
     IF zU > 100.0 THEN zU := 100.0; END_IF;
     IF zU < 0.0 THEN zU := 0.0; END_IF;
 ELSIF Forced THEN
     IF BadAct = 1 THEN
-        zU := SafeOut;
+        zU := zgSafeOut;
         IF zU > 100.0 THEN zU := 100.0; END_IF;
         IF zU < 0.0 THEN zU := 0.0; END_IF;
     ELSE
@@ -138,17 +378,21 @@ ELSIF OpMode = 1 THEN
 ELSE
     zPid := TRUE;
     IF NOT zPidOld THEN
-        zI := Out - Kp * zE - zD; (* bumpless: entering Auto / Cas, end of tracking, healed PV *)
-    ELSIF Ti > 0.0 THEN
+        zI := Out - zgKp * zE - zD; (* bumpless: entering Auto / Cas, end of tracking, healed PV *)
+    ELSIF zgTi > 0.0 THEN
         IF NOT (((Out >= zOutHi - 0.0001) AND (zE > 0.0)) OR ((Out <= zOutLo + 0.0001) AND (zE < 0.0))) THEN
-            zI := zI + Kp * TS / Ti * zE;
+            zI := zI + zgKp * zgTS / zgTi * zE;
         END_IF;
     END_IF;
-    zU := Kp * zE + zI + zD;
+    zU := zgKp * zE + zI + zD;
     IF zU > zOutHi THEN zU := zOutHi; END_IF;
     IF zU < zOutLo THEN zU := zOutLo; END_IF;
 END_IF;
 zPidOld := zPid;
+IF NOT ((zU > -1.1E12) AND (zU < 1.1E12)) THEN
+    zU := Out;                       (* an overflow on the way (extreme but valid parameters): the output holds *)
+    zPidOld := FALSE;                (* and the integral starts again from it *)
+END_IF;
 AtLim := zPid AND ((zU >= zOutHi - 0.0001) OR (zU <= zOutLo + 0.0001));
 Out := zU;
 (* the manual output follows the output whenever Man does not set it (Auto, Cas, tracking also in Man, forced):
@@ -158,11 +402,11 @@ IF (OpMode <> 1) OR TrkOn THEN
 END_IF;
 
 (* ---- deviation alarm (in control only) ---- *)
-IF zPid AND (ABS(zE) > DevLim) THEN
-    zDevT := zDevT + TS;
-    IF zDevT >= DevDly + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+IF zPid AND (ABS(zE) > zgDevLim) THEN
+    zDevT := zDevT + zgTS;
+    IF zDevT >= zgDevDly + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
         AlmDev := TRUE;
-        zDevT := DevDly;
+        zDevT := zgDevDly;
     END_IF;
 ELSE
     zDevT := 0.0;

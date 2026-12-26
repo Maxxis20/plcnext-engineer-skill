@@ -11,6 +11,228 @@
    Priority, first match sets the command: (1) safety interlock, Tripped or Fault: off; (2) Local; (3) Man;
    (4) Auto; (5) Off. Not a safety function. *)
 
+(* ---- number guards: written by guards.py, do not edit by hand ---- *)
+(* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)
+zGd := FALSE;
+IF (AutoSpd > -1.1E12) AND (AutoSpd < 1.1E12) THEN
+    zgAutoSpd := AutoSpd;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgAutoSpd > -1.1E12) AND (zgAutoSpd < 1.1E12)) THEN
+        zgAutoSpd := 100.0;
+    END_IF;
+END_IF;
+IF (FbTime > -1.1E12) AND (FbTime < 1.1E12) THEN
+    zgFbTime := FbTime;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgFbTime > -1.1E12) AND (zgFbTime < 1.1E12)) THEN
+        zgFbTime := 5.0;
+    END_IF;
+END_IF;
+IF (FbLoss > -1.1E12) AND (FbLoss < 1.1E12) THEN
+    zgFbLoss := FbLoss;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgFbLoss > -1.1E12) AND (zgFbLoss < 1.1E12)) THEN
+        zgFbLoss := 1.0;
+    END_IF;
+END_IF;
+IF (StartWin > -1.1E12) AND (StartWin < 1.1E12) THEN
+    zgStartWin := StartWin;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgStartWin > -1.1E12) AND (zgStartWin < 1.1E12)) THEN
+        zgStartWin := 3600.0;
+    END_IF;
+END_IF;
+IF (MaintHrs > -1.1E12) AND (MaintHrs < 1.1E12) THEN
+    zgMaintHrs := MaintHrs;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgMaintHrs > -1.1E12) AND (zgMaintHrs < 1.1E12)) THEN
+        zgMaintHrs := 4000.0;
+    END_IF;
+END_IF;
+IF (SpdMin > -1.1E12) AND (SpdMin < 1.1E12) THEN
+    zgSpdMin := SpdMin;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSpdMin > -1.1E12) AND (zgSpdMin < 1.1E12)) THEN
+        zgSpdMin := 20.0;
+    END_IF;
+END_IF;
+IF (SpdMax > -1.1E12) AND (SpdMax < 1.1E12) THEN
+    zgSpdMax := SpdMax;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSpdMax > -1.1E12) AND (zgSpdMax < 1.1E12)) THEN
+        zgSpdMax := 100.0;
+    END_IF;
+END_IF;
+IF (RampUp > -1.1E12) AND (RampUp < 1.1E12) THEN
+    zgRampUp := RampUp;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgRampUp > -1.1E12) AND (zgRampUp < 1.1E12)) THEN
+        zgRampUp := 10.0;
+    END_IF;
+END_IF;
+IF (RampDn > -1.1E12) AND (RampDn < 1.1E12) THEN
+    zgRampDn := RampDn;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgRampDn > -1.1E12) AND (zgRampDn < 1.1E12)) THEN
+        zgRampDn := 10.0;
+    END_IF;
+END_IF;
+IF (SpdDevLim > -1.1E12) AND (SpdDevLim < 1.1E12) THEN
+    zgSpdDevLim := SpdDevLim;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSpdDevLim > -1.1E12) AND (zgSpdDevLim < 1.1E12)) THEN
+        zgSpdDevLim := 10.0;
+    END_IF;
+END_IF;
+IF (SpdDevTime > -1.1E12) AND (SpdDevTime < 1.1E12) THEN
+    zgSpdDevTime := SpdDevTime;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSpdDevTime > -1.1E12) AND (zgSpdDevTime < 1.1E12)) THEN
+        zgSpdDevTime := 10.0;
+    END_IF;
+END_IF;
+IF (AtSpdBand > -1.1E12) AND (AtSpdBand < 1.1E12) THEN
+    zgAtSpdBand := AtSpdBand;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgAtSpdBand > -1.1E12) AND (zgAtSpdBand < 1.1E12)) THEN
+        zgAtSpdBand := 2.0;
+    END_IF;
+END_IF;
+IF (SetHrs > -1.1E12) AND (SetHrs < 1.1E12) THEN
+    zgSetHrs := SetHrs;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSetHrs > -1.1E12) AND (zgSetHrs < 1.1E12)) THEN
+        zgSetHrs := 0.0;
+    END_IF;
+END_IF;
+IF (SetHrsSvc > -1.1E12) AND (SetHrsSvc < 1.1E12) THEN
+    zgSetHrsSvc := SetHrsSvc;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSetHrsSvc > -1.1E12) AND (zgSetHrsSvc < 1.1E12)) THEN
+        zgSetHrsSvc := 0.0;
+    END_IF;
+END_IF;
+IF (TS > 0.0005) AND (TS < 60.0) THEN
+    zgTS := TS;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgTS > 0.0005) AND (zgTS < 60.0)) THEN
+        zgTS := 0.1;
+    END_IF;
+END_IF;
+IF (OpSpd > -1.1E12) AND (OpSpd < 1.1E12) THEN
+    zgOpSpd := OpSpd;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgOpSpd > -1.1E12) AND (zgOpSpd < 1.1E12)) THEN
+        zgOpSpd := 0.0;
+    END_IF;
+    OpSpd := zgOpSpd;
+END_IF;
+(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)
+IF NOT ((SpdSp > -1.1E12) AND (SpdSp < 1.1E12)) THEN
+    SpdSp := 0.0;
+END_IF;
+IF NOT ((SpdRef > -1.0) AND (SpdRef < 101.0)) THEN
+    SpdRef := 0.0;
+    IF zCmd AND (Spd > -1.1E12) AND (Spd < 1.1E12) THEN
+        SpdRef := LIMIT(0.0, Spd, LIMIT(0.0, zgSpdMax, 100.0));   (* running: from the speed *)
+    ELSIF zCmd AND NOT Sim AND (SpdFb > -1.1E12) AND (SpdFb < 1.1E12) THEN
+        SpdRef := LIMIT(0.0, SpdFb, LIMIT(0.0, zgSpdMax, 100.0));   (* Spd spoiled too: from the feedback *)
+    END_IF;
+END_IF;
+IF NOT ((Spd > -1.1E12) AND (Spd < 1.1E12)) THEN
+    Spd := 0.0;
+END_IF;
+IF NOT ((StartWait > -1.1E12) AND (StartWait < 1.1E12)) THEN
+    StartWait := 0.0;
+END_IF;
+IF NOT ((RunHrs > -1.1E12) AND (RunHrs < 1.1E12)) THEN
+    RunHrs := 0.0;
+END_IF;
+IF NOT ((RunHrsSvc > -1.1E12) AND (RunHrsSvc < 1.1E12)) THEN
+    RunHrsSvc := 0.0;
+END_IF;
+IF NOT ((zSpF > -1.1E12) AND (zSpF < 1.1E12)) THEN
+    zSpF := 0.0;
+END_IF;
+IF NOT ((zSimT > -1.1E12) AND (zSimT < 1.1E12)) THEN
+    zSimT := 0.0;
+END_IF;
+IF NOT ((zFbT > -1.1E12) AND (zFbT < 1.1E12)) THEN
+    zFbT := 0.0;
+END_IF;
+IF NOT ((zLossT > -1.1E12) AND (zLossT < 1.1E12)) THEN
+    zLossT := 0.0;
+END_IF;
+IF NOT ((zOffT > -1.1E12) AND (zOffT < 1.1E12)) THEN
+    zOffT := 0.0;
+END_IF;
+IF NOT ((zDevT > -1.1E12) AND (zDevT < 1.1E12)) THEN
+    zDevT := 0.0;
+END_IF;
+IF NOT ((zFbTm > -1.1E12) AND (zFbTm < 1.1E12)) THEN
+    zFbTm := 0.0;
+END_IF;
+IF NOT ((zFbLs > -1.1E12) AND (zFbLs < 1.1E12)) THEN
+    zFbLs := 0.0;
+END_IF;
+IF NOT ((zSpMn > -1.1E12) AND (zSpMn < 1.1E12)) THEN
+    zSpMn := 0.0;
+END_IF;
+IF NOT ((zSpMx > -1.1E12) AND (zSpMx < 1.1E12)) THEN
+    zSpMx := 0.0;
+END_IF;
+IF NOT ((zRUp > -1.1E12) AND (zRUp < 1.1E12)) THEN
+    zRUp := 0.0;
+END_IF;
+IF NOT ((zRDn > -1.1E12) AND (zRDn < 1.1E12)) THEN
+    zRDn := 0.0;
+END_IF;
+IF NOT ((zDevLm > -1.1E12) AND (zDevLm < 1.1E12)) THEN
+    zDevLm := 0.0;
+END_IF;
+IF NOT ((zDevTm > -1.1E12) AND (zDevTm < 1.1E12)) THEN
+    zDevTm := 0.0;
+END_IF;
+IF NOT ((zBand > -1.1E12) AND (zBand < 1.1E12)) THEN
+    zBand := 0.0;
+END_IF;
+IF NOT ((zTgt > -1.1E12) AND (zTgt < 1.1E12)) THEN
+    zTgt := 0.0;
+END_IF;
+IF NOT ((zGoal > -1.1E12) AND (zGoal < 1.1E12)) THEN
+    zGoal := 0.0;
+END_IF;
+IF NOT ((zNth > -1.1E12) AND (zNth < 1.1E12)) THEN
+    zNth := 0.0;
+END_IF;
+IF NOT ((zFrac > -1.1E12) AND (zFrac < 1.1E12)) THEN
+    zFrac := 0.0;
+END_IF;
+FOR iA := 1 TO 32 DO          (* a start age that is no number or below 0 counts as a start just now:
+                                rather too few starts than too many *)
+    IF NOT ((zA[iA] > -0.001) AND (zA[iA] < 1.1E12)) THEN
+        zA[iA] := 0.0;
+    END_IF;
+END_FOR;
+(* ---- end of the number guards ---- *)
+
+
 (* ---- restart: a trip or fault latched before the program stopped still needs its reset; the start history and
    the counters go on. Everything else (timers, edges, run requests, the ramp) starts fresh: stopped, SpdRef 0 ---- *)
 IF NOT zFirst THEN
@@ -43,23 +265,24 @@ END_IF;
    MaxStarts above 32 (32) or below 0 (0); FbTime, FbLoss, SpdDevTime below one cycle (one cycle); SpdMax or SpdMin
    outside 0..100 (the nearer end); SpdMax below SpdMin (both act as SpdMin); RampUp or RampDn below 0 (0 = no
    ramp); SpdDevLim below 0 (0 = no supervision); AtSpdBand below 0 (0) ---- *)
-zFbTm := FbTime;
-zFbLs := FbLoss;
+zFbTm := zgFbTime;
+zFbLs := zgFbLoss;
 ParLim := (MaxStarts > 32) OR (MaxStarts < 0);
-IF zFbTm < TS THEN
-    zFbTm := TS;                     (* a supervision time below one cycle: one cycle *)
+IF zGd THEN ParLim := TRUE; END_IF;   (* guards.py: a parameter that was no number shows *)
+IF zFbTm < zgTS THEN
+    zFbTm := zgTS;                     (* a supervision time below one cycle: one cycle *)
     ParLim := TRUE;
 END_IF;
-IF zFbLs < TS THEN
-    zFbLs := TS;
+IF zFbLs < zgTS THEN
+    zFbLs := zgTS;
     ParLim := TRUE;
 END_IF;
-zDevTm := SpdDevTime;
-IF zDevTm < TS THEN
-    zDevTm := TS;
+zDevTm := zgSpdDevTime;
+IF zDevTm < zgTS THEN
+    zDevTm := zgTS;
     ParLim := TRUE;
 END_IF;
-zSpMx := SpdMax;
+zSpMx := zgSpdMax;
 IF zSpMx > 100.0 THEN
     zSpMx := 100.0;
     ParLim := TRUE;
@@ -68,7 +291,7 @@ IF zSpMx < 0.0 THEN
     zSpMx := 0.0;
     ParLim := TRUE;
 END_IF;
-zSpMn := SpdMin;
+zSpMn := zgSpdMin;
 IF zSpMn < 0.0 THEN
     zSpMn := 0.0;
     ParLim := TRUE;
@@ -81,22 +304,22 @@ IF zSpMn > zSpMx THEN
     zSpMx := zSpMn;                  (* limits out of order: both act as SpdMin (the minimum protects the pump) *)
     ParLim := TRUE;
 END_IF;
-zRUp := RampUp;                      (* 0 = no ramp, the set value at once *)
+zRUp := zgRampUp;                      (* 0 = no ramp, the set value at once *)
 IF zRUp < 0.0 THEN
     zRUp := 0.0;
     ParLim := TRUE;
 END_IF;
-zRDn := RampDn;
+zRDn := zgRampDn;
 IF zRDn < 0.0 THEN
     zRDn := 0.0;
     ParLim := TRUE;
 END_IF;
-zDevLm := SpdDevLim;
+zDevLm := zgSpdDevLim;
 IF zDevLm < 0.0 THEN
     zDevLm := 0.0;                   (* 0 = no speed supervision *)
     ParLim := TRUE;
 END_IF;
-zBand := AtSpdBand;
+zBand := zgAtSpdBand;
 IF zBand < 0.0 THEN
     zBand := 0.0;
     ParLim := TRUE;
@@ -122,7 +345,7 @@ IF Sim THEN
         zSimT := 0.0;
     END_IF;
     IF zSimT < 0.999 THEN
-        zSimT := zSimT + TS;
+        zSimT := zSimT + zgTS;
     END_IF;
     IF zSimT >= 0.999 THEN
         zSimFb := zSimCmd;
@@ -132,6 +355,7 @@ IF Sim THEN
     zDrvR := TRUE;
     zDrvF := FALSE;
     zSpF := SpdRef;
+    zSpNum := TRUE;
 ELSE
     zSimCmd := FALSE;
     zSimFb := FALSE;
@@ -140,7 +364,12 @@ ELSE
     zOvl := OvlOk;
     zDrvR := DrvReady;
     zDrvF := NOT DrvOk;
-    zSpF := SpdFb;
+    zSpNum := (SpdFb > -1.1E12) AND (SpdFb < 1.1E12);
+    IF zSpNum THEN
+        zSpF := SpdFb;
+    ELSE
+        zSpF := 0.0;                   (* a speed feedback that is no number: no speed, and a deviation (fault 6) *)
+    END_IF;
 END_IF;
 Spd := zSpF;
 
@@ -191,16 +420,16 @@ END_IF;
 IF zCmd AND NOT zFb THEN
     zOffT := 0.0;
     IF zSeen THEN
-        zLossT := zLossT + TS;
-        IF zLossT >= zFbLs + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+        zLossT := zLossT + zgTS;
+        IF zLossT >= zFbLs + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
             IF NOT Fault THEN
                 FaultCode := 3;
             END_IF;
             Fault := TRUE;
         END_IF;
     ELSE
-        zFbT := zFbT + TS;
-        IF zFbT >= zFbTm + TS - 0.001 THEN
+        zFbT := zFbT + zgTS;
+        IF zFbT >= zFbTm + zgTS - 0.001 THEN
             IF NOT Fault THEN
                 FaultCode := 1;
             END_IF;
@@ -210,8 +439,8 @@ IF zCmd AND NOT zFb THEN
 ELSIF zFb AND NOT zCmd THEN
     zFbT := 0.0;
     zLossT := 0.0;
-    zOffT := zOffT + TS;
-    IF zOffT >= zFbTm + TS - 0.001 THEN
+    zOffT := zOffT + zgTS;
+    IF zOffT >= zFbTm + zgTS - 0.001 THEN
         IF NOT Fault THEN
             FaultCode := 2;
         END_IF;
@@ -223,9 +452,9 @@ ELSE
     zOffT := 0.0;
 END_IF;
 (* speed supervision on last cycle's command and SpdRef, also during the ramps *)
-IF zCmd AND (zDevLm > 0.0) AND (ABS(SpdRef - zSpF) > zDevLm) THEN
-    zDevT := zDevT + TS;
-    IF zDevT >= zDevTm + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+IF zCmd AND (NOT zSpNum OR ((zDevLm > 0.0) AND (ABS(SpdRef - zSpF) > zDevLm))) THEN
+    zDevT := zDevT + zgTS;
+    IF zDevT >= zDevTm + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
         IF NOT Fault THEN
             FaultCode := 6;
         END_IF;
@@ -270,7 +499,7 @@ IF zMax < 0 THEN
 END_IF;
 FOR iA := 1 TO 32 DO
     IF zA[iA] < 1000000.0 THEN
-        zA[iA] := zA[iA] + TS;
+        zA[iA] := zA[iA] + zgTS;
     END_IF;
 END_FOR;
 IF zMax >= 1 THEN
@@ -278,9 +507,9 @@ IF zMax >= 1 THEN
 ELSE
     zNth := 1000000.0;
 END_IF;
-StartInh := zNth < StartWin;
+StartInh := zNth < zgStartWin;
 IF StartInh THEN
-    StartWait := StartWin - zNth;
+    StartWait := zgStartWin - zNth;
 ELSE
     StartWait := 0.0;
 END_IF;
@@ -385,7 +614,7 @@ IF OpSpd < zSpMn THEN
     OpSpd := zSpMn;
 END_IF;
 IF zMode = 2 THEN
-    zTgt := AutoSpd;
+    zTgt := zgAutoSpd;
     IF zTgt > zSpMx THEN
         zTgt := zSpMx;
     END_IF;
@@ -402,10 +631,10 @@ IF zCmd THEN
     ELSE
         zGoal := zTgt;
     END_IF;
-    IF (SpdRef < zGoal) AND (zRUp > 0.0) AND (SpdRef + zRUp * TS < zGoal) THEN
-        SpdRef := SpdRef + zRUp * TS;
-    ELSIF (SpdRef > zGoal) AND (zRDn > 0.0) AND (SpdRef - zRDn * TS > zGoal) THEN
-        SpdRef := SpdRef - zRDn * TS;
+    IF (SpdRef < zGoal) AND (zRUp > 0.0) AND (SpdRef + zRUp * zgTS < zGoal) THEN
+        SpdRef := SpdRef + zRUp * zgTS;
+    ELSIF (SpdRef > zGoal) AND (zRDn > 0.0) AND (SpdRef - zRDn * zgTS > zGoal) THEN
+        SpdRef := SpdRef - zRDn * zgTS;
     ELSE
         SpdRef := zGoal;             (* arrived, or no ramp *)
     END_IF;
@@ -418,13 +647,13 @@ RunCmd := zCmd;
 Out := zCmd AND NOT Sim;
 Running := zFb;
 Stopping := zStop;
-AtSpeed := zCmd AND zFb AND NOT zStop AND (ABS(SpdRef - zTgt) < 0.001) AND (ABS(zSpF - SpdRef) <= zBand);
+AtSpeed := zCmd AND zFb AND NOT zStop AND (ABS(SpdRef - zTgt) < 0.001) AND (ABS(zSpF - SpdRef) <= zBand) AND zSpNum;
 IlkAct := Tripped OR NOT zSaf OR (((zMode = 1) OR (zMode = 2)) AND NOT zPrc);
 
 (* ---- counters: run seconds in whole seconds (DINT); frozen in Sim ---- *)
 IF CntSet THEN
-    zSec := TO_DINT(SetHrs * 3600.0);
-    zSecSvc := TO_DINT(SetHrsSvc * 3600.0);
+    zSec := TO_DINT(LIMIT(0.0, zgSetHrs, 500000.0) * 3600.0);         (* within a DINT of seconds *)
+    zSecSvc := TO_DINT(LIMIT(0.0, zgSetHrsSvc, 500000.0) * 3600.0);
     Starts := SetStarts;
     StartsSvc := SetStartSvc;
     zFrac := 0.0;
@@ -436,7 +665,7 @@ IF NOT Sim THEN
         StartsSvc := StartsSvc + 1;
     END_IF;
     IF zFb THEN
-        zFrac := zFrac + TS;
+        zFrac := zFrac + zgTS;
         IF zFrac >= 1.0 THEN
             zFrac := zFrac - 1.0;
             zSec := zSec + 1;
@@ -452,7 +681,7 @@ IF OpSvcDone THEN
 END_IF;
 RunHrs := TO_REAL(zSec) / 3600.0;
 RunHrsSvc := TO_REAL(zSecSvc) / 3600.0;
-MaintDue := (RunHrsSvc >= MaintHrs) OR (StartsSvc >= MaintStarts);
+MaintDue := (RunHrsSvc >= zgMaintHrs) OR (StartsSvc >= MaintStarts);
 
 (* ---- unacknowledged: a new trip, fault or maintenance message ---- *)
 zAlm := Tripped OR Fault;

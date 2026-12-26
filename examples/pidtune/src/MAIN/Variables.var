@@ -29,6 +29,11 @@ VAR
     A_TI : REAL := 120.0 { EHMI };  (* integral time, s *)
     A_TD : REAL := 0.0 { EHMI };  (* derivative time, s *)
     A_TRK : BOOL { EHMI };  (* the controller tracks (the tuner drives) *)
+    A_OLO : REAL := 0.0 { EHMI };  (* controller: output limits, % *)
+    A_OHI : REAL := 100.0 { EHMI };
+    A_PVLO : REAL := 0.0 { EHMI };  (* controller: PV span, EU *)
+    A_PVHI : REAL := 100.0 { EHMI };
+    A_DIR : BOOL { EHMI };  (* controller: direct (e = PV - SP) *)
     A_RULE : INT := 1 { EHMI };  (* tuner: 1 calm PI, 2 fast PI, 3 PID *)
     A_CMD : INT { EHMI };  (* tuner: 1 start, 2 abort / close, 3 apply, 4 undo *)
     A_TMAX : REAL := 1800.0 { EHMI };  (* tuner: time limit of a test, s *)
@@ -109,6 +114,11 @@ VAR
     B_TI : REAL := 120.0 { EHMI };  (* integral time, s *)
     B_TD : REAL := 0.0 { EHMI };  (* derivative time, s *)
     B_TRK : BOOL { EHMI };  (* the controller tracks (the tuner drives) *)
+    B_OLO : REAL := 0.0 { EHMI };  (* controller: output limits, % *)
+    B_OHI : REAL := 100.0 { EHMI };
+    B_PVLO : REAL := 0.0 { EHMI };  (* controller: PV span, EU *)
+    B_PVHI : REAL := 100.0 { EHMI };
+    B_DIR : BOOL { EHMI };  (* controller: direct (e = PV - SP) *)
     B_RULE : INT := 1 { EHMI };  (* tuner: 1 calm PI, 2 fast PI, 3 PID *)
     B_CMD : INT { EHMI };  (* tuner: 1 start, 2 abort / close, 3 apply, 4 undo *)
     B_TMAX : REAL := 1800.0 { EHMI };  (* tuner: time limit of a test, s *)
@@ -189,6 +199,11 @@ VAR
     R_TI : REAL := 120.0 { EHMI };  (* integral time, s *)
     R_TD : REAL := 0.0 { EHMI };  (* derivative time, s *)
     R_TRK : BOOL { EHMI };  (* the controller tracks (the tuner drives) *)
+    R_OLO : REAL := 0.0 { EHMI };  (* controller: output limits, % *)
+    R_OHI : REAL := 100.0 { EHMI };
+    R_PVLO : REAL := 0.0 { EHMI };  (* controller: PV span, EU *)
+    R_PVHI : REAL := 100.0 { EHMI };
+    R_DIR : BOOL := TRUE { EHMI };  (* controller: direct (e = PV - SP) *)
     R_RULE : INT := 1 { EHMI };  (* tuner: 1 calm PI, 2 fast PI, 3 PID *)
     R_CMD : INT { EHMI };  (* tuner: 1 start, 2 abort / close, 3 apply, 4 undo *)
     R_TMAX : REAL := 1800.0 { EHMI };  (* tuner: time limit of a test, s *)

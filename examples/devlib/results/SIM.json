@@ -7,7 +7,7 @@
   {
    "check": "motor: Running after 1 s",
    "ok": true,
-   "value": 1.1
+   "value": 1.2
   },
   {
    "check": "motor: Output held 0",
@@ -85,7 +85,7 @@
  ],
  "stimulus": [
   {
-   "t": 1722.9,
+   "t": 1575.4,
    "set": {
     "TM1_AutoCmd": false,
     "TM1_RunFb": false,
@@ -106,13 +106,13 @@
    }
   },
   {
-   "t": 1722.9,
+   "t": 1575.4,
    "set": {
     "TM1_OpReset": true
    }
   },
   {
-   "t": 1723.5,
+   "t": 1576.0,
    "set": {
     "TV1_AutoCmd": false,
     "TV1_ZSO": false,
@@ -125,13 +125,13 @@
    }
   },
   {
-   "t": 1723.5,
+   "t": 1576.0,
    "set": {
     "TV1_OpReset": true
    }
   },
   {
-   "t": 1724.1,
+   "t": 1576.6,
    "set": {
     "TA1_Raw": 4.0,
     "TA1_Supp": false,
@@ -147,19 +147,19 @@
    }
   },
   {
-   "t": 1724.1,
+   "t": 1576.6,
    "set": {
     "TA1_OpReset": true
    }
   },
   {
-   "t": 1725.2,
+   "t": 1577.7,
    "set": {
     "TP1_OpMode": 1
    }
   },
   {
-   "t": 1725.5,
+   "t": 1578.0,
    "set": {
     "TP1_SpRate": 0.0,
     "TP1_Pv": 50.0,
@@ -175,26 +175,26 @@
    }
   },
   {
-   "t": 1726.1,
+   "t": 1578.6,
    "set": {
     "TP1_SpRate": 10.0
    }
   },
   {
-   "t": 1726.6,
+   "t": 1579.1,
    "set": {
     "TM1_Sim": true,
     "TM1_OpMode": 1
    }
   },
   {
-   "t": 1726.7,
+   "t": 1579.2,
    "set": {
     "TM1_OpStart": true
    }
   },
   {
-   "t": 1727.8,
+   "t": 1580.3,
    "set": {
     "TM1_OpStop": true,
     "TV1_Sim": true,
@@ -202,14 +202,14 @@
    }
   },
   {
-   "t": 1732.9,
+   "t": 1585.4,
    "set": {
     "TA1_Sim": true,
     "TA1_SimVal": 42.0
    }
   },
   {
-   "t": 1733.5,
+   "t": 1586.0,
    "set": {
     "TP1_Sim": true,
     "TP1_OpMode": 1,
@@ -221,417 +221,422 @@
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1726.7
+   "t": 1579.2
   },
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1726.8
+   "t": 1579.3
   },
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1726.9
+   "t": 1579.3
   },
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1726.9
+   "t": 1579.4
   },
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1727.0
+   "t": 1579.5
   },
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1727.1
+   "t": 1579.6
   },
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1727.2
+   "t": 1579.6
   },
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1727.2
+   "t": 1579.7
   },
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1727.3
+   "t": 1579.8
   },
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1727.4
+   "t": 1579.9
   },
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1727.5
+   "t": 1579.9
   },
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1727.5
+   "t": 1580.0
   },
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1727.6
+   "t": 1580.1
   },
   {
    "TM1_Running": false,
    "TM1_Out": false,
-   "t": 1727.7
+   "t": 1580.2
   },
   {
    "TM1_Running": true,
    "TM1_Out": false,
-   "t": 1727.8
+   "t": 1580.3
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1727.8
+   "t": 1580.3
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1727.9
+   "t": 1580.4
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1728.0
+   "t": 1580.5
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1728.1
+   "t": 1580.6
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1728.2
+   "t": 1580.6
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1728.2
+   "t": 1580.7
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1728.3
+   "t": 1580.8
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1728.4
+   "t": 1580.9
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1728.5
+   "t": 1580.9
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1728.5
+   "t": 1581.0
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1728.6
+   "t": 1581.1
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1728.7
+   "t": 1581.1
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1728.7
+   "t": 1581.2
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1728.8
+   "t": 1581.3
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1728.9
+   "t": 1581.4
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.0
+   "t": 1581.5
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.1
+   "t": 1581.5
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.1
+   "t": 1581.6
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.2
+   "t": 1581.7
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.3
+   "t": 1581.7
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.3
+   "t": 1581.8
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.4
+   "t": 1581.9
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.5
+   "t": 1582.0
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.6
+   "t": 1582.0
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.6
+   "t": 1582.1
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.7
+   "t": 1582.2
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.8
+   "t": 1582.3
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.9
+   "t": 1582.3
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1729.9
+   "t": 1582.4
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1730.0
+   "t": 1582.5
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1730.1
+   "t": 1582.6
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1730.2
+   "t": 1582.6
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1730.2
+   "t": 1582.7
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1730.3
+   "t": 1582.8
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1730.4
+   "t": 1582.9
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1730.5
+   "t": 1582.9
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1730.5
+   "t": 1583.0
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1730.6
+   "t": 1583.1
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1730.7
+   "t": 1583.2
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1730.8
+   "t": 1583.2
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1730.8
+   "t": 1583.3
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1730.9
+   "t": 1583.4
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1731.0
+   "t": 1583.5
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1731.1
+   "t": 1583.5
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1731.2
+   "t": 1583.6
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1731.2
+   "t": 1583.7
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1731.3
+   "t": 1583.8
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1731.4
+   "t": 1583.8
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1731.4
+   "t": 1583.9
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1731.5
+   "t": 1584.0
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1731.6
+   "t": 1584.1
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1731.7
+   "t": 1584.1
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1731.7
+   "t": 1584.2
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1731.8
+   "t": 1584.3
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1731.9
+   "t": 1584.3
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1732.0
+   "t": 1584.4
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1732.1
+   "t": 1584.5
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1732.1
+   "t": 1584.6
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1732.2
+   "t": 1584.6
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1732.3
+   "t": 1584.7
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1732.4
+   "t": 1584.8
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1732.4
+   "t": 1584.9
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1732.5
+   "t": 1584.9
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1732.6
+   "t": 1585.0
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1732.7
+   "t": 1585.1
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1732.8
+   "t": 1585.2
   },
   {
    "TV1_Opened": false,
    "TV1_Out": false,
-   "t": 1732.8
+   "t": 1585.2
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1585.3
   },
   {
    "TV1_Opened": true,
    "TV1_Out": false,
-   "t": 1732.9
+   "t": 1585.4
   },
   {
    "PvUsed_before": 50.0,
@@ -687,6 +692,6 @@
   "TP1_Ti": 120.0,
   "TP1_SpRate": 10.0
  },
- "when": "2026-12-10 20:45:56",
- "build": "DEVLIB_200915"
+ "when": "2026-12-26 13:33:24",
+ "build": "DEVLIB_125101"
 }

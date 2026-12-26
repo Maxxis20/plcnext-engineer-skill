@@ -39,6 +39,7 @@ VAR_OUTPUT
 END_VAR
 
 VAR
+    zNum : BOOL;                    (* Flow is a number (else a bad flow) *)
     zRst : BOOL;
     zRstOld : BOOL;
     zFirst : BOOL;                  (* FALSE in the first cycle after a start of the program *)
@@ -69,4 +70,17 @@ VAR RETAIN
     zrPul : REAL;                   (* units not yet given as a pulse *)
     zrOwed : INT;                   (* pulses still to give (one per two cycles) *)
     zrPulses : DINT;
+END_VAR
+
+VAR RETAIN
+    (* number guards: written by guards.py *)
+    zGd : BOOL;                     (* a parameter pin was no number in this call: ParLim *)
+    zgSimFlow : REAL := 0.0;
+    zgTimeBase : REAL := 1.0;
+    zgCutoff : REAL := 0.0;
+    zgSubstVal : REAL := 0.0;
+    zgPreset : REAL := 0.0;
+    zgPulseQty : REAL := 10.0;
+    zgTS : REAL := 0.1;
+    (* end of the number guards *)
 END_VAR

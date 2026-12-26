@@ -1,0 +1,206 @@
+{
+ "test": "A4C",
+ "what": "NaN, +infinity, -infinity and 3E38 in EVERY REAL parameter of every device, in turn. (1) MAIN's guard: written\n    into MAIN's variable (hook T_NANSET, as a field bus or an OPC UA client could write it): it keeps its last good\n    number in the same call. (2) The blocks alone: put into the pin in the call itself, after MAIN's guard, every\n    call (hook T_PINSET): the block works on (its outputs numbers, ParLim TRUE: the replacement shows), MAIN's\n    variable unchanged; ParLim clears when the pin is good again. (3) LIC01's Kp no number in every call over a warm\n    start: the block runs on with its retained last good Kp (zgKp). A pin the block itself follows (OpPos / OpOut /\n    OpSp / OpSpd) is only checked to be a number. The controller runs on, no page value becomes no number",
+ "verdict": "fail",
+ "error": null,
+ "checks": [
+  {
+   "check": "MAIN's guard: 146 parameters x 4 kinds, each kept its number",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "the blocks alone: 146 pins x 4 kinds, outputs and MAIN's variable numbers",
+   "ok": false,
+   "value": [
+    [
+     "LT01_RawLo",
+     "NaN",
+     {
+      "LT01_Pv": "NaN",
+      "LT01_PvMeas": "NaN"
+     }
+    ],
+    [
+     "LT01_RawLo",
+     "+inf",
+     {
+      "LT01_Pv": "NaN",
+      "LT01_PvMeas": "NaN"
+     }
+    ],
+    [
+     "LT01_RawLo",
+     "-inf",
+     {
+      "LT01_Pv": "NaN",
+      "LT01_PvMeas": "NaN"
+     }
+    ],
+    [
+     "LT01_RawLo",
+     "3E38",
+     {
+      "LT01_Pv": "NaN",
+      "LT01_PvMeas": "Infinity"
+     }
+    ],
+    [
+     "LT01_RawHi",
+     "NaN",
+     {
+      "LT01_Pv": "NaN",
+      "LT01_PvMeas": "NaN"
+     }
+    ],
+    [
+     "LT01_RawHi",
+     "+inf",
+     {
+      "LT01_Pv": "NaN"
+     }
+    ],
+    [
+     "LT01_RawHi",
+     "-inf",
+     {
+      "LT01_Pv": "NaN"
+     }
+    ],
+    [
+     "LT01_RawHi",
+     "3E38",
+     {
+      "LT01_Pv": "NaN"
+     }
+    ],
+    [
+     "LT01_EuLo",
+     "NaN",
+     {
+      "LT01_Pv": "NaN",
+      "LT01_PvMeas": "NaN"
+     }
+    ],
+    [
+     "LT01_EuLo",
+     "+inf",
+     {
+      "LT01_Pv": "NaN",
+      "LT01_PvMeas": "NaN"
+     }
+    ]
+   ]
+  },
+  {
+   "check": "the blocks alone: ParLim TRUE while the pin is no number",
+   "ok": false,
+   "value": [
+    [
+     "LT01_SimVal",
+     "NaN"
+    ],
+    [
+     "LT01_SimVal",
+     "+inf"
+    ],
+    [
+     "LT01_SimVal",
+     "-inf"
+    ],
+    [
+     "LT01_SimVal",
+     "3E38"
+    ],
+    [
+     "LT01_RawLo",
+     "NaN"
+    ],
+    [
+     "LT01_RawLo",
+     "+inf"
+    ],
+    [
+     "LT01_RawLo",
+     "-inf"
+    ],
+    [
+     "LT01_RawLo",
+     "3E38"
+    ],
+    [
+     "LT01_RawHi",
+     "NaN"
+    ],
+    [
+     "LT01_RawHi",
+     "+inf"
+    ]
+   ]
+  },
+  {
+   "check": "the blocks alone: ParLim FALSE again when the pin is good",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "the controller ran on (controller time advanced)",
+   "ok": true,
+   "value": 437.7
+  },
+  {
+   "check": "then: page values that are no number",
+   "ok": false,
+   "value": [
+    "FQ01_Total",
+    "FQ01_TotalDay",
+    "FQ01_TotalPrev",
+    "TQ1_Total",
+    "TQ1_TotalDay",
+    "TQ1_TotalPrev"
+   ]
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 1"
+   ]
+  },
+  {
+   "check": "Kp pin no number in every call over a warm start (hook kept): LIC01 runs, Out a number, ParLim",
+   "ok": false,
+   "value": {
+    "LIC01_Out": 0.0,
+    "LIC01_ParLim": false,
+    "LIC01_Kp": 2.0,
+    "T_PINSET": 32,
+    "t": 22.4
+   }
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "T_PINK",
+    "T_PINSET"
+   ]
+  }
+ ],
+ "stimulus": [],
+ "samples": [
+  {
+   "LIC01_Out": 0.0,
+   "LIC01_ParLim": false,
+   "LIC01_Kp": 2.0,
+   "T_PINSET": 32,
+   "t": 22.4
+  }
+ ],
+ "restored": {
+  "T_PINSET": 0,
+  "T_PINK": 1
+ },
+ "when": "2026-12-26 12:29:55",
+ "build": "DEVLIB_120552"
+}

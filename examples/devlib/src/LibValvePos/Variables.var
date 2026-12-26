@@ -45,6 +45,7 @@ VAR_OUTPUT
 END_VAR
 
 VAR
+    zFbNum : BOOL;                  (* PosFb is a number (else out of range: fault 2) *)
     zRst : BOOL;
     zRstOld : BOOL;
     zIlk : BOOL;
@@ -75,4 +76,20 @@ VAR RETAIN
     zrFault : BOOL;
     zrCode : INT;
     zrFo : INT;
+END_VAR
+
+VAR RETAIN
+    (* number guards: written by guards.py *)
+    zGd : BOOL;                     (* a parameter pin was no number in this call: ParLim *)
+    zgAutoPos : REAL := 0.0;
+    zgFailPos : REAL := 0.0;
+    zgPosRate : REAL := 0.0;
+    zgDevLim : REAL := 10.0;
+    zgDevTime : REAL := 15.0;
+    zgSimLag : REAL := 2.0;
+    zgOpenLim : REAL := 95.0;
+    zgCloseLim : REAL := 5.0;
+    zgTS : REAL := 0.1;
+    zgOpPos : REAL := 0.0;
+    (* end of the number guards *)
 END_VAR

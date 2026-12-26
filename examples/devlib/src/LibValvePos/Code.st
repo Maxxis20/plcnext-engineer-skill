@@ -9,6 +9,158 @@
    real valve does not move). Track tells the controller in front that the valve does not follow it. First-out as
    LibValve. Not a safety function. *)
 
+(* ---- number guards: written by guards.py, do not edit by hand ---- *)
+(* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)
+zGd := FALSE;
+IF (AutoPos > -1.1E12) AND (AutoPos < 1.1E12) THEN
+    zgAutoPos := AutoPos;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgAutoPos > -1.1E12) AND (zgAutoPos < 1.1E12)) THEN
+        zgAutoPos := 0.0;
+    END_IF;
+END_IF;
+IF (FailPos > -1.1E12) AND (FailPos < 1.1E12) THEN
+    zgFailPos := FailPos;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgFailPos > -1.1E12) AND (zgFailPos < 1.1E12)) THEN
+        zgFailPos := 0.0;
+    END_IF;
+END_IF;
+IF (PosRate > -1.1E12) AND (PosRate < 1.1E12) THEN
+    zgPosRate := PosRate;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgPosRate > -1.1E12) AND (zgPosRate < 1.1E12)) THEN
+        zgPosRate := 0.0;
+    END_IF;
+END_IF;
+IF (DevLim > -1.1E12) AND (DevLim < 1.1E12) THEN
+    zgDevLim := DevLim;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgDevLim > -1.1E12) AND (zgDevLim < 1.1E12)) THEN
+        zgDevLim := 10.0;
+    END_IF;
+END_IF;
+IF (DevTime > -1.1E12) AND (DevTime < 1.1E12) THEN
+    zgDevTime := DevTime;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgDevTime > -1.1E12) AND (zgDevTime < 1.1E12)) THEN
+        zgDevTime := 15.0;
+    END_IF;
+END_IF;
+IF (SimLag > -1.1E12) AND (SimLag < 1.1E12) THEN
+    zgSimLag := SimLag;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSimLag > -1.1E12) AND (zgSimLag < 1.1E12)) THEN
+        zgSimLag := 2.0;
+    END_IF;
+END_IF;
+IF (OpenLim > -1.1E12) AND (OpenLim < 1.1E12) THEN
+    zgOpenLim := OpenLim;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgOpenLim > -1.1E12) AND (zgOpenLim < 1.1E12)) THEN
+        zgOpenLim := 95.0;
+    END_IF;
+END_IF;
+IF (CloseLim > -1.1E12) AND (CloseLim < 1.1E12) THEN
+    zgCloseLim := CloseLim;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgCloseLim > -1.1E12) AND (zgCloseLim < 1.1E12)) THEN
+        zgCloseLim := 5.0;
+    END_IF;
+END_IF;
+IF (TS > 0.0005) AND (TS < 60.0) THEN
+    zgTS := TS;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgTS > 0.0005) AND (zgTS < 60.0)) THEN
+        zgTS := 0.1;
+    END_IF;
+END_IF;
+IF (OpPos > -1.1E12) AND (OpPos < 1.1E12) THEN
+    zgOpPos := OpPos;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgOpPos > -1.1E12) AND (zgOpPos < 1.1E12)) THEN
+        zgOpPos := 0.0;
+    END_IF;
+    OpPos := zgOpPos;
+END_IF;
+(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)
+IF NOT ((PosRef > -5.0) AND (PosRef < 105.0)) THEN
+    PosRef := 0.0;
+    IF (Pos > -5.0) AND (Pos < 105.0) THEN
+        PosRef := Pos;               (* from where the valve is *)
+    ELSIF NOT Sim AND (PosFb > -5.0) AND (PosFb < 105.0) THEN
+        PosRef := PosFb;             (* Pos spoiled too: from the feedback *)
+    ELSE
+        PosRef := LIMIT(0.0, zgFailPos, 100.0);
+    END_IF;
+END_IF;
+IF NOT ((Out > -1.1E12) AND (Out < 1.1E12)) THEN
+    Out := 0.0;
+END_IF;
+IF NOT ((Pos > -1.1E12) AND (Pos < 1.1E12)) THEN
+    Pos := 0.0;
+END_IF;
+IF NOT ((PosDev > -1.1E12) AND (PosDev < 1.1E12)) THEN
+    PosDev := 0.0;
+END_IF;
+IF NOT ((zFail > -1.1E12) AND (zFail < 1.1E12)) THEN
+    zFail := 0.0;
+END_IF;
+IF NOT ((zDevLm > -1.1E12) AND (zDevLm < 1.1E12)) THEN
+    zDevLm := 0.0;
+END_IF;
+IF NOT ((zDevTm > -1.1E12) AND (zDevTm < 1.1E12)) THEN
+    zDevTm := 0.0;
+END_IF;
+IF NOT ((zRate > -1.1E12) AND (zRate < 1.1E12)) THEN
+    zRate := 0.0;
+END_IF;
+IF NOT ((zLag > -1.1E12) AND (zLag < 1.1E12)) THEN
+    zLag := 0.0;
+END_IF;
+IF NOT ((zRstLm > -1.1E12) AND (zRstLm < 1.1E12)) THEN
+    zRstLm := 0.0;
+END_IF;
+IF NOT ((zOpL > -1.1E12) AND (zOpL < 1.1E12)) THEN
+    zOpL := 0.0;
+END_IF;
+IF NOT ((zClL > -1.1E12) AND (zClL < 1.1E12)) THEN
+    zClL := 0.0;
+END_IF;
+IF NOT ((zFbv > -1.1E12) AND (zFbv < 1.1E12)) THEN
+    zFbv := 0.0;
+END_IF;
+IF NOT ((zSimPos > -1.1E12) AND (zSimPos < 1.1E12)) THEN
+    zSimPos := 0.0;
+    IF (Pos > -1.1E12) AND (Pos < 1.1E12) THEN
+        zSimPos := Pos;
+    END_IF;
+END_IF;
+IF NOT ((zStep > -1.1E12) AND (zStep < 1.1E12)) THEN
+    zStep := 0.0;
+END_IF;
+IF NOT ((zReq > -1.1E12) AND (zReq < 1.1E12)) THEN
+    zReq := 0.0;
+END_IF;
+IF NOT ((zDevT > -1.1E12) AND (zDevT < 1.1E12)) THEN
+    zDevT := 0.0;
+END_IF;
+IF NOT ((zRngT > -1.1E12) AND (zRngT < 1.1E12)) THEN
+    zRngT := 0.0;
+END_IF;
+(* ---- end of the number guards ---- *)
+
+
 (* ---- operator pulses ---- *)
 zRst := OpReset OR (ResetIn AND NOT zRstOld);
 zRstOld := ResetIn;
@@ -22,7 +174,8 @@ END_IF;
    FailPos outside 0..100 (the nearer end); DevTime below one cycle (one cycle); DevLim below 0 (0 = no
    supervision); CloseLim at or above OpenLim (both act as the defaults 5 / 95); PosRate, SimLag below 0 (0) ---- *)
 ParLim := FALSE;
-zFail := FailPos;
+IF zGd THEN ParLim := TRUE; END_IF;   (* guards.py: a parameter that was no number shows *)
+zFail := zgFailPos;
 IF zFail < 0.0 THEN
     zFail := 0.0;
     ParLim := TRUE;
@@ -31,28 +184,28 @@ IF zFail > 100.0 THEN
     zFail := 100.0;
     ParLim := TRUE;
 END_IF;
-zDevTm := DevTime;
-IF zDevTm < TS THEN
-    zDevTm := TS;
+zDevTm := zgDevTime;
+IF zDevTm < zgTS THEN
+    zDevTm := zgTS;
     ParLim := TRUE;
 END_IF;
-zDevLm := DevLim;
+zDevLm := zgDevLim;
 IF zDevLm < 0.0 THEN
     zDevLm := 0.0;
     ParLim := TRUE;
 END_IF;
-zRate := PosRate;
+zRate := zgPosRate;
 IF zRate < 0.0 THEN
     zRate := 0.0;
     ParLim := TRUE;
 END_IF;
-zLag := SimLag;
+zLag := zgSimLag;
 IF zLag < 0.0 THEN
     zLag := 0.0;
     ParLim := TRUE;
 END_IF;
-zOpL := OpenLim;
-zClL := CloseLim;
+zOpL := zgOpenLim;
+zClL := zgCloseLim;
 IF zClL >= zOpL THEN
     zOpL := 95.0;
     zClL := 5.0;
@@ -79,22 +232,28 @@ zIlk := Ilk1 AND Ilk2 AND Ilk3 AND Ilk4;
 
 (* ---- feedback: real, or simulated (a first-order lag of SimLag on last cycle's PosRef) ---- *)
 IF Sim THEN
-    zSimPos := zSimPos + (PosRef - zSimPos) * TS / (zLag + TS);
+    zSimPos := zSimPos + (PosRef - zSimPos) * zgTS / (zLag + zgTS);
     zFbv := zSimPos;
+    zFbNum := TRUE;
 ELSE
-    zSimPos := PosFb;                (* Sim starts from where the valve is *)
-    zFbv := PosFb;
+    zFbNum := (PosFb > -1.1E12) AND (PosFb < 1.1E12);
+    IF zFbNum THEN
+        zSimPos := PosFb;            (* Sim starts from where the valve is *)
+        zFbv := PosFb;
+    ELSE
+        zFbv := 0.0;                 (* a feedback that is no number: out of range (fault 2), never opened or closed *)
+    END_IF;
 END_IF;
 Pos := zFbv;
-zRng := (zFbv >= -5.0) AND (zFbv <= 105.0);
+zRng := zFbNum AND (zFbv >= -5.0) AND (zFbv <= 105.0);
 Mode := OpMode;
 
 (* ---- supervision of last cycle's command ---- *)
 PosDev := PosRef - zFbv;
 IF NOT zRng THEN
     zDevT := 0.0;                    (* no deviation supervision on a feedback out of range *)
-    zRngT := zRngT + TS;
-    IF zRngT >= 1.0 + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+    zRngT := zRngT + zgTS;
+    IF zRngT >= 1.0 + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
         IF NOT Fault THEN
             FaultCode := 2;
         END_IF;
@@ -103,8 +262,8 @@ IF NOT zRng THEN
 ELSE
     zRngT := 0.0;
     IF (zDevLm > 0.0) AND (ABS(PosDev) > zDevLm) THEN
-        zDevT := zDevT + TS;
-        IF zDevT >= zDevTm + TS - 0.001 THEN
+        zDevT := zDevT + zgTS;
+        IF zDevT >= zDevTm + zgTS - 0.001 THEN
             IF NOT Fault THEN
                 FaultCode := 1;
             END_IF;
@@ -143,7 +302,7 @@ END_IF;
 IF OpMode = 1 THEN
     zReq := OpPos;
 ELSE
-    zReq := AutoPos;
+    zReq := zgAutoPos;
     IF zReq > 100.0 THEN
         zReq := 100.0;
     END_IF;
@@ -173,7 +332,7 @@ ELSE
     IF (ABS(zReq - PosRef) > 0.001) AND (ABS(zReq - zFail) > 0.001) THEN
         FirstOut := 0;               (* the next command away from the fail position clears the first-out *)
     END_IF;
-    zStep := zRate * TS;             (* rate limit in Man and Auto; 0 = none *)
+    zStep := zRate * zgTS;             (* rate limit in Man and Auto; 0 = none *)
     IF (zRate > 0.0) AND (PosRef + zStep < zReq) THEN
         PosRef := PosRef + zStep;
     ELSIF (zRate > 0.0) AND (PosRef - zStep > zReq) THEN

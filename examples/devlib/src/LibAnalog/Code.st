@@ -1,44 +1,249 @@
 (* LibAnalog 1.0: one measurement. Value source in priority Sim > bad (hold or substitute) > measured. Limits with
    on-delay and hysteresis (no off-delay); while bad the limits hold and their delays stop. *)
 
+(* ---- number guards: written by guards.py, do not edit by hand ---- *)
+(* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)
+zGd := FALSE;
+IF (SimVal > -1.1E12) AND (SimVal < 1.1E12) THEN
+    zgSimVal := SimVal;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSimVal > -1.1E12) AND (zgSimVal < 1.1E12)) THEN
+        zgSimVal := 0.0;
+    END_IF;
+END_IF;
+IF (RawLo > -1.1E12) AND (RawLo < 1.1E12) THEN
+    zgRawLo := RawLo;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgRawLo > -1.1E12) AND (zgRawLo < 1.1E12)) THEN
+        zgRawLo := 4.0;
+    END_IF;
+END_IF;
+IF (RawHi > -1.1E12) AND (RawHi < 1.1E12) THEN
+    zgRawHi := RawHi;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgRawHi > -1.1E12) AND (zgRawHi < 1.1E12)) THEN
+        zgRawHi := 20.0;
+    END_IF;
+END_IF;
+IF (EuLo > -1.1E12) AND (EuLo < 1.1E12) THEN
+    zgEuLo := EuLo;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgEuLo > -1.1E12) AND (zgEuLo < 1.1E12)) THEN
+        zgEuLo := 0.0;
+    END_IF;
+END_IF;
+IF (EuHi > -1.1E12) AND (EuHi < 1.1E12) THEN
+    zgEuHi := EuHi;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgEuHi > -1.1E12) AND (zgEuHi < 1.1E12)) THEN
+        zgEuHi := 100.0;
+    END_IF;
+END_IF;
+IF (BadLo > -1.1E12) AND (BadLo < 1.1E12) THEN
+    zgBadLo := BadLo;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgBadLo > -1.1E12) AND (zgBadLo < 1.1E12)) THEN
+        zgBadLo := 3.6;
+    END_IF;
+END_IF;
+IF (BadHi > -1.1E12) AND (BadHi < 1.1E12) THEN
+    zgBadHi := BadHi;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgBadHi > -1.1E12) AND (zgBadHi < 1.1E12)) THEN
+        zgBadHi := 21.0;
+    END_IF;
+END_IF;
+IF (BadDly > -1.1E12) AND (BadDly < 1.1E12) THEN
+    zgBadDly := BadDly;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgBadDly > -1.1E12) AND (zgBadDly < 1.1E12)) THEN
+        zgBadDly := 0.5;
+    END_IF;
+END_IF;
+IF (FiltT > -1.1E12) AND (FiltT < 1.1E12) THEN
+    zgFiltT := FiltT;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgFiltT > -1.1E12) AND (zgFiltT < 1.1E12)) THEN
+        zgFiltT := 2.0;
+    END_IF;
+END_IF;
+IF (LimHH > -3.0E38) AND (LimHH < 3.0E38) THEN
+    zgLimHH := LimHH;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgLimHH > -3.0E38) AND (zgLimHH < 3.0E38)) THEN
+        zgLimHH := 90.0;
+    END_IF;
+END_IF;
+IF (LimH > -3.0E38) AND (LimH < 3.0E38) THEN
+    zgLimH := LimH;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgLimH > -3.0E38) AND (zgLimH < 3.0E38)) THEN
+        zgLimH := 80.0;
+    END_IF;
+END_IF;
+IF (LimL > -3.0E38) AND (LimL < 3.0E38) THEN
+    zgLimL := LimL;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgLimL > -3.0E38) AND (zgLimL < 3.0E38)) THEN
+        zgLimL := 20.0;
+    END_IF;
+END_IF;
+IF (LimLL > -3.0E38) AND (LimLL < 3.0E38) THEN
+    zgLimLL := LimLL;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgLimLL > -3.0E38) AND (zgLimLL < 3.0E38)) THEN
+        zgLimLL := 10.0;
+    END_IF;
+END_IF;
+IF (Hyst > -1.1E12) AND (Hyst < 1.1E12) THEN
+    zgHyst := Hyst;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgHyst > -1.1E12) AND (zgHyst < 1.1E12)) THEN
+        zgHyst := 1.0;
+    END_IF;
+END_IF;
+IF (DlyHL > -1.1E12) AND (DlyHL < 1.1E12) THEN
+    zgDlyHL := DlyHL;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgDlyHL > -1.1E12) AND (zgDlyHL < 1.1E12)) THEN
+        zgDlyHL := 5.0;
+    END_IF;
+END_IF;
+IF (DlyHHLL > -1.1E12) AND (DlyHHLL < 1.1E12) THEN
+    zgDlyHHLL := DlyHHLL;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgDlyHHLL > -1.1E12) AND (zgDlyHHLL < 1.1E12)) THEN
+        zgDlyHHLL := 2.0;
+    END_IF;
+END_IF;
+IF (SubstVal > -1.1E12) AND (SubstVal < 1.1E12) THEN
+    zgSubstVal := SubstVal;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSubstVal > -1.1E12) AND (zgSubstVal < 1.1E12)) THEN
+        zgSubstVal := 0.0;
+    END_IF;
+END_IF;
+IF (TS > 0.0005) AND (TS < 60.0) THEN
+    zgTS := TS;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgTS > 0.0005) AND (zgTS < 60.0)) THEN
+        zgTS := 0.1;
+    END_IF;
+END_IF;
+(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)
+IF NOT ((Pv > -1.1E12) AND (Pv < 1.1E12)) THEN
+    Pv := 0.0;
+    IF (zF > -1.1E12) AND (zF < 1.1E12) THEN
+        Pv := zF;
+    ELSE
+        zInit := FALSE;    (* both spoiled: the filter starts again from the measurement *)
+    END_IF;
+END_IF;
+IF NOT ((PvMeas > -1.1E12) AND (PvMeas < 1.1E12)) THEN
+    PvMeas := 0.0;
+END_IF;
+IF NOT ((zBadT > -1.1E12) AND (zBadT < 1.1E12)) THEN
+    zBadT := 0.0;
+END_IF;
+IF NOT ((zGoodT > -1.1E12) AND (zGoodT < 1.1E12)) THEN
+    zGoodT := 0.0;
+END_IF;
+IF NOT ((zSpan > -1.1E12) AND (zSpan < 1.1E12)) THEN
+    zSpan := 0.0;
+END_IF;
+IF NOT ((zEu > -1.1E12) AND (zEu < 1.1E12)) THEN
+    zEu := 0.0;
+END_IF;
+IF NOT ((zF > -1.1E12) AND (zF < 1.1E12)) THEN
+    zF := 0.0;
+    IF (Pv > -1.1E12) AND (Pv < 1.1E12) THEN
+        zF := Pv;          (* the filter and a held value go on from the last output *)
+    ELSE
+        zInit := FALSE;
+    END_IF;
+END_IF;
+IF NOT ((zTHH > -1.1E12) AND (zTHH < 1.1E12)) THEN
+    zTHH := 0.0;
+END_IF;
+IF NOT ((zTH > -1.1E12) AND (zTH < 1.1E12)) THEN
+    zTH := 0.0;
+END_IF;
+IF NOT ((zTL > -1.1E12) AND (zTL < 1.1E12)) THEN
+    zTL := 0.0;
+END_IF;
+IF NOT ((zTLL > -1.1E12) AND (zTLL < 1.1E12)) THEN
+    zTLL := 0.0;
+END_IF;
+(* ---- end of the number guards ---- *)
+
+
 IF OpAck OR OpReset THEN             (* a reset only acknowledges here: nothing is latched *)
     Unack := FALSE;
     OpAck := FALSE;
     OpReset := FALSE;
 END_IF;
 (* limits out of order or no raw span: each limit still acts on its own number, the scaled value is EuLo; shown *)
-ParLim := NOT ((LimLL <= LimL) AND (LimL <= LimH) AND (LimH <= LimHH)) OR (ABS(RawHi - RawLo) < 0.000001);
+ParLim := NOT ((zgLimLL <= zgLimL) AND (zgLimL <= zgLimH) AND (zgLimH <= zgLimHH)) OR (ABS(zgRawHi - zgRawLo) < 0.000001);
+IF zGd THEN ParLim := TRUE; END_IF;   (* guards.py: a parameter that was no number shows *)
 
-(* ---- quality: out of the failure band, debounced both ways ---- *)
-zOor := (Raw < BadLo) OR (Raw > BadHi);
+(* ---- quality: out of the failure band, debounced both ways; a Raw that is no number is out of it (a NaN fails
+   every strict comparison: NOT inside, not "below or above"). In the first call after a start a bad signal is bad
+   at once: there is no good value to hold, and a device interlocked on Bad must not start in that call (A4b) ---- *)
+zNum := (Raw > -1.1E12) AND (Raw < 1.1E12);
+zOor := (NOT zNum) OR (Raw < zgBadLo) OR (Raw > zgBadHi);
+IF zOor AND NOT zRan AND NOT Sim THEN
+    Bad := TRUE;
+    zBadT := zgBadDly;
+END_IF;
+zRan := TRUE;
 IF Sim THEN
     zBadT := 0.0;
     zGoodT := 0.0;
     Bad := FALSE;
 ELSIF zOor THEN
     zGoodT := 0.0;
-    zBadT := zBadT + TS;
-    IF zBadT >= BadDly + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+    zBadT := zBadT + zgTS;
+    IF zBadT >= zgBadDly + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
         Bad := TRUE;
-        zBadT := BadDly;
+        zBadT := zgBadDly;
     END_IF;
 ELSE
     zBadT := 0.0;
-    zGoodT := zGoodT + TS;
-    IF zGoodT >= BadDly + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+    zGoodT := zGoodT + zgTS;
+    IF zGoodT >= zgBadDly + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
         Bad := FALSE;
-        zGoodT := BadDly;
+        zGoodT := zgBadDly;
     END_IF;
 END_IF;
 
 (* ---- scaling and filter; the filter takes only in-band values, so a bad signal never pulls the value ---- *)
-zSpan := RawHi - RawLo;
+zSpan := zgRawHi - zgRawLo;
 IF ABS(zSpan) < 0.000001 THEN
-    zEu := EuLo;
+    zEu := zgEuLo;
+ELSIF NOT zNum THEN
+    zEu := zF;                       (* no number: the last good value (the filter takes none while out of the band) *)
 ELSE
-    zEu := EuLo + (Raw - RawLo) * (EuHi - EuLo) / zSpan;
+    zEu := zgEuLo + (Raw - zgRawLo) * (zgEuHi - zgEuLo) / zSpan;
 END_IF;
-IF (zEu < 0.0) AND (zEu > -0.0001 * ABS(EuHi - EuLo)) THEN
+IF (zEu < 0.0) AND (zEu > -0.0001 * ABS(zgEuHi - zgEuLo)) THEN
     zEu := 0.0;                      (* a rounding residue below zero is zero (shown as -0.0 otherwise) *)
 END_IF;
 PvMeas := zEu;
@@ -48,17 +253,17 @@ IF NOT zInit THEN
         zInit := TRUE;
     END_IF;
 ELSIF NOT zOor THEN
-    IF FiltT > 0.001 THEN
-        zF := zF + (zEu - zF) * (1.0 - EXP(-TS / FiltT));   (* exact first order: 63.2 % after FiltT *)
+    IF zgFiltT > 0.001 THEN
+        zF := zF + (zEu - zF) * (1.0 - EXP(-zgTS / zgFiltT));   (* exact first order: 63.2 % after FiltT *)
     ELSE
         zF := zEu;
     END_IF;
 END_IF;
 IF Sim THEN
-    Pv := SimVal;
+    Pv := zgSimVal;
 ELSIF Bad THEN
     IF SubstMode = 1 THEN
-        Pv := SubstVal;
+        Pv := zgSubstVal;
     ELSE
         Pv := zF;                    (* the last good value: the filter has not moved since the signal left the band *)
     END_IF;
@@ -70,12 +275,12 @@ END_IF;
 IF NOT Bad THEN
     IF HH THEN
         zTHH := 0.0;
-        IF Pv < LimHH - Hyst THEN
+        IF Pv < zgLimHH - zgHyst THEN
             HH := FALSE;
         END_IF;
-    ELSIF Pv > LimHH THEN
-        zTHH := zTHH + TS;
-        IF zTHH >= DlyHHLL + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+    ELSIF Pv > zgLimHH THEN
+        zTHH := zTHH + zgTS;
+        IF zTHH >= zgDlyHHLL + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
             HH := TRUE;
         END_IF;
     ELSE
@@ -83,12 +288,12 @@ IF NOT Bad THEN
     END_IF;
     IF H THEN
         zTH := 0.0;
-        IF Pv < LimH - Hyst THEN
+        IF Pv < zgLimH - zgHyst THEN
             H := FALSE;
         END_IF;
-    ELSIF Pv > LimH THEN
-        zTH := zTH + TS;
-        IF zTH >= DlyHL + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+    ELSIF Pv > zgLimH THEN
+        zTH := zTH + zgTS;
+        IF zTH >= zgDlyHL + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
             H := TRUE;
         END_IF;
     ELSE
@@ -96,12 +301,12 @@ IF NOT Bad THEN
     END_IF;
     IF L THEN
         zTL := 0.0;
-        IF Pv > LimL + Hyst THEN
+        IF Pv > zgLimL + zgHyst THEN
             L := FALSE;
         END_IF;
-    ELSIF Pv < LimL THEN
-        zTL := zTL + TS;
-        IF zTL >= DlyHL + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+    ELSIF Pv < zgLimL THEN
+        zTL := zTL + zgTS;
+        IF zTL >= zgDlyHL + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
             L := TRUE;
         END_IF;
     ELSE
@@ -109,12 +314,12 @@ IF NOT Bad THEN
     END_IF;
     IF LL THEN
         zTLL := 0.0;
-        IF Pv > LimLL + Hyst THEN
+        IF Pv > zgLimLL + zgHyst THEN
             LL := FALSE;
         END_IF;
-    ELSIF Pv < LimLL THEN
-        zTLL := zTLL + TS;
-        IF zTLL >= DlyHHLL + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+    ELSIF Pv < zgLimLL THEN
+        zTLL := zTLL + zgTS;
+        IF zTLL >= zgDlyHHLL + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
             LL := TRUE;
         END_IF;
     ELSE

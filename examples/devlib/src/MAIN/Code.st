@@ -222,6 +222,177 @@ IF FCMD <> 0 THEN
     END_CASE;
     FCMD := 0;
 END_IF;
+(* ---- number test hook: a parameter that is no number, as a client could write it ---- *)
+IF T_NANSET > 0 THEN
+    CASE T_NANK OF
+    2:  T_NANV := 1.0E38 * T_BIG;
+    3:  T_NANV := -1.0E38 * T_BIG;
+    4:  T_NANV := 3.0E38;
+    ELSE
+        T_NANV := SQRT(T_NEG);
+    END_CASE;
+    CASE T_NANSET OF
+    1:  LT01_SimVal := T_NANV;
+    2:  LT01_RawLo := T_NANV;
+    3:  LT01_RawHi := T_NANV;
+    4:  LT01_EuLo := T_NANV;
+    5:  LT01_EuHi := T_NANV;
+    6:  LT01_BadLo := T_NANV;
+    7:  LT01_BadHi := T_NANV;
+    8:  LT01_BadDly := T_NANV;
+    9:  LT01_FiltT := T_NANV;
+    10:  LT01_LimHH := T_NANV;
+    11:  LT01_LimH := T_NANV;
+    12:  LT01_LimL := T_NANV;
+    13:  LT01_LimLL := T_NANV;
+    14:  LT01_Hyst := T_NANV;
+    15:  LT01_DlyHL := T_NANV;
+    16:  LT01_DlyHHLL := T_NANV;
+    17:  LT01_SubstVal := T_NANV;
+    18:  XV01_TravTime := T_NANV;
+    19:  P01_FbTime := T_NANV;
+    20:  P01_FbLoss := T_NANV;
+    21:  P01_StartWin := T_NANV;
+    22:  P01_MaintHrs := T_NANV;
+    23:  P01_SetHrs := T_NANV;
+    24:  P01_SetHrsSvc := T_NANV;
+    25:  P02_FbTime := T_NANV;
+    26:  P02_FbLoss := T_NANV;
+    27:  P02_StartWin := T_NANV;
+    28:  P02_MaintHrs := T_NANV;
+    29:  P02_SetHrs := T_NANV;
+    30:  P02_SetHrsSvc := T_NANV;
+    31:  LIC01_SpExt := T_NANV;
+    32:  LIC01_Kp := T_NANV;
+    33:  LIC01_Ti := T_NANV;
+    34:  LIC01_Td := T_NANV;
+    35:  LIC01_PvLo := T_NANV;
+    36:  LIC01_PvHi := T_NANV;
+    37:  LIC01_SpLo := T_NANV;
+    38:  LIC01_SpHi := T_NANV;
+    39:  LIC01_SpRate := T_NANV;
+    40:  LIC01_OutLo := T_NANV;
+    41:  LIC01_OutHi := T_NANV;
+    42:  LIC01_SafeOut := T_NANV;
+    43:  LIC01_DevLim := T_NANV;
+    44:  LIC01_DevDly := T_NANV;
+    45:  LIC01_OpSp := T_NANV;
+    46:  LIC01_OpOut := T_NANV;
+    47:  TM1_FbTime := T_NANV;
+    48:  TM1_FbLoss := T_NANV;
+    49:  TM1_StartWin := T_NANV;
+    50:  TM1_MaintHrs := T_NANV;
+    51:  TM1_SetHrs := T_NANV;
+    52:  TM1_SetHrsSvc := T_NANV;
+    53:  TV1_TravTime := T_NANV;
+    54:  TA1_SimVal := T_NANV;
+    55:  TA1_RawLo := T_NANV;
+    56:  TA1_RawHi := T_NANV;
+    57:  TA1_EuLo := T_NANV;
+    58:  TA1_EuHi := T_NANV;
+    59:  TA1_BadLo := T_NANV;
+    60:  TA1_BadHi := T_NANV;
+    61:  TA1_BadDly := T_NANV;
+    62:  TA1_FiltT := T_NANV;
+    63:  TA1_LimHH := T_NANV;
+    64:  TA1_LimH := T_NANV;
+    65:  TA1_LimL := T_NANV;
+    66:  TA1_LimLL := T_NANV;
+    67:  TA1_Hyst := T_NANV;
+    68:  TA1_DlyHL := T_NANV;
+    69:  TA1_DlyHHLL := T_NANV;
+    70:  TA1_SubstVal := T_NANV;
+    71:  TP1_SpExt := T_NANV;
+    72:  TP1_TrkVal := T_NANV;
+    73:  TP1_Kp := T_NANV;
+    74:  TP1_Ti := T_NANV;
+    75:  TP1_Td := T_NANV;
+    76:  TP1_PvLo := T_NANV;
+    77:  TP1_PvHi := T_NANV;
+    78:  TP1_SpLo := T_NANV;
+    79:  TP1_SpHi := T_NANV;
+    80:  TP1_SpRate := T_NANV;
+    81:  TP1_OutLo := T_NANV;
+    82:  TP1_OutHi := T_NANV;
+    83:  TP1_SafeOut := T_NANV;
+    84:  TP1_DevLim := T_NANV;
+    85:  TP1_DevDly := T_NANV;
+    86:  TP1_OpSp := T_NANV;
+    87:  TP1_OpOut := T_NANV;
+    88:  FCV01_FailPos := T_NANV;
+    89:  FCV01_PosRate := T_NANV;
+    90:  FCV01_DevLim := T_NANV;
+    91:  FCV01_DevTime := T_NANV;
+    92:  FCV01_SimLag := T_NANV;
+    93:  FCV01_OpenLim := T_NANV;
+    94:  FCV01_CloseLim := T_NANV;
+    95:  FCV01_OpPos := T_NANV;
+    96:  FQ01_SimFlow := T_NANV;
+    97:  FQ01_TimeBase := T_NANV;
+    98:  FQ01_Cutoff := T_NANV;
+    99:  FQ01_SubstVal := T_NANV;
+    100:  FQ01_Preset := T_NANV;
+    101:  FQ01_PulseQty := T_NANV;
+    102:  P03_AutoSpd := T_NANV;
+    103:  P03_FbTime := T_NANV;
+    104:  P03_FbLoss := T_NANV;
+    105:  P03_StartWin := T_NANV;
+    106:  P03_MaintHrs := T_NANV;
+    107:  P03_SpdMin := T_NANV;
+    108:  P03_SpdMax := T_NANV;
+    109:  P03_RampUp := T_NANV;
+    110:  P03_RampDn := T_NANV;
+    111:  P03_SpdDevLim := T_NANV;
+    112:  P03_SpdDevTime := T_NANV;
+    113:  P03_AtSpdBand := T_NANV;
+    114:  P03_SetHrs := T_NANV;
+    115:  P03_SetHrsSvc := T_NANV;
+    116:  P03_OpSpd := T_NANV;
+    117:  TS1_AutoSpd := T_NANV;
+    118:  TS1_FbTime := T_NANV;
+    119:  TS1_FbLoss := T_NANV;
+    120:  TS1_StartWin := T_NANV;
+    121:  TS1_MaintHrs := T_NANV;
+    122:  TS1_SpdMin := T_NANV;
+    123:  TS1_SpdMax := T_NANV;
+    124:  TS1_RampUp := T_NANV;
+    125:  TS1_RampDn := T_NANV;
+    126:  TS1_SpdDevLim := T_NANV;
+    127:  TS1_SpdDevTime := T_NANV;
+    128:  TS1_AtSpdBand := T_NANV;
+    129:  TS1_SetHrs := T_NANV;
+    130:  TS1_SetHrsSvc := T_NANV;
+    131:  TS1_OpSpd := T_NANV;
+    132:  TZ1_AutoPos := T_NANV;
+    133:  TZ1_FailPos := T_NANV;
+    134:  TZ1_PosRate := T_NANV;
+    135:  TZ1_DevLim := T_NANV;
+    136:  TZ1_DevTime := T_NANV;
+    137:  TZ1_SimLag := T_NANV;
+    138:  TZ1_OpenLim := T_NANV;
+    139:  TZ1_CloseLim := T_NANV;
+    140:  TZ1_OpPos := T_NANV;
+    141:  TQ1_SimFlow := T_NANV;
+    142:  TQ1_TimeBase := T_NANV;
+    143:  TQ1_Cutoff := T_NANV;
+    144:  TQ1_SubstVal := T_NANV;
+    145:  TQ1_Preset := T_NANV;
+    146:  TQ1_PulseQty := T_NANV;
+    147:  TA1_Raw := T_NANV;
+    148:  TP1_Pv := T_NANV;
+    149:  TQ1_Flow := T_NANV;
+    150:  TS1_SpdFb := T_NANV;
+    151:  TZ1_PosFb := T_NANV;
+    END_CASE;
+    T_NANSET := 0;
+END_IF;
+CASE T_PINK OF
+2:  T_PINV := 1.0E38 * T_BIG;
+3:  T_PINV := -1.0E38 * T_BIG;
+4:  T_PINV := 3.0E38;
+ELSE
+    T_PINV := SQRT(T_NEG);
+END_CASE;
 IF xAckAll THEN
     LT01_OpAck := TRUE;
     XV01_OpAck := TRUE;
@@ -263,6 +434,164 @@ T01_PumpOn := fbT01.PumpOn;
 
 (* ---- LT01 LibAnalog: Tank T01 level ---- *)
 LT01_Raw := T01_LtMa;
+IF (LT01_SimVal > -1.1E12) AND (LT01_SimVal < 1.1E12) THEN
+    LT01_SimVal_ok := LT01_SimVal;
+ELSE
+    LT01_SimVal := LT01_SimVal_ok;
+END_IF;
+IF (LT01_RawLo > -1.1E12) AND (LT01_RawLo < 1.1E12) THEN
+    LT01_RawLo_ok := LT01_RawLo;
+ELSE
+    LT01_RawLo := LT01_RawLo_ok;
+END_IF;
+IF (LT01_RawHi > -1.1E12) AND (LT01_RawHi < 1.1E12) THEN
+    LT01_RawHi_ok := LT01_RawHi;
+ELSE
+    LT01_RawHi := LT01_RawHi_ok;
+END_IF;
+IF (LT01_EuLo > -1.1E12) AND (LT01_EuLo < 1.1E12) THEN
+    LT01_EuLo_ok := LT01_EuLo;
+ELSE
+    LT01_EuLo := LT01_EuLo_ok;
+END_IF;
+IF (LT01_EuHi > -1.1E12) AND (LT01_EuHi < 1.1E12) THEN
+    LT01_EuHi_ok := LT01_EuHi;
+ELSE
+    LT01_EuHi := LT01_EuHi_ok;
+END_IF;
+IF (LT01_BadLo > -1.1E12) AND (LT01_BadLo < 1.1E12) THEN
+    LT01_BadLo_ok := LT01_BadLo;
+ELSE
+    LT01_BadLo := LT01_BadLo_ok;
+END_IF;
+IF (LT01_BadHi > -1.1E12) AND (LT01_BadHi < 1.1E12) THEN
+    LT01_BadHi_ok := LT01_BadHi;
+ELSE
+    LT01_BadHi := LT01_BadHi_ok;
+END_IF;
+IF (LT01_BadDly > -1.1E12) AND (LT01_BadDly < 1.1E12) THEN
+    LT01_BadDly_ok := LT01_BadDly;
+ELSE
+    LT01_BadDly := LT01_BadDly_ok;
+END_IF;
+IF (LT01_FiltT > -1.1E12) AND (LT01_FiltT < 1.1E12) THEN
+    LT01_FiltT_ok := LT01_FiltT;
+ELSE
+    LT01_FiltT := LT01_FiltT_ok;
+END_IF;
+IF (LT01_LimHH > -3.0E38) AND (LT01_LimHH < 3.0E38) THEN
+    LT01_LimHH_ok := LT01_LimHH;
+ELSE
+    LT01_LimHH := LT01_LimHH_ok;
+END_IF;
+IF (LT01_LimH > -3.0E38) AND (LT01_LimH < 3.0E38) THEN
+    LT01_LimH_ok := LT01_LimH;
+ELSE
+    LT01_LimH := LT01_LimH_ok;
+END_IF;
+IF (LT01_LimL > -3.0E38) AND (LT01_LimL < 3.0E38) THEN
+    LT01_LimL_ok := LT01_LimL;
+ELSE
+    LT01_LimL := LT01_LimL_ok;
+END_IF;
+IF (LT01_LimLL > -3.0E38) AND (LT01_LimLL < 3.0E38) THEN
+    LT01_LimLL_ok := LT01_LimLL;
+ELSE
+    LT01_LimLL := LT01_LimLL_ok;
+END_IF;
+IF (LT01_Hyst > -1.1E12) AND (LT01_Hyst < 1.1E12) THEN
+    LT01_Hyst_ok := LT01_Hyst;
+ELSE
+    LT01_Hyst := LT01_Hyst_ok;
+END_IF;
+IF (LT01_DlyHL > -1.1E12) AND (LT01_DlyHL < 1.1E12) THEN
+    LT01_DlyHL_ok := LT01_DlyHL;
+ELSE
+    LT01_DlyHL := LT01_DlyHL_ok;
+END_IF;
+IF (LT01_DlyHHLL > -1.1E12) AND (LT01_DlyHHLL < 1.1E12) THEN
+    LT01_DlyHHLL_ok := LT01_DlyHHLL;
+ELSE
+    LT01_DlyHHLL := LT01_DlyHHLL_ok;
+END_IF;
+IF (LT01_SubstVal > -1.1E12) AND (LT01_SubstVal < 1.1E12) THEN
+    LT01_SubstVal_ok := LT01_SubstVal;
+ELSE
+    LT01_SubstVal := LT01_SubstVal_ok;
+END_IF;
+IF T_PINSET = 1 THEN
+    T_PINS := LT01_SimVal;
+    LT01_SimVal := T_PINV;
+END_IF;
+IF T_PINSET = 2 THEN
+    T_PINS := LT01_RawLo;
+    LT01_RawLo := T_PINV;
+END_IF;
+IF T_PINSET = 3 THEN
+    T_PINS := LT01_RawHi;
+    LT01_RawHi := T_PINV;
+END_IF;
+IF T_PINSET = 4 THEN
+    T_PINS := LT01_EuLo;
+    LT01_EuLo := T_PINV;
+END_IF;
+IF T_PINSET = 5 THEN
+    T_PINS := LT01_EuHi;
+    LT01_EuHi := T_PINV;
+END_IF;
+IF T_PINSET = 6 THEN
+    T_PINS := LT01_BadLo;
+    LT01_BadLo := T_PINV;
+END_IF;
+IF T_PINSET = 7 THEN
+    T_PINS := LT01_BadHi;
+    LT01_BadHi := T_PINV;
+END_IF;
+IF T_PINSET = 8 THEN
+    T_PINS := LT01_BadDly;
+    LT01_BadDly := T_PINV;
+END_IF;
+IF T_PINSET = 9 THEN
+    T_PINS := LT01_FiltT;
+    LT01_FiltT := T_PINV;
+END_IF;
+IF T_PINSET = 10 THEN
+    T_PINS := LT01_LimHH;
+    LT01_LimHH := T_PINV;
+END_IF;
+IF T_PINSET = 11 THEN
+    T_PINS := LT01_LimH;
+    LT01_LimH := T_PINV;
+END_IF;
+IF T_PINSET = 12 THEN
+    T_PINS := LT01_LimL;
+    LT01_LimL := T_PINV;
+END_IF;
+IF T_PINSET = 13 THEN
+    T_PINS := LT01_LimLL;
+    LT01_LimLL := T_PINV;
+END_IF;
+IF T_PINSET = 14 THEN
+    T_PINS := LT01_Hyst;
+    LT01_Hyst := T_PINV;
+END_IF;
+IF T_PINSET = 15 THEN
+    T_PINS := LT01_DlyHL;
+    LT01_DlyHL := T_PINV;
+END_IF;
+IF T_PINSET = 16 THEN
+    T_PINS := LT01_DlyHHLL;
+    LT01_DlyHHLL := T_PINV;
+END_IF;
+IF T_PINSET = 17 THEN
+    T_PINS := LT01_SubstVal;
+    LT01_SubstVal := T_PINV;
+END_IF;
+IF T_RAWBAD = 1 THEN
+    LT01_Raw := SQRT(T_NEG);       (* test A4b *)
+ELSIF T_RAWBAD = 2 THEN
+    LT01_Raw := 0.0;
+END_IF;
 fbLT01(Raw := LT01_Raw, Supp := LT01_Supp, SimVal := LT01_SimVal, Sim := LT01_Sim, RawLo := LT01_RawLo,
     RawHi := LT01_RawHi, EuLo := LT01_EuLo, EuHi := LT01_EuHi, Unit := '%', BadLo := LT01_BadLo,
     BadHi := LT01_BadHi, BadDly := LT01_BadDly, FiltT := LT01_FiltT, LimHH := LT01_LimHH, LimH := LT01_LimH,
@@ -285,8 +614,212 @@ LT01_ParLim := fbLT01.ParLim;
 LT01_Unack := fbLT01.Unack;
 LT01_Status := fbLT01.Status;
 LT01pv := LT01_Pv;
+IF T_PINSET = 1 THEN
+    LT01_SimVal := T_PINS;
+END_IF;
+IF T_PINSET = 2 THEN
+    LT01_RawLo := T_PINS;
+END_IF;
+IF T_PINSET = 3 THEN
+    LT01_RawHi := T_PINS;
+END_IF;
+IF T_PINSET = 4 THEN
+    LT01_EuLo := T_PINS;
+END_IF;
+IF T_PINSET = 5 THEN
+    LT01_EuHi := T_PINS;
+END_IF;
+IF T_PINSET = 6 THEN
+    LT01_BadLo := T_PINS;
+END_IF;
+IF T_PINSET = 7 THEN
+    LT01_BadHi := T_PINS;
+END_IF;
+IF T_PINSET = 8 THEN
+    LT01_BadDly := T_PINS;
+END_IF;
+IF T_PINSET = 9 THEN
+    LT01_FiltT := T_PINS;
+END_IF;
+IF T_PINSET = 10 THEN
+    LT01_LimHH := T_PINS;
+END_IF;
+IF T_PINSET = 11 THEN
+    LT01_LimH := T_PINS;
+END_IF;
+IF T_PINSET = 12 THEN
+    LT01_LimL := T_PINS;
+END_IF;
+IF T_PINSET = 13 THEN
+    LT01_LimLL := T_PINS;
+END_IF;
+IF T_PINSET = 14 THEN
+    LT01_Hyst := T_PINS;
+END_IF;
+IF T_PINSET = 15 THEN
+    LT01_DlyHL := T_PINS;
+END_IF;
+IF T_PINSET = 16 THEN
+    LT01_DlyHHLL := T_PINS;
+END_IF;
+IF T_PINSET = 17 THEN
+    LT01_SubstVal := T_PINS;
+END_IF;
 
 (* ---- TA1 LibAnalog: Test measurement (inputs free for the tests) ---- *)
+IF (TA1_SimVal > -1.1E12) AND (TA1_SimVal < 1.1E12) THEN
+    TA1_SimVal_ok := TA1_SimVal;
+ELSE
+    TA1_SimVal := TA1_SimVal_ok;
+END_IF;
+IF (TA1_RawLo > -1.1E12) AND (TA1_RawLo < 1.1E12) THEN
+    TA1_RawLo_ok := TA1_RawLo;
+ELSE
+    TA1_RawLo := TA1_RawLo_ok;
+END_IF;
+IF (TA1_RawHi > -1.1E12) AND (TA1_RawHi < 1.1E12) THEN
+    TA1_RawHi_ok := TA1_RawHi;
+ELSE
+    TA1_RawHi := TA1_RawHi_ok;
+END_IF;
+IF (TA1_EuLo > -1.1E12) AND (TA1_EuLo < 1.1E12) THEN
+    TA1_EuLo_ok := TA1_EuLo;
+ELSE
+    TA1_EuLo := TA1_EuLo_ok;
+END_IF;
+IF (TA1_EuHi > -1.1E12) AND (TA1_EuHi < 1.1E12) THEN
+    TA1_EuHi_ok := TA1_EuHi;
+ELSE
+    TA1_EuHi := TA1_EuHi_ok;
+END_IF;
+IF (TA1_BadLo > -1.1E12) AND (TA1_BadLo < 1.1E12) THEN
+    TA1_BadLo_ok := TA1_BadLo;
+ELSE
+    TA1_BadLo := TA1_BadLo_ok;
+END_IF;
+IF (TA1_BadHi > -1.1E12) AND (TA1_BadHi < 1.1E12) THEN
+    TA1_BadHi_ok := TA1_BadHi;
+ELSE
+    TA1_BadHi := TA1_BadHi_ok;
+END_IF;
+IF (TA1_BadDly > -1.1E12) AND (TA1_BadDly < 1.1E12) THEN
+    TA1_BadDly_ok := TA1_BadDly;
+ELSE
+    TA1_BadDly := TA1_BadDly_ok;
+END_IF;
+IF (TA1_FiltT > -1.1E12) AND (TA1_FiltT < 1.1E12) THEN
+    TA1_FiltT_ok := TA1_FiltT;
+ELSE
+    TA1_FiltT := TA1_FiltT_ok;
+END_IF;
+IF (TA1_LimHH > -3.0E38) AND (TA1_LimHH < 3.0E38) THEN
+    TA1_LimHH_ok := TA1_LimHH;
+ELSE
+    TA1_LimHH := TA1_LimHH_ok;
+END_IF;
+IF (TA1_LimH > -3.0E38) AND (TA1_LimH < 3.0E38) THEN
+    TA1_LimH_ok := TA1_LimH;
+ELSE
+    TA1_LimH := TA1_LimH_ok;
+END_IF;
+IF (TA1_LimL > -3.0E38) AND (TA1_LimL < 3.0E38) THEN
+    TA1_LimL_ok := TA1_LimL;
+ELSE
+    TA1_LimL := TA1_LimL_ok;
+END_IF;
+IF (TA1_LimLL > -3.0E38) AND (TA1_LimLL < 3.0E38) THEN
+    TA1_LimLL_ok := TA1_LimLL;
+ELSE
+    TA1_LimLL := TA1_LimLL_ok;
+END_IF;
+IF (TA1_Hyst > -1.1E12) AND (TA1_Hyst < 1.1E12) THEN
+    TA1_Hyst_ok := TA1_Hyst;
+ELSE
+    TA1_Hyst := TA1_Hyst_ok;
+END_IF;
+IF (TA1_DlyHL > -1.1E12) AND (TA1_DlyHL < 1.1E12) THEN
+    TA1_DlyHL_ok := TA1_DlyHL;
+ELSE
+    TA1_DlyHL := TA1_DlyHL_ok;
+END_IF;
+IF (TA1_DlyHHLL > -1.1E12) AND (TA1_DlyHHLL < 1.1E12) THEN
+    TA1_DlyHHLL_ok := TA1_DlyHHLL;
+ELSE
+    TA1_DlyHHLL := TA1_DlyHHLL_ok;
+END_IF;
+IF (TA1_SubstVal > -1.1E12) AND (TA1_SubstVal < 1.1E12) THEN
+    TA1_SubstVal_ok := TA1_SubstVal;
+ELSE
+    TA1_SubstVal := TA1_SubstVal_ok;
+END_IF;
+IF T_PINSET = 54 THEN
+    T_PINS := TA1_SimVal;
+    TA1_SimVal := T_PINV;
+END_IF;
+IF T_PINSET = 55 THEN
+    T_PINS := TA1_RawLo;
+    TA1_RawLo := T_PINV;
+END_IF;
+IF T_PINSET = 56 THEN
+    T_PINS := TA1_RawHi;
+    TA1_RawHi := T_PINV;
+END_IF;
+IF T_PINSET = 57 THEN
+    T_PINS := TA1_EuLo;
+    TA1_EuLo := T_PINV;
+END_IF;
+IF T_PINSET = 58 THEN
+    T_PINS := TA1_EuHi;
+    TA1_EuHi := T_PINV;
+END_IF;
+IF T_PINSET = 59 THEN
+    T_PINS := TA1_BadLo;
+    TA1_BadLo := T_PINV;
+END_IF;
+IF T_PINSET = 60 THEN
+    T_PINS := TA1_BadHi;
+    TA1_BadHi := T_PINV;
+END_IF;
+IF T_PINSET = 61 THEN
+    T_PINS := TA1_BadDly;
+    TA1_BadDly := T_PINV;
+END_IF;
+IF T_PINSET = 62 THEN
+    T_PINS := TA1_FiltT;
+    TA1_FiltT := T_PINV;
+END_IF;
+IF T_PINSET = 63 THEN
+    T_PINS := TA1_LimHH;
+    TA1_LimHH := T_PINV;
+END_IF;
+IF T_PINSET = 64 THEN
+    T_PINS := TA1_LimH;
+    TA1_LimH := T_PINV;
+END_IF;
+IF T_PINSET = 65 THEN
+    T_PINS := TA1_LimL;
+    TA1_LimL := T_PINV;
+END_IF;
+IF T_PINSET = 66 THEN
+    T_PINS := TA1_LimLL;
+    TA1_LimLL := T_PINV;
+END_IF;
+IF T_PINSET = 67 THEN
+    T_PINS := TA1_Hyst;
+    TA1_Hyst := T_PINV;
+END_IF;
+IF T_PINSET = 68 THEN
+    T_PINS := TA1_DlyHL;
+    TA1_DlyHL := T_PINV;
+END_IF;
+IF T_PINSET = 69 THEN
+    T_PINS := TA1_DlyHHLL;
+    TA1_DlyHHLL := T_PINV;
+END_IF;
+IF T_PINSET = 70 THEN
+    T_PINS := TA1_SubstVal;
+    TA1_SubstVal := T_PINV;
+END_IF;
 fbTA1(Raw := TA1_Raw, Supp := TA1_Supp, SimVal := TA1_SimVal, Sim := TA1_Sim, RawLo := TA1_RawLo,
     RawHi := TA1_RawHi, EuLo := TA1_EuLo, EuHi := TA1_EuHi, Unit := '%', BadLo := TA1_BadLo,
     BadHi := TA1_BadHi, BadDly := TA1_BadDly, FiltT := TA1_FiltT, LimHH := TA1_LimHH, LimH := TA1_LimH,
@@ -308,9 +841,114 @@ TA1_ParLim := fbTA1.ParLim;
 TA1_Unack := fbTA1.Unack;
 TA1_Status := fbTA1.Status;
 TA1pv := TA1_Pv;
+IF T_PINSET = 54 THEN
+    TA1_SimVal := T_PINS;
+END_IF;
+IF T_PINSET = 55 THEN
+    TA1_RawLo := T_PINS;
+END_IF;
+IF T_PINSET = 56 THEN
+    TA1_RawHi := T_PINS;
+END_IF;
+IF T_PINSET = 57 THEN
+    TA1_EuLo := T_PINS;
+END_IF;
+IF T_PINSET = 58 THEN
+    TA1_EuHi := T_PINS;
+END_IF;
+IF T_PINSET = 59 THEN
+    TA1_BadLo := T_PINS;
+END_IF;
+IF T_PINSET = 60 THEN
+    TA1_BadHi := T_PINS;
+END_IF;
+IF T_PINSET = 61 THEN
+    TA1_BadDly := T_PINS;
+END_IF;
+IF T_PINSET = 62 THEN
+    TA1_FiltT := T_PINS;
+END_IF;
+IF T_PINSET = 63 THEN
+    TA1_LimHH := T_PINS;
+END_IF;
+IF T_PINSET = 64 THEN
+    TA1_LimH := T_PINS;
+END_IF;
+IF T_PINSET = 65 THEN
+    TA1_LimL := T_PINS;
+END_IF;
+IF T_PINSET = 66 THEN
+    TA1_LimLL := T_PINS;
+END_IF;
+IF T_PINSET = 67 THEN
+    TA1_Hyst := T_PINS;
+END_IF;
+IF T_PINSET = 68 THEN
+    TA1_DlyHL := T_PINS;
+END_IF;
+IF T_PINSET = 69 THEN
+    TA1_DlyHHLL := T_PINS;
+END_IF;
+IF T_PINSET = 70 THEN
+    TA1_SubstVal := T_PINS;
+END_IF;
 
 (* ---- FQ01 LibTotal: Tank T01 outflow total ---- *)
 FQ01_Flow := T01_Qout;
+IF (FQ01_SimFlow > -1.1E12) AND (FQ01_SimFlow < 1.1E12) THEN
+    FQ01_SimFlow_ok := FQ01_SimFlow;
+ELSE
+    FQ01_SimFlow := FQ01_SimFlow_ok;
+END_IF;
+IF (FQ01_TimeBase > -1.1E12) AND (FQ01_TimeBase < 1.1E12) THEN
+    FQ01_TimeBase_ok := FQ01_TimeBase;
+ELSE
+    FQ01_TimeBase := FQ01_TimeBase_ok;
+END_IF;
+IF (FQ01_Cutoff > -1.1E12) AND (FQ01_Cutoff < 1.1E12) THEN
+    FQ01_Cutoff_ok := FQ01_Cutoff;
+ELSE
+    FQ01_Cutoff := FQ01_Cutoff_ok;
+END_IF;
+IF (FQ01_SubstVal > -1.1E12) AND (FQ01_SubstVal < 1.1E12) THEN
+    FQ01_SubstVal_ok := FQ01_SubstVal;
+ELSE
+    FQ01_SubstVal := FQ01_SubstVal_ok;
+END_IF;
+IF (FQ01_Preset > -1.1E12) AND (FQ01_Preset < 1.1E12) THEN
+    FQ01_Preset_ok := FQ01_Preset;
+ELSE
+    FQ01_Preset := FQ01_Preset_ok;
+END_IF;
+IF (FQ01_PulseQty > -1.1E12) AND (FQ01_PulseQty < 1.1E12) THEN
+    FQ01_PulseQty_ok := FQ01_PulseQty;
+ELSE
+    FQ01_PulseQty := FQ01_PulseQty_ok;
+END_IF;
+IF T_PINSET = 96 THEN
+    T_PINS := FQ01_SimFlow;
+    FQ01_SimFlow := T_PINV;
+END_IF;
+IF T_PINSET = 97 THEN
+    T_PINS := FQ01_TimeBase;
+    FQ01_TimeBase := T_PINV;
+END_IF;
+IF T_PINSET = 98 THEN
+    T_PINS := FQ01_Cutoff;
+    FQ01_Cutoff := T_PINV;
+END_IF;
+IF T_PINSET = 99 THEN
+    T_PINS := FQ01_SubstVal;
+    FQ01_SubstVal := T_PINV;
+END_IF;
+IF T_PINSET = 100 THEN
+    T_PINS := FQ01_Preset;
+    FQ01_Preset := T_PINV;
+END_IF;
+IF T_PINSET = 101 THEN
+    T_PINS := FQ01_PulseQty;
+    FQ01_PulseQty := T_PINV;
+END_IF;
 fbFQ01(Flow := FQ01_Flow, FlowBad := FQ01_FlowBad, Run := FQ01_Run, ResetIn := FQ01_ResetIn, Sim := FQ01_Sim,
     SimFlow := FQ01_SimFlow, Unit := 'l', TimeBase := FQ01_TimeBase, Cutoff := FQ01_Cutoff,
     BadMode := FQ01_BadMode, SubstVal := FQ01_SubstVal, Preset := FQ01_Preset, RollOver := FQ01_RollOver,
@@ -329,8 +967,80 @@ FQ01_Subst := fbFQ01.Subst;
 FQ01_ParLim := fbFQ01.ParLim;
 FQ01_Unack := fbFQ01.Unack;
 FQ01_Status := fbFQ01.Status;
+IF T_PINSET = 96 THEN
+    FQ01_SimFlow := T_PINS;
+END_IF;
+IF T_PINSET = 97 THEN
+    FQ01_TimeBase := T_PINS;
+END_IF;
+IF T_PINSET = 98 THEN
+    FQ01_Cutoff := T_PINS;
+END_IF;
+IF T_PINSET = 99 THEN
+    FQ01_SubstVal := T_PINS;
+END_IF;
+IF T_PINSET = 100 THEN
+    FQ01_Preset := T_PINS;
+END_IF;
+IF T_PINSET = 101 THEN
+    FQ01_PulseQty := T_PINS;
+END_IF;
 
 (* ---- TQ1 LibTotal: Test totaliser (inputs free for the tests) ---- *)
+IF (TQ1_SimFlow > -1.1E12) AND (TQ1_SimFlow < 1.1E12) THEN
+    TQ1_SimFlow_ok := TQ1_SimFlow;
+ELSE
+    TQ1_SimFlow := TQ1_SimFlow_ok;
+END_IF;
+IF (TQ1_TimeBase > -1.1E12) AND (TQ1_TimeBase < 1.1E12) THEN
+    TQ1_TimeBase_ok := TQ1_TimeBase;
+ELSE
+    TQ1_TimeBase := TQ1_TimeBase_ok;
+END_IF;
+IF (TQ1_Cutoff > -1.1E12) AND (TQ1_Cutoff < 1.1E12) THEN
+    TQ1_Cutoff_ok := TQ1_Cutoff;
+ELSE
+    TQ1_Cutoff := TQ1_Cutoff_ok;
+END_IF;
+IF (TQ1_SubstVal > -1.1E12) AND (TQ1_SubstVal < 1.1E12) THEN
+    TQ1_SubstVal_ok := TQ1_SubstVal;
+ELSE
+    TQ1_SubstVal := TQ1_SubstVal_ok;
+END_IF;
+IF (TQ1_Preset > -1.1E12) AND (TQ1_Preset < 1.1E12) THEN
+    TQ1_Preset_ok := TQ1_Preset;
+ELSE
+    TQ1_Preset := TQ1_Preset_ok;
+END_IF;
+IF (TQ1_PulseQty > -1.1E12) AND (TQ1_PulseQty < 1.1E12) THEN
+    TQ1_PulseQty_ok := TQ1_PulseQty;
+ELSE
+    TQ1_PulseQty := TQ1_PulseQty_ok;
+END_IF;
+IF T_PINSET = 141 THEN
+    T_PINS := TQ1_SimFlow;
+    TQ1_SimFlow := T_PINV;
+END_IF;
+IF T_PINSET = 142 THEN
+    T_PINS := TQ1_TimeBase;
+    TQ1_TimeBase := T_PINV;
+END_IF;
+IF T_PINSET = 143 THEN
+    T_PINS := TQ1_Cutoff;
+    TQ1_Cutoff := T_PINV;
+END_IF;
+IF T_PINSET = 144 THEN
+    T_PINS := TQ1_SubstVal;
+    TQ1_SubstVal := T_PINV;
+END_IF;
+IF T_PINSET = 145 THEN
+    T_PINS := TQ1_Preset;
+    TQ1_Preset := T_PINV;
+END_IF;
+IF T_PINSET = 146 THEN
+    T_PINS := TQ1_PulseQty;
+    TQ1_PulseQty := T_PINV;
+END_IF;
 fbTQ1(Flow := TQ1_Flow, FlowBad := TQ1_FlowBad, Run := TQ1_Run, ResetIn := TQ1_ResetIn, Sim := TQ1_Sim,
     SimFlow := TQ1_SimFlow, Unit := 'l', TimeBase := TQ1_TimeBase, Cutoff := TQ1_Cutoff,
     BadMode := TQ1_BadMode, SubstVal := TQ1_SubstVal, Preset := TQ1_Preset, RollOver := TQ1_RollOver,
@@ -349,12 +1059,39 @@ TQ1_Subst := fbTQ1.Subst;
 TQ1_ParLim := fbTQ1.ParLim;
 TQ1_Unack := fbTQ1.Unack;
 TQ1_Status := fbTQ1.Status;
+IF T_PINSET = 141 THEN
+    TQ1_SimFlow := T_PINS;
+END_IF;
+IF T_PINSET = 142 THEN
+    TQ1_TimeBase := T_PINS;
+END_IF;
+IF T_PINSET = 143 THEN
+    TQ1_Cutoff := T_PINS;
+END_IF;
+IF T_PINSET = 144 THEN
+    TQ1_SubstVal := T_PINS;
+END_IF;
+IF T_PINSET = 145 THEN
+    TQ1_Preset := T_PINS;
+END_IF;
+IF T_PINSET = 146 THEN
+    TQ1_PulseQty := T_PINS;
+END_IF;
 
 (* ---- XV01 LibValve: Tank outlet valve, fail closed ---- *)
 XV01_AutoCmd := RUN;
 XV01_ZSO := T01_Zso;
 XV01_ZSC := T01_Zsc;
 XV01_Ilk1 := NOT LT01_LL;
+IF (XV01_TravTime > -1.1E12) AND (XV01_TravTime < 1.1E12) THEN
+    XV01_TravTime_ok := XV01_TravTime;
+ELSE
+    XV01_TravTime := XV01_TravTime_ok;
+END_IF;
+IF T_PINSET = 18 THEN
+    T_PINS := XV01_TravTime;
+    XV01_TravTime := T_PINV;
+END_IF;
 fbXV01(AutoCmd := XV01_AutoCmd, ZSO := XV01_ZSO, ZSC := XV01_ZSC, Ilk1 := XV01_Ilk1, Ilk2 := XV01_Ilk2,
     Ilk3 := XV01_Ilk3, Ilk4 := XV01_Ilk4, ResetIn := XV01_ResetIn, Sim := XV01_Sim, FailPos := XV01_FailPos,
     TravTime := XV01_TravTime, TS := TS, OpMode := XV01_OpMode, OpOpen := XV01_OpOpen, OpClose := XV01_OpClose,
@@ -372,8 +1109,20 @@ XV01_IlkAct := fbXV01.IlkAct;
 XV01_ParLim := fbXV01.ParLim;
 XV01_Unack := fbXV01.Unack;
 XV01_Status := fbXV01.Status;
+IF T_PINSET = 18 THEN
+    XV01_TravTime := T_PINS;
+END_IF;
 
 (* ---- TV1 LibValve: Test valve (inputs free for the tests) ---- *)
+IF (TV1_TravTime > -1.1E12) AND (TV1_TravTime < 1.1E12) THEN
+    TV1_TravTime_ok := TV1_TravTime;
+ELSE
+    TV1_TravTime := TV1_TravTime_ok;
+END_IF;
+IF T_PINSET = 53 THEN
+    T_PINS := TV1_TravTime;
+    TV1_TravTime := T_PINV;
+END_IF;
 fbTV1(AutoCmd := TV1_AutoCmd, ZSO := TV1_ZSO, ZSC := TV1_ZSC, Ilk1 := TV1_Ilk1, Ilk2 := TV1_Ilk2,
     Ilk3 := TV1_Ilk3, Ilk4 := TV1_Ilk4, ResetIn := TV1_ResetIn, Sim := TV1_Sim, FailPos := TV1_FailPos,
     TravTime := TV1_TravTime, TS := TS, OpMode := TV1_OpMode, OpOpen := TV1_OpOpen, OpClose := TV1_OpClose,
@@ -391,10 +1140,85 @@ TV1_IlkAct := fbTV1.IlkAct;
 TV1_ParLim := fbTV1.ParLim;
 TV1_Unack := fbTV1.Unack;
 TV1_Status := fbTV1.Status;
+IF T_PINSET = 53 THEN
+    TV1_TravTime := T_PINS;
+END_IF;
 
 (* ---- FCV01 LibValvePos: Tank outlet control valve, fail closed ---- *)
 FCV01_AutoPos := LIC01_Out;
 FCV01_PosFb := T01_FcvPos;
+IF (FCV01_FailPos > -1.1E12) AND (FCV01_FailPos < 1.1E12) THEN
+    FCV01_FailPos_ok := FCV01_FailPos;
+ELSE
+    FCV01_FailPos := FCV01_FailPos_ok;
+END_IF;
+IF (FCV01_PosRate > -1.1E12) AND (FCV01_PosRate < 1.1E12) THEN
+    FCV01_PosRate_ok := FCV01_PosRate;
+ELSE
+    FCV01_PosRate := FCV01_PosRate_ok;
+END_IF;
+IF (FCV01_DevLim > -1.1E12) AND (FCV01_DevLim < 1.1E12) THEN
+    FCV01_DevLim_ok := FCV01_DevLim;
+ELSE
+    FCV01_DevLim := FCV01_DevLim_ok;
+END_IF;
+IF (FCV01_DevTime > -1.1E12) AND (FCV01_DevTime < 1.1E12) THEN
+    FCV01_DevTime_ok := FCV01_DevTime;
+ELSE
+    FCV01_DevTime := FCV01_DevTime_ok;
+END_IF;
+IF (FCV01_SimLag > -1.1E12) AND (FCV01_SimLag < 1.1E12) THEN
+    FCV01_SimLag_ok := FCV01_SimLag;
+ELSE
+    FCV01_SimLag := FCV01_SimLag_ok;
+END_IF;
+IF (FCV01_OpenLim > -1.1E12) AND (FCV01_OpenLim < 1.1E12) THEN
+    FCV01_OpenLim_ok := FCV01_OpenLim;
+ELSE
+    FCV01_OpenLim := FCV01_OpenLim_ok;
+END_IF;
+IF (FCV01_CloseLim > -1.1E12) AND (FCV01_CloseLim < 1.1E12) THEN
+    FCV01_CloseLim_ok := FCV01_CloseLim;
+ELSE
+    FCV01_CloseLim := FCV01_CloseLim_ok;
+END_IF;
+IF (FCV01_OpPos > -1.1E12) AND (FCV01_OpPos < 1.1E12) THEN
+    FCV01_OpPos_ok := FCV01_OpPos;
+ELSE
+    FCV01_OpPos := FCV01_OpPos_ok;
+END_IF;
+IF T_PINSET = 88 THEN
+    T_PINS := FCV01_FailPos;
+    FCV01_FailPos := T_PINV;
+END_IF;
+IF T_PINSET = 89 THEN
+    T_PINS := FCV01_PosRate;
+    FCV01_PosRate := T_PINV;
+END_IF;
+IF T_PINSET = 90 THEN
+    T_PINS := FCV01_DevLim;
+    FCV01_DevLim := T_PINV;
+END_IF;
+IF T_PINSET = 91 THEN
+    T_PINS := FCV01_DevTime;
+    FCV01_DevTime := T_PINV;
+END_IF;
+IF T_PINSET = 92 THEN
+    T_PINS := FCV01_SimLag;
+    FCV01_SimLag := T_PINV;
+END_IF;
+IF T_PINSET = 93 THEN
+    T_PINS := FCV01_OpenLim;
+    FCV01_OpenLim := T_PINV;
+END_IF;
+IF T_PINSET = 94 THEN
+    T_PINS := FCV01_CloseLim;
+    FCV01_CloseLim := T_PINV;
+END_IF;
+IF T_PINSET = 95 THEN
+    T_PINS := FCV01_OpPos;
+    FCV01_OpPos := T_PINV;
+END_IF;
 fbFCV01(AutoPos := FCV01_AutoPos, PosFb := FCV01_PosFb, Ilk1 := FCV01_Ilk1, Ilk2 := FCV01_Ilk2,
     Ilk3 := FCV01_Ilk3, Ilk4 := FCV01_Ilk4, ResetIn := FCV01_ResetIn, Sim := FCV01_Sim,
     FailPos := FCV01_FailPos, PosRate := FCV01_PosRate, DevLim := FCV01_DevLim, DevTime := FCV01_DevTime,
@@ -416,8 +1240,113 @@ FCV01_IlkAct := fbFCV01.IlkAct;
 FCV01_ParLim := fbFCV01.ParLim;
 FCV01_Unack := fbFCV01.Unack;
 FCV01_Status := fbFCV01.Status;
+IF T_PINSET = 88 THEN
+    FCV01_FailPos := T_PINS;
+END_IF;
+IF T_PINSET = 89 THEN
+    FCV01_PosRate := T_PINS;
+END_IF;
+IF T_PINSET = 90 THEN
+    FCV01_DevLim := T_PINS;
+END_IF;
+IF T_PINSET = 91 THEN
+    FCV01_DevTime := T_PINS;
+END_IF;
+IF T_PINSET = 92 THEN
+    FCV01_SimLag := T_PINS;
+END_IF;
+IF T_PINSET = 93 THEN
+    FCV01_OpenLim := T_PINS;
+END_IF;
+IF T_PINSET = 94 THEN
+    FCV01_CloseLim := T_PINS;
+END_IF;
+IF T_PINSET = 95 THEN
+    FCV01_OpPos := T_PINS;
+END_IF;
 
 (* ---- TZ1 LibValvePos: Test positioning valve (inputs free for the tests) ---- *)
+IF (TZ1_AutoPos > -1.1E12) AND (TZ1_AutoPos < 1.1E12) THEN
+    TZ1_AutoPos_ok := TZ1_AutoPos;
+ELSE
+    TZ1_AutoPos := TZ1_AutoPos_ok;
+END_IF;
+IF (TZ1_FailPos > -1.1E12) AND (TZ1_FailPos < 1.1E12) THEN
+    TZ1_FailPos_ok := TZ1_FailPos;
+ELSE
+    TZ1_FailPos := TZ1_FailPos_ok;
+END_IF;
+IF (TZ1_PosRate > -1.1E12) AND (TZ1_PosRate < 1.1E12) THEN
+    TZ1_PosRate_ok := TZ1_PosRate;
+ELSE
+    TZ1_PosRate := TZ1_PosRate_ok;
+END_IF;
+IF (TZ1_DevLim > -1.1E12) AND (TZ1_DevLim < 1.1E12) THEN
+    TZ1_DevLim_ok := TZ1_DevLim;
+ELSE
+    TZ1_DevLim := TZ1_DevLim_ok;
+END_IF;
+IF (TZ1_DevTime > -1.1E12) AND (TZ1_DevTime < 1.1E12) THEN
+    TZ1_DevTime_ok := TZ1_DevTime;
+ELSE
+    TZ1_DevTime := TZ1_DevTime_ok;
+END_IF;
+IF (TZ1_SimLag > -1.1E12) AND (TZ1_SimLag < 1.1E12) THEN
+    TZ1_SimLag_ok := TZ1_SimLag;
+ELSE
+    TZ1_SimLag := TZ1_SimLag_ok;
+END_IF;
+IF (TZ1_OpenLim > -1.1E12) AND (TZ1_OpenLim < 1.1E12) THEN
+    TZ1_OpenLim_ok := TZ1_OpenLim;
+ELSE
+    TZ1_OpenLim := TZ1_OpenLim_ok;
+END_IF;
+IF (TZ1_CloseLim > -1.1E12) AND (TZ1_CloseLim < 1.1E12) THEN
+    TZ1_CloseLim_ok := TZ1_CloseLim;
+ELSE
+    TZ1_CloseLim := TZ1_CloseLim_ok;
+END_IF;
+IF (TZ1_OpPos > -1.1E12) AND (TZ1_OpPos < 1.1E12) THEN
+    TZ1_OpPos_ok := TZ1_OpPos;
+ELSE
+    TZ1_OpPos := TZ1_OpPos_ok;
+END_IF;
+IF T_PINSET = 132 THEN
+    T_PINS := TZ1_AutoPos;
+    TZ1_AutoPos := T_PINV;
+END_IF;
+IF T_PINSET = 133 THEN
+    T_PINS := TZ1_FailPos;
+    TZ1_FailPos := T_PINV;
+END_IF;
+IF T_PINSET = 134 THEN
+    T_PINS := TZ1_PosRate;
+    TZ1_PosRate := T_PINV;
+END_IF;
+IF T_PINSET = 135 THEN
+    T_PINS := TZ1_DevLim;
+    TZ1_DevLim := T_PINV;
+END_IF;
+IF T_PINSET = 136 THEN
+    T_PINS := TZ1_DevTime;
+    TZ1_DevTime := T_PINV;
+END_IF;
+IF T_PINSET = 137 THEN
+    T_PINS := TZ1_SimLag;
+    TZ1_SimLag := T_PINV;
+END_IF;
+IF T_PINSET = 138 THEN
+    T_PINS := TZ1_OpenLim;
+    TZ1_OpenLim := T_PINV;
+END_IF;
+IF T_PINSET = 139 THEN
+    T_PINS := TZ1_CloseLim;
+    TZ1_CloseLim := T_PINV;
+END_IF;
+IF T_PINSET = 140 THEN
+    T_PINS := TZ1_OpPos;
+    TZ1_OpPos := T_PINV;
+END_IF;
 fbTZ1(AutoPos := TZ1_AutoPos, PosFb := TZ1_PosFb, Ilk1 := TZ1_Ilk1, Ilk2 := TZ1_Ilk2, Ilk3 := TZ1_Ilk3,
     Ilk4 := TZ1_Ilk4, ResetIn := TZ1_ResetIn, Sim := TZ1_Sim, FailPos := TZ1_FailPos, PosRate := TZ1_PosRate,
     DevLim := TZ1_DevLim, DevTime := TZ1_DevTime, SimLag := TZ1_SimLag, OpenLim := TZ1_OpenLim,
@@ -439,6 +1368,33 @@ TZ1_IlkAct := fbTZ1.IlkAct;
 TZ1_ParLim := fbTZ1.ParLim;
 TZ1_Unack := fbTZ1.Unack;
 TZ1_Status := fbTZ1.Status;
+IF T_PINSET = 132 THEN
+    TZ1_AutoPos := T_PINS;
+END_IF;
+IF T_PINSET = 133 THEN
+    TZ1_FailPos := T_PINS;
+END_IF;
+IF T_PINSET = 134 THEN
+    TZ1_PosRate := T_PINS;
+END_IF;
+IF T_PINSET = 135 THEN
+    TZ1_DevLim := T_PINS;
+END_IF;
+IF T_PINSET = 136 THEN
+    TZ1_DevTime := T_PINS;
+END_IF;
+IF T_PINSET = 137 THEN
+    TZ1_SimLag := T_PINS;
+END_IF;
+IF T_PINSET = 138 THEN
+    TZ1_OpenLim := T_PINS;
+END_IF;
+IF T_PINSET = 139 THEN
+    TZ1_CloseLim := T_PINS;
+END_IF;
+IF T_PINSET = 140 THEN
+    TZ1_OpPos := T_PINS;
+END_IF;
 
 (* ---- P01 LibMotor: Feed pump ---- *)
 P01_AutoCmd := RUN;
@@ -448,6 +1404,60 @@ P01_SafIlk1 := T01_LshhOk;
 P01_PrcIlk1 := NOT LT01_HH;
 P01_PrcIlk2 := NOT LT01_Bad;
 P01_Perm1 := SupplyOk;
+IF (P01_FbTime > -1.1E12) AND (P01_FbTime < 1.1E12) THEN
+    P01_FbTime_ok := P01_FbTime;
+ELSE
+    P01_FbTime := P01_FbTime_ok;
+END_IF;
+IF (P01_FbLoss > -1.1E12) AND (P01_FbLoss < 1.1E12) THEN
+    P01_FbLoss_ok := P01_FbLoss;
+ELSE
+    P01_FbLoss := P01_FbLoss_ok;
+END_IF;
+IF (P01_StartWin > -1.1E12) AND (P01_StartWin < 1.1E12) THEN
+    P01_StartWin_ok := P01_StartWin;
+ELSE
+    P01_StartWin := P01_StartWin_ok;
+END_IF;
+IF (P01_MaintHrs > -1.1E12) AND (P01_MaintHrs < 1.1E12) THEN
+    P01_MaintHrs_ok := P01_MaintHrs;
+ELSE
+    P01_MaintHrs := P01_MaintHrs_ok;
+END_IF;
+IF (P01_SetHrs > -1.1E12) AND (P01_SetHrs < 1.1E12) THEN
+    P01_SetHrs_ok := P01_SetHrs;
+ELSE
+    P01_SetHrs := P01_SetHrs_ok;
+END_IF;
+IF (P01_SetHrsSvc > -1.1E12) AND (P01_SetHrsSvc < 1.1E12) THEN
+    P01_SetHrsSvc_ok := P01_SetHrsSvc;
+ELSE
+    P01_SetHrsSvc := P01_SetHrsSvc_ok;
+END_IF;
+IF T_PINSET = 19 THEN
+    T_PINS := P01_FbTime;
+    P01_FbTime := T_PINV;
+END_IF;
+IF T_PINSET = 20 THEN
+    T_PINS := P01_FbLoss;
+    P01_FbLoss := T_PINV;
+END_IF;
+IF T_PINSET = 21 THEN
+    T_PINS := P01_StartWin;
+    P01_StartWin := T_PINV;
+END_IF;
+IF T_PINSET = 22 THEN
+    T_PINS := P01_MaintHrs;
+    P01_MaintHrs := T_PINV;
+END_IF;
+IF T_PINSET = 23 THEN
+    T_PINS := P01_SetHrs;
+    P01_SetHrs := T_PINV;
+END_IF;
+IF T_PINSET = 24 THEN
+    T_PINS := P01_SetHrsSvc;
+    P01_SetHrsSvc := T_PINV;
+END_IF;
 fbP01(AutoCmd := P01_AutoCmd, RunFb := P01_RunFb, OvlOk := P01_OvlOk, LocRem := P01_LocRem,
     LocStart := P01_LocStart, LocStop := P01_LocStop, ResetIn := P01_ResetIn, SafIlk1 := P01_SafIlk1,
     SafIlk2 := P01_SafIlk2, SafIlk3 := P01_SafIlk3, SafIlk4 := P01_SafIlk4, PrcIlk1 := P01_PrcIlk1,
@@ -477,8 +1487,80 @@ P01_StartsSvc := fbP01.StartsSvc;
 P01_MaintDue := fbP01.MaintDue;
 P01_Unack := fbP01.Unack;
 P01_Status := fbP01.Status;
+IF T_PINSET = 19 THEN
+    P01_FbTime := T_PINS;
+END_IF;
+IF T_PINSET = 20 THEN
+    P01_FbLoss := T_PINS;
+END_IF;
+IF T_PINSET = 21 THEN
+    P01_StartWin := T_PINS;
+END_IF;
+IF T_PINSET = 22 THEN
+    P01_MaintHrs := T_PINS;
+END_IF;
+IF T_PINSET = 23 THEN
+    P01_SetHrs := T_PINS;
+END_IF;
+IF T_PINSET = 24 THEN
+    P01_SetHrsSvc := T_PINS;
+END_IF;
 
 (* ---- P02 LibMotor: Spare feed pump (simulated, Off) ---- *)
+IF (P02_FbTime > -1.1E12) AND (P02_FbTime < 1.1E12) THEN
+    P02_FbTime_ok := P02_FbTime;
+ELSE
+    P02_FbTime := P02_FbTime_ok;
+END_IF;
+IF (P02_FbLoss > -1.1E12) AND (P02_FbLoss < 1.1E12) THEN
+    P02_FbLoss_ok := P02_FbLoss;
+ELSE
+    P02_FbLoss := P02_FbLoss_ok;
+END_IF;
+IF (P02_StartWin > -1.1E12) AND (P02_StartWin < 1.1E12) THEN
+    P02_StartWin_ok := P02_StartWin;
+ELSE
+    P02_StartWin := P02_StartWin_ok;
+END_IF;
+IF (P02_MaintHrs > -1.1E12) AND (P02_MaintHrs < 1.1E12) THEN
+    P02_MaintHrs_ok := P02_MaintHrs;
+ELSE
+    P02_MaintHrs := P02_MaintHrs_ok;
+END_IF;
+IF (P02_SetHrs > -1.1E12) AND (P02_SetHrs < 1.1E12) THEN
+    P02_SetHrs_ok := P02_SetHrs;
+ELSE
+    P02_SetHrs := P02_SetHrs_ok;
+END_IF;
+IF (P02_SetHrsSvc > -1.1E12) AND (P02_SetHrsSvc < 1.1E12) THEN
+    P02_SetHrsSvc_ok := P02_SetHrsSvc;
+ELSE
+    P02_SetHrsSvc := P02_SetHrsSvc_ok;
+END_IF;
+IF T_PINSET = 25 THEN
+    T_PINS := P02_FbTime;
+    P02_FbTime := T_PINV;
+END_IF;
+IF T_PINSET = 26 THEN
+    T_PINS := P02_FbLoss;
+    P02_FbLoss := T_PINV;
+END_IF;
+IF T_PINSET = 27 THEN
+    T_PINS := P02_StartWin;
+    P02_StartWin := T_PINV;
+END_IF;
+IF T_PINSET = 28 THEN
+    T_PINS := P02_MaintHrs;
+    P02_MaintHrs := T_PINV;
+END_IF;
+IF T_PINSET = 29 THEN
+    T_PINS := P02_SetHrs;
+    P02_SetHrs := T_PINV;
+END_IF;
+IF T_PINSET = 30 THEN
+    T_PINS := P02_SetHrsSvc;
+    P02_SetHrsSvc := T_PINV;
+END_IF;
 fbP02(AutoCmd := P02_AutoCmd, RunFb := P02_RunFb, OvlOk := P02_OvlOk, LocRem := P02_LocRem,
     LocStart := P02_LocStart, LocStop := P02_LocStop, ResetIn := P02_ResetIn, SafIlk1 := P02_SafIlk1,
     SafIlk2 := P02_SafIlk2, SafIlk3 := P02_SafIlk3, SafIlk4 := P02_SafIlk4, PrcIlk1 := P02_PrcIlk1,
@@ -508,8 +1590,80 @@ P02_StartsSvc := fbP02.StartsSvc;
 P02_MaintDue := fbP02.MaintDue;
 P02_Unack := fbP02.Unack;
 P02_Status := fbP02.Status;
+IF T_PINSET = 25 THEN
+    P02_FbTime := T_PINS;
+END_IF;
+IF T_PINSET = 26 THEN
+    P02_FbLoss := T_PINS;
+END_IF;
+IF T_PINSET = 27 THEN
+    P02_StartWin := T_PINS;
+END_IF;
+IF T_PINSET = 28 THEN
+    P02_MaintHrs := T_PINS;
+END_IF;
+IF T_PINSET = 29 THEN
+    P02_SetHrs := T_PINS;
+END_IF;
+IF T_PINSET = 30 THEN
+    P02_SetHrsSvc := T_PINS;
+END_IF;
 
 (* ---- TM1 LibMotor: Test motor (inputs free for the tests) ---- *)
+IF (TM1_FbTime > -1.1E12) AND (TM1_FbTime < 1.1E12) THEN
+    TM1_FbTime_ok := TM1_FbTime;
+ELSE
+    TM1_FbTime := TM1_FbTime_ok;
+END_IF;
+IF (TM1_FbLoss > -1.1E12) AND (TM1_FbLoss < 1.1E12) THEN
+    TM1_FbLoss_ok := TM1_FbLoss;
+ELSE
+    TM1_FbLoss := TM1_FbLoss_ok;
+END_IF;
+IF (TM1_StartWin > -1.1E12) AND (TM1_StartWin < 1.1E12) THEN
+    TM1_StartWin_ok := TM1_StartWin;
+ELSE
+    TM1_StartWin := TM1_StartWin_ok;
+END_IF;
+IF (TM1_MaintHrs > -1.1E12) AND (TM1_MaintHrs < 1.1E12) THEN
+    TM1_MaintHrs_ok := TM1_MaintHrs;
+ELSE
+    TM1_MaintHrs := TM1_MaintHrs_ok;
+END_IF;
+IF (TM1_SetHrs > -1.1E12) AND (TM1_SetHrs < 1.1E12) THEN
+    TM1_SetHrs_ok := TM1_SetHrs;
+ELSE
+    TM1_SetHrs := TM1_SetHrs_ok;
+END_IF;
+IF (TM1_SetHrsSvc > -1.1E12) AND (TM1_SetHrsSvc < 1.1E12) THEN
+    TM1_SetHrsSvc_ok := TM1_SetHrsSvc;
+ELSE
+    TM1_SetHrsSvc := TM1_SetHrsSvc_ok;
+END_IF;
+IF T_PINSET = 47 THEN
+    T_PINS := TM1_FbTime;
+    TM1_FbTime := T_PINV;
+END_IF;
+IF T_PINSET = 48 THEN
+    T_PINS := TM1_FbLoss;
+    TM1_FbLoss := T_PINV;
+END_IF;
+IF T_PINSET = 49 THEN
+    T_PINS := TM1_StartWin;
+    TM1_StartWin := T_PINV;
+END_IF;
+IF T_PINSET = 50 THEN
+    T_PINS := TM1_MaintHrs;
+    TM1_MaintHrs := T_PINV;
+END_IF;
+IF T_PINSET = 51 THEN
+    T_PINS := TM1_SetHrs;
+    TM1_SetHrs := T_PINV;
+END_IF;
+IF T_PINSET = 52 THEN
+    T_PINS := TM1_SetHrsSvc;
+    TM1_SetHrsSvc := T_PINV;
+END_IF;
 fbTM1(AutoCmd := TM1_AutoCmd, RunFb := TM1_RunFb, OvlOk := TM1_OvlOk, LocRem := TM1_LocRem,
     LocStart := TM1_LocStart, LocStop := TM1_LocStop, ResetIn := TM1_ResetIn, SafIlk1 := TM1_SafIlk1,
     SafIlk2 := TM1_SafIlk2, SafIlk3 := TM1_SafIlk3, SafIlk4 := TM1_SafIlk4, PrcIlk1 := TM1_PrcIlk1,
@@ -539,8 +1693,161 @@ TM1_StartsSvc := fbTM1.StartsSvc;
 TM1_MaintDue := fbTM1.MaintDue;
 TM1_Unack := fbTM1.Unack;
 TM1_Status := fbTM1.Status;
+IF T_PINSET = 47 THEN
+    TM1_FbTime := T_PINS;
+END_IF;
+IF T_PINSET = 48 THEN
+    TM1_FbLoss := T_PINS;
+END_IF;
+IF T_PINSET = 49 THEN
+    TM1_StartWin := T_PINS;
+END_IF;
+IF T_PINSET = 50 THEN
+    TM1_MaintHrs := T_PINS;
+END_IF;
+IF T_PINSET = 51 THEN
+    TM1_SetHrs := T_PINS;
+END_IF;
+IF T_PINSET = 52 THEN
+    TM1_SetHrsSvc := T_PINS;
+END_IF;
 
 (* ---- P03 LibMotorVsd: Spare feed pump on a drive (Off) ---- *)
+IF (P03_AutoSpd > -1.1E12) AND (P03_AutoSpd < 1.1E12) THEN
+    P03_AutoSpd_ok := P03_AutoSpd;
+ELSE
+    P03_AutoSpd := P03_AutoSpd_ok;
+END_IF;
+IF (P03_FbTime > -1.1E12) AND (P03_FbTime < 1.1E12) THEN
+    P03_FbTime_ok := P03_FbTime;
+ELSE
+    P03_FbTime := P03_FbTime_ok;
+END_IF;
+IF (P03_FbLoss > -1.1E12) AND (P03_FbLoss < 1.1E12) THEN
+    P03_FbLoss_ok := P03_FbLoss;
+ELSE
+    P03_FbLoss := P03_FbLoss_ok;
+END_IF;
+IF (P03_StartWin > -1.1E12) AND (P03_StartWin < 1.1E12) THEN
+    P03_StartWin_ok := P03_StartWin;
+ELSE
+    P03_StartWin := P03_StartWin_ok;
+END_IF;
+IF (P03_MaintHrs > -1.1E12) AND (P03_MaintHrs < 1.1E12) THEN
+    P03_MaintHrs_ok := P03_MaintHrs;
+ELSE
+    P03_MaintHrs := P03_MaintHrs_ok;
+END_IF;
+IF (P03_SpdMin > -1.1E12) AND (P03_SpdMin < 1.1E12) THEN
+    P03_SpdMin_ok := P03_SpdMin;
+ELSE
+    P03_SpdMin := P03_SpdMin_ok;
+END_IF;
+IF (P03_SpdMax > -1.1E12) AND (P03_SpdMax < 1.1E12) THEN
+    P03_SpdMax_ok := P03_SpdMax;
+ELSE
+    P03_SpdMax := P03_SpdMax_ok;
+END_IF;
+IF (P03_RampUp > -1.1E12) AND (P03_RampUp < 1.1E12) THEN
+    P03_RampUp_ok := P03_RampUp;
+ELSE
+    P03_RampUp := P03_RampUp_ok;
+END_IF;
+IF (P03_RampDn > -1.1E12) AND (P03_RampDn < 1.1E12) THEN
+    P03_RampDn_ok := P03_RampDn;
+ELSE
+    P03_RampDn := P03_RampDn_ok;
+END_IF;
+IF (P03_SpdDevLim > -1.1E12) AND (P03_SpdDevLim < 1.1E12) THEN
+    P03_SpdDevLim_ok := P03_SpdDevLim;
+ELSE
+    P03_SpdDevLim := P03_SpdDevLim_ok;
+END_IF;
+IF (P03_SpdDevTime > -1.1E12) AND (P03_SpdDevTime < 1.1E12) THEN
+    P03_SpdDevTime_ok := P03_SpdDevTime;
+ELSE
+    P03_SpdDevTime := P03_SpdDevTime_ok;
+END_IF;
+IF (P03_AtSpdBand > -1.1E12) AND (P03_AtSpdBand < 1.1E12) THEN
+    P03_AtSpdBand_ok := P03_AtSpdBand;
+ELSE
+    P03_AtSpdBand := P03_AtSpdBand_ok;
+END_IF;
+IF (P03_SetHrs > -1.1E12) AND (P03_SetHrs < 1.1E12) THEN
+    P03_SetHrs_ok := P03_SetHrs;
+ELSE
+    P03_SetHrs := P03_SetHrs_ok;
+END_IF;
+IF (P03_SetHrsSvc > -1.1E12) AND (P03_SetHrsSvc < 1.1E12) THEN
+    P03_SetHrsSvc_ok := P03_SetHrsSvc;
+ELSE
+    P03_SetHrsSvc := P03_SetHrsSvc_ok;
+END_IF;
+IF (P03_OpSpd > -1.1E12) AND (P03_OpSpd < 1.1E12) THEN
+    P03_OpSpd_ok := P03_OpSpd;
+ELSE
+    P03_OpSpd := P03_OpSpd_ok;
+END_IF;
+IF T_PINSET = 102 THEN
+    T_PINS := P03_AutoSpd;
+    P03_AutoSpd := T_PINV;
+END_IF;
+IF T_PINSET = 103 THEN
+    T_PINS := P03_FbTime;
+    P03_FbTime := T_PINV;
+END_IF;
+IF T_PINSET = 104 THEN
+    T_PINS := P03_FbLoss;
+    P03_FbLoss := T_PINV;
+END_IF;
+IF T_PINSET = 105 THEN
+    T_PINS := P03_StartWin;
+    P03_StartWin := T_PINV;
+END_IF;
+IF T_PINSET = 106 THEN
+    T_PINS := P03_MaintHrs;
+    P03_MaintHrs := T_PINV;
+END_IF;
+IF T_PINSET = 107 THEN
+    T_PINS := P03_SpdMin;
+    P03_SpdMin := T_PINV;
+END_IF;
+IF T_PINSET = 108 THEN
+    T_PINS := P03_SpdMax;
+    P03_SpdMax := T_PINV;
+END_IF;
+IF T_PINSET = 109 THEN
+    T_PINS := P03_RampUp;
+    P03_RampUp := T_PINV;
+END_IF;
+IF T_PINSET = 110 THEN
+    T_PINS := P03_RampDn;
+    P03_RampDn := T_PINV;
+END_IF;
+IF T_PINSET = 111 THEN
+    T_PINS := P03_SpdDevLim;
+    P03_SpdDevLim := T_PINV;
+END_IF;
+IF T_PINSET = 112 THEN
+    T_PINS := P03_SpdDevTime;
+    P03_SpdDevTime := T_PINV;
+END_IF;
+IF T_PINSET = 113 THEN
+    T_PINS := P03_AtSpdBand;
+    P03_AtSpdBand := T_PINV;
+END_IF;
+IF T_PINSET = 114 THEN
+    T_PINS := P03_SetHrs;
+    P03_SetHrs := T_PINV;
+END_IF;
+IF T_PINSET = 115 THEN
+    T_PINS := P03_SetHrsSvc;
+    P03_SetHrsSvc := T_PINV;
+END_IF;
+IF T_PINSET = 116 THEN
+    T_PINS := P03_OpSpd;
+    P03_OpSpd := T_PINV;
+END_IF;
 fbP03(AutoCmd := P03_AutoCmd, RunFb := P03_RunFb, OvlOk := P03_OvlOk, LocRem := P03_LocRem,
     LocStart := P03_LocStart, LocStop := P03_LocStop, ResetIn := P03_ResetIn, SafIlk1 := P03_SafIlk1,
     SafIlk2 := P03_SafIlk2, SafIlk3 := P03_SafIlk3, SafIlk4 := P03_SafIlk4, PrcIlk1 := P03_PrcIlk1,
@@ -578,8 +1885,188 @@ P03_StartsSvc := fbP03.StartsSvc;
 P03_MaintDue := fbP03.MaintDue;
 P03_Unack := fbP03.Unack;
 P03_Status := fbP03.Status;
+IF T_PINSET = 102 THEN
+    P03_AutoSpd := T_PINS;
+END_IF;
+IF T_PINSET = 103 THEN
+    P03_FbTime := T_PINS;
+END_IF;
+IF T_PINSET = 104 THEN
+    P03_FbLoss := T_PINS;
+END_IF;
+IF T_PINSET = 105 THEN
+    P03_StartWin := T_PINS;
+END_IF;
+IF T_PINSET = 106 THEN
+    P03_MaintHrs := T_PINS;
+END_IF;
+IF T_PINSET = 107 THEN
+    P03_SpdMin := T_PINS;
+END_IF;
+IF T_PINSET = 108 THEN
+    P03_SpdMax := T_PINS;
+END_IF;
+IF T_PINSET = 109 THEN
+    P03_RampUp := T_PINS;
+END_IF;
+IF T_PINSET = 110 THEN
+    P03_RampDn := T_PINS;
+END_IF;
+IF T_PINSET = 111 THEN
+    P03_SpdDevLim := T_PINS;
+END_IF;
+IF T_PINSET = 112 THEN
+    P03_SpdDevTime := T_PINS;
+END_IF;
+IF T_PINSET = 113 THEN
+    P03_AtSpdBand := T_PINS;
+END_IF;
+IF T_PINSET = 114 THEN
+    P03_SetHrs := T_PINS;
+END_IF;
+IF T_PINSET = 115 THEN
+    P03_SetHrsSvc := T_PINS;
+END_IF;
+IF T_PINSET = 116 THEN
+    P03_OpSpd := T_PINS;
+END_IF;
 
 (* ---- TS1 LibMotorVsd: Test VSD motor (inputs free for the tests) ---- *)
+IF (TS1_AutoSpd > -1.1E12) AND (TS1_AutoSpd < 1.1E12) THEN
+    TS1_AutoSpd_ok := TS1_AutoSpd;
+ELSE
+    TS1_AutoSpd := TS1_AutoSpd_ok;
+END_IF;
+IF (TS1_FbTime > -1.1E12) AND (TS1_FbTime < 1.1E12) THEN
+    TS1_FbTime_ok := TS1_FbTime;
+ELSE
+    TS1_FbTime := TS1_FbTime_ok;
+END_IF;
+IF (TS1_FbLoss > -1.1E12) AND (TS1_FbLoss < 1.1E12) THEN
+    TS1_FbLoss_ok := TS1_FbLoss;
+ELSE
+    TS1_FbLoss := TS1_FbLoss_ok;
+END_IF;
+IF (TS1_StartWin > -1.1E12) AND (TS1_StartWin < 1.1E12) THEN
+    TS1_StartWin_ok := TS1_StartWin;
+ELSE
+    TS1_StartWin := TS1_StartWin_ok;
+END_IF;
+IF (TS1_MaintHrs > -1.1E12) AND (TS1_MaintHrs < 1.1E12) THEN
+    TS1_MaintHrs_ok := TS1_MaintHrs;
+ELSE
+    TS1_MaintHrs := TS1_MaintHrs_ok;
+END_IF;
+IF (TS1_SpdMin > -1.1E12) AND (TS1_SpdMin < 1.1E12) THEN
+    TS1_SpdMin_ok := TS1_SpdMin;
+ELSE
+    TS1_SpdMin := TS1_SpdMin_ok;
+END_IF;
+IF (TS1_SpdMax > -1.1E12) AND (TS1_SpdMax < 1.1E12) THEN
+    TS1_SpdMax_ok := TS1_SpdMax;
+ELSE
+    TS1_SpdMax := TS1_SpdMax_ok;
+END_IF;
+IF (TS1_RampUp > -1.1E12) AND (TS1_RampUp < 1.1E12) THEN
+    TS1_RampUp_ok := TS1_RampUp;
+ELSE
+    TS1_RampUp := TS1_RampUp_ok;
+END_IF;
+IF (TS1_RampDn > -1.1E12) AND (TS1_RampDn < 1.1E12) THEN
+    TS1_RampDn_ok := TS1_RampDn;
+ELSE
+    TS1_RampDn := TS1_RampDn_ok;
+END_IF;
+IF (TS1_SpdDevLim > -1.1E12) AND (TS1_SpdDevLim < 1.1E12) THEN
+    TS1_SpdDevLim_ok := TS1_SpdDevLim;
+ELSE
+    TS1_SpdDevLim := TS1_SpdDevLim_ok;
+END_IF;
+IF (TS1_SpdDevTime > -1.1E12) AND (TS1_SpdDevTime < 1.1E12) THEN
+    TS1_SpdDevTime_ok := TS1_SpdDevTime;
+ELSE
+    TS1_SpdDevTime := TS1_SpdDevTime_ok;
+END_IF;
+IF (TS1_AtSpdBand > -1.1E12) AND (TS1_AtSpdBand < 1.1E12) THEN
+    TS1_AtSpdBand_ok := TS1_AtSpdBand;
+ELSE
+    TS1_AtSpdBand := TS1_AtSpdBand_ok;
+END_IF;
+IF (TS1_SetHrs > -1.1E12) AND (TS1_SetHrs < 1.1E12) THEN
+    TS1_SetHrs_ok := TS1_SetHrs;
+ELSE
+    TS1_SetHrs := TS1_SetHrs_ok;
+END_IF;
+IF (TS1_SetHrsSvc > -1.1E12) AND (TS1_SetHrsSvc < 1.1E12) THEN
+    TS1_SetHrsSvc_ok := TS1_SetHrsSvc;
+ELSE
+    TS1_SetHrsSvc := TS1_SetHrsSvc_ok;
+END_IF;
+IF (TS1_OpSpd > -1.1E12) AND (TS1_OpSpd < 1.1E12) THEN
+    TS1_OpSpd_ok := TS1_OpSpd;
+ELSE
+    TS1_OpSpd := TS1_OpSpd_ok;
+END_IF;
+IF T_PINSET = 117 THEN
+    T_PINS := TS1_AutoSpd;
+    TS1_AutoSpd := T_PINV;
+END_IF;
+IF T_PINSET = 118 THEN
+    T_PINS := TS1_FbTime;
+    TS1_FbTime := T_PINV;
+END_IF;
+IF T_PINSET = 119 THEN
+    T_PINS := TS1_FbLoss;
+    TS1_FbLoss := T_PINV;
+END_IF;
+IF T_PINSET = 120 THEN
+    T_PINS := TS1_StartWin;
+    TS1_StartWin := T_PINV;
+END_IF;
+IF T_PINSET = 121 THEN
+    T_PINS := TS1_MaintHrs;
+    TS1_MaintHrs := T_PINV;
+END_IF;
+IF T_PINSET = 122 THEN
+    T_PINS := TS1_SpdMin;
+    TS1_SpdMin := T_PINV;
+END_IF;
+IF T_PINSET = 123 THEN
+    T_PINS := TS1_SpdMax;
+    TS1_SpdMax := T_PINV;
+END_IF;
+IF T_PINSET = 124 THEN
+    T_PINS := TS1_RampUp;
+    TS1_RampUp := T_PINV;
+END_IF;
+IF T_PINSET = 125 THEN
+    T_PINS := TS1_RampDn;
+    TS1_RampDn := T_PINV;
+END_IF;
+IF T_PINSET = 126 THEN
+    T_PINS := TS1_SpdDevLim;
+    TS1_SpdDevLim := T_PINV;
+END_IF;
+IF T_PINSET = 127 THEN
+    T_PINS := TS1_SpdDevTime;
+    TS1_SpdDevTime := T_PINV;
+END_IF;
+IF T_PINSET = 128 THEN
+    T_PINS := TS1_AtSpdBand;
+    TS1_AtSpdBand := T_PINV;
+END_IF;
+IF T_PINSET = 129 THEN
+    T_PINS := TS1_SetHrs;
+    TS1_SetHrs := T_PINV;
+END_IF;
+IF T_PINSET = 130 THEN
+    T_PINS := TS1_SetHrsSvc;
+    TS1_SetHrsSvc := T_PINV;
+END_IF;
+IF T_PINSET = 131 THEN
+    T_PINS := TS1_OpSpd;
+    TS1_OpSpd := T_PINV;
+END_IF;
 fbTS1(AutoCmd := TS1_AutoCmd, RunFb := TS1_RunFb, OvlOk := TS1_OvlOk, LocRem := TS1_LocRem,
     LocStart := TS1_LocStart, LocStop := TS1_LocStop, ResetIn := TS1_ResetIn, SafIlk1 := TS1_SafIlk1,
     SafIlk2 := TS1_SafIlk2, SafIlk3 := TS1_SafIlk3, SafIlk4 := TS1_SafIlk4, PrcIlk1 := TS1_PrcIlk1,
@@ -617,12 +2104,201 @@ TS1_StartsSvc := fbTS1.StartsSvc;
 TS1_MaintDue := fbTS1.MaintDue;
 TS1_Unack := fbTS1.Unack;
 TS1_Status := fbTS1.Status;
+IF T_PINSET = 117 THEN
+    TS1_AutoSpd := T_PINS;
+END_IF;
+IF T_PINSET = 118 THEN
+    TS1_FbTime := T_PINS;
+END_IF;
+IF T_PINSET = 119 THEN
+    TS1_FbLoss := T_PINS;
+END_IF;
+IF T_PINSET = 120 THEN
+    TS1_StartWin := T_PINS;
+END_IF;
+IF T_PINSET = 121 THEN
+    TS1_MaintHrs := T_PINS;
+END_IF;
+IF T_PINSET = 122 THEN
+    TS1_SpdMin := T_PINS;
+END_IF;
+IF T_PINSET = 123 THEN
+    TS1_SpdMax := T_PINS;
+END_IF;
+IF T_PINSET = 124 THEN
+    TS1_RampUp := T_PINS;
+END_IF;
+IF T_PINSET = 125 THEN
+    TS1_RampDn := T_PINS;
+END_IF;
+IF T_PINSET = 126 THEN
+    TS1_SpdDevLim := T_PINS;
+END_IF;
+IF T_PINSET = 127 THEN
+    TS1_SpdDevTime := T_PINS;
+END_IF;
+IF T_PINSET = 128 THEN
+    TS1_AtSpdBand := T_PINS;
+END_IF;
+IF T_PINSET = 129 THEN
+    TS1_SetHrs := T_PINS;
+END_IF;
+IF T_PINSET = 130 THEN
+    TS1_SetHrsSvc := T_PINS;
+END_IF;
+IF T_PINSET = 131 THEN
+    TS1_OpSpd := T_PINS;
+END_IF;
 
 (* ---- LIC01 LibPid: Tank T01 level control on FCV01 ---- *)
 LIC01_Pv := LT01_Pv;
 LIC01_PvBad := LT01_Bad;
 LIC01_TrkOn := NOT XV01_Opened;
 LIC01_TrkVal := 0.0;
+IF (LIC01_SpExt > -1.1E12) AND (LIC01_SpExt < 1.1E12) THEN
+    LIC01_SpExt_ok := LIC01_SpExt;
+ELSE
+    LIC01_SpExt := LIC01_SpExt_ok;
+END_IF;
+IF (LIC01_Kp > -1.1E12) AND (LIC01_Kp < 1.1E12) THEN
+    LIC01_Kp_ok := LIC01_Kp;
+ELSE
+    LIC01_Kp := LIC01_Kp_ok;
+END_IF;
+IF (LIC01_Ti > -1.1E12) AND (LIC01_Ti < 1.1E12) THEN
+    LIC01_Ti_ok := LIC01_Ti;
+ELSE
+    LIC01_Ti := LIC01_Ti_ok;
+END_IF;
+IF (LIC01_Td > -1.1E12) AND (LIC01_Td < 1.1E12) THEN
+    LIC01_Td_ok := LIC01_Td;
+ELSE
+    LIC01_Td := LIC01_Td_ok;
+END_IF;
+IF (LIC01_PvLo > -1.1E12) AND (LIC01_PvLo < 1.1E12) THEN
+    LIC01_PvLo_ok := LIC01_PvLo;
+ELSE
+    LIC01_PvLo := LIC01_PvLo_ok;
+END_IF;
+IF (LIC01_PvHi > -1.1E12) AND (LIC01_PvHi < 1.1E12) THEN
+    LIC01_PvHi_ok := LIC01_PvHi;
+ELSE
+    LIC01_PvHi := LIC01_PvHi_ok;
+END_IF;
+IF (LIC01_SpLo > -1.1E12) AND (LIC01_SpLo < 1.1E12) THEN
+    LIC01_SpLo_ok := LIC01_SpLo;
+ELSE
+    LIC01_SpLo := LIC01_SpLo_ok;
+END_IF;
+IF (LIC01_SpHi > -1.1E12) AND (LIC01_SpHi < 1.1E12) THEN
+    LIC01_SpHi_ok := LIC01_SpHi;
+ELSE
+    LIC01_SpHi := LIC01_SpHi_ok;
+END_IF;
+IF (LIC01_SpRate > -1.1E12) AND (LIC01_SpRate < 1.1E12) THEN
+    LIC01_SpRate_ok := LIC01_SpRate;
+ELSE
+    LIC01_SpRate := LIC01_SpRate_ok;
+END_IF;
+IF (LIC01_OutLo > -1.1E12) AND (LIC01_OutLo < 1.1E12) THEN
+    LIC01_OutLo_ok := LIC01_OutLo;
+ELSE
+    LIC01_OutLo := LIC01_OutLo_ok;
+END_IF;
+IF (LIC01_OutHi > -1.1E12) AND (LIC01_OutHi < 1.1E12) THEN
+    LIC01_OutHi_ok := LIC01_OutHi;
+ELSE
+    LIC01_OutHi := LIC01_OutHi_ok;
+END_IF;
+IF (LIC01_SafeOut > -1.1E12) AND (LIC01_SafeOut < 1.1E12) THEN
+    LIC01_SafeOut_ok := LIC01_SafeOut;
+ELSE
+    LIC01_SafeOut := LIC01_SafeOut_ok;
+END_IF;
+IF (LIC01_DevLim > -3.0E38) AND (LIC01_DevLim < 3.0E38) THEN
+    LIC01_DevLim_ok := LIC01_DevLim;
+ELSE
+    LIC01_DevLim := LIC01_DevLim_ok;
+END_IF;
+IF (LIC01_DevDly > -1.1E12) AND (LIC01_DevDly < 1.1E12) THEN
+    LIC01_DevDly_ok := LIC01_DevDly;
+ELSE
+    LIC01_DevDly := LIC01_DevDly_ok;
+END_IF;
+IF (LIC01_OpSp > -1.1E12) AND (LIC01_OpSp < 1.1E12) THEN
+    LIC01_OpSp_ok := LIC01_OpSp;
+ELSE
+    LIC01_OpSp := LIC01_OpSp_ok;
+END_IF;
+IF (LIC01_OpOut > -1.1E12) AND (LIC01_OpOut < 1.1E12) THEN
+    LIC01_OpOut_ok := LIC01_OpOut;
+ELSE
+    LIC01_OpOut := LIC01_OpOut_ok;
+END_IF;
+IF T_PINSET = 31 THEN
+    T_PINS := LIC01_SpExt;
+    LIC01_SpExt := T_PINV;
+END_IF;
+IF T_PINSET = 32 THEN
+    T_PINS := LIC01_Kp;
+    LIC01_Kp := T_PINV;
+END_IF;
+IF T_PINSET = 33 THEN
+    T_PINS := LIC01_Ti;
+    LIC01_Ti := T_PINV;
+END_IF;
+IF T_PINSET = 34 THEN
+    T_PINS := LIC01_Td;
+    LIC01_Td := T_PINV;
+END_IF;
+IF T_PINSET = 35 THEN
+    T_PINS := LIC01_PvLo;
+    LIC01_PvLo := T_PINV;
+END_IF;
+IF T_PINSET = 36 THEN
+    T_PINS := LIC01_PvHi;
+    LIC01_PvHi := T_PINV;
+END_IF;
+IF T_PINSET = 37 THEN
+    T_PINS := LIC01_SpLo;
+    LIC01_SpLo := T_PINV;
+END_IF;
+IF T_PINSET = 38 THEN
+    T_PINS := LIC01_SpHi;
+    LIC01_SpHi := T_PINV;
+END_IF;
+IF T_PINSET = 39 THEN
+    T_PINS := LIC01_SpRate;
+    LIC01_SpRate := T_PINV;
+END_IF;
+IF T_PINSET = 40 THEN
+    T_PINS := LIC01_OutLo;
+    LIC01_OutLo := T_PINV;
+END_IF;
+IF T_PINSET = 41 THEN
+    T_PINS := LIC01_OutHi;
+    LIC01_OutHi := T_PINV;
+END_IF;
+IF T_PINSET = 42 THEN
+    T_PINS := LIC01_SafeOut;
+    LIC01_SafeOut := T_PINV;
+END_IF;
+IF T_PINSET = 43 THEN
+    T_PINS := LIC01_DevLim;
+    LIC01_DevLim := T_PINV;
+END_IF;
+IF T_PINSET = 44 THEN
+    T_PINS := LIC01_DevDly;
+    LIC01_DevDly := T_PINV;
+END_IF;
+IF T_PINSET = 45 THEN
+    T_PINS := LIC01_OpSp;
+    LIC01_OpSp := T_PINV;
+END_IF;
+IF T_PINSET = 46 THEN
+    T_PINS := LIC01_OpOut;
+    LIC01_OpOut := T_PINV;
+END_IF;
 fbLIC01(Pv := LIC01_Pv, PvBad := LIC01_PvBad, SpExt := LIC01_SpExt, TrkOn := LIC01_TrkOn,
     TrkVal := LIC01_TrkVal, Sim := LIC01_Sim, Kp := LIC01_Kp, Ti := LIC01_Ti, Td := LIC01_Td, Dir := LIC01_Dir,
     PvLo := LIC01_PvLo, PvHi := LIC01_PvHi, SpLo := LIC01_SpLo, SpHi := LIC01_SpHi, SpRate := LIC01_SpRate,
@@ -644,8 +2320,209 @@ LIC01_Status := fbLIC01.Status;
 LIC01pv := LIC01_PvUsed;
 LIC01sp := LIC01_Sp;
 LIC01out := LIC01_Out;
+IF T_PINSET = 31 THEN
+    LIC01_SpExt := T_PINS;
+END_IF;
+IF T_PINSET = 32 THEN
+    LIC01_Kp := T_PINS;
+END_IF;
+IF T_PINSET = 33 THEN
+    LIC01_Ti := T_PINS;
+END_IF;
+IF T_PINSET = 34 THEN
+    LIC01_Td := T_PINS;
+END_IF;
+IF T_PINSET = 35 THEN
+    LIC01_PvLo := T_PINS;
+END_IF;
+IF T_PINSET = 36 THEN
+    LIC01_PvHi := T_PINS;
+END_IF;
+IF T_PINSET = 37 THEN
+    LIC01_SpLo := T_PINS;
+END_IF;
+IF T_PINSET = 38 THEN
+    LIC01_SpHi := T_PINS;
+END_IF;
+IF T_PINSET = 39 THEN
+    LIC01_SpRate := T_PINS;
+END_IF;
+IF T_PINSET = 40 THEN
+    LIC01_OutLo := T_PINS;
+END_IF;
+IF T_PINSET = 41 THEN
+    LIC01_OutHi := T_PINS;
+END_IF;
+IF T_PINSET = 42 THEN
+    LIC01_SafeOut := T_PINS;
+END_IF;
+IF T_PINSET = 43 THEN
+    LIC01_DevLim := T_PINS;
+END_IF;
+IF T_PINSET = 44 THEN
+    LIC01_DevDly := T_PINS;
+END_IF;
+IF T_PINSET = 45 THEN
+    LIC01_OpSp := T_PINS;
+END_IF;
+IF T_PINSET = 46 THEN
+    LIC01_OpOut := T_PINS;
+END_IF;
 
 (* ---- TP1 LibPid: Test controller (inputs free for the tests) ---- *)
+IF (TP1_SpExt > -1.1E12) AND (TP1_SpExt < 1.1E12) THEN
+    TP1_SpExt_ok := TP1_SpExt;
+ELSE
+    TP1_SpExt := TP1_SpExt_ok;
+END_IF;
+IF (TP1_TrkVal > -1.1E12) AND (TP1_TrkVal < 1.1E12) THEN
+    TP1_TrkVal_ok := TP1_TrkVal;
+ELSE
+    TP1_TrkVal := TP1_TrkVal_ok;
+END_IF;
+IF (TP1_Kp > -1.1E12) AND (TP1_Kp < 1.1E12) THEN
+    TP1_Kp_ok := TP1_Kp;
+ELSE
+    TP1_Kp := TP1_Kp_ok;
+END_IF;
+IF (TP1_Ti > -1.1E12) AND (TP1_Ti < 1.1E12) THEN
+    TP1_Ti_ok := TP1_Ti;
+ELSE
+    TP1_Ti := TP1_Ti_ok;
+END_IF;
+IF (TP1_Td > -1.1E12) AND (TP1_Td < 1.1E12) THEN
+    TP1_Td_ok := TP1_Td;
+ELSE
+    TP1_Td := TP1_Td_ok;
+END_IF;
+IF (TP1_PvLo > -1.1E12) AND (TP1_PvLo < 1.1E12) THEN
+    TP1_PvLo_ok := TP1_PvLo;
+ELSE
+    TP1_PvLo := TP1_PvLo_ok;
+END_IF;
+IF (TP1_PvHi > -1.1E12) AND (TP1_PvHi < 1.1E12) THEN
+    TP1_PvHi_ok := TP1_PvHi;
+ELSE
+    TP1_PvHi := TP1_PvHi_ok;
+END_IF;
+IF (TP1_SpLo > -1.1E12) AND (TP1_SpLo < 1.1E12) THEN
+    TP1_SpLo_ok := TP1_SpLo;
+ELSE
+    TP1_SpLo := TP1_SpLo_ok;
+END_IF;
+IF (TP1_SpHi > -1.1E12) AND (TP1_SpHi < 1.1E12) THEN
+    TP1_SpHi_ok := TP1_SpHi;
+ELSE
+    TP1_SpHi := TP1_SpHi_ok;
+END_IF;
+IF (TP1_SpRate > -1.1E12) AND (TP1_SpRate < 1.1E12) THEN
+    TP1_SpRate_ok := TP1_SpRate;
+ELSE
+    TP1_SpRate := TP1_SpRate_ok;
+END_IF;
+IF (TP1_OutLo > -1.1E12) AND (TP1_OutLo < 1.1E12) THEN
+    TP1_OutLo_ok := TP1_OutLo;
+ELSE
+    TP1_OutLo := TP1_OutLo_ok;
+END_IF;
+IF (TP1_OutHi > -1.1E12) AND (TP1_OutHi < 1.1E12) THEN
+    TP1_OutHi_ok := TP1_OutHi;
+ELSE
+    TP1_OutHi := TP1_OutHi_ok;
+END_IF;
+IF (TP1_SafeOut > -1.1E12) AND (TP1_SafeOut < 1.1E12) THEN
+    TP1_SafeOut_ok := TP1_SafeOut;
+ELSE
+    TP1_SafeOut := TP1_SafeOut_ok;
+END_IF;
+IF (TP1_DevLim > -3.0E38) AND (TP1_DevLim < 3.0E38) THEN
+    TP1_DevLim_ok := TP1_DevLim;
+ELSE
+    TP1_DevLim := TP1_DevLim_ok;
+END_IF;
+IF (TP1_DevDly > -1.1E12) AND (TP1_DevDly < 1.1E12) THEN
+    TP1_DevDly_ok := TP1_DevDly;
+ELSE
+    TP1_DevDly := TP1_DevDly_ok;
+END_IF;
+IF (TP1_OpSp > -1.1E12) AND (TP1_OpSp < 1.1E12) THEN
+    TP1_OpSp_ok := TP1_OpSp;
+ELSE
+    TP1_OpSp := TP1_OpSp_ok;
+END_IF;
+IF (TP1_OpOut > -1.1E12) AND (TP1_OpOut < 1.1E12) THEN
+    TP1_OpOut_ok := TP1_OpOut;
+ELSE
+    TP1_OpOut := TP1_OpOut_ok;
+END_IF;
+IF T_PINSET = 71 THEN
+    T_PINS := TP1_SpExt;
+    TP1_SpExt := T_PINV;
+END_IF;
+IF T_PINSET = 72 THEN
+    T_PINS := TP1_TrkVal;
+    TP1_TrkVal := T_PINV;
+END_IF;
+IF T_PINSET = 73 THEN
+    T_PINS := TP1_Kp;
+    TP1_Kp := T_PINV;
+END_IF;
+IF T_PINSET = 74 THEN
+    T_PINS := TP1_Ti;
+    TP1_Ti := T_PINV;
+END_IF;
+IF T_PINSET = 75 THEN
+    T_PINS := TP1_Td;
+    TP1_Td := T_PINV;
+END_IF;
+IF T_PINSET = 76 THEN
+    T_PINS := TP1_PvLo;
+    TP1_PvLo := T_PINV;
+END_IF;
+IF T_PINSET = 77 THEN
+    T_PINS := TP1_PvHi;
+    TP1_PvHi := T_PINV;
+END_IF;
+IF T_PINSET = 78 THEN
+    T_PINS := TP1_SpLo;
+    TP1_SpLo := T_PINV;
+END_IF;
+IF T_PINSET = 79 THEN
+    T_PINS := TP1_SpHi;
+    TP1_SpHi := T_PINV;
+END_IF;
+IF T_PINSET = 80 THEN
+    T_PINS := TP1_SpRate;
+    TP1_SpRate := T_PINV;
+END_IF;
+IF T_PINSET = 81 THEN
+    T_PINS := TP1_OutLo;
+    TP1_OutLo := T_PINV;
+END_IF;
+IF T_PINSET = 82 THEN
+    T_PINS := TP1_OutHi;
+    TP1_OutHi := T_PINV;
+END_IF;
+IF T_PINSET = 83 THEN
+    T_PINS := TP1_SafeOut;
+    TP1_SafeOut := T_PINV;
+END_IF;
+IF T_PINSET = 84 THEN
+    T_PINS := TP1_DevLim;
+    TP1_DevLim := T_PINV;
+END_IF;
+IF T_PINSET = 85 THEN
+    T_PINS := TP1_DevDly;
+    TP1_DevDly := T_PINV;
+END_IF;
+IF T_PINSET = 86 THEN
+    T_PINS := TP1_OpSp;
+    TP1_OpSp := T_PINV;
+END_IF;
+IF T_PINSET = 87 THEN
+    T_PINS := TP1_OpOut;
+    TP1_OpOut := T_PINV;
+END_IF;
 fbTP1(Pv := TP1_Pv, PvBad := TP1_PvBad, SpExt := TP1_SpExt, TrkOn := TP1_TrkOn, TrkVal := TP1_TrkVal,
     Sim := TP1_Sim, Kp := TP1_Kp, Ti := TP1_Ti, Td := TP1_Td, Dir := TP1_Dir, PvLo := TP1_PvLo,
     PvHi := TP1_PvHi, SpLo := TP1_SpLo, SpHi := TP1_SpHi, SpRate := TP1_SpRate, OutLo := TP1_OutLo,
@@ -667,6 +2544,64 @@ TP1_Status := fbTP1.Status;
 TP1pv := TP1_PvUsed;
 TP1sp := TP1_Sp;
 TP1out := TP1_Out;
+IF T_PINSET = 71 THEN
+    TP1_SpExt := T_PINS;
+END_IF;
+IF T_PINSET = 72 THEN
+    TP1_TrkVal := T_PINS;
+END_IF;
+IF T_PINSET = 73 THEN
+    TP1_Kp := T_PINS;
+END_IF;
+IF T_PINSET = 74 THEN
+    TP1_Ti := T_PINS;
+END_IF;
+IF T_PINSET = 75 THEN
+    TP1_Td := T_PINS;
+END_IF;
+IF T_PINSET = 76 THEN
+    TP1_PvLo := T_PINS;
+END_IF;
+IF T_PINSET = 77 THEN
+    TP1_PvHi := T_PINS;
+END_IF;
+IF T_PINSET = 78 THEN
+    TP1_SpLo := T_PINS;
+END_IF;
+IF T_PINSET = 79 THEN
+    TP1_SpHi := T_PINS;
+END_IF;
+IF T_PINSET = 80 THEN
+    TP1_SpRate := T_PINS;
+END_IF;
+IF T_PINSET = 81 THEN
+    TP1_OutLo := T_PINS;
+END_IF;
+IF T_PINSET = 82 THEN
+    TP1_OutHi := T_PINS;
+END_IF;
+IF T_PINSET = 83 THEN
+    TP1_SafeOut := T_PINS;
+END_IF;
+IF T_PINSET = 84 THEN
+    TP1_DevLim := T_PINS;
+END_IF;
+IF T_PINSET = 85 THEN
+    TP1_DevDly := T_PINS;
+END_IF;
+IF T_PINSET = 86 THEN
+    TP1_OpSp := T_PINS;
+END_IF;
+IF T_PINSET = 87 THEN
+    TP1_OpOut := T_PINS;
+END_IF;
+
+(* ---- the first call after a start, as the tests cannot see it over REST (A4b) ---- *)
+IF NOT FC_DONE THEN
+    FC_LT01_BAD := LT01_Bad;
+    FC_P01_OUT := P01_Out;
+    FC_DONE := TRUE;
+END_IF;
 
 (* ---- test stopwatch: SW_N = cycles from the cycle the condition appears to the cycle its output appears ---- *)
 CASE SW_SEL OF
@@ -4534,7 +6469,7 @@ CASE FSEL OF
         IF xWr AND (QP_Kp10 <> QOP_Kp10) THEN
             LIC01_Kp := TO_REAL(QP_Kp10) / 10.0;
         ELSE
-            QP_Kp10 := TO_INT(LIC01_Kp * 10.0);
+            QP_Kp10 := TO_INT(LIMIT(-3000.0, LIC01_Kp * 10.0, 3000.0));  (* within an INT *)
         END_IF;
     6:
         FSELT := 1;
@@ -4832,7 +6767,7 @@ CASE FSEL OF
         IF xWr AND (QP_Kp10 <> QOP_Kp10) THEN
             TP1_Kp := TO_REAL(QP_Kp10) / 10.0;
         ELSE
-            QP_Kp10 := TO_INT(TP1_Kp * 10.0);
+            QP_Kp10 := TO_INT(LIMIT(-3000.0, TP1_Kp * 10.0, 3000.0));  (* within an INT *)
         END_IF;
     10:
         FSELT := 6;

@@ -11,7 +11,7 @@
     "TA1_Pv": 33.0,
     "TA1_Status": 66,
     "TA1_Bad": true,
-    "t": 1020.2
+    "t": 873.1
    }
   },
   {
@@ -20,7 +20,7 @@
    "value": {
     "TA1_Bad": false,
     "TA1_Pv": 50.0,
-    "t": 1020.8
+    "t": 873.8
    }
   },
   {
@@ -45,7 +45,7 @@
  ],
  "stimulus": [
   {
-   "t": 1017.9,
+   "t": 870.8,
    "set": {
     "TA1_Raw": 12.0,
     "TA1_Supp": false,
@@ -61,32 +61,32 @@
    }
   },
   {
-   "t": 1018.0,
+   "t": 870.9,
    "set": {
     "TA1_OpReset": true
    }
   },
   {
-   "t": 1019.0,
+   "t": 871.9,
    "set": {
     "TA1_SubstMode": 1,
     "TA1_SubstVal": 33.0
    }
   },
   {
-   "t": 1019.1,
+   "t": 872.0,
    "set": {
     "TA1_Raw": 3.0
    }
   },
   {
-   "t": 1020.2,
+   "t": 873.1,
    "set": {
     "TA1_Raw": 12.0
    }
   },
   {
-   "t": 1020.8,
+   "t": 873.8,
    "set": {
     "TA1_SubstMode": 0
    }
@@ -97,95 +97,100 @@
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 1019.1
+   "t": 872.0
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 1019.2
+   "t": 872.1
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 1019.2
+   "t": 872.1
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 1019.3
+   "t": 872.2
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 1019.4
+   "t": 872.3
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 1019.5
+   "t": 872.4
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 1019.6
+   "t": 872.4
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 1019.6
+   "t": 872.5
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
    "TA1_Status": 66,
-   "t": 1019.7
+   "t": 872.6
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 1020.3
+   "t": 873.2
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 1020.3
+   "t": 873.3
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 1020.4
+   "t": 873.3
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 1020.5
+   "t": 873.4
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 1020.6
+   "t": 873.5
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 1020.6
+   "t": 873.5
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 1020.7
+   "t": 873.6
+  },
+  {
+   "TA1_Bad": true,
+   "TA1_Pv": 33.0,
+   "t": 873.7
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
-   "t": 1020.8
+   "t": 873.8
   }
  ],
  "restored": {
@@ -203,6 +208,6 @@
   "TA1_DlyHL": 5.0,
   "TA1_DlyHHLL": 2.0
  },
- "when": "2026-12-10 20:33:53",
- "build": "DEVLIB_200915"
+ "when": "2026-12-26 13:21:21",
+ "build": "DEVLIB_125101"
 }

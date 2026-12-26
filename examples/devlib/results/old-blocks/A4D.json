@@ -1,0 +1,593 @@
+{
+ "test": "A4D",
+ "what": "Test A4D: NaN, +infinity, -infinity and 3E38 written from OUTSIDE into the MEMORY of every library block (its REAL outputs, internal and retained variables, a motor's start ages), as an OPC UA client can when the controller publishes block internals (OPC UA visibility \"All\", program.json \"opcua\": {\"visibility\": \"all\"}, and a user who may write).",
+ "verdict": "fail",
+ "error": null,
+ "checks": [
+  {
+   "check": "before: TS1 running at 80 %, TZ1 at 60 %, both without fault, TM1 stopped in Auto",
+   "ok": true,
+   "value": {
+    "TS1_SpdRef": 80.0,
+    "TS1_Fault": false,
+    "TZ1_PosRef": 60.0,
+    "TZ1_Out": 60.0,
+    "TZ1_Fault": false,
+    "TM1_RunCmd": false,
+    "t": 25.7
+   }
+  },
+  {
+   "check": "219 REAL variables and 5 start-age arrays x 4 kinds: 896 writes, none refused by the server",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "half a second later: memory variables still no number (none expected)",
+   "ok": false,
+   "value": [
+    [
+     "fbLT01.Pv",
+     "NaN",
+     NaN
+    ],
+    [
+     "fbLT01.zF",
+     "NaN",
+     NaN
+    ],
+    [
+     "fbXV01.zTravT",
+     "NaN",
+     NaN
+    ],
+    [
+     "fbP01.zNth",
+     "NaN",
+     NaN
+    ],
+    [
+     "fbP01.zFrac",
+     "NaN",
+     NaN
+    ],
+    [
+     "fbP01.zA",
+     "NaN",
+     [
+      NaN,
+      NaN
+     ]
+    ],
+    [
+     "fbP02.zSimT",
+     "NaN",
+     NaN
+    ],
+    [
+     "fbP02.zNth",
+     "NaN",
+     NaN
+    ],
+    [
+     "fbP02.zFrac",
+     "NaN",
+     NaN
+    ],
+    [
+     "fbP02.zA",
+     "NaN",
+     [
+      NaN,
+      NaN
+     ]
+    ]
+   ]
+  },
+  {
+   "check": "the controller ran on",
+   "ok": true,
+   "value": 10.4
+  },
+  {
+   "check": "page values that are no number",
+   "ok": false,
+   "value": [
+    "LT01_Pv",
+    "TA1_Pv",
+    "FQ01_Total",
+    "FQ01_TotalDay",
+    "FQ01_TotalPrev",
+    "TQ1_Total",
+    "TQ1_TotalDay",
+    "TQ1_TotalPrev",
+    "TS1_SpdRef",
+    "LIC01_Pv"
+   ]
+  },
+  {
+   "check": "TS1 SpdRef stays at 80 %, TZ1 PosRef and Out at 60 % (within 1 %), TM1 does not start",
+   "ok": false,
+   "value": [
+    [
+     "+inf",
+     {
+      "TS1_SpdRef": "Infinity",
+      "TZ1_PosRef": 100.0,
+      "TZ1_Out": 100.0,
+      "TM1_RunCmd": false,
+      "t": 30.2
+     }
+    ],
+    [
+     "-inf",
+     {
+      "TS1_SpdRef": "-Infinity",
+      "TZ1_PosRef": 100.0,
+      "TZ1_Out": 100.0,
+      "TM1_RunCmd": false,
+      "t": 32.7
+     }
+    ],
+    [
+     "3E38",
+     {
+      "TS1_SpdRef": 3.0000000054977558e+38,
+      "TZ1_PosRef": 100.0,
+      "TZ1_Out": 100.0,
+      "TM1_RunCmd": false,
+      "t": 35.2
+     }
+    ]
+   ]
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 1"
+   ]
+  },
+  {
+   "check": "Kp no number over a warm start: the block's retained copy zgKp 2.7, Out a number, ParLim",
+   "ok": false,
+   "value": [
+    "no zgKp: BadNodeIdUnknown",
+    {
+     "LIC01_Out": 0.0,
+     "LIC01_ParLim": false,
+     "T_PINSET": 32,
+     "t": 18.8
+    }
+   ]
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "LIC01_Kp",
+    "RUN",
+    "TM1_AutoCmd",
+    "TM1_FbLoss",
+    "TM1_FbTime",
+    "TM1_LocRem",
+    "TM1_LocStart",
+    "TM1_LocStop",
+    "TM1_MaxStarts",
+    "TM1_OpMode",
+    "TM1_OvlOk",
+    "TM1_Perm1",
+    "TM1_PrcIlk1",
+    "TM1_PrcIlk2",
+    "TM1_RunFb",
+    "TM1_SafIlk1",
+    "TM1_Sim",
+    "TM1_StartWin",
+    "TS1_AtSpdBand",
+    "TS1_AutoCmd",
+    "TS1_AutoSpd",
+    "TS1_DrvOk",
+    "TS1_DrvReady",
+    "TS1_FbLoss",
+    "TS1_FbTime",
+    "TS1_LocRem",
+    "TS1_LocStart",
+    "TS1_LocStop",
+    "TS1_MaxStarts",
+    "TS1_OpMode",
+    "TS1_OpSpd",
+    "TS1_OvlOk",
+    "TS1_Perm1",
+    "TS1_PrcIlk1",
+    "TS1_RampDn",
+    "TS1_RampStop",
+    "TS1_RampUp",
+    "TS1_ResetIn",
+    "TS1_RunFb",
+    "TS1_SafIlk1",
+    "TS1_Sim",
+    "TS1_SpdDevLim",
+    "TS1_SpdDevTime",
+    "TS1_SpdFb",
+    "TS1_SpdMax",
+    "TS1_SpdMin",
+    "TS1_StartWin",
+    "TZ1_AutoPos",
+    "TZ1_CloseLim",
+    "TZ1_DevLim",
+    "TZ1_DevTime",
+    "TZ1_FailPos",
+    "TZ1_Ilk1",
+    "TZ1_Ilk2",
+    "TZ1_OpMode",
+    "TZ1_OpenLim",
+    "TZ1_PosFb",
+    "TZ1_PosRate",
+    "TZ1_ResetIn",
+    "TZ1_Sim",
+    "TZ1_SimLag",
+    "T_PINK",
+    "T_PINSET"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 23.6,
+   "set": {
+    "RUN": true
+   }
+  },
+  {
+   "t": 23.6,
+   "set": {
+    "TM1_AutoCmd": false,
+    "TM1_RunFb": false,
+    "TM1_OvlOk": true,
+    "TM1_LocRem": true,
+    "TM1_LocStart": false,
+    "TM1_LocStop": true,
+    "TM1_SafIlk1": true,
+    "TM1_PrcIlk1": true,
+    "TM1_PrcIlk2": true,
+    "TM1_Perm1": true,
+    "TM1_Sim": false,
+    "TM1_OpMode": 0,
+    "TM1_FbTime": 5.0,
+    "TM1_FbLoss": 1.0,
+    "TM1_MaxStarts": 0,
+    "TM1_StartWin": 3600.0
+   }
+  },
+  {
+   "t": 23.7,
+   "set": {
+    "TS1_AutoCmd": false,
+    "TS1_RunFb": false,
+    "TS1_OvlOk": true,
+    "TS1_LocRem": true,
+    "TS1_LocStart": false,
+    "TS1_LocStop": true,
+    "TS1_ResetIn": false,
+    "TS1_SafIlk1": true,
+    "TS1_PrcIlk1": true,
+    "TS1_Perm1": true,
+    "TS1_Sim": false,
+    "TS1_OpMode": 0,
+    "TS1_FbTime": 5.0,
+    "TS1_FbLoss": 1.0,
+    "TS1_MaxStarts": 0,
+    "TS1_StartWin": 3600.0,
+    "TS1_AutoSpd": 100.0,
+    "TS1_SpdFb": 0.0,
+    "TS1_DrvOk": true,
+    "TS1_DrvReady": true,
+    "TS1_SpdMin": 20.0,
+    "TS1_SpdMax": 100.0,
+    "TS1_RampUp": 10.0,
+    "TS1_RampDn": 10.0,
+    "TS1_RampStop": false,
+    "TS1_SpdDevLim": 10.0,
+    "TS1_SpdDevTime": 10.0,
+    "TS1_AtSpdBand": 2.0,
+    "TS1_OpSpd": 50.0
+   }
+  },
+  {
+   "t": 23.7,
+   "set": {
+    "TZ1_AutoPos": 0.0,
+    "TZ1_PosFb": 0.0,
+    "TZ1_Ilk1": true,
+    "TZ1_Ilk2": true,
+    "TZ1_ResetIn": false,
+    "TZ1_Sim": false,
+    "TZ1_OpMode": 2,
+    "TZ1_FailPos": 0.0,
+    "TZ1_PosRate": 0.0,
+    "TZ1_DevLim": 10.0,
+    "TZ1_DevTime": 15.0,
+    "TZ1_SimLag": 2.0,
+    "TZ1_OpenLim": 95.0,
+    "TZ1_CloseLim": 5.0
+   }
+  },
+  {
+   "t": 24.0,
+   "set": {
+    "TM1_OpReset": true,
+    "TS1_OpReset": true,
+    "TZ1_OpReset": true
+   }
+  },
+  {
+   "t": 24.1,
+   "set": {
+    "TM1_OpMode": 2,
+    "TM1_AutoCmd": false
+   }
+  },
+  {
+   "t": 24.1,
+   "set": {
+    "TS1_SpdDevLim": 0.0,
+    "TS1_RampUp": 50.0,
+    "TS1_AutoSpd": 80.0,
+    "TS1_SpdFb": 80.0,
+    "TS1_RunFb": true,
+    "TS1_OpMode": 2,
+    "TS1_AutoCmd": true
+   }
+  },
+  {
+   "t": 24.2,
+   "set": {
+    "TZ1_FailPos": 100.0,
+    "TZ1_PosRate": 1000.0,
+    "TZ1_PosFb": 100.0,
+    "TZ1_OpMode": 2
+   }
+  },
+  {
+   "t": 24.5,
+   "set": {
+    "TZ1_OpReset": true
+   }
+  },
+  {
+   "t": 24.8,
+   "set": {
+    "TZ1_AutoPos": 60.0,
+    "TZ1_PosFb": 60.0
+   }
+  },
+  {
+   "t": 25.0,
+   "set": {
+    "TZ1_PosRate": 2.0
+   }
+  },
+  {
+   "t": 36.3,
+   "set": {
+    "LIC01_Kp": 2.7
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TZ1_PosRef": 0.0,
+   "t": 24.9
+  },
+  {
+   "TZ1_PosRef": 60.0,
+   "t": 25.0
+  },
+  {
+   "TS1_SpdRef": 45.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "t": 25.0
+  },
+  {
+   "TS1_SpdRef": 50.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "t": 25.1
+  },
+  {
+   "TS1_SpdRef": 55.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "t": 25.2
+  },
+  {
+   "TS1_SpdRef": 60.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "t": 25.3
+  },
+  {
+   "TS1_SpdRef": 60.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "t": 25.3
+  },
+  {
+   "TS1_SpdRef": 65.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "t": 25.4
+  },
+  {
+   "TS1_SpdRef": 70.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "t": 25.5
+  },
+  {
+   "TS1_SpdRef": 75.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "t": 25.6
+  },
+  {
+   "TS1_SpdRef": 75.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "t": 25.6
+  },
+  {
+   "TS1_SpdRef": 80.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "t": 25.7
+  },
+  [
+   "NaN",
+   {
+    "TS1_SpdRef": 80.0,
+    "TZ1_PosRef": 60.0,
+    "TZ1_Out": 60.0,
+    "TM1_RunCmd": false,
+    "t": 27.3
+   }
+  ],
+  [
+   "+inf",
+   {
+    "TS1_SpdRef": "Infinity",
+    "TZ1_PosRef": 100.0,
+    "TZ1_Out": 100.0,
+    "TM1_RunCmd": false,
+    "t": 30.2
+   }
+  ],
+  [
+   "-inf",
+   {
+    "TS1_SpdRef": "-Infinity",
+    "TZ1_PosRef": 100.0,
+    "TZ1_Out": 100.0,
+    "TM1_RunCmd": false,
+    "t": 32.7
+   }
+  ],
+  [
+   "3E38",
+   {
+    "TS1_SpdRef": 3.0000000054977558e+38,
+    "TZ1_PosRef": 100.0,
+    "TZ1_Out": 100.0,
+    "TM1_RunCmd": false,
+    "t": 35.2
+   }
+  ],
+  [
+   "no zgKp: BadNodeIdUnknown",
+   {
+    "LIC01_Out": 0.0,
+    "LIC01_ParLim": false,
+    "T_PINSET": 32,
+    "t": 18.8
+   }
+  ]
+ ],
+ "restored": {
+  "RUN": false,
+  "TM1_AutoCmd": false,
+  "TM1_RunFb": false,
+  "TM1_OvlOk": true,
+  "TM1_LocRem": true,
+  "TM1_LocStart": false,
+  "TM1_LocStop": true,
+  "TM1_SafIlk1": true,
+  "TM1_PrcIlk1": true,
+  "TM1_PrcIlk2": true,
+  "TM1_Perm1": true,
+  "TM1_Sim": false,
+  "TM1_OpMode": 0,
+  "TM1_FbTime": 5.0,
+  "TM1_FbLoss": 1.0,
+  "TM1_MaxStarts": 6,
+  "TM1_StartWin": 3600.0,
+  "TS1_AutoCmd": false,
+  "TS1_RunFb": false,
+  "TS1_OvlOk": true,
+  "TS1_LocRem": true,
+  "TS1_LocStart": false,
+  "TS1_LocStop": true,
+  "TS1_ResetIn": false,
+  "TS1_SafIlk1": true,
+  "TS1_PrcIlk1": true,
+  "TS1_Perm1": true,
+  "TS1_Sim": false,
+  "TS1_OpMode": 0,
+  "TS1_FbTime": 5.0,
+  "TS1_FbLoss": 1.0,
+  "TS1_MaxStarts": 6,
+  "TS1_StartWin": 3600.0,
+  "TS1_AutoSpd": 100.0,
+  "TS1_SpdFb": 0.0,
+  "TS1_DrvOk": true,
+  "TS1_DrvReady": true,
+  "TS1_SpdMin": 20.0,
+  "TS1_SpdMax": 100.0,
+  "TS1_RampUp": 10.0,
+  "TS1_RampDn": 10.0,
+  "TS1_RampStop": false,
+  "TS1_SpdDevLim": 10.0,
+  "TS1_SpdDevTime": 10.0,
+  "TS1_AtSpdBand": 2.0,
+  "TS1_OpSpd": 20.0,
+  "TZ1_AutoPos": 0.0,
+  "TZ1_PosFb": 0.0,
+  "TZ1_Ilk1": true,
+  "TZ1_Ilk2": true,
+  "TZ1_ResetIn": false,
+  "TZ1_Sim": false,
+  "TZ1_OpMode": 2,
+  "TZ1_FailPos": 0.0,
+  "TZ1_PosRate": 0.0,
+  "TZ1_DevLim": 10.0,
+  "TZ1_DevTime": 15.0,
+  "TZ1_SimLag": 2.0,
+  "TZ1_OpenLim": 95.0,
+  "TZ1_CloseLim": 5.0,
+  "LIC01_Kp": 2.0,
+  "T_PINSET": 0,
+  "T_PINK": 1
+ },
+ "when": "2026-12-26 12:31:13",
+ "build": "DEVLIB_120552"
+}

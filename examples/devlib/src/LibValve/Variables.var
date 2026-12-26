@@ -71,3 +71,11 @@ VAR RETAIN
     zrCode : INT;
     zrFo : INT;
 END_VAR
+
+VAR RETAIN
+    (* number guards: written by guards.py *)
+    zGd : BOOL;                     (* a parameter pin was no number in this call: ParLim *)
+    zgTravTime : REAL := 15.0;
+    zgTS : REAL := 0.1;
+    (* end of the number guards *)
+END_VAR

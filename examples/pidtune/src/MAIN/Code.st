@@ -98,14 +98,14 @@ FOR iSub := 1 TO NSUB DO
         Stuck := A_STUCK, NoiseA := A_NOISEA, Seed := 11, TS := DTS);
     A_PV := 0.0 + A_M.Y * 1.0;
     A_T(Pv := A_PV, PvBad := A_PVBAD, Sp := A_C.Sp, Out := A_C.Out, Mode := A_C.Mode,
-        OutLo := 0.0, OutHi := 100.0, Dir := FALSE, PvLo := 0.0, PvHi := 100.0, Ilk := A_ILK, GroupBusy := FALSE,
+        OutLo := A_OLO, OutHi := A_OHI, Dir := A_DIR, PvLo := A_PVLO, PvHi := A_PVHI, Ilk := A_ILK, GroupBusy := FALSE,
         D0 := A_D0, H0 := 0.5, TMax := A_TMAX, Guard := 10.0, KpMin := 0.1, KpMax := 20.0, TiMin := 5.0, TiMax := 3600.0,
         DateNow := DATEN, TimeNow := TIMEN, TS := DTS,
         Kp := A_KP, Ti := A_TI, Td := A_TD, Cmd := A_CMD, Rule := A_RULE);
     A_zU := A_C.Out;
     A_C(Pv := A_PV, PvBad := A_PVBAD, TrkOn := A_T.TrkOn, TrkVal := A_T.TrkVal,
-        Kp := A_KP, Ti := A_TI, Td := A_TD, Dir := FALSE, PvLo := 0.0, PvHi := 100.0,
-        SpLo := 0.0, SpHi := 100.0, SpRate := 0.0, OutLo := 0.0, OutHi := 100.0, BadAct := 0, TS := DTS,
+        Kp := A_KP, Ti := A_TI, Td := A_TD, Dir := A_DIR, PvLo := A_PVLO, PvHi := A_PVHI,
+        SpLo := A_PVLO, SpHi := A_PVHI, SpRate := 0.0, OutLo := A_OLO, OutHi := A_OHI, BadAct := 0, TS := DTS,
         OpMode := A_MODE, OpSp := A_OPSP, OpOut := A_OPOUT, OpReset := A_RST, OpAck := A_ACK);
     A_TR(Clear := A_T.Event = 1, Rec := A_T.Running, E := (A_PV - A_C.Sp) / 100.0 * 100.0, U := A_C.Out, TS := DTS,
         PE := A_PE, PU := A_PU);
@@ -204,14 +204,14 @@ FOR iSub := 1 TO NSUB DO
         Stuck := B_STUCK, NoiseA := B_NOISEA, Seed := 23, TS := DTS);
     B_PV := 0.0 + B_M.Y * 1.0;
     B_T(Pv := B_PV, PvBad := B_PVBAD, Sp := B_C.Sp, Out := B_C.Out, Mode := B_C.Mode,
-        OutLo := 0.0, OutHi := 100.0, Dir := FALSE, PvLo := 0.0, PvHi := 100.0, Ilk := B_ILK, GroupBusy := FALSE,
+        OutLo := B_OLO, OutHi := B_OHI, Dir := B_DIR, PvLo := B_PVLO, PvHi := B_PVHI, Ilk := B_ILK, GroupBusy := FALSE,
         D0 := B_D0, H0 := 0.5, TMax := B_TMAX, Guard := 10.0, KpMin := 0.1, KpMax := 20.0, TiMin := 5.0, TiMax := 3600.0,
         DateNow := DATEN, TimeNow := TIMEN, TS := DTS,
         Kp := B_KP, Ti := B_TI, Td := B_TD, Cmd := B_CMD, Rule := B_RULE);
     B_zU := B_C.Out;
     B_C(Pv := B_PV, PvBad := B_PVBAD, TrkOn := B_T.TrkOn, TrkVal := B_T.TrkVal,
-        Kp := B_KP, Ti := B_TI, Td := B_TD, Dir := FALSE, PvLo := 0.0, PvHi := 100.0,
-        SpLo := 0.0, SpHi := 100.0, SpRate := 0.0, OutLo := 0.0, OutHi := 100.0, BadAct := 0, TS := DTS,
+        Kp := B_KP, Ti := B_TI, Td := B_TD, Dir := B_DIR, PvLo := B_PVLO, PvHi := B_PVHI,
+        SpLo := B_PVLO, SpHi := B_PVHI, SpRate := 0.0, OutLo := B_OLO, OutHi := B_OHI, BadAct := 0, TS := DTS,
         OpMode := B_MODE, OpSp := B_OPSP, OpOut := B_OPOUT, OpReset := B_RST, OpAck := B_ACK);
     B_TR(Clear := B_T.Event = 1, Rec := B_T.Running, E := (B_PV - B_C.Sp) / 100.0 * 100.0, U := B_C.Out, TS := DTS,
         PE := B_PE, PU := B_PU);
@@ -310,14 +310,14 @@ FOR iSub := 1 TO NSUB DO
         Stuck := R_STUCK, NoiseA := R_NOISEA, Seed := 37, TS := DTS);
     R_PV := 0.0 + R_M.Y * 1.0;
     R_T(Pv := R_PV, PvBad := R_PVBAD, Sp := R_C.Sp, Out := R_C.Out, Mode := R_C.Mode,
-        OutLo := 0.0, OutHi := 100.0, Dir := TRUE, PvLo := 0.0, PvHi := 100.0, Ilk := R_ILK, GroupBusy := FALSE,
+        OutLo := R_OLO, OutHi := R_OHI, Dir := R_DIR, PvLo := R_PVLO, PvHi := R_PVHI, Ilk := R_ILK, GroupBusy := FALSE,
         D0 := R_D0, H0 := 0.5, TMax := R_TMAX, Guard := 10.0, KpMin := 0.1, KpMax := 20.0, TiMin := 5.0, TiMax := 3600.0,
         DateNow := DATEN, TimeNow := TIMEN, TS := DTS,
         Kp := R_KP, Ti := R_TI, Td := R_TD, Cmd := R_CMD, Rule := R_RULE);
     R_zU := R_C.Out;
     R_C(Pv := R_PV, PvBad := R_PVBAD, TrkOn := R_T.TrkOn, TrkVal := R_T.TrkVal,
-        Kp := R_KP, Ti := R_TI, Td := R_TD, Dir := TRUE, PvLo := 0.0, PvHi := 100.0,
-        SpLo := 0.0, SpHi := 100.0, SpRate := 0.0, OutLo := 0.0, OutHi := 100.0, BadAct := 0, TS := DTS,
+        Kp := R_KP, Ti := R_TI, Td := R_TD, Dir := R_DIR, PvLo := R_PVLO, PvHi := R_PVHI,
+        SpLo := R_PVLO, SpHi := R_PVHI, SpRate := 0.0, OutLo := R_OLO, OutHi := R_OHI, BadAct := 0, TS := DTS,
         OpMode := R_MODE, OpSp := R_OPSP, OpOut := R_OPOUT, OpReset := R_RST, OpAck := R_ACK);
     R_TR(Clear := R_T.Event = 1, Rec := R_T.Running, E := (R_PV - R_C.Sp) / 100.0 * 100.0, U := R_C.Out, TS := DTS,
         PE := R_PE, PU := R_PU);
@@ -569,9 +569,9 @@ IF PSEL = 1 THEN
     Q_SWING := A_SWING;
     Q_D0 := A_D0;
     Q_TMAX := A_TMAX;
-    Q_DIR := FALSE;
-    Q_OLO := 0.0;
-    Q_OHI := 100.0;
+    Q_DIR := A_DIR;
+    Q_OLO := A_OLO;
+    Q_OHI := A_OHI;
     Q_GUARD := 10.0;
     zDate := A_TDATE;
     zTime := A_TTIME;
@@ -860,9 +860,9 @@ IF PSEL = 2 THEN
     Q_SWING := B_SWING;
     Q_D0 := B_D0;
     Q_TMAX := B_TMAX;
-    Q_DIR := FALSE;
-    Q_OLO := 0.0;
-    Q_OHI := 100.0;
+    Q_DIR := B_DIR;
+    Q_OLO := B_OLO;
+    Q_OHI := B_OHI;
     Q_GUARD := 10.0;
     zDate := B_TDATE;
     zTime := B_TTIME;
@@ -1151,9 +1151,9 @@ IF PSEL = 3 THEN
     Q_SWING := R_SWING;
     Q_D0 := R_D0;
     Q_TMAX := R_TMAX;
-    Q_DIR := TRUE;
-    Q_OLO := 0.0;
-    Q_OHI := 100.0;
+    Q_DIR := R_DIR;
+    Q_OLO := R_OLO;
+    Q_OHI := R_OHI;
     Q_GUARD := 10.0;
     zDate := R_TDATE;
     zTime := R_TTIME;

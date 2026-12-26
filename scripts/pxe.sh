@@ -56,6 +56,13 @@ browse() {   # browse <url>: the page in its own window over Engineer (not full 
   [ -n "$r" ] || { echo "browser: no window"; exit 1; }
   echo "$r" > "$PXE_HOME/web-rect"; sleep 2
 }
+connect() {   # no-op when connected; the login dialog only appears when Engineer has no session
+  uia 'state AID_Connect / Disconnect' | grep -q "toggle=On" && return 0
+  uia 'click AID_Connect / Disconnect' 'wait 20 ^AID_ButtonOK' | grep -q "id='AID_ButtonOK'" && uia 'press ^AID_ButtonOK$' >/dev/null
+  # a slow controller (a virtual one) shows the login dialog later than the wait above: press its OK when it comes
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12; do uia 'state AID_Connect / Disconnect' | grep -q "toggle=On" && return 0
+    uia 'press ^AID_ButtonOK$' >/dev/null 2>&1 || true; sleep 3; done; return 1
+}
 case "${1:-}" in
   check) H=$PXE_HOME; b=$(ls "$H/base" 2>/dev/null | sed -n 's/\.plcnx2$//p' | tr '\n' ' ')
          echo "base projects in $H/base: ${b:-NONE (see reference/findings.md, Base project)}"
@@ -96,13 +103,6 @@ case "${1:-}" in
            for i in $(seq 1 24); do sleep 5; st=$(plcstate); [ "$st" = Running ] && { echo "program: running after the restart"; return 0; }; done
            echo "program: still '$st' after the restart"; return 1
          }
-         connect() {   # no-op when connected; the login dialog only appears when Engineer has no session
-           uia 'state AID_Connect / Disconnect' | grep -q "toggle=On" && return 0
-           uia 'click AID_Connect / Disconnect' 'wait 20 ^AID_ButtonOK' | grep -q "id='AID_ButtonOK'" && uia 'press ^AID_ButtonOK$' >/dev/null
-           # a slow controller (a virtual one) shows the login dialog later than the wait above: press its OK when it comes
-           for i in 1 2 3 4 5 6 7 8 9 10 11 12; do uia 'state AID_Connect / Disconnect' | grep -q "toggle=On" && return 0
-             uia 'press ^AID_ButtonOK$' >/dev/null 2>&1 || true; sleep 3; done; return 1
-         }
          connect || { echo "write: cannot connect"; uia 'texts CellElement_[0-9]+_5' | tail -2; exit 1; }
          want=$(title); want=${want%\*}; want=$(basename "${want//\\//}" .plcnx2)   # "*" = changed, after the extension
          uia 'click AID_Write and start combined_ActionButton' >/dev/null
@@ -114,7 +114,9 @@ case "${1:-}" in
          echo "write: controller does not report $want"; state; exit 1 ;;
   coldstart) front; cockpit; uia 'click AID_Start combined_ActionButton' >/dev/null; sleep 8; state ;;   # program loaded but stopped
   warmstart) front; cockpit; uia 'click AID_Stop' >/dev/null; sleep 6   # Stop, then the Start button's own action (warm start):
-             uia 'click AID_Start combined_ActionButton' >/dev/null; sleep 8; state ;;   # VAR RETAIN values stay, all others start from their initial values
+             # Engineer sometimes loses the connection at the Stop (seen on the virtual controller): Start would do nothing
+             connect || { echo "warmstart: cannot connect after the Stop: the program is stopped"; exit 1; }
+             uia 'click AID_Start combined_ActionButton' >/dev/null; sleep 8; connect || true; state ;;   # VAR RETAIN values stay, all others start from their initial values
   state) front; cockpit; state ;;
   read)  shift; paths=$(IFS=,; echo "$*")
          "$V" ps '& curl.exe -sk -m 8 "https://'"$PLC"'/_pxc_api/api/variables?pathPrefix=Arp.Plc.Eclr/&paths='"$paths"'"' | "$PY" -c '

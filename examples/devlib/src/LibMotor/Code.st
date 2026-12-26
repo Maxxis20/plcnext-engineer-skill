@@ -3,6 +3,108 @@
    process interlocks and permissives ignored; (3) Man: OpStart / OpStop; (4) Auto: on while AutoCmd; (5) Off.
    The start limit blocks every start, never stops a running motor. Not a safety function. *)
 
+(* ---- number guards: written by guards.py, do not edit by hand ---- *)
+(* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)
+zGd := FALSE;
+IF (FbTime > -1.1E12) AND (FbTime < 1.1E12) THEN
+    zgFbTime := FbTime;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgFbTime > -1.1E12) AND (zgFbTime < 1.1E12)) THEN
+        zgFbTime := 5.0;
+    END_IF;
+END_IF;
+IF (FbLoss > -1.1E12) AND (FbLoss < 1.1E12) THEN
+    zgFbLoss := FbLoss;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgFbLoss > -1.1E12) AND (zgFbLoss < 1.1E12)) THEN
+        zgFbLoss := 1.0;
+    END_IF;
+END_IF;
+IF (StartWin > -1.1E12) AND (StartWin < 1.1E12) THEN
+    zgStartWin := StartWin;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgStartWin > -1.1E12) AND (zgStartWin < 1.1E12)) THEN
+        zgStartWin := 3600.0;
+    END_IF;
+END_IF;
+IF (MaintHrs > -1.1E12) AND (MaintHrs < 1.1E12) THEN
+    zgMaintHrs := MaintHrs;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgMaintHrs > -1.1E12) AND (zgMaintHrs < 1.1E12)) THEN
+        zgMaintHrs := 4000.0;
+    END_IF;
+END_IF;
+IF (SetHrs > -1.1E12) AND (SetHrs < 1.1E12) THEN
+    zgSetHrs := SetHrs;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSetHrs > -1.1E12) AND (zgSetHrs < 1.1E12)) THEN
+        zgSetHrs := 0.0;
+    END_IF;
+END_IF;
+IF (SetHrsSvc > -1.1E12) AND (SetHrsSvc < 1.1E12) THEN
+    zgSetHrsSvc := SetHrsSvc;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSetHrsSvc > -1.1E12) AND (zgSetHrsSvc < 1.1E12)) THEN
+        zgSetHrsSvc := 0.0;
+    END_IF;
+END_IF;
+IF (TS > 0.0005) AND (TS < 60.0) THEN
+    zgTS := TS;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgTS > 0.0005) AND (zgTS < 60.0)) THEN
+        zgTS := 0.1;
+    END_IF;
+END_IF;
+(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)
+IF NOT ((StartWait > -1.1E12) AND (StartWait < 1.1E12)) THEN
+    StartWait := 0.0;
+END_IF;
+IF NOT ((RunHrs > -1.1E12) AND (RunHrs < 1.1E12)) THEN
+    RunHrs := 0.0;
+END_IF;
+IF NOT ((RunHrsSvc > -1.1E12) AND (RunHrsSvc < 1.1E12)) THEN
+    RunHrsSvc := 0.0;
+END_IF;
+IF NOT ((zSimT > -1.1E12) AND (zSimT < 1.1E12)) THEN
+    zSimT := 0.0;
+END_IF;
+IF NOT ((zFbT > -1.1E12) AND (zFbT < 1.1E12)) THEN
+    zFbT := 0.0;
+END_IF;
+IF NOT ((zLossT > -1.1E12) AND (zLossT < 1.1E12)) THEN
+    zLossT := 0.0;
+END_IF;
+IF NOT ((zOffT > -1.1E12) AND (zOffT < 1.1E12)) THEN
+    zOffT := 0.0;
+END_IF;
+IF NOT ((zFbTm > -1.1E12) AND (zFbTm < 1.1E12)) THEN
+    zFbTm := 0.0;
+END_IF;
+IF NOT ((zFbLs > -1.1E12) AND (zFbLs < 1.1E12)) THEN
+    zFbLs := 0.0;
+END_IF;
+IF NOT ((zNth > -1.1E12) AND (zNth < 1.1E12)) THEN
+    zNth := 0.0;
+END_IF;
+IF NOT ((zFrac > -1.1E12) AND (zFrac < 1.1E12)) THEN
+    zFrac := 0.0;
+END_IF;
+FOR iA := 1 TO 32 DO          (* a start age that is no number or below 0 counts as a start just now:
+                                rather too few starts than too many *)
+    IF NOT ((zA[iA] > -0.001) AND (zA[iA] < 1.1E12)) THEN
+        zA[iA] := 0.0;
+    END_IF;
+END_FOR;
+(* ---- end of the number guards ---- *)
+
+
 (* ---- restart: a trip or fault latched before the program stopped still needs its reset; the start history and
    the counters go on. Everything else (timers, edges, run requests) starts fresh: the motor comes up stopped ---- *)
 IF NOT zFirst THEN
@@ -32,15 +134,16 @@ IF OpAck OR zRst THEN                (* a reset acknowledges too *)
 END_IF;
 
 (* ---- parameters the block can work with: limited and shown (ParLim), never silently ---- *)
-zFbTm := FbTime;
-zFbLs := FbLoss;
+zFbTm := zgFbTime;
+zFbLs := zgFbLoss;
 ParLim := (MaxStarts > 32) OR (MaxStarts < 0);
-IF zFbTm < TS THEN
-    zFbTm := TS;                     (* a supervision time below one cycle: one cycle *)
+IF zGd THEN ParLim := TRUE; END_IF;   (* guards.py: a parameter that was no number shows *)
+IF zFbTm < zgTS THEN
+    zFbTm := zgTS;                     (* a supervision time below one cycle: one cycle *)
     ParLim := TRUE;
 END_IF;
-IF zFbLs < TS THEN
-    zFbLs := TS;
+IF zFbLs < zgTS THEN
+    zFbLs := zgTS;
     ParLim := TRUE;
 END_IF;
 zStartCmd := OpStart;
@@ -63,7 +166,7 @@ IF Sim THEN
         zSimT := 0.0;
     END_IF;
     IF zSimT < 0.999 THEN
-        zSimT := zSimT + TS;
+        zSimT := zSimT + zgTS;
     END_IF;
     IF zSimT >= 0.999 THEN
         zSimFb := zSimCmd;
@@ -119,16 +222,16 @@ END_IF;
 IF zCmd AND NOT zFb THEN
     zOffT := 0.0;
     IF zSeen THEN
-        zLossT := zLossT + TS;
-        IF zLossT >= zFbLs + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+        zLossT := zLossT + zgTS;
+        IF zLossT >= zFbLs + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
             IF NOT Fault THEN
                 FaultCode := 3;
             END_IF;
             Fault := TRUE;
         END_IF;
     ELSE
-        zFbT := zFbT + TS;
-        IF zFbT >= zFbTm + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+        zFbT := zFbT + zgTS;
+        IF zFbT >= zFbTm + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
             IF NOT Fault THEN
                 FaultCode := 1;
             END_IF;
@@ -138,8 +241,8 @@ IF zCmd AND NOT zFb THEN
 ELSIF zFb AND NOT zCmd THEN
     zFbT := 0.0;
     zLossT := 0.0;
-    zOffT := zOffT + TS;
-    IF zOffT >= zFbTm + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+    zOffT := zOffT + zgTS;
+    IF zOffT >= zFbTm + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
         IF NOT Fault THEN
             FaultCode := 2;
         END_IF;
@@ -184,7 +287,7 @@ IF zMax < 0 THEN
 END_IF;
 FOR iA := 1 TO 32 DO
     IF zA[iA] < 1000000.0 THEN
-        zA[iA] := zA[iA] + TS;
+        zA[iA] := zA[iA] + zgTS;
     END_IF;
 END_FOR;
 IF zMax >= 1 THEN
@@ -192,9 +295,9 @@ IF zMax >= 1 THEN
 ELSE
     zNth := 1000000.0;
 END_IF;
-StartInh := zNth < StartWin;
+StartInh := zNth < zgStartWin;
 IF StartInh THEN
-    StartWait := StartWin - zNth;
+    StartWait := zgStartWin - zNth;
 ELSE
     StartWait := 0.0;
 END_IF;
@@ -286,8 +389,8 @@ IlkAct := Tripped OR NOT zSaf OR (((zMode = 1) OR (zMode = 2)) AND NOT zPrc);
 
 (* ---- counters: run seconds in whole seconds (DINT) so 4000 h keep 1 s resolution; frozen in Sim ---- *)
 IF CntSet THEN
-    zSec := TO_DINT(SetHrs * 3600.0);
-    zSecSvc := TO_DINT(SetHrsSvc * 3600.0);
+    zSec := TO_DINT(LIMIT(0.0, zgSetHrs, 500000.0) * 3600.0);         (* within a DINT of seconds *)
+    zSecSvc := TO_DINT(LIMIT(0.0, zgSetHrsSvc, 500000.0) * 3600.0);
     Starts := SetStarts;
     StartsSvc := SetStartSvc;
     zFrac := 0.0;
@@ -299,7 +402,7 @@ IF NOT Sim THEN
         StartsSvc := StartsSvc + 1;
     END_IF;
     IF zFb THEN
-        zFrac := zFrac + TS;
+        zFrac := zFrac + zgTS;
         IF zFrac >= 1.0 THEN
             zFrac := zFrac - 1.0;
             zSec := zSec + 1;
@@ -315,7 +418,7 @@ IF OpSvcDone THEN
 END_IF;
 RunHrs := TO_REAL(zSec) / 3600.0;
 RunHrsSvc := TO_REAL(zSecSvc) / 3600.0;
-MaintDue := (RunHrsSvc >= MaintHrs) OR (StartsSvc >= MaintStarts);
+MaintDue := (RunHrsSvc >= zgMaintHrs) OR (StartsSvc >= MaintStarts);
 
 (* ---- unacknowledged: a new trip, fault or maintenance message ---- *)
 zAlm := Tripped OR Fault;

@@ -12,6 +12,108 @@
    into the DINT each cycle. The sum of the additions is then kept to about 1E-7 units per cycle at any size of
    the total. *)
 
+(* ---- number guards: written by guards.py, do not edit by hand ---- *)
+(* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)
+zGd := FALSE;
+IF (SimFlow > -1.1E12) AND (SimFlow < 1.1E12) THEN
+    zgSimFlow := SimFlow;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSimFlow > -1.1E12) AND (zgSimFlow < 1.1E12)) THEN
+        zgSimFlow := 0.0;
+    END_IF;
+END_IF;
+IF (TimeBase > -1.1E12) AND (TimeBase < 1.1E12) THEN
+    zgTimeBase := TimeBase;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgTimeBase > -1.1E12) AND (zgTimeBase < 1.1E12)) THEN
+        zgTimeBase := 1.0;
+    END_IF;
+END_IF;
+IF (Cutoff > -1.1E12) AND (Cutoff < 1.1E12) THEN
+    zgCutoff := Cutoff;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgCutoff > -1.1E12) AND (zgCutoff < 1.1E12)) THEN
+        zgCutoff := 0.0;
+    END_IF;
+END_IF;
+IF (SubstVal > -1.1E12) AND (SubstVal < 1.1E12) THEN
+    zgSubstVal := SubstVal;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgSubstVal > -1.1E12) AND (zgSubstVal < 1.1E12)) THEN
+        zgSubstVal := 0.0;
+    END_IF;
+END_IF;
+IF (Preset > -1.1E12) AND (Preset < 1.1E12) THEN
+    zgPreset := Preset;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgPreset > -1.1E12) AND (zgPreset < 1.1E12)) THEN
+        zgPreset := 0.0;
+    END_IF;
+END_IF;
+IF (PulseQty > -1.1E12) AND (PulseQty < 1.1E12) THEN
+    zgPulseQty := PulseQty;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgPulseQty > -1.1E12) AND (zgPulseQty < 1.1E12)) THEN
+        zgPulseQty := 10.0;
+    END_IF;
+END_IF;
+IF (TS > 0.0005) AND (TS < 60.0) THEN
+    zgTS := TS;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgTS > 0.0005) AND (zgTS < 60.0)) THEN
+        zgTS := 0.1;
+    END_IF;
+END_IF;
+(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)
+IF NOT ((Total > -1.1E12) AND (Total < 1.1E12)) THEN
+    Total := 0.0;
+END_IF;
+IF NOT ((TotalDay > -1.1E12) AND (TotalDay < 1.1E12)) THEN
+    TotalDay := 0.0;
+END_IF;
+IF NOT ((TotalPrev > -1.1E12) AND (TotalPrev < 1.1E12)) THEN
+    TotalPrev := 0.0;
+END_IF;
+IF NOT ((FlowAct > -1.1E12) AND (FlowAct < 1.1E12)) THEN
+    FlowAct := 0.0;
+END_IF;
+IF NOT ((zTb > -1.1E12) AND (zTb < 1.1E12)) THEN
+    zTb := 0.0;
+END_IF;
+IF NOT ((zCut > -1.1E12) AND (zCut < 1.1E12)) THEN
+    zCut := 0.0;
+END_IF;
+IF NOT ((zPq > -1.1E12) AND (zPq < 1.1E12)) THEN
+    zPq := 0.0;
+END_IF;
+IF NOT ((zIn > -1.1E12) AND (zIn < 1.1E12)) THEN
+    zIn := 0.0;
+END_IF;
+IF NOT ((zAdd > -1.1E12) AND (zAdd < 1.1E12)) THEN
+    zAdd := 0.0;
+END_IF;
+IF NOT ((zrFrac > -0.000001) AND (zrFrac < 1.0E8)) THEN
+    zrFrac := 0.0;
+END_IF;
+IF NOT ((zrDFrac > -0.000001) AND (zrDFrac < 1.0E8)) THEN
+    zrDFrac := 0.0;
+END_IF;
+IF NOT ((zrPrev > -1.1E12) AND (zrPrev < 1.1E12)) THEN
+    zrPrev := 0.0;
+END_IF;
+IF NOT ((zrPul > -0.000001) AND (zrPul < 1.1E12)) THEN
+    zrPul := 0.0;
+END_IF;
+(* ---- end of the number guards ---- *)
+
+
 (* ---- restart: the totals go on from where they were ---- *)
 IF NOT zFirst THEN
     IF NOT zrInit THEN
@@ -43,7 +145,8 @@ END_IF;
    of one cycle in the DINT); Cutoff below 0 (0); BadMode not 0 or 1 (0: add nothing); PulseQty below 0 (0: no
    pulses); more than 50 pulses owed (PulseQty too small for the flow: the rest is dropped) ---- *)
 ParLim := FALSE;
-zTb := TimeBase;
+IF zGd THEN ParLim := TRUE; END_IF;   (* guards.py: a parameter that was no number shows *)
+zTb := zgTimeBase;
 IF zTb < 0.001 THEN
     zTb := 1.0;
     ParLim := TRUE;
@@ -57,7 +160,7 @@ IF zRoll > 2000000000 THEN
     zRoll := 2000000000;
     ParLim := TRUE;
 END_IF;
-zCut := Cutoff;
+zCut := zgCutoff;
 IF zCut < 0.0 THEN
     zCut := 0.0;
     ParLim := TRUE;
@@ -67,7 +170,7 @@ IF (zBm < 0) OR (zBm > 1) THEN
     zBm := 0;
     ParLim := TRUE;
 END_IF;
-zPq := PulseQty;
+zPq := zgPulseQty;
 IF zPq < 0.0 THEN
     zPq := 0.0;
     ParLim := TRUE;
@@ -84,12 +187,13 @@ END_IF;
 zIn := Flow;
 zBad := FALSE;
 zSub := FALSE;
+zNum := (Flow > -1.1E12) AND (Flow < 1.1E12);     (* a flow that is no number is a bad flow *)
 IF Sim THEN
-    zIn := SimFlow;
-ELSIF FlowBad THEN
+    zIn := zgSimFlow;
+ELSIF FlowBad OR NOT zNum THEN
     zBad := TRUE;
     IF zBm = 1 THEN
-        zIn := SubstVal;
+        zIn := zgSubstVal;
         zSub := TRUE;
     ELSE
         zIn := 0.0;
@@ -100,7 +204,11 @@ IF zLow OR NOT Run THEN
     zIn := 0.0;
 END_IF;
 FlowAct := zIn;
-zAdd := zIn * TS / zTb;
+zAdd := zIn * zgTS / zTb;
+IF zAdd > 1.0E8 THEN                 (* more in one cycle than the DINTs can carry: limited and shown *)
+    zAdd := 1.0E8;
+    ParLim := TRUE;
+END_IF;
 
 (* ---- the sums: the addition goes into the remainders, whole units are carried into the DINTs ---- *)
 zrFrac := zrFrac + zAdd;
@@ -134,11 +242,16 @@ END_IF;
 IF zPq > 0.0 THEN
     zrPul := zrPul + zAdd;
     IF zrPul >= zPq THEN
-        zK := TO_DINT(zrPul / zPq);
-        IF TO_REAL(zK) * zPq > zrPul THEN
-            zK := zK - 1;
+        IF zrPul >= zPq * 1000.0 THEN    (* far more than 50 pulses: no DINT conversion that could overflow *)
+            zK := 1000;
+            zrPul := 0.0;
+        ELSE
+            zK := TO_DINT(zrPul / zPq);
+            IF TO_REAL(zK) * zPq > zrPul THEN
+                zK := zK - 1;
+            END_IF;
+            zrPul := zrPul - TO_REAL(zK) * zPq;
         END_IF;
-        zrPul := zrPul - TO_REAL(zK) * zPq;
         IF zK > 50 THEN
             zK := 50;
             ParLim := TRUE;
@@ -170,8 +283,8 @@ Rolls := zrRolls;
 Pulses := zrPulses;
 Adding := zAdd > 0.0;
 Subst := zSub;
-IF Preset > 0.0 THEN
-    Done := TotalDay >= Preset;
+IF zgPreset > 0.0 THEN
+    Done := TotalDay >= zgPreset;
 ELSE
     Done := FALSE;
 END_IF;

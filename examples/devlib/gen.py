@@ -67,6 +67,33 @@ TREND = {"LibAnalog": [("PV", "Pv")], "LibPid": [("PV", "PvUsed"), ("SP", "Sp"),
 KEYWORDS = {"not": "NOT", "and": "AND", "or": "OR", "xor": "XOR", "true": "TRUE", "false": "FALSE"}
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # guards.py beside this file, from any folder
+import guards                                                     # noqa: E402
+
+GINIT = {}                            # program variable -> its initial value (start value of its guard)
+RAWHOOK, FCMOTOR = "LT01", "P01"      # A4b: the transmitter whose Raw the test spoils, the pump interlocked on its Bad
+
+
+def gpars(cfg):
+    """the REAL parameters of every device a client may write, as program variables, in order (tests A4c)"""
+    out = []
+    for d in cfg["devices"]:
+        bind = d.get("bind", {})
+        for sec, name, ty, _ in pins(d["type"]):
+            if (sec in ("VAR_INPUT", "VAR_IN_OUT") and ty == "REAL" and name != "TS" and name not in bind
+                    and name not in guards.SPEC.get(d["type"], {}).get("signals", ())):
+                out.append("%s_%s" % (d["tag"], name))
+    return out
+
+
+SIGS = ["TA1_Raw", "TP1_Pv", "TQ1_Flow", "TS1_SpdFb", "TZ1_PosFb"]   # free signal inputs of the test devices
+
+
+def hooked(cfg):
+    """what T_NANSET numbers: the parameters, then the test devices' signals (kept no number until written again)"""
+    return gpars(cfg) + SIGS
+
+
 def pins(typ):
     """[(section, name, type, default)] of a POU, from its Variables.var (VAR_INPUT / VAR_IN_OUT / VAR_OUTPUT)"""
     out, sec = [], None
@@ -178,6 +205,14 @@ def program(cfg):
     v("    (* --- test stopwatch: cycles from a start condition to its delayed output (SW_SEL: 1 TA1 limit H, 2 TM1 feedback, 3 TV1 travel, 4 TM1 process interlock to off, 5 TV1 interlock to the fail position) --- *)")
     v("    SW_SEL : INT { EHMI };\n    SW_ARM : BOOL { EHMI };\n    SW_N : DINT { EHMI };\n    SW_DONE : BOOL { EHMI };")
     v("    xSwA : BOOL;\n    xSwB : BOOL;\n    xSwAold : BOOL;\n    xSwRun : BOOL;")
+    v("    (* --- number tests (A4b, A4c): a NaN, an infinity or 3E38 as a field bus or OPC UA client could write it (REST")
+    v("       cannot); T_NANSET = n puts T_NANK (1 NaN, 2 +infinity, 3 -infinity, 4 3E38) into parameter n of gen.hooked(), pulse --- *)")
+    v("    T_NANSET : INT { EHMI };\n    T_NANK : INT := 1 { EHMI };\n    T_NEG : REAL := -1.0 { EHMI };  (* the NaN is SQRT of this *)")
+    v("    T_BIG : REAL := 10.0 { EHMI };  (* infinity is 1E38 x this *)\n    T_NANV : REAL;")
+    v("    T_PINV : REAL;  (* the value T_PINSET puts into the pin *)\n    T_PINS : REAL;  (* MAIN's own number of that pin, put back after the call *)")
+    v("    FC_DONE : BOOL;  (* the first call after a start is over (not retained) *)")
+    v("    FC_%s_BAD : BOOL { EHMI };  (* %s Bad in the first call after a start (A4b) *)" % (RAWHOOK, RAWHOOK))
+    v("    FC_%s_OUT : BOOL { EHMI };  (* %s run command in the first call after a start *)" % (FCMOTOR, FCMOTOR))
     v("    BLINK : BOOL { EHMI };  (* 1 Hz flashing of unacknowledged alarms *)")
     v("    ANIM : INT { EHMI };  (* flow marks, three phases *)")
     v("    ANIM_T : REAL;")
@@ -211,6 +246,7 @@ def program(cfg):
             if name == "TS" or ty.startswith("STRING"):
                 continue
             init = lit(ty, par[name]) if name in par else (dflt or zero(ty))
+            GINIT["%s_%s" % (t, name)] = init
             note = ""
             if name in bind:
                 note = "  (* = %s *)" % bind[name]
@@ -226,6 +262,9 @@ def program(cfg):
     for d in devs:
         devvars(d, d["type"])
     devvars(plant, PLANT_TYPE)
+    v("    (* --- last good numbers of the parameters (not retained: after a start the configured value) --- *)")
+    for n in gpars(cfg):
+        v("    %s_ok : REAL := %s;" % (n, GINIT[n]))
 
     v("    (* --- faceplate copies of the selected device --- *)")
     for typ, (L, _, _) in TYPES.items():
@@ -240,6 +279,10 @@ def program(cfg):
     v("    QP_Kp10 : INT { EHMI };  (* Kp x 10: a page button steps whole numbers only *)\n    QOP_Kp10 : INT;")
     v("END_VAR")
     v("\nVAR RETAIN\n    (* kept over a stop / warm start: the operator's mode and the values set on the faceplates *)")
+    v("    T_RAWBAD : INT { EHMI };  (* test A4b: %s's Raw from the first call after a start: 1 NaN, 2 wire break 0 mA *)" % RAWHOOK)
+    v("    T_PINSET : INT { EHMI };  (* test A4c, the blocks alone: parameter n of gen.gpars() gets T_PINK in the call itself,\n"
+      "          after MAIN's guard, every call while set (kept over a warm start); MAIN's variable keeps its number *)")
+    v("    T_PINK : INT := 1 { EHMI };  (* 1 NaN, 2 +infinity, 3 -infinity, 4 3E38 *)")
     for line in ret:
         v(line)
     v("END_VAR")
@@ -282,10 +325,20 @@ ACKD := 0;
         for l in lines:
             c("            " + l)
     c("    END_CASE;\n    FCMD := 0;\nEND_IF;")
+    c("(* ---- number test hook: a parameter that is no number, as a client could write it ---- *)")
+    c("IF T_NANSET > 0 THEN\n    CASE T_NANK OF\n    2:  T_NANV := 1.0E38 * T_BIG;\n    3:  T_NANV := -1.0E38 * T_BIG;\n"
+      "    4:  T_NANV := 3.0E38;\n    ELSE\n        T_NANV := SQRT(T_NEG);\n    END_CASE;\n    CASE T_NANSET OF")
+    for k, n in enumerate(hooked(cfg), 1):
+        c("    %d:  %s := T_NANV;" % (k, n))
+    c("    END_CASE;\n    T_NANSET := 0;\nEND_IF;")
+    c("CASE T_PINK OF\n2:  T_PINV := 1.0E38 * T_BIG;\n3:  T_PINV := -1.0E38 * T_BIG;\n4:  T_PINV := 3.0E38;\n"
+      "ELSE\n    T_PINV := SQRT(T_NEG);\nEND_CASE;")
     c("IF xAckAll THEN")
     for d in cfg["devices"]:
         c("    %s_OpAck := TRUE;" % d["tag"])
     c("END_IF;\n")
+
+    GPI = {n: i for i, n in enumerate(gpars(cfg), 1)}
 
     def call(d, typ):
         t, bind = d["tag"], d.get("bind", {})
@@ -294,6 +347,17 @@ ACKD := 0;
             if name not in {p[1] for p in pins(typ) if p[0] == "VAR_INPUT"}:
                 sys.exit("%s: %s is not an input of %s" % (t, name, typ))
             c("%s_%s := %s;" % (t, name, expr(cfg, text, t)))
+        # a parameter that is no number (NaN, +-infinity, beyond 1.1E12: a field bus or OPC UA client can write one)
+        # gets its last good number back before the call, after a start the configured one; the block guards its
+        # own copy as well (guards.py), for a caller that does not
+        for n in (gpars({"devices": [d]}) if typ != PLANT_TYPE else []):
+            lo, hi = guards.pin_range(typ, n.split("_", 1)[1]) or ("-1.1E12", "1.1E12")   # a parked alarm limit is a number
+            c("IF (%s > %s) AND (%s < %s) THEN\n    %s_ok := %s;\nELSE\n    %s := %s_ok;\nEND_IF;" % (n, lo, n, hi, n, n, n, n))
+        mine = gpars({"devices": [d]}) if typ != PLANT_TYPE else []
+        for n in mine:                                       # test A4c, the blocks alone
+            c("IF T_PINSET = %d THEN\n    T_PINS := %s;\n    %s := T_PINV;\nEND_IF;" % (GPI[n], n, n))
+        if t == RAWHOOK:
+            c("IF T_RAWBAD = 1 THEN\n    %s_Raw := SQRT(T_NEG);       (* test A4b *)\nELSIF T_RAWBAD = 2 THEN\n    %s_Raw := 0.0;\nEND_IF;" % (t, t))
         args = []
         for sec, name, ty, dflt in pins(typ):
             if sec == "VAR_OUTPUT":
@@ -318,6 +382,8 @@ ACKD := 0;
                 c("%s_%s := fb%s.%s;" % (t, name, t, name))
         for port, pin in TREND.get(typ, []):
             c("%s%s := %s_%s;" % (t, port.lower(), t, pin))
+        for n in mine:
+            c("IF T_PINSET = %d THEN\n    %s := T_PINS;\nEND_IF;" % (GPI[n], n))
         c("")
 
     # the plant model first: its signals (overload relay, level switch, feedback) are there in the very first cycle;
@@ -326,6 +392,8 @@ ACKD := 0;
     for d in devs:
         call(d, d["type"])
 
+    c("(* ---- the first call after a start, as the tests cannot see it over REST (A4b) ---- *)")
+    c("IF NOT FC_DONE THEN\n    FC_%s_BAD := %s_Bad;\n    FC_%s_OUT := %s_Out;\n    FC_DONE := TRUE;\nEND_IF;\n" % (RAWHOOK, RAWHOOK, FCMOTOR, FCMOTOR))
     # ---- test stopwatch: an on-delay is never early, and a poll over REST cannot see one cycle ----
     c("""(* ---- test stopwatch: SW_N = cycles from the cycle the condition appears to the cycle its output appears ---- *)
 CASE SW_SEL OF
@@ -485,7 +553,7 @@ CASE FSEL OF""")
         for x in ("AP", "AU", "V1", "V2"):
             c("        Q%s_%s := %s_%s;" % (L, x, t, x))
         if typ == "LibPid":
-            c("        IF xWr AND (QP_Kp10 <> QOP_Kp10) THEN\n            %s_Kp := TO_REAL(QP_Kp10) / 10.0;\n        ELSE\n            QP_Kp10 := TO_INT(%s_Kp * 10.0);\n        END_IF;" % (t, t))
+            c("        IF xWr AND (QP_Kp10 <> QOP_Kp10) THEN\n            %s_Kp := TO_REAL(QP_Kp10) / 10.0;\n        ELSE\n            QP_Kp10 := TO_INT(LIMIT(-3000.0, %s_Kp * 10.0, 3000.0));  (* within an INT *)\n        END_IF;" % (t, t))
     c("END_CASE;")
     for typ, (L, _, _) in TYPES.items():
         for name in EDIT[typ]:
@@ -529,6 +597,8 @@ def main():
         "hmi": "hmi.py",
         "hmi_server": {"login": False, "rest": True},
     }
+    if os.environ.get("OPCUA_VISIBILITY"):            # "all" for test A4D (memtest.py): block internals over OPC UA
+        spec["opcua"] = {"visibility": os.environ["OPCUA_VISIBILITY"]}
     json.dump(spec, open(os.path.join(HERE, "program.json"), "w"), indent=1)
     nv = var.count("{ EHMI")
     print("DEVLIB: %d device(s), %d alarm(s), MAIN %d lines of code, %d page variables"

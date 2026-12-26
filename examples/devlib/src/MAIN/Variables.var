@@ -14,6 +14,18 @@ VAR
     xSwB : BOOL;
     xSwAold : BOOL;
     xSwRun : BOOL;
+    (* --- number tests (A4b, A4c): a NaN, an infinity or 3E38 as a field bus or OPC UA client could write it (REST
+       cannot); T_NANSET = n puts T_NANK (1 NaN, 2 +infinity, 3 -infinity, 4 3E38) into parameter n of gen.hooked(), pulse --- *)
+    T_NANSET : INT { EHMI };
+    T_NANK : INT := 1 { EHMI };
+    T_NEG : REAL := -1.0 { EHMI };  (* the NaN is SQRT of this *)
+    T_BIG : REAL := 10.0 { EHMI };  (* infinity is 1E38 x this *)
+    T_NANV : REAL;
+    T_PINV : REAL;  (* the value T_PINSET puts into the pin *)
+    T_PINS : REAL;  (* MAIN's own number of that pin, put back after the call *)
+    FC_DONE : BOOL;  (* the first call after a start is over (not retained) *)
+    FC_LT01_BAD : BOOL { EHMI };  (* LT01 Bad in the first call after a start (A4b) *)
+    FC_P01_OUT : BOOL { EHMI };  (* P01 run command in the first call after a start *)
     BLINK : BOOL { EHMI };  (* 1 Hz flashing of unacknowledged alarms *)
     ANIM : INT { EHMI };  (* flow marks, three phases *)
     ANIM_T : REAL;
@@ -845,6 +857,153 @@ VAR
     T01_XvPos : REAL := 0.0 { EHMI };
     T01_FcvPos : REAL := 0.0 { EHMI };
     T01_PumpOn : BOOL := FALSE { EHMI };
+    (* --- last good numbers of the parameters (not retained: after a start the configured value) --- *)
+    LT01_SimVal_ok : REAL := 0.0;
+    LT01_RawLo_ok : REAL := 4.0;
+    LT01_RawHi_ok : REAL := 20.0;
+    LT01_EuLo_ok : REAL := 0.0;
+    LT01_EuHi_ok : REAL := 100.0;
+    LT01_BadLo_ok : REAL := 3.6;
+    LT01_BadHi_ok : REAL := 21.0;
+    LT01_BadDly_ok : REAL := 0.5;
+    LT01_FiltT_ok : REAL := 2.0;
+    LT01_LimHH_ok : REAL := 90.0;
+    LT01_LimH_ok : REAL := 80.0;
+    LT01_LimL_ok : REAL := 20.0;
+    LT01_LimLL_ok : REAL := 10.0;
+    LT01_Hyst_ok : REAL := 1.0;
+    LT01_DlyHL_ok : REAL := 5.0;
+    LT01_DlyHHLL_ok : REAL := 2.0;
+    LT01_SubstVal_ok : REAL := 0.0;
+    XV01_TravTime_ok : REAL := 15.0;
+    P01_FbTime_ok : REAL := 5.0;
+    P01_FbLoss_ok : REAL := 1.0;
+    P01_StartWin_ok : REAL := 3600.0;
+    P01_MaintHrs_ok : REAL := 4000.0;
+    P01_SetHrs_ok : REAL := 0.0;
+    P01_SetHrsSvc_ok : REAL := 0.0;
+    P02_FbTime_ok : REAL := 5.0;
+    P02_FbLoss_ok : REAL := 1.0;
+    P02_StartWin_ok : REAL := 3600.0;
+    P02_MaintHrs_ok : REAL := 4000.0;
+    P02_SetHrs_ok : REAL := 0.0;
+    P02_SetHrsSvc_ok : REAL := 0.0;
+    LIC01_SpExt_ok : REAL := 0.0;
+    LIC01_Kp_ok : REAL := 2.0;
+    LIC01_Ti_ok : REAL := 120.0;
+    LIC01_Td_ok : REAL := 0.0;
+    LIC01_PvLo_ok : REAL := 0.0;
+    LIC01_PvHi_ok : REAL := 100.0;
+    LIC01_SpLo_ok : REAL := 10.0;
+    LIC01_SpHi_ok : REAL := 90.0;
+    LIC01_SpRate_ok : REAL := 10.0;
+    LIC01_OutLo_ok : REAL := 0.0;
+    LIC01_OutHi_ok : REAL := 100.0;
+    LIC01_SafeOut_ok : REAL := 0.0;
+    LIC01_DevLim_ok : REAL := 10.0;
+    LIC01_DevDly_ok : REAL := 60.0;
+    LIC01_OpSp_ok : REAL := 50.0;
+    LIC01_OpOut_ok : REAL := 0.0;
+    TM1_FbTime_ok : REAL := 5.0;
+    TM1_FbLoss_ok : REAL := 1.0;
+    TM1_StartWin_ok : REAL := 3600.0;
+    TM1_MaintHrs_ok : REAL := 4000.0;
+    TM1_SetHrs_ok : REAL := 0.0;
+    TM1_SetHrsSvc_ok : REAL := 0.0;
+    TV1_TravTime_ok : REAL := 15.0;
+    TA1_SimVal_ok : REAL := 0.0;
+    TA1_RawLo_ok : REAL := 4.0;
+    TA1_RawHi_ok : REAL := 20.0;
+    TA1_EuLo_ok : REAL := 0.0;
+    TA1_EuHi_ok : REAL := 100.0;
+    TA1_BadLo_ok : REAL := 3.6;
+    TA1_BadHi_ok : REAL := 21.0;
+    TA1_BadDly_ok : REAL := 0.5;
+    TA1_FiltT_ok : REAL := 2.0;
+    TA1_LimHH_ok : REAL := 90.0;
+    TA1_LimH_ok : REAL := 80.0;
+    TA1_LimL_ok : REAL := 20.0;
+    TA1_LimLL_ok : REAL := 10.0;
+    TA1_Hyst_ok : REAL := 1.0;
+    TA1_DlyHL_ok : REAL := 5.0;
+    TA1_DlyHHLL_ok : REAL := 2.0;
+    TA1_SubstVal_ok : REAL := 0.0;
+    TP1_SpExt_ok : REAL := 0.0;
+    TP1_TrkVal_ok : REAL := 0.0;
+    TP1_Kp_ok : REAL := 2.0;
+    TP1_Ti_ok : REAL := 120.0;
+    TP1_Td_ok : REAL := 0.0;
+    TP1_PvLo_ok : REAL := 0.0;
+    TP1_PvHi_ok : REAL := 100.0;
+    TP1_SpLo_ok : REAL := 10.0;
+    TP1_SpHi_ok : REAL := 90.0;
+    TP1_SpRate_ok : REAL := 10.0;
+    TP1_OutLo_ok : REAL := 0.0;
+    TP1_OutHi_ok : REAL := 100.0;
+    TP1_SafeOut_ok : REAL := 0.0;
+    TP1_DevLim_ok : REAL := 10.0;
+    TP1_DevDly_ok : REAL := 60.0;
+    TP1_OpSp_ok : REAL := 50.0;
+    TP1_OpOut_ok : REAL := 0.0;
+    FCV01_FailPos_ok : REAL := 0.0;
+    FCV01_PosRate_ok : REAL := 0.0;
+    FCV01_DevLim_ok : REAL := 10.0;
+    FCV01_DevTime_ok : REAL := 15.0;
+    FCV01_SimLag_ok : REAL := 2.0;
+    FCV01_OpenLim_ok : REAL := 95.0;
+    FCV01_CloseLim_ok : REAL := 5.0;
+    FCV01_OpPos_ok : REAL := 0.0;
+    FQ01_SimFlow_ok : REAL := 0.0;
+    FQ01_TimeBase_ok : REAL := 1.0;
+    FQ01_Cutoff_ok : REAL := 0.05;
+    FQ01_SubstVal_ok : REAL := 0.0;
+    FQ01_Preset_ok : REAL := 0.0;
+    FQ01_PulseQty_ok : REAL := 10.0;
+    P03_AutoSpd_ok : REAL := 100.0;
+    P03_FbTime_ok : REAL := 5.0;
+    P03_FbLoss_ok : REAL := 1.0;
+    P03_StartWin_ok : REAL := 3600.0;
+    P03_MaintHrs_ok : REAL := 4000.0;
+    P03_SpdMin_ok : REAL := 20.0;
+    P03_SpdMax_ok : REAL := 100.0;
+    P03_RampUp_ok : REAL := 10.0;
+    P03_RampDn_ok : REAL := 10.0;
+    P03_SpdDevLim_ok : REAL := 10.0;
+    P03_SpdDevTime_ok : REAL := 10.0;
+    P03_AtSpdBand_ok : REAL := 2.0;
+    P03_SetHrs_ok : REAL := 0.0;
+    P03_SetHrsSvc_ok : REAL := 0.0;
+    P03_OpSpd_ok : REAL := 100.0;
+    TS1_AutoSpd_ok : REAL := 100.0;
+    TS1_FbTime_ok : REAL := 5.0;
+    TS1_FbLoss_ok : REAL := 1.0;
+    TS1_StartWin_ok : REAL := 3600.0;
+    TS1_MaintHrs_ok : REAL := 4000.0;
+    TS1_SpdMin_ok : REAL := 20.0;
+    TS1_SpdMax_ok : REAL := 100.0;
+    TS1_RampUp_ok : REAL := 10.0;
+    TS1_RampDn_ok : REAL := 10.0;
+    TS1_SpdDevLim_ok : REAL := 10.0;
+    TS1_SpdDevTime_ok : REAL := 10.0;
+    TS1_AtSpdBand_ok : REAL := 2.0;
+    TS1_SetHrs_ok : REAL := 0.0;
+    TS1_SetHrsSvc_ok : REAL := 0.0;
+    TS1_OpSpd_ok : REAL := 50.0;
+    TZ1_AutoPos_ok : REAL := 0.0;
+    TZ1_FailPos_ok : REAL := 0.0;
+    TZ1_PosRate_ok : REAL := 0.0;
+    TZ1_DevLim_ok : REAL := 10.0;
+    TZ1_DevTime_ok : REAL := 15.0;
+    TZ1_SimLag_ok : REAL := 2.0;
+    TZ1_OpenLim_ok : REAL := 95.0;
+    TZ1_CloseLim_ok : REAL := 5.0;
+    TZ1_OpPos_ok : REAL := 0.0;
+    TQ1_SimFlow_ok : REAL := 0.0;
+    TQ1_TimeBase_ok : REAL := 1.0;
+    TQ1_Cutoff_ok : REAL := 0.0;
+    TQ1_SubstVal_ok : REAL := 0.0;
+    TQ1_Preset_ok : REAL := 0.0;
+    TQ1_PulseQty_ok : REAL := 10.0;
     (* --- faceplate copies of the selected device --- *)
     QA_Raw : REAL { EHMI };
     QA_Supp : BOOL { EHMI };
@@ -1239,6 +1398,10 @@ END_VAR
 
 VAR RETAIN
     (* kept over a stop / warm start: the operator's mode and the values set on the faceplates *)
+    T_RAWBAD : INT { EHMI };  (* test A4b: LT01's Raw from the first call after a start: 1 NaN, 2 wire break 0 mA *)
+    T_PINSET : INT { EHMI };  (* test A4c, the blocks alone: parameter n of gen.gpars() gets T_PINK in the call itself,
+          after MAIN's guard, every call while set (kept over a warm start); MAIN's variable keeps its number *)
+    T_PINK : INT := 1 { EHMI };  (* 1 NaN, 2 +infinity, 3 -infinity, 4 3E38 *)
     LT01_Supp : BOOL := FALSE { EHMI };
     LT01_FiltT : REAL := 2.0 { EHMI };
     LT01_LimHH : REAL := 90.0 { EHMI };

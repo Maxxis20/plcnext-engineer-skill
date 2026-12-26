@@ -2,6 +2,44 @@
    Priority: interlock or Fault -> fail position; Man; Auto. Interlocks do not latch: Auto follows AutoCmd again,
    Man waits for the operator. Faults latch. Not a safety function. *)
 
+(* ---- number guards: written by guards.py, do not edit by hand ---- *)
+(* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)
+zGd := FALSE;
+IF (TravTime > -1.1E12) AND (TravTime < 1.1E12) THEN
+    zgTravTime := TravTime;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgTravTime > -1.1E12) AND (zgTravTime < 1.1E12)) THEN
+        zgTravTime := 15.0;
+    END_IF;
+END_IF;
+IF (TS > 0.0005) AND (TS < 60.0) THEN
+    zgTS := TS;
+ELSE
+    zGd := TRUE;
+    IF NOT ((zgTS > 0.0005) AND (zgTS < 60.0)) THEN
+        zgTS := 0.1;
+    END_IF;
+END_IF;
+(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)
+IF NOT ((zSimT > -1.1E12) AND (zSimT < 1.1E12)) THEN
+    zSimT := 0.0;
+END_IF;
+IF NOT ((zTravT > -1.1E12) AND (zTravT < 1.1E12)) THEN
+    zTravT := 0.0;
+END_IF;
+IF NOT ((zLeftT > -1.1E12) AND (zLeftT < 1.1E12)) THEN
+    zLeftT := 0.0;
+END_IF;
+IF NOT ((zBothT > -1.1E12) AND (zBothT < 1.1E12)) THEN
+    zBothT := 0.0;
+END_IF;
+IF NOT ((zTrav > -1.1E12) AND (zTrav < 1.1E12)) THEN
+    zTrav := 0.0;
+END_IF;
+(* ---- end of the number guards ---- *)
+
+
 (* ---- operator pulses ---- *)
 zRst := OpReset OR (ResetIn AND NOT zRstOld);
 zRstOld := ResetIn;
@@ -10,10 +48,11 @@ IF OpAck OR zRst THEN                (* a reset acknowledges too *)
     Unack := FALSE;
     OpAck := FALSE;
 END_IF;
-zTrav := TravTime;
+zTrav := zgTravTime;
 ParLim := FALSE;
-IF zTrav < TS THEN
-    zTrav := TS;                     (* a travel time below one cycle: one cycle, and shown *)
+IF zGd THEN ParLim := TRUE; END_IF;   (* guards.py: a parameter that was no number shows *)
+IF zTrav < zgTS THEN
+    zTrav := zgTS;                     (* a travel time below one cycle: one cycle, and shown *)
     ParLim := TRUE;
 END_IF;
 zOpenCmd := OpOpen;
@@ -44,7 +83,7 @@ IF Sim THEN
         zSimT := 0.0;
     END_IF;
     IF zSimT < 4.999 THEN
-        zSimT := zSimT + TS;
+        zSimT := zSimT + zgTS;
     END_IF;
     zO := zSimCmd AND (zSimT >= 4.999);
     zC := (NOT zSimCmd) AND (zSimT >= 4.999);
@@ -80,8 +119,8 @@ IF zAt THEN
     zReached := TRUE;
 END_IF;
 IF NOT zReached THEN
-    zTravT := zTravT + TS;
-    IF zTravT >= zTrav + TS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+    zTravT := zTravT + zgTS;
+    IF zTravT >= zTrav + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
         IF NOT Fault THEN
             IF zOpen THEN
                 FaultCode := 1;
@@ -92,8 +131,8 @@ IF NOT zReached THEN
         Fault := TRUE;
     END_IF;
 ELSIF NOT zAt THEN
-    zLeftT := zLeftT + TS;           (* the reached end position was lost without a command *)
-    IF zLeftT >= 2.0 + TS - 0.001 THEN
+    zLeftT := zLeftT + zgTS;           (* the reached end position was lost without a command *)
+    IF zLeftT >= 2.0 + zgTS - 0.001 THEN
         IF NOT Fault THEN
             FaultCode := 4;
         END_IF;
@@ -103,8 +142,8 @@ ELSE
     zLeftT := 0.0;
 END_IF;
 IF zO AND zC THEN
-    zBothT := zBothT + TS;
-    IF zBothT >= 1.0 + TS - 0.001 THEN
+    zBothT := zBothT + zgTS;
+    IF zBothT >= 1.0 + zgTS - 0.001 THEN
         IF NOT Fault THEN
             FaultCode := 3;
         END_IF;

@@ -49,6 +49,8 @@ END_VAR
 
 VAR
     zOor : BOOL;
+    zNum : BOOL;                    (* Raw is a number *)
+    zRan : BOOL;                    (* called before since the start (not retained: FALSE again after a start) *)
     zBadT : REAL;
     zGoodT : REAL;
     zSpan : REAL;
@@ -64,4 +66,28 @@ VAR
     zO3 : BOOL;
     zO4 : BOOL;
     zO5 : BOOL;
+END_VAR
+
+VAR RETAIN
+    (* number guards: written by guards.py *)
+    zGd : BOOL;                     (* a parameter pin was no number in this call: ParLim *)
+    zgSimVal : REAL := 0.0;
+    zgRawLo : REAL := 4.0;
+    zgRawHi : REAL := 20.0;
+    zgEuLo : REAL := 0.0;
+    zgEuHi : REAL := 100.0;
+    zgBadLo : REAL := 3.6;
+    zgBadHi : REAL := 21.0;
+    zgBadDly : REAL := 0.5;
+    zgFiltT : REAL := 2.0;
+    zgLimHH : REAL := 90.0;
+    zgLimH : REAL := 80.0;
+    zgLimL : REAL := 20.0;
+    zgLimLL : REAL := 10.0;
+    zgHyst : REAL := 1.0;
+    zgDlyHL : REAL := 5.0;
+    zgDlyHHLL : REAL := 2.0;
+    zgSubstVal : REAL := 0.0;
+    zgTS : REAL := 0.1;
+    (* end of the number guards *)
 END_VAR

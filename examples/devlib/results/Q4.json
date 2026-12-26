@@ -18,7 +18,7 @@
    "value": {
     "TQ1_Done": true,
     "TQ1_TotalDay": 10.0,
-    "t": 13778.1
+    "t": 1800.4
    }
   },
   {
@@ -31,14 +31,14 @@
    "ok": true,
    "value": [
     {
-     "TQ1_TotalDay": 10.0,
-     "t": 13778.4
+     "TQ1_TotalDay": 10.5,
+     "t": 1800.8
     },
     {
      "TQ1_TotalDay": 0.0,
-     "TQ1_TotalPrev": 10.0,
+     "TQ1_TotalPrev": 10.5,
      "TQ1_Done": false,
-     "t": 13779.0
+     "t": 1801.3
     }
    ]
   },
@@ -47,7 +47,7 @@
    "ok": true,
    "value": {
     "TQ1_TotalDay": 7.5,
-    "t": 13780.5
+    "t": 1802.9
    }
   },
   {
@@ -72,7 +72,7 @@
  ],
  "stimulus": [
   {
-   "t": 13769.8,
+   "t": 1792.2,
    "set": {
     "TQ1_Flow": 0.0,
     "TQ1_FlowBad": false,
@@ -90,63 +90,63 @@
    }
   },
   {
-   "t": 13770.2,
+   "t": 1792.5,
    "set": {
     "TQ1_OpReset": true
    }
   },
   {
-   "t": 13770.7,
+   "t": 1793.1,
    "set": {
     "TQ1_TimeBase": 60.0,
     "TQ1_Flow": 120.0
    }
   },
   {
-   "t": 13775.1,
+   "t": 1797.5,
    "set": {
     "TQ1_Flow": 0.0
    }
   },
   {
-   "t": 13775.2,
+   "t": 1797.5,
    "set": {
     "TQ1_OpReset": true
    }
   },
   {
-   "t": 13775.7,
+   "t": 1798.0,
    "set": {
     "TQ1_Preset": 10.0,
     "TQ1_TimeBase": 1.0
    }
   },
   {
-   "t": 13776.1,
+   "t": 1798.4,
    "set": {
     "TQ1_Flow": 5.0
    }
   },
   {
-   "t": 13778.1,
+   "t": 1800.4,
    "set": {
     "TQ1_Flow": 0.0
    }
   },
   {
-   "t": 13778.4,
+   "t": 1800.8,
    "set": {
     "TQ1_ResetIn": true
    }
   },
   {
-   "t": 13779.0,
+   "t": 1801.4,
    "set": {
     "TQ1_Flow": 5.0
    }
   },
   {
-   "t": 13780.6,
+   "t": 1802.9,
    "set": {
     "TQ1_Flow": 0.0,
     "TQ1_ResetIn": false
@@ -155,168 +155,163 @@
  ],
  "samples": [
   {
-   "TQ1_Total": 92.200005,
+   "TQ1_Total": 92.599998,
    "TQ1_TotalDay": 0.6,
-   "t": 13771.1
+   "t": 1793.4
   },
   {
-   "TQ1_Total": 100.200005,
+   "TQ1_Total": 100.599998,
    "TQ1_TotalDay": 8.6,
-   "t": 13775.1
+   "t": 1797.4
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 0.0,
-   "t": 13776.1
+   "t": 1798.4
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 0.5,
-   "t": 13776.2
-  },
-  {
-   "TQ1_Done": false,
-   "TQ1_TotalDay": 0.5,
-   "t": 13776.2
+   "t": 1798.5
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 1.0,
-   "t": 13776.3
+   "t": 1798.6
+  },
+  {
+   "TQ1_Done": false,
+   "TQ1_TotalDay": 1.0,
+   "t": 1798.6
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 1.5,
-   "t": 13776.4
+   "t": 1798.7
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 2.0,
-   "t": 13776.5
-  },
-  {
-   "TQ1_Done": false,
-   "TQ1_TotalDay": 2.0,
-   "t": 13776.5
+   "t": 1798.8
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 2.5,
-   "t": 13776.6
+   "t": 1798.9
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 3.0,
-   "t": 13776.7
+   "t": 1799.0
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 3.0,
-   "t": 13776.7
+   "t": 1799.0
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 3.5,
-   "t": 13776.8
+   "t": 1799.1
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 4.0,
-   "t": 13776.9
+   "t": 1799.2
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 4.5,
-   "t": 13777.0
+   "t": 1799.3
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 4.5,
-   "t": 13777.0
+   "t": 1799.3
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 5.0,
-   "t": 13777.1
+   "t": 1799.4
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 5.5,
-   "t": 13777.2
+   "t": 1799.5
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 6.0,
-   "t": 13777.3
+   "t": 1799.6
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 6.0,
-   "t": 13777.3
+   "t": 1799.6
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 6.5,
-   "t": 13777.4
+   "t": 1799.7
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 7.0,
-   "t": 13777.5
-  },
-  {
-   "TQ1_Done": false,
-   "TQ1_TotalDay": 7.0,
-   "t": 13777.5
+   "t": 1799.8
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 7.5,
-   "t": 13777.6
+   "t": 1799.9
+  },
+  {
+   "TQ1_Done": false,
+   "TQ1_TotalDay": 7.5,
+   "t": 1799.9
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 8.0,
-   "t": 13777.7
+   "t": 1800.0
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 8.5,
-   "t": 13777.8
-  },
-  {
-   "TQ1_Done": false,
-   "TQ1_TotalDay": 8.5,
-   "t": 13777.8
+   "t": 1800.1
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 9.0,
-   "t": 13777.9
+   "t": 1800.2
+  },
+  {
+   "TQ1_Done": false,
+   "TQ1_TotalDay": 9.0,
+   "t": 1800.2
   },
   {
    "TQ1_Done": false,
    "TQ1_TotalDay": 9.5,
-   "t": 13778.0
+   "t": 1800.3
   },
   {
    "TQ1_Done": true,
    "TQ1_TotalDay": 10.0,
-   "t": 13778.1
+   "t": 1800.4
   },
   {
-   "TQ1_TotalDay": 10.0,
-   "t": 13778.4
+   "TQ1_TotalDay": 10.5,
+   "t": 1800.8
   },
   {
    "TQ1_TotalDay": 0.0,
-   "TQ1_TotalPrev": 10.0,
+   "TQ1_TotalPrev": 10.5,
    "TQ1_Done": false,
-   "t": 13779.0
+   "t": 1801.3
   },
   {
    "TQ1_TotalDay": 7.5,
-   "t": 13780.5
+   "t": 1802.9
   }
  ],
  "restored": {
@@ -334,6 +329,6 @@
   "TQ1_RollOver": 1000000,
   "TQ1_PulseQty": 10.0
  },
- "when": "2026-12-11 03:27:02",
- "build": "DEVLIB_233404"
+ "when": "2026-12-26 13:36:51",
+ "build": "DEVLIB_125101"
 }

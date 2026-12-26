@@ -929,3 +929,45 @@ variables, three pages of up to 900 objects.
   a pump running dry and stopped a healthy pump. It also takes a comment over several lines in a declaration,
   `STRING[n]` and string literals, and refuses a declaration outside a `VAR` section (the tool reports that as
   "Invalid variable declaration").
+
+## Block memory over OPC UA, number guards in a library (2026-12-26, virtual controller, firmware 2026.6.1)
+
+`examples/devlib`, tests A4B, A4C, A4N, A4D. Proven on the controller unless marked.
+
+- **OPC UA visibility "All" publishes the inside of function blocks**, readable and writable for a user with write
+  rights: `Arp.Plc.Eclr/M.fbTA1.zF` (a filter's memory), `M.fbLIC01.zI` (a PID integral), user access level 3. REST
+  serves only `{ EHMI }` variables (`M.fbTA1.zF`: `NotExists`). With "Marked" only flagged variables show.
+- **An OPC UA client can write a NaN**, REST cannot (`TypeMismatch`). A NaN written into the filter memory of the
+  analog block made its value NaN for good, `Bad` stayed FALSE; the controller ran on. Writes of +infinity and 3E38
+  into 672 memory variables did not stop it either.
+- **An input of a function block cannot be written inside the block**: "Assignments to read-only variables are not
+  valid" (77 errors for guards that put the last good number back into the input pins). Work with a copy of the
+  pin; in-out pins and outputs can be written.
+- On the virtual controller the OPC UA server is off by default (feature `OPCUA` in
+  `/opt/plcnext/config/System/Scm/Default.scm.config`, then `systemctl restart plcnext` in the container), and its
+  firewall drops port 4840 (`nft` chain `plcnext_basic_filter`: `tcp dport 4840 drop comment "OPC UA"`); the host
+  maps only the web ports (8080 / 8443) to the bridge address, port 4840 answers on the field address.
+- A NaN in the first call after a warm start: the analog block as it was, with its debounce comparing `Raw < BadLo`
+  (FALSE for NaN), never became bad; with the strict check `NOT ((Raw > -1.1E12) AND (Raw < 1.1E12))` and "bad in
+  the first call at once" the pump interlocked on it got no run command in that call (first-call capture in MAIN).
+- In the offline runner the blocks as they were raised a DINT overflow on `TO_DINT` of a totaliser remainder of
+  1E39 (from an infinite flow); on the controller the same writes gave no stop (not traced further).
+
+- **A reading of the blocks found what the tests could not**: three signals (a totaliser's flow, a drive's speed feedback,
+  a valve's position feedback) had been guarded like parameters, so a NaN there was replaced by the last number
+  (the total went on counting, the drive stayed at speed). The signal tests did not show it because MAIN's own
+  parameter guard put the number back before the call. A guard that keeps the last good value belongs on settings
+  only; on a measurement it hides the fault. Also found: `TO_DINT` / `TO_INT` of large but valid numbers (a flow of
+  1E11 per cycle, a pulse quantity of 1E-12, 1E7 set hours, a gain of 5000 shown x 10 as INT) and a cycle time of
+  0 or below. Offline runner and controller (build `DEVLIB_061028`).
+- **A guard can make a fault of its own, and a guard in the caller can hide the block's.** A second reading found:
+  a fixed bound of 1E6 on the totaliser's pulse remainder, which legitimately grows up to `PulseQty`, stopped every
+  pulse above `PulseQty` 1E6; a thrown-away position or speed reference set to 0 drove a fail-open valve shut and a
+  running drive below its minimum speed (repaired: from the feedback); and the parameter test never reached the
+  blocks, because MAIN put the last good number back before the call (the old blocks passed it). Check every bound
+  against the largest legitimate value of its variable, restart a thrown-away reference from the feedback, and
+  put the bad value where only the block can catch it (here a hook between MAIN's guard and the call). A replaced
+  parameter now sets `ParLim`; every last-good copy starts at its pin's default; an alarm limit parked at 1E30 to
+  switch the alarm off is a right value (it was thrown away as no number). Build `DEVLIB_105048`.
+- **Engineer can lose its connection at the Stop of a warm start** (virtual controller, twice in one day): Start
+  then does nothing and the program stays stopped. `pxe.sh warmstart` reconnects after the Stop.

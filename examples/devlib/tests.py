@@ -44,8 +44,12 @@ class Test:
         self.stim, self.samples, self.checks, self.saved = [], [], [], {}
 
     def save(self, *names):
-        """remember values to restore at the end (shortened times, modes, test inputs)"""
-        self.saved.update({n: v for n, v in rd(*names).items() if n != "t"})
+        """remember values to restore at the end (shortened times, modes, test inputs): the first value saved of each
+        name; never one that is no number (a NaN test input left over cannot be written back over REST)"""
+        for n, v in rd(*names).items():
+            left = isinstance(v, float) and notnum(v) or isinstance(v, str) and v.strip().lower().lstrip("+-") in ("nan", "inf", "infinity")
+            if n != "t" and n not in self.saved and not left:
+                self.saved[n] = v
 
     def set(self, **kv):
         s = rd()
@@ -2011,10 +2015,194 @@ def RST5(T):
             not v["TS1_Fault"] and not v["TZ1_Fault"] and not v["TS1_RunCmd"], v)
 
 
+def notnum(x):
+    """NaN, +-infinity or beyond 1.1E12 (the guards' bound); REST gives a NaN as a float or as the text 'nan'"""
+    if isinstance(x, str):
+        try:
+            x = float(x)
+        except ValueError:
+            return True
+    return isinstance(x, float) and not (-1.1e12 < x < 1.1e12)
+
+
+def warmstart(T):
+    """Stop and warm start from Engineer's cockpit, then wait until the program answers again"""
+    out = subprocess.run([PXE, "warmstart"], capture_output=True, text=True)
+    T.check("Stop and warm start from the cockpit", out.returncode == 0, (out.stdout + out.stderr).strip().splitlines()[-1:])
+    for _ in range(30):
+        try:
+            rd("UPMS")
+            return
+        except Exception:                            # noqa: BLE001
+            time.sleep(2)
+
+
+def A4B(T):
+    """LT01's Raw out of range (0 mA) or NaN already in the FIRST call after a warm start: Bad at once, P01 (interlocked
+    on LT01 Bad) gets no run command in that call and counts no start"""
+    import gen
+    demo_start(T, 1.0)
+    T.save("T_RAWBAD")
+    T.watch(["P01_Running"], lambda s: s["P01_Running"], 30)
+    for kind, what in ((1, "NaN"), (2, "0 mA")):
+        T.set(T_RAWBAD=kind)
+        T.watch(["LT01_Bad", "P01_Running"], lambda s: s["LT01_Bad"] and not s["P01_Running"], 10)
+        n0 = rd("P01_Starts")["P01_Starts"]
+        warmstart(T)
+        time.sleep(5.0)
+        v = rd("FC_%s_BAD" % gen.RAWHOOK, "FC_%s_OUT" % gen.FCMOTOR, "P01_Starts", "P01_Running", "LT01_Bad")
+        T.samples.append(v)
+        T.check("Raw %s from the start: LT01 Bad in the first call, P01 no run command in it" % what,
+                v["FC_LT01_BAD"] and not v["FC_P01_OUT"], v)
+        T.check("Raw %s: no start counted, P01 not running 5 s later" % what,
+                v["P01_Starts"] == n0 and not v["P01_Running"] and v["LT01_Bad"], (n0, v["P01_Starts"], v["P01_Running"]))
+    T.set(T_RAWBAD=0, LT01_OpReset=True)
+    T.watch(["LT01_Bad"], lambda s: not s["LT01_Bad"], 10)
+
+
+def A4C(T):
+    """NaN, +infinity, -infinity and 3E38 in EVERY REAL parameter of every device, in turn. (1) MAIN's guard: written
+    into MAIN's variable (hook T_NANSET, as a field bus or an OPC UA client could write it): it keeps its last good
+    number in the same call. (2) The blocks alone: put into the pin in the call itself, after MAIN's guard, every
+    call (hook T_PINSET): the block works on (its outputs numbers, ParLim TRUE: the replacement shows), MAIN's
+    variable unchanged; ParLim clears when the pin is good again. (3) LIC01's Kp no number in every call over a warm
+    start: the block runs on (Out a number, ParLim; that the copy zgKp is retained, A4D proves). A pin the block itself follows (OpPos / OpOut /
+    OpSp / OpSpd) is only checked to be a number. The controller runs on, no page value becomes no number"""
+    import gen
+    cfg = gen.load()
+    pars = gen.gpars(cfg)
+    typ = {d["tag"]: d["type"] for d in cfg["devices"]}
+    outs = {t: ["%s_%s" % (t, p[1]) for p in gen.pins(ty) if p[0] == "VAR_OUTPUT" and p[2] == "REAL"]
+            for t, ty in typ.items()}
+    kinds = ((1, "NaN"), (2, "+inf"), (3, "-inf"), (4, "3E38"))
+    # (1) MAIN's guard
+    bad, t0 = [], rd()["t"]
+    for i, n in enumerate(pars, 1):
+        for k, what in kinds:
+            b = rd(n)[n]
+            wr(T_NANK=k, T_NANSET=i)
+            time.sleep(0.25)                         # two cycles: the pulse is taken and cleared
+            x = rd(n, "T_NANSET")
+            track = n.split("_", 1)[1] in ("OpPos", "OpOut", "OpSp", "OpSpd")
+            if x["T_NANSET"] != 0 or notnum(x[n]) or (not track and abs(x[n] - b) > 1e-6 * max(1.0, abs(b))):
+                bad.append([n, what, b, x[n]])
+    T.check("MAIN's guard: %d parameters x 4 kinds, each kept its number" % len(pars), not bad, bad[:10])
+    # (2) the blocks alone
+    T.save("T_PINSET", "T_PINK")
+    bad, shown, cleared = [], [], []
+    for i, n in enumerate(pars, 1):
+        tag = n.split("_", 1)[0]
+        b = rd(n)[n]
+        for k, what in kinds:
+            wr(T_PINK=k, T_PINSET=i)
+            time.sleep(0.3)                          # three calls with the pin no number
+            x = rd(n, "%s_ParLim" % tag, *outs[tag])
+            if any(notnum(x[o]) for o in outs[tag]) or notnum(x[n]):
+                bad.append([n, what, {o: x[o] for o in outs[tag] if notnum(x[o])}])
+            track = n.split("_", 1)[1] in ("OpPos", "OpOut", "OpSp", "OpSpd")
+            if not track and abs(x[n] - b) > 1e-6 * max(1.0, abs(b)):
+                bad.append([n, what, "MAIN's variable changed", b, x[n]])
+            if not x["%s_ParLim" % tag]:
+                shown.append([n, what])
+        wr(T_PINSET=0)
+        time.sleep(0.3)
+        if rd("%s_ParLim" % tag)["%s_ParLim" % tag]:
+            cleared.append(n)
+    t1 = rd()["t"]
+    T.check("the blocks alone: %d pins x 4 kinds, outputs and MAIN's variable numbers" % len(pars), not bad, bad[:10])
+    T.check("the blocks alone: ParLim TRUE while the pin is no number", not shown, shown[:10])
+    T.check("the blocks alone: ParLim FALSE again when the pin is good", not cleared, cleared[:10])
+    T.check("the controller ran on (controller time advanced)", t1 - t0 > 0.25 * 4 * len(pars), round(t1 - t0, 1))
+    T.check("then: page values that are no number", not page_notnum(), page_notnum()[:10])
+    # (3) a pin no number over a warm start: the retained copy
+    wr(T_PINK=1, T_PINSET=pars.index("LIC01_Kp") + 1)
+    time.sleep(1.0)
+    warmstart(T)
+    time.sleep(3.0)
+    v = rd("LIC01_Out", "LIC01_ParLim", "LIC01_Kp", "T_PINSET")
+    T.samples.append(v)
+    T.check("Kp pin no number in every call over a warm start (hook kept): LIC01 runs, Out a number, ParLim",
+            v["T_PINSET"] == pars.index("LIC01_Kp") + 1 and not notnum(v["LIC01_Out"]) and v["LIC01_ParLim"], v)
+    wr(T_PINSET=0)
+
+
+def page_notnum():
+    """the REAL page variables (not the test hooks, not the test devices' signal inputs) that are no number now"""
+    import gen
+    names = []
+    for line in open(os.path.join(HERE, "src", "MAIN", "Variables.var")):
+        s = line.split("(*")[0].strip()
+        if ": REAL" in s and "{ EHMI }" in s:
+            n = s.split(":")[0].strip()
+            if not n.startswith("T_") and n not in gen.SIGS:
+                names.append(n)
+    out = []
+    for i in range(0, len(names), 100):
+        v = rd(*names[i:i + 100])
+        out += [n for n in names[i:i + 100] if notnum(v[n])]
+    return out
+
+
+def A4N(T):
+    """a NaN in the signal input of each test device (TA1 Raw, TP1 Pv in Auto, TQ1 Flow while counting, TS1 SpdFb while
+    running at 50, TZ1 PosFb): TA1 Bad and its value held (50 %), TP1 forced (bad PV), TQ1 a bad flow (Status bit 1,
+    adds nothing), TS1 fault 6 (a speed that cannot be measured is a deviation) and not at speed, also with SpdDevLim 0,
+    TZ1 fault 2 (out of range), neither opened nor closed; no page value becomes no number"""
+    import gen
+    H = gen.hooked(gen.load())
+    analog_clean(T, TA1_Raw=ma(50.0))
+    pid_clean(T)
+    vsd_clean(T)
+    valvepos_clean(T)
+    total_clean(T)
+    T.save(*gen.SIGS)
+    T.set(TP1_OpMode=2, TQ1_Flow=5.0, TZ1_PosFb=50.0)
+    T.set(TS1_SpdDevLim=10.0, TS1_SpdDevTime=2.0, TS1_RampUp=50.0, TS1_SpdFb=50.0, TS1_OpSpd=50.0, TS1_OpMode=1)
+    T.set(TS1_OpStart=True)
+    T.set(TS1_RunFb=True)
+    s = T.watch(SK, lambda s: s["TS1_SpdRef"] >= 49.99 and s["TS1_Running"], 3)
+    time.sleep(1.0)
+    v0 = rd("TS1_AtSpeed", "TS1_Fault", "TQ1_FlowAct")
+    T.check("before: TS1 at speed 50, no fault; TQ1 counting 5", bool(s) and v0["TS1_AtSpeed"] and not v0["TS1_Fault"]
+            and abs(v0["TQ1_FlowAct"] - 5.0) < 0.01, v0)
+    for n in gen.SIGS:
+        wr(T_NANK=1, T_NANSET=H.index(n) + 1)
+        time.sleep(0.3)
+    time.sleep(1.0)
+    a = rd("TQ1_TotalDay")
+    time.sleep(4.0)
+    v = rd("TA1_Bad", "TP1_Forced", "TA1_Pv", "TP1_Out", "TQ1_Status", "TQ1_FlowAct", "TQ1_TotalDay", "TS1_Fault",
+           "TS1_FaultCode", "TS1_AtSpeed", "TS1_RunCmd", "TZ1_Fault", "TZ1_FaultCode", "TZ1_Opened", "TZ1_Closed", "TZ1_Pos")
+    T.samples += [v0, a, v]
+    T.check("TA1 Bad, TP1 forced", v["TA1_Bad"] and v["TP1_Forced"], v)
+    T.check("TQ1: a bad flow (Status bit 1), FlowAct 0, the total did not grow",
+            bool(int(v["TQ1_Status"]) & 2) and v["TQ1_FlowAct"] == 0.0 and v["TQ1_TotalDay"] == a["TQ1_TotalDay"], v)
+    T.check("TS1: fault 6, not at speed, run command off", v["TS1_Fault"] and v["TS1_FaultCode"] == 6
+            and not v["TS1_AtSpeed"] and not v["TS1_RunCmd"], v)
+    T.check("TZ1: fault 2, neither opened nor closed, Pos a number", v["TZ1_Fault"] and v["TZ1_FaultCode"] == 2
+            and not v["TZ1_Opened"] and not v["TZ1_Closed"] and not notnum(v["TZ1_Pos"]), v)
+    T.check("TA1: the value held while bad (50 %), a number", not notnum(v["TA1_Pv"]) and abs(v["TA1_Pv"] - 50.0) < 1.0, v["TA1_Pv"])
+    p = page_notnum()
+    T.check("page values that are no number", not p, p[:10])
+    # TS1 again with SpdDevLim 0 (no deviation supervision): a speed feedback that is no number still faults (6)
+    T.set(TS1_RunFb=False, TS1_SpdFb=0.0)
+    vsd_clean(T)
+    T.set(TS1_SpdDevLim=0.0, TS1_SpdDevTime=2.0, TS1_RampUp=50.0, TS1_SpdFb=50.0, TS1_OpSpd=50.0, TS1_OpMode=1)
+    T.set(TS1_OpStart=True)
+    T.set(TS1_RunFb=True)
+    s = T.watch(SK, lambda s: s["TS1_SpdRef"] >= 49.99 and s["TS1_Running"], 3)
+    wr(T_NANK=1, T_NANSET=H.index("TS1_SpdFb") + 1)
+    time.sleep(4.0)
+    w = rd("TS1_Fault", "TS1_FaultCode", "TS1_AtSpeed", "TS1_RunCmd")
+    T.samples.append(w)
+    T.check("TS1 with SpdDevLim 0: fault 6, run command off", bool(s) and w["TS1_Fault"] and w["TS1_FaultCode"] == 6
+            and not w["TS1_RunCmd"], w)
+    T.set(TS1_RunFb=False, TP1_OpMode=1)
+
 ORDER = [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, V1, V2, V3, V4, V5, V6, A1, A2, A3, A4, A5, A6,
          P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, PC, PT, SIM, TIM, STS,
          S1, S2, S3, S4, S5, S6, S7, Z1, Z2, Z3, Z4, Z5, Z6, Q1, Q2, Q3, Q4, Q5, Q6,
-         D1, D2, D3, D4, D5, P02, RST, RST5]
+         D1, D2, D3, D4, D5, P02, RST, RST5, A4B, A4C, A4N]
 STAGES = {"more": [M6, M7, M8, M9, M10, M11, V4, V5, A5, P5, P6, P7, P8],
           "later": [M2, M11, M12, M13, V2, V6, A5, A6, P9, P10, P11, PC, RST],     # changed or added in a later pass
           "stage1": [M1, M2, M3, M4, M5],                                       # the task's stages, section 5

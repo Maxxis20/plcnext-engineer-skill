@@ -12,7 +12,7 @@
   {
    "check": "after 1 s",
    "ok": true,
-   "value": 1.2
+   "value": 1.1
   },
   {
    "check": "restored and read back",
@@ -31,7 +31,7 @@
  ],
  "stimulus": [
   {
-   "t": 872.5,
+   "t": 725.2,
    "set": {
     "TV1_AutoCmd": false,
     "TV1_ZSO": false,
@@ -44,13 +44,13 @@
    }
   },
   {
-   "t": 872.5,
+   "t": 725.2,
    "set": {
     "TV1_OpReset": true
    }
   },
   {
-   "t": 873.1,
+   "t": 725.8,
    "set": {
     "TV1_ZSO": true,
     "TV1_ZSC": true
@@ -61,77 +61,77 @@
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 873.1
+   "t": 725.8
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 873.2
+   "t": 725.9
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 873.2
+   "t": 726.0
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 873.3
+   "t": 726.1
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 873.4
+   "t": 726.1
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 873.5
+   "t": 726.2
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 873.6
+   "t": 726.3
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 873.6
+   "t": 726.4
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 873.7
+   "t": 726.4
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 873.8
+   "t": 726.5
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 873.9
+   "t": 726.6
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 873.9
+   "t": 726.7
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 874.0
+   "t": 726.7
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 874.1
+   "t": 726.8
   },
   {
    "TV1_Fault": true,
    "TV1_FaultCode": 3,
-   "t": 874.2
+   "t": 726.9
   }
  ],
  "restored": {
@@ -144,6 +144,6 @@
   "TV1_OpMode": 2,
   "TV1_TravTime": 15.0
  },
- "when": "2026-12-10 20:31:26",
- "build": "DEVLIB_200915"
+ "when": "2026-12-26 13:18:55",
+ "build": "DEVLIB_125101"
 }

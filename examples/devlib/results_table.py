@@ -25,8 +25,10 @@ def short(v):
 def rows():
     import tests
     out = []
-    for fn in tests.ORDER:
-        p = os.path.join(HERE, "results", fn.__name__ + ".json")
+    names = [fn.__name__ for fn in tests.ORDER]
+    names[names.index("A4N") + 1:names.index("A4N") + 1] = ["A4D"]      # memtest.py (OPC UA into block memory)
+    for name in names:
+        p = os.path.join(HERE, "results", name + ".json")
         if not os.path.exists(p):
             continue
         d = json.load(open(p))

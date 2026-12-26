@@ -217,8 +217,15 @@ END_VAR
   (`{ Retain }` is not a pragma; proven over Stop and warm start, `reference/findings.md`, "A device library"); `DINT` arithmetic, `LN`, `EXP`, `SQRT`, `CASE ... ELSE` and `RTC.YEAR / MONTH / DAY` are proven
   (`reference/findings.md`, "Two programs in one project").
 - **NaN**: `>=` and `<=` are TRUE for a NaN (evaluated as NOT < / NOT >), the program does not stop and the NaN
-  spreads. Check a REAL from outside with strict comparisons, `(x > -1.0E30) AND (x < 1.0E30)`
-  (`reference/findings.md`, "NaN, warm start").
+  spreads. Check a REAL from outside with strict comparisons, `(x > -1.1E12) AND (x < 1.1E12)`
+  (`reference/findings.md`, "NaN, warm start"). OPC UA visibility "All" makes the inside of function blocks
+  writable (a NaN into a filter's memory): guard block memory too; an input pin cannot be written inside a block,
+  guard a copy (`examples/devlib/guards.py`; findings, "Block memory over OPC UA"). Keep-the-last-good-number is
+  for settings only: a measurement or feedback that is no number must make the device bad or faulted, never be
+  replaced quietly; a replaced setting shows (`ParLim`). Limit a REAL before `TO_DINT` / `TO_INT`, and a cycle time
+  `TS` to above 0. Check every bound of a memory guard against the largest legitimate value of its variable, start
+  a thrown-away reference again from the feedback (never 0), and test a block's guard with the bad value put where
+  only the block can catch it: a guard in the caller hides it.
 - Avoid IEC keywords and type names as variable names: `DT`, `T`, `EN`, `ENO`, `IN`, `TIME`, `DATE`
   (`Out` as an output pin is proven to compile). A
   variable named like a function or POU (`NEG`, `RS`) gives a warning; one named `LEN` clashes with `LEN`. A
