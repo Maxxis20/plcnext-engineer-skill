@@ -9,6 +9,16 @@ overview, operator pages with one shared pump faceplate, scripted tests with res
 task ("the task" below: a wastewater pumping station); its content in a user's words is in
 [PROMPT.md](PROMPT.md).
 
+**Known fault in this version: some inputs of the library blocks inside the pump block are not set by the program
+in every call.** The calls of `LibMotor` and `LibMotorVsd` in `FB_PUMP` leave local / remote (`LocRem`), the local
+buttons (`LocStart`, `LocStop`), the safety interlocks (`SafIlk1` to `SafIlk4`), the fourth permissive (`Perm4`),
+simulation (`Sim`) and, on the variable speed pumps, `DrvReady` unset. The counters (`LibTotal`) of each pump and
+of each station leave `FlowBad`, `Sim` and, in the station, `Run` unset. Not reachable as delivered: the example
+publishes no block internals (it sets no OPC UA visibility, and the pages reach only page variables). With OPC UA
+visibility "All", one write to such a pin would stay until the next download, for example local mode on a running
+pump. Offline test, every BOOL input of every library block written once with the opposite value: 150 of 324 stayed.
+What such a write does to the pumps and the station model was not run. Repaired in the next version.
+
 ## Status
 
 On a Virtual PLCnext Control 2000 (x86, firmware 2026.6.1), PLCnext Engineer 2026.6, 2026-12-11. The first build

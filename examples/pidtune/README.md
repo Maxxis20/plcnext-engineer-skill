@@ -13,6 +13,13 @@ three loops (the fast PI rule was not run on them). Do not apply the PID rule on
 repaired version. Measured in the offline runner (the program's own Structured Text, tuner, `LibPid` and plant
 model, 100 ms cycle); the run on the controller follows.
 
+**Also a known fault in this version: the calls of `LibPid` leave its simulation input `Sim` unset** (and
+`SpExt`, `SafeOut`, `DevLim`, `DevDly`; in `LibTune` `TSet` and `Band`). Not reachable as delivered: the example sets
+no OPC UA visibility, and the pages reach only page variables. With OPC UA visibility "All", one write of `Sim` TRUE
+would stay until the next download; by the block's own description the controller would then close on a simulated
+loop-back of its own output instead of the measurement (not run). Offline test, every BOOL input of every block
+written once with the opposite value: 3 of 48 stayed, `Sim` of the three loops. Repaired in the next version.
+
 **Unit conversion, one worked number** (the district heating hot water loop, T13): the relay measures the
 ultimate gain `Ku` 7.02 % output per % of span and the ultimate period `Tu` 13.27 s. Calm PI: `Kp` = 7.02 / 3.2 =
 2.193 % per % of span, `Ti` = 2.2 x 13.27 = 29.2 s. The example's PI takes a proportional band in K over a span of

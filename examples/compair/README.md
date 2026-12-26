@@ -17,6 +17,14 @@ Figures marked "rule of thumb" in the data files are typical values, not a maker
 "The task" in this example's files (README, tests, result files, block headers) means the full prompt in
 `PROMPT.md`: the requirements and pass limits the example was built and tested against.
 
+**Known fault in this version: the two energy counters inside the compressor block are not fully set by the program
+in every call.** The calls of `LibTotal` in `FB_COMP` leave `FlowBad` and `Sim` unset. Not reachable as delivered:
+the example publishes no block internals (it sets no OPC UA visibility, and the pages reach only page variables).
+With OPC UA visibility "All", one write to such a pin would stay until the next download: by the block's own
+description, with `FlowBad` TRUE the counter adds nothing, with `Sim` TRUE it counts its simulated flow instead of
+the power (not run). Offline test, every BOOL input of every block written once with the opposite value: 12 of 263
+stayed, these two pins of the six counters. Repaired in the next version.
+
 ## Status
 
 On a Virtual PLCnext Control 2000 (x86, base project `VPLC2000X86-2026.0`, firmware 2026.6.1), PLCnext Engineer
