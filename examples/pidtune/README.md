@@ -5,6 +5,14 @@ the measured value swing round its set value for several minutes. Someone who kn
 it, and can stop it. The tuner only proposes: nothing changes the controller's settings until the operator presses
 Apply, and Undo puts the old ones back.
 
+**Known fault in this version: the PID rule can make a loop unstable where the dead time is much longer than the
+lag.** The third rule (PID: `Kp` = `Ku` / 2.2, `Ti` = 2.2 `Tu`, `Td` = `Tu` / 6.3) was applied and the loop closed on
+three model loops with a lag of 5 s and a 10 % set value step: with a dead time of 20 s the loop settled; with
+30 s and 50 s it did not settle and swung between the output limits for good. The calm PI rule settled on all
+three loops (the fast PI rule was not run on them). Do not apply the PID rule on such a loop (a long pipe, a long transport time) until the
+repaired version. Measured in the offline runner (the program's own Structured Text, tuner, `LibPid` and plant
+model, 100 ms cycle); the run on the controller follows.
+
 **Unit conversion, one worked number** (the district heating hot water loop, T13): the relay measures the
 ultimate gain `Ku` 7.02 % output per % of span and the ultimate period `Tu` 13.27 s. Calm PI: `Kp` = 7.02 / 3.2 =
 2.193 % per % of span, `Ti` = 2.2 x 13.27 = 29.2 s. The example's PI takes a proportional band in K over a span of
@@ -79,7 +87,10 @@ output in %.
    are `VAR RETAIN`: after a restart they are back and put into the PID's variables again.
 
 A relay with hysteresis reads `Ku` low and `Tu` long against the exact ultimate values (model A: 6.70 / 47.8 s
-against 10.1 / 37.6 s): the error is on the safe side, the proposals are calmer than the rule intends.
+against 10.1 / 37.6 s): on this loop the proposals are calmer than the rule intends. That is not a rule: on the
+three loops with a dead time much longer than the lag (see "Known fault" above) the relay read `Ku` 9 to 23 %
+HIGH (1.297, 1.278, 1.275 against the exact 1.189, 1.098, 1.040), and there the proposals are less calm than the
+rule intends.
 
 Time: the model loops have a time-warp (`WARP`, at most 50): each 100 ms cycle runs `WARP` sub-steps of 0.1 s of
 model, tuner and PID together, so the result does not depend on the warp (warp 1 offline and 10 on the controller
