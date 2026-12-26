@@ -37,6 +37,15 @@ VAR_INPUT
     LvlInit : REAL := 0.8;          (* level at the first call, m *)
     VReset : BOOL;                  (* TRUE zeroes VIn, VPump, VOvf *)
     TS : REAL := 0.1;               (* model time per call, s (0.1..1.0) *)
+    FlowZero : BOOL;                (* flow meter reads 0 *)
+    MainK : REAL;                   (* rising main friction x this factor (0 = 1): a half shut valve on the main *)
+    FlowStBad : BOOL;               (* flow meter reports its own fault (status) *)
+    PumpVLoss : BOOL;               (* voltage lost at the pumps only, mains signal stays on *)
+    HiFlStick : BOOL;               (* high float hangs lifted *)
+    LoFlBroken : BOOL;              (* low float wire broken: reads down *)
+    SpdStick1 : BOOL;               (* speed feedback of pump 1 hangs *)
+    XNeg : REAL := -1.0;            (* NanAt puts SQRT(XNeg) into a signal: NaN (the REST interface refuses to write a NaN) *)
+    NanAt : INT;                    (* 1 transmitter mA, 2 flow meter, 3 pressure, 4 current pump 1, 5 speed pump 1 *)
 END_VAR
 
 VAR_OUTPUT
@@ -46,6 +55,7 @@ VAR_OUTPUT
     LoFloat : BOOL;                 (* low float lifted, level >= 0.30 m *)
     OvfSens : BOOL;                 (* overflow sensor, level >= 2.70 m *)
     Flow : REAL;                    (* flow meter, l/s (true sum +- 1 % noise) *)
+    FlowSt : BOOL;                  (* flow meter status: TRUE = healthy *)
     Press : REAL;                   (* rising main pressure at the gauge 3.5 m above the floor, kPa *)
     Mains : BOOL;                   (* mains present *)
     GenReady : BOOL;                (* generator ready (60 s after the mains failure, until mains return) *)
@@ -93,6 +103,9 @@ VAR_OUTPUT
 END_VAR
 
 VAR
+    zSpdHold1 : REAL;               (* test switch SpdStick1: the speed it hangs at *)
+    zSpdStOld1 : BOOL;
+    zNan : REAL;
     zInit : BOOL;                   (* FALSE until the first call has run *)
     zFac : ARRAY[0..23] OF REAL;    (* hourly inflow factors 00..23 h *)
     zSeed : DINT;                   (* Park-Miller generator state, 1..2147483646 *)
@@ -172,4 +185,10 @@ VAR
     cStDn : REAL := 3600.0;         (* storm ramp down, s *)
     cGenDly : REAL := 60.0;         (* generator ready after, s *)
     cGapT : REAL := 2.0;            (* no supply at the transfer back to mains, s *)
+END_VAR
+
+VAR RETAIN
+    (* the plant keeps its water over a warm start of the controller *)
+    zrLvl : REAL;
+    zrLvlOk : BOOL;
 END_VAR

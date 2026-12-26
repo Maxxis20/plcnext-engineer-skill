@@ -2,14 +2,14 @@
 
 Seven function block types for process devices with one shared faceplate per type, a small demo plant that uses
 them (15 devices: 8 of the plant, 7 free test instances), and the tests that prove them. Built from a written
-specification (pin tables, state logic, tests, page styles) and refined in several passes; "the brief" below is
+specification (pin tables, state logic, tests, page styles) and refined in several passes; "the task" below is
 that specification (its content is the full prompt in `PROMPT.md`). Example prompt:
 [PROMPT.md](PROMPT.md).
 
 ## Status
 
-On a Virtual PLCnext Control 2000 (x86, firmware 2026.6.1), PLCnext Engineer 2026.6: stages 1 to 4 of the brief
-are built and tested (2026-12-10). Stage 5, the brief's stretch stage (a motor on a variable speed drive, a valve
+On a Virtual PLCnext Control 2000 (x86, firmware 2026.6.1), PLCnext Engineer 2026.6: stages 1 to 4 of the task
+are built and tested (2026-12-10). Stage 5, the task's stretch stage (a motor on a variable speed drive, a valve
 with position feedback, a totaliser: `LibMotorVsd`, `LibValvePos`, `LibTotal`), is built on top and tested
 (2026-12-11). All results are in the table under "Tests".
 
@@ -45,10 +45,10 @@ instance `M` of `MAIN`, one DataLogger session per trended device (`Trend_<tag>`
 
 ## Pin tables as built
 
-Names as in the brief. What differs or is added:
+Names as in the task. What differs or is added:
 
 - Operator pins (`Op...`) are `VAR_IN_OUT`: the block clears its pulses (`OpStart`, `OpReset`, ...) and writes
-  back what the brief asks it to (`OpOut` on entering Man, `OpSp` on leaving Cas, the run state on Auto -> Man).
+  back what the task asks it to (`OpOut` on entering Man, `OpSp` on leaving Cas, the run state on Auto -> Man).
 - Added pins (additions, never renames): motor `RunCmd`, `StartWait`, `IlkAct`, `CntSet` + `SetHrs`, `SetHrsSvc`,
   `SetStarts`, `SetStartSvc`; valve `Sim`, `Mode`, `OpenCmd`, `Travel`, `IlkAct`; analog `PvMeas`; PID `Sim`,
   `Err`, `Trk`, `PvUsed`, `AlmDev`. Every type: `OpAck`, `OpReset`, `Unack`, `Status`, `ParLim`, and `TS`.
@@ -211,7 +211,7 @@ caller in another task must pass that task's interval, or every delay is off by 
   (`ARRAY[1..32] OF REAL`), inhibited while the `MaxStarts`-th newest is younger than `StartWin` (type default 6;
   the demo pump P01 has 20: a plant test starts it more often than a plant would). A start is recorded on the
   rising command (an unsuccessful start heats the motor too). Run time is counted in whole seconds (DINT) so
-  4000 h keep 1 s resolution. Auto or Local -> Man keeps the run state; Remote -> Local keeps it too (the brief
+  4000 h keep 1 s resolution. Auto or Local -> Man keeps the run state; Remote -> Local keeps it too (the task
   does not say: an assumption).
 - **Valve**: interlock or Fault -> fail position, else Man, else Auto. Travel supervision until the commanded end
   is first reached, then "left end position" (2 s), both limits (1 s). Man waits for the operator after an
@@ -220,7 +220,7 @@ caller in another task must pass that task's interval, or every delay is off by 
   63.2 % after `FiltT`), starts from the first good value and takes only in-band values, so a bad signal never
   pulls the value (before the first good value `Pv` is 0); limits with on-delay, no off-delay, hysteresis; while
   bad, limits hold and delays stop.
-- **PID**: D on the PV with the sign of e, so `Out = Kp e + I + zD` equals the brief's `Kp e + I - D`. Bumpless
+- **PID**: D on the PV with the sign of e, so `Out = Kp e + I + zD` equals the task's `Kp e + I - D`. Bumpless
   entry into control on the first cycle in Auto / Cas (also after tracking and after a healed PV): `I = Out -
   Kp e - D`. `OpOut` follows the output whenever Man does not set it, so entering Man and the end of tracking in
   Man are bumpless. Anti-windup by conditional integration at both limits. Sim: the PV is a 30 s first-order
@@ -301,7 +301,7 @@ same for the three stage 5 types.
 
 `devices.json`: one entry per device `{"tag", "type", "desc", "bind", "par", "ilk_text"}` plus `"plant"` for the
 model (tag `T01`, type `FB_TANK`). A binding is an ST expression over `TAG.Pin`, the plant's pins (`T01.RunFb`)
-and the globals `RUN`, `SupplyOk`; `not / and / or` allowed. The wiring of the brief:
+and the globals `RUN`, `SupplyOk`; `not / and / or` allowed. The wiring of the task:
 
 | Device | Bindings |
 |---|---|
@@ -631,7 +631,7 @@ In the order they happened; each earlier result was on an earlier build.
   the caller's (tested through `MAIN` in `RST`).
 - A block called in a task of another interval with the wrong `TS`.
 - Two browsers on the page at once (the shared selection); the page on a small screen.
-- `Td` together with `Ti` in a closed loop; tuning other than the brief's on the demo loop.
+- `Td` together with `Ti` in a closed loop; tuning other than the task's on the demo loop.
 - Stage 5, small things seen in the code and judged minor (not changed, not tested): a positioning valve's
   `FirstOut` clears in the cycle the interlock heals in Auto, when `AutoPos` is not the fail position (the same as
   `LibValve`); a `LibValvePos` fault 1 can be reset with the feedback slightly out of range near `FailPos` (fault
@@ -645,7 +645,7 @@ In the order they happened; each earlier result was on an earlier build.
 - `LibTotal`: `TotalDay` starts again from 0 at 2000000000 units without a count and without `ParLim` (the grand
   total has `Rolls` for this). Not reached in a test.
 
-## Deviations from the brief
+## Deviations from the task
 
 1. **Cycle time is passed, not measured**: `TS` comes from the task's interval through the generated program; a
    block cannot read its task's interval or a clock of enough resolution here. Not writable from a page or REST.
@@ -658,7 +658,7 @@ In the order they happened; each earlier result was on an earlier build.
 6. Analog and PID faceplates have no interlocks / maintenance tab (they have no interlocks or counters).
 7. (none)
 8. No SFC: nothing in this task is a sequence.
-9. The brief's stretch stage (a variable speed motor, a valve with position feedback, a totaliser) is built as
+9. The task's stretch stage (a variable speed motor, a valve with position feedback, a totaliser) is built as
    stage 5, with pins added beyond the TIA Portal build of the same library (next section).
 10. **Trends** are the platform's chart object, 10 minutes, PV / SP / output as blue / dark / orange lines (one
     recording session per device). What it cannot do: its clock labels are 12 hour (AM / PM), its legend prints the
@@ -736,7 +736,7 @@ What differs:
 
 PLCnext Engineer 2026.6: 0 errors; warnings, all the same: "The identifier 'Bad' is ambiguous between the variable
 'LibAnalog:Bad' and the enumeration value 'UA_StatusCodeEnum#Bad'. The value of the variable is used." `Bad` is
-the brief's pin name and the variable is what is meant, so it stays. Proven by this project: `VAR_IN_OUT` of
+the task's pin name and the variable is what is meant, so it stays. Proven by this project: `VAR_IN_OUT` of
 `BOOL`, `INT`, `REAL` written inside the block; `VAR RETAIN` in a block and in a program; `ARRAY[1..32] OF REAL`
 in a block, indexed by a variable; `STRING[8]` input with an initial value; `EXP`, `SQRT`, `TO_DINT`, `TO_REAL`;
 `visible` on buttons hiding them and stopping their clicks; the 100 ms task holding its cycle.

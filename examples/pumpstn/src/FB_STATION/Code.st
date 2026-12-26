@@ -7,18 +7,24 @@
      assists are the next Ready pumps after the lead; at LHigh or in float backup Force<p> lets start-limited
      and resting pumps start (the well beats the motor).
    - VSD pumps: FullTime s at 100 % after a VSD start (FlushTime when a flush is due), then the LIC output
-     (shared speed, never below NMin, computed from the main and the pump curve).
+     (shared speed, never below NMin, computed from the main and the pump curve); 100 % while a pump runs that the
+     level control does not set (the fixed-speed pump, or a pump in Man).
    - Transmitter fault (signal 10 s, frozen, contradiction with a float): level logic off, the float backup
      (FB_FLOATBK, its pump count BkCnt) runs the pumps at 100 %; the low float stops everything at once.
    - Storm: above LStart3, all available pumps running, level rising StormTime s -> all 100 % until LStart2.
    - Downstream hold: duty start HoldStart, one pump at NMin; own LHigh ends it until the well is at LStop.
-   - Supply chain PwrStep: mains lost -> nothing; stable supply PwrStab s -> pumps released PwrStag s apart up
-     to GenMax on the generator, 3 on mains. Pump-down chain PdStep: daily at PdHour one pump at 100 % to
+   - Supply chain PwrStep: mains or the supply at the pumps lost -> nothing; stable supply PwrStab s -> pumps
+     released PwrStag s apart up to GenMax on the generator, 3 on mains; pumps in Man count (StartOk<p>; MAIN
+     adds the commands of the other pumps in the same call).
+   - Flow meter: its status, or it reads less than the falling well shows (60 s), or below 1 l/s while the main's
+     pressure (pump curves as the limit) expects 5 l/s (30 s): latched, alarm; below 1 l/s against the pressure
+     for 5 s: not trusted yet. Not trusted: no capacity, no blockage search. Capacity = the meter's mean 15..60 s
+     after a single start. Pump-down chain PdStep: daily at PdHour one pump at 100 % to
      LSnore / low current / PdMax. Calculations: slope (120 s ring), inflow, capacity, shares, totals, overflow.
 
    PwrCond (what the supply step waits for):
-     1  mains lost                                            (step 0 -> 1)
-     2  mains back or generator ready                         (step 1 -> 2)
+     1  mains or the supply at the pumps lost                 (step 0 -> 1)
+     2  mains back or generator ready, with supply            (step 1 -> 2)
      3  supply stable for PwrStab s                           (step 2 -> 3; supply lost -> 1; mains back on generator -> 2 anew)
      4  one more pump every PwrStag s, up to the allowed      (step 3 -> 0 on mains, -> 4 on the generator)
      5  mains back (transfer stops the pumps) or generator lost   (step 4 -> 2 / 1)
@@ -164,21 +170,47 @@ END_IF;
 IF zLt1 AND (zGoodT >= 60.0 + TS - 0.001) THEN
     zLt1 := FALSE;
 END_IF;
-(* code 2: frozen, change below 5 mm in 600 s while a pump runs at full speed. Not while the overflow sensor is on:
-   the weir holds the level still with every pump at full speed (found in the storm test: the overflow volume was
-   flagged invalid by a false frozen fault) *)
-IF zFullAny AND NOT LvlBad AND NOT OvfSens THEN
+(* code 2: frozen, change below 5 mm in 600 s although the pumped flow rose: more pumps running, or the meter
+   up by more than 10 % (at least 2 l/s), both from their lowest point in the window, at least 120 s ago (a pump
+   just started has not moved the level yet: found in S4, the float backup's start), and a pump still runs. A level that stands still with a steady pumped flow
+   is no fault: in a storm the inflow can equal what the pumps give (found in another build of the same brief); nor
+   after pumps stopped: with no inflow the level stands still (found in the start-limit test S3). Not while the
+   overflow sensor is on: the weir holds the level still (found in the storm test S5) *)
+IF NOT LvlBad AND NOT OvfSens THEN
     IF ABS(Lvl - zFrzRef) >= 0.005 THEN
         zFrzRef := Lvl;
         zFrzT := 0.0;
-    ELSIF zFrzT < 1000000.0 THEN
-        zFrzT := zFrzT + TS;
+        zFrzQ0 := Flow;
+        zFrzN0 := zNR;
+        zFrzChg := FALSE;
+    ELSE
+        IF zFrzT < 1000000.0 THEN
+            zFrzT := zFrzT + TS;
+        END_IF;
+        IF (zNR > zFrzN0) OR (FlowOk AND (Flow - zFrzQ0 > MAX(2.0, 0.1 * ABS(zFrzQ0)))) THEN
+            IF NOT zFrzChg THEN
+                zFrzRiseT := 0.0;
+            END_IF;
+            zFrzChg := TRUE;
+        END_IF;
+        IF zFrzChg AND (zFrzRiseT < 1000000.0) THEN
+            zFrzRiseT := zFrzRiseT + TS;
+        END_IF;
+        IF zNR < zFrzN0 THEN            (* a rise is counted from the lowest point of the window: pumps stopped by *)
+            zFrzN0 := zNR;              (* the low float and started again are a rise *)
+        END_IF;
+        IF Flow < zFrzQ0 THEN
+            zFrzQ0 := Flow;
+        END_IF;
     END_IF;
 ELSE
     zFrzRef := Lvl;
     zFrzT := 0.0;
+    zFrzQ0 := Flow;
+    zFrzN0 := zNR;
+    zFrzChg := FALSE;
 END_IF;
-IF zFrzT >= 600.0 THEN
+IF (zFrzT >= 600.0) AND zFrzChg AND (zFrzRiseT >= 120.0) AND (zNR > 0) THEN   (* 120 s for the level to answer *)
     zrLt2 := TRUE;
 END_IF;
 (* code 3: high float lifted while the transmitter reads below 2.0 m (2 s, float splash) *)
@@ -249,14 +281,14 @@ END_IF;
 zPwrNext := PwrStep;
 CASE PwrStep OF
 0:  PwrCond := 1;                    (* on mains, normal *)
-    IF NOT Mains THEN
-        zPwrNext := 1;
+    IF (NOT Mains) OR (NOT Supply) THEN
+        zPwrNext := 1;               (* also the supply at the pumps alone (mains signal on): the same stop and restart *)
     END_IF;
 1:  PwrCond := 2;                    (* no supply *)
-    IF Mains THEN
+    IF Mains AND Supply THEN
         zSrcGen := FALSE;
         zPwrNext := 2;
-    ELSIF GenReady THEN
+    ELSIF GenReady AND Supply THEN
         zSrcGen := TRUE;
         zPwrNext := 2;
     END_IF;
@@ -264,6 +296,8 @@ CASE PwrStep OF
     IF zSrcGen AND Mains THEN
         zSrcGen := FALSE;            (* mains back while waiting on the generator: stabilise on mains *)
         PwrTime := 0.0;
+    ELSIF NOT Supply THEN
+        PwrTime := 0.0;              (* the 2 s transfer gap or a supply that comes and goes: count again *)
     ELSIF (zSrcGen AND NOT GenReady) OR ((NOT zSrcGen) AND (NOT Mains)) THEN
         zPwrNext := 1;
     ELSIF PwrTime >= PwrStab - 0.001 THEN
@@ -276,7 +310,7 @@ CASE PwrStep OF
     IF zSrcGen AND Mains THEN
         zSrcGen := FALSE;
         zPwrNext := 2;
-    ELSIF (zSrcGen AND NOT GenReady) OR ((NOT zSrcGen) AND (NOT Mains)) THEN
+    ELSIF (zSrcGen AND NOT GenReady) OR ((NOT zSrcGen) AND (NOT Mains)) OR (NOT Supply) THEN
         zPwrNext := 1;
     ELSIF zRelN >= zMaxN THEN
         IF zSrcGen THEN
@@ -289,7 +323,7 @@ CASE PwrStep OF
     IF Mains THEN
         zSrcGen := FALSE;            (* transfer back: the pumps stop, then the same staggered restart *)
         zPwrNext := 2;
-    ELSIF NOT GenReady THEN
+    ELSIF (NOT GenReady) OR (NOT Supply) THEN
         zPwrNext := 1;
     END_IF;
 ELSE
@@ -465,8 +499,20 @@ zN := MAX(zN, BkCnt);
 IF NOT LoFloat THEN
     zN := 0;                         (* the low float stops everything, in every mode *)
 END_IF;
-IF zN > NAllow THEN
-    zN := NAllow;
+(* pumps running by hand (Man) count against what the supply allows (found in another build: three pumps on a
+   generator for one) *)
+zNMan := 0;
+FOR i := 1 TO 3 DO
+    IF zRun[i] AND NOT (zAv[i] OR zBusy[i]) THEN
+        zNMan := zNMan + 1;
+    END_IF;
+END_FOR;
+zNAllowA := NAllow - zNMan;
+IF zNAllowA < 0 THEN
+    zNAllowA := 0;
+END_IF;
+IF zN > zNAllowA THEN
+    zN := zNAllowA;
 END_IF;
 IF zN < 0 THEN
     zN := 0;
@@ -495,7 +541,7 @@ IF zCnt > NWant THEN
     (* release the newest first: at once without supply or at the low float, else StagOff apart *)
     zDone := FALSE;
     WHILE (zCnt > NWant) AND NOT zDone DO
-        IF (NOT LoFloat) OR (zCnt > NAllow) OR (zStagT >= StagOff - 0.001) THEN
+        IF (NOT LoFloat) OR (zCnt > zNAllowA) OR (zStagT >= StagOff - 0.001) THEN
             zPick := 0;
             zBestS := -1;
             FOR i := 1 TO 3 DO
@@ -511,7 +557,7 @@ IF zCnt > NWant THEN
             ELSE
                 zDone := TRUE;
             END_IF;
-            IF LoFloat AND (zCnt <= NAllow) THEN
+            IF LoFloat AND (zCnt <= zNAllowA) THEN
                 zDone := TRUE;       (* a staggered release: one per call at most *)
             END_IF;
         ELSE
@@ -598,6 +644,10 @@ zPdP := zDuty;                       (* during a pump-down only one pump is want
 Req1 := zOn[1];
 Req2 := zOn[2];
 Req3 := zOn[3];
+(* a start by hand only while the supply allows one more pump; a pump the station wants may start *)
+StartOk1 := zOn[1] OR zRun[1] OR (zNR < NAllow);
+StartOk2 := zOn[2] OR zRun[2] OR (zNR < NAllow);
+StartOk3 := zOn[3] OR zRun[3] OR (zNR < NAllow);
 Force1 := zOn[1] AND zFrc;
 Force2 := zOn[2] AND zFrc;
 Force3 := zOn[3] AND zFrc;
@@ -607,6 +657,14 @@ Lead := zrLead;
 zVsdRun := FALSE;
 zVsdStart := FALSE;
 zLowSpd := FALSE;
+(* a pump runs that the level control does not set: the fixed-speed pump, or any pump not in Auto. A VSD pump at a
+   lower speed beside it has too little head and gives no flow (found in another build: false dry run) *)
+zFixRun := FALSE;
+FOR i := 1 TO 3 DO
+    IF zRun[i] AND ((NOT zVsd[i]) OR NOT (zAv[i] OR zBusy[i])) THEN
+        zFixRun := TRUE;
+    END_IF;
+END_FOR;
 FOR i := 1 TO 3 DO
     IF zVsd[i] AND zRun[i] THEN
         zVsdRun := TRUE;
@@ -632,7 +690,7 @@ IF NOT zVsdRun THEN
 END_IF;
 IF NOT zVsdRun THEN
     Phase := 0;
-ELSIF Storm OR BkAct OR LtFault OR (PdStep = 1) OR (PdStep = 2) THEN
+ELSIF Storm OR BkAct OR LtFault OR (PdStep = 1) OR (PdStep = 2) OR zFixRun THEN
     Phase := 4;
 ELSIF Hold THEN
     Phase := 5;
@@ -705,6 +763,85 @@ IF zSmpT >= 2.0 - 0.0001 THEN
     END_IF;
 END_IF;
 SlopeOk := (zNs >= 60) AND NOT LtFault;
+
+(* -- flow meter check: its own status, or it reads less than the falling well shows. With the pumps running the
+   meter (mean over the 120 s window) is the inflow plus A x the fall, so it cannot be below A x the fall. Only
+   while the well falls by at least 5 l/s worth and the level is well below the weir (the weir also lowers the
+   well). A meter stuck at 0 while the well does not fall (inflow near what the pumps give) is not found: its
+   status must be wired. Latched until the meter agrees with a falling well for 120 s (or its status is back and
+   nothing was implausible). Found in another build: a meter at 0 had healthy pumps cleaned and locked -- *)
+zFmQ := -Area * Slope * 1000.0;
+IF SlopeOk AND (zNR > 0) AND (zFmQ >= 5.0) AND (Lvl < LWeir - 0.10) AND NOT OvfSens THEN
+    IF zFMean < 0.5 * zFmQ - 2.0 THEN
+        zFmT := zFmT + TS;
+        zFmGoodT := 0.0;
+    ELSE
+        zFmT := 0.0;
+        IF zFMean >= 0.8 * zFmQ THEN
+            zFmGoodT := zFmGoodT + TS;
+        END_IF;
+    END_IF;
+ELSE
+    zFmT := 0.0;
+END_IF;
+IF zFmT >= 60.0 THEN
+    zFmLat := TRUE;
+END_IF;
+IF (zFmLat AND (zFmGoodT >= 120.0)) OR zRst THEN    (* or the operator's reset, after a repair of the meter *)
+    zFmLat := FALSE;
+    zFmT := 0.0;
+END_IF;
+IF zFmGoodT > 1000000.0 THEN
+    zFmGoodT := 1000000.0;
+END_IF;
+(* meter at 0 against the pressure of the rising main: the pressure above the outlet height is friction, so it
+   gives a flow (Kmain); a half shut main raises the pressure, so the running pumps' curves at their speed and that
+   head are the upper limit (a shut main: no flow expected). 30 s of a meter below 1 l/s against 5 l/s or more
+   latches the meter fault as the falling-well check does (found in another build: a meter stuck at 0 with a good
+   status was not found while the inflow is near one pump's capacity, the well then does not fall) *)
+zFpH := Press / 9.81 - (ZOut - ZGauge);
+zFpQm := 0.0;
+IF (zFpH > 0.0) AND (Kmain > 0.000001) THEN
+    zFpQm := SQRT(zFpH / Kmain);
+END_IF;
+zFpHp := Press / 9.81 + ZGauge - Lvl;
+zFpQc := 0.0;
+FOR i := 1 TO 3 DO
+    IF zRun[i] AND (Apc > 0.000001) THEN
+        zX := H0 * (zSpd[i] / 100.0) * (zSpd[i] / 100.0) - zFpHp;
+        IF zX > 0.0 THEN
+            zFpQc := zFpQc + SQRT(zX / Apc);
+        END_IF;
+    END_IF;
+END_FOR;
+zFpQ := MIN(zFpQm, zFpQc);
+IF LvlBad OR LtFault THEN                       (* the pump curves need the level: with a bad or frozen level the *)
+    zFpQ := 0.0;                                (* pressure blames nothing (found in another build) *)
+END_IF;
+IF (zNR > 0) AND (zFpQ >= 5.0) AND (Flow < 1.0) AND NOT LvlBad THEN
+    IF zFpT < 1000000.0 THEN
+        zFpT := zFpT + TS;
+    END_IF;
+ELSE
+    zFpT := 0.0;
+END_IF;
+IF zFpT >= 30.0 THEN
+    zFmLat := TRUE;
+END_IF;
+IF zFmLat AND (zFpQ >= 5.0) AND (Flow >= 0.5 * zFpQ) AND (zFmGoodT < 1000000.0) THEN
+    zFmGoodT := zFmGoodT + TS;                  (* the meter agrees with the pressure again *)
+END_IF;
+(* a meter at zero for 5 s while the pressure and the pump curves expect 5 l/s or more is not trusted at once (no
+   blockage search, no capacity), before the 30 s above latch it: a pump with a rag still gives some flow (about
+   12 l/s in the model). Not "a pump at full speed": a shut main gives 0 l/s at full speed (found in F17) *)
+IF (zFpQ >= 5.0) AND (Flow < 1.0) THEN
+    IF zFmZT < 1000000.0 THEN
+        zFmZT := zFmZT + TS;
+    END_IF;
+ELSE
+    zFmZT := 0.0;
+END_IF;
+FlowOk := FlowSt AND NOT zFmLat AND (zFmZT < 5.0);
 IF SlopeOk THEN
     QInEst := zFMean + Area * Slope * 1000.0;    (* meter (mean over the same window) + A x dL/dt *)
 ELSE
@@ -712,16 +849,18 @@ ELSE
     QInEst := Flow;
 END_IF;
 
-(* -- capacity: a start with no other pump running; level regression 15..60 s after it at 100 % speed, running
-   sums (t centred on 37.5 s); flow = -A x slope + the inflow estimate frozen at the start (valid only if all
-   pumps were off for the 120 s before it) -- *)
+(* -- capacity from the flow meter: a start with no other pump running, the mean of the meter 15..60 s after it
+   at 100 % speed. Not from the level: at a station downstream the inflow is the pumped flow of the station above,
+   which switches while it is measured (found in another build: Station 3 at 28 to 58 %, alarm). Needs a trusted
+   meter; 120 s with all pumps off before the start, as before -- *)
 FOR i := 1 TO 3 DO
     IF zRun[i] AND NOT zRunOld[i] THEN
-        IF (zNR = 1) AND (zOffT >= 120.0) AND SlopeOk AND NOT zBusy[i] THEN
+        IF (zNR = 1) AND (zOffT >= 120.0) AND FlowOk AND NOT zBusy[i] THEN
             CapP := i;
             zCapT := 0.0;
             zCapQ0 := QInEst;
             zCapN := 0.0;
+            zCapF := 0.0;
             zCapSx := 0.0;
             zCapSy := 0.0;
             zCapSxx := 0.0;
@@ -742,26 +881,17 @@ IF CapP > 0 THEN
     IF zRunOld[CapP] THEN            (* from the call after the start *)
         zCapT := zCapT + TS;
     END_IF;
-    IF (NOT zRun[CapP]) OR zBusy[CapP] OR (zNR > 1) OR LtFault THEN
+    IF (NOT zRun[CapP]) OR zBusy[CapP] OR (zNR > 1) OR NOT FlowOk THEN
         CapP := 0;
     ELSIF zCapT >= 15.0 - 0.001 THEN
         IF zSpd[CapP] < 99.0 THEN
             CapP := 0;
         ELSE
-            IF zCapN < 0.5 THEN
-                zCapY0 := Lvl;
-            END_IF;
-            zX := zCapT - 37.5;
-            zY := Lvl - zCapY0;
             zCapN := zCapN + 1.0;
-            zCapSx := zCapSx + zX;
-            zCapSy := zCapSy + zY;
-            zCapSxx := zCapSxx + zX * zX;
-            zCapSxy := zCapSxy + zX * zY;
+            zCapF := zCapF + Flow;
             IF zCapT >= 60.0 - 0.001 THEN
-                zCapD := zCapN * zCapSxx - zCapSx * zCapSx;
-                IF (zCapN >= 5.0) AND (zCapD > 0.0) THEN
-                    CapVal := -Area * (zCapN * zCapSxy - zCapSx * zCapSy) / zCapD * 1000.0 + zCapQ0;
+                IF zCapN >= 5.0 THEN
+                    CapVal := zCapF / zCapN;
                     zStb[CapP] := TRUE;
                 END_IF;
                 CapP := 0;
@@ -820,45 +950,47 @@ ELSE
 END_IF;
 
 (* ==== overflow: sensor on 10 s = start, off 60 s = end; start and end are the sensor's own edges; volume =
-   integral of 1.84 x WeirB x h^1.5 m3/s, h = Lvl - LWeir; with a transmitter fault duration only, flagged ==== *)
+   integral of 1.84 x WeirB x h^1.5 m3/s, h = Lvl - LWeir; with a transmitter fault duration only, flagged. The
+   running event lives in retained variables: a warm start in the middle of it goes on with it (found in another
+   build: the event was lost in a restart) ==== *)
 IF OvfSens THEN
-    IF zOvOnT < 1000000.0 THEN
-        zOvOnT := zOvOnT + TS;
+    IF zrOvOnT < 1000000.0 THEN
+        zrOvOnT := zrOvOnT + TS;
     END_IF;
-    zOvOffT := 0.0;
+    zrOvOffT := 0.0;
 ELSE
-    IF zOvOffT < 1000000.0 THEN
-        zOvOffT := zOvOffT + TS;
+    IF zrOvOffT < 1000000.0 THEN
+        zrOvOffT := zrOvOffT + TS;
     END_IF;
-    zOvOnT := 0.0;
+    zrOvOnT := 0.0;
 END_IF;
-IF OvfSens AND NOT zOvOld AND NOT Ovf THEN       (* a new candidate event *)
-    zOvStart := Clk;
-    zOvDay := DayNo;
-    OvfDur := 0.0;
-    OvfVol := 0.0;
-    OvfFlag := FALSE;
+IF OvfSens AND NOT zOvOld AND NOT zrOvf THEN       (* a new candidate event *)
+    zrOvSt := Clk;
+    zrOvDayR := DayNo;
+    zrOvfDur := 0.0;
+    zrOvfVol := 0.0;
+    zrOvfFlag := FALSE;
 END_IF;
 IF zOvOld AND NOT OvfSens THEN                   (* the sensor's last fall is the end *)
-    zOvEnd := Clk;
-    zOvEndDur := OvfDur;
+    zrOvEn := Clk;
+    zrOvEnDur := zrOvfDur;
 END_IF;
 zOvOld := OvfSens;
-zOvTrack := OvfSens OR Ovf;
+zOvTrack := OvfSens OR zrOvf;
 IF zOvTrack THEN
-    OvfDur := OvfDur + TS;
+    zrOvfDur := zrOvfDur + TS;
     IF LtFault THEN
-        OvfFlag := TRUE;
+        zrOvfFlag := TRUE;
     ELSIF Lvl > LWeir THEN
         zH := Lvl - LWeir;
-        OvfVol := OvfVol + 1.84 * WeirB * zH * SQRT(zH) * TS;
+        zrOvfVol := zrOvfVol + 1.84 * WeirB * zH * SQRT(zH) * TS;
     END_IF;
 END_IF;
-IF (NOT Ovf) AND (zOvOnT >= 10.0 + TS - 0.001) THEN
-    Ovf := TRUE;
+IF (NOT zrOvf) AND (zrOvOnT >= 10.0 + TS - 0.001) THEN
+    zrOvf := TRUE;
 END_IF;
-IF Ovf AND (zOvOffT >= 60.0 + TS - 0.001) THEN   (* end: log it, newest first *)
-    Ovf := FALSE;
+IF zrOvf AND (zrOvOffT >= 60.0 + TS - 0.001) THEN   (* end: log it, newest first *)
+    zrOvf := FALSE;
     FOR k := 1 TO 2 DO
         i := 4 - k;
         zrOvDay[i] := zrOvDay[i - 1];
@@ -868,18 +1000,22 @@ IF Ovf AND (zOvOffT >= 60.0 + TS - 0.001) THEN   (* end: log it, newest first *)
         zrOvVol[i] := zrOvVol[i - 1];
         zrOvFlag[i] := zrOvFlag[i - 1];
     END_FOR;
-    zrOvDay[1] := zOvDay;
-    zrOvStart[1] := zOvStart;
-    zrOvEnd[1] := zOvEnd;
-    zrOvDur[1] := zOvEndDur;
-    IF OvfFlag THEN
+    zrOvDay[1] := zrOvDayR;
+    zrOvStart[1] := zrOvSt;
+    zrOvEnd[1] := zrOvEn;
+    zrOvDur[1] := zrOvEnDur;
+    IF zrOvfFlag THEN
         zrOvVol[1] := 0.0;
     ELSE
-        zrOvVol[1] := OvfVol;
+        zrOvVol[1] := zrOvfVol;
     END_IF;
-    zrOvFlag[1] := OvfFlag;
+    zrOvFlag[1] := zrOvfFlag;
     zrOvN := zrOvN + 1;
 END_IF;
+Ovf := zrOvf;
+OvfDur := zrOvfDur;
+OvfVol := zrOvfVol;
+OvfFlag := zrOvfFlag;
 OvN := zrOvN;
 Ov1Day := zrOvDay[1];
 Ov1Start := zrOvStart[1];
@@ -901,9 +1037,14 @@ Ov3Vol := zrOvVol[3];
 Ov3Flag := zrOvFlag[3];
 
 (* ==== alarms: on-delay inside, drop when the cause is gone (acknowledged in the alarm list) ==== *)
-AlmOvf := zOvOnT >= 10.0 + TS - 0.001;
+AlmOvf := zrOvOnT >= 10.0 + TS - 0.001;
 AlmHiFloat := HiFloat;
-IF zNAv = 0 THEN
+(* no pump can run: none available, or the low float holds every pump off although the transmitter (healthy)
+   reads above the stop level or the high float is lifted: a broken float wire or a transmitter frozen high --
+   either way nothing pumps, a call-out (found in another build: a broken low float wire stopped every pump
+   without a call-out) *)
+zLoBlk := (NOT LoFloat) AND (((NOT LvlBad) AND (Lvl > LStop + 0.05)) OR HiFloat);
+IF (zNAv = 0) OR zLoBlk THEN
     IF zTNoPump < 1000000.0 THEN
         zTNoPump := zTNoPump + TS;
     END_IF;
@@ -938,6 +1079,16 @@ ELSE
     zTStarts := 0.0;
 END_IF;
 AlmStarts := zTStarts >= 60.0 + TS - 0.001;
+AlmFm := (NOT FlowSt) OR zFmLat;               (* the meter's status, or a check latched it (30 s against the
+                                                pressure, 60 s against the falling well); the 5 s rule only stops trusting it *)
+IF Mains AND NOT Supply THEN         (* mains signal on, the pumps without supply *)
+    IF zPsT < 1000000.0 THEN
+        zPsT := zPsT + TS;
+    END_IF;
+ELSE
+    zPsT := 0.0;
+END_IF;
+AlmPSup := zPsT >= 10.0 + TS - 0.001;
 
 (* ==== state for the page ==== *)
 NRun := zNR;

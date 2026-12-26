@@ -1,0 +1,20 @@
+{
+ "test": "F9",
+ "doc": "the wire of the low float breaks at a normal level: a priority-1 alarm within 10 s",
+ "build": "PUMPSTN_013910",
+ "backend": "controller",
+ "wall_s": 13.2,
+ "model_s": 67,
+ "pass": true,
+ "checks": [
+  {
+   "name": "priority-1 alarm",
+   "expected": "within 10 s",
+   "got": 6,
+   "ok": true
+  }
+ ],
+ "notes": [
+  "alarms: [('nopump', 0, 1), ('lt', 0, 2)]"
+ ]
+}

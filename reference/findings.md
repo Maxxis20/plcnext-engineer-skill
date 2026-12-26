@@ -902,3 +902,30 @@ variables, three pages of up to 900 objects.
   (`fb.PE[i]`); a comment spanning lines inside a declaration block is refused.
 - A PI with a 0.5 K dead zone stays up to 0.5 K away from its set value: settle checks need dead zone plus margin.
 
+
+## NaN, warm start, fault tests from another build (2026-12-25, virtual controller, firmware 2026.6.1)
+
+`examples/pumpstn`, tests `faults.py` F1..F21. Proven on the controller unless marked.
+
+- **A NaN makes `>=` and `<=` TRUE**: they are evaluated as `NOT <` and `NOT >`. `<`, `>`, `=` give FALSE, `<>` TRUE.
+  So the range check `(x >= -1.0E30) AND (x <= 1.0E30)` lets a NaN through (it did, on the controller, while it
+  passed in an offline runner with IEEE rules). Use strict comparisons: `(x > -1.0E30) AND (x < 1.0E30)` is FALSE
+  for NaN and for +-infinity. `LIMIT`, `MAX`, `MIN`, `ABS` and `x - x` return NaN; `ABS(x) < 1.0E30` is FALSE.
+- A NaN does **not** stop the program: `SQRT` of a negative number gives NaN, comparisons and `TO_DINT` (gives 0)
+  go on, the controller keeps running (the TwinCAT runtime stops on the first comparison). The NaN spreads instead:
+  it stayed in a first-order filter and a regression for good, until the next download.
+- The REST interface refuses to write NaN (`TypeMismatch`), and the page cannot enter one: to test a NaN, make it
+  in the program (`SQRT` of a variable set to -1, behind a test switch).
+- `pxe.sh warmstart` keeps `VAR RETAIN` of blocks and of the program; an output cannot be retained, so a retained
+  working copy is kept and the output written from it every call. A model clock and an event in progress survived
+  this way (F15).
+- The offline runner (`examples/pumpstn/offline/stsim.py`) now evaluates the comparisons `>=` and `<=` as the
+  controller does; with that it reproduced the controller's NaN failure. A NaN also goes through `MIN`, `MAX` and
+  `LIMIT` there, `TO_DINT` / `TO_INT` of a NaN give 0, and a REAL division by zero gives infinity (IEEE; the last one
+  not checked on the controller). Its REAL is 64-bit: 1E38 x 10 overflows to infinity in the 32-bit REAL of the controller, offline it stays a number.
+- A guard needs every REAL parameter a client can write, not a list kept by hand: the pump station's generator takes
+  them from the blocks' pin tables (100 per station), the test F21 writes NaN, +-infinity and 3E38 into each in turn.
+  A field signal that is no number keeps its last number (current, speed, power, pressure): a 0 in its place read as
+  a pump running dry and stopped a healthy pump. It also takes a comment over several lines in a declaration,
+  `STRING[n]` and string literals, and refuses a declaration outside a `VAR` section (the tool reports that as
+  "Invalid variable declaration").

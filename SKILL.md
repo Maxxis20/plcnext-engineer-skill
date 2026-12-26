@@ -216,6 +216,9 @@ END_VAR
 - Names are not case sensitive: a local `rT` clashes with an input `RT`. Retained variables go in their own section `VAR RETAIN ... END_VAR`
   (`{ Retain }` is not a pragma; proven over Stop and warm start, `reference/findings.md`, "A device library"); `DINT` arithmetic, `LN`, `EXP`, `SQRT`, `CASE ... ELSE` and `RTC.YEAR / MONTH / DAY` are proven
   (`reference/findings.md`, "Two programs in one project").
+- **NaN**: `>=` and `<=` are TRUE for a NaN (evaluated as NOT < / NOT >), the program does not stop and the NaN
+  spreads. Check a REAL from outside with strict comparisons, `(x > -1.0E30) AND (x < 1.0E30)`
+  (`reference/findings.md`, "NaN, warm start").
 - Avoid IEC keywords and type names as variable names: `DT`, `T`, `EN`, `ENO`, `IN`, `TIME`, `DATE`
   (`Out` as an output pin is proven to compile). A
   variable named like a function or POU (`NEG`, `RS`) gives a warning; one named `LEN` clashes with `LEN`. A

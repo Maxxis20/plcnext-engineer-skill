@@ -25,7 +25,10 @@
      step 3 reverse      SeqCond 4  reverse run 10 s at 30 % over
      step 5 stop (rev.)  SeqCond 5  drive stopped after reverse: run feedback off and speed <= 5 %
      step 4 flush        SeqCond 6  run 60 s at 100 % over (-> step 0, normal running)
-   Any step -> 0 (abort): not Auto, Req off, no supply, a fault, a dry-run stop, a lockout. *)
+   Any step -> 0 (abort): not Auto, Req off, no supply, a fault, a dry-run stop, a lockout. An abort to Man or Off
+   stops the drive (it would keep the reverse run by hand). Steps 1 and 5 wait at most 30 s for standstill, then
+   fault 13 (locked, operator reset). No blockage search while the station does not trust the meter (FlowOk).
+   StartOk from the station is a start permissive in every mode: the supply allows this pump. *)
 
 (* ==== first call after a program start ==== *)
 IF NOT zFirst THEN
@@ -205,6 +208,9 @@ ELSE
 END_IF;
 
 (* ---- anti-ragging: detection (chain idle), cycles in the last 1800 s; operator reset of Blocked ---- *)
+IF zRstOp THEN
+    zrSeqFlt := FALSE;
+END_IF;
 IF zRstOp AND zrBlocked THEN
     zrBlocked := FALSE;             (* pump cleaned: the cycle history starts again *)
     FOR zI := 1 TO 8 DO
@@ -219,7 +225,7 @@ FOR zI := 1 TO 8 DO
 END_FOR;
 zRagDet := FALSE;
 zRagCond := (zStep = 0) AND (zDrvMode = 2) AND RunFb AND (zSpd >= 95.0) AND (zQBase > 0.0)
-            AND (QShare < 0.5 * zQBase) AND (Cur >= 0.8 * zIBase);
+            AND (QShare < 0.5 * zQBase) AND (Cur >= 0.8 * zIBase) AND FlowOk;   (* no search without a trusted meter *)
 IF zRagCond THEN
     IF zRagT >= 30.0 - 0.001 THEN
         zRagDet := TRUE;
@@ -233,12 +239,19 @@ END_IF;
 
 (* ---- what holds the pump off; minimum run ---- *)
 zProtOk := NOT zrThLock AND NOT zrBlocked AND NOT zrDryFlt AND NOT zDryWait AND LoFloat AND NOT zDrvFlt
-           AND NOT zDrvTrip;
+           AND NOT zDrvTrip AND NOT zrSeqFlt;
 zMinHold := zDrvCmd AND (zRunT < MinRun - 0.001) AND NOT NoMinRun;   (* a pump-down ends at the snore level, not after MinRun *)
 
 (* ==================== 2. anti-ragging chain (moves only the step) ==================== *)
 IF zStep <> 0 THEN
     zSeqT := zSeqT + TS;           (* time in the step: 0 in the call of the transition, then + TS per call *)
+END_IF;
+(* a stop step that does not end: the drive did not report standstill in 30 s (speed feedback hangs?). The
+   cleaning is given up and the pump locked, fault 13 (found in another build: a cleaning that never ended) *)
+zSeqStuck := ((zStep = 1) OR (zStep = 5)) AND (zSeqT >= 30.0 - 0.001);
+IF zSeqStuck THEN
+    zrSeqFlt := TRUE;
+    zProtOk := FALSE;
 END_IF;
 zAbort := (zStep <> 0) AND ((zDrvMode <> 2) OR (NOT Req) OR (NOT Supply) OR (NOT zProtOk));
 IF zAbort THEN
@@ -328,6 +341,10 @@ END_IF;
 zOpMode := OpMode;
 zOpStart := OpStart;
 zOpStop := OpStop;
+IF zAbort AND (zDrvMode <> 2) THEN
+    zOpStop := TRUE;                (* the chain left for Man / Off: stop (a reverse run must not go on by hand;
+                                       found in another build: reverse at full speed without end) *)
+END_IF;
 zOpAck := OpAck;
 zOpSpd := OpSpd;
 zDrvRst := zRstOp;
@@ -337,7 +354,7 @@ zCmdPrev := zDrvCmd;
 IF Vsd THEN
     zVsd(AutoCmd := zAutoCmd, RunFb := RunFb, OvlOk := OvlOk, ResetIn := zAutoRst,
          PrcIlk1 := zPrc1, PrcIlk2 := Supply, PrcIlk3 := NOT zrBlocked,
-         Perm1 := Supply, Perm2 := zPerm2, Perm3 := zPerm3,
+         Perm1 := Supply AND StartOk, Perm2 := zPerm2, Perm3 := zPerm3,
          AutoSpd := zAutoSpd, SpdFb := SpdFb, DrvOk := DrvOk,
          FbLoss := 3.0, MaxStarts := zMaxSt, StartWin := StartWin,
          SpdMin := 25.0, RampUp := 20.0, RampDn := 20.0, RampStop := FALSE, SpdDevLim := zDevLim, TS := TS,
@@ -356,7 +373,7 @@ IF Vsd THEN
 ELSE
     zMot(AutoCmd := zAutoCmd, RunFb := RunFb, OvlOk := OvlOk, ResetIn := zAutoRst,
          PrcIlk1 := zPrc1, PrcIlk2 := Supply, PrcIlk3 := NOT zrBlocked,
-         Perm1 := Supply, Perm2 := zPerm2, Perm3 := zPerm3,
+         Perm1 := Supply AND StartOk, Perm2 := zPerm2, Perm3 := zPerm3,
          FbLoss := 3.0, MaxStarts := zMaxSt, StartWin := StartWin, TS := TS,
          OpMode := zOpMode, OpStart := zOpStart, OpStop := zOpStop, OpSvcDone := zSvc,
          OpReset := zDrvRst, OpAck := zOpAck, CntSet := zCntSet);
@@ -568,11 +585,13 @@ M3 := zTotM3.Total;
 M3Day := zTotM3.TotalDay;
 Kwh := zTotKwh.Total;
 KwhDay := zTotKwh.TotalDay;
-Fault := zrThLock OR zrBlocked OR zrDryFlt OR zDrvTrip OR (zDrvFlt AND (zDrvCode <> 4));
+Fault := zrThLock OR zrBlocked OR zrDryFlt OR zrSeqFlt OR zDrvTrip OR (zDrvFlt AND (zDrvCode <> 4));
 IF zrThLock THEN
     FaultCode := 10;
 ELSIF zrBlocked THEN
     FaultCode := 12;
+ELSIF zrSeqFlt THEN
+    FaultCode := 13;
 ELSIF zrDryFlt THEN
     FaultCode := 11;
 ELSIF zDrvFlt THEN
@@ -581,7 +600,7 @@ ELSE
     FaultCode := 0;
 END_IF;
 Avail := (zDrvMode = 2) AND NOT zDrvFlt AND NOT zDrvTrip AND NOT zrThLock AND NOT zrBlocked AND NOT zrDryFlt
-         AND NOT zDryWait;
+         AND NOT zDryWait AND NOT zrSeqFlt;
 Ready := Avail AND (RunFb OR Busy OR Force OR ((NOT StartLim) AND NOT zResting));
 IF Fault THEN
     State := 2;

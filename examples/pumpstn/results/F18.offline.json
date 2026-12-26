@@ -1,0 +1,26 @@
+{
+ "test": "F18",
+ "doc": "a steady overflow (level at the weir, all pumps at full speed), then a pump trips: no 'transmitter frozen'",
+ "build": "offline",
+ "backend": "offline",
+ "wall_s": 4.0,
+ "model_s": 4845,
+ "pass": true,
+ "checks": [
+  {
+   "name": "overflow, level at the weir",
+   "expected": "within 3 h",
+   "got": 345,
+   "ok": true
+  },
+  {
+   "name": "Pump02 tripped in the overflow, 1 h: transmitter fault codes",
+   "expected": "none (0 only)",
+   "got": [
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

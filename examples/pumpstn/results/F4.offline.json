@@ -1,0 +1,44 @@
+{
+ "test": "F4",
+ "doc": "Man pressed during the reverse run of a cleaning: the pump stops; the operator's next start is forwards",
+ "build": "offline",
+ "backend": "offline",
+ "wall_s": 0.3,
+ "model_s": 297,
+ "pass": true,
+ "checks": [
+  {
+   "name": "Pump01 runs in reverse",
+   "expected": "within 1800 s",
+   "got": 67,
+   "ok": true
+  },
+  {
+   "name": "Man in the reverse run, 10 s later: running, reverse",
+   "expected": [
+    false,
+    false
+   ],
+   "got": [
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "name": "operator's start in Man: running, reverse, speed",
+   "expected": [
+    true,
+    false,
+    100
+   ],
+   "got": [
+    true,
+    false,
+    100
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

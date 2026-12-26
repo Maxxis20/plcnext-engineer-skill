@@ -5,7 +5,7 @@ values), checks, verdict. Times the test shortens are restored afterwards.
 
     PXC_URL=https://<controller> python3 tests.py M1 M2 ...     one or more tests
     python3 tests.py all                                         every test in the order of the table
-    python3 tests.py stage1 | stage2 | stage3 | stage5           the tests of one stage of the brief
+    python3 tests.py stage1 | stage2 | stage3 | stage5           the tests of one stage of the task
     python3 tests.py keep save | keep restore                    LibMotor counters around a download (they are
                                                                  retained in the block, VAR RETAIN: see keep())
 
@@ -22,7 +22,7 @@ import px                                            # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
 PXE = os.environ.get("PXE") or os.path.join(HERE, "../../scripts/pxe.sh")    # the driver, for the restart tests
-CYCLE = 0.1                                          # s, the task; tolerances are as the brief states plus one cycle
+CYCLE = 0.1                                          # s, the task; tolerances are as the task states plus one cycle
 I = "M."
 
 
@@ -2017,7 +2017,7 @@ ORDER = [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, V1, V2, V3, V4,
          D1, D2, D3, D4, D5, P02, RST, RST5]
 STAGES = {"more": [M6, M7, M8, M9, M10, M11, V4, V5, A5, P5, P6, P7, P8],
           "later": [M2, M11, M12, M13, V2, V6, A5, A6, P9, P10, P11, PC, RST],     # changed or added in a later pass
-          "stage1": [M1, M2, M3, M4, M5],                                       # the brief's stages, section 5
+          "stage1": [M1, M2, M3, M4, M5],                                       # the task's stages, section 5
           "stage2": [V1, V2, V3, A1, A2, A3, A4, P1, P2, P3, P4, PC, PT, SIM, TIM],
           "stage3": [D1, D2, D3, D4, P02],
           "stage5": [S1, S2, S3, S4, S5, S6, S7, Z1, Z2, Z3, Z4, Z5, Z6, Q1, Q2, Q3, Q4, Q5, Q6, D5]}

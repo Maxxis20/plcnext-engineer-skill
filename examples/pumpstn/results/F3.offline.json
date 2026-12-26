@@ -1,0 +1,30 @@
+{
+ "test": "F3",
+ "doc": "a VSD pump beside the fixed-speed pump: it runs at 100 % (at a lower speed it gives no flow), no dry run",
+ "build": "offline",
+ "backend": "offline",
+ "wall_s": 8.6,
+ "model_s": 10805,
+ "pass": true,
+ "checks": [
+  {
+   "name": "Pump01 and Pump03 ran together",
+   "expected": "yes",
+   "got": 8831,
+   "ok": true
+  },
+  {
+   "name": "lowest speed of Pump01 beside Pump03, 10 s after both run",
+   "expected": ">= 99 %",
+   "got": 100.0,
+   "ok": true
+  },
+  {
+   "name": "Pump01 dry-run stops",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

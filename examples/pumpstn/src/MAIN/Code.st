@@ -14,100 +14,109 @@ IF NOT xInit THEN
     ALs[9] := 1; ALp[9] := 0; ALk[9] := 13; ALpr[9] := 2;
     ALs[10] := 1; ALp[10] := 0; ALk[10] := 16; ALpr[10] := 3;
     ALs[11] := 1; ALp[11] := 0; ALk[11] := 19; ALpr[11] := 3;
-    ALs[12] := 1; ALp[12] := 1; ALk[12] := 6; ALpr[12] := 2;
-    ALs[13] := 1; ALp[13] := 1; ALk[13] := 7; ALpr[13] := 2;
-    ALs[14] := 1; ALp[14] := 1; ALk[14] := 8; ALpr[14] := 2;
-    ALs[15] := 1; ALp[15] := 1; ALk[15] := 9; ALpr[15] := 2;
-    ALs[16] := 1; ALp[16] := 1; ALk[16] := 14; ALpr[16] := 2;
-    ALs[17] := 1; ALp[17] := 1; ALk[17] := 15; ALpr[17] := 3;
-    ALs[18] := 1; ALp[18] := 1; ALk[18] := 17; ALpr[18] := 3;
-    ALs[19] := 1; ALp[19] := 1; ALk[19] := 18; ALpr[19] := 3;
-    ALs[20] := 1; ALp[20] := 2; ALk[20] := 6; ALpr[20] := 2;
-    ALs[21] := 1; ALp[21] := 2; ALk[21] := 7; ALpr[21] := 2;
-    ALs[22] := 1; ALp[22] := 2; ALk[22] := 8; ALpr[22] := 2;
-    ALs[23] := 1; ALp[23] := 2; ALk[23] := 9; ALpr[23] := 2;
-    ALs[24] := 1; ALp[24] := 2; ALk[24] := 14; ALpr[24] := 2;
-    ALs[25] := 1; ALp[25] := 2; ALk[25] := 15; ALpr[25] := 3;
-    ALs[26] := 1; ALp[26] := 2; ALk[26] := 17; ALpr[26] := 3;
-    ALs[27] := 1; ALp[27] := 2; ALk[27] := 18; ALpr[27] := 3;
-    ALs[28] := 1; ALp[28] := 3; ALk[28] := 6; ALpr[28] := 2;
-    ALs[29] := 1; ALp[29] := 3; ALk[29] := 7; ALpr[29] := 2;
-    ALs[30] := 1; ALp[30] := 3; ALk[30] := 8; ALpr[30] := 2;
-    ALs[31] := 1; ALp[31] := 3; ALk[31] := 9; ALpr[31] := 2;
-    ALs[32] := 1; ALp[32] := 3; ALk[32] := 14; ALpr[32] := 2;
-    ALs[33] := 1; ALp[33] := 3; ALk[33] := 15; ALpr[33] := 3;
-    ALs[34] := 1; ALp[34] := 3; ALk[34] := 17; ALpr[34] := 3;
-    ALs[35] := 1; ALp[35] := 3; ALk[35] := 18; ALpr[35] := 3;
-    ALs[36] := 2; ALp[36] := 0; ALk[36] := 1; ALpr[36] := 1;
-    ALs[37] := 2; ALp[37] := 0; ALk[37] := 2; ALpr[37] := 1;
-    ALs[38] := 2; ALp[38] := 0; ALk[38] := 3; ALpr[38] := 1;
-    ALs[39] := 2; ALp[39] := 0; ALk[39] := 4; ALpr[39] := 1;
-    ALs[40] := 2; ALp[40] := 0; ALk[40] := 5; ALpr[40] := 1;
-    ALs[41] := 2; ALp[41] := 0; ALk[41] := 10; ALpr[41] := 2;
-    ALs[42] := 2; ALp[42] := 0; ALk[42] := 11; ALpr[42] := 2;
-    ALs[43] := 2; ALp[43] := 0; ALk[43] := 12; ALpr[43] := 2;
-    ALs[44] := 2; ALp[44] := 0; ALk[44] := 13; ALpr[44] := 2;
-    ALs[45] := 2; ALp[45] := 0; ALk[45] := 16; ALpr[45] := 3;
-    ALs[46] := 2; ALp[46] := 0; ALk[46] := 19; ALpr[46] := 3;
-    ALs[47] := 2; ALp[47] := 1; ALk[47] := 6; ALpr[47] := 2;
-    ALs[48] := 2; ALp[48] := 1; ALk[48] := 7; ALpr[48] := 2;
-    ALs[49] := 2; ALp[49] := 1; ALk[49] := 8; ALpr[49] := 2;
-    ALs[50] := 2; ALp[50] := 1; ALk[50] := 9; ALpr[50] := 2;
-    ALs[51] := 2; ALp[51] := 1; ALk[51] := 14; ALpr[51] := 2;
-    ALs[52] := 2; ALp[52] := 1; ALk[52] := 15; ALpr[52] := 3;
-    ALs[53] := 2; ALp[53] := 1; ALk[53] := 17; ALpr[53] := 3;
-    ALs[54] := 2; ALp[54] := 1; ALk[54] := 18; ALpr[54] := 3;
-    ALs[55] := 2; ALp[55] := 2; ALk[55] := 6; ALpr[55] := 2;
-    ALs[56] := 2; ALp[56] := 2; ALk[56] := 7; ALpr[56] := 2;
-    ALs[57] := 2; ALp[57] := 2; ALk[57] := 8; ALpr[57] := 2;
-    ALs[58] := 2; ALp[58] := 2; ALk[58] := 9; ALpr[58] := 2;
-    ALs[59] := 2; ALp[59] := 2; ALk[59] := 14; ALpr[59] := 2;
-    ALs[60] := 2; ALp[60] := 2; ALk[60] := 15; ALpr[60] := 3;
-    ALs[61] := 2; ALp[61] := 2; ALk[61] := 17; ALpr[61] := 3;
-    ALs[62] := 2; ALp[62] := 2; ALk[62] := 18; ALpr[62] := 3;
-    ALs[63] := 2; ALp[63] := 3; ALk[63] := 6; ALpr[63] := 2;
-    ALs[64] := 2; ALp[64] := 3; ALk[64] := 7; ALpr[64] := 2;
-    ALs[65] := 2; ALp[65] := 3; ALk[65] := 8; ALpr[65] := 2;
-    ALs[66] := 2; ALp[66] := 3; ALk[66] := 9; ALpr[66] := 2;
-    ALs[67] := 2; ALp[67] := 3; ALk[67] := 14; ALpr[67] := 2;
-    ALs[68] := 2; ALp[68] := 3; ALk[68] := 15; ALpr[68] := 3;
-    ALs[69] := 2; ALp[69] := 3; ALk[69] := 17; ALpr[69] := 3;
-    ALs[70] := 2; ALp[70] := 3; ALk[70] := 18; ALpr[70] := 3;
-    ALs[71] := 3; ALp[71] := 0; ALk[71] := 1; ALpr[71] := 1;
-    ALs[72] := 3; ALp[72] := 0; ALk[72] := 2; ALpr[72] := 1;
-    ALs[73] := 3; ALp[73] := 0; ALk[73] := 3; ALpr[73] := 1;
-    ALs[74] := 3; ALp[74] := 0; ALk[74] := 4; ALpr[74] := 1;
-    ALs[75] := 3; ALp[75] := 0; ALk[75] := 5; ALpr[75] := 1;
-    ALs[76] := 3; ALp[76] := 0; ALk[76] := 10; ALpr[76] := 2;
-    ALs[77] := 3; ALp[77] := 0; ALk[77] := 11; ALpr[77] := 2;
-    ALs[78] := 3; ALp[78] := 0; ALk[78] := 12; ALpr[78] := 2;
-    ALs[79] := 3; ALp[79] := 0; ALk[79] := 13; ALpr[79] := 2;
-    ALs[80] := 3; ALp[80] := 0; ALk[80] := 16; ALpr[80] := 3;
-    ALs[81] := 3; ALp[81] := 0; ALk[81] := 19; ALpr[81] := 3;
-    ALs[82] := 3; ALp[82] := 1; ALk[82] := 6; ALpr[82] := 2;
-    ALs[83] := 3; ALp[83] := 1; ALk[83] := 7; ALpr[83] := 2;
-    ALs[84] := 3; ALp[84] := 1; ALk[84] := 8; ALpr[84] := 2;
-    ALs[85] := 3; ALp[85] := 1; ALk[85] := 9; ALpr[85] := 2;
-    ALs[86] := 3; ALp[86] := 1; ALk[86] := 14; ALpr[86] := 2;
-    ALs[87] := 3; ALp[87] := 1; ALk[87] := 15; ALpr[87] := 3;
-    ALs[88] := 3; ALp[88] := 1; ALk[88] := 17; ALpr[88] := 3;
-    ALs[89] := 3; ALp[89] := 1; ALk[89] := 18; ALpr[89] := 3;
-    ALs[90] := 3; ALp[90] := 2; ALk[90] := 6; ALpr[90] := 2;
-    ALs[91] := 3; ALp[91] := 2; ALk[91] := 7; ALpr[91] := 2;
-    ALs[92] := 3; ALp[92] := 2; ALk[92] := 8; ALpr[92] := 2;
-    ALs[93] := 3; ALp[93] := 2; ALk[93] := 9; ALpr[93] := 2;
-    ALs[94] := 3; ALp[94] := 2; ALk[94] := 14; ALpr[94] := 2;
-    ALs[95] := 3; ALp[95] := 2; ALk[95] := 15; ALpr[95] := 3;
-    ALs[96] := 3; ALp[96] := 2; ALk[96] := 17; ALpr[96] := 3;
-    ALs[97] := 3; ALp[97] := 2; ALk[97] := 18; ALpr[97] := 3;
-    ALs[98] := 3; ALp[98] := 3; ALk[98] := 6; ALpr[98] := 2;
-    ALs[99] := 3; ALp[99] := 3; ALk[99] := 7; ALpr[99] := 2;
-    ALs[100] := 3; ALp[100] := 3; ALk[100] := 8; ALpr[100] := 2;
-    ALs[101] := 3; ALp[101] := 3; ALk[101] := 9; ALpr[101] := 2;
-    ALs[102] := 3; ALp[102] := 3; ALk[102] := 14; ALpr[102] := 2;
-    ALs[103] := 3; ALp[103] := 3; ALk[103] := 15; ALpr[103] := 3;
-    ALs[104] := 3; ALp[104] := 3; ALk[104] := 17; ALpr[104] := 3;
-    ALs[105] := 3; ALp[105] := 3; ALk[105] := 18; ALpr[105] := 3;
+    ALs[12] := 1; ALp[12] := 0; ALk[12] := 20; ALpr[12] := 2;
+    ALs[13] := 1; ALp[13] := 0; ALk[13] := 21; ALpr[13] := 2;
+    ALs[14] := 1; ALp[14] := 0; ALk[14] := 22; ALpr[14] := 2;
+    ALs[15] := 1; ALp[15] := 1; ALk[15] := 6; ALpr[15] := 2;
+    ALs[16] := 1; ALp[16] := 1; ALk[16] := 7; ALpr[16] := 2;
+    ALs[17] := 1; ALp[17] := 1; ALk[17] := 8; ALpr[17] := 2;
+    ALs[18] := 1; ALp[18] := 1; ALk[18] := 9; ALpr[18] := 2;
+    ALs[19] := 1; ALp[19] := 1; ALk[19] := 14; ALpr[19] := 2;
+    ALs[20] := 1; ALp[20] := 1; ALk[20] := 15; ALpr[20] := 3;
+    ALs[21] := 1; ALp[21] := 1; ALk[21] := 17; ALpr[21] := 3;
+    ALs[22] := 1; ALp[22] := 1; ALk[22] := 18; ALpr[22] := 3;
+    ALs[23] := 1; ALp[23] := 2; ALk[23] := 6; ALpr[23] := 2;
+    ALs[24] := 1; ALp[24] := 2; ALk[24] := 7; ALpr[24] := 2;
+    ALs[25] := 1; ALp[25] := 2; ALk[25] := 8; ALpr[25] := 2;
+    ALs[26] := 1; ALp[26] := 2; ALk[26] := 9; ALpr[26] := 2;
+    ALs[27] := 1; ALp[27] := 2; ALk[27] := 14; ALpr[27] := 2;
+    ALs[28] := 1; ALp[28] := 2; ALk[28] := 15; ALpr[28] := 3;
+    ALs[29] := 1; ALp[29] := 2; ALk[29] := 17; ALpr[29] := 3;
+    ALs[30] := 1; ALp[30] := 2; ALk[30] := 18; ALpr[30] := 3;
+    ALs[31] := 1; ALp[31] := 3; ALk[31] := 6; ALpr[31] := 2;
+    ALs[32] := 1; ALp[32] := 3; ALk[32] := 7; ALpr[32] := 2;
+    ALs[33] := 1; ALp[33] := 3; ALk[33] := 8; ALpr[33] := 2;
+    ALs[34] := 1; ALp[34] := 3; ALk[34] := 9; ALpr[34] := 2;
+    ALs[35] := 1; ALp[35] := 3; ALk[35] := 14; ALpr[35] := 2;
+    ALs[36] := 1; ALp[36] := 3; ALk[36] := 15; ALpr[36] := 3;
+    ALs[37] := 1; ALp[37] := 3; ALk[37] := 17; ALpr[37] := 3;
+    ALs[38] := 1; ALp[38] := 3; ALk[38] := 18; ALpr[38] := 3;
+    ALs[39] := 2; ALp[39] := 0; ALk[39] := 1; ALpr[39] := 1;
+    ALs[40] := 2; ALp[40] := 0; ALk[40] := 2; ALpr[40] := 1;
+    ALs[41] := 2; ALp[41] := 0; ALk[41] := 3; ALpr[41] := 1;
+    ALs[42] := 2; ALp[42] := 0; ALk[42] := 4; ALpr[42] := 1;
+    ALs[43] := 2; ALp[43] := 0; ALk[43] := 5; ALpr[43] := 1;
+    ALs[44] := 2; ALp[44] := 0; ALk[44] := 10; ALpr[44] := 2;
+    ALs[45] := 2; ALp[45] := 0; ALk[45] := 11; ALpr[45] := 2;
+    ALs[46] := 2; ALp[46] := 0; ALk[46] := 12; ALpr[46] := 2;
+    ALs[47] := 2; ALp[47] := 0; ALk[47] := 13; ALpr[47] := 2;
+    ALs[48] := 2; ALp[48] := 0; ALk[48] := 16; ALpr[48] := 3;
+    ALs[49] := 2; ALp[49] := 0; ALk[49] := 19; ALpr[49] := 3;
+    ALs[50] := 2; ALp[50] := 0; ALk[50] := 20; ALpr[50] := 2;
+    ALs[51] := 2; ALp[51] := 0; ALk[51] := 21; ALpr[51] := 2;
+    ALs[52] := 2; ALp[52] := 0; ALk[52] := 22; ALpr[52] := 2;
+    ALs[53] := 2; ALp[53] := 1; ALk[53] := 6; ALpr[53] := 2;
+    ALs[54] := 2; ALp[54] := 1; ALk[54] := 7; ALpr[54] := 2;
+    ALs[55] := 2; ALp[55] := 1; ALk[55] := 8; ALpr[55] := 2;
+    ALs[56] := 2; ALp[56] := 1; ALk[56] := 9; ALpr[56] := 2;
+    ALs[57] := 2; ALp[57] := 1; ALk[57] := 14; ALpr[57] := 2;
+    ALs[58] := 2; ALp[58] := 1; ALk[58] := 15; ALpr[58] := 3;
+    ALs[59] := 2; ALp[59] := 1; ALk[59] := 17; ALpr[59] := 3;
+    ALs[60] := 2; ALp[60] := 1; ALk[60] := 18; ALpr[60] := 3;
+    ALs[61] := 2; ALp[61] := 2; ALk[61] := 6; ALpr[61] := 2;
+    ALs[62] := 2; ALp[62] := 2; ALk[62] := 7; ALpr[62] := 2;
+    ALs[63] := 2; ALp[63] := 2; ALk[63] := 8; ALpr[63] := 2;
+    ALs[64] := 2; ALp[64] := 2; ALk[64] := 9; ALpr[64] := 2;
+    ALs[65] := 2; ALp[65] := 2; ALk[65] := 14; ALpr[65] := 2;
+    ALs[66] := 2; ALp[66] := 2; ALk[66] := 15; ALpr[66] := 3;
+    ALs[67] := 2; ALp[67] := 2; ALk[67] := 17; ALpr[67] := 3;
+    ALs[68] := 2; ALp[68] := 2; ALk[68] := 18; ALpr[68] := 3;
+    ALs[69] := 2; ALp[69] := 3; ALk[69] := 6; ALpr[69] := 2;
+    ALs[70] := 2; ALp[70] := 3; ALk[70] := 7; ALpr[70] := 2;
+    ALs[71] := 2; ALp[71] := 3; ALk[71] := 8; ALpr[71] := 2;
+    ALs[72] := 2; ALp[72] := 3; ALk[72] := 9; ALpr[72] := 2;
+    ALs[73] := 2; ALp[73] := 3; ALk[73] := 14; ALpr[73] := 2;
+    ALs[74] := 2; ALp[74] := 3; ALk[74] := 15; ALpr[74] := 3;
+    ALs[75] := 2; ALp[75] := 3; ALk[75] := 17; ALpr[75] := 3;
+    ALs[76] := 2; ALp[76] := 3; ALk[76] := 18; ALpr[76] := 3;
+    ALs[77] := 3; ALp[77] := 0; ALk[77] := 1; ALpr[77] := 1;
+    ALs[78] := 3; ALp[78] := 0; ALk[78] := 2; ALpr[78] := 1;
+    ALs[79] := 3; ALp[79] := 0; ALk[79] := 3; ALpr[79] := 1;
+    ALs[80] := 3; ALp[80] := 0; ALk[80] := 4; ALpr[80] := 1;
+    ALs[81] := 3; ALp[81] := 0; ALk[81] := 5; ALpr[81] := 1;
+    ALs[82] := 3; ALp[82] := 0; ALk[82] := 10; ALpr[82] := 2;
+    ALs[83] := 3; ALp[83] := 0; ALk[83] := 11; ALpr[83] := 2;
+    ALs[84] := 3; ALp[84] := 0; ALk[84] := 12; ALpr[84] := 2;
+    ALs[85] := 3; ALp[85] := 0; ALk[85] := 13; ALpr[85] := 2;
+    ALs[86] := 3; ALp[86] := 0; ALk[86] := 16; ALpr[86] := 3;
+    ALs[87] := 3; ALp[87] := 0; ALk[87] := 19; ALpr[87] := 3;
+    ALs[88] := 3; ALp[88] := 0; ALk[88] := 20; ALpr[88] := 2;
+    ALs[89] := 3; ALp[89] := 0; ALk[89] := 21; ALpr[89] := 2;
+    ALs[90] := 3; ALp[90] := 0; ALk[90] := 22; ALpr[90] := 2;
+    ALs[91] := 3; ALp[91] := 1; ALk[91] := 6; ALpr[91] := 2;
+    ALs[92] := 3; ALp[92] := 1; ALk[92] := 7; ALpr[92] := 2;
+    ALs[93] := 3; ALp[93] := 1; ALk[93] := 8; ALpr[93] := 2;
+    ALs[94] := 3; ALp[94] := 1; ALk[94] := 9; ALpr[94] := 2;
+    ALs[95] := 3; ALp[95] := 1; ALk[95] := 14; ALpr[95] := 2;
+    ALs[96] := 3; ALp[96] := 1; ALk[96] := 15; ALpr[96] := 3;
+    ALs[97] := 3; ALp[97] := 1; ALk[97] := 17; ALpr[97] := 3;
+    ALs[98] := 3; ALp[98] := 1; ALk[98] := 18; ALpr[98] := 3;
+    ALs[99] := 3; ALp[99] := 2; ALk[99] := 6; ALpr[99] := 2;
+    ALs[100] := 3; ALp[100] := 2; ALk[100] := 7; ALpr[100] := 2;
+    ALs[101] := 3; ALp[101] := 2; ALk[101] := 8; ALpr[101] := 2;
+    ALs[102] := 3; ALp[102] := 2; ALk[102] := 9; ALpr[102] := 2;
+    ALs[103] := 3; ALp[103] := 2; ALk[103] := 14; ALpr[103] := 2;
+    ALs[104] := 3; ALp[104] := 2; ALk[104] := 15; ALpr[104] := 3;
+    ALs[105] := 3; ALp[105] := 2; ALk[105] := 17; ALpr[105] := 3;
+    ALs[106] := 3; ALp[106] := 2; ALk[106] := 18; ALpr[106] := 3;
+    ALs[107] := 3; ALp[107] := 3; ALk[107] := 6; ALpr[107] := 2;
+    ALs[108] := 3; ALp[108] := 3; ALk[108] := 7; ALpr[108] := 2;
+    ALs[109] := 3; ALp[109] := 3; ALk[109] := 8; ALpr[109] := 2;
+    ALs[110] := 3; ALp[110] := 3; ALk[110] := 9; ALpr[110] := 2;
+    ALs[111] := 3; ALp[111] := 3; ALk[111] := 14; ALpr[111] := 2;
+    ALs[112] := 3; ALp[112] := 3; ALk[112] := 15; ALpr[112] := 3;
+    ALs[113] := 3; ALp[113] := 3; ALk[113] := 17; ALpr[113] := 3;
+    ALs[114] := 3; ALp[114] := 3; ALk[114] := 18; ALpr[114] := 3;
 END_IF;
 
 (* ---- time base ---- *)
@@ -311,6 +320,2447 @@ IF FCMD <> 0 THEN
     FCMD := 0;
 END_IF;
 
+IF S1_TNanSet > 0 THEN
+    CASE S1_TNanK OF
+    2:  S1_TNanV := 1.0E38 * S1_TBig;
+    3:  S1_TNanV := -1.0E38 * S1_TBig;
+    4:  S1_TNanV := 3.0E38;
+    ELSE
+        S1_TNanV := SQRT(S1_TNeg);
+    END_CASE;
+    CASE S1_TNanSet OF
+    1:  S1LT_SimVal := S1_TNanV;
+    2:  S1LT_RawLo := S1_TNanV;
+    3:  S1LT_RawHi := S1_TNanV;
+    4:  S1LT_EuLo := S1_TNanV;
+    5:  S1LT_EuHi := S1_TNanV;
+    6:  S1LT_BadLo := S1_TNanV;
+    7:  S1LT_BadHi := S1_TNanV;
+    8:  S1LT_BadDly := S1_TNanV;
+    9:  S1LT_FiltT := S1_TNanV;
+    10:  S1LT_LimHH := S1_TNanV;
+    11:  S1LT_LimH := S1_TNanV;
+    12:  S1LT_LimL := S1_TNanV;
+    13:  S1LT_LimLL := S1_TNanV;
+    14:  S1LT_Hyst := S1_TNanV;
+    15:  S1LT_DlyHL := S1_TNanV;
+    16:  S1LT_DlyHHLL := S1_TNanV;
+    17:  S1LT_SubstVal := S1_TNanV;
+    18:  S1B_T2 := S1_TNanV;
+    19:  S1B_T3 := S1_TNanV;
+    20:  S1_Area := S1_TNanV;
+    21:  S1_LStop := S1_TNanV;
+    22:  S1_LStart1 := S1_TNanV;
+    23:  S1_LStart2 := S1_TNanV;
+    24:  S1_LStart3 := S1_TNanV;
+    25:  S1_LHigh := S1_TNanV;
+    26:  S1_LSnore := S1_TNanV;
+    27:  S1_LWeir := S1_TNanV;
+    28:  S1_WeirB := S1_TNanV;
+    29:  S1_StagOn := S1_TNanV;
+    30:  S1_StagOff := S1_TNanV;
+    31:  S1_AssistDly := S1_TNanV;
+    32:  S1_FullTime := S1_TNanV;
+    33:  S1_FlushHrs := S1_TNanV;
+    34:  S1_FlushTime := S1_TNanV;
+    35:  S1_PdHour := S1_TNanV;
+    36:  S1_PdMax := S1_TNanV;
+    37:  S1_PwrStab := S1_TNanV;
+    38:  S1_PwrStag := S1_TNanV;
+    39:  S1_HoldStart := S1_TNanV;
+    40:  S1_HoldStale := S1_TNanV;
+    41:  S1_StormTime := S1_TNanV;
+    42:  S1_MainD := S1_TNanV;
+    43:  S1_H0 := S1_TNanV;
+    44:  S1_Apc := S1_TNanV;
+    45:  S1_Kmain := S1_TNanV;
+    46:  S1_ZOut := S1_TNanV;
+    47:  S1_ZGauge := S1_TNanV;
+    48:  S1_VelMin := S1_TNanV;
+    49:  S1LIC_SpExt := S1_TNanV;
+    50:  S1LIC_Kp := S1_TNanV;
+    51:  S1LIC_Ti := S1_TNanV;
+    52:  S1LIC_Td := S1_TNanV;
+    53:  S1LIC_PvLo := S1_TNanV;
+    54:  S1LIC_PvHi := S1_TNanV;
+    55:  S1LIC_SpLo := S1_TNanV;
+    56:  S1LIC_SpHi := S1_TNanV;
+    57:  S1LIC_SpRate := S1_TNanV;
+    58:  S1LIC_OutHi := S1_TNanV;
+    59:  S1LIC_SafeOut := S1_TNanV;
+    60:  S1LIC_DevLim := S1_TNanV;
+    61:  S1LIC_DevDly := S1_TNanV;
+    62:  S1LIC_OpSp := S1_TNanV;
+    63:  S1LIC_OpOut := S1_TNanV;
+    64:  S1P1_QNom := S1_TNanV;
+    65:  S1P1_INom := S1_TNanV;
+    66:  S1P1_StartWin := S1_TNanV;
+    67:  S1P1_MinRun := S1_TNanV;
+    68:  S1P1_MinRest := S1_TNanV;
+    69:  S1P1_ThAutoRst := S1_TNanV;
+    70:  S1P1_ThWin := S1_TNanV;
+    71:  S1P1_DryRetry := S1_TNanV;
+    72:  S1P1_OpSpd := S1_TNanV;
+    73:  S1P2_QNom := S1_TNanV;
+    74:  S1P2_INom := S1_TNanV;
+    75:  S1P2_StartWin := S1_TNanV;
+    76:  S1P2_MinRun := S1_TNanV;
+    77:  S1P2_MinRest := S1_TNanV;
+    78:  S1P2_ThAutoRst := S1_TNanV;
+    79:  S1P2_ThWin := S1_TNanV;
+    80:  S1P2_DryRetry := S1_TNanV;
+    81:  S1P2_OpSpd := S1_TNanV;
+    82:  S1P3_QNom := S1_TNanV;
+    83:  S1P3_INom := S1_TNanV;
+    84:  S1P3_StartWin := S1_TNanV;
+    85:  S1P3_MinRun := S1_TNanV;
+    86:  S1P3_MinRest := S1_TNanV;
+    87:  S1P3_ThAutoRst := S1_TNanV;
+    88:  S1P3_ThWin := S1_TNanV;
+    89:  S1P3_DryRetry := S1_TNanV;
+    90:  S1P3_OpSpd := S1_TNanV;
+    91:  S1T_D1 := S1_TNanV;
+    92:  S1T_D2 := S1_TNanV;
+    93:  S1T_D3 := S1_TNanV;
+    94:  S1T_D4 := S1_TNanV;
+    95:  S1T_D5 := S1_TNanV;
+    96:  S1T_D6 := S1_TNanV;
+    97:  S1T_D7 := S1_TNanV;
+    98:  S1T_D8 := S1_TNanV;
+    99:  S1T_Hb := S1_TNanV;
+    100:  S1T_StaleT := S1_TNanV;
+    END_CASE;
+    S1_TNanSet := 0;
+END_IF;
+IF S2_TNanSet > 0 THEN
+    CASE S2_TNanK OF
+    2:  S2_TNanV := 1.0E38 * S2_TBig;
+    3:  S2_TNanV := -1.0E38 * S2_TBig;
+    4:  S2_TNanV := 3.0E38;
+    ELSE
+        S2_TNanV := SQRT(S2_TNeg);
+    END_CASE;
+    CASE S2_TNanSet OF
+    1:  S2LT_SimVal := S2_TNanV;
+    2:  S2LT_RawLo := S2_TNanV;
+    3:  S2LT_RawHi := S2_TNanV;
+    4:  S2LT_EuLo := S2_TNanV;
+    5:  S2LT_EuHi := S2_TNanV;
+    6:  S2LT_BadLo := S2_TNanV;
+    7:  S2LT_BadHi := S2_TNanV;
+    8:  S2LT_BadDly := S2_TNanV;
+    9:  S2LT_FiltT := S2_TNanV;
+    10:  S2LT_LimHH := S2_TNanV;
+    11:  S2LT_LimH := S2_TNanV;
+    12:  S2LT_LimL := S2_TNanV;
+    13:  S2LT_LimLL := S2_TNanV;
+    14:  S2LT_Hyst := S2_TNanV;
+    15:  S2LT_DlyHL := S2_TNanV;
+    16:  S2LT_DlyHHLL := S2_TNanV;
+    17:  S2LT_SubstVal := S2_TNanV;
+    18:  S2B_T2 := S2_TNanV;
+    19:  S2B_T3 := S2_TNanV;
+    20:  S2_Area := S2_TNanV;
+    21:  S2_LStop := S2_TNanV;
+    22:  S2_LStart1 := S2_TNanV;
+    23:  S2_LStart2 := S2_TNanV;
+    24:  S2_LStart3 := S2_TNanV;
+    25:  S2_LHigh := S2_TNanV;
+    26:  S2_LSnore := S2_TNanV;
+    27:  S2_LWeir := S2_TNanV;
+    28:  S2_WeirB := S2_TNanV;
+    29:  S2_StagOn := S2_TNanV;
+    30:  S2_StagOff := S2_TNanV;
+    31:  S2_AssistDly := S2_TNanV;
+    32:  S2_FullTime := S2_TNanV;
+    33:  S2_FlushHrs := S2_TNanV;
+    34:  S2_FlushTime := S2_TNanV;
+    35:  S2_PdHour := S2_TNanV;
+    36:  S2_PdMax := S2_TNanV;
+    37:  S2_PwrStab := S2_TNanV;
+    38:  S2_PwrStag := S2_TNanV;
+    39:  S2_HoldStart := S2_TNanV;
+    40:  S2_HoldStale := S2_TNanV;
+    41:  S2_StormTime := S2_TNanV;
+    42:  S2_MainD := S2_TNanV;
+    43:  S2_H0 := S2_TNanV;
+    44:  S2_Apc := S2_TNanV;
+    45:  S2_Kmain := S2_TNanV;
+    46:  S2_ZOut := S2_TNanV;
+    47:  S2_ZGauge := S2_TNanV;
+    48:  S2_VelMin := S2_TNanV;
+    49:  S2LIC_SpExt := S2_TNanV;
+    50:  S2LIC_Kp := S2_TNanV;
+    51:  S2LIC_Ti := S2_TNanV;
+    52:  S2LIC_Td := S2_TNanV;
+    53:  S2LIC_PvLo := S2_TNanV;
+    54:  S2LIC_PvHi := S2_TNanV;
+    55:  S2LIC_SpLo := S2_TNanV;
+    56:  S2LIC_SpHi := S2_TNanV;
+    57:  S2LIC_SpRate := S2_TNanV;
+    58:  S2LIC_OutHi := S2_TNanV;
+    59:  S2LIC_SafeOut := S2_TNanV;
+    60:  S2LIC_DevLim := S2_TNanV;
+    61:  S2LIC_DevDly := S2_TNanV;
+    62:  S2LIC_OpSp := S2_TNanV;
+    63:  S2LIC_OpOut := S2_TNanV;
+    64:  S2P1_QNom := S2_TNanV;
+    65:  S2P1_INom := S2_TNanV;
+    66:  S2P1_StartWin := S2_TNanV;
+    67:  S2P1_MinRun := S2_TNanV;
+    68:  S2P1_MinRest := S2_TNanV;
+    69:  S2P1_ThAutoRst := S2_TNanV;
+    70:  S2P1_ThWin := S2_TNanV;
+    71:  S2P1_DryRetry := S2_TNanV;
+    72:  S2P1_OpSpd := S2_TNanV;
+    73:  S2P2_QNom := S2_TNanV;
+    74:  S2P2_INom := S2_TNanV;
+    75:  S2P2_StartWin := S2_TNanV;
+    76:  S2P2_MinRun := S2_TNanV;
+    77:  S2P2_MinRest := S2_TNanV;
+    78:  S2P2_ThAutoRst := S2_TNanV;
+    79:  S2P2_ThWin := S2_TNanV;
+    80:  S2P2_DryRetry := S2_TNanV;
+    81:  S2P2_OpSpd := S2_TNanV;
+    82:  S2P3_QNom := S2_TNanV;
+    83:  S2P3_INom := S2_TNanV;
+    84:  S2P3_StartWin := S2_TNanV;
+    85:  S2P3_MinRun := S2_TNanV;
+    86:  S2P3_MinRest := S2_TNanV;
+    87:  S2P3_ThAutoRst := S2_TNanV;
+    88:  S2P3_ThWin := S2_TNanV;
+    89:  S2P3_DryRetry := S2_TNanV;
+    90:  S2P3_OpSpd := S2_TNanV;
+    91:  S2T_D1 := S2_TNanV;
+    92:  S2T_D2 := S2_TNanV;
+    93:  S2T_D3 := S2_TNanV;
+    94:  S2T_D4 := S2_TNanV;
+    95:  S2T_D5 := S2_TNanV;
+    96:  S2T_D6 := S2_TNanV;
+    97:  S2T_D7 := S2_TNanV;
+    98:  S2T_D8 := S2_TNanV;
+    99:  S2T_Hb := S2_TNanV;
+    100:  S2T_StaleT := S2_TNanV;
+    END_CASE;
+    S2_TNanSet := 0;
+END_IF;
+IF S3_TNanSet > 0 THEN
+    CASE S3_TNanK OF
+    2:  S3_TNanV := 1.0E38 * S3_TBig;
+    3:  S3_TNanV := -1.0E38 * S3_TBig;
+    4:  S3_TNanV := 3.0E38;
+    ELSE
+        S3_TNanV := SQRT(S3_TNeg);
+    END_CASE;
+    CASE S3_TNanSet OF
+    1:  S3LT_SimVal := S3_TNanV;
+    2:  S3LT_RawLo := S3_TNanV;
+    3:  S3LT_RawHi := S3_TNanV;
+    4:  S3LT_EuLo := S3_TNanV;
+    5:  S3LT_EuHi := S3_TNanV;
+    6:  S3LT_BadLo := S3_TNanV;
+    7:  S3LT_BadHi := S3_TNanV;
+    8:  S3LT_BadDly := S3_TNanV;
+    9:  S3LT_FiltT := S3_TNanV;
+    10:  S3LT_LimHH := S3_TNanV;
+    11:  S3LT_LimH := S3_TNanV;
+    12:  S3LT_LimL := S3_TNanV;
+    13:  S3LT_LimLL := S3_TNanV;
+    14:  S3LT_Hyst := S3_TNanV;
+    15:  S3LT_DlyHL := S3_TNanV;
+    16:  S3LT_DlyHHLL := S3_TNanV;
+    17:  S3LT_SubstVal := S3_TNanV;
+    18:  S3B_T2 := S3_TNanV;
+    19:  S3B_T3 := S3_TNanV;
+    20:  S3_Area := S3_TNanV;
+    21:  S3_LStop := S3_TNanV;
+    22:  S3_LStart1 := S3_TNanV;
+    23:  S3_LStart2 := S3_TNanV;
+    24:  S3_LStart3 := S3_TNanV;
+    25:  S3_LHigh := S3_TNanV;
+    26:  S3_LSnore := S3_TNanV;
+    27:  S3_LWeir := S3_TNanV;
+    28:  S3_WeirB := S3_TNanV;
+    29:  S3_StagOn := S3_TNanV;
+    30:  S3_StagOff := S3_TNanV;
+    31:  S3_AssistDly := S3_TNanV;
+    32:  S3_FullTime := S3_TNanV;
+    33:  S3_FlushHrs := S3_TNanV;
+    34:  S3_FlushTime := S3_TNanV;
+    35:  S3_PdHour := S3_TNanV;
+    36:  S3_PdMax := S3_TNanV;
+    37:  S3_PwrStab := S3_TNanV;
+    38:  S3_PwrStag := S3_TNanV;
+    39:  S3_HoldStart := S3_TNanV;
+    40:  S3_HoldStale := S3_TNanV;
+    41:  S3_StormTime := S3_TNanV;
+    42:  S3_MainD := S3_TNanV;
+    43:  S3_H0 := S3_TNanV;
+    44:  S3_Apc := S3_TNanV;
+    45:  S3_Kmain := S3_TNanV;
+    46:  S3_ZOut := S3_TNanV;
+    47:  S3_ZGauge := S3_TNanV;
+    48:  S3_VelMin := S3_TNanV;
+    49:  S3LIC_SpExt := S3_TNanV;
+    50:  S3LIC_Kp := S3_TNanV;
+    51:  S3LIC_Ti := S3_TNanV;
+    52:  S3LIC_Td := S3_TNanV;
+    53:  S3LIC_PvLo := S3_TNanV;
+    54:  S3LIC_PvHi := S3_TNanV;
+    55:  S3LIC_SpLo := S3_TNanV;
+    56:  S3LIC_SpHi := S3_TNanV;
+    57:  S3LIC_SpRate := S3_TNanV;
+    58:  S3LIC_OutHi := S3_TNanV;
+    59:  S3LIC_SafeOut := S3_TNanV;
+    60:  S3LIC_DevLim := S3_TNanV;
+    61:  S3LIC_DevDly := S3_TNanV;
+    62:  S3LIC_OpSp := S3_TNanV;
+    63:  S3LIC_OpOut := S3_TNanV;
+    64:  S3P1_QNom := S3_TNanV;
+    65:  S3P1_INom := S3_TNanV;
+    66:  S3P1_StartWin := S3_TNanV;
+    67:  S3P1_MinRun := S3_TNanV;
+    68:  S3P1_MinRest := S3_TNanV;
+    69:  S3P1_ThAutoRst := S3_TNanV;
+    70:  S3P1_ThWin := S3_TNanV;
+    71:  S3P1_DryRetry := S3_TNanV;
+    72:  S3P1_OpSpd := S3_TNanV;
+    73:  S3P2_QNom := S3_TNanV;
+    74:  S3P2_INom := S3_TNanV;
+    75:  S3P2_StartWin := S3_TNanV;
+    76:  S3P2_MinRun := S3_TNanV;
+    77:  S3P2_MinRest := S3_TNanV;
+    78:  S3P2_ThAutoRst := S3_TNanV;
+    79:  S3P2_ThWin := S3_TNanV;
+    80:  S3P2_DryRetry := S3_TNanV;
+    81:  S3P2_OpSpd := S3_TNanV;
+    82:  S3P3_QNom := S3_TNanV;
+    83:  S3P3_INom := S3_TNanV;
+    84:  S3P3_StartWin := S3_TNanV;
+    85:  S3P3_MinRun := S3_TNanV;
+    86:  S3P3_MinRest := S3_TNanV;
+    87:  S3P3_ThAutoRst := S3_TNanV;
+    88:  S3P3_ThWin := S3_TNanV;
+    89:  S3P3_DryRetry := S3_TNanV;
+    90:  S3P3_OpSpd := S3_TNanV;
+    91:  S3T_D1 := S3_TNanV;
+    92:  S3T_D2 := S3_TNanV;
+    93:  S3T_D3 := S3_TNanV;
+    94:  S3T_D4 := S3_TNanV;
+    95:  S3T_D5 := S3_TNanV;
+    96:  S3T_D6 := S3_TNanV;
+    97:  S3T_D7 := S3_TNanV;
+    98:  S3T_D8 := S3_TNanV;
+    99:  S3T_Hb := S3_TNanV;
+    100:  S3T_StaleT := S3_TNanV;
+    END_CASE;
+    S3_TNanSet := 0;
+END_IF;
+(* ---- parameters: no number (NaN, +-infinity, beyond 1.1E12) is refused, the last number stays; in the first
+   call after a start the last number is the configured one (a value spoiled before a warm start gets that) ---- *)
+IF NOT GD_INIT THEN
+    S1LT_SimVal_ok := 0.0;
+    S1LT_RawLo_ok := 4.0;
+    S1LT_RawHi_ok := 20.0;
+    S1LT_EuLo_ok := 0.0;
+    S1LT_EuHi_ok := 4.0;
+    S1LT_BadLo_ok := 3.6;
+    S1LT_BadHi_ok := 21.0;
+    S1LT_BadDly_ok := 0.5;
+    S1LT_FiltT_ok := 2.0;
+    S1LT_LimHH_ok := 2.1;
+    S1LT_LimH_ok := 2.1;
+    S1LT_LimL_ok := -1.0;
+    S1LT_LimLL_ok := -1.0;
+    S1LT_Hyst_ok := 0.02;
+    S1LT_DlyHL_ok := 3600.0;
+    S1LT_DlyHHLL_ok := 30.0;
+    S1LT_SubstVal_ok := 0.0;
+    S1B_T2_ok := 120.0;
+    S1B_T3_ok := 180.0;
+    S1_Area_ok := 7.5;
+    S1_LStop_ok := 0.6;
+    S1_LStart1_ok := 1.2;
+    S1_LStart2_ok := 1.5;
+    S1_LStart3_ok := 1.8;
+    S1_LHigh_ok := 2.1;
+    S1_LSnore_ok := 0.35;
+    S1_LWeir_ok := 2.7;
+    S1_WeirB_ok := 1.0;
+    S1_StagOn_ok := 10.0;
+    S1_StagOff_ok := 5.0;
+    S1_AssistDly_ok := 60.0;
+    S1_FullTime_ok := 60.0;
+    S1_FlushHrs_ok := 6.0;
+    S1_FlushTime_ok := 180.0;
+    S1_PdHour_ok := 3.0;
+    S1_PdMax_ok := 180.0;
+    S1_PwrStab_ok := 60.0;
+    S1_PwrStag_ok := 30.0;
+    S1_HoldStart_ok := 1.8;
+    S1_HoldStale_ok := 300.0;
+    S1_StormTime_ok := 300.0;
+    S1_MainD_ok := 0.2;
+    S1_H0_ok := 30.0;
+    S1_Apc_ok := 0.006;
+    S1_Kmain_ok := 0.008;
+    S1_ZOut_ok := 14.0;
+    S1_ZGauge_ok := 3.5;
+    S1_VelMin_ok := 0.7;
+    S1LIC_SpExt_ok := 0.0;
+    S1LIC_Kp_ok := 8.0;
+    S1LIC_Ti_ok := 600.0;
+    S1LIC_Td_ok := 0.0;
+    S1LIC_PvLo_ok := 0.0;
+    S1LIC_PvHi_ok := 4.0;
+    S1LIC_SpLo_ok := 0.6;
+    S1LIC_SpHi_ok := 1.2;
+    S1LIC_SpRate_ok := 0.0;
+    S1LIC_OutHi_ok := 100.0;
+    S1LIC_SafeOut_ok := 0.0;
+    S1LIC_DevLim_ok := 0.0;
+    S1LIC_DevDly_ok := 60.0;
+    S1LIC_OpSp_ok := 0.9;
+    S1LIC_OpOut_ok := 0.0;
+    S1P1_QNom_ok := 34.7;
+    S1P1_INom_ok := 22.9;
+    S1P1_StartWin_ok := 3600.0;
+    S1P1_MinRun_ok := 120.0;
+    S1P1_MinRest_ok := 180.0;
+    S1P1_ThAutoRst_ok := 900.0;
+    S1P1_ThWin_ok := 86400.0;
+    S1P1_DryRetry_ok := 600.0;
+    S1P1_OpSpd_ok := 100.0;
+    S1P2_QNom_ok := 34.7;
+    S1P2_INom_ok := 22.9;
+    S1P2_StartWin_ok := 3600.0;
+    S1P2_MinRun_ok := 120.0;
+    S1P2_MinRest_ok := 180.0;
+    S1P2_ThAutoRst_ok := 900.0;
+    S1P2_ThWin_ok := 86400.0;
+    S1P2_DryRetry_ok := 600.0;
+    S1P2_OpSpd_ok := 100.0;
+    S1P3_QNom_ok := 34.7;
+    S1P3_INom_ok := 22.9;
+    S1P3_StartWin_ok := 3600.0;
+    S1P3_MinRun_ok := 120.0;
+    S1P3_MinRest_ok := 180.0;
+    S1P3_ThAutoRst_ok := 900.0;
+    S1P3_ThWin_ok := 86400.0;
+    S1P3_DryRetry_ok := 600.0;
+    S1P3_OpSpd_ok := 100.0;
+    S1T_D1_ok := 0.02;
+    S1T_D2_ok := 1.0;
+    S1T_D3_ok := 5.0;
+    S1T_D4_ok := 0.5;
+    S1T_D5_ok := 0.5;
+    S1T_D6_ok := 0.5;
+    S1T_D7_ok := 1.0;
+    S1T_D8_ok := 1.0;
+    S1T_Hb_ok := 60.0;
+    S1T_StaleT_ok := 180.0;
+    S2LT_SimVal_ok := 0.0;
+    S2LT_RawLo_ok := 4.0;
+    S2LT_RawHi_ok := 20.0;
+    S2LT_EuLo_ok := 0.0;
+    S2LT_EuHi_ok := 4.0;
+    S2LT_BadLo_ok := 3.6;
+    S2LT_BadHi_ok := 21.0;
+    S2LT_BadDly_ok := 0.5;
+    S2LT_FiltT_ok := 2.0;
+    S2LT_LimHH_ok := 2.1;
+    S2LT_LimH_ok := 2.1;
+    S2LT_LimL_ok := -1.0;
+    S2LT_LimLL_ok := -1.0;
+    S2LT_Hyst_ok := 0.02;
+    S2LT_DlyHL_ok := 3600.0;
+    S2LT_DlyHHLL_ok := 30.0;
+    S2LT_SubstVal_ok := 0.0;
+    S2B_T2_ok := 120.0;
+    S2B_T3_ok := 180.0;
+    S2_Area_ok := 12.0;
+    S2_LStop_ok := 0.6;
+    S2_LStart1_ok := 1.2;
+    S2_LStart2_ok := 1.5;
+    S2_LStart3_ok := 1.8;
+    S2_LHigh_ok := 2.1;
+    S2_LSnore_ok := 0.35;
+    S2_LWeir_ok := 2.7;
+    S2_WeirB_ok := 1.0;
+    S2_StagOn_ok := 10.0;
+    S2_StagOff_ok := 5.0;
+    S2_AssistDly_ok := 60.0;
+    S2_FullTime_ok := 60.0;
+    S2_FlushHrs_ok := 6.0;
+    S2_FlushTime_ok := 180.0;
+    S2_PdHour_ok := 3.0;
+    S2_PdMax_ok := 180.0;
+    S2_PwrStab_ok := 60.0;
+    S2_PwrStag_ok := 30.0;
+    S2_HoldStart_ok := 1.8;
+    S2_HoldStale_ok := 300.0;
+    S2_StormTime_ok := 300.0;
+    S2_MainD_ok := 0.25;
+    S2_H0_ok := 22.0;
+    S2_Apc_ok := 0.002;
+    S2_Kmain_ok := 0.0022;
+    S2_ZOut_ok := 10.0;
+    S2_ZGauge_ok := 3.5;
+    S2_VelMin_ok := 0.7;
+    S2LIC_SpExt_ok := 0.0;
+    S2LIC_Kp_ok := 8.0;
+    S2LIC_Ti_ok := 600.0;
+    S2LIC_Td_ok := 0.0;
+    S2LIC_PvLo_ok := 0.0;
+    S2LIC_PvHi_ok := 4.0;
+    S2LIC_SpLo_ok := 0.6;
+    S2LIC_SpHi_ok := 1.2;
+    S2LIC_SpRate_ok := 0.0;
+    S2LIC_OutHi_ok := 100.0;
+    S2LIC_SafeOut_ok := 0.0;
+    S2LIC_DevLim_ok := 0.0;
+    S2LIC_DevDly_ok := 60.0;
+    S2LIC_OpSp_ok := 0.9;
+    S2LIC_OpOut_ok := 0.0;
+    S2P1_QNom_ok := 55.4;
+    S2P1_INom_ok := 25.3;
+    S2P1_StartWin_ok := 3600.0;
+    S2P1_MinRun_ok := 120.0;
+    S2P1_MinRest_ok := 180.0;
+    S2P1_ThAutoRst_ok := 900.0;
+    S2P1_ThWin_ok := 86400.0;
+    S2P1_DryRetry_ok := 600.0;
+    S2P1_OpSpd_ok := 100.0;
+    S2P2_QNom_ok := 55.4;
+    S2P2_INom_ok := 25.3;
+    S2P2_StartWin_ok := 3600.0;
+    S2P2_MinRun_ok := 120.0;
+    S2P2_MinRest_ok := 180.0;
+    S2P2_ThAutoRst_ok := 900.0;
+    S2P2_ThWin_ok := 86400.0;
+    S2P2_DryRetry_ok := 600.0;
+    S2P2_OpSpd_ok := 100.0;
+    S2P3_QNom_ok := 55.4;
+    S2P3_INom_ok := 25.3;
+    S2P3_StartWin_ok := 3600.0;
+    S2P3_MinRun_ok := 120.0;
+    S2P3_MinRest_ok := 180.0;
+    S2P3_ThAutoRst_ok := 900.0;
+    S2P3_ThWin_ok := 86400.0;
+    S2P3_DryRetry_ok := 600.0;
+    S2P3_OpSpd_ok := 100.0;
+    S2T_D1_ok := 0.02;
+    S2T_D2_ok := 1.0;
+    S2T_D3_ok := 5.0;
+    S2T_D4_ok := 0.5;
+    S2T_D5_ok := 0.5;
+    S2T_D6_ok := 0.5;
+    S2T_D7_ok := 1.0;
+    S2T_D8_ok := 1.0;
+    S2T_Hb_ok := 60.0;
+    S2T_StaleT_ok := 180.0;
+    S3LT_SimVal_ok := 0.0;
+    S3LT_RawLo_ok := 4.0;
+    S3LT_RawHi_ok := 20.0;
+    S3LT_EuLo_ok := 0.0;
+    S3LT_EuHi_ok := 4.0;
+    S3LT_BadLo_ok := 3.6;
+    S3LT_BadHi_ok := 21.0;
+    S3LT_BadDly_ok := 0.5;
+    S3LT_FiltT_ok := 2.0;
+    S3LT_LimHH_ok := 2.1;
+    S3LT_LimH_ok := 2.1;
+    S3LT_LimL_ok := -1.0;
+    S3LT_LimLL_ok := -1.0;
+    S3LT_Hyst_ok := 0.02;
+    S3LT_DlyHL_ok := 3600.0;
+    S3LT_DlyHHLL_ok := 30.0;
+    S3LT_SubstVal_ok := 0.0;
+    S3B_T2_ok := 120.0;
+    S3B_T3_ok := 180.0;
+    S3_Area_ok := 12.0;
+    S3_LStop_ok := 0.6;
+    S3_LStart1_ok := 1.2;
+    S3_LStart2_ok := 1.5;
+    S3_LStart3_ok := 1.8;
+    S3_LHigh_ok := 2.1;
+    S3_LSnore_ok := 0.35;
+    S3_LWeir_ok := 2.7;
+    S3_WeirB_ok := 1.0;
+    S3_StagOn_ok := 10.0;
+    S3_StagOff_ok := 5.0;
+    S3_AssistDly_ok := 60.0;
+    S3_FullTime_ok := 60.0;
+    S3_FlushHrs_ok := 6.0;
+    S3_FlushTime_ok := 180.0;
+    S3_PdHour_ok := 3.0;
+    S3_PdMax_ok := 180.0;
+    S3_PwrStab_ok := 60.0;
+    S3_PwrStag_ok := 30.0;
+    S3_HoldStart_ok := 1.8;
+    S3_HoldStale_ok := 300.0;
+    S3_StormTime_ok := 300.0;
+    S3_MainD_ok := 0.25;
+    S3_H0_ok := 20.0;
+    S3_Apc_ok := 0.0016;
+    S3_Kmain_ok := 0.0022;
+    S3_ZOut_ok := 8.0;
+    S3_ZGauge_ok := 3.5;
+    S3_VelMin_ok := 0.7;
+    S3LIC_SpExt_ok := 0.0;
+    S3LIC_Kp_ok := 8.0;
+    S3LIC_Ti_ok := 600.0;
+    S3LIC_Td_ok := 0.0;
+    S3LIC_PvLo_ok := 0.0;
+    S3LIC_PvHi_ok := 4.0;
+    S3LIC_SpLo_ok := 0.6;
+    S3LIC_SpHi_ok := 1.2;
+    S3LIC_SpRate_ok := 0.0;
+    S3LIC_OutHi_ok := 100.0;
+    S3LIC_SafeOut_ok := 0.0;
+    S3LIC_DevLim_ok := 0.0;
+    S3LIC_DevDly_ok := 60.0;
+    S3LIC_OpSp_ok := 0.9;
+    S3LIC_OpOut_ok := 0.0;
+    S3P1_QNom_ok := 58.3;
+    S3P1_INom_ok := 24.5;
+    S3P1_StartWin_ok := 3600.0;
+    S3P1_MinRun_ok := 120.0;
+    S3P1_MinRest_ok := 180.0;
+    S3P1_ThAutoRst_ok := 900.0;
+    S3P1_ThWin_ok := 86400.0;
+    S3P1_DryRetry_ok := 600.0;
+    S3P1_OpSpd_ok := 100.0;
+    S3P2_QNom_ok := 58.3;
+    S3P2_INom_ok := 24.5;
+    S3P2_StartWin_ok := 3600.0;
+    S3P2_MinRun_ok := 120.0;
+    S3P2_MinRest_ok := 180.0;
+    S3P2_ThAutoRst_ok := 900.0;
+    S3P2_ThWin_ok := 86400.0;
+    S3P2_DryRetry_ok := 600.0;
+    S3P2_OpSpd_ok := 100.0;
+    S3P3_QNom_ok := 58.3;
+    S3P3_INom_ok := 24.5;
+    S3P3_StartWin_ok := 3600.0;
+    S3P3_MinRun_ok := 120.0;
+    S3P3_MinRest_ok := 180.0;
+    S3P3_ThAutoRst_ok := 900.0;
+    S3P3_ThWin_ok := 86400.0;
+    S3P3_DryRetry_ok := 600.0;
+    S3P3_OpSpd_ok := 100.0;
+    S3T_D1_ok := 0.02;
+    S3T_D2_ok := 1.0;
+    S3T_D3_ok := 5.0;
+    S3T_D4_ok := 0.5;
+    S3T_D5_ok := 0.5;
+    S3T_D6_ok := 0.5;
+    S3T_D7_ok := 1.0;
+    S3T_D8_ok := 1.0;
+    S3T_Hb_ok := 60.0;
+    S3T_StaleT_ok := 180.0;
+    GD_INIT := TRUE;
+END_IF;
+IF (S1LT_SimVal > -1.1E12) AND (S1LT_SimVal < 1.1E12) THEN
+    S1LT_SimVal_ok := S1LT_SimVal;
+ELSE
+    S1LT_SimVal := S1LT_SimVal_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_RawLo > -1.1E12) AND (S1LT_RawLo < 1.1E12) THEN
+    S1LT_RawLo_ok := S1LT_RawLo;
+ELSE
+    S1LT_RawLo := S1LT_RawLo_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_RawHi > -1.1E12) AND (S1LT_RawHi < 1.1E12) THEN
+    S1LT_RawHi_ok := S1LT_RawHi;
+ELSE
+    S1LT_RawHi := S1LT_RawHi_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_EuLo > -1.1E12) AND (S1LT_EuLo < 1.1E12) THEN
+    S1LT_EuLo_ok := S1LT_EuLo;
+ELSE
+    S1LT_EuLo := S1LT_EuLo_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_EuHi > -1.1E12) AND (S1LT_EuHi < 1.1E12) THEN
+    S1LT_EuHi_ok := S1LT_EuHi;
+ELSE
+    S1LT_EuHi := S1LT_EuHi_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_BadLo > -1.1E12) AND (S1LT_BadLo < 1.1E12) THEN
+    S1LT_BadLo_ok := S1LT_BadLo;
+ELSE
+    S1LT_BadLo := S1LT_BadLo_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_BadHi > -1.1E12) AND (S1LT_BadHi < 1.1E12) THEN
+    S1LT_BadHi_ok := S1LT_BadHi;
+ELSE
+    S1LT_BadHi := S1LT_BadHi_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_BadDly > -1.1E12) AND (S1LT_BadDly < 1.1E12) THEN
+    S1LT_BadDly_ok := S1LT_BadDly;
+ELSE
+    S1LT_BadDly := S1LT_BadDly_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_FiltT > -1.1E12) AND (S1LT_FiltT < 1.1E12) THEN
+    S1LT_FiltT_ok := S1LT_FiltT;
+ELSE
+    S1LT_FiltT := S1LT_FiltT_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_LimHH > -1.1E12) AND (S1LT_LimHH < 1.1E12) THEN
+    S1LT_LimHH_ok := S1LT_LimHH;
+ELSE
+    S1LT_LimHH := S1LT_LimHH_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_LimH > -1.1E12) AND (S1LT_LimH < 1.1E12) THEN
+    S1LT_LimH_ok := S1LT_LimH;
+ELSE
+    S1LT_LimH := S1LT_LimH_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_LimL > -1.1E12) AND (S1LT_LimL < 1.1E12) THEN
+    S1LT_LimL_ok := S1LT_LimL;
+ELSE
+    S1LT_LimL := S1LT_LimL_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_LimLL > -1.1E12) AND (S1LT_LimLL < 1.1E12) THEN
+    S1LT_LimLL_ok := S1LT_LimLL;
+ELSE
+    S1LT_LimLL := S1LT_LimLL_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_Hyst > -1.1E12) AND (S1LT_Hyst < 1.1E12) THEN
+    S1LT_Hyst_ok := S1LT_Hyst;
+ELSE
+    S1LT_Hyst := S1LT_Hyst_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_DlyHL > -1.1E12) AND (S1LT_DlyHL < 1.1E12) THEN
+    S1LT_DlyHL_ok := S1LT_DlyHL;
+ELSE
+    S1LT_DlyHL := S1LT_DlyHL_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_DlyHHLL > -1.1E12) AND (S1LT_DlyHHLL < 1.1E12) THEN
+    S1LT_DlyHHLL_ok := S1LT_DlyHHLL;
+ELSE
+    S1LT_DlyHHLL := S1LT_DlyHHLL_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LT_SubstVal > -1.1E12) AND (S1LT_SubstVal < 1.1E12) THEN
+    S1LT_SubstVal_ok := S1LT_SubstVal;
+ELSE
+    S1LT_SubstVal := S1LT_SubstVal_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1B_T2 > -1.1E12) AND (S1B_T2 < 1.1E12) THEN
+    S1B_T2_ok := S1B_T2;
+ELSE
+    S1B_T2 := S1B_T2_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1B_T3 > -1.1E12) AND (S1B_T3 < 1.1E12) THEN
+    S1B_T3_ok := S1B_T3;
+ELSE
+    S1B_T3 := S1B_T3_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_Area > -1.1E12) AND (S1_Area < 1.1E12) THEN
+    S1_Area_ok := S1_Area;
+ELSE
+    S1_Area := S1_Area_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_LStop > -1.1E12) AND (S1_LStop < 1.1E12) THEN
+    S1_LStop_ok := S1_LStop;
+ELSE
+    S1_LStop := S1_LStop_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_LStart1 > -1.1E12) AND (S1_LStart1 < 1.1E12) THEN
+    S1_LStart1_ok := S1_LStart1;
+ELSE
+    S1_LStart1 := S1_LStart1_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_LStart2 > -1.1E12) AND (S1_LStart2 < 1.1E12) THEN
+    S1_LStart2_ok := S1_LStart2;
+ELSE
+    S1_LStart2 := S1_LStart2_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_LStart3 > -1.1E12) AND (S1_LStart3 < 1.1E12) THEN
+    S1_LStart3_ok := S1_LStart3;
+ELSE
+    S1_LStart3 := S1_LStart3_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_LHigh > -1.1E12) AND (S1_LHigh < 1.1E12) THEN
+    S1_LHigh_ok := S1_LHigh;
+ELSE
+    S1_LHigh := S1_LHigh_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_LSnore > -1.1E12) AND (S1_LSnore < 1.1E12) THEN
+    S1_LSnore_ok := S1_LSnore;
+ELSE
+    S1_LSnore := S1_LSnore_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_LWeir > -1.1E12) AND (S1_LWeir < 1.1E12) THEN
+    S1_LWeir_ok := S1_LWeir;
+ELSE
+    S1_LWeir := S1_LWeir_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_WeirB > -1.1E12) AND (S1_WeirB < 1.1E12) THEN
+    S1_WeirB_ok := S1_WeirB;
+ELSE
+    S1_WeirB := S1_WeirB_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_StagOn > -1.1E12) AND (S1_StagOn < 1.1E12) THEN
+    S1_StagOn_ok := S1_StagOn;
+ELSE
+    S1_StagOn := S1_StagOn_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_StagOff > -1.1E12) AND (S1_StagOff < 1.1E12) THEN
+    S1_StagOff_ok := S1_StagOff;
+ELSE
+    S1_StagOff := S1_StagOff_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_AssistDly > -1.1E12) AND (S1_AssistDly < 1.1E12) THEN
+    S1_AssistDly_ok := S1_AssistDly;
+ELSE
+    S1_AssistDly := S1_AssistDly_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_FullTime > -1.1E12) AND (S1_FullTime < 1.1E12) THEN
+    S1_FullTime_ok := S1_FullTime;
+ELSE
+    S1_FullTime := S1_FullTime_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_FlushHrs > -1.1E12) AND (S1_FlushHrs < 1.1E12) THEN
+    S1_FlushHrs_ok := S1_FlushHrs;
+ELSE
+    S1_FlushHrs := S1_FlushHrs_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_FlushTime > -1.1E12) AND (S1_FlushTime < 1.1E12) THEN
+    S1_FlushTime_ok := S1_FlushTime;
+ELSE
+    S1_FlushTime := S1_FlushTime_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_PdHour > -1.1E12) AND (S1_PdHour < 1.1E12) THEN
+    S1_PdHour_ok := S1_PdHour;
+ELSE
+    S1_PdHour := S1_PdHour_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_PdMax > -1.1E12) AND (S1_PdMax < 1.1E12) THEN
+    S1_PdMax_ok := S1_PdMax;
+ELSE
+    S1_PdMax := S1_PdMax_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_PwrStab > -1.1E12) AND (S1_PwrStab < 1.1E12) THEN
+    S1_PwrStab_ok := S1_PwrStab;
+ELSE
+    S1_PwrStab := S1_PwrStab_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_PwrStag > -1.1E12) AND (S1_PwrStag < 1.1E12) THEN
+    S1_PwrStag_ok := S1_PwrStag;
+ELSE
+    S1_PwrStag := S1_PwrStag_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_HoldStart > -1.1E12) AND (S1_HoldStart < 1.1E12) THEN
+    S1_HoldStart_ok := S1_HoldStart;
+ELSE
+    S1_HoldStart := S1_HoldStart_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_HoldStale > -1.1E12) AND (S1_HoldStale < 1.1E12) THEN
+    S1_HoldStale_ok := S1_HoldStale;
+ELSE
+    S1_HoldStale := S1_HoldStale_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_StormTime > -1.1E12) AND (S1_StormTime < 1.1E12) THEN
+    S1_StormTime_ok := S1_StormTime;
+ELSE
+    S1_StormTime := S1_StormTime_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_MainD > -1.1E12) AND (S1_MainD < 1.1E12) THEN
+    S1_MainD_ok := S1_MainD;
+ELSE
+    S1_MainD := S1_MainD_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_H0 > -1.1E12) AND (S1_H0 < 1.1E12) THEN
+    S1_H0_ok := S1_H0;
+ELSE
+    S1_H0 := S1_H0_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_Apc > -1.1E12) AND (S1_Apc < 1.1E12) THEN
+    S1_Apc_ok := S1_Apc;
+ELSE
+    S1_Apc := S1_Apc_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_Kmain > -1.1E12) AND (S1_Kmain < 1.1E12) THEN
+    S1_Kmain_ok := S1_Kmain;
+ELSE
+    S1_Kmain := S1_Kmain_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_ZOut > -1.1E12) AND (S1_ZOut < 1.1E12) THEN
+    S1_ZOut_ok := S1_ZOut;
+ELSE
+    S1_ZOut := S1_ZOut_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_ZGauge > -1.1E12) AND (S1_ZGauge < 1.1E12) THEN
+    S1_ZGauge_ok := S1_ZGauge;
+ELSE
+    S1_ZGauge := S1_ZGauge_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1_VelMin > -1.1E12) AND (S1_VelMin < 1.1E12) THEN
+    S1_VelMin_ok := S1_VelMin;
+ELSE
+    S1_VelMin := S1_VelMin_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_SpExt > -1.1E12) AND (S1LIC_SpExt < 1.1E12) THEN
+    S1LIC_SpExt_ok := S1LIC_SpExt;
+ELSE
+    S1LIC_SpExt := S1LIC_SpExt_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_Kp > -1.1E12) AND (S1LIC_Kp < 1.1E12) THEN
+    S1LIC_Kp_ok := S1LIC_Kp;
+ELSE
+    S1LIC_Kp := S1LIC_Kp_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_Ti > -1.1E12) AND (S1LIC_Ti < 1.1E12) THEN
+    S1LIC_Ti_ok := S1LIC_Ti;
+ELSE
+    S1LIC_Ti := S1LIC_Ti_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_Td > -1.1E12) AND (S1LIC_Td < 1.1E12) THEN
+    S1LIC_Td_ok := S1LIC_Td;
+ELSE
+    S1LIC_Td := S1LIC_Td_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_PvLo > -1.1E12) AND (S1LIC_PvLo < 1.1E12) THEN
+    S1LIC_PvLo_ok := S1LIC_PvLo;
+ELSE
+    S1LIC_PvLo := S1LIC_PvLo_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_PvHi > -1.1E12) AND (S1LIC_PvHi < 1.1E12) THEN
+    S1LIC_PvHi_ok := S1LIC_PvHi;
+ELSE
+    S1LIC_PvHi := S1LIC_PvHi_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_SpLo > -1.1E12) AND (S1LIC_SpLo < 1.1E12) THEN
+    S1LIC_SpLo_ok := S1LIC_SpLo;
+ELSE
+    S1LIC_SpLo := S1LIC_SpLo_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_SpHi > -1.1E12) AND (S1LIC_SpHi < 1.1E12) THEN
+    S1LIC_SpHi_ok := S1LIC_SpHi;
+ELSE
+    S1LIC_SpHi := S1LIC_SpHi_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_SpRate > -1.1E12) AND (S1LIC_SpRate < 1.1E12) THEN
+    S1LIC_SpRate_ok := S1LIC_SpRate;
+ELSE
+    S1LIC_SpRate := S1LIC_SpRate_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_OutHi > -1.1E12) AND (S1LIC_OutHi < 1.1E12) THEN
+    S1LIC_OutHi_ok := S1LIC_OutHi;
+ELSE
+    S1LIC_OutHi := S1LIC_OutHi_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_SafeOut > -1.1E12) AND (S1LIC_SafeOut < 1.1E12) THEN
+    S1LIC_SafeOut_ok := S1LIC_SafeOut;
+ELSE
+    S1LIC_SafeOut := S1LIC_SafeOut_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_DevLim > -1.1E12) AND (S1LIC_DevLim < 1.1E12) THEN
+    S1LIC_DevLim_ok := S1LIC_DevLim;
+ELSE
+    S1LIC_DevLim := S1LIC_DevLim_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_DevDly > -1.1E12) AND (S1LIC_DevDly < 1.1E12) THEN
+    S1LIC_DevDly_ok := S1LIC_DevDly;
+ELSE
+    S1LIC_DevDly := S1LIC_DevDly_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_OpSp > -1.1E12) AND (S1LIC_OpSp < 1.1E12) THEN
+    S1LIC_OpSp_ok := S1LIC_OpSp;
+ELSE
+    S1LIC_OpSp := S1LIC_OpSp_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1LIC_OpOut > -1.1E12) AND (S1LIC_OpOut < 1.1E12) THEN
+    S1LIC_OpOut_ok := S1LIC_OpOut;
+ELSE
+    S1LIC_OpOut := S1LIC_OpOut_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P1_QNom > -1.1E12) AND (S1P1_QNom < 1.1E12) THEN
+    S1P1_QNom_ok := S1P1_QNom;
+ELSE
+    S1P1_QNom := S1P1_QNom_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P1_INom > -1.1E12) AND (S1P1_INom < 1.1E12) THEN
+    S1P1_INom_ok := S1P1_INom;
+ELSE
+    S1P1_INom := S1P1_INom_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P1_StartWin > -1.1E12) AND (S1P1_StartWin < 1.1E12) THEN
+    S1P1_StartWin_ok := S1P1_StartWin;
+ELSE
+    S1P1_StartWin := S1P1_StartWin_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P1_MinRun > -1.1E12) AND (S1P1_MinRun < 1.1E12) THEN
+    S1P1_MinRun_ok := S1P1_MinRun;
+ELSE
+    S1P1_MinRun := S1P1_MinRun_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P1_MinRest > -1.1E12) AND (S1P1_MinRest < 1.1E12) THEN
+    S1P1_MinRest_ok := S1P1_MinRest;
+ELSE
+    S1P1_MinRest := S1P1_MinRest_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P1_ThAutoRst > -1.1E12) AND (S1P1_ThAutoRst < 1.1E12) THEN
+    S1P1_ThAutoRst_ok := S1P1_ThAutoRst;
+ELSE
+    S1P1_ThAutoRst := S1P1_ThAutoRst_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P1_ThWin > -1.1E12) AND (S1P1_ThWin < 1.1E12) THEN
+    S1P1_ThWin_ok := S1P1_ThWin;
+ELSE
+    S1P1_ThWin := S1P1_ThWin_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P1_DryRetry > -1.1E12) AND (S1P1_DryRetry < 1.1E12) THEN
+    S1P1_DryRetry_ok := S1P1_DryRetry;
+ELSE
+    S1P1_DryRetry := S1P1_DryRetry_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P1_OpSpd > -1.1E12) AND (S1P1_OpSpd < 1.1E12) THEN
+    S1P1_OpSpd_ok := S1P1_OpSpd;
+ELSE
+    S1P1_OpSpd := S1P1_OpSpd_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P2_QNom > -1.1E12) AND (S1P2_QNom < 1.1E12) THEN
+    S1P2_QNom_ok := S1P2_QNom;
+ELSE
+    S1P2_QNom := S1P2_QNom_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P2_INom > -1.1E12) AND (S1P2_INom < 1.1E12) THEN
+    S1P2_INom_ok := S1P2_INom;
+ELSE
+    S1P2_INom := S1P2_INom_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P2_StartWin > -1.1E12) AND (S1P2_StartWin < 1.1E12) THEN
+    S1P2_StartWin_ok := S1P2_StartWin;
+ELSE
+    S1P2_StartWin := S1P2_StartWin_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P2_MinRun > -1.1E12) AND (S1P2_MinRun < 1.1E12) THEN
+    S1P2_MinRun_ok := S1P2_MinRun;
+ELSE
+    S1P2_MinRun := S1P2_MinRun_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P2_MinRest > -1.1E12) AND (S1P2_MinRest < 1.1E12) THEN
+    S1P2_MinRest_ok := S1P2_MinRest;
+ELSE
+    S1P2_MinRest := S1P2_MinRest_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P2_ThAutoRst > -1.1E12) AND (S1P2_ThAutoRst < 1.1E12) THEN
+    S1P2_ThAutoRst_ok := S1P2_ThAutoRst;
+ELSE
+    S1P2_ThAutoRst := S1P2_ThAutoRst_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P2_ThWin > -1.1E12) AND (S1P2_ThWin < 1.1E12) THEN
+    S1P2_ThWin_ok := S1P2_ThWin;
+ELSE
+    S1P2_ThWin := S1P2_ThWin_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P2_DryRetry > -1.1E12) AND (S1P2_DryRetry < 1.1E12) THEN
+    S1P2_DryRetry_ok := S1P2_DryRetry;
+ELSE
+    S1P2_DryRetry := S1P2_DryRetry_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P2_OpSpd > -1.1E12) AND (S1P2_OpSpd < 1.1E12) THEN
+    S1P2_OpSpd_ok := S1P2_OpSpd;
+ELSE
+    S1P2_OpSpd := S1P2_OpSpd_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P3_QNom > -1.1E12) AND (S1P3_QNom < 1.1E12) THEN
+    S1P3_QNom_ok := S1P3_QNom;
+ELSE
+    S1P3_QNom := S1P3_QNom_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P3_INom > -1.1E12) AND (S1P3_INom < 1.1E12) THEN
+    S1P3_INom_ok := S1P3_INom;
+ELSE
+    S1P3_INom := S1P3_INom_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P3_StartWin > -1.1E12) AND (S1P3_StartWin < 1.1E12) THEN
+    S1P3_StartWin_ok := S1P3_StartWin;
+ELSE
+    S1P3_StartWin := S1P3_StartWin_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P3_MinRun > -1.1E12) AND (S1P3_MinRun < 1.1E12) THEN
+    S1P3_MinRun_ok := S1P3_MinRun;
+ELSE
+    S1P3_MinRun := S1P3_MinRun_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P3_MinRest > -1.1E12) AND (S1P3_MinRest < 1.1E12) THEN
+    S1P3_MinRest_ok := S1P3_MinRest;
+ELSE
+    S1P3_MinRest := S1P3_MinRest_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P3_ThAutoRst > -1.1E12) AND (S1P3_ThAutoRst < 1.1E12) THEN
+    S1P3_ThAutoRst_ok := S1P3_ThAutoRst;
+ELSE
+    S1P3_ThAutoRst := S1P3_ThAutoRst_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P3_ThWin > -1.1E12) AND (S1P3_ThWin < 1.1E12) THEN
+    S1P3_ThWin_ok := S1P3_ThWin;
+ELSE
+    S1P3_ThWin := S1P3_ThWin_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P3_DryRetry > -1.1E12) AND (S1P3_DryRetry < 1.1E12) THEN
+    S1P3_DryRetry_ok := S1P3_DryRetry;
+ELSE
+    S1P3_DryRetry := S1P3_DryRetry_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1P3_OpSpd > -1.1E12) AND (S1P3_OpSpd < 1.1E12) THEN
+    S1P3_OpSpd_ok := S1P3_OpSpd;
+ELSE
+    S1P3_OpSpd := S1P3_OpSpd_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1T_D1 > -1.1E12) AND (S1T_D1 < 1.1E12) THEN
+    S1T_D1_ok := S1T_D1;
+ELSE
+    S1T_D1 := S1T_D1_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1T_D2 > -1.1E12) AND (S1T_D2 < 1.1E12) THEN
+    S1T_D2_ok := S1T_D2;
+ELSE
+    S1T_D2 := S1T_D2_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1T_D3 > -1.1E12) AND (S1T_D3 < 1.1E12) THEN
+    S1T_D3_ok := S1T_D3;
+ELSE
+    S1T_D3 := S1T_D3_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1T_D4 > -1.1E12) AND (S1T_D4 < 1.1E12) THEN
+    S1T_D4_ok := S1T_D4;
+ELSE
+    S1T_D4 := S1T_D4_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1T_D5 > -1.1E12) AND (S1T_D5 < 1.1E12) THEN
+    S1T_D5_ok := S1T_D5;
+ELSE
+    S1T_D5 := S1T_D5_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1T_D6 > -1.1E12) AND (S1T_D6 < 1.1E12) THEN
+    S1T_D6_ok := S1T_D6;
+ELSE
+    S1T_D6 := S1T_D6_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1T_D7 > -1.1E12) AND (S1T_D7 < 1.1E12) THEN
+    S1T_D7_ok := S1T_D7;
+ELSE
+    S1T_D7 := S1T_D7_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1T_D8 > -1.1E12) AND (S1T_D8 < 1.1E12) THEN
+    S1T_D8_ok := S1T_D8;
+ELSE
+    S1T_D8 := S1T_D8_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1T_Hb > -1.1E12) AND (S1T_Hb < 1.1E12) THEN
+    S1T_Hb_ok := S1T_Hb;
+ELSE
+    S1T_Hb := S1T_Hb_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S1T_StaleT > -1.1E12) AND (S1T_StaleT < 1.1E12) THEN
+    S1T_StaleT_ok := S1T_StaleT;
+ELSE
+    S1T_StaleT := S1T_StaleT_ok;
+    S1_NanT := 60.0;
+END_IF;
+IF (S2LT_SimVal > -1.1E12) AND (S2LT_SimVal < 1.1E12) THEN
+    S2LT_SimVal_ok := S2LT_SimVal;
+ELSE
+    S2LT_SimVal := S2LT_SimVal_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_RawLo > -1.1E12) AND (S2LT_RawLo < 1.1E12) THEN
+    S2LT_RawLo_ok := S2LT_RawLo;
+ELSE
+    S2LT_RawLo := S2LT_RawLo_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_RawHi > -1.1E12) AND (S2LT_RawHi < 1.1E12) THEN
+    S2LT_RawHi_ok := S2LT_RawHi;
+ELSE
+    S2LT_RawHi := S2LT_RawHi_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_EuLo > -1.1E12) AND (S2LT_EuLo < 1.1E12) THEN
+    S2LT_EuLo_ok := S2LT_EuLo;
+ELSE
+    S2LT_EuLo := S2LT_EuLo_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_EuHi > -1.1E12) AND (S2LT_EuHi < 1.1E12) THEN
+    S2LT_EuHi_ok := S2LT_EuHi;
+ELSE
+    S2LT_EuHi := S2LT_EuHi_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_BadLo > -1.1E12) AND (S2LT_BadLo < 1.1E12) THEN
+    S2LT_BadLo_ok := S2LT_BadLo;
+ELSE
+    S2LT_BadLo := S2LT_BadLo_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_BadHi > -1.1E12) AND (S2LT_BadHi < 1.1E12) THEN
+    S2LT_BadHi_ok := S2LT_BadHi;
+ELSE
+    S2LT_BadHi := S2LT_BadHi_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_BadDly > -1.1E12) AND (S2LT_BadDly < 1.1E12) THEN
+    S2LT_BadDly_ok := S2LT_BadDly;
+ELSE
+    S2LT_BadDly := S2LT_BadDly_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_FiltT > -1.1E12) AND (S2LT_FiltT < 1.1E12) THEN
+    S2LT_FiltT_ok := S2LT_FiltT;
+ELSE
+    S2LT_FiltT := S2LT_FiltT_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_LimHH > -1.1E12) AND (S2LT_LimHH < 1.1E12) THEN
+    S2LT_LimHH_ok := S2LT_LimHH;
+ELSE
+    S2LT_LimHH := S2LT_LimHH_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_LimH > -1.1E12) AND (S2LT_LimH < 1.1E12) THEN
+    S2LT_LimH_ok := S2LT_LimH;
+ELSE
+    S2LT_LimH := S2LT_LimH_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_LimL > -1.1E12) AND (S2LT_LimL < 1.1E12) THEN
+    S2LT_LimL_ok := S2LT_LimL;
+ELSE
+    S2LT_LimL := S2LT_LimL_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_LimLL > -1.1E12) AND (S2LT_LimLL < 1.1E12) THEN
+    S2LT_LimLL_ok := S2LT_LimLL;
+ELSE
+    S2LT_LimLL := S2LT_LimLL_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_Hyst > -1.1E12) AND (S2LT_Hyst < 1.1E12) THEN
+    S2LT_Hyst_ok := S2LT_Hyst;
+ELSE
+    S2LT_Hyst := S2LT_Hyst_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_DlyHL > -1.1E12) AND (S2LT_DlyHL < 1.1E12) THEN
+    S2LT_DlyHL_ok := S2LT_DlyHL;
+ELSE
+    S2LT_DlyHL := S2LT_DlyHL_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_DlyHHLL > -1.1E12) AND (S2LT_DlyHHLL < 1.1E12) THEN
+    S2LT_DlyHHLL_ok := S2LT_DlyHHLL;
+ELSE
+    S2LT_DlyHHLL := S2LT_DlyHHLL_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LT_SubstVal > -1.1E12) AND (S2LT_SubstVal < 1.1E12) THEN
+    S2LT_SubstVal_ok := S2LT_SubstVal;
+ELSE
+    S2LT_SubstVal := S2LT_SubstVal_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2B_T2 > -1.1E12) AND (S2B_T2 < 1.1E12) THEN
+    S2B_T2_ok := S2B_T2;
+ELSE
+    S2B_T2 := S2B_T2_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2B_T3 > -1.1E12) AND (S2B_T3 < 1.1E12) THEN
+    S2B_T3_ok := S2B_T3;
+ELSE
+    S2B_T3 := S2B_T3_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_Area > -1.1E12) AND (S2_Area < 1.1E12) THEN
+    S2_Area_ok := S2_Area;
+ELSE
+    S2_Area := S2_Area_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_LStop > -1.1E12) AND (S2_LStop < 1.1E12) THEN
+    S2_LStop_ok := S2_LStop;
+ELSE
+    S2_LStop := S2_LStop_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_LStart1 > -1.1E12) AND (S2_LStart1 < 1.1E12) THEN
+    S2_LStart1_ok := S2_LStart1;
+ELSE
+    S2_LStart1 := S2_LStart1_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_LStart2 > -1.1E12) AND (S2_LStart2 < 1.1E12) THEN
+    S2_LStart2_ok := S2_LStart2;
+ELSE
+    S2_LStart2 := S2_LStart2_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_LStart3 > -1.1E12) AND (S2_LStart3 < 1.1E12) THEN
+    S2_LStart3_ok := S2_LStart3;
+ELSE
+    S2_LStart3 := S2_LStart3_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_LHigh > -1.1E12) AND (S2_LHigh < 1.1E12) THEN
+    S2_LHigh_ok := S2_LHigh;
+ELSE
+    S2_LHigh := S2_LHigh_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_LSnore > -1.1E12) AND (S2_LSnore < 1.1E12) THEN
+    S2_LSnore_ok := S2_LSnore;
+ELSE
+    S2_LSnore := S2_LSnore_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_LWeir > -1.1E12) AND (S2_LWeir < 1.1E12) THEN
+    S2_LWeir_ok := S2_LWeir;
+ELSE
+    S2_LWeir := S2_LWeir_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_WeirB > -1.1E12) AND (S2_WeirB < 1.1E12) THEN
+    S2_WeirB_ok := S2_WeirB;
+ELSE
+    S2_WeirB := S2_WeirB_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_StagOn > -1.1E12) AND (S2_StagOn < 1.1E12) THEN
+    S2_StagOn_ok := S2_StagOn;
+ELSE
+    S2_StagOn := S2_StagOn_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_StagOff > -1.1E12) AND (S2_StagOff < 1.1E12) THEN
+    S2_StagOff_ok := S2_StagOff;
+ELSE
+    S2_StagOff := S2_StagOff_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_AssistDly > -1.1E12) AND (S2_AssistDly < 1.1E12) THEN
+    S2_AssistDly_ok := S2_AssistDly;
+ELSE
+    S2_AssistDly := S2_AssistDly_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_FullTime > -1.1E12) AND (S2_FullTime < 1.1E12) THEN
+    S2_FullTime_ok := S2_FullTime;
+ELSE
+    S2_FullTime := S2_FullTime_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_FlushHrs > -1.1E12) AND (S2_FlushHrs < 1.1E12) THEN
+    S2_FlushHrs_ok := S2_FlushHrs;
+ELSE
+    S2_FlushHrs := S2_FlushHrs_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_FlushTime > -1.1E12) AND (S2_FlushTime < 1.1E12) THEN
+    S2_FlushTime_ok := S2_FlushTime;
+ELSE
+    S2_FlushTime := S2_FlushTime_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_PdHour > -1.1E12) AND (S2_PdHour < 1.1E12) THEN
+    S2_PdHour_ok := S2_PdHour;
+ELSE
+    S2_PdHour := S2_PdHour_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_PdMax > -1.1E12) AND (S2_PdMax < 1.1E12) THEN
+    S2_PdMax_ok := S2_PdMax;
+ELSE
+    S2_PdMax := S2_PdMax_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_PwrStab > -1.1E12) AND (S2_PwrStab < 1.1E12) THEN
+    S2_PwrStab_ok := S2_PwrStab;
+ELSE
+    S2_PwrStab := S2_PwrStab_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_PwrStag > -1.1E12) AND (S2_PwrStag < 1.1E12) THEN
+    S2_PwrStag_ok := S2_PwrStag;
+ELSE
+    S2_PwrStag := S2_PwrStag_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_HoldStart > -1.1E12) AND (S2_HoldStart < 1.1E12) THEN
+    S2_HoldStart_ok := S2_HoldStart;
+ELSE
+    S2_HoldStart := S2_HoldStart_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_HoldStale > -1.1E12) AND (S2_HoldStale < 1.1E12) THEN
+    S2_HoldStale_ok := S2_HoldStale;
+ELSE
+    S2_HoldStale := S2_HoldStale_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_StormTime > -1.1E12) AND (S2_StormTime < 1.1E12) THEN
+    S2_StormTime_ok := S2_StormTime;
+ELSE
+    S2_StormTime := S2_StormTime_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_MainD > -1.1E12) AND (S2_MainD < 1.1E12) THEN
+    S2_MainD_ok := S2_MainD;
+ELSE
+    S2_MainD := S2_MainD_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_H0 > -1.1E12) AND (S2_H0 < 1.1E12) THEN
+    S2_H0_ok := S2_H0;
+ELSE
+    S2_H0 := S2_H0_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_Apc > -1.1E12) AND (S2_Apc < 1.1E12) THEN
+    S2_Apc_ok := S2_Apc;
+ELSE
+    S2_Apc := S2_Apc_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_Kmain > -1.1E12) AND (S2_Kmain < 1.1E12) THEN
+    S2_Kmain_ok := S2_Kmain;
+ELSE
+    S2_Kmain := S2_Kmain_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_ZOut > -1.1E12) AND (S2_ZOut < 1.1E12) THEN
+    S2_ZOut_ok := S2_ZOut;
+ELSE
+    S2_ZOut := S2_ZOut_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_ZGauge > -1.1E12) AND (S2_ZGauge < 1.1E12) THEN
+    S2_ZGauge_ok := S2_ZGauge;
+ELSE
+    S2_ZGauge := S2_ZGauge_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2_VelMin > -1.1E12) AND (S2_VelMin < 1.1E12) THEN
+    S2_VelMin_ok := S2_VelMin;
+ELSE
+    S2_VelMin := S2_VelMin_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_SpExt > -1.1E12) AND (S2LIC_SpExt < 1.1E12) THEN
+    S2LIC_SpExt_ok := S2LIC_SpExt;
+ELSE
+    S2LIC_SpExt := S2LIC_SpExt_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_Kp > -1.1E12) AND (S2LIC_Kp < 1.1E12) THEN
+    S2LIC_Kp_ok := S2LIC_Kp;
+ELSE
+    S2LIC_Kp := S2LIC_Kp_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_Ti > -1.1E12) AND (S2LIC_Ti < 1.1E12) THEN
+    S2LIC_Ti_ok := S2LIC_Ti;
+ELSE
+    S2LIC_Ti := S2LIC_Ti_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_Td > -1.1E12) AND (S2LIC_Td < 1.1E12) THEN
+    S2LIC_Td_ok := S2LIC_Td;
+ELSE
+    S2LIC_Td := S2LIC_Td_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_PvLo > -1.1E12) AND (S2LIC_PvLo < 1.1E12) THEN
+    S2LIC_PvLo_ok := S2LIC_PvLo;
+ELSE
+    S2LIC_PvLo := S2LIC_PvLo_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_PvHi > -1.1E12) AND (S2LIC_PvHi < 1.1E12) THEN
+    S2LIC_PvHi_ok := S2LIC_PvHi;
+ELSE
+    S2LIC_PvHi := S2LIC_PvHi_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_SpLo > -1.1E12) AND (S2LIC_SpLo < 1.1E12) THEN
+    S2LIC_SpLo_ok := S2LIC_SpLo;
+ELSE
+    S2LIC_SpLo := S2LIC_SpLo_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_SpHi > -1.1E12) AND (S2LIC_SpHi < 1.1E12) THEN
+    S2LIC_SpHi_ok := S2LIC_SpHi;
+ELSE
+    S2LIC_SpHi := S2LIC_SpHi_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_SpRate > -1.1E12) AND (S2LIC_SpRate < 1.1E12) THEN
+    S2LIC_SpRate_ok := S2LIC_SpRate;
+ELSE
+    S2LIC_SpRate := S2LIC_SpRate_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_OutHi > -1.1E12) AND (S2LIC_OutHi < 1.1E12) THEN
+    S2LIC_OutHi_ok := S2LIC_OutHi;
+ELSE
+    S2LIC_OutHi := S2LIC_OutHi_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_SafeOut > -1.1E12) AND (S2LIC_SafeOut < 1.1E12) THEN
+    S2LIC_SafeOut_ok := S2LIC_SafeOut;
+ELSE
+    S2LIC_SafeOut := S2LIC_SafeOut_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_DevLim > -1.1E12) AND (S2LIC_DevLim < 1.1E12) THEN
+    S2LIC_DevLim_ok := S2LIC_DevLim;
+ELSE
+    S2LIC_DevLim := S2LIC_DevLim_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_DevDly > -1.1E12) AND (S2LIC_DevDly < 1.1E12) THEN
+    S2LIC_DevDly_ok := S2LIC_DevDly;
+ELSE
+    S2LIC_DevDly := S2LIC_DevDly_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_OpSp > -1.1E12) AND (S2LIC_OpSp < 1.1E12) THEN
+    S2LIC_OpSp_ok := S2LIC_OpSp;
+ELSE
+    S2LIC_OpSp := S2LIC_OpSp_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2LIC_OpOut > -1.1E12) AND (S2LIC_OpOut < 1.1E12) THEN
+    S2LIC_OpOut_ok := S2LIC_OpOut;
+ELSE
+    S2LIC_OpOut := S2LIC_OpOut_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P1_QNom > -1.1E12) AND (S2P1_QNom < 1.1E12) THEN
+    S2P1_QNom_ok := S2P1_QNom;
+ELSE
+    S2P1_QNom := S2P1_QNom_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P1_INom > -1.1E12) AND (S2P1_INom < 1.1E12) THEN
+    S2P1_INom_ok := S2P1_INom;
+ELSE
+    S2P1_INom := S2P1_INom_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P1_StartWin > -1.1E12) AND (S2P1_StartWin < 1.1E12) THEN
+    S2P1_StartWin_ok := S2P1_StartWin;
+ELSE
+    S2P1_StartWin := S2P1_StartWin_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P1_MinRun > -1.1E12) AND (S2P1_MinRun < 1.1E12) THEN
+    S2P1_MinRun_ok := S2P1_MinRun;
+ELSE
+    S2P1_MinRun := S2P1_MinRun_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P1_MinRest > -1.1E12) AND (S2P1_MinRest < 1.1E12) THEN
+    S2P1_MinRest_ok := S2P1_MinRest;
+ELSE
+    S2P1_MinRest := S2P1_MinRest_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P1_ThAutoRst > -1.1E12) AND (S2P1_ThAutoRst < 1.1E12) THEN
+    S2P1_ThAutoRst_ok := S2P1_ThAutoRst;
+ELSE
+    S2P1_ThAutoRst := S2P1_ThAutoRst_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P1_ThWin > -1.1E12) AND (S2P1_ThWin < 1.1E12) THEN
+    S2P1_ThWin_ok := S2P1_ThWin;
+ELSE
+    S2P1_ThWin := S2P1_ThWin_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P1_DryRetry > -1.1E12) AND (S2P1_DryRetry < 1.1E12) THEN
+    S2P1_DryRetry_ok := S2P1_DryRetry;
+ELSE
+    S2P1_DryRetry := S2P1_DryRetry_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P1_OpSpd > -1.1E12) AND (S2P1_OpSpd < 1.1E12) THEN
+    S2P1_OpSpd_ok := S2P1_OpSpd;
+ELSE
+    S2P1_OpSpd := S2P1_OpSpd_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P2_QNom > -1.1E12) AND (S2P2_QNom < 1.1E12) THEN
+    S2P2_QNom_ok := S2P2_QNom;
+ELSE
+    S2P2_QNom := S2P2_QNom_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P2_INom > -1.1E12) AND (S2P2_INom < 1.1E12) THEN
+    S2P2_INom_ok := S2P2_INom;
+ELSE
+    S2P2_INom := S2P2_INom_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P2_StartWin > -1.1E12) AND (S2P2_StartWin < 1.1E12) THEN
+    S2P2_StartWin_ok := S2P2_StartWin;
+ELSE
+    S2P2_StartWin := S2P2_StartWin_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P2_MinRun > -1.1E12) AND (S2P2_MinRun < 1.1E12) THEN
+    S2P2_MinRun_ok := S2P2_MinRun;
+ELSE
+    S2P2_MinRun := S2P2_MinRun_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P2_MinRest > -1.1E12) AND (S2P2_MinRest < 1.1E12) THEN
+    S2P2_MinRest_ok := S2P2_MinRest;
+ELSE
+    S2P2_MinRest := S2P2_MinRest_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P2_ThAutoRst > -1.1E12) AND (S2P2_ThAutoRst < 1.1E12) THEN
+    S2P2_ThAutoRst_ok := S2P2_ThAutoRst;
+ELSE
+    S2P2_ThAutoRst := S2P2_ThAutoRst_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P2_ThWin > -1.1E12) AND (S2P2_ThWin < 1.1E12) THEN
+    S2P2_ThWin_ok := S2P2_ThWin;
+ELSE
+    S2P2_ThWin := S2P2_ThWin_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P2_DryRetry > -1.1E12) AND (S2P2_DryRetry < 1.1E12) THEN
+    S2P2_DryRetry_ok := S2P2_DryRetry;
+ELSE
+    S2P2_DryRetry := S2P2_DryRetry_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P2_OpSpd > -1.1E12) AND (S2P2_OpSpd < 1.1E12) THEN
+    S2P2_OpSpd_ok := S2P2_OpSpd;
+ELSE
+    S2P2_OpSpd := S2P2_OpSpd_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P3_QNom > -1.1E12) AND (S2P3_QNom < 1.1E12) THEN
+    S2P3_QNom_ok := S2P3_QNom;
+ELSE
+    S2P3_QNom := S2P3_QNom_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P3_INom > -1.1E12) AND (S2P3_INom < 1.1E12) THEN
+    S2P3_INom_ok := S2P3_INom;
+ELSE
+    S2P3_INom := S2P3_INom_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P3_StartWin > -1.1E12) AND (S2P3_StartWin < 1.1E12) THEN
+    S2P3_StartWin_ok := S2P3_StartWin;
+ELSE
+    S2P3_StartWin := S2P3_StartWin_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P3_MinRun > -1.1E12) AND (S2P3_MinRun < 1.1E12) THEN
+    S2P3_MinRun_ok := S2P3_MinRun;
+ELSE
+    S2P3_MinRun := S2P3_MinRun_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P3_MinRest > -1.1E12) AND (S2P3_MinRest < 1.1E12) THEN
+    S2P3_MinRest_ok := S2P3_MinRest;
+ELSE
+    S2P3_MinRest := S2P3_MinRest_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P3_ThAutoRst > -1.1E12) AND (S2P3_ThAutoRst < 1.1E12) THEN
+    S2P3_ThAutoRst_ok := S2P3_ThAutoRst;
+ELSE
+    S2P3_ThAutoRst := S2P3_ThAutoRst_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P3_ThWin > -1.1E12) AND (S2P3_ThWin < 1.1E12) THEN
+    S2P3_ThWin_ok := S2P3_ThWin;
+ELSE
+    S2P3_ThWin := S2P3_ThWin_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P3_DryRetry > -1.1E12) AND (S2P3_DryRetry < 1.1E12) THEN
+    S2P3_DryRetry_ok := S2P3_DryRetry;
+ELSE
+    S2P3_DryRetry := S2P3_DryRetry_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2P3_OpSpd > -1.1E12) AND (S2P3_OpSpd < 1.1E12) THEN
+    S2P3_OpSpd_ok := S2P3_OpSpd;
+ELSE
+    S2P3_OpSpd := S2P3_OpSpd_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2T_D1 > -1.1E12) AND (S2T_D1 < 1.1E12) THEN
+    S2T_D1_ok := S2T_D1;
+ELSE
+    S2T_D1 := S2T_D1_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2T_D2 > -1.1E12) AND (S2T_D2 < 1.1E12) THEN
+    S2T_D2_ok := S2T_D2;
+ELSE
+    S2T_D2 := S2T_D2_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2T_D3 > -1.1E12) AND (S2T_D3 < 1.1E12) THEN
+    S2T_D3_ok := S2T_D3;
+ELSE
+    S2T_D3 := S2T_D3_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2T_D4 > -1.1E12) AND (S2T_D4 < 1.1E12) THEN
+    S2T_D4_ok := S2T_D4;
+ELSE
+    S2T_D4 := S2T_D4_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2T_D5 > -1.1E12) AND (S2T_D5 < 1.1E12) THEN
+    S2T_D5_ok := S2T_D5;
+ELSE
+    S2T_D5 := S2T_D5_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2T_D6 > -1.1E12) AND (S2T_D6 < 1.1E12) THEN
+    S2T_D6_ok := S2T_D6;
+ELSE
+    S2T_D6 := S2T_D6_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2T_D7 > -1.1E12) AND (S2T_D7 < 1.1E12) THEN
+    S2T_D7_ok := S2T_D7;
+ELSE
+    S2T_D7 := S2T_D7_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2T_D8 > -1.1E12) AND (S2T_D8 < 1.1E12) THEN
+    S2T_D8_ok := S2T_D8;
+ELSE
+    S2T_D8 := S2T_D8_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2T_Hb > -1.1E12) AND (S2T_Hb < 1.1E12) THEN
+    S2T_Hb_ok := S2T_Hb;
+ELSE
+    S2T_Hb := S2T_Hb_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S2T_StaleT > -1.1E12) AND (S2T_StaleT < 1.1E12) THEN
+    S2T_StaleT_ok := S2T_StaleT;
+ELSE
+    S2T_StaleT := S2T_StaleT_ok;
+    S2_NanT := 60.0;
+END_IF;
+IF (S3LT_SimVal > -1.1E12) AND (S3LT_SimVal < 1.1E12) THEN
+    S3LT_SimVal_ok := S3LT_SimVal;
+ELSE
+    S3LT_SimVal := S3LT_SimVal_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_RawLo > -1.1E12) AND (S3LT_RawLo < 1.1E12) THEN
+    S3LT_RawLo_ok := S3LT_RawLo;
+ELSE
+    S3LT_RawLo := S3LT_RawLo_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_RawHi > -1.1E12) AND (S3LT_RawHi < 1.1E12) THEN
+    S3LT_RawHi_ok := S3LT_RawHi;
+ELSE
+    S3LT_RawHi := S3LT_RawHi_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_EuLo > -1.1E12) AND (S3LT_EuLo < 1.1E12) THEN
+    S3LT_EuLo_ok := S3LT_EuLo;
+ELSE
+    S3LT_EuLo := S3LT_EuLo_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_EuHi > -1.1E12) AND (S3LT_EuHi < 1.1E12) THEN
+    S3LT_EuHi_ok := S3LT_EuHi;
+ELSE
+    S3LT_EuHi := S3LT_EuHi_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_BadLo > -1.1E12) AND (S3LT_BadLo < 1.1E12) THEN
+    S3LT_BadLo_ok := S3LT_BadLo;
+ELSE
+    S3LT_BadLo := S3LT_BadLo_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_BadHi > -1.1E12) AND (S3LT_BadHi < 1.1E12) THEN
+    S3LT_BadHi_ok := S3LT_BadHi;
+ELSE
+    S3LT_BadHi := S3LT_BadHi_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_BadDly > -1.1E12) AND (S3LT_BadDly < 1.1E12) THEN
+    S3LT_BadDly_ok := S3LT_BadDly;
+ELSE
+    S3LT_BadDly := S3LT_BadDly_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_FiltT > -1.1E12) AND (S3LT_FiltT < 1.1E12) THEN
+    S3LT_FiltT_ok := S3LT_FiltT;
+ELSE
+    S3LT_FiltT := S3LT_FiltT_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_LimHH > -1.1E12) AND (S3LT_LimHH < 1.1E12) THEN
+    S3LT_LimHH_ok := S3LT_LimHH;
+ELSE
+    S3LT_LimHH := S3LT_LimHH_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_LimH > -1.1E12) AND (S3LT_LimH < 1.1E12) THEN
+    S3LT_LimH_ok := S3LT_LimH;
+ELSE
+    S3LT_LimH := S3LT_LimH_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_LimL > -1.1E12) AND (S3LT_LimL < 1.1E12) THEN
+    S3LT_LimL_ok := S3LT_LimL;
+ELSE
+    S3LT_LimL := S3LT_LimL_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_LimLL > -1.1E12) AND (S3LT_LimLL < 1.1E12) THEN
+    S3LT_LimLL_ok := S3LT_LimLL;
+ELSE
+    S3LT_LimLL := S3LT_LimLL_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_Hyst > -1.1E12) AND (S3LT_Hyst < 1.1E12) THEN
+    S3LT_Hyst_ok := S3LT_Hyst;
+ELSE
+    S3LT_Hyst := S3LT_Hyst_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_DlyHL > -1.1E12) AND (S3LT_DlyHL < 1.1E12) THEN
+    S3LT_DlyHL_ok := S3LT_DlyHL;
+ELSE
+    S3LT_DlyHL := S3LT_DlyHL_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_DlyHHLL > -1.1E12) AND (S3LT_DlyHHLL < 1.1E12) THEN
+    S3LT_DlyHHLL_ok := S3LT_DlyHHLL;
+ELSE
+    S3LT_DlyHHLL := S3LT_DlyHHLL_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LT_SubstVal > -1.1E12) AND (S3LT_SubstVal < 1.1E12) THEN
+    S3LT_SubstVal_ok := S3LT_SubstVal;
+ELSE
+    S3LT_SubstVal := S3LT_SubstVal_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3B_T2 > -1.1E12) AND (S3B_T2 < 1.1E12) THEN
+    S3B_T2_ok := S3B_T2;
+ELSE
+    S3B_T2 := S3B_T2_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3B_T3 > -1.1E12) AND (S3B_T3 < 1.1E12) THEN
+    S3B_T3_ok := S3B_T3;
+ELSE
+    S3B_T3 := S3B_T3_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_Area > -1.1E12) AND (S3_Area < 1.1E12) THEN
+    S3_Area_ok := S3_Area;
+ELSE
+    S3_Area := S3_Area_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_LStop > -1.1E12) AND (S3_LStop < 1.1E12) THEN
+    S3_LStop_ok := S3_LStop;
+ELSE
+    S3_LStop := S3_LStop_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_LStart1 > -1.1E12) AND (S3_LStart1 < 1.1E12) THEN
+    S3_LStart1_ok := S3_LStart1;
+ELSE
+    S3_LStart1 := S3_LStart1_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_LStart2 > -1.1E12) AND (S3_LStart2 < 1.1E12) THEN
+    S3_LStart2_ok := S3_LStart2;
+ELSE
+    S3_LStart2 := S3_LStart2_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_LStart3 > -1.1E12) AND (S3_LStart3 < 1.1E12) THEN
+    S3_LStart3_ok := S3_LStart3;
+ELSE
+    S3_LStart3 := S3_LStart3_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_LHigh > -1.1E12) AND (S3_LHigh < 1.1E12) THEN
+    S3_LHigh_ok := S3_LHigh;
+ELSE
+    S3_LHigh := S3_LHigh_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_LSnore > -1.1E12) AND (S3_LSnore < 1.1E12) THEN
+    S3_LSnore_ok := S3_LSnore;
+ELSE
+    S3_LSnore := S3_LSnore_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_LWeir > -1.1E12) AND (S3_LWeir < 1.1E12) THEN
+    S3_LWeir_ok := S3_LWeir;
+ELSE
+    S3_LWeir := S3_LWeir_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_WeirB > -1.1E12) AND (S3_WeirB < 1.1E12) THEN
+    S3_WeirB_ok := S3_WeirB;
+ELSE
+    S3_WeirB := S3_WeirB_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_StagOn > -1.1E12) AND (S3_StagOn < 1.1E12) THEN
+    S3_StagOn_ok := S3_StagOn;
+ELSE
+    S3_StagOn := S3_StagOn_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_StagOff > -1.1E12) AND (S3_StagOff < 1.1E12) THEN
+    S3_StagOff_ok := S3_StagOff;
+ELSE
+    S3_StagOff := S3_StagOff_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_AssistDly > -1.1E12) AND (S3_AssistDly < 1.1E12) THEN
+    S3_AssistDly_ok := S3_AssistDly;
+ELSE
+    S3_AssistDly := S3_AssistDly_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_FullTime > -1.1E12) AND (S3_FullTime < 1.1E12) THEN
+    S3_FullTime_ok := S3_FullTime;
+ELSE
+    S3_FullTime := S3_FullTime_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_FlushHrs > -1.1E12) AND (S3_FlushHrs < 1.1E12) THEN
+    S3_FlushHrs_ok := S3_FlushHrs;
+ELSE
+    S3_FlushHrs := S3_FlushHrs_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_FlushTime > -1.1E12) AND (S3_FlushTime < 1.1E12) THEN
+    S3_FlushTime_ok := S3_FlushTime;
+ELSE
+    S3_FlushTime := S3_FlushTime_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_PdHour > -1.1E12) AND (S3_PdHour < 1.1E12) THEN
+    S3_PdHour_ok := S3_PdHour;
+ELSE
+    S3_PdHour := S3_PdHour_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_PdMax > -1.1E12) AND (S3_PdMax < 1.1E12) THEN
+    S3_PdMax_ok := S3_PdMax;
+ELSE
+    S3_PdMax := S3_PdMax_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_PwrStab > -1.1E12) AND (S3_PwrStab < 1.1E12) THEN
+    S3_PwrStab_ok := S3_PwrStab;
+ELSE
+    S3_PwrStab := S3_PwrStab_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_PwrStag > -1.1E12) AND (S3_PwrStag < 1.1E12) THEN
+    S3_PwrStag_ok := S3_PwrStag;
+ELSE
+    S3_PwrStag := S3_PwrStag_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_HoldStart > -1.1E12) AND (S3_HoldStart < 1.1E12) THEN
+    S3_HoldStart_ok := S3_HoldStart;
+ELSE
+    S3_HoldStart := S3_HoldStart_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_HoldStale > -1.1E12) AND (S3_HoldStale < 1.1E12) THEN
+    S3_HoldStale_ok := S3_HoldStale;
+ELSE
+    S3_HoldStale := S3_HoldStale_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_StormTime > -1.1E12) AND (S3_StormTime < 1.1E12) THEN
+    S3_StormTime_ok := S3_StormTime;
+ELSE
+    S3_StormTime := S3_StormTime_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_MainD > -1.1E12) AND (S3_MainD < 1.1E12) THEN
+    S3_MainD_ok := S3_MainD;
+ELSE
+    S3_MainD := S3_MainD_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_H0 > -1.1E12) AND (S3_H0 < 1.1E12) THEN
+    S3_H0_ok := S3_H0;
+ELSE
+    S3_H0 := S3_H0_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_Apc > -1.1E12) AND (S3_Apc < 1.1E12) THEN
+    S3_Apc_ok := S3_Apc;
+ELSE
+    S3_Apc := S3_Apc_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_Kmain > -1.1E12) AND (S3_Kmain < 1.1E12) THEN
+    S3_Kmain_ok := S3_Kmain;
+ELSE
+    S3_Kmain := S3_Kmain_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_ZOut > -1.1E12) AND (S3_ZOut < 1.1E12) THEN
+    S3_ZOut_ok := S3_ZOut;
+ELSE
+    S3_ZOut := S3_ZOut_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_ZGauge > -1.1E12) AND (S3_ZGauge < 1.1E12) THEN
+    S3_ZGauge_ok := S3_ZGauge;
+ELSE
+    S3_ZGauge := S3_ZGauge_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3_VelMin > -1.1E12) AND (S3_VelMin < 1.1E12) THEN
+    S3_VelMin_ok := S3_VelMin;
+ELSE
+    S3_VelMin := S3_VelMin_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_SpExt > -1.1E12) AND (S3LIC_SpExt < 1.1E12) THEN
+    S3LIC_SpExt_ok := S3LIC_SpExt;
+ELSE
+    S3LIC_SpExt := S3LIC_SpExt_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_Kp > -1.1E12) AND (S3LIC_Kp < 1.1E12) THEN
+    S3LIC_Kp_ok := S3LIC_Kp;
+ELSE
+    S3LIC_Kp := S3LIC_Kp_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_Ti > -1.1E12) AND (S3LIC_Ti < 1.1E12) THEN
+    S3LIC_Ti_ok := S3LIC_Ti;
+ELSE
+    S3LIC_Ti := S3LIC_Ti_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_Td > -1.1E12) AND (S3LIC_Td < 1.1E12) THEN
+    S3LIC_Td_ok := S3LIC_Td;
+ELSE
+    S3LIC_Td := S3LIC_Td_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_PvLo > -1.1E12) AND (S3LIC_PvLo < 1.1E12) THEN
+    S3LIC_PvLo_ok := S3LIC_PvLo;
+ELSE
+    S3LIC_PvLo := S3LIC_PvLo_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_PvHi > -1.1E12) AND (S3LIC_PvHi < 1.1E12) THEN
+    S3LIC_PvHi_ok := S3LIC_PvHi;
+ELSE
+    S3LIC_PvHi := S3LIC_PvHi_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_SpLo > -1.1E12) AND (S3LIC_SpLo < 1.1E12) THEN
+    S3LIC_SpLo_ok := S3LIC_SpLo;
+ELSE
+    S3LIC_SpLo := S3LIC_SpLo_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_SpHi > -1.1E12) AND (S3LIC_SpHi < 1.1E12) THEN
+    S3LIC_SpHi_ok := S3LIC_SpHi;
+ELSE
+    S3LIC_SpHi := S3LIC_SpHi_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_SpRate > -1.1E12) AND (S3LIC_SpRate < 1.1E12) THEN
+    S3LIC_SpRate_ok := S3LIC_SpRate;
+ELSE
+    S3LIC_SpRate := S3LIC_SpRate_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_OutHi > -1.1E12) AND (S3LIC_OutHi < 1.1E12) THEN
+    S3LIC_OutHi_ok := S3LIC_OutHi;
+ELSE
+    S3LIC_OutHi := S3LIC_OutHi_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_SafeOut > -1.1E12) AND (S3LIC_SafeOut < 1.1E12) THEN
+    S3LIC_SafeOut_ok := S3LIC_SafeOut;
+ELSE
+    S3LIC_SafeOut := S3LIC_SafeOut_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_DevLim > -1.1E12) AND (S3LIC_DevLim < 1.1E12) THEN
+    S3LIC_DevLim_ok := S3LIC_DevLim;
+ELSE
+    S3LIC_DevLim := S3LIC_DevLim_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_DevDly > -1.1E12) AND (S3LIC_DevDly < 1.1E12) THEN
+    S3LIC_DevDly_ok := S3LIC_DevDly;
+ELSE
+    S3LIC_DevDly := S3LIC_DevDly_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_OpSp > -1.1E12) AND (S3LIC_OpSp < 1.1E12) THEN
+    S3LIC_OpSp_ok := S3LIC_OpSp;
+ELSE
+    S3LIC_OpSp := S3LIC_OpSp_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3LIC_OpOut > -1.1E12) AND (S3LIC_OpOut < 1.1E12) THEN
+    S3LIC_OpOut_ok := S3LIC_OpOut;
+ELSE
+    S3LIC_OpOut := S3LIC_OpOut_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P1_QNom > -1.1E12) AND (S3P1_QNom < 1.1E12) THEN
+    S3P1_QNom_ok := S3P1_QNom;
+ELSE
+    S3P1_QNom := S3P1_QNom_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P1_INom > -1.1E12) AND (S3P1_INom < 1.1E12) THEN
+    S3P1_INom_ok := S3P1_INom;
+ELSE
+    S3P1_INom := S3P1_INom_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P1_StartWin > -1.1E12) AND (S3P1_StartWin < 1.1E12) THEN
+    S3P1_StartWin_ok := S3P1_StartWin;
+ELSE
+    S3P1_StartWin := S3P1_StartWin_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P1_MinRun > -1.1E12) AND (S3P1_MinRun < 1.1E12) THEN
+    S3P1_MinRun_ok := S3P1_MinRun;
+ELSE
+    S3P1_MinRun := S3P1_MinRun_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P1_MinRest > -1.1E12) AND (S3P1_MinRest < 1.1E12) THEN
+    S3P1_MinRest_ok := S3P1_MinRest;
+ELSE
+    S3P1_MinRest := S3P1_MinRest_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P1_ThAutoRst > -1.1E12) AND (S3P1_ThAutoRst < 1.1E12) THEN
+    S3P1_ThAutoRst_ok := S3P1_ThAutoRst;
+ELSE
+    S3P1_ThAutoRst := S3P1_ThAutoRst_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P1_ThWin > -1.1E12) AND (S3P1_ThWin < 1.1E12) THEN
+    S3P1_ThWin_ok := S3P1_ThWin;
+ELSE
+    S3P1_ThWin := S3P1_ThWin_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P1_DryRetry > -1.1E12) AND (S3P1_DryRetry < 1.1E12) THEN
+    S3P1_DryRetry_ok := S3P1_DryRetry;
+ELSE
+    S3P1_DryRetry := S3P1_DryRetry_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P1_OpSpd > -1.1E12) AND (S3P1_OpSpd < 1.1E12) THEN
+    S3P1_OpSpd_ok := S3P1_OpSpd;
+ELSE
+    S3P1_OpSpd := S3P1_OpSpd_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P2_QNom > -1.1E12) AND (S3P2_QNom < 1.1E12) THEN
+    S3P2_QNom_ok := S3P2_QNom;
+ELSE
+    S3P2_QNom := S3P2_QNom_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P2_INom > -1.1E12) AND (S3P2_INom < 1.1E12) THEN
+    S3P2_INom_ok := S3P2_INom;
+ELSE
+    S3P2_INom := S3P2_INom_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P2_StartWin > -1.1E12) AND (S3P2_StartWin < 1.1E12) THEN
+    S3P2_StartWin_ok := S3P2_StartWin;
+ELSE
+    S3P2_StartWin := S3P2_StartWin_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P2_MinRun > -1.1E12) AND (S3P2_MinRun < 1.1E12) THEN
+    S3P2_MinRun_ok := S3P2_MinRun;
+ELSE
+    S3P2_MinRun := S3P2_MinRun_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P2_MinRest > -1.1E12) AND (S3P2_MinRest < 1.1E12) THEN
+    S3P2_MinRest_ok := S3P2_MinRest;
+ELSE
+    S3P2_MinRest := S3P2_MinRest_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P2_ThAutoRst > -1.1E12) AND (S3P2_ThAutoRst < 1.1E12) THEN
+    S3P2_ThAutoRst_ok := S3P2_ThAutoRst;
+ELSE
+    S3P2_ThAutoRst := S3P2_ThAutoRst_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P2_ThWin > -1.1E12) AND (S3P2_ThWin < 1.1E12) THEN
+    S3P2_ThWin_ok := S3P2_ThWin;
+ELSE
+    S3P2_ThWin := S3P2_ThWin_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P2_DryRetry > -1.1E12) AND (S3P2_DryRetry < 1.1E12) THEN
+    S3P2_DryRetry_ok := S3P2_DryRetry;
+ELSE
+    S3P2_DryRetry := S3P2_DryRetry_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P2_OpSpd > -1.1E12) AND (S3P2_OpSpd < 1.1E12) THEN
+    S3P2_OpSpd_ok := S3P2_OpSpd;
+ELSE
+    S3P2_OpSpd := S3P2_OpSpd_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P3_QNom > -1.1E12) AND (S3P3_QNom < 1.1E12) THEN
+    S3P3_QNom_ok := S3P3_QNom;
+ELSE
+    S3P3_QNom := S3P3_QNom_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P3_INom > -1.1E12) AND (S3P3_INom < 1.1E12) THEN
+    S3P3_INom_ok := S3P3_INom;
+ELSE
+    S3P3_INom := S3P3_INom_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P3_StartWin > -1.1E12) AND (S3P3_StartWin < 1.1E12) THEN
+    S3P3_StartWin_ok := S3P3_StartWin;
+ELSE
+    S3P3_StartWin := S3P3_StartWin_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P3_MinRun > -1.1E12) AND (S3P3_MinRun < 1.1E12) THEN
+    S3P3_MinRun_ok := S3P3_MinRun;
+ELSE
+    S3P3_MinRun := S3P3_MinRun_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P3_MinRest > -1.1E12) AND (S3P3_MinRest < 1.1E12) THEN
+    S3P3_MinRest_ok := S3P3_MinRest;
+ELSE
+    S3P3_MinRest := S3P3_MinRest_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P3_ThAutoRst > -1.1E12) AND (S3P3_ThAutoRst < 1.1E12) THEN
+    S3P3_ThAutoRst_ok := S3P3_ThAutoRst;
+ELSE
+    S3P3_ThAutoRst := S3P3_ThAutoRst_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P3_ThWin > -1.1E12) AND (S3P3_ThWin < 1.1E12) THEN
+    S3P3_ThWin_ok := S3P3_ThWin;
+ELSE
+    S3P3_ThWin := S3P3_ThWin_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P3_DryRetry > -1.1E12) AND (S3P3_DryRetry < 1.1E12) THEN
+    S3P3_DryRetry_ok := S3P3_DryRetry;
+ELSE
+    S3P3_DryRetry := S3P3_DryRetry_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3P3_OpSpd > -1.1E12) AND (S3P3_OpSpd < 1.1E12) THEN
+    S3P3_OpSpd_ok := S3P3_OpSpd;
+ELSE
+    S3P3_OpSpd := S3P3_OpSpd_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3T_D1 > -1.1E12) AND (S3T_D1 < 1.1E12) THEN
+    S3T_D1_ok := S3T_D1;
+ELSE
+    S3T_D1 := S3T_D1_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3T_D2 > -1.1E12) AND (S3T_D2 < 1.1E12) THEN
+    S3T_D2_ok := S3T_D2;
+ELSE
+    S3T_D2 := S3T_D2_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3T_D3 > -1.1E12) AND (S3T_D3 < 1.1E12) THEN
+    S3T_D3_ok := S3T_D3;
+ELSE
+    S3T_D3 := S3T_D3_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3T_D4 > -1.1E12) AND (S3T_D4 < 1.1E12) THEN
+    S3T_D4_ok := S3T_D4;
+ELSE
+    S3T_D4 := S3T_D4_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3T_D5 > -1.1E12) AND (S3T_D5 < 1.1E12) THEN
+    S3T_D5_ok := S3T_D5;
+ELSE
+    S3T_D5 := S3T_D5_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3T_D6 > -1.1E12) AND (S3T_D6 < 1.1E12) THEN
+    S3T_D6_ok := S3T_D6;
+ELSE
+    S3T_D6 := S3T_D6_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3T_D7 > -1.1E12) AND (S3T_D7 < 1.1E12) THEN
+    S3T_D7_ok := S3T_D7;
+ELSE
+    S3T_D7 := S3T_D7_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3T_D8 > -1.1E12) AND (S3T_D8 < 1.1E12) THEN
+    S3T_D8_ok := S3T_D8;
+ELSE
+    S3T_D8 := S3T_D8_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3T_Hb > -1.1E12) AND (S3T_Hb < 1.1E12) THEN
+    S3T_Hb_ok := S3T_Hb;
+ELSE
+    S3T_Hb := S3T_Hb_ok;
+    S3_NanT := 60.0;
+END_IF;
+IF (S3T_StaleT > -1.1E12) AND (S3T_StaleT < 1.1E12) THEN
+    S3T_StaleT_ok := S3T_StaleT;
+ELSE
+    S3T_StaleT := S3T_StaleT_ok;
+    S3_NanT := 60.0;
+END_IF;
 FOR iSub := 1 TO NSUB DO
     (* model clock *)
     IF CLK_SET >= 0.0 THEN
@@ -352,12 +2802,15 @@ FOR iSub := 1 TO NSUB DO
         RagSticky3 := S1W_RagSticky3, LtFreeze := S1W_LtFreeze, LtLow := S1W_LtLow, Trip1 := S1W_Trip1,
         Trip2 := S1W_Trip2, Trip3 := S1W_Trip3, Seal1 := S1W_Seal1, Seal2 := S1W_Seal2, Seal3 := S1W_Seal3,
         MainsFail := S1W_MainsFail, LvlForce := S1W_LvlForce, LvlInit := S1W_LvlInit, VReset := S1W_VReset,
-        TS := DTS);
+        TS := DTS, FlowZero := S1W_FlowZero, MainK := S1W_MainK, FlowStBad := S1W_FlowStBad,
+        PumpVLoss := S1W_PumpVLoss, HiFlStick := S1W_HiFlStick, LoFlBroken := S1W_LoFlBroken,
+        SpdStick1 := S1W_SpdStick1, XNeg := S1W_XNeg, NanAt := S1W_NanAt);
     S1W_LtMa := fbS1W.LtMa;
     S1W_HiFloat := fbS1W.HiFloat;
     S1W_LoFloat := fbS1W.LoFloat;
     S1W_OvfSens := fbS1W.OvfSens;
     S1W_Flow := fbS1W.Flow;
+    S1W_FlowSt := fbS1W.FlowSt;
     S1W_Press := fbS1W.Press;
     S1W_Mains := fbS1W.Mains;
     S1W_GenReady := fbS1W.GenReady;
@@ -383,6 +2836,80 @@ FOR iSub := 1 TO NSUB DO
     S1W_Pwr1 := fbS1W.Pwr1;
     S1W_Pwr2 := fbS1W.Pwr2;
     S1W_QOut := fbS1W.QOut;
+    S1_FmNan := FALSE;
+    IF NOT ((S1W_LtMa > -1.1E12) AND (S1W_LtMa < 1.1E12)) THEN
+        S1W_LtMa := 0.0;
+        S1_NanT := 60.0;
+    END_IF;
+    IF NOT ((S1W_Flow > -1.1E12) AND (S1W_Flow < 1.1E12)) THEN
+        S1W_Flow := 0.0;
+        S1_FmNan := TRUE;
+        S1_NanT := 60.0;
+    END_IF;
+    IF NOT ((S1W_Press > -1.1E12) AND (S1W_Press < 1.1E12)) THEN
+        S1W_Press := S1W_Press_ok;
+        S1_NanT := 60.0;
+    ELSE
+        S1W_Press_ok := S1W_Press;
+    END_IF;
+    IF NOT ((S1W_Cur1 > -1.1E12) AND (S1W_Cur1 < 1.1E12)) THEN
+        S1W_Cur1 := S1W_Cur1_ok;
+        S1_NanT := 60.0;
+    ELSE
+        S1W_Cur1_ok := S1W_Cur1;
+    END_IF;
+    IF NOT ((S1W_SpdFb1 > -1.1E12) AND (S1W_SpdFb1 < 1.1E12)) THEN
+        S1W_SpdFb1 := S1W_SpdFb1_ok;
+        S1_NanT := 60.0;
+    ELSE
+        S1W_SpdFb1_ok := S1W_SpdFb1;
+    END_IF;
+    IF NOT ((S1W_Pwr1 > -1.1E12) AND (S1W_Pwr1 < 1.1E12)) THEN
+        S1W_Pwr1 := S1W_Pwr1_ok;
+        S1_NanT := 60.0;
+    ELSE
+        S1W_Pwr1_ok := S1W_Pwr1;
+    END_IF;
+    IF NOT ((S1W_Cur2 > -1.1E12) AND (S1W_Cur2 < 1.1E12)) THEN
+        S1W_Cur2 := S1W_Cur2_ok;
+        S1_NanT := 60.0;
+    ELSE
+        S1W_Cur2_ok := S1W_Cur2;
+    END_IF;
+    IF NOT ((S1W_SpdFb2 > -1.1E12) AND (S1W_SpdFb2 < 1.1E12)) THEN
+        S1W_SpdFb2 := S1W_SpdFb2_ok;
+        S1_NanT := 60.0;
+    ELSE
+        S1W_SpdFb2_ok := S1W_SpdFb2;
+    END_IF;
+    IF NOT ((S1W_Pwr2 > -1.1E12) AND (S1W_Pwr2 < 1.1E12)) THEN
+        S1W_Pwr2 := S1W_Pwr2_ok;
+        S1_NanT := 60.0;
+    ELSE
+        S1W_Pwr2_ok := S1W_Pwr2;
+    END_IF;
+    IF NOT ((S1W_Cur3 > -1.1E12) AND (S1W_Cur3 < 1.1E12)) THEN
+        S1W_Cur3 := S1W_Cur3_ok;
+        S1_NanT := 60.0;
+    ELSE
+        S1W_Cur3_ok := S1W_Cur3;
+    END_IF;
+    IF NOT ((S1W_SpdFb3 > -1.1E12) AND (S1W_SpdFb3 < 1.1E12)) THEN
+        S1W_SpdFb3 := S1W_SpdFb3_ok;
+        S1_NanT := 60.0;
+    ELSE
+        S1W_SpdFb3_ok := S1W_SpdFb3;
+    END_IF;
+    IF NOT ((S1W_Pwr3 > -1.1E12) AND (S1W_Pwr3 < 1.1E12)) THEN
+        S1W_Pwr3 := S1W_Pwr3_ok;
+        S1_NanT := 60.0;
+    ELSE
+        S1W_Pwr3_ok := S1W_Pwr3;
+    END_IF;
+    IF S1_NanT > 0.0 THEN
+        S1_NanT := S1_NanT - DTS;
+    END_IF;
+    S1_AlmNan := S1_NanT > 0.0;
     (* ---- Station 1: LibAnalog ---- *)
     S1LT_Raw := S1W_LtMa;
     fbS1LT(Raw := S1LT_Raw, Supp := S1LT_Supp, SimVal := S1LT_SimVal, Sim := S1LT_Sim, RawLo := S1LT_RawLo,
@@ -398,7 +2925,7 @@ FOR iSub := 1 TO NSUB DO
     (* ---- Station 1: FB_FLOATBK ---- *)
     S1B_HiFloat := S1W_HiFloat;
     S1B_LoFloat := S1W_LoFloat;
-    fbS1B(HiFloat := S1B_HiFloat, LoFloat := S1B_LoFloat, T2 := S1B_T2, TS := DTS);
+    fbS1B(HiFloat := S1B_HiFloat, LoFloat := S1B_LoFloat, T2 := S1B_T2, T3 := S1B_T3, TS := DTS);
     S1B_Act := fbS1B.Act;
     S1B_Cnt := fbS1B.Cnt;
     (* ---- Station 1: FB_STATION ---- *)
@@ -417,6 +2944,8 @@ FOR iSub := 1 TO NSUB DO
     S1_Flow := S1W_Flow;
     S1_Press := S1W_Press;
     S1_Mains := S1W_Mains;
+    S1_Supply := S1W_Supply;
+    S1_FlowSt := S1W_FlowSt AND NOT S1_FmNan;
     S1_GenReady := S1W_GenReady;
     S1_PidOut := S1LIC_Out;
     S1_BkAct := S1B_Act;
@@ -460,29 +2989,34 @@ FOR iSub := 1 TO NSUB DO
     S1_QNom3 := S1P3_QNom;
     fbS1S(Lvl := S1_Lvl, LvlBad := S1_LvlBad, LvlHigh := S1_LvlHigh, HiFloat := S1_HiFloat,
         LoFloat := S1_LoFloat, OvfSens := S1_OvfSens, Flow := S1_Flow, Press := S1_Press, Mains := S1_Mains,
-        GenReady := S1_GenReady, PidOut := S1_PidOut, BkAct := S1_BkAct, BkCnt := S1_BkCnt,
-        DsHigh := S1_DsHigh, DsAge := S1_DsAge, DsValid := S1_DsValid, Clk := S1_Clk, DayPulse := S1_DayPulse,
-        DayNo := S1_DayNo, TS := DTS, Avail1 := S1_Avail1, Avail2 := S1_Avail2, Avail3 := S1_Avail3,
-        Ready1 := S1_Ready1, Ready2 := S1_Ready2, Ready3 := S1_Ready3, Run1 := S1_Run1, Run2 := S1_Run2,
-        Run3 := S1_Run3, Busy1 := S1_Busy1, Busy2 := S1_Busy2, Busy3 := S1_Busy3, Vsd1 := S1_Vsd1,
-        Vsd2 := S1_Vsd2, Vsd3 := S1_Vsd3, StartLim1 := S1_StartLim1, StartLim2 := S1_StartLim2,
-        StartLim3 := S1_StartLim3, Hrs1 := S1_Hrs1, Hrs2 := S1_Hrs2, Hrs3 := S1_Hrs3, Spd1 := S1_Spd1,
-        Spd2 := S1_Spd2, Spd3 := S1_Spd3, CurRel1 := S1_CurRel1, CurRel2 := S1_CurRel2, CurRel3 := S1_CurRel3,
-        Pwr1 := S1_Pwr1, Pwr2 := S1_Pwr2, Pwr3 := S1_Pwr3, QNom1 := S1_QNom1, QNom2 := S1_QNom2,
-        QNom3 := S1_QNom3, Area := S1_Area, LStop := S1_LStop, LSet := S1_LSet, LStart1 := S1_LStart1,
-        LStart2 := S1_LStart2, LStart3 := S1_LStart3, LHigh := S1_LHigh, LSnore := S1_LSnore,
-        LWeir := S1_LWeir, WeirB := S1_WeirB, StagOn := S1_StagOn, StagOff := S1_StagOff,
-        AssistDly := S1_AssistDly, FullTime := S1_FullTime, FlushHrs := S1_FlushHrs, FlushTime := S1_FlushTime,
-        PdHour := S1_PdHour, PdMax := S1_PdMax, GenMax := S1_GenMax, PwrStab := S1_PwrStab,
-        PwrStag := S1_PwrStag, HoldStart := S1_HoldStart, HoldStale := S1_HoldStale, StormTime := S1_StormTime,
-        AltMode := S1_AltMode, MainD := S1_MainD, H0 := S1_H0, Apc := S1_Apc, Kmain := S1_Kmain,
-        ZOut := S1_ZOut, VelMin := S1_VelMin, OpReset := S1_OpReset, OpAck := S1_OpAck, OpPdNow := S1_OpPdNow);
+        Supply := S1_Supply, FlowSt := S1_FlowSt, GenReady := S1_GenReady, PidOut := S1_PidOut,
+        BkAct := S1_BkAct, BkCnt := S1_BkCnt, DsHigh := S1_DsHigh, DsAge := S1_DsAge, DsValid := S1_DsValid,
+        Clk := S1_Clk, DayPulse := S1_DayPulse, DayNo := S1_DayNo, TS := DTS, Avail1 := S1_Avail1,
+        Avail2 := S1_Avail2, Avail3 := S1_Avail3, Ready1 := S1_Ready1, Ready2 := S1_Ready2,
+        Ready3 := S1_Ready3, Run1 := S1_Run1, Run2 := S1_Run2, Run3 := S1_Run3, Busy1 := S1_Busy1,
+        Busy2 := S1_Busy2, Busy3 := S1_Busy3, Vsd1 := S1_Vsd1, Vsd2 := S1_Vsd2, Vsd3 := S1_Vsd3,
+        StartLim1 := S1_StartLim1, StartLim2 := S1_StartLim2, StartLim3 := S1_StartLim3, Hrs1 := S1_Hrs1,
+        Hrs2 := S1_Hrs2, Hrs3 := S1_Hrs3, Spd1 := S1_Spd1, Spd2 := S1_Spd2, Spd3 := S1_Spd3,
+        CurRel1 := S1_CurRel1, CurRel2 := S1_CurRel2, CurRel3 := S1_CurRel3, Pwr1 := S1_Pwr1, Pwr2 := S1_Pwr2,
+        Pwr3 := S1_Pwr3, QNom1 := S1_QNom1, QNom2 := S1_QNom2, QNom3 := S1_QNom3, Area := S1_Area,
+        LStop := S1_LStop, LSet := S1_LSet, LStart1 := S1_LStart1, LStart2 := S1_LStart2,
+        LStart3 := S1_LStart3, LHigh := S1_LHigh, LSnore := S1_LSnore, LWeir := S1_LWeir, WeirB := S1_WeirB,
+        StagOn := S1_StagOn, StagOff := S1_StagOff, AssistDly := S1_AssistDly, FullTime := S1_FullTime,
+        FlushHrs := S1_FlushHrs, FlushTime := S1_FlushTime, PdHour := S1_PdHour, PdMax := S1_PdMax,
+        GenMax := S1_GenMax, PwrStab := S1_PwrStab, PwrStag := S1_PwrStag, HoldStart := S1_HoldStart,
+        HoldStale := S1_HoldStale, StormTime := S1_StormTime, AltMode := S1_AltMode, MainD := S1_MainD,
+        H0 := S1_H0, Apc := S1_Apc, Kmain := S1_Kmain, ZOut := S1_ZOut, ZGauge := S1_ZGauge,
+        VelMin := S1_VelMin, OpReset := S1_OpReset, OpAck := S1_OpAck, OpPdNow := S1_OpPdNow);
     S1_Req1 := fbS1S.Req1;
     S1_Req2 := fbS1S.Req2;
     S1_Req3 := fbS1S.Req3;
     S1_Force1 := fbS1S.Force1;
     S1_Force2 := fbS1S.Force2;
     S1_Force3 := fbS1S.Force3;
+    S1_StartOk1 := fbS1S.StartOk1;
+    S1_StartOk2 := fbS1S.StartOk2;
+    S1_StartOk3 := fbS1S.StartOk3;
+    S1_FlowOk := fbS1S.FlowOk;
     S1_SpdReq := fbS1S.SpdReq;
     S1_CapStb1 := fbS1S.CapStb1;
     S1_CapStb2 := fbS1S.CapStb2;
@@ -496,6 +3030,7 @@ FOR iSub := 1 TO NSUB DO
     S1_NMin := fbS1S.NMin;
     S1_State := fbS1S.State;
     S1_NRun := fbS1S.NRun;
+    S1_NAllow := fbS1S.NAllow;
     S1_PdStep := fbS1S.PdStep;
     S1_M3Day := fbS1S.M3Day;
     S1_KwhDay := fbS1S.KwhDay;
@@ -535,6 +3070,8 @@ FOR iSub := 1 TO NSUB DO
     S1P1_LoFloat := S1W_LoFloat;
     S1P1_QShare := S1_QShare1;
     S1P1_CapStb := S1_CapStb1;
+    S1P1_FlowOk := S1_FlowOk;
+    S1P1_StartOk := S1_StartOk1 AND ((S1P1_Out OR S1P1_Running OR S1_Req1) OR (S1_NAllow >= 3) OR ((S1_NAllow = 2) AND NOT ((S1P2_Out OR S1P2_Running OR S1_Req2) AND (S1P3_Out OR S1P3_Running OR S1_Req3))) OR ((S1_NAllow = 1) AND NOT (S1P2_Out OR S1P2_Running OR S1_Req2) AND NOT (S1P3_Out OR S1P3_Running OR S1_Req3)));
     S1P1_CapVal := S1_CapVal;
     S1P1_DayPulse := DayPulse;
     S1P1_NoMinRun := S1_PdStep <> 0;
@@ -542,12 +3079,13 @@ FOR iSub := 1 TO NSUB DO
     fbS1P1(Vsd := S1P1_Vsd, Req := S1P1_Req, SpdReq := S1P1_SpdReq, Force := S1P1_Force, RunFb := S1P1_RunFb,
         OvlOk := S1P1_OvlOk, DrvOk := S1P1_DrvOk, SealLeak := S1P1_SealLeak, SpdFb := S1P1_SpdFb,
         Cur := S1P1_Cur, PwrDrv := S1P1_PwrDrv, Supply := S1P1_Supply, NoMinRun := S1P1_NoMinRun,
-        LoFloat := S1P1_LoFloat, QShare := S1P1_QShare, CapStb := S1P1_CapStb, CapVal := S1P1_CapVal,
-        DayPulse := S1P1_DayPulse, QNom := S1P1_QNom, INom := S1P1_INom, SpdMinCtl := S1P1_SpdMinCtl,
-        MaxStarts := S1P1_MaxStarts, StartWin := S1P1_StartWin, MinRun := S1P1_MinRun, MinRest := S1P1_MinRest,
-        ThAutoRst := S1P1_ThAutoRst, ThWin := S1P1_ThWin, DryRetry := S1P1_DryRetry, TS := DTS,
-        OpMode := S1P1_OpMode, OpStart := S1P1_OpStart, OpStop := S1P1_OpStop, OpReset := S1P1_OpReset,
-        OpAck := S1P1_OpAck, OpSpd := S1P1_OpSpd, OpCapRst := S1P1_OpCapRst);
+        LoFloat := S1P1_LoFloat, QShare := S1P1_QShare, FlowOk := S1P1_FlowOk, StartOk := S1P1_StartOk,
+        CapStb := S1P1_CapStb, CapVal := S1P1_CapVal, DayPulse := S1P1_DayPulse, QNom := S1P1_QNom,
+        INom := S1P1_INom, SpdMinCtl := S1P1_SpdMinCtl, MaxStarts := S1P1_MaxStarts, StartWin := S1P1_StartWin,
+        MinRun := S1P1_MinRun, MinRest := S1P1_MinRest, ThAutoRst := S1P1_ThAutoRst, ThWin := S1P1_ThWin,
+        DryRetry := S1P1_DryRetry, TS := DTS, OpMode := S1P1_OpMode, OpStart := S1P1_OpStart,
+        OpStop := S1P1_OpStop, OpReset := S1P1_OpReset, OpAck := S1P1_OpAck, OpSpd := S1P1_OpSpd,
+        OpCapRst := S1P1_OpCapRst);
     S1P1_Out := fbS1P1.Out;
     S1P1_SpdRef := fbS1P1.SpdRef;
     S1P1_Rev := fbS1P1.Rev;
@@ -575,6 +3113,8 @@ FOR iSub := 1 TO NSUB DO
     S1P2_LoFloat := S1W_LoFloat;
     S1P2_QShare := S1_QShare2;
     S1P2_CapStb := S1_CapStb2;
+    S1P2_FlowOk := S1_FlowOk;
+    S1P2_StartOk := S1_StartOk2 AND ((S1P2_Out OR S1P2_Running OR S1_Req2) OR (S1_NAllow >= 3) OR ((S1_NAllow = 2) AND NOT ((S1P1_Out OR S1P1_Running OR S1_Req1) AND (S1P3_Out OR S1P3_Running OR S1_Req3))) OR ((S1_NAllow = 1) AND NOT (S1P1_Out OR S1P1_Running OR S1_Req1) AND NOT (S1P3_Out OR S1P3_Running OR S1_Req3)));
     S1P2_CapVal := S1_CapVal;
     S1P2_DayPulse := DayPulse;
     S1P2_NoMinRun := S1_PdStep <> 0;
@@ -582,12 +3122,13 @@ FOR iSub := 1 TO NSUB DO
     fbS1P2(Vsd := S1P2_Vsd, Req := S1P2_Req, SpdReq := S1P2_SpdReq, Force := S1P2_Force, RunFb := S1P2_RunFb,
         OvlOk := S1P2_OvlOk, DrvOk := S1P2_DrvOk, SealLeak := S1P2_SealLeak, SpdFb := S1P2_SpdFb,
         Cur := S1P2_Cur, PwrDrv := S1P2_PwrDrv, Supply := S1P2_Supply, NoMinRun := S1P2_NoMinRun,
-        LoFloat := S1P2_LoFloat, QShare := S1P2_QShare, CapStb := S1P2_CapStb, CapVal := S1P2_CapVal,
-        DayPulse := S1P2_DayPulse, QNom := S1P2_QNom, INom := S1P2_INom, SpdMinCtl := S1P2_SpdMinCtl,
-        MaxStarts := S1P2_MaxStarts, StartWin := S1P2_StartWin, MinRun := S1P2_MinRun, MinRest := S1P2_MinRest,
-        ThAutoRst := S1P2_ThAutoRst, ThWin := S1P2_ThWin, DryRetry := S1P2_DryRetry, TS := DTS,
-        OpMode := S1P2_OpMode, OpStart := S1P2_OpStart, OpStop := S1P2_OpStop, OpReset := S1P2_OpReset,
-        OpAck := S1P2_OpAck, OpSpd := S1P2_OpSpd, OpCapRst := S1P2_OpCapRst);
+        LoFloat := S1P2_LoFloat, QShare := S1P2_QShare, FlowOk := S1P2_FlowOk, StartOk := S1P2_StartOk,
+        CapStb := S1P2_CapStb, CapVal := S1P2_CapVal, DayPulse := S1P2_DayPulse, QNom := S1P2_QNom,
+        INom := S1P2_INom, SpdMinCtl := S1P2_SpdMinCtl, MaxStarts := S1P2_MaxStarts, StartWin := S1P2_StartWin,
+        MinRun := S1P2_MinRun, MinRest := S1P2_MinRest, ThAutoRst := S1P2_ThAutoRst, ThWin := S1P2_ThWin,
+        DryRetry := S1P2_DryRetry, TS := DTS, OpMode := S1P2_OpMode, OpStart := S1P2_OpStart,
+        OpStop := S1P2_OpStop, OpReset := S1P2_OpReset, OpAck := S1P2_OpAck, OpSpd := S1P2_OpSpd,
+        OpCapRst := S1P2_OpCapRst);
     S1P2_Out := fbS1P2.Out;
     S1P2_SpdRef := fbS1P2.SpdRef;
     S1P2_Rev := fbS1P2.Rev;
@@ -615,6 +3156,8 @@ FOR iSub := 1 TO NSUB DO
     S1P3_LoFloat := S1W_LoFloat;
     S1P3_QShare := S1_QShare3;
     S1P3_CapStb := S1_CapStb3;
+    S1P3_FlowOk := S1_FlowOk;
+    S1P3_StartOk := S1_StartOk3 AND ((S1P3_Out OR S1P3_Running OR S1_Req3) OR (S1_NAllow >= 3) OR ((S1_NAllow = 2) AND NOT ((S1P1_Out OR S1P1_Running OR S1_Req1) AND (S1P2_Out OR S1P2_Running OR S1_Req2))) OR ((S1_NAllow = 1) AND NOT (S1P1_Out OR S1P1_Running OR S1_Req1) AND NOT (S1P2_Out OR S1P2_Running OR S1_Req2)));
     S1P3_CapVal := S1_CapVal;
     S1P3_DayPulse := DayPulse;
     S1P3_NoMinRun := S1_PdStep <> 0;
@@ -622,12 +3165,13 @@ FOR iSub := 1 TO NSUB DO
     fbS1P3(Vsd := S1P3_Vsd, Req := S1P3_Req, SpdReq := S1P3_SpdReq, Force := S1P3_Force, RunFb := S1P3_RunFb,
         OvlOk := S1P3_OvlOk, DrvOk := S1P3_DrvOk, SealLeak := S1P3_SealLeak, SpdFb := S1P3_SpdFb,
         Cur := S1P3_Cur, PwrDrv := S1P3_PwrDrv, Supply := S1P3_Supply, NoMinRun := S1P3_NoMinRun,
-        LoFloat := S1P3_LoFloat, QShare := S1P3_QShare, CapStb := S1P3_CapStb, CapVal := S1P3_CapVal,
-        DayPulse := S1P3_DayPulse, QNom := S1P3_QNom, INom := S1P3_INom, SpdMinCtl := S1P3_SpdMinCtl,
-        MaxStarts := S1P3_MaxStarts, StartWin := S1P3_StartWin, MinRun := S1P3_MinRun, MinRest := S1P3_MinRest,
-        ThAutoRst := S1P3_ThAutoRst, ThWin := S1P3_ThWin, DryRetry := S1P3_DryRetry, TS := DTS,
-        OpMode := S1P3_OpMode, OpStart := S1P3_OpStart, OpStop := S1P3_OpStop, OpReset := S1P3_OpReset,
-        OpAck := S1P3_OpAck, OpSpd := S1P3_OpSpd, OpCapRst := S1P3_OpCapRst);
+        LoFloat := S1P3_LoFloat, QShare := S1P3_QShare, FlowOk := S1P3_FlowOk, StartOk := S1P3_StartOk,
+        CapStb := S1P3_CapStb, CapVal := S1P3_CapVal, DayPulse := S1P3_DayPulse, QNom := S1P3_QNom,
+        INom := S1P3_INom, SpdMinCtl := S1P3_SpdMinCtl, MaxStarts := S1P3_MaxStarts, StartWin := S1P3_StartWin,
+        MinRun := S1P3_MinRun, MinRest := S1P3_MinRest, ThAutoRst := S1P3_ThAutoRst, ThWin := S1P3_ThWin,
+        DryRetry := S1P3_DryRetry, TS := DTS, OpMode := S1P3_OpMode, OpStart := S1P3_OpStart,
+        OpStop := S1P3_OpStop, OpReset := S1P3_OpReset, OpAck := S1P3_OpAck, OpSpd := S1P3_OpSpd,
+        OpCapRst := S1P3_OpCapRst);
     S1P3_Out := fbS1P3.Out;
     S1P3_SpdRef := fbS1P3.SpdRef;
     S1P3_Rev := fbS1P3.Rev;
@@ -713,12 +3257,15 @@ FOR iSub := 1 TO NSUB DO
         RagSticky3 := S2W_RagSticky3, LtFreeze := S2W_LtFreeze, LtLow := S2W_LtLow, Trip1 := S2W_Trip1,
         Trip2 := S2W_Trip2, Trip3 := S2W_Trip3, Seal1 := S2W_Seal1, Seal2 := S2W_Seal2, Seal3 := S2W_Seal3,
         MainsFail := S2W_MainsFail, LvlForce := S2W_LvlForce, LvlInit := S2W_LvlInit, VReset := S2W_VReset,
-        TS := DTS);
+        TS := DTS, FlowZero := S2W_FlowZero, MainK := S2W_MainK, FlowStBad := S2W_FlowStBad,
+        PumpVLoss := S2W_PumpVLoss, HiFlStick := S2W_HiFlStick, LoFlBroken := S2W_LoFlBroken,
+        SpdStick1 := S2W_SpdStick1, XNeg := S2W_XNeg, NanAt := S2W_NanAt);
     S2W_LtMa := fbS2W.LtMa;
     S2W_HiFloat := fbS2W.HiFloat;
     S2W_LoFloat := fbS2W.LoFloat;
     S2W_OvfSens := fbS2W.OvfSens;
     S2W_Flow := fbS2W.Flow;
+    S2W_FlowSt := fbS2W.FlowSt;
     S2W_Press := fbS2W.Press;
     S2W_Mains := fbS2W.Mains;
     S2W_GenReady := fbS2W.GenReady;
@@ -744,6 +3291,80 @@ FOR iSub := 1 TO NSUB DO
     S2W_Pwr1 := fbS2W.Pwr1;
     S2W_Pwr2 := fbS2W.Pwr2;
     S2W_QOut := fbS2W.QOut;
+    S2_FmNan := FALSE;
+    IF NOT ((S2W_LtMa > -1.1E12) AND (S2W_LtMa < 1.1E12)) THEN
+        S2W_LtMa := 0.0;
+        S2_NanT := 60.0;
+    END_IF;
+    IF NOT ((S2W_Flow > -1.1E12) AND (S2W_Flow < 1.1E12)) THEN
+        S2W_Flow := 0.0;
+        S2_FmNan := TRUE;
+        S2_NanT := 60.0;
+    END_IF;
+    IF NOT ((S2W_Press > -1.1E12) AND (S2W_Press < 1.1E12)) THEN
+        S2W_Press := S2W_Press_ok;
+        S2_NanT := 60.0;
+    ELSE
+        S2W_Press_ok := S2W_Press;
+    END_IF;
+    IF NOT ((S2W_Cur1 > -1.1E12) AND (S2W_Cur1 < 1.1E12)) THEN
+        S2W_Cur1 := S2W_Cur1_ok;
+        S2_NanT := 60.0;
+    ELSE
+        S2W_Cur1_ok := S2W_Cur1;
+    END_IF;
+    IF NOT ((S2W_SpdFb1 > -1.1E12) AND (S2W_SpdFb1 < 1.1E12)) THEN
+        S2W_SpdFb1 := S2W_SpdFb1_ok;
+        S2_NanT := 60.0;
+    ELSE
+        S2W_SpdFb1_ok := S2W_SpdFb1;
+    END_IF;
+    IF NOT ((S2W_Pwr1 > -1.1E12) AND (S2W_Pwr1 < 1.1E12)) THEN
+        S2W_Pwr1 := S2W_Pwr1_ok;
+        S2_NanT := 60.0;
+    ELSE
+        S2W_Pwr1_ok := S2W_Pwr1;
+    END_IF;
+    IF NOT ((S2W_Cur2 > -1.1E12) AND (S2W_Cur2 < 1.1E12)) THEN
+        S2W_Cur2 := S2W_Cur2_ok;
+        S2_NanT := 60.0;
+    ELSE
+        S2W_Cur2_ok := S2W_Cur2;
+    END_IF;
+    IF NOT ((S2W_SpdFb2 > -1.1E12) AND (S2W_SpdFb2 < 1.1E12)) THEN
+        S2W_SpdFb2 := S2W_SpdFb2_ok;
+        S2_NanT := 60.0;
+    ELSE
+        S2W_SpdFb2_ok := S2W_SpdFb2;
+    END_IF;
+    IF NOT ((S2W_Pwr2 > -1.1E12) AND (S2W_Pwr2 < 1.1E12)) THEN
+        S2W_Pwr2 := S2W_Pwr2_ok;
+        S2_NanT := 60.0;
+    ELSE
+        S2W_Pwr2_ok := S2W_Pwr2;
+    END_IF;
+    IF NOT ((S2W_Cur3 > -1.1E12) AND (S2W_Cur3 < 1.1E12)) THEN
+        S2W_Cur3 := S2W_Cur3_ok;
+        S2_NanT := 60.0;
+    ELSE
+        S2W_Cur3_ok := S2W_Cur3;
+    END_IF;
+    IF NOT ((S2W_SpdFb3 > -1.1E12) AND (S2W_SpdFb3 < 1.1E12)) THEN
+        S2W_SpdFb3 := S2W_SpdFb3_ok;
+        S2_NanT := 60.0;
+    ELSE
+        S2W_SpdFb3_ok := S2W_SpdFb3;
+    END_IF;
+    IF NOT ((S2W_Pwr3 > -1.1E12) AND (S2W_Pwr3 < 1.1E12)) THEN
+        S2W_Pwr3 := S2W_Pwr3_ok;
+        S2_NanT := 60.0;
+    ELSE
+        S2W_Pwr3_ok := S2W_Pwr3;
+    END_IF;
+    IF S2_NanT > 0.0 THEN
+        S2_NanT := S2_NanT - DTS;
+    END_IF;
+    S2_AlmNan := S2_NanT > 0.0;
     (* ---- Station 2: LibAnalog ---- *)
     S2LT_Raw := S2W_LtMa;
     fbS2LT(Raw := S2LT_Raw, Supp := S2LT_Supp, SimVal := S2LT_SimVal, Sim := S2LT_Sim, RawLo := S2LT_RawLo,
@@ -759,7 +3380,7 @@ FOR iSub := 1 TO NSUB DO
     (* ---- Station 2: FB_FLOATBK ---- *)
     S2B_HiFloat := S2W_HiFloat;
     S2B_LoFloat := S2W_LoFloat;
-    fbS2B(HiFloat := S2B_HiFloat, LoFloat := S2B_LoFloat, T2 := S2B_T2, TS := DTS);
+    fbS2B(HiFloat := S2B_HiFloat, LoFloat := S2B_LoFloat, T2 := S2B_T2, T3 := S2B_T3, TS := DTS);
     S2B_Act := fbS2B.Act;
     S2B_Cnt := fbS2B.Cnt;
     (* ---- Station 2: FB_STATION ---- *)
@@ -778,6 +3399,8 @@ FOR iSub := 1 TO NSUB DO
     S2_Flow := S2W_Flow;
     S2_Press := S2W_Press;
     S2_Mains := S2W_Mains;
+    S2_Supply := S2W_Supply;
+    S2_FlowSt := S2W_FlowSt AND NOT S2_FmNan;
     S2_GenReady := S2W_GenReady;
     S2_PidOut := S2LIC_Out;
     S2_BkAct := S2B_Act;
@@ -821,29 +3444,34 @@ FOR iSub := 1 TO NSUB DO
     S2_QNom3 := S2P3_QNom;
     fbS2S(Lvl := S2_Lvl, LvlBad := S2_LvlBad, LvlHigh := S2_LvlHigh, HiFloat := S2_HiFloat,
         LoFloat := S2_LoFloat, OvfSens := S2_OvfSens, Flow := S2_Flow, Press := S2_Press, Mains := S2_Mains,
-        GenReady := S2_GenReady, PidOut := S2_PidOut, BkAct := S2_BkAct, BkCnt := S2_BkCnt,
-        DsHigh := S2_DsHigh, DsAge := S2_DsAge, DsValid := S2_DsValid, Clk := S2_Clk, DayPulse := S2_DayPulse,
-        DayNo := S2_DayNo, TS := DTS, Avail1 := S2_Avail1, Avail2 := S2_Avail2, Avail3 := S2_Avail3,
-        Ready1 := S2_Ready1, Ready2 := S2_Ready2, Ready3 := S2_Ready3, Run1 := S2_Run1, Run2 := S2_Run2,
-        Run3 := S2_Run3, Busy1 := S2_Busy1, Busy2 := S2_Busy2, Busy3 := S2_Busy3, Vsd1 := S2_Vsd1,
-        Vsd2 := S2_Vsd2, Vsd3 := S2_Vsd3, StartLim1 := S2_StartLim1, StartLim2 := S2_StartLim2,
-        StartLim3 := S2_StartLim3, Hrs1 := S2_Hrs1, Hrs2 := S2_Hrs2, Hrs3 := S2_Hrs3, Spd1 := S2_Spd1,
-        Spd2 := S2_Spd2, Spd3 := S2_Spd3, CurRel1 := S2_CurRel1, CurRel2 := S2_CurRel2, CurRel3 := S2_CurRel3,
-        Pwr1 := S2_Pwr1, Pwr2 := S2_Pwr2, Pwr3 := S2_Pwr3, QNom1 := S2_QNom1, QNom2 := S2_QNom2,
-        QNom3 := S2_QNom3, Area := S2_Area, LStop := S2_LStop, LSet := S2_LSet, LStart1 := S2_LStart1,
-        LStart2 := S2_LStart2, LStart3 := S2_LStart3, LHigh := S2_LHigh, LSnore := S2_LSnore,
-        LWeir := S2_LWeir, WeirB := S2_WeirB, StagOn := S2_StagOn, StagOff := S2_StagOff,
-        AssistDly := S2_AssistDly, FullTime := S2_FullTime, FlushHrs := S2_FlushHrs, FlushTime := S2_FlushTime,
-        PdHour := S2_PdHour, PdMax := S2_PdMax, GenMax := S2_GenMax, PwrStab := S2_PwrStab,
-        PwrStag := S2_PwrStag, HoldStart := S2_HoldStart, HoldStale := S2_HoldStale, StormTime := S2_StormTime,
-        AltMode := S2_AltMode, MainD := S2_MainD, H0 := S2_H0, Apc := S2_Apc, Kmain := S2_Kmain,
-        ZOut := S2_ZOut, VelMin := S2_VelMin, OpReset := S2_OpReset, OpAck := S2_OpAck, OpPdNow := S2_OpPdNow);
+        Supply := S2_Supply, FlowSt := S2_FlowSt, GenReady := S2_GenReady, PidOut := S2_PidOut,
+        BkAct := S2_BkAct, BkCnt := S2_BkCnt, DsHigh := S2_DsHigh, DsAge := S2_DsAge, DsValid := S2_DsValid,
+        Clk := S2_Clk, DayPulse := S2_DayPulse, DayNo := S2_DayNo, TS := DTS, Avail1 := S2_Avail1,
+        Avail2 := S2_Avail2, Avail3 := S2_Avail3, Ready1 := S2_Ready1, Ready2 := S2_Ready2,
+        Ready3 := S2_Ready3, Run1 := S2_Run1, Run2 := S2_Run2, Run3 := S2_Run3, Busy1 := S2_Busy1,
+        Busy2 := S2_Busy2, Busy3 := S2_Busy3, Vsd1 := S2_Vsd1, Vsd2 := S2_Vsd2, Vsd3 := S2_Vsd3,
+        StartLim1 := S2_StartLim1, StartLim2 := S2_StartLim2, StartLim3 := S2_StartLim3, Hrs1 := S2_Hrs1,
+        Hrs2 := S2_Hrs2, Hrs3 := S2_Hrs3, Spd1 := S2_Spd1, Spd2 := S2_Spd2, Spd3 := S2_Spd3,
+        CurRel1 := S2_CurRel1, CurRel2 := S2_CurRel2, CurRel3 := S2_CurRel3, Pwr1 := S2_Pwr1, Pwr2 := S2_Pwr2,
+        Pwr3 := S2_Pwr3, QNom1 := S2_QNom1, QNom2 := S2_QNom2, QNom3 := S2_QNom3, Area := S2_Area,
+        LStop := S2_LStop, LSet := S2_LSet, LStart1 := S2_LStart1, LStart2 := S2_LStart2,
+        LStart3 := S2_LStart3, LHigh := S2_LHigh, LSnore := S2_LSnore, LWeir := S2_LWeir, WeirB := S2_WeirB,
+        StagOn := S2_StagOn, StagOff := S2_StagOff, AssistDly := S2_AssistDly, FullTime := S2_FullTime,
+        FlushHrs := S2_FlushHrs, FlushTime := S2_FlushTime, PdHour := S2_PdHour, PdMax := S2_PdMax,
+        GenMax := S2_GenMax, PwrStab := S2_PwrStab, PwrStag := S2_PwrStag, HoldStart := S2_HoldStart,
+        HoldStale := S2_HoldStale, StormTime := S2_StormTime, AltMode := S2_AltMode, MainD := S2_MainD,
+        H0 := S2_H0, Apc := S2_Apc, Kmain := S2_Kmain, ZOut := S2_ZOut, ZGauge := S2_ZGauge,
+        VelMin := S2_VelMin, OpReset := S2_OpReset, OpAck := S2_OpAck, OpPdNow := S2_OpPdNow);
     S2_Req1 := fbS2S.Req1;
     S2_Req2 := fbS2S.Req2;
     S2_Req3 := fbS2S.Req3;
     S2_Force1 := fbS2S.Force1;
     S2_Force2 := fbS2S.Force2;
     S2_Force3 := fbS2S.Force3;
+    S2_StartOk1 := fbS2S.StartOk1;
+    S2_StartOk2 := fbS2S.StartOk2;
+    S2_StartOk3 := fbS2S.StartOk3;
+    S2_FlowOk := fbS2S.FlowOk;
     S2_SpdReq := fbS2S.SpdReq;
     S2_CapStb1 := fbS2S.CapStb1;
     S2_CapStb2 := fbS2S.CapStb2;
@@ -857,6 +3485,7 @@ FOR iSub := 1 TO NSUB DO
     S2_NMin := fbS2S.NMin;
     S2_State := fbS2S.State;
     S2_NRun := fbS2S.NRun;
+    S2_NAllow := fbS2S.NAllow;
     S2_PdStep := fbS2S.PdStep;
     S2_M3Day := fbS2S.M3Day;
     S2_KwhDay := fbS2S.KwhDay;
@@ -896,6 +3525,8 @@ FOR iSub := 1 TO NSUB DO
     S2P1_LoFloat := S2W_LoFloat;
     S2P1_QShare := S2_QShare1;
     S2P1_CapStb := S2_CapStb1;
+    S2P1_FlowOk := S2_FlowOk;
+    S2P1_StartOk := S2_StartOk1 AND ((S2P1_Out OR S2P1_Running OR S2_Req1) OR (S2_NAllow >= 3) OR ((S2_NAllow = 2) AND NOT ((S2P2_Out OR S2P2_Running OR S2_Req2) AND (S2P3_Out OR S2P3_Running OR S2_Req3))) OR ((S2_NAllow = 1) AND NOT (S2P2_Out OR S2P2_Running OR S2_Req2) AND NOT (S2P3_Out OR S2P3_Running OR S2_Req3)));
     S2P1_CapVal := S2_CapVal;
     S2P1_DayPulse := DayPulse;
     S2P1_NoMinRun := S2_PdStep <> 0;
@@ -903,12 +3534,13 @@ FOR iSub := 1 TO NSUB DO
     fbS2P1(Vsd := S2P1_Vsd, Req := S2P1_Req, SpdReq := S2P1_SpdReq, Force := S2P1_Force, RunFb := S2P1_RunFb,
         OvlOk := S2P1_OvlOk, DrvOk := S2P1_DrvOk, SealLeak := S2P1_SealLeak, SpdFb := S2P1_SpdFb,
         Cur := S2P1_Cur, PwrDrv := S2P1_PwrDrv, Supply := S2P1_Supply, NoMinRun := S2P1_NoMinRun,
-        LoFloat := S2P1_LoFloat, QShare := S2P1_QShare, CapStb := S2P1_CapStb, CapVal := S2P1_CapVal,
-        DayPulse := S2P1_DayPulse, QNom := S2P1_QNom, INom := S2P1_INom, SpdMinCtl := S2P1_SpdMinCtl,
-        MaxStarts := S2P1_MaxStarts, StartWin := S2P1_StartWin, MinRun := S2P1_MinRun, MinRest := S2P1_MinRest,
-        ThAutoRst := S2P1_ThAutoRst, ThWin := S2P1_ThWin, DryRetry := S2P1_DryRetry, TS := DTS,
-        OpMode := S2P1_OpMode, OpStart := S2P1_OpStart, OpStop := S2P1_OpStop, OpReset := S2P1_OpReset,
-        OpAck := S2P1_OpAck, OpSpd := S2P1_OpSpd, OpCapRst := S2P1_OpCapRst);
+        LoFloat := S2P1_LoFloat, QShare := S2P1_QShare, FlowOk := S2P1_FlowOk, StartOk := S2P1_StartOk,
+        CapStb := S2P1_CapStb, CapVal := S2P1_CapVal, DayPulse := S2P1_DayPulse, QNom := S2P1_QNom,
+        INom := S2P1_INom, SpdMinCtl := S2P1_SpdMinCtl, MaxStarts := S2P1_MaxStarts, StartWin := S2P1_StartWin,
+        MinRun := S2P1_MinRun, MinRest := S2P1_MinRest, ThAutoRst := S2P1_ThAutoRst, ThWin := S2P1_ThWin,
+        DryRetry := S2P1_DryRetry, TS := DTS, OpMode := S2P1_OpMode, OpStart := S2P1_OpStart,
+        OpStop := S2P1_OpStop, OpReset := S2P1_OpReset, OpAck := S2P1_OpAck, OpSpd := S2P1_OpSpd,
+        OpCapRst := S2P1_OpCapRst);
     S2P1_Out := fbS2P1.Out;
     S2P1_SpdRef := fbS2P1.SpdRef;
     S2P1_Rev := fbS2P1.Rev;
@@ -936,6 +3568,8 @@ FOR iSub := 1 TO NSUB DO
     S2P2_LoFloat := S2W_LoFloat;
     S2P2_QShare := S2_QShare2;
     S2P2_CapStb := S2_CapStb2;
+    S2P2_FlowOk := S2_FlowOk;
+    S2P2_StartOk := S2_StartOk2 AND ((S2P2_Out OR S2P2_Running OR S2_Req2) OR (S2_NAllow >= 3) OR ((S2_NAllow = 2) AND NOT ((S2P1_Out OR S2P1_Running OR S2_Req1) AND (S2P3_Out OR S2P3_Running OR S2_Req3))) OR ((S2_NAllow = 1) AND NOT (S2P1_Out OR S2P1_Running OR S2_Req1) AND NOT (S2P3_Out OR S2P3_Running OR S2_Req3)));
     S2P2_CapVal := S2_CapVal;
     S2P2_DayPulse := DayPulse;
     S2P2_NoMinRun := S2_PdStep <> 0;
@@ -943,12 +3577,13 @@ FOR iSub := 1 TO NSUB DO
     fbS2P2(Vsd := S2P2_Vsd, Req := S2P2_Req, SpdReq := S2P2_SpdReq, Force := S2P2_Force, RunFb := S2P2_RunFb,
         OvlOk := S2P2_OvlOk, DrvOk := S2P2_DrvOk, SealLeak := S2P2_SealLeak, SpdFb := S2P2_SpdFb,
         Cur := S2P2_Cur, PwrDrv := S2P2_PwrDrv, Supply := S2P2_Supply, NoMinRun := S2P2_NoMinRun,
-        LoFloat := S2P2_LoFloat, QShare := S2P2_QShare, CapStb := S2P2_CapStb, CapVal := S2P2_CapVal,
-        DayPulse := S2P2_DayPulse, QNom := S2P2_QNom, INom := S2P2_INom, SpdMinCtl := S2P2_SpdMinCtl,
-        MaxStarts := S2P2_MaxStarts, StartWin := S2P2_StartWin, MinRun := S2P2_MinRun, MinRest := S2P2_MinRest,
-        ThAutoRst := S2P2_ThAutoRst, ThWin := S2P2_ThWin, DryRetry := S2P2_DryRetry, TS := DTS,
-        OpMode := S2P2_OpMode, OpStart := S2P2_OpStart, OpStop := S2P2_OpStop, OpReset := S2P2_OpReset,
-        OpAck := S2P2_OpAck, OpSpd := S2P2_OpSpd, OpCapRst := S2P2_OpCapRst);
+        LoFloat := S2P2_LoFloat, QShare := S2P2_QShare, FlowOk := S2P2_FlowOk, StartOk := S2P2_StartOk,
+        CapStb := S2P2_CapStb, CapVal := S2P2_CapVal, DayPulse := S2P2_DayPulse, QNom := S2P2_QNom,
+        INom := S2P2_INom, SpdMinCtl := S2P2_SpdMinCtl, MaxStarts := S2P2_MaxStarts, StartWin := S2P2_StartWin,
+        MinRun := S2P2_MinRun, MinRest := S2P2_MinRest, ThAutoRst := S2P2_ThAutoRst, ThWin := S2P2_ThWin,
+        DryRetry := S2P2_DryRetry, TS := DTS, OpMode := S2P2_OpMode, OpStart := S2P2_OpStart,
+        OpStop := S2P2_OpStop, OpReset := S2P2_OpReset, OpAck := S2P2_OpAck, OpSpd := S2P2_OpSpd,
+        OpCapRst := S2P2_OpCapRst);
     S2P2_Out := fbS2P2.Out;
     S2P2_SpdRef := fbS2P2.SpdRef;
     S2P2_Rev := fbS2P2.Rev;
@@ -976,6 +3611,8 @@ FOR iSub := 1 TO NSUB DO
     S2P3_LoFloat := S2W_LoFloat;
     S2P3_QShare := S2_QShare3;
     S2P3_CapStb := S2_CapStb3;
+    S2P3_FlowOk := S2_FlowOk;
+    S2P3_StartOk := S2_StartOk3 AND ((S2P3_Out OR S2P3_Running OR S2_Req3) OR (S2_NAllow >= 3) OR ((S2_NAllow = 2) AND NOT ((S2P1_Out OR S2P1_Running OR S2_Req1) AND (S2P2_Out OR S2P2_Running OR S2_Req2))) OR ((S2_NAllow = 1) AND NOT (S2P1_Out OR S2P1_Running OR S2_Req1) AND NOT (S2P2_Out OR S2P2_Running OR S2_Req2)));
     S2P3_CapVal := S2_CapVal;
     S2P3_DayPulse := DayPulse;
     S2P3_NoMinRun := S2_PdStep <> 0;
@@ -983,12 +3620,13 @@ FOR iSub := 1 TO NSUB DO
     fbS2P3(Vsd := S2P3_Vsd, Req := S2P3_Req, SpdReq := S2P3_SpdReq, Force := S2P3_Force, RunFb := S2P3_RunFb,
         OvlOk := S2P3_OvlOk, DrvOk := S2P3_DrvOk, SealLeak := S2P3_SealLeak, SpdFb := S2P3_SpdFb,
         Cur := S2P3_Cur, PwrDrv := S2P3_PwrDrv, Supply := S2P3_Supply, NoMinRun := S2P3_NoMinRun,
-        LoFloat := S2P3_LoFloat, QShare := S2P3_QShare, CapStb := S2P3_CapStb, CapVal := S2P3_CapVal,
-        DayPulse := S2P3_DayPulse, QNom := S2P3_QNom, INom := S2P3_INom, SpdMinCtl := S2P3_SpdMinCtl,
-        MaxStarts := S2P3_MaxStarts, StartWin := S2P3_StartWin, MinRun := S2P3_MinRun, MinRest := S2P3_MinRest,
-        ThAutoRst := S2P3_ThAutoRst, ThWin := S2P3_ThWin, DryRetry := S2P3_DryRetry, TS := DTS,
-        OpMode := S2P3_OpMode, OpStart := S2P3_OpStart, OpStop := S2P3_OpStop, OpReset := S2P3_OpReset,
-        OpAck := S2P3_OpAck, OpSpd := S2P3_OpSpd, OpCapRst := S2P3_OpCapRst);
+        LoFloat := S2P3_LoFloat, QShare := S2P3_QShare, FlowOk := S2P3_FlowOk, StartOk := S2P3_StartOk,
+        CapStb := S2P3_CapStb, CapVal := S2P3_CapVal, DayPulse := S2P3_DayPulse, QNom := S2P3_QNom,
+        INom := S2P3_INom, SpdMinCtl := S2P3_SpdMinCtl, MaxStarts := S2P3_MaxStarts, StartWin := S2P3_StartWin,
+        MinRun := S2P3_MinRun, MinRest := S2P3_MinRest, ThAutoRst := S2P3_ThAutoRst, ThWin := S2P3_ThWin,
+        DryRetry := S2P3_DryRetry, TS := DTS, OpMode := S2P3_OpMode, OpStart := S2P3_OpStart,
+        OpStop := S2P3_OpStop, OpReset := S2P3_OpReset, OpAck := S2P3_OpAck, OpSpd := S2P3_OpSpd,
+        OpCapRst := S2P3_OpCapRst);
     S2P3_Out := fbS2P3.Out;
     S2P3_SpdRef := fbS2P3.SpdRef;
     S2P3_Rev := fbS2P3.Rev;
@@ -1074,12 +3712,15 @@ FOR iSub := 1 TO NSUB DO
         RagSticky3 := S3W_RagSticky3, LtFreeze := S3W_LtFreeze, LtLow := S3W_LtLow, Trip1 := S3W_Trip1,
         Trip2 := S3W_Trip2, Trip3 := S3W_Trip3, Seal1 := S3W_Seal1, Seal2 := S3W_Seal2, Seal3 := S3W_Seal3,
         MainsFail := S3W_MainsFail, LvlForce := S3W_LvlForce, LvlInit := S3W_LvlInit, VReset := S3W_VReset,
-        TS := DTS);
+        TS := DTS, FlowZero := S3W_FlowZero, MainK := S3W_MainK, FlowStBad := S3W_FlowStBad,
+        PumpVLoss := S3W_PumpVLoss, HiFlStick := S3W_HiFlStick, LoFlBroken := S3W_LoFlBroken,
+        SpdStick1 := S3W_SpdStick1, XNeg := S3W_XNeg, NanAt := S3W_NanAt);
     S3W_LtMa := fbS3W.LtMa;
     S3W_HiFloat := fbS3W.HiFloat;
     S3W_LoFloat := fbS3W.LoFloat;
     S3W_OvfSens := fbS3W.OvfSens;
     S3W_Flow := fbS3W.Flow;
+    S3W_FlowSt := fbS3W.FlowSt;
     S3W_Press := fbS3W.Press;
     S3W_Mains := fbS3W.Mains;
     S3W_GenReady := fbS3W.GenReady;
@@ -1104,6 +3745,80 @@ FOR iSub := 1 TO NSUB DO
     S3W_Cur3 := fbS3W.Cur3;
     S3W_Pwr1 := fbS3W.Pwr1;
     S3W_Pwr2 := fbS3W.Pwr2;
+    S3_FmNan := FALSE;
+    IF NOT ((S3W_LtMa > -1.1E12) AND (S3W_LtMa < 1.1E12)) THEN
+        S3W_LtMa := 0.0;
+        S3_NanT := 60.0;
+    END_IF;
+    IF NOT ((S3W_Flow > -1.1E12) AND (S3W_Flow < 1.1E12)) THEN
+        S3W_Flow := 0.0;
+        S3_FmNan := TRUE;
+        S3_NanT := 60.0;
+    END_IF;
+    IF NOT ((S3W_Press > -1.1E12) AND (S3W_Press < 1.1E12)) THEN
+        S3W_Press := S3W_Press_ok;
+        S3_NanT := 60.0;
+    ELSE
+        S3W_Press_ok := S3W_Press;
+    END_IF;
+    IF NOT ((S3W_Cur1 > -1.1E12) AND (S3W_Cur1 < 1.1E12)) THEN
+        S3W_Cur1 := S3W_Cur1_ok;
+        S3_NanT := 60.0;
+    ELSE
+        S3W_Cur1_ok := S3W_Cur1;
+    END_IF;
+    IF NOT ((S3W_SpdFb1 > -1.1E12) AND (S3W_SpdFb1 < 1.1E12)) THEN
+        S3W_SpdFb1 := S3W_SpdFb1_ok;
+        S3_NanT := 60.0;
+    ELSE
+        S3W_SpdFb1_ok := S3W_SpdFb1;
+    END_IF;
+    IF NOT ((S3W_Pwr1 > -1.1E12) AND (S3W_Pwr1 < 1.1E12)) THEN
+        S3W_Pwr1 := S3W_Pwr1_ok;
+        S3_NanT := 60.0;
+    ELSE
+        S3W_Pwr1_ok := S3W_Pwr1;
+    END_IF;
+    IF NOT ((S3W_Cur2 > -1.1E12) AND (S3W_Cur2 < 1.1E12)) THEN
+        S3W_Cur2 := S3W_Cur2_ok;
+        S3_NanT := 60.0;
+    ELSE
+        S3W_Cur2_ok := S3W_Cur2;
+    END_IF;
+    IF NOT ((S3W_SpdFb2 > -1.1E12) AND (S3W_SpdFb2 < 1.1E12)) THEN
+        S3W_SpdFb2 := S3W_SpdFb2_ok;
+        S3_NanT := 60.0;
+    ELSE
+        S3W_SpdFb2_ok := S3W_SpdFb2;
+    END_IF;
+    IF NOT ((S3W_Pwr2 > -1.1E12) AND (S3W_Pwr2 < 1.1E12)) THEN
+        S3W_Pwr2 := S3W_Pwr2_ok;
+        S3_NanT := 60.0;
+    ELSE
+        S3W_Pwr2_ok := S3W_Pwr2;
+    END_IF;
+    IF NOT ((S3W_Cur3 > -1.1E12) AND (S3W_Cur3 < 1.1E12)) THEN
+        S3W_Cur3 := S3W_Cur3_ok;
+        S3_NanT := 60.0;
+    ELSE
+        S3W_Cur3_ok := S3W_Cur3;
+    END_IF;
+    IF NOT ((S3W_SpdFb3 > -1.1E12) AND (S3W_SpdFb3 < 1.1E12)) THEN
+        S3W_SpdFb3 := S3W_SpdFb3_ok;
+        S3_NanT := 60.0;
+    ELSE
+        S3W_SpdFb3_ok := S3W_SpdFb3;
+    END_IF;
+    IF NOT ((S3W_Pwr3 > -1.1E12) AND (S3W_Pwr3 < 1.1E12)) THEN
+        S3W_Pwr3 := S3W_Pwr3_ok;
+        S3_NanT := 60.0;
+    ELSE
+        S3W_Pwr3_ok := S3W_Pwr3;
+    END_IF;
+    IF S3_NanT > 0.0 THEN
+        S3_NanT := S3_NanT - DTS;
+    END_IF;
+    S3_AlmNan := S3_NanT > 0.0;
     (* ---- Station 3: LibAnalog ---- *)
     S3LT_Raw := S3W_LtMa;
     fbS3LT(Raw := S3LT_Raw, Supp := S3LT_Supp, SimVal := S3LT_SimVal, Sim := S3LT_Sim, RawLo := S3LT_RawLo,
@@ -1119,7 +3834,7 @@ FOR iSub := 1 TO NSUB DO
     (* ---- Station 3: FB_FLOATBK ---- *)
     S3B_HiFloat := S3W_HiFloat;
     S3B_LoFloat := S3W_LoFloat;
-    fbS3B(HiFloat := S3B_HiFloat, LoFloat := S3B_LoFloat, T2 := S3B_T2, TS := DTS);
+    fbS3B(HiFloat := S3B_HiFloat, LoFloat := S3B_LoFloat, T2 := S3B_T2, T3 := S3B_T3, TS := DTS);
     S3B_Act := fbS3B.Act;
     S3B_Cnt := fbS3B.Cnt;
     (* ---- Station 3: FB_STATION ---- *)
@@ -1132,6 +3847,8 @@ FOR iSub := 1 TO NSUB DO
     S3_Flow := S3W_Flow;
     S3_Press := S3W_Press;
     S3_Mains := S3W_Mains;
+    S3_Supply := S3W_Supply;
+    S3_FlowSt := S3W_FlowSt AND NOT S3_FmNan;
     S3_GenReady := S3W_GenReady;
     S3_PidOut := S3LIC_Out;
     S3_BkAct := S3B_Act;
@@ -1175,29 +3892,34 @@ FOR iSub := 1 TO NSUB DO
     S3_QNom3 := S3P3_QNom;
     fbS3S(Lvl := S3_Lvl, LvlBad := S3_LvlBad, LvlHigh := S3_LvlHigh, HiFloat := S3_HiFloat,
         LoFloat := S3_LoFloat, OvfSens := S3_OvfSens, Flow := S3_Flow, Press := S3_Press, Mains := S3_Mains,
-        GenReady := S3_GenReady, PidOut := S3_PidOut, BkAct := S3_BkAct, BkCnt := S3_BkCnt,
-        DsHigh := S3_DsHigh, DsAge := S3_DsAge, DsValid := S3_DsValid, Clk := S3_Clk, DayPulse := S3_DayPulse,
-        DayNo := S3_DayNo, TS := DTS, Avail1 := S3_Avail1, Avail2 := S3_Avail2, Avail3 := S3_Avail3,
-        Ready1 := S3_Ready1, Ready2 := S3_Ready2, Ready3 := S3_Ready3, Run1 := S3_Run1, Run2 := S3_Run2,
-        Run3 := S3_Run3, Busy1 := S3_Busy1, Busy2 := S3_Busy2, Busy3 := S3_Busy3, Vsd1 := S3_Vsd1,
-        Vsd2 := S3_Vsd2, Vsd3 := S3_Vsd3, StartLim1 := S3_StartLim1, StartLim2 := S3_StartLim2,
-        StartLim3 := S3_StartLim3, Hrs1 := S3_Hrs1, Hrs2 := S3_Hrs2, Hrs3 := S3_Hrs3, Spd1 := S3_Spd1,
-        Spd2 := S3_Spd2, Spd3 := S3_Spd3, CurRel1 := S3_CurRel1, CurRel2 := S3_CurRel2, CurRel3 := S3_CurRel3,
-        Pwr1 := S3_Pwr1, Pwr2 := S3_Pwr2, Pwr3 := S3_Pwr3, QNom1 := S3_QNom1, QNom2 := S3_QNom2,
-        QNom3 := S3_QNom3, Area := S3_Area, LStop := S3_LStop, LSet := S3_LSet, LStart1 := S3_LStart1,
-        LStart2 := S3_LStart2, LStart3 := S3_LStart3, LHigh := S3_LHigh, LSnore := S3_LSnore,
-        LWeir := S3_LWeir, WeirB := S3_WeirB, StagOn := S3_StagOn, StagOff := S3_StagOff,
-        AssistDly := S3_AssistDly, FullTime := S3_FullTime, FlushHrs := S3_FlushHrs, FlushTime := S3_FlushTime,
-        PdHour := S3_PdHour, PdMax := S3_PdMax, GenMax := S3_GenMax, PwrStab := S3_PwrStab,
-        PwrStag := S3_PwrStag, HoldStart := S3_HoldStart, HoldStale := S3_HoldStale, StormTime := S3_StormTime,
-        AltMode := S3_AltMode, MainD := S3_MainD, H0 := S3_H0, Apc := S3_Apc, Kmain := S3_Kmain,
-        ZOut := S3_ZOut, VelMin := S3_VelMin, OpReset := S3_OpReset, OpAck := S3_OpAck, OpPdNow := S3_OpPdNow);
+        Supply := S3_Supply, FlowSt := S3_FlowSt, GenReady := S3_GenReady, PidOut := S3_PidOut,
+        BkAct := S3_BkAct, BkCnt := S3_BkCnt, DsHigh := S3_DsHigh, DsAge := S3_DsAge, DsValid := S3_DsValid,
+        Clk := S3_Clk, DayPulse := S3_DayPulse, DayNo := S3_DayNo, TS := DTS, Avail1 := S3_Avail1,
+        Avail2 := S3_Avail2, Avail3 := S3_Avail3, Ready1 := S3_Ready1, Ready2 := S3_Ready2,
+        Ready3 := S3_Ready3, Run1 := S3_Run1, Run2 := S3_Run2, Run3 := S3_Run3, Busy1 := S3_Busy1,
+        Busy2 := S3_Busy2, Busy3 := S3_Busy3, Vsd1 := S3_Vsd1, Vsd2 := S3_Vsd2, Vsd3 := S3_Vsd3,
+        StartLim1 := S3_StartLim1, StartLim2 := S3_StartLim2, StartLim3 := S3_StartLim3, Hrs1 := S3_Hrs1,
+        Hrs2 := S3_Hrs2, Hrs3 := S3_Hrs3, Spd1 := S3_Spd1, Spd2 := S3_Spd2, Spd3 := S3_Spd3,
+        CurRel1 := S3_CurRel1, CurRel2 := S3_CurRel2, CurRel3 := S3_CurRel3, Pwr1 := S3_Pwr1, Pwr2 := S3_Pwr2,
+        Pwr3 := S3_Pwr3, QNom1 := S3_QNom1, QNom2 := S3_QNom2, QNom3 := S3_QNom3, Area := S3_Area,
+        LStop := S3_LStop, LSet := S3_LSet, LStart1 := S3_LStart1, LStart2 := S3_LStart2,
+        LStart3 := S3_LStart3, LHigh := S3_LHigh, LSnore := S3_LSnore, LWeir := S3_LWeir, WeirB := S3_WeirB,
+        StagOn := S3_StagOn, StagOff := S3_StagOff, AssistDly := S3_AssistDly, FullTime := S3_FullTime,
+        FlushHrs := S3_FlushHrs, FlushTime := S3_FlushTime, PdHour := S3_PdHour, PdMax := S3_PdMax,
+        GenMax := S3_GenMax, PwrStab := S3_PwrStab, PwrStag := S3_PwrStag, HoldStart := S3_HoldStart,
+        HoldStale := S3_HoldStale, StormTime := S3_StormTime, AltMode := S3_AltMode, MainD := S3_MainD,
+        H0 := S3_H0, Apc := S3_Apc, Kmain := S3_Kmain, ZOut := S3_ZOut, ZGauge := S3_ZGauge,
+        VelMin := S3_VelMin, OpReset := S3_OpReset, OpAck := S3_OpAck, OpPdNow := S3_OpPdNow);
     S3_Req1 := fbS3S.Req1;
     S3_Req2 := fbS3S.Req2;
     S3_Req3 := fbS3S.Req3;
     S3_Force1 := fbS3S.Force1;
     S3_Force2 := fbS3S.Force2;
     S3_Force3 := fbS3S.Force3;
+    S3_StartOk1 := fbS3S.StartOk1;
+    S3_StartOk2 := fbS3S.StartOk2;
+    S3_StartOk3 := fbS3S.StartOk3;
+    S3_FlowOk := fbS3S.FlowOk;
     S3_SpdReq := fbS3S.SpdReq;
     S3_CapStb1 := fbS3S.CapStb1;
     S3_CapStb2 := fbS3S.CapStb2;
@@ -1211,6 +3933,7 @@ FOR iSub := 1 TO NSUB DO
     S3_NMin := fbS3S.NMin;
     S3_State := fbS3S.State;
     S3_NRun := fbS3S.NRun;
+    S3_NAllow := fbS3S.NAllow;
     S3_PdStep := fbS3S.PdStep;
     S3_M3Day := fbS3S.M3Day;
     S3_KwhDay := fbS3S.KwhDay;
@@ -1250,6 +3973,8 @@ FOR iSub := 1 TO NSUB DO
     S3P1_LoFloat := S3W_LoFloat;
     S3P1_QShare := S3_QShare1;
     S3P1_CapStb := S3_CapStb1;
+    S3P1_FlowOk := S3_FlowOk;
+    S3P1_StartOk := S3_StartOk1 AND ((S3P1_Out OR S3P1_Running OR S3_Req1) OR (S3_NAllow >= 3) OR ((S3_NAllow = 2) AND NOT ((S3P2_Out OR S3P2_Running OR S3_Req2) AND (S3P3_Out OR S3P3_Running OR S3_Req3))) OR ((S3_NAllow = 1) AND NOT (S3P2_Out OR S3P2_Running OR S3_Req2) AND NOT (S3P3_Out OR S3P3_Running OR S3_Req3)));
     S3P1_CapVal := S3_CapVal;
     S3P1_DayPulse := DayPulse;
     S3P1_NoMinRun := S3_PdStep <> 0;
@@ -1257,12 +3982,13 @@ FOR iSub := 1 TO NSUB DO
     fbS3P1(Vsd := S3P1_Vsd, Req := S3P1_Req, SpdReq := S3P1_SpdReq, Force := S3P1_Force, RunFb := S3P1_RunFb,
         OvlOk := S3P1_OvlOk, DrvOk := S3P1_DrvOk, SealLeak := S3P1_SealLeak, SpdFb := S3P1_SpdFb,
         Cur := S3P1_Cur, PwrDrv := S3P1_PwrDrv, Supply := S3P1_Supply, NoMinRun := S3P1_NoMinRun,
-        LoFloat := S3P1_LoFloat, QShare := S3P1_QShare, CapStb := S3P1_CapStb, CapVal := S3P1_CapVal,
-        DayPulse := S3P1_DayPulse, QNom := S3P1_QNom, INom := S3P1_INom, SpdMinCtl := S3P1_SpdMinCtl,
-        MaxStarts := S3P1_MaxStarts, StartWin := S3P1_StartWin, MinRun := S3P1_MinRun, MinRest := S3P1_MinRest,
-        ThAutoRst := S3P1_ThAutoRst, ThWin := S3P1_ThWin, DryRetry := S3P1_DryRetry, TS := DTS,
-        OpMode := S3P1_OpMode, OpStart := S3P1_OpStart, OpStop := S3P1_OpStop, OpReset := S3P1_OpReset,
-        OpAck := S3P1_OpAck, OpSpd := S3P1_OpSpd, OpCapRst := S3P1_OpCapRst);
+        LoFloat := S3P1_LoFloat, QShare := S3P1_QShare, FlowOk := S3P1_FlowOk, StartOk := S3P1_StartOk,
+        CapStb := S3P1_CapStb, CapVal := S3P1_CapVal, DayPulse := S3P1_DayPulse, QNom := S3P1_QNom,
+        INom := S3P1_INom, SpdMinCtl := S3P1_SpdMinCtl, MaxStarts := S3P1_MaxStarts, StartWin := S3P1_StartWin,
+        MinRun := S3P1_MinRun, MinRest := S3P1_MinRest, ThAutoRst := S3P1_ThAutoRst, ThWin := S3P1_ThWin,
+        DryRetry := S3P1_DryRetry, TS := DTS, OpMode := S3P1_OpMode, OpStart := S3P1_OpStart,
+        OpStop := S3P1_OpStop, OpReset := S3P1_OpReset, OpAck := S3P1_OpAck, OpSpd := S3P1_OpSpd,
+        OpCapRst := S3P1_OpCapRst);
     S3P1_Out := fbS3P1.Out;
     S3P1_SpdRef := fbS3P1.SpdRef;
     S3P1_Rev := fbS3P1.Rev;
@@ -1290,6 +4016,8 @@ FOR iSub := 1 TO NSUB DO
     S3P2_LoFloat := S3W_LoFloat;
     S3P2_QShare := S3_QShare2;
     S3P2_CapStb := S3_CapStb2;
+    S3P2_FlowOk := S3_FlowOk;
+    S3P2_StartOk := S3_StartOk2 AND ((S3P2_Out OR S3P2_Running OR S3_Req2) OR (S3_NAllow >= 3) OR ((S3_NAllow = 2) AND NOT ((S3P1_Out OR S3P1_Running OR S3_Req1) AND (S3P3_Out OR S3P3_Running OR S3_Req3))) OR ((S3_NAllow = 1) AND NOT (S3P1_Out OR S3P1_Running OR S3_Req1) AND NOT (S3P3_Out OR S3P3_Running OR S3_Req3)));
     S3P2_CapVal := S3_CapVal;
     S3P2_DayPulse := DayPulse;
     S3P2_NoMinRun := S3_PdStep <> 0;
@@ -1297,12 +4025,13 @@ FOR iSub := 1 TO NSUB DO
     fbS3P2(Vsd := S3P2_Vsd, Req := S3P2_Req, SpdReq := S3P2_SpdReq, Force := S3P2_Force, RunFb := S3P2_RunFb,
         OvlOk := S3P2_OvlOk, DrvOk := S3P2_DrvOk, SealLeak := S3P2_SealLeak, SpdFb := S3P2_SpdFb,
         Cur := S3P2_Cur, PwrDrv := S3P2_PwrDrv, Supply := S3P2_Supply, NoMinRun := S3P2_NoMinRun,
-        LoFloat := S3P2_LoFloat, QShare := S3P2_QShare, CapStb := S3P2_CapStb, CapVal := S3P2_CapVal,
-        DayPulse := S3P2_DayPulse, QNom := S3P2_QNom, INom := S3P2_INom, SpdMinCtl := S3P2_SpdMinCtl,
-        MaxStarts := S3P2_MaxStarts, StartWin := S3P2_StartWin, MinRun := S3P2_MinRun, MinRest := S3P2_MinRest,
-        ThAutoRst := S3P2_ThAutoRst, ThWin := S3P2_ThWin, DryRetry := S3P2_DryRetry, TS := DTS,
-        OpMode := S3P2_OpMode, OpStart := S3P2_OpStart, OpStop := S3P2_OpStop, OpReset := S3P2_OpReset,
-        OpAck := S3P2_OpAck, OpSpd := S3P2_OpSpd, OpCapRst := S3P2_OpCapRst);
+        LoFloat := S3P2_LoFloat, QShare := S3P2_QShare, FlowOk := S3P2_FlowOk, StartOk := S3P2_StartOk,
+        CapStb := S3P2_CapStb, CapVal := S3P2_CapVal, DayPulse := S3P2_DayPulse, QNom := S3P2_QNom,
+        INom := S3P2_INom, SpdMinCtl := S3P2_SpdMinCtl, MaxStarts := S3P2_MaxStarts, StartWin := S3P2_StartWin,
+        MinRun := S3P2_MinRun, MinRest := S3P2_MinRest, ThAutoRst := S3P2_ThAutoRst, ThWin := S3P2_ThWin,
+        DryRetry := S3P2_DryRetry, TS := DTS, OpMode := S3P2_OpMode, OpStart := S3P2_OpStart,
+        OpStop := S3P2_OpStop, OpReset := S3P2_OpReset, OpAck := S3P2_OpAck, OpSpd := S3P2_OpSpd,
+        OpCapRst := S3P2_OpCapRst);
     S3P2_Out := fbS3P2.Out;
     S3P2_SpdRef := fbS3P2.SpdRef;
     S3P2_Rev := fbS3P2.Rev;
@@ -1330,6 +4059,8 @@ FOR iSub := 1 TO NSUB DO
     S3P3_LoFloat := S3W_LoFloat;
     S3P3_QShare := S3_QShare3;
     S3P3_CapStb := S3_CapStb3;
+    S3P3_FlowOk := S3_FlowOk;
+    S3P3_StartOk := S3_StartOk3 AND ((S3P3_Out OR S3P3_Running OR S3_Req3) OR (S3_NAllow >= 3) OR ((S3_NAllow = 2) AND NOT ((S3P1_Out OR S3P1_Running OR S3_Req1) AND (S3P2_Out OR S3P2_Running OR S3_Req2))) OR ((S3_NAllow = 1) AND NOT (S3P1_Out OR S3P1_Running OR S3_Req1) AND NOT (S3P2_Out OR S3P2_Running OR S3_Req2)));
     S3P3_CapVal := S3_CapVal;
     S3P3_DayPulse := DayPulse;
     S3P3_NoMinRun := S3_PdStep <> 0;
@@ -1337,12 +4068,13 @@ FOR iSub := 1 TO NSUB DO
     fbS3P3(Vsd := S3P3_Vsd, Req := S3P3_Req, SpdReq := S3P3_SpdReq, Force := S3P3_Force, RunFb := S3P3_RunFb,
         OvlOk := S3P3_OvlOk, DrvOk := S3P3_DrvOk, SealLeak := S3P3_SealLeak, SpdFb := S3P3_SpdFb,
         Cur := S3P3_Cur, PwrDrv := S3P3_PwrDrv, Supply := S3P3_Supply, NoMinRun := S3P3_NoMinRun,
-        LoFloat := S3P3_LoFloat, QShare := S3P3_QShare, CapStb := S3P3_CapStb, CapVal := S3P3_CapVal,
-        DayPulse := S3P3_DayPulse, QNom := S3P3_QNom, INom := S3P3_INom, SpdMinCtl := S3P3_SpdMinCtl,
-        MaxStarts := S3P3_MaxStarts, StartWin := S3P3_StartWin, MinRun := S3P3_MinRun, MinRest := S3P3_MinRest,
-        ThAutoRst := S3P3_ThAutoRst, ThWin := S3P3_ThWin, DryRetry := S3P3_DryRetry, TS := DTS,
-        OpMode := S3P3_OpMode, OpStart := S3P3_OpStart, OpStop := S3P3_OpStop, OpReset := S3P3_OpReset,
-        OpAck := S3P3_OpAck, OpSpd := S3P3_OpSpd, OpCapRst := S3P3_OpCapRst);
+        LoFloat := S3P3_LoFloat, QShare := S3P3_QShare, FlowOk := S3P3_FlowOk, StartOk := S3P3_StartOk,
+        CapStb := S3P3_CapStb, CapVal := S3P3_CapVal, DayPulse := S3P3_DayPulse, QNom := S3P3_QNom,
+        INom := S3P3_INom, SpdMinCtl := S3P3_SpdMinCtl, MaxStarts := S3P3_MaxStarts, StartWin := S3P3_StartWin,
+        MinRun := S3P3_MinRun, MinRest := S3P3_MinRest, ThAutoRst := S3P3_ThAutoRst, ThWin := S3P3_ThWin,
+        DryRetry := S3P3_DryRetry, TS := DTS, OpMode := S3P3_OpMode, OpStart := S3P3_OpStart,
+        OpStop := S3P3_OpStop, OpReset := S3P3_OpReset, OpAck := S3P3_OpAck, OpSpd := S3P3_OpSpd,
+        OpCapRst := S3P3_OpCapRst);
     S3P3_Out := fbS3P3.Out;
     S3P3_SpdRef := fbS3P3.SpdRef;
     S3P3_Rev := fbS3P3.Rev;
@@ -1417,6 +4149,7 @@ S1W_HiFloat := fbS1W.HiFloat;
 S1W_LoFloat := fbS1W.LoFloat;
 S1W_OvfSens := fbS1W.OvfSens;
 S1W_Flow := fbS1W.Flow;
+S1W_FlowSt := fbS1W.FlowSt;
 S1W_Press := fbS1W.Press;
 S1W_Mains := fbS1W.Mains;
 S1W_GenReady := fbS1W.GenReady;
@@ -1484,6 +4217,10 @@ S1_Req3 := fbS1S.Req3;
 S1_Force1 := fbS1S.Force1;
 S1_Force2 := fbS1S.Force2;
 S1_Force3 := fbS1S.Force3;
+S1_StartOk1 := fbS1S.StartOk1;
+S1_StartOk2 := fbS1S.StartOk2;
+S1_StartOk3 := fbS1S.StartOk3;
+S1_FlowOk := fbS1S.FlowOk;
 S1_SpdReq := fbS1S.SpdReq;
 S1_CapStb1 := fbS1S.CapStb1;
 S1_CapStb2 := fbS1S.CapStb2;
@@ -1574,6 +4311,8 @@ S1_AlmMainsNoGen := fbS1S.AlmMainsNoGen;
 S1_AlmStorm := fbS1S.AlmStorm;
 S1_AlmHold := fbS1S.AlmHold;
 S1_AlmStarts := fbS1S.AlmStarts;
+S1_AlmFm := fbS1S.AlmFm;
+S1_AlmPSup := fbS1S.AlmPSup;
 S1LIC_Out := fbS1LIC.Out;
 S1LIC_Sp := fbS1LIC.Sp;
 S1LIC_Mode := fbS1LIC.Mode;
@@ -1771,6 +4510,7 @@ S2W_HiFloat := fbS2W.HiFloat;
 S2W_LoFloat := fbS2W.LoFloat;
 S2W_OvfSens := fbS2W.OvfSens;
 S2W_Flow := fbS2W.Flow;
+S2W_FlowSt := fbS2W.FlowSt;
 S2W_Press := fbS2W.Press;
 S2W_Mains := fbS2W.Mains;
 S2W_GenReady := fbS2W.GenReady;
@@ -1838,6 +4578,10 @@ S2_Req3 := fbS2S.Req3;
 S2_Force1 := fbS2S.Force1;
 S2_Force2 := fbS2S.Force2;
 S2_Force3 := fbS2S.Force3;
+S2_StartOk1 := fbS2S.StartOk1;
+S2_StartOk2 := fbS2S.StartOk2;
+S2_StartOk3 := fbS2S.StartOk3;
+S2_FlowOk := fbS2S.FlowOk;
 S2_SpdReq := fbS2S.SpdReq;
 S2_CapStb1 := fbS2S.CapStb1;
 S2_CapStb2 := fbS2S.CapStb2;
@@ -1928,6 +4672,8 @@ S2_AlmMainsNoGen := fbS2S.AlmMainsNoGen;
 S2_AlmStorm := fbS2S.AlmStorm;
 S2_AlmHold := fbS2S.AlmHold;
 S2_AlmStarts := fbS2S.AlmStarts;
+S2_AlmFm := fbS2S.AlmFm;
+S2_AlmPSup := fbS2S.AlmPSup;
 S2LIC_Out := fbS2LIC.Out;
 S2LIC_Sp := fbS2LIC.Sp;
 S2LIC_Mode := fbS2LIC.Mode;
@@ -2125,6 +4871,7 @@ S3W_HiFloat := fbS3W.HiFloat;
 S3W_LoFloat := fbS3W.LoFloat;
 S3W_OvfSens := fbS3W.OvfSens;
 S3W_Flow := fbS3W.Flow;
+S3W_FlowSt := fbS3W.FlowSt;
 S3W_Press := fbS3W.Press;
 S3W_Mains := fbS3W.Mains;
 S3W_GenReady := fbS3W.GenReady;
@@ -2192,6 +4939,10 @@ S3_Req3 := fbS3S.Req3;
 S3_Force1 := fbS3S.Force1;
 S3_Force2 := fbS3S.Force2;
 S3_Force3 := fbS3S.Force3;
+S3_StartOk1 := fbS3S.StartOk1;
+S3_StartOk2 := fbS3S.StartOk2;
+S3_StartOk3 := fbS3S.StartOk3;
+S3_FlowOk := fbS3S.FlowOk;
 S3_SpdReq := fbS3S.SpdReq;
 S3_CapStb1 := fbS3S.CapStb1;
 S3_CapStb2 := fbS3S.CapStb2;
@@ -2282,6 +5033,8 @@ S3_AlmMainsNoGen := fbS3S.AlmMainsNoGen;
 S3_AlmStorm := fbS3S.AlmStorm;
 S3_AlmHold := fbS3S.AlmHold;
 S3_AlmStarts := fbS3S.AlmStarts;
+S3_AlmFm := fbS3S.AlmFm;
+S3_AlmPSup := fbS3S.AlmPSup;
 S3LIC_Out := fbS3LIC.Out;
 S3LIC_Sp := fbS3LIC.Sp;
 S3LIC_Mode := fbS3LIC.Mode;
@@ -2488,100 +5241,109 @@ ALc[8] := S1T_AlmCom;
 ALc[9] := S1_AlmStorm;
 ALc[10] := S1_AlmHold;
 ALc[11] := S1_AlmStarts;
-ALc[12] := (S1P1_FaultCode > 0) AND (S1P1_FaultCode < 10);
-ALc[13] := S1P1_Blocked;
-ALc[14] := S1P1_ThLock;
-ALc[15] := S1P1_Fault AND (S1P1_FaultCode = 11);
-ALc[16] := S1P1_CapAlm;
-ALc[17] := S1P1_CapWarn AND NOT S1P1_CapAlm;
-ALc[18] := S1P1_SealWarn;
-ALc[19] := S1P1_DryRun;
-ALc[20] := (S1P2_FaultCode > 0) AND (S1P2_FaultCode < 10);
-ALc[21] := S1P2_Blocked;
-ALc[22] := S1P2_ThLock;
-ALc[23] := S1P2_Fault AND (S1P2_FaultCode = 11);
-ALc[24] := S1P2_CapAlm;
-ALc[25] := S1P2_CapWarn AND NOT S1P2_CapAlm;
-ALc[26] := S1P2_SealWarn;
-ALc[27] := S1P2_DryRun;
-ALc[28] := (S1P3_FaultCode > 0) AND (S1P3_FaultCode < 10);
-ALc[29] := S1P3_Blocked;
-ALc[30] := S1P3_ThLock;
-ALc[31] := S1P3_Fault AND (S1P3_FaultCode = 11);
-ALc[32] := S1P3_CapAlm;
-ALc[33] := S1P3_CapWarn AND NOT S1P3_CapAlm;
-ALc[34] := S1P3_SealWarn;
-ALc[35] := S1P3_DryRun;
-ALc[36] := S2_AlmOvf;
-ALc[37] := S2LT_AlmHH;
-ALc[38] := S2_AlmHiFloat;
-ALc[39] := S2_AlmNoPump;
-ALc[40] := S2_AlmMainsNoGen;
-ALc[41] := S2_AlmLt;
-ALc[42] := S2_AlmMains;
-ALc[43] := S2T_AlmCom;
-ALc[44] := S2_AlmStorm;
-ALc[45] := S2_AlmHold;
-ALc[46] := S2_AlmStarts;
-ALc[47] := (S2P1_FaultCode > 0) AND (S2P1_FaultCode < 10);
-ALc[48] := S2P1_Blocked;
-ALc[49] := S2P1_ThLock;
-ALc[50] := S2P1_Fault AND (S2P1_FaultCode = 11);
-ALc[51] := S2P1_CapAlm;
-ALc[52] := S2P1_CapWarn AND NOT S2P1_CapAlm;
-ALc[53] := S2P1_SealWarn;
-ALc[54] := S2P1_DryRun;
-ALc[55] := (S2P2_FaultCode > 0) AND (S2P2_FaultCode < 10);
-ALc[56] := S2P2_Blocked;
-ALc[57] := S2P2_ThLock;
-ALc[58] := S2P2_Fault AND (S2P2_FaultCode = 11);
-ALc[59] := S2P2_CapAlm;
-ALc[60] := S2P2_CapWarn AND NOT S2P2_CapAlm;
-ALc[61] := S2P2_SealWarn;
-ALc[62] := S2P2_DryRun;
-ALc[63] := (S2P3_FaultCode > 0) AND (S2P3_FaultCode < 10);
-ALc[64] := S2P3_Blocked;
-ALc[65] := S2P3_ThLock;
-ALc[66] := S2P3_Fault AND (S2P3_FaultCode = 11);
-ALc[67] := S2P3_CapAlm;
-ALc[68] := S2P3_CapWarn AND NOT S2P3_CapAlm;
-ALc[69] := S2P3_SealWarn;
-ALc[70] := S2P3_DryRun;
-ALc[71] := S3_AlmOvf;
-ALc[72] := S3LT_AlmHH;
-ALc[73] := S3_AlmHiFloat;
-ALc[74] := S3_AlmNoPump;
-ALc[75] := S3_AlmMainsNoGen;
-ALc[76] := S3_AlmLt;
-ALc[77] := S3_AlmMains;
-ALc[78] := S3T_AlmCom;
-ALc[79] := S3_AlmStorm;
-ALc[80] := S3_AlmHold;
-ALc[81] := S3_AlmStarts;
-ALc[82] := (S3P1_FaultCode > 0) AND (S3P1_FaultCode < 10);
-ALc[83] := S3P1_Blocked;
-ALc[84] := S3P1_ThLock;
-ALc[85] := S3P1_Fault AND (S3P1_FaultCode = 11);
-ALc[86] := S3P1_CapAlm;
-ALc[87] := S3P1_CapWarn AND NOT S3P1_CapAlm;
-ALc[88] := S3P1_SealWarn;
-ALc[89] := S3P1_DryRun;
-ALc[90] := (S3P2_FaultCode > 0) AND (S3P2_FaultCode < 10);
-ALc[91] := S3P2_Blocked;
-ALc[92] := S3P2_ThLock;
-ALc[93] := S3P2_Fault AND (S3P2_FaultCode = 11);
-ALc[94] := S3P2_CapAlm;
-ALc[95] := S3P2_CapWarn AND NOT S3P2_CapAlm;
-ALc[96] := S3P2_SealWarn;
-ALc[97] := S3P2_DryRun;
-ALc[98] := (S3P3_FaultCode > 0) AND (S3P3_FaultCode < 10);
-ALc[99] := S3P3_Blocked;
-ALc[100] := S3P3_ThLock;
-ALc[101] := S3P3_Fault AND (S3P3_FaultCode = 11);
-ALc[102] := S3P3_CapAlm;
-ALc[103] := S3P3_CapWarn AND NOT S3P3_CapAlm;
-ALc[104] := S3P3_SealWarn;
-ALc[105] := S3P3_DryRun;
+ALc[12] := S1_AlmFm;
+ALc[13] := S1_AlmPSup;
+ALc[14] := S1_AlmNan;
+ALc[15] := ((S1P1_FaultCode > 0) AND (S1P1_FaultCode < 10)) OR (S1P1_FaultCode = 13);
+ALc[16] := S1P1_Blocked;
+ALc[17] := S1P1_ThLock;
+ALc[18] := S1P1_Fault AND (S1P1_FaultCode = 11);
+ALc[19] := S1P1_CapAlm;
+ALc[20] := S1P1_CapWarn AND NOT S1P1_CapAlm;
+ALc[21] := S1P1_SealWarn;
+ALc[22] := S1P1_DryRun;
+ALc[23] := ((S1P2_FaultCode > 0) AND (S1P2_FaultCode < 10)) OR (S1P2_FaultCode = 13);
+ALc[24] := S1P2_Blocked;
+ALc[25] := S1P2_ThLock;
+ALc[26] := S1P2_Fault AND (S1P2_FaultCode = 11);
+ALc[27] := S1P2_CapAlm;
+ALc[28] := S1P2_CapWarn AND NOT S1P2_CapAlm;
+ALc[29] := S1P2_SealWarn;
+ALc[30] := S1P2_DryRun;
+ALc[31] := ((S1P3_FaultCode > 0) AND (S1P3_FaultCode < 10)) OR (S1P3_FaultCode = 13);
+ALc[32] := S1P3_Blocked;
+ALc[33] := S1P3_ThLock;
+ALc[34] := S1P3_Fault AND (S1P3_FaultCode = 11);
+ALc[35] := S1P3_CapAlm;
+ALc[36] := S1P3_CapWarn AND NOT S1P3_CapAlm;
+ALc[37] := S1P3_SealWarn;
+ALc[38] := S1P3_DryRun;
+ALc[39] := S2_AlmOvf;
+ALc[40] := S2LT_AlmHH;
+ALc[41] := S2_AlmHiFloat;
+ALc[42] := S2_AlmNoPump;
+ALc[43] := S2_AlmMainsNoGen;
+ALc[44] := S2_AlmLt;
+ALc[45] := S2_AlmMains;
+ALc[46] := S2T_AlmCom;
+ALc[47] := S2_AlmStorm;
+ALc[48] := S2_AlmHold;
+ALc[49] := S2_AlmStarts;
+ALc[50] := S2_AlmFm;
+ALc[51] := S2_AlmPSup;
+ALc[52] := S2_AlmNan;
+ALc[53] := ((S2P1_FaultCode > 0) AND (S2P1_FaultCode < 10)) OR (S2P1_FaultCode = 13);
+ALc[54] := S2P1_Blocked;
+ALc[55] := S2P1_ThLock;
+ALc[56] := S2P1_Fault AND (S2P1_FaultCode = 11);
+ALc[57] := S2P1_CapAlm;
+ALc[58] := S2P1_CapWarn AND NOT S2P1_CapAlm;
+ALc[59] := S2P1_SealWarn;
+ALc[60] := S2P1_DryRun;
+ALc[61] := ((S2P2_FaultCode > 0) AND (S2P2_FaultCode < 10)) OR (S2P2_FaultCode = 13);
+ALc[62] := S2P2_Blocked;
+ALc[63] := S2P2_ThLock;
+ALc[64] := S2P2_Fault AND (S2P2_FaultCode = 11);
+ALc[65] := S2P2_CapAlm;
+ALc[66] := S2P2_CapWarn AND NOT S2P2_CapAlm;
+ALc[67] := S2P2_SealWarn;
+ALc[68] := S2P2_DryRun;
+ALc[69] := ((S2P3_FaultCode > 0) AND (S2P3_FaultCode < 10)) OR (S2P3_FaultCode = 13);
+ALc[70] := S2P3_Blocked;
+ALc[71] := S2P3_ThLock;
+ALc[72] := S2P3_Fault AND (S2P3_FaultCode = 11);
+ALc[73] := S2P3_CapAlm;
+ALc[74] := S2P3_CapWarn AND NOT S2P3_CapAlm;
+ALc[75] := S2P3_SealWarn;
+ALc[76] := S2P3_DryRun;
+ALc[77] := S3_AlmOvf;
+ALc[78] := S3LT_AlmHH;
+ALc[79] := S3_AlmHiFloat;
+ALc[80] := S3_AlmNoPump;
+ALc[81] := S3_AlmMainsNoGen;
+ALc[82] := S3_AlmLt;
+ALc[83] := S3_AlmMains;
+ALc[84] := S3T_AlmCom;
+ALc[85] := S3_AlmStorm;
+ALc[86] := S3_AlmHold;
+ALc[87] := S3_AlmStarts;
+ALc[88] := S3_AlmFm;
+ALc[89] := S3_AlmPSup;
+ALc[90] := S3_AlmNan;
+ALc[91] := ((S3P1_FaultCode > 0) AND (S3P1_FaultCode < 10)) OR (S3P1_FaultCode = 13);
+ALc[92] := S3P1_Blocked;
+ALc[93] := S3P1_ThLock;
+ALc[94] := S3P1_Fault AND (S3P1_FaultCode = 11);
+ALc[95] := S3P1_CapAlm;
+ALc[96] := S3P1_CapWarn AND NOT S3P1_CapAlm;
+ALc[97] := S3P1_SealWarn;
+ALc[98] := S3P1_DryRun;
+ALc[99] := ((S3P2_FaultCode > 0) AND (S3P2_FaultCode < 10)) OR (S3P2_FaultCode = 13);
+ALc[100] := S3P2_Blocked;
+ALc[101] := S3P2_ThLock;
+ALc[102] := S3P2_Fault AND (S3P2_FaultCode = 11);
+ALc[103] := S3P2_CapAlm;
+ALc[104] := S3P2_CapWarn AND NOT S3P2_CapAlm;
+ALc[105] := S3P2_SealWarn;
+ALc[106] := S3P2_DryRun;
+ALc[107] := ((S3P3_FaultCode > 0) AND (S3P3_FaultCode < 10)) OR (S3P3_FaultCode = 13);
+ALc[108] := S3P3_Blocked;
+ALc[109] := S3P3_ThLock;
+ALc[110] := S3P3_Fault AND (S3P3_FaultCode = 11);
+ALc[111] := S3P3_CapAlm;
+ALc[112] := S3P3_CapWarn AND NOT S3P3_CapAlm;
+ALc[113] := S3P3_SealWarn;
+ALc[114] := S3P3_DryRun;
 IF (ACK_ROW >= 1) AND (ACK_ROW <= 8) THEN
     CASE ACK_ROW OF
         1:
@@ -2601,7 +5363,7 @@ IF (ACK_ROW >= 1) AND (ACK_ROW <= 8) THEN
         8:
             iA := SL8N;
     END_CASE;
-    IF (iA >= 1) AND (iA <= 105) THEN
+    IF (iA >= 1) AND (iA <= 114) THEN
         ALu[iA] := FALSE;
     END_IF;
 END_IF;
@@ -2609,12 +5371,19 @@ ACK_ROW := 0;
 N_ALM := 0;
 N_UNACK := 0;
 N_P1 := 0;
-FOR iA := 1 TO 105 DO
+IF AL_T0 < 0 THEN
+    AL_T0 := MT;
+END_IF;
+FOR iA := 1 TO 114 DO
     IF ALc[iA] AND NOT ALa[iA] THEN
         ALu[iA] := TRUE;
         ALt[iA] := CLKS;
     END_IF;
-    ALa[iA] := ALc[iA];
+    (* for 360 s after a start an alarm kept from before stays on while its delays run up again (the longest,
+       "no generator after 5 min", is 300 s; 60 s margin); it goes off when the 360 s are over and it is still off *)
+    IF ALc[iA] OR (MT - AL_T0 >= 360) THEN
+        ALa[iA] := ALc[iA];
+    END_IF;
     IF ACK_ALL THEN
         ALu[iA] := FALSE;
     END_IF;
@@ -2656,7 +5425,7 @@ S3_AP := 0;
 S3_AU := FALSE;
 iK := 0;
 FOR iSub := 1 TO 3 DO
-    FOR iA := 1 TO 105 DO
+    FOR iA := 1 TO 114 DO
         IF (ALpr[iA] = iSub) AND (ALa[iA] OR ALu[iA]) THEN
             iK := iK + 1;
             CASE iK OF
@@ -2791,6 +5560,8 @@ CASE FSEL OF
         QP_NoMinRun := S1P1_NoMinRun;
         QP_LoFloat := S1P1_LoFloat;
         QP_QShare := S1P1_QShare;
+        QP_FlowOk := S1P1_FlowOk;
+        QP_StartOk := S1P1_StartOk;
         QP_CapStb := S1P1_CapStb;
         QP_CapVal := S1P1_CapVal;
         QP_DayPulse := S1P1_DayPulse;
@@ -2892,6 +5663,8 @@ CASE FSEL OF
         QP_NoMinRun := S1P2_NoMinRun;
         QP_LoFloat := S1P2_LoFloat;
         QP_QShare := S1P2_QShare;
+        QP_FlowOk := S1P2_FlowOk;
+        QP_StartOk := S1P2_StartOk;
         QP_CapStb := S1P2_CapStb;
         QP_CapVal := S1P2_CapVal;
         QP_DayPulse := S1P2_DayPulse;
@@ -2993,6 +5766,8 @@ CASE FSEL OF
         QP_NoMinRun := S1P3_NoMinRun;
         QP_LoFloat := S1P3_LoFloat;
         QP_QShare := S1P3_QShare;
+        QP_FlowOk := S1P3_FlowOk;
+        QP_StartOk := S1P3_StartOk;
         QP_CapStb := S1P3_CapStb;
         QP_CapVal := S1P3_CapVal;
         QP_DayPulse := S1P3_DayPulse;
@@ -3094,6 +5869,8 @@ CASE FSEL OF
         QP_NoMinRun := S2P1_NoMinRun;
         QP_LoFloat := S2P1_LoFloat;
         QP_QShare := S2P1_QShare;
+        QP_FlowOk := S2P1_FlowOk;
+        QP_StartOk := S2P1_StartOk;
         QP_CapStb := S2P1_CapStb;
         QP_CapVal := S2P1_CapVal;
         QP_DayPulse := S2P1_DayPulse;
@@ -3195,6 +5972,8 @@ CASE FSEL OF
         QP_NoMinRun := S2P2_NoMinRun;
         QP_LoFloat := S2P2_LoFloat;
         QP_QShare := S2P2_QShare;
+        QP_FlowOk := S2P2_FlowOk;
+        QP_StartOk := S2P2_StartOk;
         QP_CapStb := S2P2_CapStb;
         QP_CapVal := S2P2_CapVal;
         QP_DayPulse := S2P2_DayPulse;
@@ -3296,6 +6075,8 @@ CASE FSEL OF
         QP_NoMinRun := S2P3_NoMinRun;
         QP_LoFloat := S2P3_LoFloat;
         QP_QShare := S2P3_QShare;
+        QP_FlowOk := S2P3_FlowOk;
+        QP_StartOk := S2P3_StartOk;
         QP_CapStb := S2P3_CapStb;
         QP_CapVal := S2P3_CapVal;
         QP_DayPulse := S2P3_DayPulse;
@@ -3397,6 +6178,8 @@ CASE FSEL OF
         QP_NoMinRun := S3P1_NoMinRun;
         QP_LoFloat := S3P1_LoFloat;
         QP_QShare := S3P1_QShare;
+        QP_FlowOk := S3P1_FlowOk;
+        QP_StartOk := S3P1_StartOk;
         QP_CapStb := S3P1_CapStb;
         QP_CapVal := S3P1_CapVal;
         QP_DayPulse := S3P1_DayPulse;
@@ -3498,6 +6281,8 @@ CASE FSEL OF
         QP_NoMinRun := S3P2_NoMinRun;
         QP_LoFloat := S3P2_LoFloat;
         QP_QShare := S3P2_QShare;
+        QP_FlowOk := S3P2_FlowOk;
+        QP_StartOk := S3P2_StartOk;
         QP_CapStb := S3P2_CapStb;
         QP_CapVal := S3P2_CapVal;
         QP_DayPulse := S3P2_DayPulse;
@@ -3599,6 +6384,8 @@ CASE FSEL OF
         QP_NoMinRun := S3P3_NoMinRun;
         QP_LoFloat := S3P3_LoFloat;
         QP_QShare := S3P3_QShare;
+        QP_FlowOk := S3P3_FlowOk;
+        QP_StartOk := S3P3_StartOk;
         QP_CapStb := S3P3_CapStb;
         QP_CapVal := S3P3_CapVal;
         QP_DayPulse := S3P3_DayPulse;

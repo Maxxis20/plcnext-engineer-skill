@@ -70,10 +70,10 @@ P_STATE = [(0, "Stopped", "off"), (1, "Running", "run"), (2, "Fault", "fault"), 
 FAULTS = [(1, "No run feedback after start"), (2, "Run feedback after stop"), (3, "Run feedback lost"),
           (4, "Motor protection tripped (thermal)"), (5, "Drive fault"), (6, "Speed deviation"),
           (10, "Thermal lockout: 3 trips in 24 h"), (11, "Dry run: 3rd stop in a row"),
-          (12, "Blocked: 3 cleaning cycles failed")]
+          (12, "Blocked: 3 cleaning cycles failed"), (13, "Cleaning given up: the drive did not stop")]
 # step chains (FB_STATION / FB_PUMP header comments): (step, chip text), and the transition each step waits for
 PWR_STEPS = [(0, "Normal"), (1, "No supply"), (2, "Stabilising"), (3, "Release"), (4, "Generator")]
-PWR_COND = [(1, "mains lost"), (2, "mains back or generator ready"), (3, "supply stable for 60 s"),
+PWR_COND = [(1, "mains or pump supply lost"), (2, "mains back or generator ready, with supply"), (3, "supply stable for 60 s"),
             (4, "one more pump every 30 s, up to the allowed number"),
             (5, "mains back (the transfer stops the pumps) or generator lost")]
 PD_STEPS = [(0, "Idle"), (1, "Start"), (2, "Pumping down"), (3, "Stop")]

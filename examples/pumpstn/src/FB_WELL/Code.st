@@ -42,7 +42,11 @@ IF NOT zInit THEN
     zFac[22] := 0.90;
     zFac[23] := 0.75;
     zSeed := 12345;
-    Lvl := LvlInit;
+    IF zrLvlOk THEN
+        Lvl := zrLvl;                (* a warm start: the water is still there *)
+    ELSE
+        Lvl := LvlInit;
+    END_IF;
     zStOld := FALSE;                 (* Storm TRUE at the first call starts the profile *)
     zMfOld := MainsFail;
     zInit := TRUE;
@@ -71,6 +75,9 @@ zTrip[3] := Trip3;
 zA := Area;
 IF zA < 0.1 THEN zA := 0.1; END_IF;
 zK := Kmain;
+IF MainK > 0.0 THEN
+    zK := Kmain * MainK;
+END_IF;
 IF zK < 0.000001 THEN zK := 0.000001; END_IF;
 zAp := Apc;
 IF zAp < 0.000001 THEN zAp := 0.000001; END_IF;
@@ -142,7 +149,7 @@ ELSE
 END_IF;
 zMfOld := MainsFail;
 Mains := NOT MainsFail;
-Supply := (Mains AND (zGap <= 0.0)) OR GenReady;
+Supply := ((Mains AND (zGap <= 0.0)) OR GenReady) AND NOT PumpVLoss;
 
 (* ---- pumps: motor state, speed with 1 s lag, rag ---- *)
 zLag := 1.0 - EXP(-TS / 1.0);
@@ -255,6 +262,8 @@ zL := Lvl + (QIn - QOut - QOvf) / 1000.0 / zA * TS;
 IF zL < 0.0 THEN zL := 0.0; END_IF;
 IF LvlForce >= 0.0 THEN zL := LvlForce; END_IF;
 Lvl := zL;
+zrLvl := Lvl;
+zrLvlOk := TRUE;
 
 (* ---- truth totals, m3 (whole units in a DINT, remainder in a REAL) ---- *)
 IF VReset THEN
@@ -301,6 +310,10 @@ IF zSeed <= 0 THEN
 END_IF;
 zU := TO_REAL(zSeed) / 2147483647.0;
 Flow := QOut * (1.0 + 0.01 * (2.0 * zU - 1.0));
+IF FlowZero THEN
+    Flow := 0.0;
+END_IF;
+FlowSt := NOT FlowStBad;
 
 (* ---- pressure at the gauge, kPa ---- *)
 Press := 9.81 * (ZOut - cGauge + zK * QOut * QOut);
@@ -321,8 +334,8 @@ IF LtLow THEN
 END_IF;
 
 (* ---- switches ---- *)
-HiFloat := Lvl >= cHiFl;
-LoFloat := Lvl >= cLoFl;
+HiFloat := (Lvl >= cHiFl) OR HiFlStick;
+LoFloat := (Lvl >= cLoFl) AND NOT LoFlBroken;
 OvfSens := Lvl >= cCrest;
 
 (* ---- arrays out to pins ---- *)
@@ -338,7 +351,15 @@ DrvOk3 := TRUE;
 SealLeak1 := Seal1;
 SealLeak2 := Seal2;
 SealLeak3 := Seal3;
-SpdFb1 := zN[1];
+IF SpdStick1 AND NOT zSpdStOld1 THEN
+    zSpdHold1 := zN[1];
+END_IF;
+zSpdStOld1 := SpdStick1;
+IF SpdStick1 THEN
+    SpdFb1 := zSpdHold1;
+ELSE
+    SpdFb1 := zN[1];
+END_IF;
 SpdFb2 := zN[2];
 SpdFb3 := zN[3];
 Cur1 := zI[1];
@@ -353,3 +374,15 @@ Qp3 := zQ[3];
 RagAct1 := zRagA[1];
 RagAct2 := zRagA[2];
 RagAct3 := zRagA[3];
+
+(* ---- test switch: a NaN into one signal ---- *)
+IF NanAt > 0 THEN
+    zNan := SQRT(XNeg);
+    CASE NanAt OF
+    1:  LtMa := zNan;
+    2:  Flow := zNan;
+    3:  Press := zNan;
+    4:  Cur1 := zNan;
+    5:  SpdFb1 := zNan;
+    END_CASE;
+END_IF;

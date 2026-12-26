@@ -3,8 +3,18 @@
    pump if the high float is still on T2 s later, everything stops when the low float drops. The low float wins
    over the high float (a stuck high float must not run the pumps dry). *)
 
-(* ---- engage on the high float, release on the low float ---- *)
-IF HiFloat AND NOT Act AND LoFloat THEN
+(* ---- engage on the high float, release on the low float. A high float that has not dropped since the last
+   release (it hangs) engages again only T3 s after that release: else every rise of the low float is a start
+   (found in another build: 206 starts in an hour) ---- *)
+IF NOT Act THEN
+    IF zRelT < 1000000.0 THEN
+        zRelT := zRelT + TS;
+    END_IF;
+    IF NOT HiFloat THEN
+        zFresh := TRUE;
+    END_IF;
+END_IF;
+IF HiFloat AND NOT Act AND LoFloat AND (zFresh OR (zRelT >= T3 - 0.001)) THEN
     Act := TRUE;
     ActTime := 0.0;
     zSecond := FALSE;
@@ -12,6 +22,10 @@ ELSIF Act THEN
     ActTime := ActTime + TS;
 END_IF;
 IF NOT LoFloat THEN
+    IF Act THEN
+        zRelT := 0.0;
+        zFresh := FALSE;
+    END_IF;
     Act := FALSE;
     zSecond := FALSE;
     ActTime := 0.0;
@@ -28,7 +42,7 @@ ELSE
     zHiT := 0.0;
 END_IF;
 zHiOld := HiFloat;
-IF Act AND HiFloat AND (zHiT >= T2 - 0.001) THEN
+IF Act AND HiFloat AND (zHiT >= T2 - 0.001) AND (ActTime >= T2 - 0.001) THEN   (* T2 after this engage, too *)
     zSecond := TRUE;
 END_IF;
 

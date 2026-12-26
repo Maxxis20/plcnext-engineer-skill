@@ -1,0 +1,30 @@
+{
+ "test": "F3",
+ "doc": "a VSD pump beside the fixed-speed pump: it runs at 100 % (at a lower speed it gives no flow), no dry run",
+ "build": "PUMPSTN_013910",
+ "backend": "controller",
+ "wall_s": 1085.1,
+ "model_s": 10811,
+ "pass": true,
+ "checks": [
+  {
+   "name": "Pump01 and Pump03 ran together",
+   "expected": "yes",
+   "got": 19013,
+   "ok": true
+  },
+  {
+   "name": "lowest speed of Pump01 beside Pump03, 10 s after both run",
+   "expected": ">= 99 %",
+   "got": 100.0,
+   "ok": true
+  },
+  {
+   "name": "Pump01 dry-run stops",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

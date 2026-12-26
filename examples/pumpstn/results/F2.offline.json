@@ -1,0 +1,33 @@
+{
+ "test": "F2",
+ "doc": "storm, then the inflow equal to the pumped flow (the level stands still with every pump at 100 %): no\n    'transmitter frozen' in 2 h; a transmitter frozen while the pumped flow changes is still found",
+ "build": "offline",
+ "backend": "offline",
+ "wall_s": 10.3,
+ "model_s": 12712,
+ "pass": true,
+ "checks": [
+  {
+   "name": "storm reached",
+   "expected": "within 1 h",
+   "got": 421,
+   "ok": true
+  },
+  {
+   "name": "inflow = pumped flow 45.8 l/s at 2.20 m for 2 h: frozen",
+   "expected": "never",
+   "got": null,
+   "ok": true
+  },
+  {
+   "name": "transmitter frozen while the level falls: found",
+   "expected": "code 2, 3 or 4 within 1 h",
+   "got": [
+    2,
+    8504
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -4,7 +4,7 @@
     python3 results_table.py --write    put them into README.md between the markers
                                         <!-- status:start --> ... <!-- status:end --> and
                                         <!-- results:start --> ... <!-- results:end -->
-One row per test of the task, in the task's order (P1..P3, S1..S11, N1..N3): stimulus and pass condition (short,
+One row per test of the task, in the task's order (P1..P3, S1..S11, N1..N3, then the fault tests F1..F15 of faults.py): stimulus and pass condition (short,
 from the table below), the verdict of results/<test>.json as tests.py wrote it (PASS / FAIL / not run), the failed
 checks with what they measured, the build the run named (PUMPSTN_BUILD), the model time it covered. The notes of
 every result file follow the table as a list. A test without a file is "not run"."""
@@ -35,6 +35,28 @@ TESTS = [
     ("N1", "Station 1's link cut 30 min", "same start / stop levels; stale + alarm within 180 s; fresh within 60 s"),
     ("N2", "Station 2 forced to 2.20 m", "Station 1 holds (start 1.80 m) within 60 s; normal past its own 2.10 m"),
     ("N3", "storm at 02:00 on Station 1, one day", "Stations 2 and 3 never overflow; each station balances within 5 %"),
+    # faults other builds of the same task held (faults.py; README, "Fifteen faults found in another build")
+    ("F1", "five dry days of the chain", "no capacity warning or alarm; single readings within 15 % of q_nom"),
+    ("F2", "storm, inflow = pumped flow at 2.2 m, 2 h", "no 'frozen'; a frozen transmitter on a falling well still found"),
+    ("F3", "VSD pump beside the fixed pump", ">= 99 % 10 s after both run; no dry-run stop"),
+    ("F4", "Man in the reverse run of a cleaning", "stops in 10 s; the next start by hand is forwards"),
+    ("F5", "high float hangs 1 h", "<= 10 starts per pump; high float alarm"),
+    ("F6", "meter reads 0 for 4 h at 17 l/s", "no cleaning, none blocked; meter alarm; gone 30 min after"),
+    ("F7", "supply at the pumps lost, mains signal on", "alarm; back: first start after >= 55 s, then >= 25 s apart"),
+    ("F8", "generator for 1 pump, two started in Man; two in one call", "one pump runs"),
+    ("F9", "low float wire broken at 1.0 m", "priority-1 alarm within 10 s"),
+    ("F10", "pump in Man / hold beside the fixed pump", "no dry-run stop of the VSD pump"),
+    ("F11", "speed feedback hangs in a cleaning", "cleaning given up, fault, another pump runs"),
+    ("F12", "NaN in five signals (Pump01 running) and six set values", "no NaN in any page value; Pump01 runs on; set values keep their number; 1 h later all numbers"),
+    ("F13", "a pump rests, another set to Auto", "the other one starts within 15 s"),
+    ("F14", "two pump-downs one after the other", "both end at the snore level"),
+    ("F15", "warm start during an overflow", "clock goes on; event kept and logged once with its true start"),
+    ("F16", "meter stuck at 0, inflow 30 l/s (near one pump)", "not trusted within 120 s, meter alarm, no cleaning"),
+    ("F17", "main almost shut, then half shut; meter healthy", "no meter alarm; a meter at 0 still found"),
+    ("F18", "steady overflow, then a pump trips", "no 'transmitter frozen' in 1 h"),
+    ("F19", "link and transmitter alarms acknowledged, warm start", "same rows, time and acknowledgement at every poll"),
+    ("F20", "dead transmitter and an almost shut main; held level far above the true one, a pump by hand", "transmitter alarm, no meter alarm, meter trusted at every poll"),
+    ("F21", "NaN, +-inf, 3E38 into each of 100 parameters; one retained, warm start", "each keeps its number in the same call; no page value no number"),
 ]
 
 

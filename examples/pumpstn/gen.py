@@ -41,7 +41,8 @@ BIND = {
     "B": {"HiFloat": "S{s}W_HiFloat", "LoFloat": "S{s}W_LoFloat"},
     "S": {"Lvl": "S{s}LT_Pv", "LvlBad": "S{s}LT_Bad", "LvlHigh": "S{s}LT_HH", "HiFloat": "S{s}W_HiFloat",
           "LoFloat": "S{s}W_LoFloat", "OvfSens": "S{s}W_OvfSens", "Flow": "S{s}W_Flow", "Press": "S{s}W_Press",
-          "Mains": "S{s}W_Mains", "GenReady": "S{s}W_GenReady", "PidOut": "S{s}LIC_Out", "BkAct": "S{s}B_Act",
+          "Mains": "S{s}W_Mains", "Supply": "S{s}W_Supply", "FlowSt": "S{s}W_FlowSt AND NOT S{s}_FmNan",
+          "GenReady": "S{s}W_GenReady", "PidOut": "S{s}LIC_Out", "BkAct": "S{s}B_Act",
           "BkCnt": "S{s}B_Cnt", "Clk": "CLK", "DayPulse": "DayPulse", "DayNo": "DAYNO", "LSet": "S{s}LIC_OpSp",
           "Avail{p}": "S{s}P{p}_Avail", "Ready{p}": "S{s}P{p}_Ready", "Run{p}": "S{s}P{p}_Running",
           "Busy{p}": "S{s}P{p}_Busy", "Vsd{p}": "S{s}P{p}_Vsd", "StartLim{p}": "S{s}P{p}_StartLim",
@@ -53,6 +54,7 @@ BIND = {
           "OvlOk": "S{s}W_OvlOk{p}", "DrvOk": "S{s}W_DrvOk{p}", "SealLeak": "S{s}W_SealLeak{p}",
           "SpdFb": "S{s}W_SpdFb{p}", "Cur": "S{s}W_Cur{p}", "PwrDrv": "{pwr}", "Supply": "S{s}W_Supply",
           "LoFloat": "S{s}W_LoFloat", "QShare": "S{s}_QShare{p}", "CapStb": "S{s}_CapStb{p}",
+          "FlowOk": "S{s}_FlowOk", "StartOk": "S{s}_StartOk{p}",
           "CapVal": "S{s}_CapVal", "DayPulse": "DayPulse", "NoMinRun": "S{s}_PdStep <> 0", "SpdMinCtl": "S{s}_NMin"},
     "T": {"Link": "S{s}_LINK", "V1": "S{s}LT_Pv", "V2": "S{s}W_Flow", "V3": "S{s}W_Press",
           "V4": "TO_REAL(S{s}_State)", "V5": "S{s}_PW", "V6": "S{s}_AW", "V7": "S{s}_M3Day", "V8": "S{s}_KwhDay"},
@@ -68,7 +70,7 @@ KINDS = [
     ("ovf", 1, "Overflow to the receiving water", "call out; report start, end and volume"),
     ("high", 1, "High level", "check pumps and inflow on site"),
     ("hifloat", 1, "High float lifted (float backup pumping)", "check transmitter and pumps on site"),
-    ("nopump", 1, "No pump available", "call out the pump service"),
+    ("nopump", 1, "No pump can run", "call out the pump service; check the low float"),
     ("nogen", 1, "Mains failure, no generator after 5 min", "call out; bring a mobile generator"),
     ("pfault", 2, "pump fault (drive or thermal trip)", "read the fault code; a thermal trip resets itself after 15 min"),
     ("pblock", 2, "pump blocked (3 cleaning cycles failed)", "lift and clean the pump, then reset"),
@@ -84,14 +86,19 @@ KINDS = [
     ("seal", 3, "pump seal leak", "plan a seal service"),
     ("dry", 3, "pump dry-run stop", "none: retries after 10 min"),
     ("starts", 3, "Too many starts: pumps at their start limit", "check set values and inflow"),
+    ("fm", 2, "Flow meter fault: no capacity, no blockage search", "check the meter and its cable"),
+    ("psup", 2, "No supply at the pumps (mains signal on)", "check the switchgear and the pump feeders"),
+    ("nan", 2, "A signal or set value was not a number: refused", "check the device, or who wrote the set value"),
 ]
 # (kind, pump (0 = station), condition) per station
 ALARMS = [("ovf", 0, "S{s}_AlmOvf"), ("high", 0, "S{s}LT_AlmHH"), ("hifloat", 0, "S{s}_AlmHiFloat"),
           ("nopump", 0, "S{s}_AlmNoPump"), ("nogen", 0, "S{s}_AlmMainsNoGen"), ("lt", 0, "S{s}_AlmLt"),
           ("mains", 0, "S{s}_AlmMains"), ("com", 0, "S{s}T_AlmCom"), ("storm", 0, "S{s}_AlmStorm"),
-          ("hold", 0, "S{s}_AlmHold"), ("starts", 0, "S{s}_AlmStarts")]
+          ("hold", 0, "S{s}_AlmHold"), ("starts", 0, "S{s}_AlmStarts"), ("fm", 0, "S{s}_AlmFm"),
+          ("psup", 0, "S{s}_AlmPSup"), ("nan", 0, "S{s}_AlmNan")]
 for _p in (1, 2, 3):
-    ALARMS += [("pfault", _p, "(S{s}P%d_FaultCode > 0) AND (S{s}P%d_FaultCode < 10)" % (_p, _p)),
+    ALARMS += [("pfault", _p, "((S{s}P%d_FaultCode > 0) AND (S{s}P%d_FaultCode < 10)) OR (S{s}P%d_FaultCode = 13)"
+                % (_p, _p, _p)),
                ("pblock", _p, "S{s}P%d_Blocked" % _p), ("pthlock", _p, "S{s}P%d_ThLock" % _p),
                ("pdryf", _p, "S{s}P%d_Fault AND (S{s}P%d_FaultCode = 11)" % (_p, _p)),
                ("cap25", _p, "S{s}P%d_CapAlm" % _p),
@@ -162,6 +169,37 @@ def params(cfg, st):
     return out
 
 
+def SETV(s):
+    """every REAL parameter of station s a client may write (a free input or in-out of a control block, not the
+    plant model): guarded against NaN, +-infinity and huge numbers. Taken from the pin tables, so a new parameter is
+    guarded without being listed (a reader found 13 guarded and HoldStart, StagOn/Off, B_T3, the LT parameters not)"""
+    out = []
+    for key, typ, pre in INST:
+        if key == "W":
+            continue
+        b = BIND["P" if key.startswith("P") else key]
+        bound = {k.format(p=p) for k in b for p in (1, 2, 3)}
+        for sec, name, ty, _ in pins(typ):
+            if key == "S" and name == "DsAge":                # computed in MAIN (age of the downstream data)
+                continue
+            if sec in ("VAR_INPUT", "VAR_IN_OUT") and ty == "REAL" and name != "TS" and name not in bound:
+                out.append("S%d%s_%s" % (s, pre, name))
+    return out
+
+
+def SIGV(s):
+    """the REAL field signals of station s the control reads: (variable, value used instead of a NaN, extra). The
+    transmitter's NaN is its bad signal (0 mA: the float backup takes over), the meter's is a meter not trusted;
+    current, speed, power and pressure hold their last number (a 0 instead reads as a pump running dry: it stopped
+    a healthy pump in the fault test F12)"""
+    out = [("S%dW_LtMa" % s, "0.0", ""),
+           ("S%dW_Flow" % s, "0.0", "S%d_FmNan := TRUE;" % s),
+           ("S%dW_Press" % s, "S%dW_Press_ok" % s, "")]
+    for p in (1, 2, 3):
+        out += [("S%dW_%s%d" % (s, x, p), "S%dW_%s%d_ok" % (s, x, p), "") for x in ("Cur", "SpdFb", "Pwr")]
+    return out
+
+
 def alarms(cfg):
     """[(n, station, pump, kind number, priority, condition)]"""
     kn = {k[0]: (i, k[1]) for i, k in enumerate(KINDS, start=1)}
@@ -171,6 +209,9 @@ def alarms(cfg):
             n += 1
             out.append((n, st["id"], pump, kn[kind][0], kn[kind][1], cond.format(s=st["id"])))
     return out
+
+
+GINIT = {}                                            # variable -> its initial value (the guards' start value)
 
 
 def program(cfg):
@@ -196,6 +237,15 @@ def program(cfg):
             pwr = "S%dW_Pwr%d" % (s, p) if st["pumps"][p - 1]["vsd"] else "-1.0"
             for pin, e in BIND["P"].items():
                 out[pin] = e.format(s=s, p=p, pwr=pwr)
+            # the supply's start permissive, worked out right before this pump's call from what the other two do
+            # now: their command (this call's for a pump called before, the last call's for one after), their
+            # running feedback and the station's request. Counted in the station from running feedback, two hand
+            # starts in one call (or one call apart) both passed on a generator for one pump (found by a reader)
+            o2 = ["(S{s}P{q}_Out OR S{s}P{q}_Running OR S{s}_Req{q})".format(s=s, q=q) for q in (1, 2, 3) if q != p]
+            n = "S%d_NAllow" % s
+            out["StartOk"] = ("S{s}_StartOk{p} AND ((S{s}P{p}_Out OR S{s}P{p}_Running OR S{s}_Req{p}) OR ({n} >= 3) OR "
+                              "(({n} = 2) AND NOT ({a} AND {b})) OR (({n} = 1) AND NOT {a} AND NOT {b}))").format(
+                s=s, p=p, n=n, a=o2[0], b=o2[1])
             return out
         for pin, e in BIND[key].items():
             if "{p}" in pin:
@@ -212,11 +262,11 @@ def program(cfg):
     v("    NSUB : INT { EHMI };  (* calls of everything per task cycle *)")
     v("    DTS : REAL { EHMI };  (* model seconds per call, at most 1 *)")
     v("    CLK : REAL { EHMI };  (* model clock, s of the day *)")
-    v("    CLKS : DINT { EHMI };  (* whole seconds of the day *)")
+    R.append("    CLKS : DINT { EHMI };  (* whole seconds of the day *)")
     v("    CLK_H : INT { EHMI };\n    CLK_M : INT { EHMI };")
     v("    CLK_SET : REAL := -1.0 { EHMI };  (* >= 0: set the clock to this many seconds of the day *)")
-    v("    DAYNO : DINT { EHMI };  (* model days since the start *)")
-    v("    MT : DINT { EHMI };  (* model seconds since the start *)")
+    R.append("    DAYNO : DINT { EHMI };  (* model days since the start (retained: the clock goes on after a warm start) *)")
+    R.append("    MT : DINT { EHMI };  (* model seconds since the start *)")
     v("    DayPulse : BOOL;\n    zFrac : REAL;\n    iSub : INT;\n    iA : INT;\n    iK : INT;\n    xInit : BOOL;")
     v("    (* --- page --- *)")
     v("    BLINK : BOOL { EHMI };\n    BLINK_T : REAL;\n    ANIM : INT { EHMI };  (* flow marks, three phases *)\n    ANIM_T : REAL;")
@@ -227,9 +277,13 @@ def program(cfg):
     v("    ACK_ALL : BOOL { EHMI };\n    ACK_ROW : INT { EHMI };  (* acknowledge the alarm in this row of the list *)")
     v("    N_ALM : INT { EHMI };\n    N_UNACK : INT { EHMI };\n    N_P1 : INT { EHMI };  (* active call-out alarms *)")
     v("    (* --- alarm list: %d alarms; arrays by alarm number --- *)" % NAL)
-    for a, ty in (("ALc", "BOOL"), ("ALa", "BOOL"), ("ALu", "BOOL"), ("ALt", "DINT"), ("ALs", "INT"), ("ALp", "INT"),
-                  ("ALk", "INT"), ("ALpr", "INT")):
+    for a, ty in (("ALc", "BOOL"), ("ALs", "INT"), ("ALp", "INT"), ("ALk", "INT"), ("ALpr", "INT")):
         v("    %s : ARRAY[1..%d] OF %s;" % (a, NAL, ty))
+    # active, unacknowledged, time: kept over a warm start, so an alarm still on keeps its time and its
+    # acknowledgement (found in another build: cleared in the first pass and raised again as new)
+    for a, ty in (("ALa", "BOOL"), ("ALu", "BOOL"), ("ALt", "DINT")):
+        R.append("    %s : ARRAY[1..%d] OF %s;" % (a, NAL, ty))
+    v("    AL_T0 : DINT := -1;  (* model time of the first call after a start (not retained) *)")
     for r in range(1, NSLOT + 1):
         v("    SL%dN : INT { EHMI };  (* row %d: alarm number, 0 = empty; then station, pump, kind, priority, unacknowledged, active, time *)" % (r, r))
         for x, ty in (("S", "INT"), ("P", "INT"), ("K", "INT"), ("PR", "INT"), ("U", "BOOL"), ("A", "BOOL"), ("H", "INT"), ("M", "INT")):
@@ -239,6 +293,11 @@ def program(cfg):
         par = params(cfg, st)
         v("    (* ================= %s ================= *)" % st["name"])
         v("    S%d_LINK : BOOL := TRUE { EHMI };  (* telemetry link of the station (a test cuts it) *)" % s)
+        v("    S%d_TNanSet : INT { EHMI };  (* test: put TNanK into guarded parameter number n (gen.SETV order, from 1; pulse) *)" % s)
+        v("    S%d_TNanK : INT := 1 { EHMI };  (* test: 1 NaN, 2 +infinity, 3 -infinity, 4 3E38 *)" % s)
+        v("    S%d_TNeg : REAL := -1.0 { EHMI };  (* test: the NaN is SQRT of this (REST refuses to write a NaN) *)\n    S%d_TNanV : REAL;" % (s, s))
+        v("    S%d_TBig : REAL := 10.0 { EHMI };  (* test: infinity is 1E38 x this (32-bit REAL overflows) *)" % s)
+        v("    S%d_AlmNan : BOOL { EHMI };  (* a signal or set value was not a number (refused), held 60 s *)\n    S%d_NanT : REAL;\n    S%d_FmNan : BOOL;  (* the meter gave a NaN this call *)" % (s, s, s))
         v("    S%d_AW : REAL { EHMI };  (* alarm word sent to the overview: bits 0..7, + 256 x the highest active alarm priority *)\n    S%d_PW : REAL { EHMI };  (* pumps running + 10 x pumps in fault *)" % (s, s))
         v("    S%d_AP : INT { EHMI };  (* highest active alarm priority (1 = call-out), 0 = none *)\n    S%d_AU : BOOL { EHMI };" % (s, s))
         v("    S%d_OvAP : INT { EHMI };  (* overview: the highest active alarm priority the station sent, 0 = none *)\n    S%d_OvHold : BOOL { EHMI };  (* overview: the hold bit of the received alarm word *)" % (s, s))
@@ -256,6 +315,7 @@ def program(cfg):
                 rk = "P" if key.startswith("P") else key
                 keep = sec != "VAR_OUTPUT" and name in RETAIN.get(rk, []) and name not in b
                 (R.append if keep else v)("    %s : %s := %s { EHMI };%s" % (var(s, key, name), ty, init, note))
+                GINIT[var(s, key, name)] = init
             for name in b:
                 if name not in {x[1] for x in P[typ] if x[0] == "VAR_INPUT"}:
                     sys.exit("S%d %s: %s is not an input of %s" % (s, key, name, typ))
@@ -266,6 +326,13 @@ def program(cfg):
         v("    QP_%s : %s { EHMI };" % (name, ty))
         if name in EDIT:
             v("    QOP_%s : %s;" % (name, ty))
+    for st in stations:
+        for n in SETV(st["id"]):
+            v("    %s_ok : REAL;" % n)
+        for n, bad, _ in SIGV(st["id"]):
+            if bad.endswith("_ok"):
+                v("    %s : REAL;" % bad)
+    v("    GD_INIT : BOOL;  (* the guards' start values are set (not retained: set again after every start) *)")
     v("END_VAR")
     v("\nVAR RETAIN\n    (* kept over a stop / warm start: modes and the set values an operator changes *)")
     V.extend(R)
@@ -327,6 +394,30 @@ END_IF;
             c("            IF (FCMD >= 10) AND (FCMD <= 12) THEN\n                %s_OpMode := FCMD - 10;\n            END_IF;" % t)
     c("    END_CASE;\n    FCMD := 0;\nEND_IF;\n")
 
+    for st in stations:                                # test hook: a NaN into a set value, as a field bus could write it
+        s = st["id"]
+        c("IF S%d_TNanSet > 0 THEN\n    CASE S%d_TNanK OF\n    2:  S%d_TNanV := 1.0E38 * S%d_TBig;\n"
+          "    3:  S%d_TNanV := -1.0E38 * S%d_TBig;\n    4:  S%d_TNanV := 3.0E38;\n    ELSE\n        S%d_TNanV := SQRT(S%d_TNeg);\n"
+          "    END_CASE;\n    CASE S%d_TNanSet OF" % ((s,) * 10))
+        for k, n in enumerate(SETV(s), 1):
+            c("    %d:  %s := S%d_TNanV;" % (k, n, s))
+        c("    END_CASE;\n    S%d_TNanSet := 0;\nEND_IF;" % s)
+    # a set value that is not a number (a field bus or OPC UA client can write one; REST and the page cannot) keeps
+    # its last number and raises the alarm: nothing downstream may compute with it (found in another build: a NaN
+    # spread or stopped the controller). Strict comparisons only: on PLCnext a NaN makes >= and <= TRUE (they are
+    # NOT < and NOT >), while > and < are FALSE (proven on the virtual controller); +-infinity fails as well
+    c("(* ---- parameters: no number (NaN, +-infinity, beyond 1.1E12) is refused, the last number stays; in the first")
+    c("   call after a start the last number is the configured one (a value spoiled before a warm start gets that) ---- *)")
+    c("IF NOT GD_INIT THEN")
+    for st in stations:
+        for n in SETV(st["id"]):
+            c("    %s_ok := %s;" % (n, GINIT[n]))
+    c("    GD_INIT := TRUE;\nEND_IF;")
+    for st in stations:
+        s = st["id"]
+        for n in SETV(s):
+            c("IF (%s > -1.1E12) AND (%s < 1.1E12) THEN\n    %s_ok := %s;\nELSE\n    %s := %s_ok;\n    S%d_NanT := 60.0;\nEND_IF;"
+              % (n, n, n, n, n, n, s))
     c("FOR iSub := 1 TO NSUB DO")
     c("""    (* model clock *)
     IF CLK_SET >= 0.0 THEN
@@ -391,6 +482,14 @@ END_IF;
             for sec, name, ty, dflt in P[typ]:
                 if sec == "VAR_OUTPUT" and var(s, key, name) in used:
                     c(ind + "%s := fbS%d%s.%s;" % (var(s, key, name), s, key, name))
+            if key == "W":                               # a signal that is not a number is refused as a bad value
+                c(ind + "S%d_FmNan := FALSE;" % s)
+                for n, bad, extra in SIGV(s):
+                    keep = ("\n%sELSE\n%s    %s := %s;" % (ind, ind, bad, n)) if bad.endswith("_ok") else ""
+                    c(ind + "IF NOT ((%s > -1.1E12) AND (%s < 1.1E12)) THEN\n%s    %s := %s;%s\n%s    S%d_NanT := 60.0;%s\n%sEND_IF;"
+                      % (n, n, ind, n, bad, ("\n" + ind + "    " + extra) if extra else "", ind, s, keep, ind))
+                c(ind + "IF S%d_NanT > 0.0 THEN\n%s    S%d_NanT := S%d_NanT - DTS;\n%sEND_IF;\n%sS%d_AlmNan := S%d_NanT > 0.0;"
+                  % (s, ind, s, s, ind, ind, s, s))
             if key == "T":                               # what the overview shows of the alarms: from the received word only
                 c(ind + "S%d_OvAP := TO_INT(S%dT_R6) / 256;\n" % (s, s) + ind + "S%d_OvHold := (TO_INT(S%dT_R6) MOD 256) >= 128;" % (s, s))
     c("END_FOR;\n")
@@ -421,12 +520,19 @@ ACK_ROW := 0;
 N_ALM := 0;
 N_UNACK := 0;
 N_P1 := 0;
+IF AL_T0 < 0 THEN
+    AL_T0 := MT;
+END_IF;
 FOR iA := 1 TO %d DO
     IF ALc[iA] AND NOT ALa[iA] THEN
         ALu[iA] := TRUE;
         ALt[iA] := CLKS;
     END_IF;
-    ALa[iA] := ALc[iA];
+    (* for 360 s after a start an alarm kept from before stays on while its delays run up again (the longest,
+       "no generator after 5 min", is 300 s; 60 s margin); it goes off when the 360 s are over and it is still off *)
+    IF ALc[iA] OR (MT - AL_T0 >= 360) THEN
+        ALa[iA] := ALc[iA];
+    END_IF;
     IF ACK_ALL THEN
         ALu[iA] := FALSE;
     END_IF;

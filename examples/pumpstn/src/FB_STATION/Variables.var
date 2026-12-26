@@ -9,6 +9,8 @@ VAR_INPUT
     Flow : REAL;                    (* magnetic flow meter on the rising main, l/s *)
     Press : REAL;                   (* pressure on the rising main, kPa (shown, not used by the control) *)
     Mains : BOOL;                   (* mains present *)
+    Supply : BOOL := TRUE;          (* the pumps have power now (mains or generator through the switchgear) *)
+    FlowSt : BOOL := TRUE;          (* flow meter status from the meter: FALSE = it reports a fault *)
     GenReady : BOOL;                (* generator ready *)
     PidOut : REAL;                  (* LIC output, % (last call's) *)
     BkAct : BOOL;                   (* FB_FLOATBK.Act, float backup engaged *)
@@ -87,6 +89,7 @@ VAR_INPUT
     Apc : REAL := 0.006;            (* pump curve a, m/(l/s)^2 *)
     Kmain : REAL := 0.008;          (* main friction k, m/(l/s)^2 *)
     ZOut : REAL := 14.0;            (* outlet height of the main, m *)
+    ZGauge : REAL := 3.5;           (* height of the pressure gauge on the main, m *)
     VelMin : REAL := 0.7;           (* self-cleansing velocity, m/s *)
 END_VAR
 
@@ -104,6 +107,10 @@ VAR_OUTPUT
     Force1 : BOOL;                  (* well beats motor: start limit and rest ignored *)
     Force2 : BOOL;
     Force3 : BOOL;
+    StartOk1 : BOOL := TRUE;        (* a start of pump p (also by hand) is within what the supply allows *)
+    StartOk2 : BOOL := TRUE;
+    StartOk3 : BOOL := TRUE;
+    FlowOk : BOOL := TRUE;          (* the flow meter is trusted: capacity and blockage search use it *)
     SpdReq : REAL;                  (* common VSD speed, % *)
     CapStb1 : BOOL;                 (* one call TRUE: CapVal is a new capacity measurement of pump p *)
     CapStb2 : BOOL;
@@ -206,6 +213,8 @@ VAR_OUTPUT
     AlmStorm : BOOL;                (* storm mode *)
     AlmHold : BOOL;                 (* prio 3: downstream hold *)
     AlmStarts : BOOL;               (* prio 3: a pump at its start limit 60 s *)
+    AlmFm : BOOL;                   (* prio 2: flow meter fault (status, or it reads less than the falling well shows) *)
+    AlmPSup : BOOL;                 (* prio 2: no supply at the pumps while the mains signal is on, 10 s *)
 END_VAR
 
 VAR
@@ -240,6 +249,27 @@ VAR
     zGoodT : REAL;
     zFrzRef : REAL;
     zFrzT : REAL;
+    zFrzQ0 : REAL;                  (* pumped flow when the frozen check took its reference *)
+    zFrzN0 : INT;                   (* pumps running then *)
+    zFrzChg : BOOL;                 (* the pumped flow rose since the reference *)
+    zFrzRiseT : REAL;               (* s since that rise *)
+    zFpH : REAL;                    (* meter check by pressure: head at the gauge above the outlet, m *)
+    zFpQm : REAL;                   (* flow the main's friction explains, l/s *)
+    zFpQc : REAL;                   (* flow the running pumps' curves allow at that head, l/s *)
+    zFpQ : REAL;                    (* the smaller of the two, l/s *)
+    zFpHp : REAL;                   (* head of the pumps, m *)
+    zFpT : REAL;                    (* s the meter reads 0 against it *)
+    zLoBlk : BOOL;                  (* the low float holds every pump off although the level says it should not *)
+    zFixRun : BOOL;                 (* a pump runs at fixed full speed that the level control does not set: fixed or not in Auto *)
+    zNMan : INT;                    (* pumps running that the station does not run (Man) *)
+    zNAllowA : INT;                 (* pumps the station may run in Auto: NAllow less the ones running by hand *)
+    zFmT : REAL;                    (* s the meter has read less than the falling well shows *)
+    zFmGoodT : REAL;                (* s the meter has agreed with the falling well *)
+    zFmLat : BOOL;                  (* meter implausible, latched until it agrees again *)
+    zFmQ : REAL;                    (* flow out of the well the level shows, l/s *)
+    zFmZT : REAL;                   (* s the meter has read below 1 l/s while a pump runs at full speed *)
+    zPsT : REAL;
+    zCapF : REAL;                   (* sum of the meter readings in the capacity window *)
     zConT : REAL;
     zConLoT : REAL;
     zHigh : BOOL;                   (* own level at or above LHigh (well beats motor) *)
@@ -333,13 +363,7 @@ VAR
     zTA3 : BOOL;
     (* overflow *)
     zOvOld : BOOL;
-    zOvOnT : REAL;
-    zOvOffT : REAL;
     zOvTrack : BOOL;
-    zOvStart : REAL;
-    zOvDay : DINT;
-    zOvEnd : REAL;
-    zOvEndDur : REAL;
     zH : REAL;
     (* alarm timers *)
     zTNoPump : REAL;
@@ -367,4 +391,15 @@ VAR RETAIN
     zrOvDur : ARRAY[1..3] OF REAL;
     zrOvVol : ARRAY[1..3] OF REAL;
     zrOvFlag : ARRAY[1..3] OF BOOL;
+    (* the running overflow event, kept over a warm start (the outputs Ovf, OvfDur, OvfVol, OvfFlag are written from these) *)
+    zrOvf : BOOL;
+    zrOvfDur : REAL;
+    zrOvfVol : REAL;
+    zrOvfFlag : BOOL;
+    zrOvSt : REAL;
+    zrOvDayR : DINT;
+    zrOvEn : REAL;
+    zrOvEnDur : REAL;
+    zrOvOnT : REAL;
+    zrOvOffT : REAL;
 END_VAR

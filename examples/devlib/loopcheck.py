@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline check of the demo loop, NOT the controller: a Python port of LibPid (Auto, tracking, bumpless entry,
 conditional integration), the plant model FB_TANK and a reduced P01 / XV01 / LT01 (filter, HH with delay and
-hysteresis). Tells whether the brief's tuning (Kp 2, Ti 120 s) meets D1 (empty tank, plant run: level 50 +-2 %
+hysteresis). Tells whether the task's tuning (Kp 2, Ti 120 s) meets D1 (empty tank, plant run: level 50 +-2 %
 within 15 min, never above 60 %) and how D2 runs (LIC01 Man 0 %: HH stops P01, back in Auto it restarts below 89 %).
 The real proof is tests.py against the controller.
 

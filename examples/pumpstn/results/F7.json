@@ -1,0 +1,42 @@
+{
+ "test": "F7",
+ "doc": "supply at the pumps lost, mains signal on: an alarm; when it is back: 60 s wait, then 30 s apart",
+ "build": "PUMPSTN_013910",
+ "backend": "controller",
+ "wall_s": 192.9,
+ "model_s": 696,
+ "pass": true,
+ "checks": [
+  {
+   "name": "alarm after 60 s without supply at the pumps",
+   "expected": "a priority 1 or 2 alarm",
+   "got": [
+    [
+     "psup",
+     0,
+     2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "no flow meter alarm for the supply loss",
+   "expected": "no fm",
+   "got": [
+    "psup"
+   ],
+   "ok": true
+  },
+  {
+   "name": "starts after the supply is back, s",
+   "expected": "3 starts, first >= 55, then >= 25 apart",
+   "got": [
+    62,
+    92,
+    122
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

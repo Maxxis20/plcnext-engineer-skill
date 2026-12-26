@@ -1,0 +1,42 @@
+{
+ "test": "F10",
+ "doc": "(a) a pump in Man at 100 % beside a VSD pump on level control, (b) a downstream hold beside the running fixed\n    pump: no dry-run stop",
+ "build": "offline",
+ "backend": "offline",
+ "wall_s": 0.6,
+ "model_s": 176,
+ "pass": true,
+ "checks": [
+  {
+   "name": "(a) P1 Man 100 %, P2 level control 240 s: P1, P2 running, P2 dry-run stops",
+   "expected": [
+    true,
+    true,
+    0
+   ],
+   "got": [
+    true,
+    true,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "name": "(b) hold while P2 (VSD) and P3 (fixed) run: both ran, hold, P3 runs, P2 dry-run stops",
+   "expected": [
+    true,
+    true,
+    true,
+    0
+   ],
+   "got": [
+    true,
+    true,
+    true,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

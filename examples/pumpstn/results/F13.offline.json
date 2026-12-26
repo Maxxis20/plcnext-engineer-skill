@@ -1,0 +1,24 @@
+{
+ "test": "F13",
+ "doc": "a pump rests (no start allowed now): its place is not kept, a pump put to Auto takes it within the stagger",
+ "build": "offline",
+ "backend": "offline",
+ "wall_s": 0.3,
+ "model_s": 187,
+ "pass": true,
+ "checks": [
+  {
+   "name": "Pump01 rests, level 1.3 m",
+   "expected": "not running",
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "Pump02 set to Auto: runs",
+   "expected": "within 15 s",
+   "got": 3,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

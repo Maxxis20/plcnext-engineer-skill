@@ -208,7 +208,10 @@ def defaults(s):
                    k + "W_Seal%d" % p: False, k + "P%d_OpMode" % p: 2, k + "P%d_MaxStarts" % p: LV["max_starts"]})
     kv.update({k + "W_LtFreeze": False, k + "W_LtLow": False, k + "W_MainsFail": False, k + "W_Storm": False,
                k + "W_InflowFix": -1.0, k + "W_LvlForce": -1.0, k + "W_VReset": False, k + "_AltMode": 0,
-               k + "_PdHour": float(LV["pumpdown_hour"]), k + "_LINK": True})
+               k + "_PdHour": float(LV["pumpdown_hour"]), k + "_LINK": True,
+               k + "W_FlowZero": False, k + "W_FlowStBad": False, k + "W_PumpVLoss": False, k + "W_HiFlStick": False,
+               k + "W_LoFlBroken": False, k + "W_SpdStick1": False, k + "W_NanAt": 0, k + "_TNanSet": 0,
+               k + "W_MainK": 0.0})
     return kv
 
 
@@ -248,14 +251,18 @@ def stop_and_rest(r, s=1, lvl=0.5, pumps=(1, 2, 3), warp=60, max_s=1800.0):
     """hold the level below the common stop until no pump runs and the given pumps are Ready (rested, no start
     limit); the level stays forced (the caller releases it)"""
     k = "S%d" % s
-    wr({k + "W_LvlForce": lvl})
     r.warp(warp)
+    if rd(k + "B_Act")[k + "B_Act"]:      # a float backup left engaged by an earlier test lets go only on the low
+        wr({k + "W_LvlForce": 0.25})      # float (a relay): take the level below it first
+        wait_for(r, [k + "B_Act"], lambda x, _: not x[k + "B_Act"], 600, "float backup still engaged at 0.25 m")
+    wr({k + "W_LvlForce": lvl})
     names = [k + "_NRun"] + [k + "P%d_Ready" % p for p in pumps]
     x = r.watch(names, until=lambda x, _: x[k + "_NRun"] == 0 and all(x[n] for n in names[1:]),
                 max_s=max_s, group="setup")
     if x is None:
         raise Abort("station %d: pumps %s not stopped and Ready within %.0f s" % (s, pumps, max_s))
-    return x
+    wr({k + "_OpReset": True})            # the forced step down reads as a fast-falling well while the meter shows
+    return x                              # little: the meter check may have latched (since PUMPSTN_212838)
 
 
 def wait_for(r, names, cond, max_s, what, group="setup"):
@@ -443,6 +450,11 @@ def t_P3(r):
     while k < 3:
         k += 1
         r.warp(60)
+        # the level held still while Pump01 runs is a frozen transmitter to the station (code 2, since
+        # PUMPSTN_204952): the test's own hold, reset here as an operator would
+        if rd("S1_LtCode")["S1_LtCode"] == 2:
+            r.note("before trip %d: 'transmitter frozen' from the held level reset (S1_OpReset)" % k)
+            wr({"S1_OpReset": True})
         wait_for(r, names, lambda x, _: x["S1P1_Running"], 600, "Pump01 not running before trip %d" % k)
         r.warp(5)
         t = r.now()
@@ -486,6 +498,8 @@ def t_P3(r):
     r.warp(60)
     wait_for(r, names, lambda x, _: x["S1P1_Running"], 600, "Pump01 not running before the seal leak")
     r.warp(10)
+    wr({"S1_OpReset": True})          # a 'frozen' from the held level (above) must not stop the pump in these 120 s
+    r.note("before the seal leak: the station reset (S1_OpReset): the held level reads as frozen after 600 s")
     wr({"S1W_Seal1": True})
     bad = []
     r.run_for(names, 120, group="seal",
@@ -493,8 +507,9 @@ def t_P3(r):
                                           x["S1P1_Fault"]])
               if not (x["S1P1_SealWarn"] and x["S1P1_Running"] and x["S1P1_Avail"] and not x["S1P1_Fault"])
               else None)
+    lag = [b for b in bad if b[0] > bad[0][0]] if bad else []      # the polls of the injection's model second may lag
     r.check("seal leak: warning only", "SealWarn, Running, Avail, no Fault for 120 s (first poll may lag)", bad[:5],
-            len(bad) <= 1)
+            not lag)
     alarm_note(r, 1, 1, "seal")
 
 
@@ -692,11 +707,18 @@ def t_S4(r):
             m["fault_before"] = m["hi"] is None
     x = r.watch(names, until=lambda x, _: m["fault"] is not None and m["hi"] is not None, max_s=3600, on=on,
                 group="B_detect", keep=1.0)
-    r.check("B: no fault before the high float", "LtFault FALSE while the high float is down (frozen 1.0 m)",
-            m["fault_before"], m["fault"] is not None and not m["fault_before"])
+    # found by the high float at the latest: as the contradiction (code 3) when it lifts, or before it as frozen
+    # (code 2) when pumps start and stop on the low float while the reading stands still (since PUMPSTN_204952)
+    early = m["fault"] is not None and m["fault_before"] and m.get("code") == 2
+    if early:
+        r.note("B: frozen found %.0f s before the high float lifted (code 2: the pump started and stopped on the low "
+               "float, the reading stood at 1.00 m)" % (m["hi"] - m["fault"]))
+    r.check("B: found by the high float at the latest", "LtFault by the high float; earlier only as code 2 (frozen)",
+            [m["fault_before"], m.get("code")], m["fault"] is not None and (early or not m["fault_before"]))
     r.within("B: fault by the high float", 2.0, None if (m["fault"] is None or m["hi"] is None)
-             else m["fault"] - m["hi"], "high float to LtFault (contradiction 2 s): ")
-    r.check("B: fault code", "LtCode 3 (contradiction with the high float)", m.get("code"), m.get("code") == 3)
+             else (0.0 if early else m["fault"] - m["hi"]), "high float to LtFault (contradiction 2 s): ")
+    r.check("B: fault code", "LtCode 3 (contradiction with the high float), or 2 found before it", m.get("code"),
+            m.get("code") == 3 or early)
     band("B")
 
 

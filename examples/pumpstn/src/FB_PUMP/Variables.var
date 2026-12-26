@@ -14,6 +14,8 @@ VAR_INPUT
     NoMinRun : BOOL;                (* the station ends a run before MinRun (pump-down to the snore level) *)
     LoFloat : BOOL := TRUE;         (* TRUE = level at or above the low float (0.30 m) *)
     QShare : REAL;                  (* this pump's share of the meter, l/s *)
+    FlowOk : BOOL := TRUE;          (* the station trusts the flow meter: without it no blockage search *)
+    StartOk : BOOL := TRUE;         (* the supply allows this pump to start (also by hand): start permissive *)
     CapStb : BOOL;                  (* one call TRUE: CapVal is a new capacity measurement of this pump *)
     CapVal : REAL;                  (* capacity measured, l/s at 100 % *)
     DayPulse : BOOL;                (* midnight (one call TRUE) *)
@@ -143,6 +145,7 @@ VAR
     zStepOld : INT;
     zSeqT : REAL;
     zAbort : BOOL;
+    zSeqStuck : BOOL;               (* the chain waited too long for the drive to stop *)
     zRevDir : BOOL;                 (* direction reverse *)
     zAutoCmd : BOOL;
     zAutoSpd : REAL;
@@ -185,6 +188,7 @@ VAR RETAIN
     zrInit : BOOL;
     zrThLock : BOOL;
     zrBlocked : BOOL;
+    zrSeqFlt : BOOL;                (* fault 13: in a cleaning the drive did not stop within 30 s (speed feedback?) *)
     zrDryFlt : BOOL;
     zrDryCnt : INT;
     zrRagTot : DINT;
