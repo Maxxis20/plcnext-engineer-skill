@@ -11,6 +11,30 @@ as AHU01's program `MAIN` and is connected to it by ports. One operator page wit
 one room panel shared by all rooms; AHU01's own five pages behind it. Tests are a Python script over the page
 server's REST interface with PASS / FAIL per check.
 
+**Known fault in this version: a room temperature that is wrong for a few seconds can take a room's heating or
+cooling loop out of its integral.** If the room temperature reads several kelvin wrong, the value can still be inside
+the sensor range, so it is not reported as a sensor fault. A wrong value held for a few seconds is enough. A bus sensor
+read every few seconds holds one bad read that long. Two causes in `FB_ROOM`:
+
+- **The other valve takes over.** At low load the heating valve runs down at its rate limit. Below 0.5 % the cooling
+  loop is free. A value 10 K too high is cooling demand, so the cooling valve opens past 0.5 %. That blocks the
+  heating loop, which then follows its valve and loses its integral: it starts again from about 0.
+- **The integral runs at the lower limit.** The loops stop integrating at the upper limit only and cut the integral
+  at 0. A plain PI also stops at the lower limit.
+
+Measured offline on the block and its room model, beside a plain PI on the same model, with values that stay inside
+the sensor range:
+
+- **Low load:** a value 10 K too high, held 5 s. The heating valve stayed up to 7.5 percentage points below the plain
+  PI's after the first minute, 81 % of its opening. It took about 6.5 minutes to come back. The room got 0.3 K colder
+  at most.
+- **Half load and cooling:** a wrong value held 10 s. The valve stayed about 7.5 percentage points below, 14 to 15 % of
+  its opening.
+- **One call alone does not do it.** A single wrong sample of +-10 K or +-3 K left the valve within 0.1 percentage
+  points of the plain PI.
+
+A real room is slower than the model, so the temperature moves less. A repair follows.
+
 The example was built from a written specification of an office floor and refined in several passes; the table "Requirements, item by item"
 says for each item how it is done and which test proves it. The prompt a stranger with the public skill would give
 for this result: [`PROMPT.md`](PROMPT.md).
