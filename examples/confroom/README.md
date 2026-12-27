@@ -60,6 +60,37 @@ model; `FB_ROOM` with its room model, room time constant 300 s and 30 min, outdo
 Repairs follow: the fans and the step chain on end switches that have been wrong for a time, pre-heat from a filtered
 outdoor value, a release that takes the loop's output from where it was, and retained loop states.
 
+**Known fault in this version: a fan fault stops the other fan only through the step chain, and one page write can
+hold the chain.** A supply or extract fan whose running feedback is lost is stopped by its own module after its
+feedback supervision (15 s, a latched fault). The other fan has no interlock on that fault: it stops when the
+supervision of the run step (5 s) raises the sequence alarm and the chain goes to its stop steps. Measured offline (the published sources and plant model beside a twin) and on a Virtual PLCnext
+Control 2000 (the published `ahu01` example, whose step chain this unit uses unchanged; values written over the
+page's REST interface); lab runs, no record shipped.
+Running feedback lost at 0 s in the run step:
+
+- **No write:** fault at 15 s, alarm and the other fan's command off at 20 s, the other fan below 5 % at 29 s, the
+  dampers commanded closed at 31 s (41 s on the controller).
+- **One write into the chain's page variables before the alarm (at 18 s),** watched 300 s offline, 150 s on the
+  controller. `SUP_T` (the step's supervision time) := -1E9: the other fan runs on and no sequence alarm comes, for
+  the whole time: one write is enough (offline and controller). `SUP_T` := -100: 105 s more. `SUP_T` := 0: 3 s more;
+  repeated at least every 5 s it holds the fan as long as it is repeated. `SQ_STEP` := 4 (pressure up, supervision
+  120 s): the other fan stops at about 140 s (controller 138 s); := 3 with an extract fan fault likewise. `SQ_STEP`
+  := 6 repeated every second: the alarm comes, the fan runs on. `TMAX` has no effect: the step sets it in every call.
+  `SQ_STEP` 0, 1, 7, 8 or 9 stops the other fan at once.
+- **A fan fault during a start step, no write:** with the extract fan faulted in the supply fan step, or either fan in
+  the pressure step, the other fan runs until that step's supervision time is over: 119 to 130 s. In the supply fan
+  step with the supply fan faulted, and in the pre-heat step, 19 to 20 s.
+- **The stop command and the protection chain still act with the chain held** (`SUP_T` -1E9): operating mode Off
+  stops both fans at once, and so do freeze, fire and emergency stop, which are in every fan's interlock (with the
+  freeze test input the coil reaches the freeze limit some 30 s after it is set; the trip comes in that call).
+
+Who can write: `SQ_STEP`, `SUP_T` and `TMAX` are page variables (`{ EHMI }`), and the page server runs without login
+and with REST on, so any client that reaches the controller's page server can write them. The project sets no OPC UA
+visibility, so OPC UA cannot. What to do today: keep the page server out of reach of untrusted clients (login on,
+REST off where it is not needed, the network); on a fan fault check that the other fan has stopped, and if it has
+not, stop the unit with the operating mode Off. The repair, in a later version: a fan fault takes the command from
+both fans in the fan interlock, in every step.
+
 The example was built from a written specification of an office floor and refined in several passes; the table "Requirements, item by item"
 says for each item how it is done and which test proves it. The prompt a stranger with the public skill would give
 for this result: [`PROMPT.md`](PROMPT.md).
