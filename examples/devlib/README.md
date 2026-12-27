@@ -31,6 +31,16 @@ them fails on the blocks as they were before the guards (`DEVLIB_120552`: those 
 test hooks, `results/old-blocks/`). The whole suite was run again on it (table); `guardcheck.py` passes offline
 and fails on the blocks of the build before this one (`DEVLIB_105048`).
 
+**Known fault in this version: the level controller tracks on the outlet valve's OPENED limit switch alone.** The
+program sets `LIC01_TrkOn := NOT XV01_Opened`, so a switch that is wrong for one sample puts LIC01 to tracking at 0 %
+and its output starts again from 0. Offline, the whole program beside the same program without the wrong sample
+(level steady at 50 %, LIC01 at 70.6 %): the OPENED switch FALSE for one call of 0.1 s or for 2 s took the output
+70.6 points off, more than 1 point off for 518 s, the level up to 18.9 % apart; for 10 s the valve block's own
+travel supervision acts as well (fault 4) and P01 stops. Tracking on the valve's command instead (`XV01_Out`): 0.0
+points at 0.1 s and 2 s; at 10 s the valve fault acts the same. The repair, in a later version: the controller tracks
+on the command, or on a feedback that has been gone for a time; the valve's own fault and the interlocks still act
+at once.
+
 ![Overview, style 1, with the P01 faceplate](img/overview-style1.png)
 ![Overview, style 2](img/overview-style2.png)
 ![Both styles side by side](img/styles-side-by-side.png)

@@ -10,6 +10,15 @@ pump each, after example connection 2 of Finnish Energy publication K1/2013. Tar
 pump faults as in the Schneider version (P1 fault alarms only; P2 fault alarms and closes TV2), and no fixed I/O
 or Modbus map yet.
 
+**Known fault in this version: a temperature out of range for one sample switches its controller off.**
+`FB_TC1_DHW` and `FB_TC2_HEAT` take the controller's enable away while TE1 or TE2A is outside -20..120 C, and
+`FB_PI` without enable sets its integral and output to 0. Offline, the program with its plant model beside the same
+program without the wrong sample (steady state: TE1 57.5 C, TV1 39 %; TE2A 44.8 C, TV2 23.6 %): TE1 at 150 C for
+one call of 0.1 s took TV1 36 points off, more than 1 point off for 62 s, the hot water up to 10 K apart (2 s:
+59 s, 11.4 K; 10 s: 35 K); TE2A for one call took TV2 22 points off, 141 s, the heating flow 4.5 K apart (2 s:
+139 s; 10 s: 131 s, 5.6 K). The repair, in a later version: a sensor out of range is replaced by its last good value
+at once and the controller goes on; the fault and the safe state come after a delay.
+
 | File | What |
 |---|---|
 | `src/FB_LAG1`, `FB_DELAY`, `FB_PI` | first-order filter, on-delay in seconds, PI controller (gain = 100 / proportional band, anti wind-up, dead band) |
