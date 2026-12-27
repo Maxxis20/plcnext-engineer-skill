@@ -25,6 +25,18 @@ description, with `FlowBad` TRUE the counter adds nothing, with `Sim` TRUE it co
 the power (not run). Offline test, every BOOL input of every block written once with the opposite value: 12 of 263
 stayed, these two pins of the six counters. Repaired in the next version.
 
+**Known fault in this version: the trim compressor's "loaded" feedback switches the pressure controller to
+tracking on its own.** `FB_MASTER` sets `TrkOn := NOT Loaded` of the trim machine, so a Loaded signal that is wrong
+for one sample takes the controller's integral to the minimum speed. Offline, beside the same station without the
+wrong sample (demand fixed, production set value): at 50 l/s (trim at 64.5 %) one call of 0.1 s with Loaded FALSE
+put the trim output 39.5 points low and kept it more than 1 point off for 583 s, the pressure up to 9 kPa off;
+2 s and 10 s gave the same (594 s at 10 s). At 190 l/s (trim at 45.2 %): 20.2 points, 496 to 506 s, 4.4 to 5.0 kPa.
+The machines ran in the same combination as without the wrong sample. The repair, in a later version: Loaded must be gone for a time
+before the controller tracks; the drive's own fault and the interlocks still act at once. A Loaded that is really
+gone then lets the controller integrate on an unloaded machine for that time (calculated, not run: Kp 15 and Ti 20 s
+of this station give 0.75 % per second for each 1 % of pressure error, at most to the output limit), so the trim
+can start from above its minimum speed when it loads again.
+
 ## Status
 
 On a Virtual PLCnext Control 2000 (x86, base project `VPLC2000X86-2026.0`, firmware 2026.6.1), PLCnext Engineer
