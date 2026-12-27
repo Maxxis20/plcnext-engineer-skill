@@ -3,19 +3,52 @@
 comments in declarations, STRING[n], a pin named Run, SQRT of a negative number = NaN, >= and <= with a NaN TRUE as on PLCnext, a NaN through MIN / MAX / LIMIT, TO_DINT of a NaN = 0, REAL division by zero = infinity, declarations outside a section refused; REAL is 64-bit here, 32-bit there): translates src/<POU>/Variables.var + Code.st into Python
 classes and runs them, so the blocks and the generated MAIN can be exercised without a controller.
 
-Only the subset the example uses: BOOL, INT, DINT, REAL, ARRAY[lo..hi] OF <type>, IF / ELSIF / ELSE, CASE (labels
+Only the subset the example uses: BOOL, INT, DINT, REAL, LREAL, ARRAY[lo..hi] OF <type>, IF / ELSIF / ELSE, CASE (labels
 and label lists), FOR, WHILE, function block calls with named arguments (VAR_IN_OUT copied in and back),
-TO_INT / TO_DINT / TO_REAL, MIN, MAX, LIMIT, SEL, ABS, SIN, COS, ASIN, ACOS, EXP, LN, SQRT, MOD.
+TO_INT / TO_DINT / TO_REAL / TO_LREAL, MIN, MAX, LIMIT, SEL, ABS, SIN, COS, ASIN, ACOS, EXP, LN, SQRT, MOD.
 As on the controller: AND / OR do NOT short-circuit (both sides are evaluated), array indexes are bound-checked,
 INT (16 bit) and DINT (32 bit) overflow raises. REAL is kept as a Python float (64 bit): the controller's 32 bit
 REAL is coarser, which is why the sources keep long sums as whole units plus a remainder.
+STSIM_F32=1 in the environment rounds every REAL operation and assignment to 32 bit, as on the controller (slow
+filters and integrals: ../../devlib/f32check.py, ../../dh-ex2/lagcheck.py); LREAL stays 64 bit, and REAL and LREAL
+do not mix without TO_REAL / TO_LREAL (a compile error there too).
 
     from stsim import load
     prog = load("../src", "MAIN")          # the program instance
     prog.run()                             # one task cycle
     prog.v("P01_HEAT")                     # a variable by its ST name
 """
-import math, os, re
+import math, os, re, struct
+
+F32 = os.environ.get("STSIM_F32") == "1"   # REAL rounded to 32 bit after every operation and assignment, as on the controller
+FLOATS = ("REAL", "LREAL", "ANYREAL")     # ANYREAL: a literal such as 1.0, takes the type of the other side
+
+
+def _f(x):
+    """a 64-bit float rounded to the nearest 32-bit REAL (beyond its range: +-infinity)"""
+    try:
+        return struct.unpack("f", struct.pack("f", x))[0]
+    except OverflowError:
+        return math.copysign(math.inf, x)
+
+
+def ftype(t, t2, where=""):
+    """result type of an operation on two operands; REAL and LREAL do not mix without TO_REAL / TO_LREAL"""
+    s = (t, t2)
+    if "LREAL" in s and "REAL" in s:
+        raise TypeError("REAL and LREAL mixed without a conversion %s" % where)
+    if "LREAL" in s:
+        return "LREAL"
+    if "REAL" in s:
+        return "REAL"
+    if "ANYREAL" in s:
+        return "ANYREAL"
+    return t if t in INTS else t2
+
+
+def r32(code, typ):
+    """the code of a REAL result, rounded in F32 mode"""
+    return "_f(%s)" % code if (F32 and typ == "REAL") else code
 
 TOK = re.compile(r"""\s*(?:(\(\*.*?\*\))|(\d+\.\d+(?:[eE][-+]?\d+)?|\d+[eE][-+]?\d+)|(\d+)|(:=|<=|>=|<>|\.\.|[-+*/()\[\],;:=<>.])|([A-Za-z_][A-Za-z0-9_]*)|(\{[^}]*\})|('(?:[^']|'')*'))""", re.S)
 INTS = {"INT": (-32768, 32767), "DINT": (-2147483648, 2147483647)}
@@ -158,7 +191,7 @@ def parse_vars(text):
     return decls
 
 
-FUNCS = {"TO_INT": "INT", "TO_DINT": "DINT", "TO_REAL": "REAL", "ABS": None, "MIN": None, "MAX": None, "LIMIT": None,
+FUNCS = {"TO_INT": "INT", "TO_DINT": "DINT", "TO_REAL": "REAL", "TO_LREAL": "LREAL", "ABS": None, "MIN": None, "MAX": None, "LIMIT": None,
          "SEL": None, "SIN": "REAL", "COS": "REAL", "ASIN": "REAL", "ACOS": "REAL", "EXP": "REAL", "LN": "REAL", "SQRT": "REAL"}
 
 
@@ -224,7 +257,7 @@ class Tr:
             return "(not %s)" % c, "BOOL"
         if k == "real":
             self.take()
-            return v, "REAL"
+            return v, "ANYREAL"
         if k == "int":
             self.take()
             return v, "ANYINT"
@@ -252,13 +285,19 @@ class Tr:
     def func(self, f, args):
         cs = [a[0] for a in args]
         ts = [a[1] for a in args]
-        num = lambda: "REAL" if "REAL" in ts else next((t for t in ts if t in INTS), "ANYINT")
+        def num():
+            r = ts[0]
+            for x in ts[1:]:
+                r = ftype(r, x, "in %s near %s" % (f, self.ctx()))
+            return r if r in FLOATS or r in INTS else next((t for t in ts if t in INTS), "ANYINT")
         if f in ("TO_INT", "TO_DINT"):
-            if ts[0] == "REAL":
+            if ts[0] in FLOATS:
                 return "chk(rnd(%s), '%s')" % (cs[0], FUNCS[f]), FUNCS[f]
             return "chk(int(%s), '%s')" % (cs[0], FUNCS[f]), FUNCS[f]
         if f == "TO_REAL":
-            return "float(%s)" % cs[0], "REAL"
+            return r32("float(%s)" % cs[0], "REAL"), "REAL"
+        if f == "TO_LREAL":
+            return "float(%s)" % cs[0], "LREAL"
         if f == "ABS":
             return "abs(%s)" % cs[0], ts[0]
         if f in ("MIN", "MAX"):
@@ -269,7 +308,8 @@ class Tr:
             return "(%s if %s else %s)" % (cs[2], cs[0], cs[1]), (ts[1] if ts[1] != "ANYINT" else ts[2])
         m = {"SIN": "math.sin", "COS": "math.cos", "ASIN": "math.asin", "ACOS": "math.acos", "EXP": "_exp",
              "LN": "_ln", "SQRT": "_sqrt"}[f]
-        return "%s(%s)" % (m, cs[0]), "REAL"
+        rt = "LREAL" if ts[0] == "LREAL" else "REAL"
+        return r32("%s(%s)" % (m, cs[0]), rt), rt
 
     def unary(self):
         return self.atom()
@@ -279,12 +319,12 @@ class Tr:
         while self.peek()[1] in ("*", "/", "MOD"):
             op = self.take()[1]
             c2, t2 = self.unary()
-            real = "REAL" in (t, t2)
-            rt = "REAL" if real else (t if t in INTS else t2)
+            rt = ftype(t, t2, "near %s" % self.ctx())
+            real = rt in FLOATS
             if op == "*":
-                c = "(%s * %s)" % (c, c2)
+                c = r32("(%s * %s)" % (c, c2), rt)
             elif op == "/":
-                c = "_rdiv(%s, %s)" % (c, c2) if real else "idiv(%s, %s)" % (c, c2)
+                c = r32("_rdiv(%s, %s)" % (c, c2), rt) if real else "idiv(%s, %s)" % (c, c2)
             else:
                 c = "imod(%s, %s)" % (c, c2)
             t = rt
@@ -295,8 +335,8 @@ class Tr:
         while self.peek()[1] in ("+", "-"):
             op = self.take()[1]
             c2, t2 = self.term()
-            c = "(%s %s %s)" % (c, op, c2)
-            t = "REAL" if "REAL" in (t, t2) else (t if t in INTS else t2)
+            t = ftype(t, t2, "near %s" % self.ctx())
+            c = r32("(%s %s %s)" % (c, op, c2), t)
         return c, t
 
     def cmp(self):
@@ -339,11 +379,14 @@ class Tr:
     # -- statements
     def assign(self, target, ttype, code, etype):
         if ttype in INTS:
-            if etype == "REAL":
-                raise TypeError("%s: REAL into %s %s near %s" % (self.pou, ttype, target, self.ctx()))
+            if etype in FLOATS:
+                raise TypeError("%s: %s into %s %s near %s" % (self.pou, etype, ttype, target, self.ctx()))
             code = "chk(%s, '%s')" % (code, ttype)
-        elif ttype == "REAL":
-            code = "float(%s)" % code
+        elif ttype in ("REAL", "LREAL"):
+            if {ttype, etype} == {"REAL", "LREAL"}:
+                raise TypeError("%s: %s into %s %s without a conversion near %s" % (self.pou, etype, ttype, target,
+                                                                                    self.ctx()))
+            code = r32("float(%s)" % code, ttype)
         elif ttype == "BOOL":
             code = "bool(%s)" % code
         self.emit("%s = %s" % (target, code))
@@ -525,11 +568,11 @@ class Tr:
 
 def init_val(dcl):
     if dcl.init is None:
-        return {"BOOL": "False", "REAL": "0.0", "INT": "0", "DINT": "0", "WORD": "0", "STRING": "''"}.get(dcl.typ)
+        return {"BOOL": "False", "REAL": "0.0", "LREAL": "0.0", "INT": "0", "DINT": "0", "WORD": "0", "STRING": "''"}.get(dcl.typ)
     v = dcl.init.strip().upper()
     if v in ("TRUE", "FALSE"):
         return "True" if v == "TRUE" else "False"
-    if dcl.typ == "REAL":
+    if dcl.typ in ("REAL", "LREAL"):
         return "float(%s)" % v
     if dcl.typ == "STRING":
         return repr(dcl.init.strip().strip("'"))
@@ -544,7 +587,7 @@ def load(src, program="MAIN"):
     for n, ds in decls.items():                    # names are not case sensitive: a clash is a compile error there
         assert len(ds) == len(pous[n]), "%s: two variables differ only in case: %s" % (
             n, sorted({d.name for d in ds if sum(e.name == d.name for e in ds) > 1}))
-    code = ["import math", "from stsim import Arr, chk, idiv, imod, rnd, _sqrt, _min, _max, _rdiv, _exp, _ln", ""]
+    code = ["import math", "from stsim import Arr, chk, idiv, imod, rnd, _sqrt, _min, _max, _rdiv, _exp, _ln, _f", ""]
     for n in names:
         N = n.upper()
         code.append("class %s:" % N)

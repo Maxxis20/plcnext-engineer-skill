@@ -1,9 +1,12 @@
 {
  "test": "F5",
  "doc": "the high float hangs: the start limit holds (at most 10 starts per pump in the hour)",
- "build": "PUMPSTN_013910",
+ "build": "PUMPSTN_074253",
  "backend": "controller",
- "wall_s": 167.4,
+ "date": "2026-12-27 08:41",
+ "sources": "3daba7112c5e",
+ "library": "blocks bfd35e4fb5ab",
+ "wall_s": 167.1,
  "model_s": 4002,
  "pass": true,
  "checks": [
@@ -11,8 +14,8 @@
    "name": "starts per pump in 1 h with the high float stuck",
    "expected": "<= 10 each",
    "got": [
-    7,
     8,
+    7,
     7
    ],
    "ok": true
@@ -20,7 +23,7 @@
   {
    "name": "level stays below the weir",
    "expected": "< 2.70 m",
-   "got": 0.7,
+   "got": 0.64,
    "ok": true
   },
   {

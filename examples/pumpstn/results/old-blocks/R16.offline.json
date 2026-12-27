@@ -1,0 +1,21 @@
+{
+ "test": "R16",
+ "doc": "a thermal trip waiting for its automatic reset, then a warm start: no reset in the first cycles, the pump does not\n    run before the reset time is over",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:14",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 1.8,
+ "model_s": 1217,
+ "pass": true,
+ "checks": [
+  {
+   "name": "Pump01 runs again after the warm start, s",
+   "expected": "300..1000 (the rest of 900 s or a new 900 s)",
+   "got": 904,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

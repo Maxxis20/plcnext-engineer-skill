@@ -1,0 +1,37 @@
+{
+ "test": "R5",
+ "doc": "the pump limit on the generator while a pump without a request is in its minimum run, and with a pump in Man",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:13",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 2.2,
+ "model_s": 246,
+ "pass": false,
+ "checks": [
+  {
+   "name": "limit 1, a 3 s glitch of the transmitter just after the start: turning at most",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "name": "limit 1, level down and up in the minimum run: turning at most",
+   "expected": 1,
+   "got": 2,
+   "ok": false
+  },
+  {
+   "name": "limit 2, one in Man, a second start by hand 0..2 s after the level start: turning at most",
+   "expected": 2,
+   "got": [
+    3,
+    2,
+    2
+   ],
+   "ok": false
+  }
+ ],
+ "notes": []
+}

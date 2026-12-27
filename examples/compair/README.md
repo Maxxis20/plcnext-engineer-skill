@@ -28,7 +28,7 @@ stayed, these two pins of the six counters. Repaired in the next version.
 **Known fault in this version: the trim compressor's "loaded" feedback switches the pressure controller to
 tracking on its own.** `FB_MASTER` sets `TrkOn := NOT Loaded` of the trim machine, so a Loaded signal that is wrong
 for one sample takes the controller's integral to the minimum speed. Offline, beside the same station without the
-wrong sample (demand fixed, production set value): at 50 l/s (trim at 64.5 %) one call of 0.1 s with Loaded FALSE
+wrong sample (demand fixed, production set value; lab runs, no record shipped): at 50 l/s (trim at 64.5 %) one call of 0.1 s with Loaded FALSE
 put the trim output 39.5 points low and kept it more than 1 point off for 583 s, the pressure up to 9 kPa off;
 2 s and 10 s gave the same (594 s at 10 s). At 190 l/s (trim at 45.2 %): 20.2 points, 496 to 506 s, 4.4 to 5.0 kPa.
 The machines ran in the same combination as without the wrong sample. The repair, in a later version: Loaded must be gone for a time

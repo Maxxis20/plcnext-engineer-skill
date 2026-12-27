@@ -1,0 +1,27 @@
+{
+ "test": "R6",
+ "doc": "on the generator a run feedback hangs, then the mains returns: the change-over goes on",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:13",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 13.5,
+ "model_s": 11102,
+ "pass": true,
+ "checks": [
+  {
+   "name": "back on the mains",
+   "expected": "within 1800 s",
+   "got": 302,
+   "ok": true
+  },
+  {
+   "name": "overflow in 3 h, m3",
+   "expected": 0,
+   "got": 0.0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

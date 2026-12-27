@@ -41,12 +41,20 @@ VAR_OUTPUT
     Trk : BOOL;                     (* tracking now *)
     PvUsed : REAL;                  (* the PV the block works with (Pv, or the loop-back in Sim) *)
     AlmDev : BOOL;                  (* deviation alarm *)
-    ParLim : BOOL;                  (* a parameter was limited: PvHi <= PvLo, SpLo > SpHi, OutLo > OutHi *)
+    ParLim : BOOL;                  (* a parameter was limited or is suspect: PvHi <= PvLo, SpLo > SpHi, OutLo > OutHi, Kp below 0 (Dir sets the action) *)
     Unack : BOOL;
     Status : INT;                   (* bits: 1 bad PV, 2 forced, 3 manual, 5 sim, 6 unack, 8 tracking, 9 cascade, 10 parameter limited *)
 END_VAR
 
 VAR
+    zSpRLo : REAL;                  (* the ramped set value's range: the measuring span, SpLo..SpHi included *)
+    zSpRHi : REAL;
+    zI2 : REAL;                     (* the integral's second copy, written last in every call: the vote *)
+    zI3 : REAL;                     (* the third copy *)
+    zIa : REAL;                     (* the three copies as read once in this call *)
+    zIb : REAL;
+    zIc : REAL;
+    zDin : BOOL;                    (* the last output came from P + I + D: on a restart D runs on *)
     zSpan : REAL;
     zTgt : REAL;
     zStep : REAL;

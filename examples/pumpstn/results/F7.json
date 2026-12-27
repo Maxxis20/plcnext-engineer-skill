@@ -1,10 +1,13 @@
 {
  "test": "F7",
  "doc": "supply at the pumps lost, mains signal on: an alarm; when it is back: 60 s wait, then 30 s apart",
- "build": "PUMPSTN_013910",
+ "build": "PUMPSTN_074253",
  "backend": "controller",
- "wall_s": 192.9,
- "model_s": 696,
+ "date": "2026-12-27 08:47",
+ "sources": "3daba7112c5e",
+ "library": "blocks bfd35e4fb5ab",
+ "wall_s": 193.2,
+ "model_s": 689,
  "pass": true,
  "checks": [
   {
@@ -31,9 +34,9 @@
    "name": "starts after the supply is back, s",
    "expected": "3 starts, first >= 55, then >= 25 apart",
    "got": [
-    62,
-    92,
-    122
+    60,
+    91,
+    121
    ],
    "ok": true
   }

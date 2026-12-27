@@ -1,7 +1,9 @@
 (* FB_FLOATBK: float backup of one station. In a real station a relay circuit outside the PLC: it sees the two
    floats and nothing else, never the level transmitter. The high float engages it (one pump at 100 %), a second
    pump if the high float is still on T2 s later, everything stops when the low float drops. The low float wins
-   over the high float (a stuck high float must not run the pumps dry). *)
+   over the high float (a stuck high float must not run the pumps dry). Release from the station ends it as the low
+   float would: the level at the snore level, or a pump that ran dry (a low float that never drops, found in another
+   build: every pump ran dry in turn and locked). *)
 
 (* ---- engage on the high float, release on the low float. A high float that has not dropped since the last
    release (it hangs) engages again only T3 s after that release: else every rise of the low float is a start
@@ -18,10 +20,10 @@ IF HiFloat AND NOT Act AND LoFloat AND (zFresh OR (zRelT >= T3 - 0.001)) THEN
     Act := TRUE;
     ActTime := 0.0;
     zSecond := FALSE;
-ELSIF Act THEN
+ELSIF Act AND (ActTime < 1000000.0) THEN   (* an upper stop, as every age here *)
     ActTime := ActTime + TS;
 END_IF;
-IF NOT LoFloat THEN
+IF (NOT LoFloat) OR Release THEN
     IF Act THEN
         zRelT := 0.0;
         zFresh := FALSE;

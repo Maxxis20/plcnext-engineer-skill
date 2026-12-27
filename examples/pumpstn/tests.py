@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 import px                                            # noqa: E402
 import model                                         # noqa: E402
 
-RES = os.path.join(HERE, "results")
+RES = os.environ.get("PUMPSTN_RES") or os.path.join(HERE, "results")
 BUILD = os.environ.get("PUMPSTN_BUILD", "unknown")
 CLOCK = ["MT", "CLK", "CLKS", "DAYNO"]
 PAUSE = 0.02                                          # s wall between two reads
@@ -56,6 +56,17 @@ def rd(*names):
 
 def wr(kv):
     px.put({"M." + k: v for k, v in kv.items()})
+
+
+def built():
+    """what the running program was built from: SRCID and LIBID, which pxproj.py writes into the project at build
+    time (the fingerprint of src and of src/Lib*, as faults.srcid works it out on a tree); a record names these,
+    never the tree at test time"""
+    try:
+        d = rd("SRCID", "LIBID")
+    except Exception as e:                            # noqa: BLE001
+        return {"sources": "not read: %s" % e, "library": "not read"}
+    return {"sources": d["SRCID"] or "build without a fingerprint", "library": "blocks %s" % (d["LIBID"] or "unknown")}
 
 
 def mtime(s):
@@ -1305,7 +1316,7 @@ def run_test(name):
     ok = bool(r.checks) and all(c["ok"] for c in r.checks)
     mt0 = snap0.get(snap_st[0], {}).get("MT")
     mt1 = snap1.get(snap_st[0], {}).get("MT")
-    res = {"test": name, "build": BUILD, "pass": ok, "doc": r.doc, "start": start,
+    res = {"test": name, "build": BUILD, **built(), "pass": ok, "doc": r.doc, "start": start,
            "end": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "model_s": (mt1 - mt0) if (mt0 is not None and mt1 is not None) else None, "warp": r.warps,
            "checks": r.checks, "notes": r.notes, "values": rnd(r.values),

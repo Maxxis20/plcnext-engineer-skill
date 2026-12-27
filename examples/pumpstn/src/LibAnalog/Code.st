@@ -8,6 +8,9 @@ IF OpAck OR OpReset THEN             (* a reset only acknowledges here: nothing 
 END_IF;
 (* limits out of order or no raw span: each limit still acts on its own number, the scaled value is EuLo; shown *)
 ParLim := NOT ((LimLL <= LimL) AND (LimL <= LimH) AND (LimH <= LimHH)) OR (ABS(RawHi - RawLo) < 0.000001);
+IF (Hyst < 0.0) OR (BadLo > BadHi) THEN   (* a negative hysteresis (alarms chatter) or the bad band upside down (always bad) *)
+    ParLim := TRUE;
+END_IF;
 
 (* ---- quality: out of the failure band, debounced both ways ---- *)
 zOor := (Raw < BadLo) OR (Raw > BadHi);

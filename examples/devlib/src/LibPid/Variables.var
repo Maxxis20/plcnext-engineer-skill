@@ -20,7 +20,7 @@ VAR_INPUT
     SafeOut : REAL;                 (* % *)
     DevLim : REAL := 10.0;          (* deviation alarm, % of span *)
     DevDly : REAL := 60.0;          (* s *)
-    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+    TS : REAL := 0.1;               (* cycle time of the calling task, s: exactly it (larger: timers run fast; smaller: every delay runs slow) *)
 END_VAR
 
 VAR_IN_OUT
@@ -41,12 +41,20 @@ VAR_OUTPUT
     Trk : BOOL;                     (* tracking now *)
     PvUsed : REAL;                  (* the PV the block works with (Pv, or the loop-back in Sim) *)
     AlmDev : BOOL;                  (* deviation alarm *)
-    ParLim : BOOL;                  (* a parameter was limited: PvHi <= PvLo, SpLo > SpHi, OutLo > OutHi *)
+    ParLim : BOOL;                  (* a parameter was limited or is suspect: PvHi <= PvLo, SpLo > SpHi, OutLo > OutHi, Kp below 0 (Dir sets the action) *)
     Unack : BOOL;
     Status : INT;                   (* bits: 1 bad PV, 2 forced, 3 manual, 5 sim, 6 unack, 8 tracking, 9 cascade, 10 parameter limited *)
 END_VAR
 
 VAR
+    zSpRLo : REAL;                  (* the ramped set value's range: the measuring span, SpLo..SpHi included *)
+    zSpRHi : REAL;
+    zDin : BOOL;                    (* the last output came from P + I + D: on a restart D runs on *)
+    zI3 : LREAL;                    (* the third copy *)
+    zIa : LREAL;                    (* the three copies as read once in this call *)
+    zIb : LREAL;
+    zIc : LREAL;
+    zI2 : LREAL;                    (* the integral's second copy, written last in every call: the vote *)
     zSpan : REAL;
     zTgt : REAL;
     zStep : REAL;
@@ -58,7 +66,7 @@ VAR
     zDx : REAL;
     zDr : REAL;
     zD : REAL;                      (* derivative part, already with the sign that adds to the output *)
-    zI : REAL;
+    zI : LREAL;                     (* integral, 64 bit: devlib f32check.py *)
     zU : REAL;
     zPid : BOOL;
     zPidOld : BOOL;
@@ -93,5 +101,13 @@ VAR RETAIN
     zgTS : REAL := 0.1;
     zgOpSp : REAL := 0.0;
     zgOpOut : REAL := 0.0;
+    ziOpSp : REAL;
+    ziOpOut : REAL;
+    zgOpMode : INT;
+    ziOpMode : INT;
+    zgOpReset : BOOL;
+    ziOpReset : BOOL;
+    zgOpAck : BOOL;
+    ziOpAck : BOOL;
     (* end of the number guards *)
 END_VAR

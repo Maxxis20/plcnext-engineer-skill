@@ -1,7 +1,9 @@
 VAR
     (* --- mode --- *)
+    SRCID         : STRING { EHMI };   (* the fingerprint of src the program was built from (pxproj.py writes it at build time; the test record names it) *)
     SIM           : BOOL := TRUE { EHMI, OPC };    (* TRUE: inputs come from the plant model below; FALSE: from the *_IN variables *)
-    TS            : REAL := 0.1 { EHMI, OPC };     (* cycle time of the task, s *)
+    TS            : REAL := 0.1;     (* cycle time of the task, s: every filter, delay and integral steps with it. Not on
+                                      the page and not OPC UA: a client that writes it speeds up or freezes them all *)
 
     (* --- field inputs (used when SIM = FALSE) --- *)
     TE2B_IN       : REAL { EHMI, OPC };

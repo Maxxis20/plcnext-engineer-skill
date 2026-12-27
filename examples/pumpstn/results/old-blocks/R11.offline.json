@@ -1,0 +1,29 @@
+{
+ "test": "R11",
+ "doc": "Man pressed in the reverse run, then Start without a new speed: forwards at 100 %, not the 30 % of the reverse",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:13",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 0.5,
+ "model_s": 271,
+ "pass": false,
+ "checks": [
+  {
+   "name": "20 s later: running, reverse, speed",
+   "expected": [
+    true,
+    false,
+    100
+   ],
+   "got": [
+    true,
+    false,
+    30
+   ],
+   "ok": false
+  }
+ ],
+ "notes": []
+}

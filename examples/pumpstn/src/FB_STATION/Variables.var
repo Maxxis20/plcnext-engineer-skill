@@ -57,6 +57,18 @@ VAR_INPUT
     QNom1 : REAL := 35.0;           (* nominal capacity at 100 %, l/s (meter split) *)
     QNom2 : REAL := 35.0;
     QNom3 : REAL := 35.0;
+    Cmd1 : BOOL;                    (* pump's run command (Out) of the last call *)
+    Cmd2 : BOOL;
+    Cmd3 : BOOL;
+    Lost1 : BOOL;                   (* pump commanded, its feedback gone (FbLost) *)
+    Lost2 : BOOL;
+    Lost3 : BOOL;
+    Dry1 : BOOL;                    (* pump in a dry-run stop or fault (DryRun) *)
+    Dry2 : BOOL;
+    Dry3 : BOOL;
+    Kept1 : BOOL;                   (* pump kept out for pulling the supply down (KeptOut) *)
+    Kept2 : BOOL;
+    Kept3 : BOOL;
 
     (* ---- parameters (defaults: the task's values, Station 1) ---- *)
     Area : REAL := 7.5;             (* well area, m2 *)
@@ -214,10 +226,22 @@ VAR_OUTPUT
     AlmHold : BOOL;                 (* prio 3: downstream hold *)
     AlmStarts : BOOL;               (* prio 3: a pump at its start limit 60 s *)
     AlmFm : BOOL;                   (* prio 2: flow meter fault (status, or it reads less than the falling well shows) *)
-    AlmPSup : BOOL;                 (* prio 2: no supply at the pumps while the mains signal is on, 10 s *)
+    AlmPSup : BOOL;                 (* prio 2: no supply at the pumps while the mains signal is on, 10 s, or a dip
+                                       that no signal showed (10 min) *)
+    AlmLoFl : BOOL;                 (* prio 1: the low float did not drop: a pump ran dry with it lifted, or the level
+                                       is below it (latched until reset or the float drops) *)
+    SupOk : BOOL;                   (* supply for the pumps: Supply, and no dip just found *)
+    DipOut1 : BOOL;                 (* one call: keep this pump out, it pulled the supply down at two starts in a row *)
+    DipOut2 : BOOL;
+    DipOut3 : BOOL;
+    Spare : BOOL;                   (* a pump is available, Ready and stands *)
+    BkRel : BOOL;                   (* end the float backup now: the level is at the snore level (transmitter good), or
+                                       a pump ran dry *)
+    Dips : INT;                     (* dips found that no signal showed (since the start) *)
 END_VAR
 
 VAR
+    zAckIn : BOOL;                  (* OpAck as read in this call *)
     i : INT;
     j : INT;
     k : INT;
@@ -261,8 +285,33 @@ VAR
     zFpT : REAL;                    (* s the meter reads 0 against it *)
     zLoBlk : BOOL;                  (* the low float holds every pump off although the level says it should not *)
     zFixRun : BOOL;                 (* a pump runs at fixed full speed that the level control does not set: fixed or not in Auto *)
-    zNMan : INT;                    (* pumps running that the station does not run (Man) *)
-    zNAllowA : INT;                 (* pumps the station may run in Auto: NAllow less the ones running by hand *)
+    zNOth : INT;                    (* pumps that hold a place of the supply without the station wanting them *)
+    zNAllowA : INT;                 (* pumps the station may run: NAllow less those *)
+    zNLvl : INT;                    (* pumps the level, backup, storm want, before the supply's limit *)
+    zNPl : INT;                     (* pumps holding a place: wanted, commanded, or turning with current *)
+    zCmd : ARRAY[1..3] OF BOOL;
+    zLost : ARRAY[1..3] OF BOOL;
+    zDry : ARRAY[1..3] OF BOOL;
+    zDryOld : ARRAY[1..3] OF BOOL;
+    zKept : ARRAY[1..3] OF BOOL;
+    zPl : ARRAY[1..3] OF BOOL;      (* this pump holds a place of the supply *)
+    zDryNew : BOOL;
+    zAnyKept : BOOL;
+    zNLost : INT;
+    zNFbOn : INT;
+    zDipNow : BOOL;
+    zDipHoldT : REAL;               (* s the pumps stay without supply after a dip found *)
+    zDipAlmT : REAL;                (* s the supply alarm stays on after a dip *)
+    zDipP : INT;                    (* pump to keep out (0 = none) *)
+    zLastP : INT;                   (* the pump started last, and s since *)
+    zLastT : REAL;
+    zDipRow : ARRAY[1..3] OF INT;   (* dips in a row within 30 s of this pump's start *)
+    zRunT : ARRAY[1..3] OF REAL;    (* s each pump runs without a break *)
+    zSup : BOOL;
+    zLoDnT : REAL;                  (* s the low float is down *)
+    zLoLowT : REAL;                 (* s the low float is lifted below the snore level less 0.10 m *)
+    zLoFlOld : BOOL;
+    zLoFl : BOOL;
     zFmT : REAL;                    (* s the meter has read less than the falling well shows *)
     zFmGoodT : REAL;                (* s the meter has agreed with the falling well *)
     zFmLat : BOOL;                  (* meter implausible, latched until it agrees again *)

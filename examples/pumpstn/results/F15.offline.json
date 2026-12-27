@@ -3,7 +3,10 @@
  "doc": "a warm start of the controller during an overflow: the model clock goes on where it stood, the running\n    overflow event is kept and logged with its true start and volume",
  "build": "offline",
  "backend": "offline",
- "wall_s": 4.7,
+ "date": "2026-12-27 05:08",
+ "library": "blocks bfd35e4fb5ab",
+ "sources": "3daba7112c5e",
+ "wall_s": 5.6,
  "model_s": 6022,
  "pass": true,
  "checks": [

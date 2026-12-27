@@ -1,16 +1,19 @@
 {
  "test": "F18",
  "doc": "a steady overflow (level at the weir, all pumps at full speed), then a pump trips: no 'transmitter frozen'",
- "build": "PUMPSTN_013910",
+ "build": "PUMPSTN_074253",
  "backend": "controller",
- "wall_s": 169.1,
- "model_s": 4878,
+ "date": "2026-12-27 09:06",
+ "sources": "3daba7112c5e",
+ "library": "blocks bfd35e4fb5ab",
+ "wall_s": 167.0,
+ "model_s": 4875,
  "pass": true,
  "checks": [
   {
    "name": "overflow, level at the weir",
    "expected": "within 3 h",
-   "got": 504303,
+   "got": 504041,
    "ok": true
   },
   {

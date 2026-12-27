@@ -1,0 +1,33 @@
+{
+ "test": "R12",
+ "doc": "a hanging run feedback on the generator (one pump allowed) while the mains stays off: another pump runs; also\n    with that pump switched Off by the operator, or with its thermal contact open too",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:14",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 40.7,
+ "model_s": 11874,
+ "pass": false,
+ "checks": [
+  {
+   "name": "3 h: overflow, m3",
+   "expected": 0,
+   "got": 199.7,
+   "ok": false
+  },
+  {
+   "name": "3 h, that pump Off: overflow, m3",
+   "expected": 0,
+   "got": 199.9,
+   "ok": false
+  },
+  {
+   "name": "3 h, its thermal contact open too: overflow, m3",
+   "expected": 0,
+   "got": 222.2,
+   "ok": false
+  }
+ ],
+ "notes": []
+}

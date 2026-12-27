@@ -1,0 +1,724 @@
+{
+ "test": "SIM",
+ "what": "Sim per type: motor feedback after 1 s with Output held 0; valve limits after 5 s; analog = SimVal; PID loop-back",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "motor: Running after 1 s",
+   "ok": true,
+   "value": 1.1
+  },
+  {
+   "check": "motor: Output held 0",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "valve: Opened after 5 s",
+   "ok": true,
+   "value": 5.1
+  },
+  {
+   "check": "analog: Pv = SimVal",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "PID: loop-back PV moves",
+   "ok": true,
+   "value": 27.482208
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TA1_DlyHHLL",
+    "TA1_DlyHL",
+    "TA1_FiltT",
+    "TA1_Hyst",
+    "TA1_LimH",
+    "TA1_LimHH",
+    "TA1_LimL",
+    "TA1_LimLL",
+    "TA1_Raw",
+    "TA1_Sim",
+    "TA1_Supp",
+    "TM1_AutoCmd",
+    "TM1_FbLoss",
+    "TM1_FbTime",
+    "TM1_LocRem",
+    "TM1_LocStart",
+    "TM1_LocStop",
+    "TM1_MaxStarts",
+    "TM1_OpMode",
+    "TM1_OvlOk",
+    "TM1_Perm1",
+    "TM1_PrcIlk1",
+    "TM1_PrcIlk2",
+    "TM1_RunFb",
+    "TM1_SafIlk1",
+    "TM1_Sim",
+    "TM1_StartWin",
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal",
+    "TV1_AutoCmd",
+    "TV1_Ilk1",
+    "TV1_Ilk2",
+    "TV1_OpMode",
+    "TV1_Sim",
+    "TV1_TravTime",
+    "TV1_ZSC",
+    "TV1_ZSO"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1552.6,
+   "set": {
+    "TM1_AutoCmd": false,
+    "TM1_RunFb": false,
+    "TM1_OvlOk": true,
+    "TM1_LocRem": true,
+    "TM1_LocStart": false,
+    "TM1_LocStop": true,
+    "TM1_SafIlk1": true,
+    "TM1_PrcIlk1": true,
+    "TM1_PrcIlk2": true,
+    "TM1_Perm1": true,
+    "TM1_Sim": false,
+    "TM1_OpMode": 0,
+    "TM1_FbTime": 5.0,
+    "TM1_FbLoss": 1.0,
+    "TM1_MaxStarts": 0,
+    "TM1_StartWin": 3600.0
+   }
+  },
+  {
+   "t": 1552.6,
+   "set": {
+    "TM1_OpReset": true
+   }
+  },
+  {
+   "t": 1553.2,
+   "set": {
+    "TV1_AutoCmd": false,
+    "TV1_ZSO": false,
+    "TV1_ZSC": true,
+    "TV1_Ilk1": true,
+    "TV1_Ilk2": true,
+    "TV1_Sim": false,
+    "TV1_OpMode": 2,
+    "TV1_TravTime": 15.0
+   }
+  },
+  {
+   "t": 1553.2,
+   "set": {
+    "TV1_OpReset": true
+   }
+  },
+  {
+   "t": 1553.8,
+   "set": {
+    "TA1_Raw": 4.0,
+    "TA1_Supp": false,
+    "TA1_Sim": false,
+    "TA1_FiltT": 2.0,
+    "TA1_LimHH": 90.0,
+    "TA1_LimH": 80.0,
+    "TA1_LimL": 20.0,
+    "TA1_LimLL": 10.0,
+    "TA1_Hyst": 1.0,
+    "TA1_DlyHL": 5.0,
+    "TA1_DlyHHLL": 2.0
+   }
+  },
+  {
+   "t": 1553.8,
+   "set": {
+    "TA1_OpReset": true
+   }
+  },
+  {
+   "t": 1554.8,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1555.2,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 50.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 0.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1555.7,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1556.2,
+   "set": {
+    "TM1_Sim": true,
+    "TM1_OpMode": 1
+   }
+  },
+  {
+   "t": 1556.3,
+   "set": {
+    "TM1_OpStart": true
+   }
+  },
+  {
+   "t": 1557.4,
+   "set": {
+    "TM1_OpStop": true,
+    "TV1_Sim": true,
+    "TV1_AutoCmd": true
+   }
+  },
+  {
+   "t": 1562.5,
+   "set": {
+    "TA1_Sim": true,
+    "TA1_SimVal": 42.0
+   }
+  },
+  {
+   "t": 1563.1,
+   "set": {
+    "TP1_Sim": true,
+    "TP1_OpMode": 1,
+    "TP1_OpOut": 80.0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1556.3
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1556.4
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1556.4
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1556.5
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1556.6
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1556.7
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1556.7
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1556.8
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1556.9
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1556.9
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1557.0
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1557.1
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1557.2
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1557.2
+  },
+  {
+   "TM1_Running": false,
+   "TM1_Out": false,
+   "t": 1557.3
+  },
+  {
+   "TM1_Running": true,
+   "TM1_Out": false,
+   "t": 1557.4
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1557.4
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1557.5
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1557.6
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1557.6
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1557.7
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1557.8
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1557.8
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1557.9
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.0
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.1
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.1
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.2
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.3
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.3
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.4
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.5
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.6
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.6
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.7
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.8
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.8
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1558.9
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.0
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.0
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.1
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.2
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.3
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.3
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.4
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.5
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.5
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.6
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.7
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.8
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.8
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1559.9
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.0
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.0
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.1
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.2
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.2
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.3
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.4
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.5
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.5
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.6
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.7
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.7
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.8
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.9
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1560.9
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.0
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.1
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.2
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.2
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.3
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.4
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.4
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.5
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.6
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.6
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.7
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.8
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.9
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1561.9
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1562.0
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1562.1
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1562.1
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1562.2
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1562.3
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1562.3
+  },
+  {
+   "TV1_Opened": false,
+   "TV1_Out": false,
+   "t": 1562.4
+  },
+  {
+   "TV1_Opened": true,
+   "TV1_Out": false,
+   "t": 1562.5
+  },
+  {
+   "PvUsed_before": 50.0,
+   "PvUsed_after": 77.482208
+  }
+ ],
+ "restored": {
+  "TM1_AutoCmd": false,
+  "TM1_RunFb": false,
+  "TM1_OvlOk": true,
+  "TM1_LocRem": true,
+  "TM1_LocStart": false,
+  "TM1_LocStop": true,
+  "TM1_SafIlk1": true,
+  "TM1_PrcIlk1": true,
+  "TM1_PrcIlk2": true,
+  "TM1_Perm1": true,
+  "TM1_Sim": false,
+  "TM1_OpMode": 0,
+  "TM1_FbTime": 5.0,
+  "TM1_FbLoss": 1.0,
+  "TM1_MaxStarts": 6,
+  "TM1_StartWin": 3600.0,
+  "TV1_AutoCmd": false,
+  "TV1_ZSO": false,
+  "TV1_ZSC": true,
+  "TV1_Ilk1": true,
+  "TV1_Ilk2": true,
+  "TV1_Sim": false,
+  "TV1_OpMode": 2,
+  "TV1_TravTime": 15.0,
+  "TA1_Raw": 12.0,
+  "TA1_Supp": false,
+  "TA1_Sim": false,
+  "TA1_FiltT": 2.0,
+  "TA1_LimHH": 90.0,
+  "TA1_LimH": 80.0,
+  "TA1_LimL": 20.0,
+  "TA1_LimLL": 10.0,
+  "TA1_Hyst": 1.0,
+  "TA1_DlyHL": 5.0,
+  "TA1_DlyHHLL": 2.0,
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2026-12-27 04:33:14",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
+}

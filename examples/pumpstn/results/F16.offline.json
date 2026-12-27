@@ -3,7 +3,10 @@
  "doc": "the flow meter stuck at 0 with a good status while the inflow is near one pump's capacity (the well does not\n    fall): found from the pressure of the rising main",
  "build": "offline",
  "backend": "offline",
- "wall_s": 3.4,
+ "date": "2026-12-27 05:08",
+ "library": "blocks bfd35e4fb5ab",
+ "sources": "3daba7112c5e",
+ "wall_s": 4.0,
  "model_s": 4210,
  "pass": true,
  "checks": [

@@ -27,7 +27,7 @@
     "TQ1_FlowAct": 2.5,
     "TQ1_Adding": true,
     "TQ1_Status": 1,
-    "t": 1758.3
+    "t": 1732.8
    }
   },
   {
@@ -37,14 +37,14 @@
     {
      "TQ1_Total": 51.0,
      "TQ1_TotalDay": 51.0,
-     "t": 1758.8
+     "t": 1733.3
     },
     {
      "TQ1_Total": 51.0,
      "TQ1_TotalDay": 0.0,
      "TQ1_TotalPrev": 51.0,
      "TQ1_OpReset": false,
-     "t": 1759.4
+     "t": 1733.9
     }
    ]
   },
@@ -78,7 +78,7 @@
  ],
  "stimulus": [
   {
-   "t": 1737.0,
+   "t": 1711.5,
    "set": {
     "TQ1_Flow": 0.0,
     "TQ1_FlowBad": false,
@@ -96,25 +96,25 @@
    }
   },
   {
-   "t": 1737.3,
+   "t": 1711.9,
    "set": {
     "TQ1_OpReset": true
    }
   },
   {
-   "t": 1737.9,
+   "t": 1712.4,
    "set": {
     "TQ1_Flow": 2.5
    }
   },
   {
-   "t": 1758.3,
+   "t": 1732.8,
    "set": {
     "TQ1_Flow": 0.0
    }
   },
   {
-   "t": 1758.9,
+   "t": 1733.4,
    "set": {
     "TQ1_OpReset": true
    }
@@ -124,30 +124,30 @@
   {
    "TQ1_Total": 0.75,
    "TQ1_TotalDay": 0.75,
-   "t": 1738.2
+   "t": 1712.7
   },
   {
    "TQ1_Total": 51.0,
    "TQ1_TotalDay": 51.0,
-   "t": 1758.3
+   "t": 1732.8
   },
   {
    "TQ1_FlowAct": 2.5,
    "TQ1_Adding": true,
    "TQ1_Status": 1,
-   "t": 1758.3
+   "t": 1732.8
   },
   {
    "TQ1_Total": 51.0,
    "TQ1_TotalDay": 51.0,
-   "t": 1758.8
+   "t": 1733.3
   },
   {
    "TQ1_Total": 51.0,
    "TQ1_TotalDay": 0.0,
    "TQ1_TotalPrev": 51.0,
    "TQ1_OpReset": false,
-   "t": 1759.4
+   "t": 1733.9
   }
  ],
  "restored": {
@@ -165,6 +165,8 @@
   "TQ1_RollOver": 1000000,
   "TQ1_PulseQty": 10.0
  },
- "when": "2026-12-26 13:36:07",
- "build": "DEVLIB_125101"
+ "when": "2026-12-27 04:35:54",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
 }

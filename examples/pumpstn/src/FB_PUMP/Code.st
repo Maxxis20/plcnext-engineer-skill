@@ -28,7 +28,13 @@
    Any step -> 0 (abort): not Auto, Req off, no supply, a fault, a dry-run stop, a lockout. An abort to Man or Off
    stops the drive (it would keep the reverse run by hand). Steps 1 and 5 wait at most 30 s for standstill, then
    fault 13 (locked, operator reset). No blockage search while the station does not trust the meter (FlowOk).
-   StartOk from the station is a start permissive in every mode: the supply allows this pump. *)
+   StartOk from the station is a start permissive in every mode: the supply allows this pump.
+   Drive / starter ready (DrvOk): not ready stops the pump at once without a latch (a process interlock); with the
+   supply on for 30 s it is passed over (NotReady, not Avail) and becomes fault 5 after 15 s, or at the third time in
+   30 min. Drives that lose "ready" with the voltage and come back some seconds after it are no fault (found in
+   another build: all pumps in fault after an outage). DipOut from the station latches fault 14 (kept out, operator
+   reset). Little current at the high float is no dry run (a shut main); with a Spare pump the pump gives its place
+   (a lost impeller) without counting a dry-run stop. *)
 
 (* ==== first call after a program start ==== *)
 IF NOT zFirst THEN
@@ -51,6 +57,8 @@ IF NOT zFirst THEN
         zrBlocked := FALSE;
         zrDryFlt := FALSE;
         zrDryCnt := 0;
+        zrRdyFlt := FALSE;
+        zrDipFlt := FALSE;
         zrRagTot := 0;
         zrStartsDay := 0;
         zrInit := TRUE;
@@ -60,14 +68,29 @@ IF NOT zFirst THEN
     zDayOld := DayPulse;
     zRestT := MinRest;              (* comes up rested *)
     zStep := 0;
+    FOR zI := 1 TO 3 DO
+        zRdyA[zI] := 1000000.0;
+    END_FOR;
     zFirst := TRUE;
 END_IF;
 
-(* ---- operator pulses of this call (start / stop / ack / speed go to the drive below) ---- *)
-zRstOp := OpReset;
-OpReset := FALSE;
-zCapRst := OpCapRst AND (OpMode = 0);
-OpCapRst := FALSE;
+(* ---- operator pulses of this call (start / stop / ack / speed go to the drive below). Each button and the mode
+   is read ONCE, here; a button is cleared only if it was seen, so a press a client writes inside the call stays
+   for the next one (OPC UA writes land inside a call: ../devlib/midtest.py) ---- *)
+ziOpMode := OpMode;
+ziOpStart := OpStart;
+ziOpStop := OpStop;
+ziOpAck := OpAck;
+ziOpReset := OpReset;
+ziOpCapRst := OpCapRst;
+zRstOp := ziOpReset;
+IF ziOpReset THEN
+    OpReset := FALSE;
+END_IF;
+zCapRst := ziOpCapRst AND (ziOpMode = 0);
+IF ziOpCapRst THEN
+    OpCapRst := FALSE;               (* taken in Off, dropped in any other mode: seen either way *)
+END_IF;
 
 (* ---- ages of the histories ---- *)
 FOR zI := 1 TO 32 DO
@@ -81,6 +104,11 @@ FOR zI := 1 TO 8 DO
     END_IF;
     IF zrRA[zI] < 1000000.0 THEN
         zrRA[zI] := zrRA[zI] + TS;
+    END_IF;
+END_FOR;
+FOR zI := 1 TO 3 DO
+    IF zRdyA[zI] < 1000000.0 THEN
+        zRdyA[zI] := zRdyA[zI] + TS;
     END_IF;
 END_FOR;
 
@@ -119,6 +147,52 @@ IF zPwr < 0.0 THEN
 END_IF;
 
 (* ==================== 1. protections (drive state of the last call) ==================== *)
+
+(* ---- drive / starter ready: counted only once the supply has been on for 30 s ---- *)
+IF Supply THEN
+    IF zSupT < 1000.0 THEN
+        zSupT := zSupT + TS;
+    END_IF;
+ELSE
+    zSupT := 0.0;
+END_IF;
+zNRdy := (NOT DrvOk) AND (zSupT >= 30.0 - 0.001);
+IF zNRdy AND NOT zNRdyOld THEN
+    FOR zI := 1 TO 2 DO
+        zRdyA[4 - zI] := zRdyA[3 - zI];
+    END_FOR;
+    zRdyA[1] := 0.0;
+END_IF;
+zNRdyOld := zNRdy;
+IF zNRdy THEN
+    IF zRdyT < 1000.0 THEN
+        zRdyT := zRdyT + TS;
+    END_IF;
+ELSE
+    zRdyT := 0.0;
+END_IF;
+zRdyN := 0;
+FOR zI := 1 TO 3 DO
+    IF zRdyA[zI] < 1800.0 THEN
+        zRdyN := zRdyN + 1;
+    END_IF;
+END_FOR;
+IF (zRdyT >= 15.0 - 0.001) OR (zNRdy AND (zRdyN >= 3)) THEN
+    zrRdyFlt := TRUE;
+END_IF;
+IF zRstOp AND DrvOk THEN
+    zrRdyFlt := FALSE;
+    FOR zI := 1 TO 3 DO
+        zRdyA[zI] := 1000000.0;
+    END_FOR;
+END_IF;
+(* ---- kept out by the station (it pulled the supply down at its starts) ---- *)
+IF DipOut THEN
+    zrDipFlt := TRUE;
+END_IF;
+IF zRstOp THEN
+    zrDipFlt := FALSE;
+END_IF;
 
 (* ---- thermal: count the trip, lockout at the 3rd inside ThWin, auto reset ThAutoRst after the input is back ---- *)
 zTripNew := (NOT OvlOk) AND zOvlOld;
@@ -165,7 +239,27 @@ END_IF;
 
 (* ---- dry run: low current for 10 s at speed, or the low float with a run requested ---- *)
 zDryEv := FALSE;
-zDryCur := RunFb AND (zSpd >= SpdMinCtl) AND (zCurRel < 50.0) AND (zStep <> 3) AND (zStep <> 5);
+zDryCur := RunFb AND (zSpd >= SpdMinCtl) AND (zCurRel < 50.0) AND (zStep <> 3) AND (zStep <> 5) AND NOT HiFloat;
+(* little current at the high float: a shut main (no dry run, run on) or a lost impeller: with a spare pump this one
+   gives its place for DryRetry s, not counted (found in another build: the only place on the generator kept) *)
+zYieldC := RunFb AND (zDrvMode = 2) AND (zSpd >= SpdMinCtl) AND (zCurRel < 50.0) AND (zStep = 0) AND HiFloat
+           AND Spare;
+IF zYieldC THEN
+    IF zYieldT >= 10.0 - 0.001 THEN
+        zYield := TRUE;
+        zYieldWT := 0.0;
+    END_IF;
+    zYieldT := zYieldT + TS;
+ELSE
+    zYieldT := 0.0;
+END_IF;
+IF zYield THEN
+    IF (zYieldWT >= DryRetry - 0.001) OR zRstOp THEN
+        zYield := FALSE;
+    ELSE
+        zYieldWT := zYieldWT + TS;
+    END_IF;
+END_IF;
 IF zDryCur THEN
     IF zDryCT >= 10.0 - 0.001 THEN
         zDryEv := TRUE;
@@ -239,7 +333,7 @@ END_IF;
 
 (* ---- what holds the pump off; minimum run ---- *)
 zProtOk := NOT zrThLock AND NOT zrBlocked AND NOT zrDryFlt AND NOT zDryWait AND LoFloat AND NOT zDrvFlt
-           AND NOT zDrvTrip AND NOT zrSeqFlt;
+           AND NOT zDrvTrip AND NOT zrSeqFlt AND NOT zrRdyFlt AND NOT zrDipFlt AND NOT zYield AND NOT zNRdy;
 zMinHold := zDrvCmd AND (zRunT < MinRun - 0.001) AND NOT NoMinRun;   (* a pump-down ends at the snore level, not after MinRun *)
 
 (* ==================== 2. anti-ragging chain (moves only the step) ==================== *)
@@ -254,7 +348,9 @@ IF zSeqStuck THEN
     zProtOk := FALSE;
 END_IF;
 zAbort := (zStep <> 0) AND ((zDrvMode <> 2) OR (NOT Req) OR (NOT Supply) OR (NOT zProtOk));
+zAbStep := 0;
 IF zAbort THEN
+    zAbStep := zStep;
     zStep := 0;
 ELSIF zStep = 0 THEN
     IF zRagDet AND Req AND Supply AND zProtOk THEN
@@ -331,6 +427,7 @@ END_IF;
 zPerm2 := (NOT zResting) OR Force OR (zStep <> 0);     (* minimum rest, Man and Auto *)
 zPerm3 := (NOT zRevDir) OR (zStep = 3);               (* no forward start while still turning in reverse *)
 zPrc1 := LoFloat AND NOT zDryWait AND NOT zrDryFlt;   (* dry-run stop in Man and Auto *)
+zPrc4 := DrvOk AND NOT zrRdyFlt AND NOT zrDipFlt;     (* not ready, or kept out: stop at once, Man and Auto *)
 IF zStep = 3 THEN
     zDevLim := 0.0;                 (* no speed supervision in reverse *)
 ELSE
@@ -338,28 +435,38 @@ ELSE
 END_IF;
 
 (* ==================== 4. drive call: only the selected block ==================== *)
-zOpMode := OpMode;
-zOpStart := OpStart;
-zOpStop := OpStop;
+zOpMode := ziOpMode;
+zOpStart := ziOpStart;
+zOpStop := ziOpStop;
 IF zAbort AND (zDrvMode <> 2) THEN
     zOpStop := TRUE;                (* the chain left for Man / Off: stop (a reverse run must not go on by hand;
                                        found in another build: reverse at full speed without end) *)
 END_IF;
-zOpAck := OpAck;
-zOpSpd := OpSpd;
+zOpAck := ziOpAck;
+ziOpSpd := OpSpd;                   (* the hand speed, read once *)
+zOpSpd := ziOpSpd;
+IF zAbort AND (zDrvMode <> 2) AND ((zAbStep = 3) OR (zAbStep = 5)) THEN
+    zOpSpd := 100.0;                (* the hand speed had followed the 30 % of the reverse run (found in another build) *)
+END_IF;
 zDrvRst := zRstOp;
 zSvc := FALSE;
 zCntSet := FALSE;
 zCmdPrev := zDrvCmd;
 IF Vsd THEN
     zVsd(AutoCmd := zAutoCmd, RunFb := RunFb, OvlOk := OvlOk, ResetIn := zAutoRst,
-         PrcIlk1 := zPrc1, PrcIlk2 := Supply, PrcIlk3 := NOT zrBlocked,
+         PrcIlk1 := zPrc1, PrcIlk2 := Supply, PrcIlk3 := NOT zrBlocked, PrcIlk4 := zPrc4,
          Perm1 := Supply AND StartOk, Perm2 := zPerm2, Perm3 := zPerm3,
-         AutoSpd := zAutoSpd, SpdFb := SpdFb, DrvOk := DrvOk,
+         AutoSpd := zAutoSpd, SpdFb := SpdFb, DrvOk := TRUE,      (* ready: zPrc4 and fault 5 here *)
          FbLoss := 3.0, MaxStarts := zMaxSt, StartWin := StartWin,
          SpdMin := 25.0, RampUp := 20.0, RampDn := 20.0, RampStop := FALSE, SpdDevLim := zDevLim, TS := TS,
          OpMode := zOpMode, OpStart := zOpStart, OpStop := zOpStop, OpSvcDone := zSvc,
-         OpReset := zDrvRst, OpAck := zOpAck, CntSet := zCntSet, OpSpd := zOpSpd);
+         OpReset := zDrvRst, OpAck := zOpAck, CntSet := zCntSet, OpSpd := zOpSpd,
+         (* every pin set in every call, the unused ones to their defaults: a client write to an
+            unassigned pin would stay for good (LocRem FALSE = local, ignoring interlocks; Sim TRUE; Perm4 FALSE) *)
+         LocRem := TRUE, LocStart := FALSE, LocStop := TRUE, SafIlk1 := TRUE, SafIlk2 := TRUE, SafIlk3 := TRUE,
+         SafIlk4 := TRUE, Perm4 := TRUE, Sim := FALSE, FbTime := 5.0, MaintHrs := 4000.0, MaintStarts := 10000,
+         SetHrs := 0.0, SetHrsSvc := 0.0, SetStarts := 0, SetStartSvc := 0,
+         DrvReady := TRUE, SpdMax := 100.0, SpdDevTime := 10.0, AtSpdBand := 2.0);
     zDrvOut := zVsd.Out;
     zDrvCmd := zVsd.RunCmd;
     zDrvFlt := zVsd.Fault;
@@ -369,14 +476,22 @@ IF Vsd THEN
     zDrvSpdRef := zVsd.SpdRef;
     RunHrs := zVsd.RunHrs;
     Starts := zVsd.Starts;
-    OpSpd := zOpSpd;
+    IF (zOpSpd <> ziOpSpd) AND (OpSpd = ziOpSpd) THEN
+        OpSpd := zOpSpd;            (* back only where the page still holds what was read: a client's speed written
+                                       inside the call stays *)
+    END_IF;
 ELSE
     zMot(AutoCmd := zAutoCmd, RunFb := RunFb, OvlOk := OvlOk, ResetIn := zAutoRst,
-         PrcIlk1 := zPrc1, PrcIlk2 := Supply, PrcIlk3 := NOT zrBlocked,
+         PrcIlk1 := zPrc1, PrcIlk2 := Supply, PrcIlk3 := NOT zrBlocked, PrcIlk4 := zPrc4,
          Perm1 := Supply AND StartOk, Perm2 := zPerm2, Perm3 := zPerm3,
          FbLoss := 3.0, MaxStarts := zMaxSt, StartWin := StartWin, TS := TS,
          OpMode := zOpMode, OpStart := zOpStart, OpStop := zOpStop, OpSvcDone := zSvc,
-         OpReset := zDrvRst, OpAck := zOpAck, CntSet := zCntSet);
+         OpReset := zDrvRst, OpAck := zOpAck, CntSet := zCntSet,
+         (* every pin set in every call, the unused ones to their defaults: a client write to an
+            unassigned pin would stay for good (LocRem FALSE = local, ignoring interlocks; Sim TRUE; Perm4 FALSE) *)
+         LocRem := TRUE, LocStart := FALSE, LocStop := TRUE, SafIlk1 := TRUE, SafIlk2 := TRUE, SafIlk3 := TRUE,
+         SafIlk4 := TRUE, Perm4 := TRUE, Sim := FALSE, FbTime := 5.0, MaintHrs := 4000.0, MaintStarts := 10000,
+         SetHrs := 0.0, SetHrsSvc := 0.0, SetStarts := 0, SetStartSvc := 0);
     zDrvOut := zMot.Out;
     zDrvCmd := zMot.RunCmd;
     zDrvFlt := zMot.Fault;
@@ -391,10 +506,29 @@ ELSE
     RunHrs := zMot.RunHrs;
     Starts := zMot.Starts;
 END_IF;
-OpMode := zOpMode;                  (* the drive may have corrected it *)
-OpStart := zOpStart;                (* pulses cleared by the drive *)
-OpStop := zOpStop;
-OpAck := zOpAck;
+(* the drive may have corrected the mode and cleared the pulses: written back only where the page still holds what
+   was read, so a client's write inside the call is not overwritten *)
+IF (zOpMode <> ziOpMode) AND (OpMode = ziOpMode) THEN
+    OpMode := zOpMode;
+END_IF;
+IF (zOpStart <> ziOpStart) AND (OpStart = ziOpStart) THEN
+    OpStart := zOpStart;
+END_IF;
+IF (zOpStop <> ziOpStop) AND (OpStop = ziOpStop) THEN
+    OpStop := zOpStop;
+END_IF;
+IF (zOpAck <> ziOpAck) AND (OpAck = ziOpAck) THEN
+    OpAck := zOpAck;
+END_IF;
+
+(* ---- feedback lost while commanded: the station sees it in the next call, before the drive's fault (3 s) ---- *)
+IF zDrvCmd AND RunFb THEN
+    zFbSeen := TRUE;
+END_IF;
+IF NOT zDrvCmd THEN
+    zFbSeen := FALSE;
+END_IF;
+FbLost := zDrvCmd AND zFbSeen AND NOT RunFb;
 
 (* ==================== 5. counters and capacity ==================== *)
 (* ---- start history (same moment as the drive's: the rising run command) ---- *)
@@ -468,9 +602,11 @@ zTAck1 := FALSE;
 zTRst2 := FALSE;
 zTAck2 := FALSE;
 zTotM3(Flow := QShare, Run := RunFb AND NOT zRevDir, ResetIn := DayPulse, TimeBase := 1000.0,
-       PulseQty := 0.0, TS := TS, OpReset := zTRst1, OpAck := zTAck1);
+       PulseQty := 0.0, TS := TS, OpReset := zTRst1, OpAck := zTAck1, FlowBad := FALSE, Sim := FALSE, SimFlow := 0.0, Cutoff := 0.0, BadMode := 0, SubstVal := 0.0, Preset := 0.0,
+       RollOver := 1000000, Unit := 'm3');
 zTotKwh(Flow := zPwr, Run := TRUE, ResetIn := DayPulse, TimeBase := 3600.0,
-        PulseQty := 0.0, TS := TS, OpReset := zTRst2, OpAck := zTAck2);
+        PulseQty := 0.0, TS := TS, OpReset := zTRst2, OpAck := zTAck2, FlowBad := FALSE, Sim := FALSE, SimFlow := 0.0, Cutoff := 0.0, BadMode := 0, SubstVal := 0.0, Preset := 0.0,
+       RollOver := 1000000, Unit := 'kWh');
 
 (* ---- capacity: ring of 10, baseline = median of the first 10 (capacity and current) ---- *)
 IF zCapRst THEN
@@ -585,8 +721,15 @@ M3 := zTotM3.Total;
 M3Day := zTotM3.TotalDay;
 Kwh := zTotKwh.Total;
 KwhDay := zTotKwh.TotalDay;
-Fault := zrThLock OR zrBlocked OR zrDryFlt OR zrSeqFlt OR zDrvTrip OR (zDrvFlt AND (zDrvCode <> 4));
-IF zrThLock THEN
+Fault := zrThLock OR zrBlocked OR zrDryFlt OR zrSeqFlt OR zDrvTrip OR (zDrvFlt AND (zDrvCode <> 4)) OR zrRdyFlt
+         OR zrDipFlt;
+KeptOut := zrDipFlt;
+NotReady := zNRdy;
+IF zrDipFlt THEN
+    FaultCode := 14;
+ELSIF zrRdyFlt THEN
+    FaultCode := 5;
+ELSIF zrThLock THEN
     FaultCode := 10;
 ELSIF zrBlocked THEN
     FaultCode := 12;
@@ -600,7 +743,7 @@ ELSE
     FaultCode := 0;
 END_IF;
 Avail := (zDrvMode = 2) AND NOT zDrvFlt AND NOT zDrvTrip AND NOT zrThLock AND NOT zrBlocked AND NOT zrDryFlt
-         AND NOT zDryWait AND NOT zrSeqFlt;
+         AND NOT zDryWait AND NOT zrSeqFlt AND NOT zrRdyFlt AND NOT zrDipFlt AND NOT zYield AND NOT zNRdy;
 Ready := Avail AND (RunFb OR Busy OR Force OR ((NOT StartLim) AND NOT zResting));
 IF Fault THEN
     State := 2;
@@ -608,7 +751,7 @@ ELSIF Busy THEN
     State := 4;
 ELSIF RunFb THEN
     State := 1;
-ELSIF zDryWait OR (zDrvFlt AND (zDrvCode = 4)) OR ((zDrvMode = 2) AND zResting) THEN
+ELSIF zDryWait OR zYield OR zNRdy OR (zDrvFlt AND (zDrvCode = 4)) OR ((zDrvMode = 2) AND zResting) THEN
     State := 5;
 ELSIF zDrvMode <> 2 THEN
     State := 3;

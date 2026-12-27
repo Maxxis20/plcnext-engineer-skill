@@ -1,19 +1,22 @@
 {
  "test": "F8",
  "doc": "on the generator with gen_max_pumps 1: pumps in Man count; a second pump is not started by hand",
- "build": "PUMPSTN_013910",
+ "build": "PUMPSTN_074253",
  "backend": "controller",
- "wall_s": 41.4,
- "model_s": 246,
+ "date": "2026-12-27 08:47",
+ "sources": "3daba7112c5e",
+ "library": "blocks bfd35e4fb5ab",
+ "wall_s": 41.8,
+ "model_s": 252,
  "pass": true,
  "checks": [
   {
    "name": "pumps running on the generator after two starts by hand",
    "expected": "1",
    "got": [
-    true,
     false,
-    false
+    false,
+    true
    ],
    "ok": true
   },

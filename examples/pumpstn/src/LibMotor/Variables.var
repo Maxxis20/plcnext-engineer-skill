@@ -52,7 +52,7 @@ VAR_OUTPUT
     FirstOut : INT;                 (* first cause that stopped the motor: 1..4 SafIlk, 5..8 PrcIlk *)
     StartInh : BOOL;                (* start limit reached *)
     StartWait : REAL;               (* s until the next start is allowed *)
-    ParLim : BOOL;                  (* a parameter is beyond what the block can do and was limited: MaxStarts above 32 or below 0, FbTime or FbLoss below one cycle *)
+    ParLim : BOOL;                  (* a parameter is beyond what the block can do and was limited: MaxStarts above 32 or below 0, StartWin above 1E6 s, FbTime or FbLoss below one cycle *)
     Mode : INT;                     (* 0 Off, 1 Man, 2 Auto, 3 Local *)
     IlkAct : BOOL;                  (* an interlock holds the motor off now *)
     RunHrs : REAL;                  (* total run hours (feedback), never reset *)
@@ -65,6 +65,7 @@ VAR_OUTPUT
 END_VAR
 
 VAR
+    zSimPrev : BOOL;                (* Sim in the last call: leaving Sim with the command on is a start *)
     zRst : BOOL;
     zRstOld : BOOL;
     zStartCmd : BOOL;

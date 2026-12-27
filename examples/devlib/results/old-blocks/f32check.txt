@@ -1,0 +1,3 @@
+FAIL F1 LibAnalog FiltT 900 s, TS 1 ms, 75 -> 72 %: moves 0.193 % in 60 s (first order) moved 0.0000, Pv 75.0000
+FAIL F2 LibPid Kp 1, Ti 900 s, TS 1 ms, error 1 %: output rises 0.0667 % in 60 s rose 0.00000, Out 50.00000 (from 50.00000)
+2 failed

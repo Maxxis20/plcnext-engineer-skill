@@ -1,16 +1,19 @@
 {
  "test": "F3",
  "doc": "a VSD pump beside the fixed-speed pump: it runs at 100 % (at a lower speed it gives no flow), no dry run",
- "build": "PUMPSTN_013910",
+ "build": "PUMPSTN_074253",
  "backend": "controller",
- "wall_s": 1085.1,
+ "date": "2026-12-27 08:37",
+ "sources": "3daba7112c5e",
+ "library": "blocks bfd35e4fb5ab",
+ "wall_s": 1085.5,
  "model_s": 10811,
  "pass": true,
  "checks": [
   {
    "name": "Pump01 and Pump03 ran together",
    "expected": "yes",
-   "got": 19013,
+   "got": 19579,
    "ok": true
   },
   {

@@ -8,7 +8,7 @@ What a guard does, every call, at the top of the block:
   copy falls back to the pin's declared default. An input cannot be written inside the block on PLCnext ("Assignments
   to read-only variables"): the block's code works with zg<pin> (this script writes that into Code.st); an in-out
   pin gets the number back itself. The caller's variable is the caller's: gen.py guards MAIN's. Tests A4c.
-- the block's REAL memory (outputs it reads back, internal and retained variables, the start ages of a motor) that
+- the block's REAL and LREAL memory (outputs it reads back, internal and retained variables, the start ages of a motor) that
   is not a number is thrown away: back to 0 or to the start of its function (a filter starts again from the
   measurement, the PID integral bumplessly from the output). A client can write that memory where the controller
   publishes block internals (OPC UA visibility "All"). Test A4d.
@@ -44,16 +44,31 @@ def pin_range(block, pin):
 # device: a reference from the feedback, a held value from the last output.
 # limit: (low, high) of a variable whose legal range is not +-1.1E12, strict; checked against its largest
 # legitimate value (a remainder below 1 before the carry, the pulse remainder up to PulseQty).
+# a count-up delay sum (x := x + zgTS): 0 at the least; a large one only means "elapsed", and its reset clears it
+TIMER = ("-0.000001", "1.1E12")
+# the run-hour remainder of a motor: below 1 s before its carry; 1E11 would add a second of run time every call
+FRAC = ("-0.000001", "2.0")
+
 SPEC = {
     "LibAnalog": {"signals": {"Raw"},
-                  "extra": {"Pv": "IF (zF > -1.1E12) AND (zF < 1.1E12) THEN\n        Pv := zF;\n    ELSE\n"
+                  "extra": {"Pv": "IF (zF > -1.1E12) AND (zF < 1.1E12) THEN\n        Pv := TO_REAL(zF);\n    ELSE\n"
                                   "        zInit := FALSE;    (* both spoiled: the filter starts again from the measurement *)\n"
                                   "    END_IF;",
-                            "zF": "IF (Pv > -1.1E12) AND (Pv < 1.1E12) THEN\n        zF := Pv;          "
+                            "zF": "IF (Pv > -1.1E12) AND (Pv < 1.1E12) THEN\n        zF := TO_LREAL(Pv);    "
                                   "(* the filter and a held value go on from the last output *)\n    ELSE\n"
                                   "        zInit := FALSE;\n    END_IF;"}},
     "LibPid": {"signals": {"Pv"},
-               "extra": {"zI": "zPidOld := FALSE;",
+               # the integral's three copies: a copy that is no number takes a copy
+               # that is a number, so the vote at the head of the PID part still finds the two good ones; only when
+               # none is left does the integral start again bumplessly from the output. The guards run in the order
+               # zI3, zI2, zI: when all three are spoiled the first sets zPidOld FALSE before the others take its 0.0
+               # (three zeros must not win the vote)
+               "extra": {"zI3": "IF %s THEN\n        zI3 := zI;\n    ELSIF %s THEN\n        zI3 := zI2;\n    ELSE\n"
+                                "        zPidOld := FALSE;\n    END_IF;" % ("(zI > -1.1E12) AND (zI < 1.1E12)", "(zI2 > -1.1E12) AND (zI2 < 1.1E12)"),
+                         "zI2": "IF %s THEN\n        zI2 := zI;\n    ELSIF %s THEN\n        zI2 := zI3;\n    ELSE\n"
+                                "        zPidOld := FALSE;\n    END_IF;" % ("(zI > -1.1E12) AND (zI < 1.1E12)", "(zI3 > -1.1E12) AND (zI3 < 1.1E12)"),
+                         "zI": "IF %s THEN\n        zI := zI2;\n    ELSIF %s THEN\n        zI := zI3;\n    ELSE\n"
+                               "        zPidOld := FALSE;\n    END_IF;" % ("(zI2 > -1.1E12) AND (zI2 < 1.1E12)", "(zI3 > -1.1E12) AND (zI3 < 1.1E12)"),
                          # the set value never jumps: a ramp goes on from the measurement, else the target; the
                          # integral starts again bumplessly, so the output does not move either
                          "Sp": "IF (zgSpRate > 0.0) AND (PvUsed > -1.1E12) AND (PvUsed < 1.1E12) THEN\n"
@@ -65,9 +80,10 @@ SPEC = {
                          "zXOld": "IF (PvUsed > -1.1E12) AND (PvUsed < 1.1E12) THEN\n        zXOld := PvUsed;\n"
                                   "    ELSIF (zX > -1.1E12) AND (zX < 1.1E12) THEN\n        zXOld := zX;\n    ELSE\n"
                                   "        zInit := FALSE;\n    END_IF;",
-                         "Out": "Out := OpOut;                (* the last output (OpOut follows it outside Man) *)\n"
-                                "    zPidOld := FALSE;"}},
-    "LibMotor": {"ages": "zA"},
+                         # the output: the last good one; the integral stays (the vote decides it), not worked back
+                         # from the output (that was 10 points off for 70 s at a limit)
+                         "Out": "Out := OpOut;                (* the last output (OpOut follows it outside Man) *)"}},
+    "LibMotor": {"ages": "zA", "limit": {"zFrac": FRAC}},
     "LibMotorVsd": {"ages": "zA", "signals": {"SpdFb"},
                     # running: from the speed, never raised (not up to SpdMin: a ramp stop or a soft start below it
                     # goes on from where it is)
@@ -77,7 +93,7 @@ SPEC = {
                                         "        SpdRef := LIMIT(0.0, SpdFb, LIMIT(0.0, zgSpdMax, 100.0));   (* Spd spoiled too: from the feedback *)\n"
                                         "    END_IF;"},
                     # a reference has the range of its function: a huge number would freeze a ramp stop
-                    "limit": {"SpdRef": ("-1.0", "101.0")}},
+                    "limit": {"SpdRef": ("-1.0", "101.0"), "zFrac": FRAC}},
     "LibTotal": {"signals": {"Flow"},
                  "limit": {"zrFrac": ("-0.000001", "1.0E8"), "zrDFrac": ("-0.000001", "1.0E8"),
                            "zrPul": ("-0.000001", "1.1E12")}},
@@ -89,7 +105,8 @@ SPEC = {
                                         "        PosRef := PosFb;             (* Pos spoiled too: from the feedback *)\n    ELSE\n"
                                         "        PosRef := LIMIT(0.0, zgFailPos, 100.0);\n    END_IF;",
                               "zSimPos": "IF (Pos > -1.1E12) AND (Pos < 1.1E12) THEN\n        zSimPos := Pos;\n    END_IF;"},
-                    "limit": {"PosRef": ("-5.0", "105.0")}},
+                    # the simulated position works towards PosRef: the range of a position too
+                    "limit": {"PosRef": ("-5.0", "105.0"), "zSimPos": ("-5.0", "105.0")}},
 }
 
 
@@ -133,11 +150,11 @@ def lit(d):
 
 def build(block):
     sp = SPEC[block]
-    ds = [d for d in decls(block) if not d[1].startswith("zg")]
+    ds = [d for d in decls(block) if not d[1].startswith(("zg", "zi"))]   # zi<pin>: set from zg<pin> every call
     pins = [d for d in ds if d[0] in ("VAR_INPUT", "VAR_IN_OUT") and d[2] == "REAL" and d[1] not in sp.get("signals", ())]
     outs = [d for d in ds if d[0] == "VAR_OUTPUT" and d[2] == "REAL"]
     mem = [d for d in ds if d[0].startswith("VAR") and d[0] not in ("VAR_INPUT", "VAR_IN_OUT", "VAR_OUTPUT")
-           and "CONSTANT" not in d[0] and d[2] == "REAL"]
+           and "CONSTANT" not in d[0] and d[2] in ("REAL", "LREAL")]   # LREAL: a slow memory (f32check.py)
     code = [BEGIN,
             "(* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)",
             "zGd := FALSE;"]
@@ -146,15 +163,26 @@ def build(block):
         code.append("IF %s THEN\n    zg%s := %s;\nELSE\n    zGd := TRUE;\n    IF NOT (%s) THEN\n        zg%s := %s;\n    END_IF;%s\nEND_IF;"
                     % (num(n, rng=rg), n, n, num("zg" + n, rng=rg), n, lit(dflt),
                        "\n    %s := zg%s;" % (n, n) if sec == "VAR_IN_OUT" else ""))
-    code.append("(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)")
+        if sec == "VAR_IN_OUT":
+            code.append("zi%s := zg%s;                (* the checked value: the block works on zg%s from here on *)" % (n, n, n))
+    btn = [d for d in ds if d[0] == "VAR_IN_OUT" and d[2] in ("BOOL", "INT")]
+    if btn:
+        code.append("(* buttons and the mode (in-outs): read ONCE; the block works on zg<pin>, and a button is cleared at the "
+                    "end only if it was seen: a press written inside the call stays for the next one *)")
+    for _, n, t, _ in btn:
+        code.append("zg%s := %s;\nzi%s := zg%s;" % (n, n, n, n))
+    code.append("(* memory that is not a number (written from outside, or an overflow): thrown away (A4d); a delay sum "
+                "below 0 too: it would hold its alarm or trip back for years (guardcheck G23) *)")
+    body = open(os.path.join(HERE, "src", block, "Code.st")).read()
+    timers = set(re.findall(r"^\s*(\w+) := \1 \+ zgTS;", body, re.M))
     for _, n, _, _ in outs + mem:
-        lim = sp.get("limit", {}).get(n)
+        lim = sp.get("limit", {}).get(n) or (TIMER if n in timers else None)
         extra = sp.get("extra", {}).get(n, "")
         code.append("IF NOT (%s) THEN\n    %s := 0.0;%s\nEND_IF;" % (num(n, rng=lim), n, ("\n    " + extra) if extra else ""))
     if sp.get("ages"):
         a = sp["ages"]
         if not {"iA", a} <= {d[1] for d in ds}:
-            raise SystemExit("%s: the start-age guard needs iA : INT and %s : ARRAY[1..32] OF REAL" % (block, a))
+            raise SystemExit("%s: the start-age guard needs iA : INT and %s : ARRAY[1..32] OF LREAL" % (block, a))
         code.append("FOR iA := 1 TO 32 DO          (* a start age that is no number or below 0 counts as a start just now:\n"
                     "                                rather too few starts than too many *)\n"
                     "    IF NOT ((%s[iA] > -0.001) AND (%s[iA] < %s)) THEN\n        %s[iA] := 0.0;\n    END_IF;\nEND_FOR;"
@@ -163,6 +191,11 @@ def build(block):
     var = ["VAR RETAIN", "    " + VBEGIN, "    zGd : BOOL;                     (* a parameter pin was no number in this call: ParLim *)"]
     for _, n, _, dflt in pins:
         var.append("    zg%s : REAL := %s;" % (n, lit(dflt)))
+    for sec, n, _, dflt in pins:
+        if sec == "VAR_IN_OUT":
+            var.append("    zi%s : REAL;" % n)
+    for _, n, t, _ in btn:
+        var.append("    zg%s : %s;\n    zi%s : %s;" % (n, t, n, t))
     var += ["    " + VEND, "END_VAR"]
     return "\n".join(code), "\n".join(var), len(pins), len(outs + mem)
 
@@ -182,14 +215,34 @@ def parlim(path):
     open(path, "w").write(s[:m.end()] + PLMARK + "\n" + s[m.end():])
 
 
-def body_uses(path, names):
+WBEGIN, WEND = "(* ---- in-out pins back: written by guards.py ---- *)", "(* ---- end of the in-out pins ---- *)"
+
+
+def write_back(path, names):
+    """at the end of the block: an in-out pin the block changed gets the new value, unless a client wrote the pin
+    during the call (it no longer holds the checked value): that write stays for the next call. Idempotent."""
+    s = open(path).read()
+    if WBEGIN in s:
+        s = s[:s.index(WBEGIN)].rstrip("\n") + "\n"
+    if names:
+        s += "\n" + WBEGIN + "\n" + "".join("IF (zg%s <> zi%s) AND (%s = zi%s) THEN\n    %s := zg%s;\nEND_IF;\n" % (n, n, n, n, n, n) for n in names) + WEND + "\n"
+    open(path, "w").write(s)
+
+
+def body_uses(path, names, inouts=()):
     """after the guard section, the code reads zg<pin> instead of each input pin (outside comments; idempotent)"""
     s = open(path).read()
     k = s.index(END) + len(END)
     head, body = s[:k], s[k:]
+    tail = ""
+    if WBEGIN in body:
+        body, tail = body[:body.index(WBEGIN)], body[body.index(WBEGIN):]
+    names = list(names) + list(inouts)
     canon = {n.lower(): n for n in names}                         # ST names are not case sensitive
     # an input pin followed by := is the formal parameter of an inner call (an input is never assigned): kept
     pat = re.compile(r"(?<![\w.])(%s)\b(?!\s*:=)" % "|".join(sorted(names, key=len, reverse=True)), re.I)
+    io = {n.lower() for n in inouts}
+    pat_io = re.compile(r"(?<![\w.])(%s)\b" % "|".join(sorted(inouts, key=len, reverse=True)), re.I) if inouts else None
     sub = lambda x: "zg" + canon[x.group(1).lower()]                 # noqa: E731
     out, i = [], 0
     for m in re.finditer(r"\(\*.*?\*\)|'[^']*'", body, re.S):   # comments and strings stay as they are
@@ -198,7 +251,15 @@ def body_uses(path, names):
         i = m.end()
     out.append(pat.sub(sub, body[i:]))
     new = "".join(out)                                            # a pin of an inner block (x.Name) keeps its name
-    open(path, "w").write(head + new)
+    if pat_io:                                                    # an in-out is also written: zg<pin> everywhere
+        out, i = [], 0
+        for m in re.finditer(r"\(\*.*?\*\)|'[^']*'", new, re.S):
+            out.append(pat_io.sub(sub, new[i:m.start()]))
+            out.append(m.group(0))
+            i = m.end()
+        out.append(pat_io.sub(sub, new[i:]))
+        new = "".join(out)
+    open(path, "w").write(head + new + tail)
 
 
 def put(path, text, begin, end, where):
@@ -223,7 +284,10 @@ if __name__ == "__main__":
         put(os.path.join(HERE, "src", b, "Code.st"), code, BEGIN, END, "code")
         put(os.path.join(HERE, "src", b, "Variables.var"), var, VBEGIN, VEND, "var")
         ins = [d[1] for d in decls(b) if d[0] == "VAR_INPUT" and d[2] == "REAL" and d[1] not in SPEC[b].get("signals", ())]
-        if ins:
-            body_uses(os.path.join(HERE, "src", b, "Code.st"), ins)
+        ios = [d[1] for d in decls(b) if d[0] == "VAR_IN_OUT" and d[2] in ("REAL", "BOOL", "INT")
+               and d[1] not in SPEC[b].get("signals", ())]
+        if ins or ios:
+            body_uses(os.path.join(HERE, "src", b, "Code.st"), ins, ios)
+        write_back(os.path.join(HERE, "src", b, "Code.st"), ios)
         parlim(os.path.join(HERE, "src", b, "Code.st"))
         print("%-12s %2d parameters, %2d memory variables guarded" % (b, np, nm))

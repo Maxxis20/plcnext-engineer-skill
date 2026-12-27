@@ -1,0 +1,74 @@
+{
+ "test": "R10b",
+ "doc": "a low float that never makes AND a dead transmitter: the first dry stop ends the emptying, no pump locks, no\n    overflow, an alarm says so",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:16",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 173.1,
+ "model_s": 97200,
+ "pass": false,
+ "checks": [
+  {
+   "name": "8 l/s: overflow m3, pumps locked",
+   "expected": "0, none",
+   "got": [
+    0.0,
+    [
+     false,
+     true,
+     true
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "name": "8 l/s: dry stops for 1 fillings",
+   "expected": "at most one a filling",
+   "got": 110,
+   "ok": false
+  },
+  {
+   "name": "8 l/s: a priority 1 alarm",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "40 l/s: pumps running, dry stops",
+   "expected": "2, 0",
+   "got": [
+    2,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "name": "40 l/s: overflow m3, pumps locked",
+   "expected": "0, none",
+   "got": [
+    0.0,
+    [
+     false,
+     false,
+     true
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "name": "40 l/s: dry stops for 1 fillings",
+   "expected": "at most one a filling",
+   "got": 231,
+   "ok": false
+  },
+  {
+   "name": "40 l/s: a priority 1 alarm",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

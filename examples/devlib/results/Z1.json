@@ -17,7 +17,7 @@
     "TZ1_Status": 1,
     "TZ1_OpPos": 60.0,
     "TZ1_Mode": 2,
-    "t": 1698.2
+    "t": 1673.4
    }
   },
   {
@@ -33,7 +33,7 @@
     "TZ1_Status": 1,
     "TZ1_OpPos": 100.0,
     "TZ1_Mode": 2,
-    "t": 1698.8
+    "t": 1673.9
    }
   },
   {
@@ -49,7 +49,7 @@
     "TZ1_Status": 0,
     "TZ1_OpPos": 0.0,
     "TZ1_Mode": 2,
-    "t": 1699.3
+    "t": 1674.5
    }
   },
   {
@@ -65,7 +65,7 @@
     "TZ1_Status": 9,
     "TZ1_OpPos": 35.0,
     "TZ1_Mode": 1,
-    "t": 1700.9
+    "t": 1676.1
    }
   },
   {
@@ -81,7 +81,7 @@
     "TZ1_Status": 9,
     "TZ1_OpPos": 100.0,
     "TZ1_Mode": 1,
-    "t": 1701.6
+    "t": 1676.7
    }
   },
   {
@@ -97,7 +97,7 @@
     "TZ1_Status": 8,
     "TZ1_OpPos": 0.0,
     "TZ1_Mode": 1,
-    "t": 1702.1
+    "t": 1677.2
    }
   },
   {
@@ -128,7 +128,7 @@
  ],
  "stimulus": [
   {
-   "t": 1696.8,
+   "t": 1672.0,
    "set": {
     "TZ1_AutoPos": 0.0,
     "TZ1_PosFb": 0.0,
@@ -147,61 +147,61 @@
    }
   },
   {
-   "t": 1697.1,
+   "t": 1672.3,
    "set": {
     "TZ1_OpReset": true
    }
   },
   {
-   "t": 1697.6,
+   "t": 1672.8,
    "set": {
     "TZ1_AutoPos": 60.0,
     "TZ1_PosFb": 60.0
    }
   },
   {
-   "t": 1698.2,
+   "t": 1673.4,
    "set": {
     "TZ1_AutoPos": 130.0,
     "TZ1_PosFb": 100.0
    }
   },
   {
-   "t": 1698.8,
+   "t": 1673.9,
    "set": {
     "TZ1_AutoPos": -20.0,
     "TZ1_PosFb": 0.0
    }
   },
   {
-   "t": 1699.3,
+   "t": 1674.5,
    "set": {
     "TZ1_AutoPos": 35.0,
     "TZ1_PosFb": 35.0
    }
   },
   {
-   "t": 1699.9,
+   "t": 1675.0,
    "set": {
     "TZ1_OpMode": 1
    }
   },
   {
-   "t": 1701.0,
+   "t": 1676.1,
    "set": {
     "TZ1_OpPos": 150.0,
     "TZ1_PosFb": 100.0
    }
   },
   {
-   "t": 1701.6,
+   "t": 1676.7,
    "set": {
     "TZ1_OpPos": -5.0,
     "TZ1_PosFb": 0.0
    }
   },
   {
-   "t": 1702.2,
+   "t": 1677.2,
    "set": {
     "TZ1_AutoPos": 0.0
    }
@@ -218,7 +218,7 @@
    "TZ1_Status": 1,
    "TZ1_OpPos": 60.0,
    "TZ1_Mode": 2,
-   "t": 1698.2
+   "t": 1673.4
   },
   {
    "TZ1_PosRef": 100.0,
@@ -230,7 +230,7 @@
    "TZ1_Status": 1,
    "TZ1_OpPos": 100.0,
    "TZ1_Mode": 2,
-   "t": 1698.8
+   "t": 1673.9
   },
   {
    "TZ1_PosRef": 0.0,
@@ -242,7 +242,7 @@
    "TZ1_Status": 0,
    "TZ1_OpPos": 0.0,
    "TZ1_Mode": 2,
-   "t": 1699.3
+   "t": 1674.5
   },
   {
    "TZ1_PosRef": 35.0,
@@ -254,7 +254,31 @@
    "TZ1_Status": 1,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 2,
-   "t": 1699.9
+   "t": 1675.0
+  },
+  {
+   "TZ1_PosRef": 35.0,
+   "TZ1_Out": 35.0,
+   "TZ1_Pos": 35.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 1,
+   "TZ1_OpPos": 35.0,
+   "TZ1_Mode": 2,
+   "t": 1675.1
+  },
+  {
+   "TZ1_PosRef": 35.0,
+   "TZ1_Out": 35.0,
+   "TZ1_Pos": 35.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 1,
+   "TZ1_OpPos": 35.0,
+   "TZ1_Mode": 2,
+   "t": 1675.1
   },
   {
    "TZ1_PosRef": 35.0,
@@ -266,7 +290,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 1,
-   "t": 1700.0
+   "t": 1675.2
   },
   {
    "TZ1_PosRef": 35.0,
@@ -278,7 +302,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 1,
-   "t": 1700.0
+   "t": 1675.3
   },
   {
    "TZ1_PosRef": 35.0,
@@ -290,7 +314,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 1,
-   "t": 1700.1
+   "t": 1675.4
   },
   {
    "TZ1_PosRef": 35.0,
@@ -302,7 +326,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 1,
-   "t": 1700.2
+   "t": 1675.4
   },
   {
    "TZ1_PosRef": 35.0,
@@ -314,7 +338,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 1,
-   "t": 1700.3
+   "t": 1675.5
   },
   {
    "TZ1_PosRef": 35.0,
@@ -326,7 +350,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 1,
-   "t": 1700.3
+   "t": 1675.6
   },
   {
    "TZ1_PosRef": 35.0,
@@ -338,7 +362,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 1,
-   "t": 1700.4
+   "t": 1675.6
   },
   {
    "TZ1_PosRef": 35.0,
@@ -350,7 +374,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 1,
-   "t": 1700.5
+   "t": 1675.7
   },
   {
    "TZ1_PosRef": 35.0,
@@ -362,7 +386,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 1,
-   "t": 1700.6
+   "t": 1675.8
   },
   {
    "TZ1_PosRef": 35.0,
@@ -374,7 +398,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 1,
-   "t": 1700.7
+   "t": 1675.8
   },
   {
    "TZ1_PosRef": 35.0,
@@ -386,7 +410,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 1,
-   "t": 1700.7
+   "t": 1675.9
   },
   {
    "TZ1_PosRef": 35.0,
@@ -398,7 +422,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 1,
-   "t": 1700.8
+   "t": 1676.0
   },
   {
    "TZ1_PosRef": 35.0,
@@ -410,19 +434,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 35.0,
    "TZ1_Mode": 1,
-   "t": 1700.9
-  },
-  {
-   "TZ1_PosRef": 35.0,
-   "TZ1_Out": 35.0,
-   "TZ1_Pos": 35.0,
-   "TZ1_Track": true,
-   "TZ1_Fault": false,
-   "TZ1_FaultCode": 0,
-   "TZ1_Status": 9,
-   "TZ1_OpPos": 35.0,
-   "TZ1_Mode": 1,
-   "t": 1700.9
+   "t": 1676.1
   },
   {
    "TZ1_PosRef": 100.0,
@@ -434,7 +446,7 @@
    "TZ1_Status": 9,
    "TZ1_OpPos": 100.0,
    "TZ1_Mode": 1,
-   "t": 1701.6
+   "t": 1676.7
   },
   {
    "TZ1_PosRef": 0.0,
@@ -446,7 +458,7 @@
    "TZ1_Status": 8,
    "TZ1_OpPos": 0.0,
    "TZ1_Mode": 1,
-   "t": 1702.1
+   "t": 1677.2
   }
  ],
  "restored": {
@@ -465,6 +477,8 @@
   "TZ1_OpenLim": 95.0,
   "TZ1_CloseLim": 5.0
  },
- "when": "2026-12-26 13:35:10",
- "build": "DEVLIB_125101"
+ "when": "2026-12-27 04:34:58",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
 }

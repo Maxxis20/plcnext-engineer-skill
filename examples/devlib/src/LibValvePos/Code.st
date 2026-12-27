@@ -93,7 +93,15 @@ ELSE
     END_IF;
     OpPos := zgOpPos;
 END_IF;
-(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)
+ziOpPos := zgOpPos;                (* the checked value: the block works on zgOpPos from here on *)
+(* buttons and the mode (in-outs): read ONCE; the block works on zg<pin>, and a button is cleared at the end only if it was seen: a press written inside the call stays for the next one *)
+zgOpMode := OpMode;
+ziOpMode := zgOpMode;
+zgOpReset := OpReset;
+ziOpReset := zgOpReset;
+zgOpAck := OpAck;
+ziOpAck := zgOpAck;
+(* memory that is not a number (written from outside, or an overflow): thrown away (A4d); a delay sum below 0 too: it would hold its alarm or trip back for years (guardcheck G23) *)
 IF NOT ((PosRef > -5.0) AND (PosRef < 105.0)) THEN
     PosRef := 0.0;
     IF (Pos > -5.0) AND (Pos < 105.0) THEN
@@ -140,7 +148,7 @@ END_IF;
 IF NOT ((zFbv > -1.1E12) AND (zFbv < 1.1E12)) THEN
     zFbv := 0.0;
 END_IF;
-IF NOT ((zSimPos > -1.1E12) AND (zSimPos < 1.1E12)) THEN
+IF NOT ((zSimPos > -5.0) AND (zSimPos < 105.0)) THEN
     zSimPos := 0.0;
     IF (Pos > -1.1E12) AND (Pos < 1.1E12) THEN
         zSimPos := Pos;
@@ -152,22 +160,22 @@ END_IF;
 IF NOT ((zReq > -1.1E12) AND (zReq < 1.1E12)) THEN
     zReq := 0.0;
 END_IF;
-IF NOT ((zDevT > -1.1E12) AND (zDevT < 1.1E12)) THEN
+IF NOT ((zDevT > -0.000001) AND (zDevT < 1.1E12)) THEN
     zDevT := 0.0;
 END_IF;
-IF NOT ((zRngT > -1.1E12) AND (zRngT < 1.1E12)) THEN
+IF NOT ((zRngT > -0.000001) AND (zRngT < 1.1E12)) THEN
     zRngT := 0.0;
 END_IF;
 (* ---- end of the number guards ---- *)
 
 
 (* ---- operator pulses ---- *)
-zRst := OpReset OR (ResetIn AND NOT zRstOld);
+zRst := zgOpReset OR (ResetIn AND NOT zRstOld);
 zRstOld := ResetIn;
-OpReset := FALSE;
-IF OpAck OR zRst THEN                (* a reset acknowledges too *)
+zgOpReset := FALSE;
+IF zgOpAck OR zRst THEN                (* a reset acknowledges too *)
     Unack := FALSE;
-    OpAck := FALSE;
+    zgOpAck := FALSE;
 END_IF;
 
 (* ---- parameters the block can work with: limited and shown (ParLim), never silently.
@@ -211,8 +219,8 @@ IF zClL >= zOpL THEN
     zClL := 5.0;
     ParLim := TRUE;
 END_IF;
-IF (OpMode < 1) OR (OpMode > 2) THEN
-    OpMode := 2;
+IF (zgOpMode < 1) OR (zgOpMode > 2) THEN
+    zgOpMode := 2;
 END_IF;
 
 (* ---- restart: a fault latched before the program stopped still needs its reset; the valve starts from its fail
@@ -246,7 +254,7 @@ ELSE
 END_IF;
 Pos := zFbv;
 zRng := zFbNum AND (zFbv >= -5.0) AND (zFbv <= 105.0);
-Mode := OpMode;
+Mode := zgOpMode;
 
 (* ---- supervision of last cycle's command ---- *)
 PosDev := PosRef - zFbv;
@@ -293,14 +301,14 @@ IF zRst THEN
 END_IF;
 
 (* ---- request of the mode, 0..100 % ---- *)
-IF OpPos > 100.0 THEN
-    OpPos := 100.0;
+IF zgOpPos > 100.0 THEN
+    zgOpPos := 100.0;
 END_IF;
-IF OpPos < 0.0 THEN
-    OpPos := 0.0;
+IF zgOpPos < 0.0 THEN
+    zgOpPos := 0.0;
 END_IF;
-IF OpMode = 1 THEN
-    zReq := OpPos;
+IF zgOpMode = 1 THEN
+    zReq := zgOpPos;
 ELSE
     zReq := zgAutoPos;
     IF zReq > 100.0 THEN
@@ -326,7 +334,7 @@ IF (NOT zIlk) OR Fault THEN
     IF (FirstOut = 0) AND (zFo > 0) AND ((ABS(zReq - zFail) > 0.001) OR (ABS(PosRef - zFail) > 0.001)) THEN
         FirstOut := zFo;
     END_IF;
-    OpPos := zFail;                  (* Man waits for the operator afterwards *)
+    zgOpPos := zFail;                  (* Man waits for the operator afterwards *)
     PosRef := zFail;
 ELSE
     IF (ABS(zReq - PosRef) > 0.001) AND (ABS(zReq - zFail) > 0.001) THEN
@@ -346,9 +354,9 @@ IF Sim THEN
 ELSE
     Out := PosRef;
 END_IF;
-Track := (NOT zIlk) OR Fault OR (OpMode = 1);
-IF OpMode <> 1 THEN
-    OpPos := PosRef;                 (* Auto -> Man without a jump *)
+Track := (NOT zIlk) OR Fault OR (zgOpMode = 1);
+IF zgOpMode <> 1 THEN
+    zgOpPos := PosRef;                 (* Auto -> Man without a jump *)
 END_IF;
 
 Opened := zRng AND (zFbv >= zOpL);
@@ -364,7 +372,7 @@ Status := 0;
 IF zFbv > 1.0 THEN Status := Status + 1; END_IF;
 IF Fault THEN Status := Status + 2; END_IF;
 IF IlkAct THEN Status := Status + 4; END_IF;
-IF OpMode = 1 THEN Status := Status + 8; END_IF;
+IF zgOpMode = 1 THEN Status := Status + 8; END_IF;
 IF Sim THEN Status := Status + 32; END_IF;
 IF Unack THEN Status := Status + 64; END_IF;
 IF ABS(zFbv - PosRef) > 1.0 THEN Status := Status + 256; END_IF;   (* travelling *)
@@ -374,3 +382,18 @@ IF ParLim THEN Status := Status + 1024; END_IF;
 zrFault := Fault;
 zrCode := FaultCode;
 zrFo := FirstOut;
+
+(* ---- in-out pins back: written by guards.py ---- *)
+IF (zgOpMode <> ziOpMode) AND (OpMode = ziOpMode) THEN
+    OpMode := zgOpMode;
+END_IF;
+IF (zgOpPos <> ziOpPos) AND (OpPos = ziOpPos) THEN
+    OpPos := zgOpPos;
+END_IF;
+IF (zgOpReset <> ziOpReset) AND (OpReset = ziOpReset) THEN
+    OpReset := zgOpReset;
+END_IF;
+IF (zgOpAck <> ziOpAck) AND (OpAck = ziOpAck) THEN
+    OpAck := zgOpAck;
+END_IF;
+(* ---- end of the in-out pins ---- *)

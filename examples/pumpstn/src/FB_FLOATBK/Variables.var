@@ -3,6 +3,7 @@ VAR_INPUT
     LoFloat : BOOL;                 (* low float 0.30 m, TRUE = lifted (level at or above); FALSE = dry-run stop *)
     T2 : REAL := 120.0;             (* s: high float still on this long after engaging -> second pump *)
     T3 : REAL := 180.0;             (* s: after a release by the low float, a high float that never dropped engages again only this late *)
+    Release : BOOL;                 (* end the backup now as the low float would (from the station: snore level, dry run) *)
     TS : REAL := 0.1;               (* s of model time per call *)
 END_VAR
 

@@ -1,0 +1,37 @@
+{
+ "test": "R3",
+ "doc": "a motor trip with its contact still open, then warm starts: counted once, no lockout",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:13",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 1.0,
+ "model_s": 85,
+ "pass": true,
+ "checks": [
+  {
+   "name": "trips counted after 0, 1, 2, 3 warm starts",
+   "expected": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "got": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "name": "locked out",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

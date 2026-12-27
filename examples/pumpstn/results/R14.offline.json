@@ -1,0 +1,21 @@
+{
+ "test": "R14",
+ "doc": "dead transmitter, high float hanging, two pumps down to the low float: a wave that frees the float again starts no\n    pump",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 05:08",
+ "library": "blocks bfd35e4fb5ab",
+ "sources": "3daba7112c5e",
+ "wall_s": 5.6,
+ "model_s": 5929,
+ "pass": true,
+ "checks": [
+  {
+   "name": "low floats, of six, after which a pump ran again within 130 s",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

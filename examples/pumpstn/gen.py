@@ -25,6 +25,7 @@ PROGRAM, INSTANCE, NAME = "MAIN", "M", "PUMPSTN"
 CYCLE_MS = 100
 NSLOT = 8                                             # rows of the alarm list on the page
 LIBS = ["LibMotor", "LibMotorVsd", "LibAnalog", "LibPid", "LibTotal"]
+SRC = os.environ.get("PUMPSTN_SRC") or os.path.join(HERE, "src")   # another copy of the sources (a test of old blocks)
 OWN = ["FB_WELL", "FB_FLOATBK", "FB_TLM", "FB_PUMP", "FB_STATION"]
 
 # instance key -> (type, variable prefix after S<s>)
@@ -38,7 +39,7 @@ BIND = {
     "W": {"Clk": "CLK", "QUp": "{up}",
           "Cmd{p}": "S{s}P{p}_Out", "Spd{p}": "S{s}P{p}_SpdRef", "Rev{p}": "S{s}P{p}_Rev"},
     "LT": {"Raw": "S{s}W_LtMa"},
-    "B": {"HiFloat": "S{s}W_HiFloat", "LoFloat": "S{s}W_LoFloat"},
+    "B": {"HiFloat": "S{s}W_HiFloat", "LoFloat": "S{s}W_LoFloat", "Release": "S{s}_BkRel"},
     "S": {"Lvl": "S{s}LT_Pv", "LvlBad": "S{s}LT_Bad", "LvlHigh": "S{s}LT_HH", "HiFloat": "S{s}W_HiFloat",
           "LoFloat": "S{s}W_LoFloat", "OvfSens": "S{s}W_OvfSens", "Flow": "S{s}W_Flow", "Press": "S{s}W_Press",
           "Mains": "S{s}W_Mains", "Supply": "S{s}W_Supply", "FlowSt": "S{s}W_FlowSt AND NOT S{s}_FmNan",
@@ -47,15 +48,17 @@ BIND = {
           "Avail{p}": "S{s}P{p}_Avail", "Ready{p}": "S{s}P{p}_Ready", "Run{p}": "S{s}P{p}_Running",
           "Busy{p}": "S{s}P{p}_Busy", "Vsd{p}": "S{s}P{p}_Vsd", "StartLim{p}": "S{s}P{p}_StartLim",
           "Hrs{p}": "S{s}P{p}_RunHrs", "Spd{p}": "S{s}W_SpdFb{p}", "CurRel{p}": "S{s}P{p}_CurRel",
-          "Pwr{p}": "S{s}P{p}_Pwr", "QNom{p}": "S{s}P{p}_QNom"},
+          "Pwr{p}": "S{s}P{p}_Pwr", "QNom{p}": "S{s}P{p}_QNom", "Cmd{p}": "S{s}P{p}_Out",
+          "Lost{p}": "S{s}P{p}_FbLost", "Dry{p}": "S{s}P{p}_DryRun", "Kept{p}": "S{s}P{p}_KeptOut"},
     "LIC": {"Pv": "S{s}LT_Pv", "PvBad": "S{s}LT_Bad", "TrkOn": "S{s}_TrkOn", "TrkVal": "S{s}_TrkVal",
             "OutLo": "S{s}_NMin"},
     "P": {"Req": "S{s}_Req{p}", "SpdReq": "S{s}_SpdReq", "Force": "S{s}_Force{p}", "RunFb": "S{s}W_RunFb{p}",
           "OvlOk": "S{s}W_OvlOk{p}", "DrvOk": "S{s}W_DrvOk{p}", "SealLeak": "S{s}W_SealLeak{p}",
-          "SpdFb": "S{s}W_SpdFb{p}", "Cur": "S{s}W_Cur{p}", "PwrDrv": "{pwr}", "Supply": "S{s}W_Supply",
+          "SpdFb": "S{s}W_SpdFb{p}", "Cur": "S{s}W_Cur{p}", "PwrDrv": "{pwr}", "Supply": "S{s}_SupOk",
           "LoFloat": "S{s}W_LoFloat", "QShare": "S{s}_QShare{p}", "CapStb": "S{s}_CapStb{p}",
           "FlowOk": "S{s}_FlowOk", "StartOk": "S{s}_StartOk{p}",
-          "CapVal": "S{s}_CapVal", "DayPulse": "DayPulse", "NoMinRun": "S{s}_PdStep <> 0", "SpdMinCtl": "S{s}_NMin"},
+          "CapVal": "S{s}_CapVal", "DayPulse": "DayPulse", "NoMinRun": "S{s}_PdStep <> 0", "SpdMinCtl": "S{s}_NMin",
+          "HiFloat": "S{s}W_HiFloat", "Spare": "S{s}_Spare", "DipOut": "S{s}_DipOut{p}"},
     "T": {"Link": "S{s}_LINK", "V1": "S{s}LT_Pv", "V2": "S{s}W_Flow", "V3": "S{s}W_Press",
           "V4": "TO_REAL(S{s}_State)", "V5": "S{s}_PW", "V6": "S{s}_AW", "V7": "S{s}_M3Day", "V8": "S{s}_KwhDay"},
 }
@@ -87,15 +90,17 @@ KINDS = [
     ("dry", 3, "pump dry-run stop", "none: retries after 10 min"),
     ("starts", 3, "Too many starts: pumps at their start limit", "check set values and inflow"),
     ("fm", 2, "Flow meter fault: no capacity, no blockage search", "check the meter and its cable"),
-    ("psup", 2, "No supply at the pumps (mains signal on)", "check the switchgear and the pump feeders"),
+    ("psup", 2, "No supply at the pumps (mains signal on), or a dip no signal showed", "check the switchgear and the pump feeders"),
     ("nan", 2, "A signal or set value was not a number: refused", "check the device, or who wrote the set value"),
+    ("lofl", 1, "Low float does not drop: a pump ran dry with it lifted", "check the low float on site"),
+    ("pdip", 2, "pump pulls the supply down when it starts: kept out", "check the motor, its starter and cable, then reset"),
 ]
 # (kind, pump (0 = station), condition) per station
 ALARMS = [("ovf", 0, "S{s}_AlmOvf"), ("high", 0, "S{s}LT_AlmHH"), ("hifloat", 0, "S{s}_AlmHiFloat"),
           ("nopump", 0, "S{s}_AlmNoPump"), ("nogen", 0, "S{s}_AlmMainsNoGen"), ("lt", 0, "S{s}_AlmLt"),
           ("mains", 0, "S{s}_AlmMains"), ("com", 0, "S{s}T_AlmCom"), ("storm", 0, "S{s}_AlmStorm"),
           ("hold", 0, "S{s}_AlmHold"), ("starts", 0, "S{s}_AlmStarts"), ("fm", 0, "S{s}_AlmFm"),
-          ("psup", 0, "S{s}_AlmPSup"), ("nan", 0, "S{s}_AlmNan")]
+          ("psup", 0, "S{s}_AlmPSup"), ("nan", 0, "S{s}_AlmNan"), ("lofl", 0, "S{s}_AlmLoFl")]
 for _p in (1, 2, 3):
     ALARMS += [("pfault", _p, "((S{s}P%d_FaultCode > 0) AND (S{s}P%d_FaultCode < 10)) OR (S{s}P%d_FaultCode = 13)"
                 % (_p, _p, _p)),
@@ -103,7 +108,8 @@ for _p in (1, 2, 3):
                ("pdryf", _p, "S{s}P%d_Fault AND (S{s}P%d_FaultCode = 11)" % (_p, _p)),
                ("cap25", _p, "S{s}P%d_CapAlm" % _p),
                ("cap15", _p, "S{s}P%d_CapWarn AND NOT S{s}P%d_CapAlm" % (_p, _p)),
-               ("seal", _p, "S{s}P%d_SealWarn" % _p), ("dry", _p, "S{s}P%d_DryRun" % _p)]
+               ("seal", _p, "S{s}P%d_SealWarn" % _p), ("dry", _p, "S{s}P%d_DryRun" % _p),
+               ("pdip", _p, "S{s}P%d_KeptOut" % _p)]
 
 # pump faceplate (one, shared): values the operator may change there; commands through FCMD
 EDIT = ["OpSpd", "MaxStarts"]
@@ -113,7 +119,7 @@ CMD = {1: "OpStart", 2: "OpStop", 3: "OpReset", 4: "OpAck", 5: "OpCapRst"}
 def pins(typ):
     """[(section, name, type, default)] of a POU, from its Variables.var (VAR_INPUT / VAR_IN_OUT / VAR_OUTPUT)"""
     out, sec = [], None
-    for line in open(os.path.join(HERE, "src", typ, "Variables.var")):
+    for line in open(os.path.join(SRC, typ, "Variables.var")):
         s = line.split("(*")[0].strip()
         if s.startswith("VAR"):
             sec = s.split()[0]
@@ -167,6 +173,19 @@ def params(cfg, st):
                           "OpSpd": 100.0, "MaxStarts": L["max_starts"], "MinRun": L["min_run"],
                           "MinRest": L["min_rest"]}
     return out
+
+
+def FIXED(st, key):
+    """configuration pins of the blocks that are not a setting of the operator: set in the call in every call from
+    stations.json (the unused-pin rule one level up: as page variables MAIN never set, one client write stayed for good; the
+    transmitter's Sim TRUE took the level to 2.31 m in a reader's 20 h run). Not on the page as settings: each is a
+    copy of this value, which the next call writes again"""
+    L = {"LIC": {"Dir": "TRUE", "Sim": "FALSE", "BadAct": "0"},     # pump down on a rising level; bad PV: hold
+         "LT": {"Sim": "FALSE", "Supp": "FALSE", "SubstMode": "0"},  # no simulation, no suppression, hold the last good
+         "S": {"DsValid": "TRUE" if st.get("downstream") else "FALSE"}}
+    if key.startswith("P"):
+        return {"Vsd": "TRUE" if st["pumps"][int(key[1]) - 1]["vsd"] else "FALSE"}
+    return L.get(key, {})
 
 
 def SETV(s):
@@ -241,11 +260,14 @@ def program(cfg):
             # now: their command (this call's for a pump called before, the last call's for one after), their
             # running feedback and the station's request. Counted in the station from running feedback, two hand
             # starts in one call (or one call apart) both passed on a generator for one pump (found by a reader)
-            o2 = ["(S{s}P{q}_Out OR S{s}P{q}_Running OR S{s}_Req{q})".format(s=s, q=q) for q in (1, 2, 3) if q != p]
+            # a running feedback counts only with current (a hanging feedback holds no place: found in another build)
+            o2 = ["(S{s}P{q}_Out OR (S{s}P{q}_Running AND (S{s}P{q}_CurRel >= 10.0)) OR S{s}_Req{q})".format(s=s, q=q)
+                  for q in (1, 2, 3) if q != p]
             n = "S%d_NAllow" % s
             out["StartOk"] = ("S{s}_StartOk{p} AND ((S{s}P{p}_Out OR S{s}P{p}_Running OR S{s}_Req{p}) OR ({n} >= 3) OR "
                               "(({n} = 2) AND NOT ({a} AND {b})) OR (({n} = 1) AND NOT {a} AND NOT {b}))").format(
                 s=s, p=p, n=n, a=o2[0], b=o2[1])
+            out.update(FIXED(st, key))
             return out
         for pin, e in BIND[key].items():
             if "{p}" in pin:
@@ -253,18 +275,26 @@ def program(cfg):
                     out[pin.format(p=p)] = e.format(s=s, p=p, up=upq)
             else:
                 out[pin] = e.format(s=s, up=upq)
+        out.update(FIXED(st, key))
         return out
 
     # ---- variables ----
     v("VAR")
     v("    (* --- time base --- *)")
     v("    WARP : INT := 1 { EHMI };  (* time-warp 1..600: model and every timer of the control run this much faster *)")
-    v("    NSUB : INT { EHMI };  (* calls of everything per task cycle *)")
-    v("    DTS : REAL { EHMI };  (* model seconds per call, at most 1 *)")
+    v("    RSTMARK : INT := 0 { EHMI };  (* restart proof for the tests: not retained, the program never writes it, "
+      "0 again after a warm or cold start *)")
+    v("    SRCID : STRING { EHMI };  (* the fingerprint of src the program was built from (pxproj.py writes it at build"
+      " time; the tests' records name it) *)")
+    v("    LIBID : STRING { EHMI };  (* the same of the library blocks src/Lib* *)")
+    v("    NSUB : INT;  (* calls of everything per task cycle: from WARP, not on the page (a write inside the loop would\n          change its bound) *)")
+    v("    zWarp : INT;  (* WARP read once per call: checked and used is the same number *)")
+    v("    DTS : REAL;  (* model seconds per call, at most 1: from WARP, not on the page (every block of the loop reads it) *)")
     v("    CLK : REAL { EHMI };  (* model clock, s of the day *)")
     R.append("    CLKS : DINT { EHMI };  (* whole seconds of the day *)")
     v("    CLK_H : INT { EHMI };\n    CLK_M : INT { EHMI };")
     v("    CLK_SET : REAL := -1.0 { EHMI };  (* >= 0: set the clock to this many seconds of the day *)")
+    v("    zClkSet : REAL;                    (* CLK_SET read once per call: checked and used is the same number *)")
     R.append("    DAYNO : DINT { EHMI };  (* model days since the start (retained: the clock goes on after a warm start) *)")
     R.append("    MT : DINT { EHMI };  (* model seconds since the start *)")
     v("    DayPulse : BOOL;\n    zFrac : REAL;\n    iSub : INT;\n    iA : INT;\n    iK : INT;\n    xInit : BOOL;")
@@ -274,7 +304,9 @@ def program(cfg):
     v("    FSEL_S : INT { EHMI };\n    FSEL_P : INT { EHMI };")
     v("    FCMD : INT { EHMI };  (* faceplate command: 1 start, 2 stop, 3 reset, 4 ack, 5 capacity baseline reset, 10..12 mode Off / Man / Auto *)")
     v("    FSEL_OLD : INT;\n    POP_LOCK : REAL;\n    xLoad : BOOL;\n    xWr : BOOL;")
+    v("    zFcmd : INT;  (* FCMD and FSEL as read ONCE in this call *)\n    zFsel : INT;")
     v("    ACK_ALL : BOOL { EHMI };\n    ACK_ROW : INT { EHMI };  (* acknowledge the alarm in this row of the list *)")
+    v("    zAckAll : BOOL;\n    zAckRow : INT;  (* ACK_ALL, ACK_ROW read once per call *)")
     v("    N_ALM : INT { EHMI };\n    N_UNACK : INT { EHMI };\n    N_P1 : INT { EHMI };  (* active call-out alarms *)")
     v("    (* --- alarm list: %d alarms; arrays by alarm number --- *)" % NAL)
     for a, ty in (("ALc", "BOOL"), ("ALs", "INT"), ("ALp", "INT"), ("ALk", "INT"), ("ALpr", "INT")):
@@ -326,10 +358,16 @@ def program(cfg):
         v("    QP_%s : %s { EHMI };" % (name, ty))
         if name in EDIT:
             v("    QOP_%s : %s;" % (name, ty))
+    SVALL = set(x for st in stations for x in SETV(st["id"]))
+    SGALL = set(x[0] for st in stations for x in SIGV(st["id"]))
+    IOV = {(typ, name) for _, typ, _ in INST for sec, name, ty, _ in pins(typ) if sec == "VAR_IN_OUT" and ty == "REAL"}
     for st in stations:
         for n in SETV(st["id"]):
             v("    %s_ok : REAL;" % n)
+            if any(n.endswith("_" + nm) for _, nm in IOV):
+                v("    %s_in : REAL;" % n)
         for n, bad, _ in SIGV(st["id"]):
+            v("    %s_c : REAL;                   (* the checked copy the control reads *)" % n)
             if bad.endswith("_ok"):
                 v("    %s : REAL;" % bad)
     v("    GD_INIT : BOOL;  (* the guards' start values are set (not retained: set again after every start) *)")
@@ -351,6 +389,8 @@ def program(cfg):
 
     c("(* Generated by gen.py from stations.json: do not edit, change stations.json or gen.py and generate again.")
     c("   %d station(s). Order per call: plant model, transmitter, float backup, station control, level controller,\n   pumps, telemetry. *)" % len(stations))
+    c("SRCID := '';   (* build fingerprint: the sources, written by pxproj.py into the built project *)")
+    c("LIBID := '';   (* build fingerprint: the library blocks *)")
     c("""IF NOT xInit THEN
     xInit := TRUE;""")
     for n, s, p, kn, pr, cond in al:
@@ -358,17 +398,17 @@ def program(cfg):
     c("END_IF;")
     c("""
 (* ---- time base ---- *)
-IF WARP < 1 THEN
+zWarp := WARP;                       (* a client's write between check and use cannot reach the time base *)
+IF zWarp < 1 THEN
+    zWarp := 1;
     WARP := 1;
 END_IF;
-IF WARP > 600 THEN
+IF zWarp > 600 THEN
+    zWarp := 600;
     WARP := 600;
 END_IF;
-NSUB := (WARP + 9) / 10;
-IF NSUB < 1 THEN
-    NSUB := 1;
-END_IF;
-DTS := %s * TO_REAL(WARP) / TO_REAL(NSUB);
+NSUB := (zWarp + 9) / 10;
+DTS := %s * TO_REAL(zWarp) / TO_REAL(NSUB);
 BLINK_T := BLINK_T + %s;
 IF BLINK_T >= 0.5 THEN
     BLINK_T := 0.0;
@@ -382,7 +422,10 @@ END_IF;
 """ % ((lit("REAL", CYCLE_MS / 1000.0),) * 3))
 
     c("(* ---- faceplate command to the selected pump ---- *)")
-    c("IF FCMD <> 0 THEN\n    CASE FSEL OF")
+    c("(* FCMD and FSEL are read once: a command or a selection a client writes inside the call is not half applied,"
+      "\n   and FCMD is cleared only if it still holds the command read: a new one waits for the next call *)")
+    c("zFcmd := FCMD;\nzFsel := FSEL;")
+    c("IF zFcmd <> 0 THEN\n    CASE zFsel OF")
     have = {x[1] for x in P["FB_PUMP"] if x[0] == "VAR_IN_OUT"}
     for i, st in enumerate(stations):
         for p in (1, 2, 3):
@@ -390,9 +433,9 @@ END_IF;
             t = "S%dP%d" % (st["id"], p)
             for code, pin in sorted(CMD.items()):
                 if pin in have:
-                    c("            IF FCMD = %d THEN\n                %s_%s := TRUE;\n            END_IF;" % (code, t, pin))
-            c("            IF (FCMD >= 10) AND (FCMD <= 12) THEN\n                %s_OpMode := FCMD - 10;\n            END_IF;" % t)
-    c("    END_CASE;\n    FCMD := 0;\nEND_IF;\n")
+                    c("            IF zFcmd = %d THEN\n                %s_%s := TRUE;\n            END_IF;" % (code, t, pin))
+            c("            IF (zFcmd >= 10) AND (zFcmd <= 12) THEN\n                %s_OpMode := zFcmd - 10;\n            END_IF;" % t)
+    c("    END_CASE;\n    IF FCMD = zFcmd THEN\n        FCMD := 0;\n    END_IF;\nEND_IF;\n")
 
     for st in stations:                                # test hook: a NaN into a set value, as a field bus could write it
         s = st["id"]
@@ -420,10 +463,13 @@ END_IF;
               % (n, n, n, n, n, n, s))
     c("FOR iSub := 1 TO NSUB DO")
     c("""    (* model clock *)
-    IF CLK_SET >= 0.0 THEN
-        CLKS := TO_DINT(CLK_SET);
+    zClkSet := CLK_SET;
+    IF (zClkSet > -0.5) AND (zClkSet < 86400.0) THEN     (* not ">= 0": a NaN passes that; out of the day: refused *)
+        CLKS := TO_DINT(zClkSet);
         zFrac := 0.0;
         CLK_SET := -1.0;
+    ELSIF zClkSet <> -1.0 THEN
+        CLK_SET := -1.0;                                    (* no number, or out of the day *)
     END_IF;
     DayPulse := FALSE;
     zFrac := zFrac + DTS;
@@ -457,10 +503,13 @@ END_IF;
                 for bit, cond in enumerate(["S%dLT_AlmHH", "S%d_AlmOvf", "S%d_AlmHiFloat", "S%d_AlmNoPump", "S%d_AlmLt",
                                             "S%d_AlmMains", "S%d_AlmStorm", "S%d_AlmHold"]):
                     c(ind + "IF %s THEN\n        S%d_AW := S%d_AW + %d.0;\n    END_IF;" % (cond % s, s, s, 2 ** bit))
-                c(ind + "S%d_AW := S%d_AW + 256.0 * TO_REAL(S%d_AP);   (* above the bits: the highest active alarm priority *)" % (s, s, s))
-            for name, e in b.items():
+                c(ind + "S%d_AW := S%d_AW + 256.0 * TO_REAL(LIMIT(0, S%d_AP, 9));   (* above the bits: the highest active alarm priority (a client may write it) *)" % (s, s, s))
+            for name, e in b.items():                    # a guarded set value in a binding: its checked copy
+                e = re.sub(r"\b(S\d\w+)\b", lambda m: m.group(1) + ("_ok" if m.group(1) in SVALL else
+                                                                       "_c" if m.group(1) in SGALL else ""), e)
                 c(ind + "%s := %s;" % (var(s, key, name), e))
-            args = []
+            args, back = [], []
+            sv = set(SETV(s))
             for sec, name, ty, dflt in P[typ]:
                 if sec == "VAR_OUTPUT":
                     continue
@@ -468,6 +517,15 @@ END_IF;
                     args.append("TS := DTS")
                 elif ty.startswith("STRING"):
                     args.append("%s := 'm'" % name)
+                elif var(s, key, name) in sv:
+                    # a guarded set value: the block gets the checked copy, never the variable a client may write
+                    # in the middle of the call; an in-out goes back only when the block changed it and no client
+                    # wrote the variable meanwhile (that write is checked in the next call)
+                    n = var(s, key, name)
+                    args.append("%s := %s_ok" % (name, n))
+                    if sec == "VAR_IN_OUT":
+                        c(ind + "%s_in := %s_ok;" % (n, n))
+                        back.append(ind + "IF (%s_ok <> %s_in) AND (%s = %s_in) THEN\n%s    %s := %s_ok;\n%sEND_IF;" % (n, n, n, n, ind, n, n, ind))
                 else:
                     args.append("%s := %s" % (name, var(s, key, name)))
             lines, cur = [], ind + "fbS%d%s(" % (s, key)
@@ -479,15 +537,18 @@ END_IF;
                 cur += piece
             lines.append(cur)
             c("\n".join(lines))
+            for x in back:
+                c(x)
             for sec, name, ty, dflt in P[typ]:
                 if sec == "VAR_OUTPUT" and var(s, key, name) in used:
                     c(ind + "%s := fbS%d%s.%s;" % (var(s, key, name), s, key, name))
             if key == "W":                               # a signal that is not a number is refused as a bad value
                 c(ind + "S%d_FmNan := FALSE;" % s)
-                for n, bad, extra in SIGV(s):
-                    keep = ("\n%sELSE\n%s    %s := %s;" % (ind, ind, bad, n)) if bad.endswith("_ok") else ""
-                    c(ind + "IF NOT ((%s > -1.1E12) AND (%s < 1.1E12)) THEN\n%s    %s := %s;%s\n%s    S%d_NanT := 60.0;%s\n%sEND_IF;"
-                      % (n, n, ind, n, bad, ("\n" + ind + "    " + extra) if extra else "", ind, s, keep, ind))
+                for n, bad, extra in SIGV(s):          # read once into a copy, the copy checked and used
+                    keep = ("\n%sELSE\n%s    %s := %s_c;" % (ind, ind, bad, n)) if bad.endswith("_ok") else ""
+                    c(ind + "%s_c := %s;" % (n, n))
+                    c(ind + "IF NOT ((%s_c > -1.1E12) AND (%s_c < 1.1E12)) THEN\n%s    %s_c := %s;\n%s    %s := %s_c;%s\n%s    S%d_NanT := 60.0;%s\n%sEND_IF;"
+                      % (n, n, ind, n, bad, ind, n, n, ("\n" + ind + "    " + extra) if extra else "", ind, s, keep, ind))
                 c(ind + "IF S%d_NanT > 0.0 THEN\n%s    S%d_NanT := S%d_NanT - DTS;\n%sEND_IF;\n%sS%d_AlmNan := S%d_NanT > 0.0;"
                   % (s, ind, s, s, ind, ind, s, s))
             if key == "T":                               # what the overview shows of the alarms: from the received word only
@@ -507,8 +568,10 @@ END_IF;
     c("\n(* ---- alarm list: a new alarm is unacknowledged and gets the model time; rows sorted by priority ---- *)")
     for n, s, p, kn, pr, cond in al:
         c("ALc[%d] := %s;" % (n, cond))
-    c("""IF (ACK_ROW >= 1) AND (ACK_ROW <= %d) THEN
-    CASE ACK_ROW OF""" % NSLOT)
+    c("""zAckAll := ACK_ALL;                  (* read once: a write inside the call waits for the next call *)
+zAckRow := ACK_ROW;
+IF (zAckRow >= 1) AND (zAckRow <= %d) THEN
+    CASE zAckRow OF""" % NSLOT)
     for r in range(1, NSLOT + 1):
         c("        %d:\n            iA := SL%dN;" % (r, r))
     c("""    END_CASE;
@@ -516,7 +579,9 @@ END_IF;
         ALu[iA] := FALSE;
     END_IF;
 END_IF;
-ACK_ROW := 0;
+IF ACK_ROW = zAckRow THEN
+    ACK_ROW := 0;
+END_IF;
 N_ALM := 0;
 N_UNACK := 0;
 N_P1 := 0;
@@ -533,7 +598,7 @@ FOR iA := 1 TO %d DO
     IF ALc[iA] OR (MT - AL_T0 >= 360) THEN
         ALa[iA] := ALc[iA];
     END_IF;
-    IF ACK_ALL THEN
+    IF zAckAll THEN
         ALu[iA] := FALSE;
     END_IF;
     IF ALa[iA] THEN
@@ -547,12 +612,12 @@ FOR iA := 1 TO %d DO
     END_IF;
 END_FOR;""" % (NAL, NAL))
     if "OpAck" in have:
-        c("IF ACK_ALL THEN")
+        c("IF zAckAll THEN")
         for st in stations:
             for p in (1, 2, 3):
                 c("    S%dP%d_OpAck := TRUE;" % (st["id"], p))
         c("END_IF;")
-    c("ACK_ALL := FALSE;")
+    c("IF ACK_ALL = zAckAll THEN\n    ACK_ALL := FALSE;\nEND_IF;")
     for r in range(1, NSLOT + 1):
         c("SL%dN := 0;" % r)
     for st in stations:
@@ -581,7 +646,7 @@ END_IF;""" % ((r,) * 17))
 (* ---- pump faceplate, one for all pumps: the selected pump's values are copied to QP_*; a value the operator
    changed on the page (QP differs from the last copy) is written to the pump, otherwise QP follows the pump.
    FSEL is one variable of the controller: every browser shows the same pump. ---- *)
-xLoad := FSEL <> FSEL_OLD;
+xLoad := zFsel <> FSEL_OLD;
 IF xLoad THEN
     POP_LOCK := 1.0;
 ELSIF POP_LOCK > 0.0 THEN
@@ -590,7 +655,7 @@ END_IF;
 xWr := NOT xLoad AND (POP_LOCK <= 0.0);
 FSEL_S := 0;
 FSEL_P := 0;
-CASE FSEL OF""")
+CASE zFsel OF""")
     for i, st in enumerate(stations):
         for p in (1, 2, 3):
             t = "S%dP%d" % (st["id"], p)
@@ -608,20 +673,42 @@ CASE FSEL OF""")
     c("END_CASE;")
     for name in EDIT:
         c("QOP_%s := QP_%s;" % (name, name))
-    c("FSEL_OLD := FSEL;\nIF (FSEL < 0) OR (FSEL > %d) THEN\n    FSEL := 0;\nEND_IF;" % (len(stations) * 3))
+    c("FSEL_OLD := zFsel;\nIF ((zFsel < 0) OR (zFsel > %d)) AND (FSEL = zFsel) THEN\n    FSEL := 0;\nEND_IF;" % (len(stations) * 3))
     return "\n".join(V) + "\n", "\n".join(C) + "\n"
+
+
+def fb_reads(code):
+    """a page copy of a block's output (X := fbY.Z) read BEFORE its copy in the call is last call's value, and the
+    page may have written it in between: such a read takes fbY.Z itself, the same number, out of reach of a client
+    (a pump's Out written once from the page reached the model's contactor and the station's start gate;
+    offline/outcheck.py, offline/midcheck.py M5)"""
+    lines = code.split("\n")
+    first, src = {}, {}
+    for i, l in enumerate(lines):
+        m = re.match(r"^\s*(\w+) := (fb\w+\.\w+);\s*(\(\*.*)?$", l)
+        if m and m.group(1) not in first:
+            first[m.group(1)], src[m.group(1)] = i, m.group(2)
+    for i, l in enumerate(lines):
+        if "(*" in l and ":=" not in l.split("(*")[0]:
+            continue
+        head, sep, rhs = l.partition(":=") if re.match(r"^\s*[\w.\[\]]+\s*:=", l) else ("", "", l)
+        new = re.sub(r"\b(S\d\w*)\b", lambda m: src[m.group(1)] if m.group(1) in first and i < first[m.group(1)]
+                     else m.group(1), rhs)
+        lines[i] = head + sep + new
+    return "\n".join(lines)
 
 
 def main():
     cfg = json.load(open(os.path.join(HERE, "stations.json")))
     var, code = program(cfg)
+    code = fb_reads(code)
     names = [m.group(1).upper() for m in re.finditer(r"^\s+(\w+)\s*:", var, re.M)]
     dup = sorted({n for n in names if names.count(n) > 1})
     clash = sorted(set(names) & ({"SEL", "LEN", "NEG", "RS", "DT", "T", "EN", "ENO", "IN", "OUT", "TIME", "DATE", PROGRAM}
                                 | {x.upper() for x in LIBS + OWN}))
     if dup or clash:
         sys.exit("MAIN: names clash (the tool compares names without case): %s" % ", ".join(dup + clash))
-    d = os.path.join(HERE, "src", PROGRAM)
+    d = os.path.join(SRC, PROGRAM)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "Variables.var"), "w").write(var)
     open(os.path.join(d, "Code.st"), "w").write(code)
@@ -636,6 +723,8 @@ def main():
         "target": {"ip": os.environ.get("PLC_HOST") or cfg.get("controller", {}).get("ip", "192.168.1.10")},
         "hmi_server": {"login": False, "rest": True},
     }
+    if os.environ.get("OPCUA_VISIBILITY"):            # "all" only for the in-PLC pin test (pintest.py): block
+        spec["opcua"] = {"visibility": os.environ["OPCUA_VISIBILITY"]}   # inputs over OPC UA; the example sets none
     if os.path.exists(os.path.join(HERE, "hmi.py")):
         spec["hmi"] = "hmi.py"
     json.dump(spec, open(os.path.join(HERE, "program.json"), "w"), indent=1)

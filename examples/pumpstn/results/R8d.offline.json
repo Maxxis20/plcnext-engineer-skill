@@ -1,0 +1,89 @@
+{
+ "test": "R8d",
+ "doc": "Pump02 pulls the supply down 5 s after each of its starts, the voltage signal does not show it: it is kept out\n    with its own alarm, the others pump on; after a reset it runs again. The same dips without a link to a start keep\n    no pump out",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 05:02",
+ "library": "blocks bfd35e4fb5ab",
+ "sources": "3daba7112c5e",
+ "wall_s": 34.6,
+ "model_s": 3340,
+ "pass": true,
+ "checks": [
+  {
+   "name": "dips in 6 h",
+   "expected": "1..4",
+   "got": 2,
+   "ok": true
+  },
+  {
+   "name": "fault codes: Pump02 alone kept out (14)",
+   "expected": [
+    0,
+    14,
+    0
+   ],
+   "got": [
+    0,
+    14,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "name": "pumps running at most in the last 30 min, overflow m3",
+   "expected": "2, < 100",
+   "got": [
+    2,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "warm start: still out",
+   "expected": 14,
+   "got": 14,
+   "ok": true
+  },
+  {
+   "name": "after the reset it runs",
+   "expected": "within 1 h",
+   "got": 27280,
+   "ok": true
+  },
+  {
+   "name": "two dips with good runs of 200 s in between: fault codes",
+   "expected": [
+    0,
+    0,
+    0
+   ],
+   "got": [
+    0,
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "name": "six dips 60 s after the last start: all three run",
+   "expected": "within 1800 s",
+   "got": 1216,
+   "ok": true
+  },
+  {
+   "name": "a dip after every second start, whichever pump: kept out, running",
+   "expected": "<= 1, >= 2",
+   "got": [
+    [
+     false,
+     false,
+     false
+    ],
+    2
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

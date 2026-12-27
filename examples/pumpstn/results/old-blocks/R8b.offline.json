@@ -1,0 +1,75 @@
+{
+ "test": "R8b",
+ "doc": "the ready contacts of the drives come late, or go before the voltage: no fault, a pump runs again; a real drive\n    fault is one",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:13",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 3.9,
+ "model_s": 2046,
+ "pass": false,
+ "checks": [
+  {
+   "name": "dip 1 s, ready 5 s later: a pump runs again, pump faults",
+   "expected": "within 900 s, none",
+   "got": [
+    239,
+    [
+     true,
+     true,
+     false
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "name": "dip 2 s, ready 5 s later: a pump runs again, pump faults",
+   "expected": "within 900 s, none",
+   "got": [
+    240,
+    [
+     true,
+     true,
+     false
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "name": "mains failure 60 s, ready gone 1 s before, back 20 s late: a pump runs again, pump faults",
+   "expected": "within 900 s, none",
+   "got": [
+    299,
+    [
+     true,
+     true,
+     false
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "name": "a real drive fault on Pump01: its fault, another pump runs",
+   "expected": "within 20 s, within 120 s",
+   "got": [
+    1,
+    14
+   ],
+   "ok": true
+  },
+  {
+   "name": "drives ready 10 s after a dip: call-out 'no pump can run'",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "ready contact of Pump01 gone 10 s in every minute, 30 min: fault reported",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

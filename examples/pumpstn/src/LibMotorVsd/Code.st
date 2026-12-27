@@ -45,7 +45,8 @@ END_IF;
    ramp); SpdDevLim below 0 (0 = no supervision); AtSpdBand below 0 (0) ---- *)
 zFbTm := FbTime;
 zFbLs := FbLoss;
-ParLim := (MaxStarts > 32) OR (MaxStarts < 0);
+ParLim := (MaxStarts > 32) OR (MaxStarts < 0) OR (StartWin > 1000000.0) OR (StartWin < 0.0)   (* a negative window: no start limit *)
+    OR (MaintHrs < 0.0);
 IF zFbTm < TS THEN
     zFbTm := TS;                     (* a supervision time below one cycle: one cycle *)
     ParLim := TRUE;
@@ -278,7 +279,8 @@ IF zMax >= 1 THEN
 ELSE
     zNth := 1000000.0;
 END_IF;
-StartInh := zNth < StartWin;
+StartInh := (zNth < 1000000.0) AND (zNth < StartWin);   (* 1E6 = no start yet: never inside a window, however long
+                                                         (a window above 1E6 s works as 1E6 s, ParLim) *)
 IF StartInh THEN
     StartWait := StartWin - zNth;
 ELSE
@@ -324,6 +326,12 @@ ELSE
 END_IF;
 (* a start: refused by the start limit or a drive that is not ready (every mode) or a missing permissive (Man,
    Auto). A request during a ramp stop is no start: the drive still turns, the ramp turns round *)
+(* leaving Sim with the run command on closes the real contactor: that is a start. It passes the same gate as any
+   start (start limit, permissives; interlocks act as always) and is counted; refused: the motor stops *)
+IF zSimPrev AND NOT Sim AND zCmd THEN
+    zCmd := FALSE;
+END_IF;
+zSimPrev := Sim;
 IF zWant AND NOT zCmd THEN
     IF StartInh OR (NOT zDrvR) OR ((zMode <> 3) AND NOT zPerm) THEN
         zWant := FALSE;
@@ -362,10 +370,12 @@ END_IF;
 (* ---- command: start, run, ramp stop or stop at once ---- *)
 IF zWant AND NOT zCmd THEN
     FirstOut := 0;                   (* the next start clears the first-out *)
-    FOR iA := 1 TO 31 DO
-        zA[33 - iA] := zA[32 - iA];
-    END_FOR;
-    zA[1] := 0.0;
+    IF NOT Sim THEN                  (* a start in simulation drives nothing (Out held 0): not in the start history *)
+        FOR iA := 1 TO 31 DO
+            zA[33 - iA] := zA[32 - iA];
+        END_FOR;
+        zA[1] := 0.0;
+    END_IF;
 END_IF;
 IF zWant THEN
     zCmd := TRUE;

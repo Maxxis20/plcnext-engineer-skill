@@ -1,0 +1,27 @@
+{
+ "test": "R12b",
+ "doc": "a welded contactor of the fixed-speed pump on the generator (one pump allowed): it turns, with current, and keeps\n    the place: no second pump",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:14",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 4.4,
+ "model_s": 3898,
+ "pass": true,
+ "checks": [
+  {
+   "name": "Pump03 welded: pumps turning on the generator at a time",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "name": "the welded pump turns",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -19,22 +19,22 @@
     "TZ1_FaultCode": 1,
     "TZ1_OpMode": 1,
     "TZ1_PosRef": 0.0,
-    "TQ1_Total": 200046.1875,
+    "TQ1_Total": 200046.6875,
     "TQ1_TotalDay": 10.0,
-    "TQ1_TotalPrev": 10.0,
+    "TQ1_TotalPrev": 10.5,
     "TQ1_Pulses": 32,
     "TQ1_Rolls": 3,
     "TQ1_Cutoff": 0.7,
     "TQ1_PulseQty": 2.0,
     "TQ1_SimFlow": 1.5,
-    "t": 31.1
+    "t": 32.4
    }
   },
   {
    "check": "Stop and warm start from the cockpit",
    "ok": true,
    "value": [
-    "CPU load (core 2): 2"
+    "CPU load (core 2): 3"
    ]
   },
   {
@@ -52,15 +52,15 @@
     "TZ1_FaultCode": 1,
     "TZ1_OpMode": 1,
     "TZ1_PosRef": 0.0,
-    "TQ1_Total": 200046.1875,
+    "TQ1_Total": 200046.6875,
     "TQ1_TotalDay": 10.0,
-    "TQ1_TotalPrev": 10.0,
+    "TQ1_TotalPrev": 10.5,
     "TQ1_Pulses": 32,
     "TQ1_Rolls": 3,
     "TQ1_Cutoff": 0.7,
     "TQ1_PulseQty": 2.0,
     "TQ1_SimFlow": 0.0,
-    "t": 20.3
+    "t": 17.3
    }
   },
   {
@@ -78,15 +78,15 @@
     "TZ1_FaultCode": 1,
     "TZ1_OpMode": 1,
     "TZ1_PosRef": 0.0,
-    "TQ1_Total": 200046.1875,
+    "TQ1_Total": 200046.6875,
     "TQ1_TotalDay": 10.0,
-    "TQ1_TotalPrev": 10.0,
+    "TQ1_TotalPrev": 10.5,
     "TQ1_Pulses": 32,
     "TQ1_Rolls": 3,
     "TQ1_Cutoff": 0.7,
     "TQ1_PulseQty": 2.0,
     "TQ1_SimFlow": 0.0,
-    "t": 20.3
+    "t": 17.3
    }
   },
   {
@@ -104,15 +104,15 @@
     "TZ1_FaultCode": 1,
     "TZ1_OpMode": 1,
     "TZ1_PosRef": 0.0,
-    "TQ1_Total": 200046.1875,
+    "TQ1_Total": 200046.6875,
     "TQ1_TotalDay": 10.0,
-    "TQ1_TotalPrev": 10.0,
+    "TQ1_TotalPrev": 10.5,
     "TQ1_Pulses": 32,
     "TQ1_Rolls": 3,
     "TQ1_Cutoff": 0.7,
     "TQ1_PulseQty": 2.0,
     "TQ1_SimFlow": 0.0,
-    "t": 20.3
+    "t": 17.3
    }
   },
   {
@@ -130,15 +130,15 @@
     "TZ1_FaultCode": 1,
     "TZ1_OpMode": 1,
     "TZ1_PosRef": 0.0,
-    "TQ1_Total": 200046.1875,
+    "TQ1_Total": 200046.6875,
     "TQ1_TotalDay": 10.0,
-    "TQ1_TotalPrev": 10.0,
+    "TQ1_TotalPrev": 10.5,
     "TQ1_Pulses": 32,
     "TQ1_Rolls": 3,
     "TQ1_Cutoff": 0.7,
     "TQ1_PulseQty": 2.0,
     "TQ1_SimFlow": 0.0,
-    "t": 20.3
+    "t": 17.3
    }
   },
   {
@@ -148,7 +148,7 @@
     "TS1_Fault": false,
     "TZ1_Fault": false,
     "TS1_RunCmd": false,
-    "t": 20.8
+    "t": 17.9
    }
   },
   {
@@ -216,7 +216,7 @@
  ],
  "stimulus": [
   {
-   "t": 21.5,
+   "t": 22.8,
    "set": {
     "TS1_AutoCmd": false,
     "TS1_RunFb": false,
@@ -250,32 +250,32 @@
    }
   },
   {
-   "t": 21.8,
+   "t": 23.2,
    "set": {
     "TS1_OpReset": true
    }
   },
   {
-   "t": 22.4,
+   "t": 23.7,
    "set": {
     "TS1_OpSpd": 33.0,
     "TS1_SpdMin": 25.0
    }
   },
   {
-   "t": 22.4,
+   "t": 23.7,
    "set": {
     "TS1_DrvOk": false
    }
   },
   {
-   "t": 22.5,
+   "t": 23.8,
    "set": {
     "TS1_DrvOk": true
    }
   },
   {
-   "t": 22.6,
+   "t": 23.8,
    "set": {
     "TZ1_AutoPos": 0.0,
     "TZ1_PosFb": 0.0,
@@ -294,26 +294,26 @@
    }
   },
   {
-   "t": 22.9,
+   "t": 24.2,
    "set": {
     "TZ1_OpReset": true
    }
   },
   {
-   "t": 23.5,
+   "t": 24.7,
    "set": {
     "TZ1_DevTime": 1.0,
     "TZ1_OpMode": 1
    }
   },
   {
-   "t": 23.8,
+   "t": 25.0,
    "set": {
     "TZ1_OpPos": 50.0
    }
   },
   {
-   "t": 25.1,
+   "t": 26.3,
    "set": {
     "TQ1_Flow": 0.0,
     "TQ1_FlowBad": false,
@@ -331,13 +331,13 @@
    }
   },
   {
-   "t": 25.4,
+   "t": 26.6,
    "set": {
     "TQ1_OpReset": true
    }
   },
   {
-   "t": 26.0,
+   "t": 27.2,
    "set": {
     "TQ1_Cutoff": 0.7,
     "TQ1_PulseQty": 2.0,
@@ -345,25 +345,25 @@
    }
   },
   {
-   "t": 26.0,
+   "t": 27.2,
    "set": {
     "TQ1_Flow": 5.0
    }
   },
   {
-   "t": 28.1,
+   "t": 29.2,
    "set": {
     "TQ1_OpReset": true
    }
   },
   {
-   "t": 30.1,
+   "t": 31.3,
    "set": {
     "TQ1_Flow": 0.0
    }
   },
   {
-   "t": 20.3,
+   "t": 17.4,
    "set": {
     "TS1_OpReset": true,
     "TZ1_OpReset": true
@@ -372,80 +372,76 @@
  ],
  "samples": [
   {
-   "TS1_Fault": false,
-   "t": 22.4
-  },
-  {
    "TS1_Fault": true,
-   "t": 22.5
+   "t": 23.8
   },
   {
    "TZ1_Fault": false,
-   "t": 23.9
+   "t": 25.1
   },
   {
    "TZ1_Fault": false,
-   "t": 24.0
+   "t": 25.2
   },
   {
    "TZ1_Fault": false,
-   "t": 24.0
+   "t": 25.2
   },
   {
    "TZ1_Fault": false,
-   "t": 24.1
+   "t": 25.3
   },
   {
    "TZ1_Fault": false,
-   "t": 24.2
+   "t": 25.4
   },
   {
    "TZ1_Fault": false,
-   "t": 24.3
+   "t": 25.4
   },
   {
    "TZ1_Fault": false,
-   "t": 24.3
+   "t": 25.5
   },
   {
    "TZ1_Fault": false,
-   "t": 24.4
+   "t": 25.6
   },
   {
    "TZ1_Fault": false,
-   "t": 24.5
+   "t": 25.7
   },
   {
    "TZ1_Fault": false,
-   "t": 24.5
+   "t": 25.8
   },
   {
    "TZ1_Fault": false,
-   "t": 24.6
+   "t": 25.8
   },
   {
    "TZ1_Fault": false,
-   "t": 24.7
+   "t": 25.9
   },
   {
    "TZ1_Fault": false,
-   "t": 24.8
+   "t": 26.0
   },
   {
    "TZ1_Fault": false,
-   "t": 24.8
+   "t": 26.1
   },
   {
    "TZ1_Fault": false,
-   "t": 24.9
+   "t": 26.1
   },
   {
    "TZ1_Fault": false,
-   "t": 25.0
+   "t": 26.2
   },
   {
    "TZ1_Fault": true,
-   "t": 25.1
+   "t": 26.3
   },
   {
    "TS1_Fault": true,
@@ -459,15 +455,15 @@
    "TZ1_FaultCode": 1,
    "TZ1_OpMode": 1,
    "TZ1_PosRef": 0.0,
-   "TQ1_Total": 200046.1875,
+   "TQ1_Total": 200046.6875,
    "TQ1_TotalDay": 10.0,
-   "TQ1_TotalPrev": 10.0,
+   "TQ1_TotalPrev": 10.5,
    "TQ1_Pulses": 32,
    "TQ1_Rolls": 3,
    "TQ1_Cutoff": 0.7,
    "TQ1_PulseQty": 2.0,
    "TQ1_SimFlow": 1.5,
-   "t": 31.1
+   "t": 32.4
   },
   {
    "TS1_Fault": true,
@@ -481,21 +477,21 @@
    "TZ1_FaultCode": 1,
    "TZ1_OpMode": 1,
    "TZ1_PosRef": 0.0,
-   "TQ1_Total": 200046.1875,
+   "TQ1_Total": 200046.6875,
    "TQ1_TotalDay": 10.0,
-   "TQ1_TotalPrev": 10.0,
+   "TQ1_TotalPrev": 10.5,
    "TQ1_Pulses": 32,
    "TQ1_Rolls": 3,
    "TQ1_Cutoff": 0.7,
    "TQ1_PulseQty": 2.0,
    "TQ1_SimFlow": 0.0,
-   "t": 20.3
+   "t": 17.3
   },
   {
    "TS1_Fault": false,
    "TZ1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 20.8
+   "t": 17.9
   }
  ],
  "restored": {
@@ -556,6 +552,8 @@
   "TQ1_RollOver": 1000000,
   "TQ1_PulseQty": 10.0
  },
- "when": "2026-12-26 13:59:25",
- "build": "DEVLIB_125101"
+ "when": "2026-12-27 04:58:50",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
 }

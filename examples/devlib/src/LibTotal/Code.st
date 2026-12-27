@@ -71,7 +71,12 @@ ELSE
         zgTS := 0.1;
     END_IF;
 END_IF;
-(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)
+(* buttons and the mode (in-outs): read ONCE; the block works on zg<pin>, and a button is cleared at the end only if it was seen: a press written inside the call stays for the next one *)
+zgOpReset := OpReset;
+ziOpReset := zgOpReset;
+zgOpAck := OpAck;
+ziOpAck := zgOpAck;
+(* memory that is not a number (written from outside, or an overflow): thrown away (A4d); a delay sum below 0 too: it would hold its alarm or trip back for years (guardcheck G23) *)
 IF NOT ((Total > -1.1E12) AND (Total < 1.1E12)) THEN
     Total := 0.0;
 END_IF;
@@ -132,12 +137,12 @@ IF NOT zFirst THEN
 END_IF;
 
 (* ---- pulses ---- *)
-zRst := OpReset OR (ResetIn AND NOT zRstOld);
+zRst := zgOpReset OR (ResetIn AND NOT zRstOld);
 zRstOld := ResetIn;
-OpReset := FALSE;
-IF OpAck OR zRst THEN                (* a reset acknowledges too *)
+zgOpReset := FALSE;
+IF zgOpAck OR zRst THEN                (* a reset acknowledges too *)
     Unack := FALSE;
-    OpAck := FALSE;
+    zgOpAck := FALSE;
 END_IF;
 
 (* ---- parameters the block can work with: limited and shown (ParLim), never silently.
@@ -302,3 +307,12 @@ IF Sim THEN Status := Status + 32; END_IF;
 IF Unack THEN Status := Status + 64; END_IF;
 IF (NOT Run OR zLow) AND NOT (zBad AND NOT zSub) THEN Status := Status + 256; END_IF;
 IF ParLim THEN Status := Status + 1024; END_IF;
+
+(* ---- in-out pins back: written by guards.py ---- *)
+IF (zgOpReset <> ziOpReset) AND (OpReset = ziOpReset) THEN
+    OpReset := zgOpReset;
+END_IF;
+IF (zgOpAck <> ziOpAck) AND (OpAck = ziOpAck) THEN
+    OpAck := zgOpAck;
+END_IF;
+(* ---- end of the in-out pins ---- *)

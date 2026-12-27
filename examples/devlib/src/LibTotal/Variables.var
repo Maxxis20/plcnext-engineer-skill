@@ -13,7 +13,7 @@ VAR_INPUT
     Preset : REAL;                  (* > 0: Done while TotalDay is at or above it (a batch quantity); 0 = none *)
     RollOver : DINT := 1000000;     (* whole units: Total starts again at 0 here and Rolls counts it *)
     PulseQty : REAL := 10.0;        (* units per pulse of the output Pulse; 0 = no pulses *)
-    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+    TS : REAL := 0.1;               (* cycle time of the calling task, s: exactly it (larger: timers run fast; smaller: every delay runs slow) *)
 END_VAR
 
 VAR_IN_OUT
@@ -82,5 +82,9 @@ VAR RETAIN
     zgPreset : REAL := 0.0;
     zgPulseQty : REAL := 10.0;
     zgTS : REAL := 0.1;
+    zgOpReset : BOOL;
+    ziOpReset : BOOL;
+    zgOpAck : BOOL;
+    ziOpAck : BOOL;
     (* end of the number guards *)
 END_VAR

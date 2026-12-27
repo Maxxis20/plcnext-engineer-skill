@@ -1,0 +1,36 @@
+{
+ "test": "R9",
+ "doc": "the totals go on counting after years: run hours, pumped m3 and kWh of a pump, the station's m3 (whole units in a\n    DINT, the rest in a REAL; offline REAL is 64-bit, so the test also reads the type of the store)",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:13",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 4.9,
+ "model_s": 3702,
+ "pass": true,
+ "checks": [
+  {
+   "name": "one hour more: run hours, m3, kWh, station m3",
+   "expected": "about 1, > 60, > 8, > 60",
+   "got": [
+    1.0,
+    127.28,
+    13.93,
+    127.28
+   ],
+   "ok": true
+  },
+  {
+   "name": "store of the whole units",
+   "expected": "DINT",
+   "got": {
+    "LibTotal.zrWhole": "DINT",
+    "LibMotor.zSec": "DINT",
+    "LibMotorVsd.zSec": "DINT"
+   },
+   "ok": true
+  }
+ ],
+ "notes": []
+}

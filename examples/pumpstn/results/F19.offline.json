@@ -3,7 +3,10 @@
  "doc": "alarms still on over a warm start keep their time and their acknowledgement; they are not cleared and raised\n    again as new (the telemetry link's alarm, 180 s delay, and the transmitter's)",
  "build": "offline",
  "backend": "offline",
- "wall_s": 0.7,
+ "date": "2026-12-27 05:09",
+ "library": "blocks bfd35e4fb5ab",
+ "sources": "3daba7112c5e",
+ "wall_s": 0.8,
  "model_s": 611,
  "pass": true,
  "checks": [

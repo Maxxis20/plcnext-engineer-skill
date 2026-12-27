@@ -1,0 +1,255 @@
+{
+ "test": "L30",
+ "build": "PUMPSTN_101956",
+ "start": "2026-12-27T10:37:45",
+ "sources": "3daba7112c5e",
+ "library": "blocks bfd35e4fb5ab",
+ "end": "2026-12-27T10:38:06",
+ "running": 1,
+ "resting": 2,
+ "checks": [
+  {
+   "name": "running pump / fbS1P1.zVsd.LocRem: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "running pump / fbS1P1.zVsd.LocStart: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "running pump / fbS1P1.zVsd.LocStop: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "running pump / fbS1P1.zVsd.SafIlk1: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "running pump / fbS1P1.zVsd.SafIlk2: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "running pump / fbS1P1.zVsd.SafIlk3: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "running pump / fbS1P1.zVsd.SafIlk4: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "running pump / fbS1P1.zVsd.Perm4: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "running pump / fbS1P1.zVsd.Sim: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "running pump / fbS1P1.zVsd.DrvReady: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "running pump / fbS1P1.zTotM3.FlowBad: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "running pump / fbS1P1.zTotM3.Sim: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "running pump / fbS1P1.zTotKwh.FlowBad: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "running pump / fbS1P1.zTotKwh.Sim: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zVsd.LocRem: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zVsd.LocStart: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zVsd.LocStop: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zVsd.SafIlk1: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zVsd.SafIlk2: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zVsd.SafIlk3: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zVsd.SafIlk4: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zVsd.Perm4: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zVsd.Sim: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zVsd.DrvReady: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zTotM3.FlowBad: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zTotM3.Sim: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zTotKwh.FlowBad: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "resting pump / fbS1P2.zTotKwh.Sim: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "station pump / fbS1S.fbM3.FlowBad: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "station pump / fbS1S.fbM3.Sim: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "station pump / fbS1S.fbM3.Run: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "station pump / fbS1S.fbKwh.FlowBad: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "station pump / fbS1S.fbKwh.Sim: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "station pump / fbS1S.fbKwh.Run: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "station pump / fbS1S.fbIn.FlowBad: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "station pump / fbS1S.fbIn.Sim: written True, read back at once True, 0.5 s later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "station pump / fbS1S.fbIn.Run: written False, read back at once True, 0.5 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "afterwards: the running pump runs, the resting rests, no fault",
+   "expected": {
+    "M.S1P1_Running": true,
+    "M.S1P1_Fault": false,
+    "M.S1P2_Running": false,
+    "M.S1P2_Fault": false,
+    "M.S1P3_Running": false,
+    "M.S1P3_Fault": false
+   },
+   "got": {
+    "M.S1P1_Running": true,
+    "M.S1P1_Fault": false,
+    "M.S1P2_Running": false,
+    "M.S1P2_Fault": false,
+    "M.S1P3_Running": false,
+    "M.S1P3_Fault": false
+   },
+   "ok": true
+  }
+ ],
+ "pass": true
+}

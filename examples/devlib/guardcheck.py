@@ -14,6 +14,10 @@
       ramp stop: the drive stops
   G10 positioning valve, PosRef no number at a steady 60 %: Out stays at 60; 1E10: Out stays within 0..100
   G11 PID, Sp or zXOld no number while Sp ramps (SpRate): neither Sp nor Out jumps
+  M2  every block: no REAL parameter pin (input or in-out) is read again after its check: a client's write in the
+      middle of a call cannot reach the block's logic (in-outs are written back at the end only when changed)
+  M1  PID, Man and a manual output written in the same call: the output takes it (the auto-tuner's G5; entering
+      Man copied the output over it before); Man alone holds the output
 
 Runs MAIN in the offline ST runner of the pump station (../pumpstn/offline/stsim.py); no controller.
 
@@ -97,6 +101,7 @@ def block(name, **kw):
     """one library block alone in the runner, its pins set"""
     b = stsim.load(SRC, name)
     b.set(**kw)
+    b.typ = name
     return b
 
 
@@ -230,6 +235,184 @@ n1 = p.v("TQ1_Pulses")
 check("G5 pulses: one per 1E9 units, none thrown away (%d x 0.99E8 = %.1f)" % (n, n * 0.99e8 / 1e9),
       abs((n1 - n0) - n * 0.99e8 / 1e9) <= 1.5, n1 - n0)
 check("G5 no ParLim at the largest legal gain (0.99E8 per call)", not p.v("TQ1_ParLim"))
+
+# ---- M1: PID, Man and a manual output written in the same call (the auto-tuner's G5) ------------------------
+c = block("LibPid", Pv=50.0, Kp=1.0, Ti=120.0, TS=0.1, OpMode=1, OpOut=60.0, OpSp=50.0, SpRate=0.0)
+for _ in range(10):
+    c.run()
+c.set(OpMode=2)                                      # Auto, bumpless from 60 %
+for _ in range(50):
+    c.run()
+o0 = c.v("Out")
+c.set(OpMode=1, OpOut=40.0)                          # one write from the page: Man with 40 %
+c.run()
+check("M1 PID in Auto at %.1f %%, Man and 40 %% in the same call: the output is 40 %%" % o0,
+      abs(c.v("Out") - 40.0) < 1e-6 and abs(c.v("OpOut") - 40.0) < 1e-6, (c.v("Out"), c.v("OpOut")))
+c.set(OpMode=2, OpOut=0.0)
+for _ in range(50):
+    c.run()                                          # Auto again: OpOut follows the output (40 %)
+c.set(OpMode=1)                                      # Man alone: the output holds
+c.run()
+o1 = c.v("Out")
+for _ in range(10):
+    c.run()
+check("M1 Man alone: the output holds (bumpless)", abs(c.v("Out") - o1) < 1e-6 and abs(c.v("OpOut") - o1) < 1e-6,
+      (o1, c.v("Out")))
+
+# ---- M2: no REAL parameter pin is read again after its check (a client write in the middle of a call) ---------
+import re as _re
+import guards as _g
+for b in _g.SPEC:
+    s = open(os.path.join(SRC, b, "Code.st")).read()
+    body = s[s.index(_g.END) + len(_g.END):]
+    if _g.WBEGIN in body:
+        body = body[:body.index(_g.WBEGIN)]
+    body = _re.sub(r"\(\*.*?\*\)", "", body, flags=_re.S)
+    pins = [d[1] for d in _g.decls(b) if d[0] in ("VAR_INPUT", "VAR_IN_OUT") and d[2] == "REAL"
+            and d[1] not in _g.SPEC[b].get("signals", ())]
+    left = sorted({p for p in pins if _re.search(r"(?<![\w.])%s\b(?!\s*:=\s*[^=])" % p, body)
+                   and not _re.search(r"\w+\s*\([^)]*\b%s\s*:=" % p, body)})
+    check("M2 %s: every REAL parameter pin is read once, at its check; the block works on the copy" % b, not left, left)
+
+# ---- G21: a FINITE number out of the range of its function in the PID's memory -------------------
+def pid21(**kw):
+    p = block("LibPid", TS=0.1, Kp=1.0, Ti=60.0, Td=0.0, Dir=False, PvLo=0.0, PvHi=100.0, SpLo=10.0, SpHi=90.0,
+              OutLo=0.0, OutHi=100.0, Pv=50.0, OpSp=50.0, OpMode=1, OpOut=40.0, **kw)
+    for _ in range(5):
+        p.run()
+    p.set(OpMode=2)                                   # Auto at e = 0 from Man 40 %: the output stays at 40
+    for _ in range(300):
+        p.run()
+    return p
+
+
+for sr in (10.0, 0.0):
+    p = pid21(SpRate=sr)
+    out0 = p.v("Out")
+    p.set(Sp=1.0e11)
+    p.run()
+    sp1 = p.v("Sp")
+    for _ in range(50):
+        p.run()
+    check("G21 LibPid SpRate %g: Sp 1E11 written: in SpLo..SpHi after one call (%.3g), 5 s later at 50 and the "
+          "output within 1 %% of %.1f" % (sr, sp1, out0), 10.0 <= sp1 <= 90.0 and abs(p.v("Sp") - 50.0) < 0.01
+          and abs(p.v("Out") - out0) < 1.0, (sp1, p.v("Sp"), p.v("Out")))
+p = pid21(SpRate=10.0)
+out0 = p.v("Out")
+p.set(zI=1.0e11)
+p.run()
+o1 = p.v("Out")
+for _ in range(50):
+    p.run()
+check("G21 LibPid zI 1E11 written (output %.1f, e 0): the output back within 1 %% of it within 5 s (one call: %.1f)"
+      % (out0, o1), abs(p.v("Out") - out0) < 1.0, (o1, p.v("Out"), p.v("zI")))
+p = pid21(SpRate=10.0)
+p.set(zI=-1.0e11)
+for _ in range(50):
+    p.run()
+check("G21 LibPid zI -1E11 written: the output back within 1 % within 5 s", abs(p.v("Out") - out0) < 1.0, p.v("Out"))
+
+
+# ---- G22: limits tightened below the running set value; values JUST outside the right range ----------
+p = pid21(SpRate=600.0)                              # 600 per minute: 1 per call
+p.set(OpSp=80.0, Pv=70.0)
+for _ in range(150):
+    p.run()
+sp0 = p.v("Sp")
+p.set(SpHi=60.0)
+p.run()
+sp1 = p.v("Sp")
+for _ in range(25):
+    p.run()
+check("G22 LibPid Sp {:.1f}, PV 70, SpHi tightened to 60: the ramp carries it down (one call: {:.2f}, not the PV), "
+      "2.5 s later at 60".format(sp0, sp1), abs(sp0 - 80.0) < 0.01 and 78.9 < sp1 < 80.0 and abs(p.v("Sp") - 60.0) < 0.01,
+      (sp0, sp1, p.v("Sp")))
+for bad in (100.5, -0.5):
+    p = pid21(SpRate=600.0)
+    p.set(Sp=bad)
+    p.run()
+    check("G22 LibPid Sp %g written (just outside the measuring span 0..100): back inside in one call (%.2f), output at "
+          "40" % (bad, p.v("Sp")), 0.0 <= p.v("Sp") <= 100.0 and abs(p.v("Out") - 40.0) < 1.0, (p.v("Sp"), p.v("Out")))
+for bad, name in ((101.0, "above"), (-1.0, "below")):
+    p = pid21(SpRate=10.0)
+    p.set(zI=bad)                                     # e 0, Out 40: the integral may lie in 0..100
+    p.run()
+    o1 = p.v("Out")
+    for _ in range(50):
+        p.run()
+    check("G22 LibPid integral %g written (1 %s what the output range allows, e 0): the second copy differs, the "
+          "integral is worked out again: the output stays at 40 (one call %.2f, 5 s %.2f)" % (bad, name, o1, p.v("Out")),
+          abs(o1 - 40.0) < 1.0 and abs(p.v("Out") - 40.0) < 1.0, (o1, p.v("Out")))
+
+# ---- G23: delay sums are memory too: a large negative one held its alarm or trip back for years; the
+# run-hour remainder above 1 added a second of run time every call ------------------------------------------------
+a = block("LibAnalog", Raw=16.0, TS=0.1, FiltT=0.0, LimH=80.0, DlyHL=5.0)
+for _ in range(20):
+    a.run()
+a.set(Raw=18.0, zTH=-1.0e11)                         # 87.5 %, above LimH: H due 5 s later
+t = None
+for k in range(100):
+    a.run()
+    if a.v("H") and t is None:
+        t = (k + 1) * 0.1
+check("G23 LibAnalog delay sum -1E11 written as the value rises above LimH: H after DlyHL 5 s all the same (%s s)" % t,
+      t is not None and abs(t - 5.1) < 0.25, t)
+def fb(m):                                           # the contactor follows; a drive's speed too
+    m.set(RunFb=m.v("RunCmd"))
+    if m.typ == "LibMotorVsd":
+        m.set(SpdFb=m.v("SpdRef"))
+
+
+for typ in ("LibMotor", "LibMotorVsd"):
+    m = block(typ, OvlOk=True, DrvReady=True, DrvOk=True, AutoSpd=80.0, TS=0.1, OpMode=2, AutoCmd=True)
+    for _ in range(20):
+        fb(m)
+        m.run()
+    h0 = m.v("RunHrs")
+    m.set(zFrac=1.0e11)
+    for _ in range(600):                              # one minute
+        fb(m)
+        m.run()
+    dh = (m.v("RunHrs") - h0) * 3600.0
+    m2 = block(typ, OvlOk=True, DrvReady=True, DrvOk=True, AutoSpd=80.0, TS=0.1, OpMode=2, AutoCmd=True)
+    for _ in range(20):
+        fb(m2)
+        m2.run()
+    m2.set(zFrac=-1.0e11)
+    h0 = m2.v("RunHrs")
+    for _ in range(600):
+        fb(m2)
+        m2.run()
+    dn = (m2.v("RunHrs") - h0) * 3600.0
+    check("G23 %s run-hour remainder 1E11 / -1E11 written: one minute of running counts 60 s (%.0f s / %.0f s)"
+          % (typ, dh, dn), abs(dh - 60.0) <= 2.0 and abs(dn - 60.0) <= 2.0, (dh, dn))
+
+# ---- G24: values a block works towards are memory too: the analog filter, the simulated position --------
+for bad in (1.0e11, 107.25, -26.0):                  # a good signal scales to -2.5 .. 106.25 % (BadLo 3.6, BadHi 21 mA)
+    a = block("LibAnalog", Raw=16.0, TS=0.1, FiltT=60.0)
+    for _ in range(50):
+        a.run()
+    a.set(zF=bad)
+    a.run()
+    check("G24 LibAnalog filter %g written (FiltT 60 s, the measurement 75 %%): Pv at 75 after one call (%.2f)"
+          % (bad, a.v("Pv")), abs(a.v("Pv") - 75.0) < 0.5, a.v("Pv"))
+a = block("LibAnalog", Raw=16.0, TS=0.1, FiltT=60.0, BadDly=0.0)
+for _ in range(50):
+    a.run()
+a.set(Raw=2.0)                                       # broken signal: Pv holds the last good value
+for _ in range(5):
+    a.run()
+a.set(zF=200.0)
+a.run()
+check("G24 LibAnalog signal bad (Pv held), filter 200 written: held inside the band, at most 106.25 (%.2f)" % a.v("Pv"),
+      -2.5 - 0.01 <= a.v("Pv") <= 106.25 + 0.01, a.v("Pv"))
+v = block("LibValvePos", TS=0.1, Sim=True, OpMode=1, OpPos=40.0)
+for _ in range(100):
+    v.run()
+v.set(zSimPos=105.5)
+v.run()
+check("G24 LibValvePos simulated position 105.5 written: inside -5..105 after one call (%.2f)" % v.v("zSimPos"),
+      -5.0 <= v.v("zSimPos") <= 105.0, v.v("zSimPos"))
 
 print("%d failed" % len(fails))
 sys.exit(1 if fails else 0)

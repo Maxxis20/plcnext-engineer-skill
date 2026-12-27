@@ -1,0 +1,33 @@
+{
+ "test": "R13",
+ "doc": "hours after a storm, and hours after a high float was found hanging, a glitch of 1 s of the transmitter does\n    not start the float backup",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 05:08",
+ "library": "blocks bfd35e4fb5ab",
+ "sources": "3daba7112c5e",
+ "wall_s": 22.9,
+ "model_s": 14611,
+ "pass": true,
+ "checks": [
+  {
+   "name": "3 h after: backup at rest",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "glitch: backup",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "glitch after a hanging high float: backup",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

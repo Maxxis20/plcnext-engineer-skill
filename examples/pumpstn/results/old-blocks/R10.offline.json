@@ -1,0 +1,42 @@
+{
+ "test": "R10",
+ "doc": "a low float that never makes: the backup does not run the pumps dry; a broken low float wire with a dead\n    transmitter gives a call-out; healthy floats with a dead transmitter give none",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:14",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 42.0,
+ "model_s": 21600,
+ "pass": false,
+ "checks": [
+  {
+   "name": "lowest level, dry-run stops",
+   "expected": ">= 0.32 m, 0",
+   "got": [
+    0.25,
+    9
+   ],
+   "ok": false
+  },
+  {
+   "name": "(the high float is still off)",
+   "expected": false,
+   "got": true,
+   "ok": false
+  },
+  {
+   "name": "dead transmitter and broken wire: a priority 1 alarm",
+   "expected": "within 35 min",
+   "got": 2818,
+   "ok": false
+  },
+  {
+   "name": "healthy floats, dead transmitter, 6 h: priority 1 alarm (not the floats')",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

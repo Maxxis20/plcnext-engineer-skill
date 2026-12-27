@@ -33,15 +33,23 @@ KINDS = (("NaN", float("nan")), ("+inf", float("inf")), ("-inf", float("-inf")),
 
 
 def memory(typ):
-    """the REAL memory of a block type, as guards.py guards it; and the name of its start-age array, if any"""
+    """the REAL and LREAL memory of a block type, as guards.py guards it; and the name of its start-age array, if any"""
     ds = guards.decls(typ)
-    out = [d[1] for d in ds if d[2] == "REAL" and d[0] not in ("VAR_INPUT", "VAR_IN_OUT")
-           and not d[1].startswith("zg")]
+    out = [d[1] for d in ds if d[2] in ("REAL", "LREAL") and d[0] not in ("VAR_INPUT", "VAR_IN_OUT")
+           and not d[1].startswith(("zg", "zi"))]
     return out, guards.SPEC.get(typ, {}).get("ages")
+
+
+def lreal(typ):
+    """the LREAL memory of a block type (slow memories, f32check.py)"""
+    return {d[1] for d in guards.decls(typ) if d[2] == "LREAL"}
 
 
 async def client():
     from asyncua import Client, ua
+    import logging
+    # its check of our self-made certificate logs the name of the machine the test runs on: nothing a record needs
+    logging.getLogger("asyncua.crypto.uacrypto").setLevel(logging.ERROR)
     from asyncua.crypto.cert_gen import setup_self_signed_certificate
     from asyncua.crypto.security_policies import SecurityPolicyBasic256Sha256
     from cryptography.x509.oid import ExtendedKeyUsageOID
@@ -115,20 +123,26 @@ async def run(T):
         setup(T)
         written, kept, refused, moved = 0, [], [], []
         t0 = tests.rd()["t"]
+        saved = {}                                   # the start ages, written back at the end: a spoiled age counts
+        for x in devs:                               # as a start just now, and the guard is right to; but the motors
+            ages = memory(x["type"])[1]              # (P01 of the demo plant) would then be held off for StartWin,
+            if ages:                                 # and the tests after this one would fail on that (P1, 2026-12-26)
+                saved[x["tag"]] = await node("fb%s.%s" % (x["tag"], ages)).read_value()
         for what, val in KINDS:
             for x in devs:
                 mem, ages = memory(x["type"])
                 for m in mem:
                     n = node("fb%s.%s" % (x["tag"], m))
+                    vt = ua.VariantType.Double if m in lreal(x["type"]) else ua.VariantType.Float   # an LREAL takes a Double only
                     try:
-                        await n.write_attribute(ua.AttributeIds.Value, ua.DataValue(ua.Variant(val, ua.VariantType.Float)))
+                        await n.write_attribute(ua.AttributeIds.Value, ua.DataValue(ua.Variant(val, vt)))
                         written += 1
                     except Exception as e:           # noqa: BLE001
                         refused.append(["fb%s.%s" % (x["tag"], m), what, type(e).__name__])
                 if ages:
                     n = node("fb%s.%s" % (x["tag"], ages))
                     a = [val] * len(await n.read_value())          # all 32 start ages
-                    await n.write_attribute(ua.AttributeIds.Value, ua.DataValue(ua.Variant(a, ua.VariantType.Float)))
+                    await n.write_attribute(ua.AttributeIds.Value, ua.DataValue(ua.Variant(a, ua.VariantType.Double)))   # LREAL ages
                     written += 1
             time.sleep(0.5)                          # a few cycles
             v = tests.rd(*REFS)
@@ -152,6 +166,14 @@ async def run(T):
                 % (nvar, narr, len(KINDS), written), not refused, refused[:10])
         T.check("half a second later: memory variables still no number (none expected)", not kept, kept[:10])
         T.check("the controller ran on", t1 - t0 > 1.0, round(t1 - t0, 1))
+        for tag, a in saved.items():
+            await node("fb%s.%s" % (tag, guards.SPEC[next(x["type"] for x in devs if x["tag"] == tag)]["ages"])).write_attribute(
+                ua.AttributeIds.Value, ua.DataValue(ua.Variant([min(v + t1 - t0, 1000000.0) for v in a], ua.VariantType.Double)))
+        back = {tag: await node("fb%s.%s" % (tag, guards.SPEC[next(x["type"] for x in devs if x["tag"] == tag)]["ages"])).read_value()
+                for tag in saved}
+        T.check("start ages written back (%d motors)" % len(saved),
+                all(abs(b[i] - min(saved[t][i] + t1 - t0, 1000000.0)) < 30.0 for t, b in back.items() for i in range(len(b))),
+                {t: b[:3] for t, b in back.items()})
         p = tests.page_notnum()
         T.check("page values that are no number", not p, p[:10])
         T.check("TS1 SpdRef stays at 80 %, TZ1 PosRef and Out at 60 % (within 1 %), TM1 does not start; TA1 Pv at "

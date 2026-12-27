@@ -21,17 +21,28 @@ ELSE
         zgTS := 0.1;
     END_IF;
 END_IF;
-(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)
-IF NOT ((zSimT > -1.1E12) AND (zSimT < 1.1E12)) THEN
+(* buttons and the mode (in-outs): read ONCE; the block works on zg<pin>, and a button is cleared at the end only if it was seen: a press written inside the call stays for the next one *)
+zgOpMode := OpMode;
+ziOpMode := zgOpMode;
+zgOpOpen := OpOpen;
+ziOpOpen := zgOpOpen;
+zgOpClose := OpClose;
+ziOpClose := zgOpClose;
+zgOpReset := OpReset;
+ziOpReset := zgOpReset;
+zgOpAck := OpAck;
+ziOpAck := zgOpAck;
+(* memory that is not a number (written from outside, or an overflow): thrown away (A4d); a delay sum below 0 too: it would hold its alarm or trip back for years (guardcheck G23) *)
+IF NOT ((zSimT > -0.000001) AND (zSimT < 1.1E12)) THEN
     zSimT := 0.0;
 END_IF;
-IF NOT ((zTravT > -1.1E12) AND (zTravT < 1.1E12)) THEN
+IF NOT ((zTravT > -0.000001) AND (zTravT < 1.1E12)) THEN
     zTravT := 0.0;
 END_IF;
-IF NOT ((zLeftT > -1.1E12) AND (zLeftT < 1.1E12)) THEN
+IF NOT ((zLeftT > -0.000001) AND (zLeftT < 1.1E12)) THEN
     zLeftT := 0.0;
 END_IF;
-IF NOT ((zBothT > -1.1E12) AND (zBothT < 1.1E12)) THEN
+IF NOT ((zBothT > -0.000001) AND (zBothT < 1.1E12)) THEN
     zBothT := 0.0;
 END_IF;
 IF NOT ((zTrav > -1.1E12) AND (zTrav < 1.1E12)) THEN
@@ -41,12 +52,12 @@ END_IF;
 
 
 (* ---- operator pulses ---- *)
-zRst := OpReset OR (ResetIn AND NOT zRstOld);
+zRst := zgOpReset OR (ResetIn AND NOT zRstOld);
 zRstOld := ResetIn;
-OpReset := FALSE;
-IF OpAck OR zRst THEN                (* a reset acknowledges too *)
+zgOpReset := FALSE;
+IF zgOpAck OR zRst THEN                (* a reset acknowledges too *)
     Unack := FALSE;
-    OpAck := FALSE;
+    zgOpAck := FALSE;
 END_IF;
 zTrav := zgTravTime;
 ParLim := FALSE;
@@ -55,12 +66,12 @@ IF zTrav < zgTS THEN
     zTrav := zgTS;                     (* a travel time below one cycle: one cycle, and shown *)
     ParLim := TRUE;
 END_IF;
-zOpenCmd := OpOpen;
-zCloseCmd := OpClose;
-OpOpen := FALSE;
-OpClose := FALSE;
-IF (OpMode < 1) OR (OpMode > 2) THEN
-    OpMode := 2;
+zOpenCmd := zgOpOpen;
+zCloseCmd := zgOpClose;
+zgOpOpen := FALSE;
+zgOpClose := FALSE;
+IF (zgOpMode < 1) OR (zgOpMode > 2) THEN
+    zgOpMode := 2;
 END_IF;
 IF NOT zInit THEN
     IF zrInit THEN                   (* a fault latched before the program stopped still needs its reset *)
@@ -95,13 +106,13 @@ ELSE
 END_IF;
 
 (* ---- Auto -> Man keeps the position ---- *)
-IF OpMode <> zModeOld THEN
-    IF OpMode = 1 THEN
+IF zgOpMode <> zModeOld THEN
+    IF zgOpMode = 1 THEN
         zManOpen := zOpen;
     END_IF;
-    zModeOld := OpMode;
+    zModeOld := zgOpMode;
 END_IF;
-Mode := OpMode;
+Mode := zgOpMode;
 
 (* ---- supervision of last cycle's command ---- *)
 IF zOpen <> zTravCmd THEN
@@ -169,7 +180,7 @@ IF zRst THEN
 END_IF;
 
 (* ---- request of the mode ---- *)
-IF OpMode = 1 THEN
+IF zgOpMode = 1 THEN
     IF zOpenCmd THEN
         zManOpen := TRUE;
     END_IF;
@@ -220,7 +231,7 @@ Status := 0;
 IF Opened THEN Status := Status + 1; END_IF;
 IF Fault THEN Status := Status + 2; END_IF;
 IF IlkAct THEN Status := Status + 4; END_IF;
-IF OpMode = 1 THEN Status := Status + 8; END_IF;
+IF zgOpMode = 1 THEN Status := Status + 8; END_IF;
 IF Sim THEN Status := Status + 32; END_IF;
 IF Unack THEN Status := Status + 64; END_IF;
 IF NOT zO AND NOT zC THEN Status := Status + 256; END_IF;   (* travelling: neither limit made *)
@@ -230,3 +241,21 @@ IF ParLim THEN Status := Status + 1024; END_IF;
 zrFault := Fault;
 zrCode := FaultCode;
 zrFo := FirstOut;
+
+(* ---- in-out pins back: written by guards.py ---- *)
+IF (zgOpMode <> ziOpMode) AND (OpMode = ziOpMode) THEN
+    OpMode := zgOpMode;
+END_IF;
+IF (zgOpOpen <> ziOpOpen) AND (OpOpen = ziOpOpen) THEN
+    OpOpen := zgOpOpen;
+END_IF;
+IF (zgOpClose <> ziOpClose) AND (OpClose = ziOpClose) THEN
+    OpClose := zgOpClose;
+END_IF;
+IF (zgOpReset <> ziOpReset) AND (OpReset = ziOpReset) THEN
+    OpReset := zgOpReset;
+END_IF;
+IF (zgOpAck <> ziOpAck) AND (OpAck = ziOpAck) THEN
+    OpAck := zgOpAck;
+END_IF;
+(* ---- end of the in-out pins ---- *)

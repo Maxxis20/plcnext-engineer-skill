@@ -148,11 +148,16 @@ ELSE
         zgTS := 0.1;
     END_IF;
 END_IF;
-(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)
+(* buttons and the mode (in-outs): read ONCE; the block works on zg<pin>, and a button is cleared at the end only if it was seen: a press written inside the call stays for the next one *)
+zgOpReset := OpReset;
+ziOpReset := zgOpReset;
+zgOpAck := OpAck;
+ziOpAck := zgOpAck;
+(* memory that is not a number (written from outside, or an overflow): thrown away (A4d); a delay sum below 0 too: it would hold its alarm or trip back for years (guardcheck G23) *)
 IF NOT ((Pv > -1.1E12) AND (Pv < 1.1E12)) THEN
     Pv := 0.0;
     IF (zF > -1.1E12) AND (zF < 1.1E12) THEN
-        Pv := zF;
+        Pv := TO_REAL(zF);
     ELSE
         zInit := FALSE;    (* both spoiled: the filter starts again from the measurement *)
     END_IF;
@@ -160,10 +165,19 @@ END_IF;
 IF NOT ((PvMeas > -1.1E12) AND (PvMeas < 1.1E12)) THEN
     PvMeas := 0.0;
 END_IF;
-IF NOT ((zBadT > -1.1E12) AND (zBadT < 1.1E12)) THEN
+IF NOT ((zFA > -1.1E12) AND (zFA < 1.1E12)) THEN
+    zFA := 0.0;
+END_IF;
+IF NOT ((zFB > -1.1E12) AND (zFB < 1.1E12)) THEN
+    zFB := 0.0;
+END_IF;
+IF NOT ((zFTol > -1.1E12) AND (zFTol < 1.1E12)) THEN
+    zFTol := 0.0;
+END_IF;
+IF NOT ((zBadT > -0.000001) AND (zBadT < 1.1E12)) THEN
     zBadT := 0.0;
 END_IF;
-IF NOT ((zGoodT > -1.1E12) AND (zGoodT < 1.1E12)) THEN
+IF NOT ((zGoodT > -0.000001) AND (zGoodT < 1.1E12)) THEN
     zGoodT := 0.0;
 END_IF;
 IF NOT ((zSpan > -1.1E12) AND (zSpan < 1.1E12)) THEN
@@ -175,33 +189,36 @@ END_IF;
 IF NOT ((zF > -1.1E12) AND (zF < 1.1E12)) THEN
     zF := 0.0;
     IF (Pv > -1.1E12) AND (Pv < 1.1E12) THEN
-        zF := Pv;          (* the filter and a held value go on from the last output *)
+        zF := TO_LREAL(Pv);    (* the filter and a held value go on from the last output *)
     ELSE
         zInit := FALSE;
     END_IF;
 END_IF;
-IF NOT ((zTHH > -1.1E12) AND (zTHH < 1.1E12)) THEN
+IF NOT ((zTHH > -0.000001) AND (zTHH < 1.1E12)) THEN
     zTHH := 0.0;
 END_IF;
-IF NOT ((zTH > -1.1E12) AND (zTH < 1.1E12)) THEN
+IF NOT ((zTH > -0.000001) AND (zTH < 1.1E12)) THEN
     zTH := 0.0;
 END_IF;
-IF NOT ((zTL > -1.1E12) AND (zTL < 1.1E12)) THEN
+IF NOT ((zTL > -0.000001) AND (zTL < 1.1E12)) THEN
     zTL := 0.0;
 END_IF;
-IF NOT ((zTLL > -1.1E12) AND (zTLL < 1.1E12)) THEN
+IF NOT ((zTLL > -0.000001) AND (zTLL < 1.1E12)) THEN
     zTLL := 0.0;
 END_IF;
 (* ---- end of the number guards ---- *)
 
 
-IF OpAck OR OpReset THEN             (* a reset only acknowledges here: nothing is latched *)
+IF zgOpAck OR zgOpReset THEN             (* a reset only acknowledges here: nothing is latched *)
     Unack := FALSE;
-    OpAck := FALSE;
-    OpReset := FALSE;
+    zgOpAck := FALSE;
+    zgOpReset := FALSE;
 END_IF;
 (* limits out of order or no raw span: each limit still acts on its own number, the scaled value is EuLo; shown *)
 ParLim := NOT ((zgLimLL <= zgLimL) AND (zgLimL <= zgLimH) AND (zgLimH <= zgLimHH)) OR (ABS(zgRawHi - zgRawLo) < 0.000001);
+IF (zgHyst < 0.0) OR (zgBadLo > zgBadHi) THEN   (* a negative hysteresis (alarms chatter) or the bad band upside down (always bad) *)
+    ParLim := TRUE;
+END_IF;
 IF zGd THEN ParLim := TRUE; END_IF;   (* guards.py: a parameter that was no number shows *)
 
 (* ---- quality: out of the failure band, debounced both ways; a Raw that is no number is out of it (a NaN fails
@@ -239,7 +256,7 @@ zSpan := zgRawHi - zgRawLo;
 IF ABS(zSpan) < 0.000001 THEN
     zEu := zgEuLo;
 ELSIF NOT zNum THEN
-    zEu := zF;                       (* no number: the last good value (the filter takes none while out of the band) *)
+    zEu := TO_REAL(zF);              (* no number: the last good value (the filter takes none while out of the band) *)
 ELSE
     zEu := zgEuLo + (Raw - zgRawLo) * (zgEuHi - zgEuLo) / zSpan;
 END_IF;
@@ -247,16 +264,33 @@ IF (zEu < 0.0) AND (zEu > -0.0001 * ABS(zgEuHi - zgEuLo)) THEN
     zEu := 0.0;                      (* a rounding residue below zero is zero (shown as -0.0 otherwise) *)
 END_IF;
 PvMeas := zEu;
+(* the filter's range: it works towards the measurement, so it lies where a GOOD signal scales to,
+   Eu(BadLo)..Eu(BadHi). Outside it, it was written: 1E11 took 25 min to decay at FiltT 60 s, showing a value far
+   off. It starts again from the measurement; on a bad signal it holds the nearest value of that range *)
+IF ABS(zSpan) >= 0.000001 THEN
+    zFA := zgEuLo + (zgBadLo - zgRawLo) * (zgEuHi - zgEuLo) / zSpan;
+    zFB := zgEuLo + (zgBadHi - zgRawLo) * (zgEuHi - zgEuLo) / zSpan;
+    zFTol := 0.0001 * ABS(zgEuHi - zgEuLo) + 0.0001;
+    IF zInit AND ((zF < TO_LREAL(MIN(zFA, zFB) - zFTol)) OR (zF > TO_LREAL(MAX(zFA, zFB) + zFTol))) THEN
+        IF zOor THEN
+            zF := TO_LREAL(LIMIT(MIN(zFA, zFB), TO_REAL(zF), MAX(zFA, zFB)));
+        ELSE
+            zF := TO_LREAL(zEu);
+        END_IF;
+    END_IF;
+END_IF;
 IF NOT zInit THEN
     IF NOT zOor THEN                 (* the filter starts from the first GOOD value, never from a broken signal *)
-        zF := zEu;
+        zF := TO_LREAL(zEu);
         zInit := TRUE;
     END_IF;
 ELSIF NOT zOor THEN
     IF zgFiltT > 0.001 THEN
-        zF := zF + (zEu - zF) * (1.0 - EXP(-zgTS / zgFiltT));   (* exact first order: 63.2 % after FiltT *)
+        (* exact first order: 63.2 % after FiltT. The memory is an LREAL: in a REAL the step falls below half a unit of
+           its last place before it reaches the input (FiltT 900 s at a 1 ms cycle: 0.84 units short for good) *)
+        zF := zF + (TO_LREAL(zEu) - zF) * (1.0 - EXP(-TO_LREAL(zgTS) / TO_LREAL(zgFiltT)));
     ELSE
-        zF := zEu;
+        zF := TO_LREAL(zEu);
     END_IF;
 END_IF;
 IF Sim THEN
@@ -265,10 +299,10 @@ ELSIF Bad THEN
     IF SubstMode = 1 THEN
         Pv := zgSubstVal;
     ELSE
-        Pv := zF;                    (* the last good value: the filter has not moved since the signal left the band *)
+        Pv := TO_REAL(zF);           (* the last good value: the filter has not moved since the signal left the band *)
     END_IF;
 ELSE
-    Pv := zF;
+    Pv := TO_REAL(zF);
 END_IF;
 
 (* ---- limits: set after the on-delay without a break, clear at the limit minus / plus the hysteresis ---- *)
@@ -348,3 +382,12 @@ IF Sim THEN Status := Status + 32; END_IF;
 IF Unack THEN Status := Status + 64; END_IF;
 IF Supp THEN Status := Status + 256; END_IF;
 IF ParLim THEN Status := Status + 1024; END_IF;
+
+(* ---- in-out pins back: written by guards.py ---- *)
+IF (zgOpReset <> ziOpReset) AND (OpReset = ziOpReset) THEN
+    OpReset := zgOpReset;
+END_IF;
+IF (zgOpAck <> ziOpAck) AND (OpAck = ziOpAck) THEN
+    OpAck := zgOpAck;
+END_IF;
+(* ---- end of the in-out pins ---- *)

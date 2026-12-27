@@ -1,0 +1,55 @@
+{
+ "test": "F20",
+ "doc": "a dead transmitter and an almost shut main together: the flow meter is not blamed from the pressure",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:16",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 1.2,
+ "model_s": 1388,
+ "pass": true,
+ "checks": [
+  {
+   "name": "transmitter dead, main almost shut, 15 min: transmitter alarm, no meter alarm",
+   "expected": [
+    "lt",
+    "no fm"
+   ],
+   "got": [
+    "dry",
+    "hifloat",
+    "lt",
+    "nopump",
+    "ovf"
+   ],
+   "ok": true
+  },
+  {
+   "name": "meter trusted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "held 2.0 m, true 0.6 m, Pump01 by hand into the almost shut main: polls while it ran, polls of them the meter not trusted, meter alarm",
+   "expected": [
+    "> 5",
+    0,
+    "no fm"
+   ],
+   "got": [
+    15,
+    0,
+    [
+     "dry",
+     "lt",
+     "nopump",
+     "pdryf"
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

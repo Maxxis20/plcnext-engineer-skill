@@ -36,7 +36,7 @@
  ],
  "stimulus": [
   {
-   "t": 2929.7,
+   "t": 2887.1,
    "set": {
     "RUN": false,
     "SupplyOk": true,
@@ -50,7 +50,7 @@
    }
   },
   {
-   "t": 2929.7,
+   "t": 2887.1,
    "set": {
     "P01_OpMode": 2,
     "XV01_OpMode": 2,
@@ -62,19 +62,19 @@
    }
   },
   {
-   "t": 2930.7,
+   "t": 2888.1,
    "set": {
     "RUN": true
    }
   },
   {
-   "t": 2960.8,
+   "t": 2918.2,
    "set": {
     "T01_HkWire": true
    }
   },
   {
-   "t": 2962.4,
+   "t": 2919.9,
    "set": {
     "T01_HkWire": false
    }
@@ -84,56 +84,56 @@
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.372284,
-   "t": 2960.8
+   "LIC01_Out": 19.254898,
+   "t": 2918.2
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.38825,
-   "t": 2960.9
+   "LIC01_Out": 19.270964,
+   "t": 2918.3
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.404215,
-   "t": 2961.0
+   "LIC01_Out": 19.287029,
+   "t": 2918.4
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.404215,
-   "t": 2961.0
+   "LIC01_Out": 19.287029,
+   "t": 2918.4
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.420181,
-   "t": 2961.1
+   "LIC01_Out": 19.303095,
+   "t": 2918.5
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.436146,
-   "t": 2961.2
+   "LIC01_Out": 19.31916,
+   "t": 2918.6
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.436146,
-   "t": 2961.2
+   "LIC01_Out": 19.335226,
+   "t": 2918.7
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.45211,
-   "t": 2961.3
+   "LIC01_Out": 19.335226,
+   "t": 2918.7
   },
   {
    "LT01_Bad": true,
    "P01_RunCmd": false,
    "LIC01_Out": 0.0,
-   "t": 2961.4
+   "t": 2918.8
   }
  ],
  "restored": {
@@ -151,6 +151,8 @@
   "T01_HkFbStk": false,
   "T01_HkXvStk": false
  },
- "when": "2026-12-26 13:56:10",
- "build": "DEVLIB_125101"
+ "when": "2026-12-27 04:55:41",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
 }

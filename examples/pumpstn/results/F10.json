@@ -1,10 +1,13 @@
 {
  "test": "F10",
  "doc": "(a) a pump in Man at 100 % beside a VSD pump on level control, (b) a downstream hold beside the running fixed\n    pump: no dry-run stop",
- "build": "PUMPSTN_013910",
+ "build": "PUMPSTN_074253",
  "backend": "controller",
- "wall_s": 117.0,
- "model_s": 836,
+ "date": "2026-12-27 08:50",
+ "sources": "3daba7112c5e",
+ "library": "blocks bfd35e4fb5ab",
+ "wall_s": 117.4,
+ "model_s": 832,
  "pass": true,
  "checks": [
   {

@@ -1,0 +1,39 @@
+{
+ "test": "R4",
+ "doc": "the meter fails while the level stands still (inflow = pumped flow, three pumps): a meter fault, no transmitter\n    fault",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 05:01",
+ "library": "blocks bfd35e4fb5ab",
+ "sources": "3daba7112c5e",
+ "wall_s": 7.2,
+ "model_s": 3142,
+ "pass": true,
+ "checks": [
+  {
+   "name": "meter NaN, 30 min: transmitter fault, meter alarm",
+   "expected": [
+    false,
+    true
+   ],
+   "got": [
+    false,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "name": "meter 0, 30 min: transmitter fault, meter alarm",
+   "expected": [
+    false,
+    true
+   ],
+   "got": [
+    false,
+    true
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

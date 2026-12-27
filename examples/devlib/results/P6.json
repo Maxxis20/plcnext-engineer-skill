@@ -12,7 +12,7 @@
   {
    "check": "leaves OutLo within 5 s",
    "ok": true,
-   "value": 0.2
+   "value": 0.1
   },
   {
    "check": "restored and read back",
@@ -35,13 +35,13 @@
  ],
  "stimulus": [
   {
-   "t": 1362.4,
+   "t": 1340.3,
    "set": {
     "TP1_OpMode": 1
    }
   },
   {
-   "t": 1362.8,
+   "t": 1340.7,
    "set": {
     "TP1_SpRate": 0.0,
     "TP1_Pv": 20.0,
@@ -57,19 +57,19 @@
    }
   },
   {
-   "t": 1363.3,
+   "t": 1341.2,
    "set": {
     "TP1_SpRate": 10.0
    }
   },
   {
-   "t": 1363.9,
+   "t": 1341.7,
    "set": {
     "TP1_OpMode": 2
    }
   },
   {
-   "t": 1484.6,
+   "t": 1462.3,
    "set": {
     "TP1_Pv": 80.0
    }
@@ -79,130 +79,130 @@
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": false,
-   "t": 1363.9
+   "t": 1341.8
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1368.9
+   "t": 1346.8
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1374.0
+   "t": 1351.8
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1379.0
+   "t": 1356.8
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1384.0
+   "t": 1361.9
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1389.0
+   "t": 1366.9
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1394.1
+   "t": 1371.9
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1399.1
+   "t": 1376.9
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1404.1
+   "t": 1381.9
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1409.2
+   "t": 1386.9
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1414.2
+   "t": 1392.0
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1419.2
+   "t": 1397.0
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1424.2
+   "t": 1402.0
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1429.3
+   "t": 1407.0
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1434.3
+   "t": 1412.1
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1439.3
+   "t": 1417.1
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1444.3
+   "t": 1422.1
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1449.4
+   "t": 1427.1
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1454.4
+   "t": 1432.1
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1459.4
+   "t": 1437.1
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1464.4
+   "t": 1442.2
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1469.5
+   "t": 1447.2
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1474.5
+   "t": 1452.2
   },
   {
    "TP1_Out": 0.0,
    "TP1_AtLim": true,
-   "t": 1479.5
+   "t": 1457.2
   },
   {
    "TP1_Out": 0.0,
-   "t": 1484.6
+   "t": 1462.3
   },
   {
    "TP1_Out": 100.0,
-   "t": 1484.7
+   "t": 1462.4
   }
  ],
  "restored": {
@@ -219,6 +219,8 @@
   "TP1_Ti": 120.0,
   "TP1_SpRate": 10.0
  },
- "when": "2026-12-26 13:31:33",
- "build": "DEVLIB_125101"
+ "when": "2026-12-27 04:31:23",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
 }

@@ -98,6 +98,24 @@ zPw[3] := Pwr3;
 zQN[1] := QNom1;
 zQN[2] := QNom2;
 zQN[3] := QNom3;
+zCmd[1] := Cmd1;
+zCmd[2] := Cmd2;
+zCmd[3] := Cmd3;
+zLost[1] := Lost1;
+zLost[2] := Lost2;
+zLost[3] := Lost3;
+zDry[1] := Dry1;
+zDry[2] := Dry2;
+zDry[3] := Dry3;
+zKept[1] := Kept1;
+zKept[2] := Kept2;
+zKept[3] := Kept3;
+(* power of the pumps: an output a client could overwrite between two calls (no number, 3E38): 0..10000 kW *)
+FOR i := 1 TO 3 DO
+    IF NOT ((zPw[i] >= 0.0) AND (zPw[i] < 10000.0)) THEN
+        zPw[i] := 0.0;
+    END_IF;
+END_FOR;
 zNAv := 0;
 zNR := 0;
 zNRAv := 0;
@@ -132,11 +150,18 @@ FOR i := 1 TO 3 DO
 END_FOR;
 
 (* operator pulses *)
-zRst := OpReset;
-OpReset := FALSE;
-OpAck := FALSE;
+zRst := OpReset;                     (* each read ONCE; cleared only if seen *)
+IF zRst THEN
+    OpReset := FALSE;
+END_IF;
+zAckIn := OpAck;                     (* not used by the station (the alarm list acknowledges): cleared when seen *)
+IF zAckIn THEN
+    OpAck := FALSE;
+END_IF;
 zPdReq := OpPdNow;
-OpPdNow := FALSE;
+IF zPdReq THEN
+    OpPdNow := FALSE;
+END_IF;
 
 (* minimum speed from the data: Q_min = VelMin x pi D^2 / 4; n where one pump gives Q_min at the stop level:
    H0 n^2 = (ZOut - LStop) + (Kmain + Apc) Q^2, plus 2 % *)
@@ -259,6 +284,79 @@ END_IF;
 (* own high level, undelayed (LT.HH may carry the alarm's on-delay); not trusted while the transmitter is faulty *)
 zHigh := (NOT LtFault) AND (LvlHigh OR (Lvl >= LHigh));
 
+(* ==== a dip of the voltage that no signal shows: two or more commanded pumps lose their feedback together and
+   none keeps it. The pumps lose their supply for 3 s (their commands drop before the drive's feedback fault), the
+   supply chain restarts them one after the other. A single pump that loses its feedback is its own fault. The pump
+   started last, within 30 s before two such dips in a row, is kept out (fault 14): it pulls the supply down. Never
+   more than one pump: dips of another cause must not stop the station (found in another build: a guard against
+   drive faults after such dips hid the pump that caused them, 109 restarts in 6 h) ==== *)
+FOR i := 1 TO 3 DO
+    IF zRun[i] AND NOT zRunOld[i] THEN
+        zLastP := i;
+        zLastT := 0.0;
+    END_IF;
+    IF zRun[i] THEN
+        IF zRunT[i] < 1000000.0 THEN
+            zRunT[i] := zRunT[i] + TS;
+        END_IF;
+        IF zRunT[i] >= 120.0 THEN
+            zDipRow[i] := 0;         (* a good run: the dips are no longer in a row *)
+        END_IF;
+    ELSE
+        zRunT[i] := 0.0;
+    END_IF;
+END_FOR;
+IF zLastT < 1000000.0 THEN
+    zLastT := zLastT + TS;
+END_IF;
+zNLost := 0;
+zNFbOn := 0;
+zAnyKept := FALSE;
+FOR i := 1 TO 3 DO
+    IF zLost[i] THEN
+        zNLost := zNLost + 1;
+    ELSIF zCmd[i] AND zRun[i] THEN
+        zNFbOn := zNFbOn + 1;
+    END_IF;
+    IF zKept[i] THEN
+        zAnyKept := TRUE;
+    END_IF;
+END_FOR;
+zDipNow := (zNLost >= 2) AND (zNFbOn = 0) AND Supply;
+zDipP := 0;
+IF zDipNow AND (zDipHoldT <= 0.0) THEN
+    Dips := Dips + 1;
+    IF Dips > 30000 THEN
+        Dips := 0;
+    END_IF;
+    zDipAlmT := 600.0;
+    IF (zLastP >= 1) AND (zLastP <= 3) AND (zLastT <= 30.0) THEN
+        FOR i := 1 TO 3 DO
+            IF i <> zLastP THEN
+                zDipRow[i] := 0;
+            END_IF;
+        END_FOR;
+        zDipRow[zLastP] := zDipRow[zLastP] + 1;
+        IF (zDipRow[zLastP] >= 2) AND NOT zAnyKept THEN
+            zDipP := zLastP;
+            zDipRow[zLastP] := 0;
+        END_IF;
+    END_IF;
+END_IF;
+IF zDipNow THEN
+    zDipHoldT := 3.0;
+ELSIF zDipHoldT > 0.0 THEN
+    zDipHoldT := zDipHoldT - TS;
+END_IF;
+IF zDipAlmT > 0.0 THEN
+    zDipAlmT := zDipAlmT - TS;
+END_IF;
+zSup := Supply AND (zDipHoldT <= 0.0);
+SupOk := zSup;
+DipOut1 := zDipP = 1;
+DipOut2 := zDipP = 2;
+DipOut3 := zDipP = 3;
+
 (* ==== supply chain (step chain) ==== *)
 zGenN := GenMax;
 IF zGenN < 0 THEN
@@ -281,14 +379,14 @@ END_IF;
 zPwrNext := PwrStep;
 CASE PwrStep OF
 0:  PwrCond := 1;                    (* on mains, normal *)
-    IF (NOT Mains) OR (NOT Supply) THEN
+    IF (NOT Mains) OR (NOT zSup) THEN
         zPwrNext := 1;               (* also the supply at the pumps alone (mains signal on): the same stop and restart *)
     END_IF;
 1:  PwrCond := 2;                    (* no supply *)
-    IF Mains AND Supply THEN
+    IF Mains AND zSup THEN
         zSrcGen := FALSE;
         zPwrNext := 2;
-    ELSIF GenReady AND Supply THEN
+    ELSIF GenReady AND zSup THEN
         zSrcGen := TRUE;
         zPwrNext := 2;
     END_IF;
@@ -296,7 +394,7 @@ CASE PwrStep OF
     IF zSrcGen AND Mains THEN
         zSrcGen := FALSE;            (* mains back while waiting on the generator: stabilise on mains *)
         PwrTime := 0.0;
-    ELSIF NOT Supply THEN
+    ELSIF NOT zSup THEN
         PwrTime := 0.0;              (* the 2 s transfer gap or a supply that comes and goes: count again *)
     ELSIF (zSrcGen AND NOT GenReady) OR ((NOT zSrcGen) AND (NOT Mains)) THEN
         zPwrNext := 1;
@@ -310,7 +408,7 @@ CASE PwrStep OF
     IF zSrcGen AND Mains THEN
         zSrcGen := FALSE;
         zPwrNext := 2;
-    ELSIF (zSrcGen AND NOT GenReady) OR ((NOT zSrcGen) AND (NOT Mains)) OR (NOT Supply) THEN
+    ELSIF (zSrcGen AND NOT GenReady) OR ((NOT zSrcGen) AND (NOT Mains)) OR (NOT zSup) THEN
         zPwrNext := 1;
     ELSIF zRelN >= zMaxN THEN
         IF zSrcGen THEN
@@ -323,7 +421,7 @@ CASE PwrStep OF
     IF Mains THEN
         zSrcGen := FALSE;            (* transfer back: the pumps stop, then the same staggered restart *)
         zPwrNext := 2;
-    ELSIF (NOT GenReady) OR (NOT Supply) THEN
+    ELSIF (NOT GenReady) OR (NOT zSup) THEN
         zPwrNext := 1;
     END_IF;
 ELSE
@@ -499,15 +597,20 @@ zN := MAX(zN, BkCnt);
 IF NOT LoFloat THEN
     zN := 0;                         (* the low float stops everything, in every mode *)
 END_IF;
-(* pumps running by hand (Man) count against what the supply allows (found in another build: three pumps on a
-   generator for one) *)
-zNMan := 0;
+zNLvl := zN;
+(* a pump holds a place of the supply when it is commanded (Man, the minimum run after the station let it go, a
+   cleaning) or turns with current (a welded contactor); a running feedback without current holds none. Those the
+   station does not want count against what the supply allows (found in other builds: three pumps on a generator
+   for one; a pump in its minimum run beside a new duty pump; a hanging feedback that kept the only place on the
+   generator: no pump, 199 m3 over the weir in 3 h) *)
+zNOth := 0;
 FOR i := 1 TO 3 DO
-    IF zRun[i] AND NOT (zAv[i] OR zBusy[i]) THEN
-        zNMan := zNMan + 1;
+    zPl[i] := zCmd[i] OR (zRun[i] AND (zCurR[i] >= 10.0));
+    IF zPl[i] AND NOT zOn[i] THEN
+        zNOth := zNOth + 1;
     END_IF;
 END_FOR;
-zNAllowA := NAllow - zNMan;
+zNAllowA := NAllow - zNOth;
 IF zNAllowA < 0 THEN
     zNAllowA := 0;
 END_IF;
@@ -537,6 +640,23 @@ FOR i := 1 TO 3 DO
         zCnt := zCnt + 1;
     END_IF;
 END_FOR;
+(* a pump in Auto that still runs (its minimum run) is wanted again before another one starts; its place moves
+   from "others" to the station's own *)
+FOR i := 1 TO 3 DO
+    IF (zCnt < zNLvl) AND (NOT zOn[i]) AND zAv[i] AND (NOT zBusy[i]) AND zPl[i] THEN
+        zOn[i] := TRUE;
+        zSeqN := zSeqN + 1;
+        zSeq[i] := zSeqN;
+        zCnt := zCnt + 1;
+        zNOth := zNOth - 1;
+        zStagT := 0.0;
+    END_IF;
+END_FOR;
+zNAllowA := NAllow - zNOth;
+IF zNAllowA < 0 THEN
+    zNAllowA := 0;
+END_IF;
+NWant := MIN(zNLvl, zNAllowA);
 IF zCnt > NWant THEN
     (* release the newest first: at once without supply or at the low float, else StagOff apart *)
     zDone := FALSE;
@@ -645,9 +765,19 @@ Req1 := zOn[1];
 Req2 := zOn[2];
 Req3 := zOn[3];
 (* a start by hand only while the supply allows one more pump; a pump the station wants may start *)
-StartOk1 := zOn[1] OR zRun[1] OR (zNR < NAllow);
-StartOk2 := zOn[2] OR zRun[2] OR (zNR < NAllow);
-StartOk3 := zOn[3] OR zRun[3] OR (zNR < NAllow);
+zNPl := 0;
+Spare := FALSE;
+FOR i := 1 TO 3 DO
+    IF zOn[i] OR zPl[i] THEN
+        zNPl := zNPl + 1;
+    END_IF;
+    IF zAv[i] AND zRdy[i] AND NOT (zOn[i] OR zPl[i] OR zRun[i]) THEN
+        Spare := TRUE;
+    END_IF;
+END_FOR;
+StartOk1 := zOn[1] OR zPl[1] OR (zNPl < NAllow);
+StartOk2 := zOn[2] OR zPl[2] OR (zNPl < NAllow);
+StartOk3 := zOn[3] OR zPl[3] OR (zNPl < NAllow);
 Force1 := zOn[1] AND zFrc;
 Force2 := zOn[2] AND zFrc;
 Force3 := zOn[3] AND zFrc;
@@ -704,7 +834,7 @@ END_IF;
 IF Phase <> zPhOld THEN
     PhaseTime := 0.0;
     zPhOld := Phase;
-ELSE
+ELSIF PhaseTime < 1000000.0 THEN         (* an upper stop: a REAL sum stands still from 2.1E6 s at 0.1 s *)
     PhaseTime := PhaseTime + TS;
 END_IF;
 (* flush: accumulated low-speed running, then FlushTime s at 100 % *)
@@ -928,9 +1058,15 @@ QShare2 := zShr[2];
 QShare3 := zShr[3];
 
 (* -- totals: pumped m3, kWh, inflow m3; the day's totals move to "yesterday" at midnight -- *)
-fbM3(Flow := Flow, TimeBase := 1000.0, ResetIn := DayPulse, PulseQty := 0.0, TS := TS, OpReset := zTR1, OpAck := zTA1);
-fbKwh(Flow := zPwSum, TimeBase := 3600.0, ResetIn := DayPulse, PulseQty := 0.0, TS := TS, OpReset := zTR2, OpAck := zTA2);
-fbIn(Flow := QInEst, TimeBase := 1000.0, ResetIn := DayPulse, PulseQty := 0.0, TS := TS, OpReset := zTR3, OpAck := zTA3);
+fbM3(Flow := Flow, TimeBase := 1000.0, ResetIn := DayPulse, PulseQty := 0.0, TS := TS, OpReset := zTR1, OpAck := zTA1,
+    Run := TRUE, FlowBad := FALSE, Sim := FALSE, SimFlow := 0.0, Cutoff := 0.0, BadMode := 0, SubstVal := 0.0, Preset := 0.0,
+       RollOver := 1000000, Unit := 'm3');  (* every pin in every call *)
+fbKwh(Flow := zPwSum, TimeBase := 3600.0, ResetIn := DayPulse, PulseQty := 0.0, TS := TS, OpReset := zTR2, OpAck := zTA2,
+    Run := TRUE, FlowBad := FALSE, Sim := FALSE, SimFlow := 0.0, Cutoff := 0.0, BadMode := 0, SubstVal := 0.0, Preset := 0.0,
+       RollOver := 1000000, Unit := 'kWh');  (* every pin in every call *)
+fbIn(Flow := QInEst, TimeBase := 1000.0, ResetIn := DayPulse, PulseQty := 0.0, TS := TS, OpReset := zTR3, OpAck := zTA3,
+    Run := TRUE, FlowBad := FALSE, Sim := FALSE, SimFlow := 0.0, Cutoff := 0.0, BadMode := 0, SubstVal := 0.0, Preset := 0.0,
+       RollOver := 1000000, Unit := 'm3');  (* every pin in every call *)
 M3Day := fbM3.TotalDay;
 M3Prev := fbM3.TotalPrev;
 M3Tot := fbM3.Total;
@@ -978,7 +1114,9 @@ END_IF;
 zOvOld := OvfSens;
 zOvTrack := OvfSens OR zrOvf;
 IF zOvTrack THEN
-    zrOvfDur := zrOvfDur + TS;
+    IF zrOvfDur < 1000000.0 THEN
+        zrOvfDur := zrOvfDur + TS;    (* an upper stop, as every age here *)
+    END_IF;
     IF LtFault THEN
         zrOvfFlag := TRUE;
     ELSIF Lvl > LWeir THEN
@@ -1036,6 +1174,44 @@ Ov3Dur := zrOvDur[3];
 Ov3Vol := zrOvVol[3];
 Ov3Flag := zrOvFlag[3];
 
+(* ==== end of the float backup and the low float: the backup ends at the snore level while the transmitter is good,
+   and at the first dry-run stop (the low float did not drop: the others are kept for the next filling). Found in
+   another build: a low float that never makes ran every pump dry in turn, all locked, the well overflowed ==== *)
+zDryNew := FALSE;
+FOR i := 1 TO 3 DO
+    IF zDry[i] AND NOT zDryOld[i] THEN
+        zDryNew := TRUE;
+    END_IF;
+    zDryOld[i] := zDry[i];
+END_FOR;
+BkRel := BkAct AND (((NOT LtFault) AND (Lvl <= LSnore)) OR zDryNew);
+IF zDryNew AND LoFloat AND BkAct THEN
+    zLoFl := TRUE;                   (* ran dry with the low float lifted *)
+END_IF;
+IF LoFloat AND (NOT LvlBad) AND (NOT LtFault) AND (Lvl < LSnore - 0.10) THEN
+    IF zLoLowT < 1000000.0 THEN
+        zLoLowT := zLoLowT + TS;
+    END_IF;
+ELSE
+    zLoLowT := 0.0;
+END_IF;
+IF zLoLowT >= 10.0 THEN
+    zLoFl := TRUE;                   (* lifted below its own height *)
+END_IF;
+IF zRst OR (zLoFlOld AND NOT LoFloat) THEN
+    zLoFl := FALSE;                  (* the float dropped: it works *)
+END_IF;
+zLoFlOld := LoFloat;
+AlmLoFl := zLoFl;
+(* low float down 30 min while the transmitter is out: a broken wire (the well fills in that time), no pump can run *)
+IF (NOT LoFloat) AND LtFault THEN
+    IF zLoDnT < 1000000.0 THEN
+        zLoDnT := zLoDnT + TS;
+    END_IF;
+ELSE
+    zLoDnT := 0.0;
+END_IF;
+
 (* ==== alarms: on-delay inside, drop when the cause is gone (acknowledged in the alarm list) ==== *)
 AlmOvf := zrOvOnT >= 10.0 + TS - 0.001;
 AlmHiFloat := HiFloat;
@@ -1043,7 +1219,7 @@ AlmHiFloat := HiFloat;
    reads above the stop level or the high float is lifted: a broken float wire or a transmitter frozen high --
    either way nothing pumps, a call-out (found in another build: a broken low float wire stopped every pump
    without a call-out) *)
-zLoBlk := (NOT LoFloat) AND (((NOT LvlBad) AND (Lvl > LStop + 0.05)) OR HiFloat);
+zLoBlk := (NOT LoFloat) AND (((NOT LvlBad) AND (Lvl > LStop + 0.05)) OR HiFloat OR (zLoDnT >= 1800.0));
 IF (zNAv = 0) OR zLoBlk THEN
     IF zTNoPump < 1000000.0 THEN
         zTNoPump := zTNoPump + TS;
@@ -1088,7 +1264,7 @@ IF Mains AND NOT Supply THEN         (* mains signal on, the pumps without suppl
 ELSE
     zPsT := 0.0;
 END_IF;
-AlmPSup := zPsT >= 10.0 + TS - 0.001;
+AlmPSup := (zPsT >= 10.0 + TS - 0.001) OR (zDipAlmT > 0.0);
 
 (* ==== state for the page ==== *)
 NRun := zNR;

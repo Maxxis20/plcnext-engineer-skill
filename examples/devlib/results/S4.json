@@ -19,7 +19,7 @@
     "TS1_Fault": true,
     "TS1_FaultCode": 5,
     "TS1_Status": 75,
-    "t": 1664.2
+    "t": 1640.3
    }
   },
   {
@@ -33,7 +33,7 @@
    "value": {
     "TS1_Fault": true,
     "TS1_FaultCode": 5,
-    "t": 1665.1
+    "t": 1641.2
    }
   },
   {
@@ -56,7 +56,7 @@
     "TS1_Fault": false,
     "TS1_FaultCode": 0,
     "TS1_Status": 9,
-    "t": 1667.2
+    "t": 1643.2
    }
   },
   {
@@ -102,7 +102,7 @@
  ],
  "stimulus": [
   {
-   "t": 1662.6,
+   "t": 1638.7,
    "set": {
     "TS1_AutoCmd": false,
     "TS1_RunFb": false,
@@ -136,13 +136,13 @@
    }
   },
   {
-   "t": 1662.9,
+   "t": 1639.0,
    "set": {
     "TS1_OpReset": true
    }
   },
   {
-   "t": 1663.5,
+   "t": 1639.5,
    "set": {
     "TS1_SpdDevLim": 0.0,
     "TS1_RampUp": 50.0,
@@ -150,85 +150,85 @@
    }
   },
   {
-   "t": 1663.5,
+   "t": 1639.6,
    "set": {
     "TS1_OpStart": true
    }
   },
   {
-   "t": 1663.6,
+   "t": 1639.6,
    "set": {
     "TS1_RunFb": true
    }
   },
   {
-   "t": 1664.1,
+   "t": 1640.2,
    "set": {
     "TS1_DrvOk": false
    }
   },
   {
-   "t": 1664.2,
+   "t": 1640.3,
    "set": {
     "TS1_RunFb": false
    }
   },
   {
-   "t": 1664.6,
+   "t": 1640.7,
    "set": {
     "TS1_OpReset": true
    }
   },
   {
-   "t": 1665.2,
+   "t": 1641.2,
    "set": {
     "TS1_DrvOk": true
    }
   },
   {
-   "t": 1665.5,
+   "t": 1641.5,
    "set": {
     "TS1_OpReset": true
    }
   },
   {
-   "t": 1667.1,
+   "t": 1643.1,
    "set": {
     "TS1_OpStart": true
    }
   },
   {
-   "t": 1667.1,
+   "t": 1643.1,
    "set": {
     "TS1_RunFb": true
    }
   },
   {
-   "t": 1667.2,
+   "t": 1643.2,
    "set": {
     "TS1_OpStop": true
    }
   },
   {
-   "t": 1667.4,
+   "t": 1643.3,
    "set": {
     "TS1_RunFb": false
    }
   },
   {
-   "t": 1667.4,
+   "t": 1643.3,
    "set": {
     "TS1_DrvReady": false
    }
   },
   {
-   "t": 1667.8,
+   "t": 1643.6,
    "set": {
     "TS1_OpStart": true
    }
   },
   {
-   "t": 1669.3,
+   "t": 1645.2,
    "set": {
     "TS1_DrvReady": true
    }
@@ -236,9 +236,9 @@
  ],
  "samples": [
   {
-   "TS1_RunCmd": true,
-   "TS1_Out": true,
-   "TS1_SpdRef": 5.0,
+   "TS1_RunCmd": false,
+   "TS1_Out": false,
+   "TS1_SpdRef": 0.0,
    "TS1_SpdSp": 50.0,
    "TS1_Spd": 0.0,
    "TS1_AtSpeed": false,
@@ -246,8 +246,22 @@
    "TS1_Stopping": false,
    "TS1_Fault": false,
    "TS1_FaultCode": 0,
-   "TS1_Status": 8,
-   "t": 1663.6
+   "TS1_Status": 0,
+   "t": 1639.6
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": true,
+   "TS1_SpdRef": 5.0,
+   "TS1_SpdSp": 50.0,
+   "TS1_Spd": 0.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 9,
+   "t": 1639.7
   },
   {
    "TS1_RunCmd": true,
@@ -261,7 +275,21 @@
    "TS1_Fault": false,
    "TS1_FaultCode": 0,
    "TS1_Status": 9,
-   "t": 1663.7
+   "t": 1639.8
+  },
+  {
+   "TS1_RunCmd": true,
+   "TS1_Out": true,
+   "TS1_SpdRef": 10.0,
+   "TS1_SpdSp": 50.0,
+   "TS1_Spd": 0.0,
+   "TS1_AtSpeed": false,
+   "TS1_Running": true,
+   "TS1_Stopping": false,
+   "TS1_Fault": false,
+   "TS1_FaultCode": 0,
+   "TS1_Status": 9,
+   "t": 1639.8
   },
   {
    "TS1_RunCmd": true,
@@ -275,21 +303,7 @@
    "TS1_Fault": false,
    "TS1_FaultCode": 0,
    "TS1_Status": 9,
-   "t": 1663.8
-  },
-  {
-   "TS1_RunCmd": true,
-   "TS1_Out": true,
-   "TS1_SpdRef": 15.0,
-   "TS1_SpdSp": 50.0,
-   "TS1_Spd": 0.0,
-   "TS1_AtSpeed": false,
-   "TS1_Running": true,
-   "TS1_Stopping": false,
-   "TS1_Fault": false,
-   "TS1_FaultCode": 0,
-   "TS1_Status": 9,
-   "t": 1663.8
+   "t": 1639.9
   },
   {
    "TS1_RunCmd": true,
@@ -303,7 +317,7 @@
    "TS1_Fault": false,
    "TS1_FaultCode": 0,
    "TS1_Status": 9,
-   "t": 1663.9
+   "t": 1640.0
   },
   {
    "TS1_RunCmd": true,
@@ -317,7 +331,7 @@
    "TS1_Fault": false,
    "TS1_FaultCode": 0,
    "TS1_Status": 9,
-   "t": 1664.0
+   "t": 1640.1
   },
   {
    "TS1_RunCmd": true,
@@ -331,7 +345,7 @@
    "TS1_Fault": false,
    "TS1_FaultCode": 0,
    "TS1_Status": 9,
-   "t": 1664.1
+   "t": 1640.2
   },
   {
    "TS1_RunCmd": true,
@@ -345,7 +359,7 @@
    "TS1_Fault": false,
    "TS1_FaultCode": 0,
    "TS1_Status": 9,
-   "t": 1664.1
+   "t": 1640.2
   },
   {
    "TS1_RunCmd": false,
@@ -359,112 +373,122 @@
    "TS1_Fault": true,
    "TS1_FaultCode": 5,
    "TS1_Status": 75,
-   "t": 1664.2
+   "t": 1640.3
   },
   {
    "TS1_Fault": true,
    "TS1_FaultCode": 5,
-   "t": 1665.1
-  },
-  {
-   "TS1_Fault": true,
-   "TS1_RunCmd": false,
-   "t": 1665.5
+   "t": 1641.2
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1665.6
+   "t": 1641.6
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1665.7
+   "t": 1641.6
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1665.8
+   "t": 1641.7
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1665.9
+   "t": 1641.8
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1665.9
+   "t": 1641.8
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1666.0
+   "t": 1641.9
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1666.1
+   "t": 1642.0
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1666.2
+   "t": 1642.1
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1666.3
+   "t": 1642.1
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1666.3
+   "t": 1642.2
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1666.4
+   "t": 1642.3
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1666.5
+   "t": 1642.3
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1666.6
+   "t": 1642.4
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1666.6
+   "t": 1642.5
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1666.7
+   "t": 1642.5
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1666.8
+   "t": 1642.6
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1666.9
+   "t": 1642.7
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1666.9
+   "t": 1642.7
   },
   {
    "TS1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 1667.0
+   "t": 1642.8
+  },
+  {
+   "TS1_Fault": false,
+   "TS1_RunCmd": false,
+   "t": 1642.9
+  },
+  {
+   "TS1_Fault": false,
+   "TS1_RunCmd": false,
+   "t": 1642.9
+  },
+  {
+   "TS1_Fault": false,
+   "TS1_RunCmd": false,
+   "t": 1643.0
   },
   {
    "TS1_RunCmd": false,
@@ -478,7 +502,7 @@
    "TS1_Fault": false,
    "TS1_FaultCode": 0,
    "TS1_Status": 8,
-   "t": 1667.1
+   "t": 1643.1
   },
   {
    "TS1_RunCmd": true,
@@ -492,115 +516,121 @@
    "TS1_Fault": false,
    "TS1_FaultCode": 0,
    "TS1_Status": 9,
-   "t": 1667.2
-  },
-  {
-   "TS1_RunCmd": true,
-   "t": 1667.3
+   "t": 1643.2
   },
   {
    "TS1_RunCmd": false,
-   "t": 1667.4
+   "t": 1643.3
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1667.8
+   "t": 1643.7
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1667.9
+   "t": 1643.7
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1667.9
+   "t": 1643.8
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1668.0
+   "t": 1643.9
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1668.1
+   "t": 1644.0
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1668.2
+   "t": 1644.0
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1668.2
+   "t": 1644.1
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1668.3
+   "t": 1644.2
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1668.4
+   "t": 1644.2
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1668.5
+   "t": 1644.3
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1668.6
+   "t": 1644.4
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1668.6
+   "t": 1644.5
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1668.7
+   "t": 1644.5
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1668.8
+   "t": 1644.6
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1668.9
+   "t": 1644.7
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1668.9
+   "t": 1644.7
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1669.0
+   "t": 1644.8
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1669.1
+   "t": 1644.9
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1669.1
+   "t": 1644.9
   },
   {
    "TS1_RunCmd": false,
    "TS1_Fault": false,
-   "t": 1669.2
+   "t": 1645.0
+  },
+  {
+   "TS1_RunCmd": false,
+   "TS1_Fault": false,
+   "t": 1645.1
+  },
+  {
+   "TS1_RunCmd": false,
+   "TS1_Fault": false,
+   "t": 1645.2
   }
  ],
  "restored": {
@@ -634,6 +664,8 @@
   "TS1_AtSpdBand": 2.0,
   "TS1_OpSpd": 50.0
  },
- "when": "2026-12-26 13:34:37",
- "build": "DEVLIB_125101"
+ "when": "2026-12-27 04:34:26",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
 }

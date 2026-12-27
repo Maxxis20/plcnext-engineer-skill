@@ -1,12 +1,18 @@
 VAR
     (* --- time base --- *)
     WARP : INT := 1 { EHMI };  (* time-warp 1..600: model and every timer of the control run this much faster *)
-    NSUB : INT { EHMI };  (* calls of everything per task cycle *)
-    DTS : REAL { EHMI };  (* model seconds per call, at most 1 *)
+    RSTMARK : INT := 0 { EHMI };  (* restart proof for the tests: not retained, the program never writes it, 0 again after a warm or cold start *)
+    SRCID : STRING { EHMI };  (* the fingerprint of src the program was built from (pxproj.py writes it at build time; the tests' records name it) *)
+    LIBID : STRING { EHMI };  (* the same of the library blocks src/Lib* *)
+    NSUB : INT;  (* calls of everything per task cycle: from WARP, not on the page (a write inside the loop would
+          change its bound) *)
+    zWarp : INT;  (* WARP read once per call: checked and used is the same number *)
+    DTS : REAL;  (* model seconds per call, at most 1: from WARP, not on the page (every block of the loop reads it) *)
     CLK : REAL { EHMI };  (* model clock, s of the day *)
     CLK_H : INT { EHMI };
     CLK_M : INT { EHMI };
     CLK_SET : REAL := -1.0 { EHMI };  (* >= 0: set the clock to this many seconds of the day *)
+    zClkSet : REAL;                    (* CLK_SET read once per call: checked and used is the same number *)
     DayPulse : BOOL;
     zFrac : REAL;
     iSub : INT;
@@ -26,17 +32,21 @@ VAR
     POP_LOCK : REAL;
     xLoad : BOOL;
     xWr : BOOL;
+    zFcmd : INT;  (* FCMD and FSEL as read ONCE in this call *)
+    zFsel : INT;
     ACK_ALL : BOOL { EHMI };
     ACK_ROW : INT { EHMI };  (* acknowledge the alarm in this row of the list *)
+    zAckAll : BOOL;
+    zAckRow : INT;  (* ACK_ALL, ACK_ROW read once per call *)
     N_ALM : INT { EHMI };
     N_UNACK : INT { EHMI };
     N_P1 : INT { EHMI };  (* active call-out alarms *)
-    (* --- alarm list: 114 alarms; arrays by alarm number --- *)
-    ALc : ARRAY[1..114] OF BOOL;
-    ALs : ARRAY[1..114] OF INT;
-    ALp : ARRAY[1..114] OF INT;
-    ALk : ARRAY[1..114] OF INT;
-    ALpr : ARRAY[1..114] OF INT;
+    (* --- alarm list: 126 alarms; arrays by alarm number --- *)
+    ALc : ARRAY[1..126] OF BOOL;
+    ALs : ARRAY[1..126] OF INT;
+    ALp : ARRAY[1..126] OF INT;
+    ALk : ARRAY[1..126] OF INT;
+    ALpr : ARRAY[1..126] OF INT;
     AL_T0 : DINT := -1;  (* model time of the first call after a start (not retained) *)
     SL1N : INT { EHMI };  (* row 1: alarm number, 0 = empty; then station, pump, kind, priority, unacknowledged, active, time *)
     SL1S : INT { EHMI };
@@ -176,6 +186,18 @@ VAR
     S1W_SpdStick1 : BOOL := FALSE { EHMI };
     S1W_XNeg : REAL := -1.0 { EHMI };
     S1W_NanAt : INT := 0 { EHMI };
+    S1W_RunStick1 : BOOL := FALSE { EHMI };
+    S1W_RunStick2 : BOOL := FALSE { EHMI };
+    S1W_RunStick3 : BOOL := FALSE { EHMI };
+    S1W_Weld1 : BOOL := FALSE { EHMI };
+    S1W_Weld2 : BOOL := FALSE { EHMI };
+    S1W_Weld3 : BOOL := FALSE { EHMI };
+    S1W_DrvFail1 : BOOL := FALSE { EHMI };
+    S1W_DrvFail2 : BOOL := FALSE { EHMI };
+    S1W_DrvFail3 : BOOL := FALSE { EHMI };
+    S1W_DipHid : BOOL := FALSE { EHMI };
+    S1W_LoFlStick : BOOL := FALSE { EHMI };
+    S1W_ImpLost : INT := 0 { EHMI };
     S1W_Lvl : REAL := 0.0 { EHMI };
     S1W_LtMa : REAL := 0.0 { EHMI };
     S1W_HiFloat : BOOL := FALSE { EHMI };
@@ -229,9 +251,9 @@ VAR
     (* --- LibAnalog --- *)
     fbS1LT : LibAnalog;
     S1LT_Raw : REAL := 0.0 { EHMI };  (* = S1W_LtMa *)
-    S1LT_Supp : BOOL := FALSE { EHMI };
+    S1LT_Supp : BOOL := FALSE { EHMI };  (* = FALSE *)
     S1LT_SimVal : REAL := 0.0 { EHMI };
-    S1LT_Sim : BOOL := FALSE { EHMI };
+    S1LT_Sim : BOOL := FALSE { EHMI };  (* = FALSE *)
     S1LT_RawLo : REAL := 4.0 { EHMI };
     S1LT_RawHi : REAL := 20.0 { EHMI };
     S1LT_EuLo : REAL := 0.0 { EHMI };
@@ -247,7 +269,7 @@ VAR
     S1LT_Hyst : REAL := 0.02 { EHMI };
     S1LT_DlyHL : REAL := 3600.0 { EHMI };
     S1LT_DlyHHLL : REAL := 30.0 { EHMI };
-    S1LT_SubstMode : INT := 0 { EHMI };
+    S1LT_SubstMode : INT := 0 { EHMI };  (* = 0 *)
     S1LT_SubstVal : REAL := 0.0 { EHMI };
     S1LT_OpReset : BOOL := FALSE { EHMI };
     S1LT_OpAck : BOOL := FALSE { EHMI };
@@ -272,6 +294,7 @@ VAR
     S1B_LoFloat : BOOL := FALSE { EHMI };  (* = S1W_LoFloat *)
     S1B_T2 : REAL := 120.0 { EHMI };
     S1B_T3 : REAL := 180.0 { EHMI };
+    S1B_Release : BOOL := FALSE { EHMI };  (* = S1_BkRel *)
     S1B_Act : BOOL := FALSE { EHMI };
     S1B_Cnt : INT := 0 { EHMI };
     S1B_ActTime : REAL := 0.0 { EHMI };
@@ -294,7 +317,7 @@ VAR
     S1_BkCnt : INT := 0 { EHMI };  (* = S1B_Cnt *)
     S1_DsHigh : BOOL := FALSE { EHMI };
     S1_DsAge : REAL := 0.0 { EHMI };
-    S1_DsValid : BOOL := TRUE { EHMI };
+    S1_DsValid : BOOL := TRUE { EHMI };  (* = TRUE *)
     S1_Clk : REAL := 0.0 { EHMI };  (* = CLK *)
     S1_DayPulse : BOOL := FALSE { EHMI };  (* = DayPulse *)
     S1_DayNo : DINT := 0 { EHMI };  (* = DAYNO *)
@@ -331,6 +354,18 @@ VAR
     S1_QNom1 : REAL := 35.0 { EHMI };  (* = S1P1_QNom *)
     S1_QNom2 : REAL := 35.0 { EHMI };  (* = S1P2_QNom *)
     S1_QNom3 : REAL := 35.0 { EHMI };  (* = S1P3_QNom *)
+    S1_Cmd1 : BOOL := FALSE { EHMI };  (* = S1P1_Out *)
+    S1_Cmd2 : BOOL := FALSE { EHMI };  (* = S1P2_Out *)
+    S1_Cmd3 : BOOL := FALSE { EHMI };  (* = S1P3_Out *)
+    S1_Lost1 : BOOL := FALSE { EHMI };  (* = S1P1_FbLost *)
+    S1_Lost2 : BOOL := FALSE { EHMI };  (* = S1P2_FbLost *)
+    S1_Lost3 : BOOL := FALSE { EHMI };  (* = S1P3_FbLost *)
+    S1_Dry1 : BOOL := FALSE { EHMI };  (* = S1P1_DryRun *)
+    S1_Dry2 : BOOL := FALSE { EHMI };  (* = S1P2_DryRun *)
+    S1_Dry3 : BOOL := FALSE { EHMI };  (* = S1P3_DryRun *)
+    S1_Kept1 : BOOL := FALSE { EHMI };  (* = S1P1_KeptOut *)
+    S1_Kept2 : BOOL := FALSE { EHMI };  (* = S1P2_KeptOut *)
+    S1_Kept3 : BOOL := FALSE { EHMI };  (* = S1P3_KeptOut *)
     S1_Area : REAL := 7.5 { EHMI };
     S1_LSet : REAL := 0.90 { EHMI };  (* = S1LIC_OpSp *)
     S1_LWeir : REAL := 2.7 { EHMI };
@@ -460,6 +495,14 @@ VAR
     S1_AlmStarts : BOOL := FALSE { EHMI };
     S1_AlmFm : BOOL := FALSE { EHMI };
     S1_AlmPSup : BOOL := FALSE { EHMI };
+    S1_AlmLoFl : BOOL := FALSE { EHMI };
+    S1_SupOk : BOOL := FALSE { EHMI };
+    S1_DipOut1 : BOOL := FALSE { EHMI };
+    S1_DipOut2 : BOOL := FALSE { EHMI };
+    S1_DipOut3 : BOOL := FALSE { EHMI };
+    S1_Spare : BOOL := FALSE { EHMI };
+    S1_BkRel : BOOL := FALSE { EHMI };
+    S1_Dips : INT := 0 { EHMI };
     (* --- LibPid --- *)
     fbS1LIC : LibPid;
     S1LIC_Pv : REAL := 0.0 { EHMI };  (* = S1LT_Pv *)
@@ -467,9 +510,9 @@ VAR
     S1LIC_SpExt : REAL := 0.0 { EHMI };
     S1LIC_TrkOn : BOOL := FALSE { EHMI };  (* = S1_TrkOn *)
     S1LIC_TrkVal : REAL := 0.0 { EHMI };  (* = S1_TrkVal *)
-    S1LIC_Sim : BOOL := FALSE { EHMI };
+    S1LIC_Sim : BOOL := FALSE { EHMI };  (* = FALSE *)
     S1LIC_Td : REAL := 0.0 { EHMI };
-    S1LIC_Dir : BOOL := TRUE { EHMI };
+    S1LIC_Dir : BOOL := TRUE { EHMI };  (* = TRUE *)
     S1LIC_PvLo : REAL := 0.0 { EHMI };
     S1LIC_PvHi : REAL := 4.0 { EHMI };
     S1LIC_SpLo : REAL := 0.6 { EHMI };
@@ -477,7 +520,7 @@ VAR
     S1LIC_SpRate : REAL := 0.0 { EHMI };
     S1LIC_OutLo : REAL := 0.0 { EHMI };  (* = S1_NMin *)
     S1LIC_OutHi : REAL := 100.0 { EHMI };
-    S1LIC_BadAct : INT := 0 { EHMI };
+    S1LIC_BadAct : INT := 0 { EHMI };  (* = 0 *)
     S1LIC_SafeOut : REAL := 0.0 { EHMI };
     S1LIC_DevLim : REAL := 0.0 { EHMI };
     S1LIC_DevDly : REAL := 60.0 { EHMI };
@@ -497,7 +540,7 @@ VAR
     S1LIC_Status : INT := 0 { EHMI };
     (* --- FB_PUMP --- *)
     fbS1P1 : FB_PUMP;
-    S1P1_Vsd : BOOL := TRUE { EHMI };
+    S1P1_Vsd : BOOL := TRUE { EHMI };  (* = TRUE *)
     S1P1_Req : BOOL := FALSE { EHMI };  (* = S1_Req1 *)
     S1P1_SpdReq : REAL := 100.0 { EHMI };  (* = S1_SpdReq *)
     S1P1_Force : BOOL := FALSE { EHMI };  (* = S1_Force1 *)
@@ -508,12 +551,12 @@ VAR
     S1P1_SpdFb : REAL := 0.0 { EHMI };  (* = S1W_SpdFb1 *)
     S1P1_Cur : REAL := 0.0 { EHMI };  (* = S1W_Cur1 *)
     S1P1_PwrDrv : REAL := -1.0 { EHMI };  (* = S1W_Pwr1 *)
-    S1P1_Supply : BOOL := TRUE { EHMI };  (* = S1W_Supply *)
+    S1P1_Supply : BOOL := TRUE { EHMI };  (* = S1_SupOk *)
     S1P1_NoMinRun : BOOL := FALSE { EHMI };  (* = S1_PdStep <> 0 *)
     S1P1_LoFloat : BOOL := TRUE { EHMI };  (* = S1W_LoFloat *)
     S1P1_QShare : REAL := 0.0 { EHMI };  (* = S1_QShare1 *)
     S1P1_FlowOk : BOOL := TRUE { EHMI };  (* = S1_FlowOk *)
-    S1P1_StartOk : BOOL := TRUE { EHMI };  (* = S1_StartOk1 AND ((S1P1_Out OR S1P1_Running OR S1_Req1) OR (S1_NAllow >= 3) OR ((S1_NAllow = 2) AND NOT ((S1P2_Out OR S1P2_Running OR S1_Req2) AND (S1P3_Out OR S1P3_Running OR S1_Req3))) OR ((S1_NAllow = 1) AND NOT (S1P2_Out OR S1P2_Running OR S1_Req2) AND NOT (S1P3_Out OR S1P3_Running OR S1_Req3))) *)
+    S1P1_StartOk : BOOL := TRUE { EHMI };  (* = S1_StartOk1 AND ((S1P1_Out OR S1P1_Running OR S1_Req1) OR (S1_NAllow >= 3) OR ((S1_NAllow = 2) AND NOT ((S1P2_Out OR (S1P2_Running AND (S1P2_CurRel >= 10.0)) OR S1_Req2) AND (S1P3_Out OR (S1P3_Running AND (S1P3_CurRel >= 10.0)) OR S1_Req3))) OR ((S1_NAllow = 1) AND NOT (S1P2_Out OR (S1P2_Running AND (S1P2_CurRel >= 10.0)) OR S1_Req2) AND NOT (S1P3_Out OR (S1P3_Running AND (S1P3_CurRel >= 10.0)) OR S1_Req3))) *)
     S1P1_CapStb : BOOL := FALSE { EHMI };  (* = S1_CapStb1 *)
     S1P1_CapVal : REAL := 0.0 { EHMI };  (* = S1_CapVal *)
     S1P1_DayPulse : BOOL := FALSE { EHMI };  (* = DayPulse *)
@@ -526,6 +569,9 @@ VAR
     S1P1_ThAutoRst : REAL := 900.0 { EHMI };
     S1P1_ThWin : REAL := 86400.0 { EHMI };
     S1P1_DryRetry : REAL := 600.0 { EHMI };
+    S1P1_HiFloat : BOOL := FALSE { EHMI };  (* = S1W_HiFloat *)
+    S1P1_Spare : BOOL := FALSE { EHMI };  (* = S1_Spare *)
+    S1P1_DipOut : BOOL := FALSE { EHMI };  (* = S1_DipOut1 *)
     S1P1_OpStart : BOOL := FALSE { EHMI };
     S1P1_OpStop : BOOL := FALSE { EHMI };
     S1P1_OpReset : BOOL := FALSE { EHMI };
@@ -586,9 +632,12 @@ VAR
     S1P1_C9 : REAL := 0.0 { EHMI };
     S1P1_C10 : REAL := 0.0 { EHMI };
     S1P1_CurBase : REAL := 0.0 { EHMI };
+    S1P1_FbLost : BOOL := FALSE { EHMI };
+    S1P1_KeptOut : BOOL := FALSE { EHMI };
+    S1P1_NotReady : BOOL := FALSE { EHMI };
     (* --- FB_PUMP --- *)
     fbS1P2 : FB_PUMP;
-    S1P2_Vsd : BOOL := TRUE { EHMI };
+    S1P2_Vsd : BOOL := TRUE { EHMI };  (* = TRUE *)
     S1P2_Req : BOOL := FALSE { EHMI };  (* = S1_Req2 *)
     S1P2_SpdReq : REAL := 100.0 { EHMI };  (* = S1_SpdReq *)
     S1P2_Force : BOOL := FALSE { EHMI };  (* = S1_Force2 *)
@@ -599,12 +648,12 @@ VAR
     S1P2_SpdFb : REAL := 0.0 { EHMI };  (* = S1W_SpdFb2 *)
     S1P2_Cur : REAL := 0.0 { EHMI };  (* = S1W_Cur2 *)
     S1P2_PwrDrv : REAL := -1.0 { EHMI };  (* = S1W_Pwr2 *)
-    S1P2_Supply : BOOL := TRUE { EHMI };  (* = S1W_Supply *)
+    S1P2_Supply : BOOL := TRUE { EHMI };  (* = S1_SupOk *)
     S1P2_NoMinRun : BOOL := FALSE { EHMI };  (* = S1_PdStep <> 0 *)
     S1P2_LoFloat : BOOL := TRUE { EHMI };  (* = S1W_LoFloat *)
     S1P2_QShare : REAL := 0.0 { EHMI };  (* = S1_QShare2 *)
     S1P2_FlowOk : BOOL := TRUE { EHMI };  (* = S1_FlowOk *)
-    S1P2_StartOk : BOOL := TRUE { EHMI };  (* = S1_StartOk2 AND ((S1P2_Out OR S1P2_Running OR S1_Req2) OR (S1_NAllow >= 3) OR ((S1_NAllow = 2) AND NOT ((S1P1_Out OR S1P1_Running OR S1_Req1) AND (S1P3_Out OR S1P3_Running OR S1_Req3))) OR ((S1_NAllow = 1) AND NOT (S1P1_Out OR S1P1_Running OR S1_Req1) AND NOT (S1P3_Out OR S1P3_Running OR S1_Req3))) *)
+    S1P2_StartOk : BOOL := TRUE { EHMI };  (* = S1_StartOk2 AND ((S1P2_Out OR S1P2_Running OR S1_Req2) OR (S1_NAllow >= 3) OR ((S1_NAllow = 2) AND NOT ((S1P1_Out OR (S1P1_Running AND (S1P1_CurRel >= 10.0)) OR S1_Req1) AND (S1P3_Out OR (S1P3_Running AND (S1P3_CurRel >= 10.0)) OR S1_Req3))) OR ((S1_NAllow = 1) AND NOT (S1P1_Out OR (S1P1_Running AND (S1P1_CurRel >= 10.0)) OR S1_Req1) AND NOT (S1P3_Out OR (S1P3_Running AND (S1P3_CurRel >= 10.0)) OR S1_Req3))) *)
     S1P2_CapStb : BOOL := FALSE { EHMI };  (* = S1_CapStb2 *)
     S1P2_CapVal : REAL := 0.0 { EHMI };  (* = S1_CapVal *)
     S1P2_DayPulse : BOOL := FALSE { EHMI };  (* = DayPulse *)
@@ -617,6 +666,9 @@ VAR
     S1P2_ThAutoRst : REAL := 900.0 { EHMI };
     S1P2_ThWin : REAL := 86400.0 { EHMI };
     S1P2_DryRetry : REAL := 600.0 { EHMI };
+    S1P2_HiFloat : BOOL := FALSE { EHMI };  (* = S1W_HiFloat *)
+    S1P2_Spare : BOOL := FALSE { EHMI };  (* = S1_Spare *)
+    S1P2_DipOut : BOOL := FALSE { EHMI };  (* = S1_DipOut2 *)
     S1P2_OpStart : BOOL := FALSE { EHMI };
     S1P2_OpStop : BOOL := FALSE { EHMI };
     S1P2_OpReset : BOOL := FALSE { EHMI };
@@ -677,9 +729,12 @@ VAR
     S1P2_C9 : REAL := 0.0 { EHMI };
     S1P2_C10 : REAL := 0.0 { EHMI };
     S1P2_CurBase : REAL := 0.0 { EHMI };
+    S1P2_FbLost : BOOL := FALSE { EHMI };
+    S1P2_KeptOut : BOOL := FALSE { EHMI };
+    S1P2_NotReady : BOOL := FALSE { EHMI };
     (* --- FB_PUMP --- *)
     fbS1P3 : FB_PUMP;
-    S1P3_Vsd : BOOL := FALSE { EHMI };
+    S1P3_Vsd : BOOL := FALSE { EHMI };  (* = FALSE *)
     S1P3_Req : BOOL := FALSE { EHMI };  (* = S1_Req3 *)
     S1P3_SpdReq : REAL := 100.0 { EHMI };  (* = S1_SpdReq *)
     S1P3_Force : BOOL := FALSE { EHMI };  (* = S1_Force3 *)
@@ -690,12 +745,12 @@ VAR
     S1P3_SpdFb : REAL := 0.0 { EHMI };  (* = S1W_SpdFb3 *)
     S1P3_Cur : REAL := 0.0 { EHMI };  (* = S1W_Cur3 *)
     S1P3_PwrDrv : REAL := -1.0 { EHMI };  (* = -1.0 *)
-    S1P3_Supply : BOOL := TRUE { EHMI };  (* = S1W_Supply *)
+    S1P3_Supply : BOOL := TRUE { EHMI };  (* = S1_SupOk *)
     S1P3_NoMinRun : BOOL := FALSE { EHMI };  (* = S1_PdStep <> 0 *)
     S1P3_LoFloat : BOOL := TRUE { EHMI };  (* = S1W_LoFloat *)
     S1P3_QShare : REAL := 0.0 { EHMI };  (* = S1_QShare3 *)
     S1P3_FlowOk : BOOL := TRUE { EHMI };  (* = S1_FlowOk *)
-    S1P3_StartOk : BOOL := TRUE { EHMI };  (* = S1_StartOk3 AND ((S1P3_Out OR S1P3_Running OR S1_Req3) OR (S1_NAllow >= 3) OR ((S1_NAllow = 2) AND NOT ((S1P1_Out OR S1P1_Running OR S1_Req1) AND (S1P2_Out OR S1P2_Running OR S1_Req2))) OR ((S1_NAllow = 1) AND NOT (S1P1_Out OR S1P1_Running OR S1_Req1) AND NOT (S1P2_Out OR S1P2_Running OR S1_Req2))) *)
+    S1P3_StartOk : BOOL := TRUE { EHMI };  (* = S1_StartOk3 AND ((S1P3_Out OR S1P3_Running OR S1_Req3) OR (S1_NAllow >= 3) OR ((S1_NAllow = 2) AND NOT ((S1P1_Out OR (S1P1_Running AND (S1P1_CurRel >= 10.0)) OR S1_Req1) AND (S1P2_Out OR (S1P2_Running AND (S1P2_CurRel >= 10.0)) OR S1_Req2))) OR ((S1_NAllow = 1) AND NOT (S1P1_Out OR (S1P1_Running AND (S1P1_CurRel >= 10.0)) OR S1_Req1) AND NOT (S1P2_Out OR (S1P2_Running AND (S1P2_CurRel >= 10.0)) OR S1_Req2))) *)
     S1P3_CapStb : BOOL := FALSE { EHMI };  (* = S1_CapStb3 *)
     S1P3_CapVal : REAL := 0.0 { EHMI };  (* = S1_CapVal *)
     S1P3_DayPulse : BOOL := FALSE { EHMI };  (* = DayPulse *)
@@ -708,6 +763,9 @@ VAR
     S1P3_ThAutoRst : REAL := 900.0 { EHMI };
     S1P3_ThWin : REAL := 86400.0 { EHMI };
     S1P3_DryRetry : REAL := 600.0 { EHMI };
+    S1P3_HiFloat : BOOL := FALSE { EHMI };  (* = S1W_HiFloat *)
+    S1P3_Spare : BOOL := FALSE { EHMI };  (* = S1_Spare *)
+    S1P3_DipOut : BOOL := FALSE { EHMI };  (* = S1_DipOut3 *)
     S1P3_OpStart : BOOL := FALSE { EHMI };
     S1P3_OpStop : BOOL := FALSE { EHMI };
     S1P3_OpReset : BOOL := FALSE { EHMI };
@@ -768,6 +826,9 @@ VAR
     S1P3_C9 : REAL := 0.0 { EHMI };
     S1P3_C10 : REAL := 0.0 { EHMI };
     S1P3_CurBase : REAL := 0.0 { EHMI };
+    S1P3_FbLost : BOOL := FALSE { EHMI };
+    S1P3_KeptOut : BOOL := FALSE { EHMI };
+    S1P3_NotReady : BOOL := FALSE { EHMI };
     (* --- FB_TLM --- *)
     fbS1T : FB_TLM;
     S1T_Link : BOOL := TRUE { EHMI };  (* = S1_LINK *)
@@ -867,6 +928,18 @@ VAR
     S2W_SpdStick1 : BOOL := FALSE { EHMI };
     S2W_XNeg : REAL := -1.0 { EHMI };
     S2W_NanAt : INT := 0 { EHMI };
+    S2W_RunStick1 : BOOL := FALSE { EHMI };
+    S2W_RunStick2 : BOOL := FALSE { EHMI };
+    S2W_RunStick3 : BOOL := FALSE { EHMI };
+    S2W_Weld1 : BOOL := FALSE { EHMI };
+    S2W_Weld2 : BOOL := FALSE { EHMI };
+    S2W_Weld3 : BOOL := FALSE { EHMI };
+    S2W_DrvFail1 : BOOL := FALSE { EHMI };
+    S2W_DrvFail2 : BOOL := FALSE { EHMI };
+    S2W_DrvFail3 : BOOL := FALSE { EHMI };
+    S2W_DipHid : BOOL := FALSE { EHMI };
+    S2W_LoFlStick : BOOL := FALSE { EHMI };
+    S2W_ImpLost : INT := 0 { EHMI };
     S2W_Lvl : REAL := 0.0 { EHMI };
     S2W_LtMa : REAL := 0.0 { EHMI };
     S2W_HiFloat : BOOL := FALSE { EHMI };
@@ -920,9 +993,9 @@ VAR
     (* --- LibAnalog --- *)
     fbS2LT : LibAnalog;
     S2LT_Raw : REAL := 0.0 { EHMI };  (* = S2W_LtMa *)
-    S2LT_Supp : BOOL := FALSE { EHMI };
+    S2LT_Supp : BOOL := FALSE { EHMI };  (* = FALSE *)
     S2LT_SimVal : REAL := 0.0 { EHMI };
-    S2LT_Sim : BOOL := FALSE { EHMI };
+    S2LT_Sim : BOOL := FALSE { EHMI };  (* = FALSE *)
     S2LT_RawLo : REAL := 4.0 { EHMI };
     S2LT_RawHi : REAL := 20.0 { EHMI };
     S2LT_EuLo : REAL := 0.0 { EHMI };
@@ -938,7 +1011,7 @@ VAR
     S2LT_Hyst : REAL := 0.02 { EHMI };
     S2LT_DlyHL : REAL := 3600.0 { EHMI };
     S2LT_DlyHHLL : REAL := 30.0 { EHMI };
-    S2LT_SubstMode : INT := 0 { EHMI };
+    S2LT_SubstMode : INT := 0 { EHMI };  (* = 0 *)
     S2LT_SubstVal : REAL := 0.0 { EHMI };
     S2LT_OpReset : BOOL := FALSE { EHMI };
     S2LT_OpAck : BOOL := FALSE { EHMI };
@@ -963,6 +1036,7 @@ VAR
     S2B_LoFloat : BOOL := FALSE { EHMI };  (* = S2W_LoFloat *)
     S2B_T2 : REAL := 120.0 { EHMI };
     S2B_T3 : REAL := 180.0 { EHMI };
+    S2B_Release : BOOL := FALSE { EHMI };  (* = S2_BkRel *)
     S2B_Act : BOOL := FALSE { EHMI };
     S2B_Cnt : INT := 0 { EHMI };
     S2B_ActTime : REAL := 0.0 { EHMI };
@@ -985,7 +1059,7 @@ VAR
     S2_BkCnt : INT := 0 { EHMI };  (* = S2B_Cnt *)
     S2_DsHigh : BOOL := FALSE { EHMI };
     S2_DsAge : REAL := 0.0 { EHMI };
-    S2_DsValid : BOOL := TRUE { EHMI };
+    S2_DsValid : BOOL := TRUE { EHMI };  (* = TRUE *)
     S2_Clk : REAL := 0.0 { EHMI };  (* = CLK *)
     S2_DayPulse : BOOL := FALSE { EHMI };  (* = DayPulse *)
     S2_DayNo : DINT := 0 { EHMI };  (* = DAYNO *)
@@ -1022,6 +1096,18 @@ VAR
     S2_QNom1 : REAL := 35.0 { EHMI };  (* = S2P1_QNom *)
     S2_QNom2 : REAL := 35.0 { EHMI };  (* = S2P2_QNom *)
     S2_QNom3 : REAL := 35.0 { EHMI };  (* = S2P3_QNom *)
+    S2_Cmd1 : BOOL := FALSE { EHMI };  (* = S2P1_Out *)
+    S2_Cmd2 : BOOL := FALSE { EHMI };  (* = S2P2_Out *)
+    S2_Cmd3 : BOOL := FALSE { EHMI };  (* = S2P3_Out *)
+    S2_Lost1 : BOOL := FALSE { EHMI };  (* = S2P1_FbLost *)
+    S2_Lost2 : BOOL := FALSE { EHMI };  (* = S2P2_FbLost *)
+    S2_Lost3 : BOOL := FALSE { EHMI };  (* = S2P3_FbLost *)
+    S2_Dry1 : BOOL := FALSE { EHMI };  (* = S2P1_DryRun *)
+    S2_Dry2 : BOOL := FALSE { EHMI };  (* = S2P2_DryRun *)
+    S2_Dry3 : BOOL := FALSE { EHMI };  (* = S2P3_DryRun *)
+    S2_Kept1 : BOOL := FALSE { EHMI };  (* = S2P1_KeptOut *)
+    S2_Kept2 : BOOL := FALSE { EHMI };  (* = S2P2_KeptOut *)
+    S2_Kept3 : BOOL := FALSE { EHMI };  (* = S2P3_KeptOut *)
     S2_Area : REAL := 12.0 { EHMI };
     S2_LSet : REAL := 0.90 { EHMI };  (* = S2LIC_OpSp *)
     S2_LWeir : REAL := 2.7 { EHMI };
@@ -1151,6 +1237,14 @@ VAR
     S2_AlmStarts : BOOL := FALSE { EHMI };
     S2_AlmFm : BOOL := FALSE { EHMI };
     S2_AlmPSup : BOOL := FALSE { EHMI };
+    S2_AlmLoFl : BOOL := FALSE { EHMI };
+    S2_SupOk : BOOL := FALSE { EHMI };
+    S2_DipOut1 : BOOL := FALSE { EHMI };
+    S2_DipOut2 : BOOL := FALSE { EHMI };
+    S2_DipOut3 : BOOL := FALSE { EHMI };
+    S2_Spare : BOOL := FALSE { EHMI };
+    S2_BkRel : BOOL := FALSE { EHMI };
+    S2_Dips : INT := 0 { EHMI };
     (* --- LibPid --- *)
     fbS2LIC : LibPid;
     S2LIC_Pv : REAL := 0.0 { EHMI };  (* = S2LT_Pv *)
@@ -1158,9 +1252,9 @@ VAR
     S2LIC_SpExt : REAL := 0.0 { EHMI };
     S2LIC_TrkOn : BOOL := FALSE { EHMI };  (* = S2_TrkOn *)
     S2LIC_TrkVal : REAL := 0.0 { EHMI };  (* = S2_TrkVal *)
-    S2LIC_Sim : BOOL := FALSE { EHMI };
+    S2LIC_Sim : BOOL := FALSE { EHMI };  (* = FALSE *)
     S2LIC_Td : REAL := 0.0 { EHMI };
-    S2LIC_Dir : BOOL := TRUE { EHMI };
+    S2LIC_Dir : BOOL := TRUE { EHMI };  (* = TRUE *)
     S2LIC_PvLo : REAL := 0.0 { EHMI };
     S2LIC_PvHi : REAL := 4.0 { EHMI };
     S2LIC_SpLo : REAL := 0.6 { EHMI };
@@ -1168,7 +1262,7 @@ VAR
     S2LIC_SpRate : REAL := 0.0 { EHMI };
     S2LIC_OutLo : REAL := 0.0 { EHMI };  (* = S2_NMin *)
     S2LIC_OutHi : REAL := 100.0 { EHMI };
-    S2LIC_BadAct : INT := 0 { EHMI };
+    S2LIC_BadAct : INT := 0 { EHMI };  (* = 0 *)
     S2LIC_SafeOut : REAL := 0.0 { EHMI };
     S2LIC_DevLim : REAL := 0.0 { EHMI };
     S2LIC_DevDly : REAL := 60.0 { EHMI };
@@ -1188,7 +1282,7 @@ VAR
     S2LIC_Status : INT := 0 { EHMI };
     (* --- FB_PUMP --- *)
     fbS2P1 : FB_PUMP;
-    S2P1_Vsd : BOOL := TRUE { EHMI };
+    S2P1_Vsd : BOOL := TRUE { EHMI };  (* = TRUE *)
     S2P1_Req : BOOL := FALSE { EHMI };  (* = S2_Req1 *)
     S2P1_SpdReq : REAL := 100.0 { EHMI };  (* = S2_SpdReq *)
     S2P1_Force : BOOL := FALSE { EHMI };  (* = S2_Force1 *)
@@ -1199,12 +1293,12 @@ VAR
     S2P1_SpdFb : REAL := 0.0 { EHMI };  (* = S2W_SpdFb1 *)
     S2P1_Cur : REAL := 0.0 { EHMI };  (* = S2W_Cur1 *)
     S2P1_PwrDrv : REAL := -1.0 { EHMI };  (* = S2W_Pwr1 *)
-    S2P1_Supply : BOOL := TRUE { EHMI };  (* = S2W_Supply *)
+    S2P1_Supply : BOOL := TRUE { EHMI };  (* = S2_SupOk *)
     S2P1_NoMinRun : BOOL := FALSE { EHMI };  (* = S2_PdStep <> 0 *)
     S2P1_LoFloat : BOOL := TRUE { EHMI };  (* = S2W_LoFloat *)
     S2P1_QShare : REAL := 0.0 { EHMI };  (* = S2_QShare1 *)
     S2P1_FlowOk : BOOL := TRUE { EHMI };  (* = S2_FlowOk *)
-    S2P1_StartOk : BOOL := TRUE { EHMI };  (* = S2_StartOk1 AND ((S2P1_Out OR S2P1_Running OR S2_Req1) OR (S2_NAllow >= 3) OR ((S2_NAllow = 2) AND NOT ((S2P2_Out OR S2P2_Running OR S2_Req2) AND (S2P3_Out OR S2P3_Running OR S2_Req3))) OR ((S2_NAllow = 1) AND NOT (S2P2_Out OR S2P2_Running OR S2_Req2) AND NOT (S2P3_Out OR S2P3_Running OR S2_Req3))) *)
+    S2P1_StartOk : BOOL := TRUE { EHMI };  (* = S2_StartOk1 AND ((S2P1_Out OR S2P1_Running OR S2_Req1) OR (S2_NAllow >= 3) OR ((S2_NAllow = 2) AND NOT ((S2P2_Out OR (S2P2_Running AND (S2P2_CurRel >= 10.0)) OR S2_Req2) AND (S2P3_Out OR (S2P3_Running AND (S2P3_CurRel >= 10.0)) OR S2_Req3))) OR ((S2_NAllow = 1) AND NOT (S2P2_Out OR (S2P2_Running AND (S2P2_CurRel >= 10.0)) OR S2_Req2) AND NOT (S2P3_Out OR (S2P3_Running AND (S2P3_CurRel >= 10.0)) OR S2_Req3))) *)
     S2P1_CapStb : BOOL := FALSE { EHMI };  (* = S2_CapStb1 *)
     S2P1_CapVal : REAL := 0.0 { EHMI };  (* = S2_CapVal *)
     S2P1_DayPulse : BOOL := FALSE { EHMI };  (* = DayPulse *)
@@ -1217,6 +1311,9 @@ VAR
     S2P1_ThAutoRst : REAL := 900.0 { EHMI };
     S2P1_ThWin : REAL := 86400.0 { EHMI };
     S2P1_DryRetry : REAL := 600.0 { EHMI };
+    S2P1_HiFloat : BOOL := FALSE { EHMI };  (* = S2W_HiFloat *)
+    S2P1_Spare : BOOL := FALSE { EHMI };  (* = S2_Spare *)
+    S2P1_DipOut : BOOL := FALSE { EHMI };  (* = S2_DipOut1 *)
     S2P1_OpStart : BOOL := FALSE { EHMI };
     S2P1_OpStop : BOOL := FALSE { EHMI };
     S2P1_OpReset : BOOL := FALSE { EHMI };
@@ -1277,9 +1374,12 @@ VAR
     S2P1_C9 : REAL := 0.0 { EHMI };
     S2P1_C10 : REAL := 0.0 { EHMI };
     S2P1_CurBase : REAL := 0.0 { EHMI };
+    S2P1_FbLost : BOOL := FALSE { EHMI };
+    S2P1_KeptOut : BOOL := FALSE { EHMI };
+    S2P1_NotReady : BOOL := FALSE { EHMI };
     (* --- FB_PUMP --- *)
     fbS2P2 : FB_PUMP;
-    S2P2_Vsd : BOOL := TRUE { EHMI };
+    S2P2_Vsd : BOOL := TRUE { EHMI };  (* = TRUE *)
     S2P2_Req : BOOL := FALSE { EHMI };  (* = S2_Req2 *)
     S2P2_SpdReq : REAL := 100.0 { EHMI };  (* = S2_SpdReq *)
     S2P2_Force : BOOL := FALSE { EHMI };  (* = S2_Force2 *)
@@ -1290,12 +1390,12 @@ VAR
     S2P2_SpdFb : REAL := 0.0 { EHMI };  (* = S2W_SpdFb2 *)
     S2P2_Cur : REAL := 0.0 { EHMI };  (* = S2W_Cur2 *)
     S2P2_PwrDrv : REAL := -1.0 { EHMI };  (* = S2W_Pwr2 *)
-    S2P2_Supply : BOOL := TRUE { EHMI };  (* = S2W_Supply *)
+    S2P2_Supply : BOOL := TRUE { EHMI };  (* = S2_SupOk *)
     S2P2_NoMinRun : BOOL := FALSE { EHMI };  (* = S2_PdStep <> 0 *)
     S2P2_LoFloat : BOOL := TRUE { EHMI };  (* = S2W_LoFloat *)
     S2P2_QShare : REAL := 0.0 { EHMI };  (* = S2_QShare2 *)
     S2P2_FlowOk : BOOL := TRUE { EHMI };  (* = S2_FlowOk *)
-    S2P2_StartOk : BOOL := TRUE { EHMI };  (* = S2_StartOk2 AND ((S2P2_Out OR S2P2_Running OR S2_Req2) OR (S2_NAllow >= 3) OR ((S2_NAllow = 2) AND NOT ((S2P1_Out OR S2P1_Running OR S2_Req1) AND (S2P3_Out OR S2P3_Running OR S2_Req3))) OR ((S2_NAllow = 1) AND NOT (S2P1_Out OR S2P1_Running OR S2_Req1) AND NOT (S2P3_Out OR S2P3_Running OR S2_Req3))) *)
+    S2P2_StartOk : BOOL := TRUE { EHMI };  (* = S2_StartOk2 AND ((S2P2_Out OR S2P2_Running OR S2_Req2) OR (S2_NAllow >= 3) OR ((S2_NAllow = 2) AND NOT ((S2P1_Out OR (S2P1_Running AND (S2P1_CurRel >= 10.0)) OR S2_Req1) AND (S2P3_Out OR (S2P3_Running AND (S2P3_CurRel >= 10.0)) OR S2_Req3))) OR ((S2_NAllow = 1) AND NOT (S2P1_Out OR (S2P1_Running AND (S2P1_CurRel >= 10.0)) OR S2_Req1) AND NOT (S2P3_Out OR (S2P3_Running AND (S2P3_CurRel >= 10.0)) OR S2_Req3))) *)
     S2P2_CapStb : BOOL := FALSE { EHMI };  (* = S2_CapStb2 *)
     S2P2_CapVal : REAL := 0.0 { EHMI };  (* = S2_CapVal *)
     S2P2_DayPulse : BOOL := FALSE { EHMI };  (* = DayPulse *)
@@ -1308,6 +1408,9 @@ VAR
     S2P2_ThAutoRst : REAL := 900.0 { EHMI };
     S2P2_ThWin : REAL := 86400.0 { EHMI };
     S2P2_DryRetry : REAL := 600.0 { EHMI };
+    S2P2_HiFloat : BOOL := FALSE { EHMI };  (* = S2W_HiFloat *)
+    S2P2_Spare : BOOL := FALSE { EHMI };  (* = S2_Spare *)
+    S2P2_DipOut : BOOL := FALSE { EHMI };  (* = S2_DipOut2 *)
     S2P2_OpStart : BOOL := FALSE { EHMI };
     S2P2_OpStop : BOOL := FALSE { EHMI };
     S2P2_OpReset : BOOL := FALSE { EHMI };
@@ -1368,9 +1471,12 @@ VAR
     S2P2_C9 : REAL := 0.0 { EHMI };
     S2P2_C10 : REAL := 0.0 { EHMI };
     S2P2_CurBase : REAL := 0.0 { EHMI };
+    S2P2_FbLost : BOOL := FALSE { EHMI };
+    S2P2_KeptOut : BOOL := FALSE { EHMI };
+    S2P2_NotReady : BOOL := FALSE { EHMI };
     (* --- FB_PUMP --- *)
     fbS2P3 : FB_PUMP;
-    S2P3_Vsd : BOOL := FALSE { EHMI };
+    S2P3_Vsd : BOOL := FALSE { EHMI };  (* = FALSE *)
     S2P3_Req : BOOL := FALSE { EHMI };  (* = S2_Req3 *)
     S2P3_SpdReq : REAL := 100.0 { EHMI };  (* = S2_SpdReq *)
     S2P3_Force : BOOL := FALSE { EHMI };  (* = S2_Force3 *)
@@ -1381,12 +1487,12 @@ VAR
     S2P3_SpdFb : REAL := 0.0 { EHMI };  (* = S2W_SpdFb3 *)
     S2P3_Cur : REAL := 0.0 { EHMI };  (* = S2W_Cur3 *)
     S2P3_PwrDrv : REAL := -1.0 { EHMI };  (* = -1.0 *)
-    S2P3_Supply : BOOL := TRUE { EHMI };  (* = S2W_Supply *)
+    S2P3_Supply : BOOL := TRUE { EHMI };  (* = S2_SupOk *)
     S2P3_NoMinRun : BOOL := FALSE { EHMI };  (* = S2_PdStep <> 0 *)
     S2P3_LoFloat : BOOL := TRUE { EHMI };  (* = S2W_LoFloat *)
     S2P3_QShare : REAL := 0.0 { EHMI };  (* = S2_QShare3 *)
     S2P3_FlowOk : BOOL := TRUE { EHMI };  (* = S2_FlowOk *)
-    S2P3_StartOk : BOOL := TRUE { EHMI };  (* = S2_StartOk3 AND ((S2P3_Out OR S2P3_Running OR S2_Req3) OR (S2_NAllow >= 3) OR ((S2_NAllow = 2) AND NOT ((S2P1_Out OR S2P1_Running OR S2_Req1) AND (S2P2_Out OR S2P2_Running OR S2_Req2))) OR ((S2_NAllow = 1) AND NOT (S2P1_Out OR S2P1_Running OR S2_Req1) AND NOT (S2P2_Out OR S2P2_Running OR S2_Req2))) *)
+    S2P3_StartOk : BOOL := TRUE { EHMI };  (* = S2_StartOk3 AND ((S2P3_Out OR S2P3_Running OR S2_Req3) OR (S2_NAllow >= 3) OR ((S2_NAllow = 2) AND NOT ((S2P1_Out OR (S2P1_Running AND (S2P1_CurRel >= 10.0)) OR S2_Req1) AND (S2P2_Out OR (S2P2_Running AND (S2P2_CurRel >= 10.0)) OR S2_Req2))) OR ((S2_NAllow = 1) AND NOT (S2P1_Out OR (S2P1_Running AND (S2P1_CurRel >= 10.0)) OR S2_Req1) AND NOT (S2P2_Out OR (S2P2_Running AND (S2P2_CurRel >= 10.0)) OR S2_Req2))) *)
     S2P3_CapStb : BOOL := FALSE { EHMI };  (* = S2_CapStb3 *)
     S2P3_CapVal : REAL := 0.0 { EHMI };  (* = S2_CapVal *)
     S2P3_DayPulse : BOOL := FALSE { EHMI };  (* = DayPulse *)
@@ -1399,6 +1505,9 @@ VAR
     S2P3_ThAutoRst : REAL := 900.0 { EHMI };
     S2P3_ThWin : REAL := 86400.0 { EHMI };
     S2P3_DryRetry : REAL := 600.0 { EHMI };
+    S2P3_HiFloat : BOOL := FALSE { EHMI };  (* = S2W_HiFloat *)
+    S2P3_Spare : BOOL := FALSE { EHMI };  (* = S2_Spare *)
+    S2P3_DipOut : BOOL := FALSE { EHMI };  (* = S2_DipOut3 *)
     S2P3_OpStart : BOOL := FALSE { EHMI };
     S2P3_OpStop : BOOL := FALSE { EHMI };
     S2P3_OpReset : BOOL := FALSE { EHMI };
@@ -1459,6 +1568,9 @@ VAR
     S2P3_C9 : REAL := 0.0 { EHMI };
     S2P3_C10 : REAL := 0.0 { EHMI };
     S2P3_CurBase : REAL := 0.0 { EHMI };
+    S2P3_FbLost : BOOL := FALSE { EHMI };
+    S2P3_KeptOut : BOOL := FALSE { EHMI };
+    S2P3_NotReady : BOOL := FALSE { EHMI };
     (* --- FB_TLM --- *)
     fbS2T : FB_TLM;
     S2T_Link : BOOL := TRUE { EHMI };  (* = S2_LINK *)
@@ -1558,6 +1670,18 @@ VAR
     S3W_SpdStick1 : BOOL := FALSE { EHMI };
     S3W_XNeg : REAL := -1.0 { EHMI };
     S3W_NanAt : INT := 0 { EHMI };
+    S3W_RunStick1 : BOOL := FALSE { EHMI };
+    S3W_RunStick2 : BOOL := FALSE { EHMI };
+    S3W_RunStick3 : BOOL := FALSE { EHMI };
+    S3W_Weld1 : BOOL := FALSE { EHMI };
+    S3W_Weld2 : BOOL := FALSE { EHMI };
+    S3W_Weld3 : BOOL := FALSE { EHMI };
+    S3W_DrvFail1 : BOOL := FALSE { EHMI };
+    S3W_DrvFail2 : BOOL := FALSE { EHMI };
+    S3W_DrvFail3 : BOOL := FALSE { EHMI };
+    S3W_DipHid : BOOL := FALSE { EHMI };
+    S3W_LoFlStick : BOOL := FALSE { EHMI };
+    S3W_ImpLost : INT := 0 { EHMI };
     S3W_Lvl : REAL := 0.0 { EHMI };
     S3W_LtMa : REAL := 0.0 { EHMI };
     S3W_HiFloat : BOOL := FALSE { EHMI };
@@ -1611,9 +1735,9 @@ VAR
     (* --- LibAnalog --- *)
     fbS3LT : LibAnalog;
     S3LT_Raw : REAL := 0.0 { EHMI };  (* = S3W_LtMa *)
-    S3LT_Supp : BOOL := FALSE { EHMI };
+    S3LT_Supp : BOOL := FALSE { EHMI };  (* = FALSE *)
     S3LT_SimVal : REAL := 0.0 { EHMI };
-    S3LT_Sim : BOOL := FALSE { EHMI };
+    S3LT_Sim : BOOL := FALSE { EHMI };  (* = FALSE *)
     S3LT_RawLo : REAL := 4.0 { EHMI };
     S3LT_RawHi : REAL := 20.0 { EHMI };
     S3LT_EuLo : REAL := 0.0 { EHMI };
@@ -1629,7 +1753,7 @@ VAR
     S3LT_Hyst : REAL := 0.02 { EHMI };
     S3LT_DlyHL : REAL := 3600.0 { EHMI };
     S3LT_DlyHHLL : REAL := 30.0 { EHMI };
-    S3LT_SubstMode : INT := 0 { EHMI };
+    S3LT_SubstMode : INT := 0 { EHMI };  (* = 0 *)
     S3LT_SubstVal : REAL := 0.0 { EHMI };
     S3LT_OpReset : BOOL := FALSE { EHMI };
     S3LT_OpAck : BOOL := FALSE { EHMI };
@@ -1654,6 +1778,7 @@ VAR
     S3B_LoFloat : BOOL := FALSE { EHMI };  (* = S3W_LoFloat *)
     S3B_T2 : REAL := 120.0 { EHMI };
     S3B_T3 : REAL := 180.0 { EHMI };
+    S3B_Release : BOOL := FALSE { EHMI };  (* = S3_BkRel *)
     S3B_Act : BOOL := FALSE { EHMI };
     S3B_Cnt : INT := 0 { EHMI };
     S3B_ActTime : REAL := 0.0 { EHMI };
@@ -1676,7 +1801,7 @@ VAR
     S3_BkCnt : INT := 0 { EHMI };  (* = S3B_Cnt *)
     S3_DsHigh : BOOL := FALSE { EHMI };
     S3_DsAge : REAL := 0.0 { EHMI };
-    S3_DsValid : BOOL := FALSE { EHMI };
+    S3_DsValid : BOOL := FALSE { EHMI };  (* = FALSE *)
     S3_Clk : REAL := 0.0 { EHMI };  (* = CLK *)
     S3_DayPulse : BOOL := FALSE { EHMI };  (* = DayPulse *)
     S3_DayNo : DINT := 0 { EHMI };  (* = DAYNO *)
@@ -1713,6 +1838,18 @@ VAR
     S3_QNom1 : REAL := 35.0 { EHMI };  (* = S3P1_QNom *)
     S3_QNom2 : REAL := 35.0 { EHMI };  (* = S3P2_QNom *)
     S3_QNom3 : REAL := 35.0 { EHMI };  (* = S3P3_QNom *)
+    S3_Cmd1 : BOOL := FALSE { EHMI };  (* = S3P1_Out *)
+    S3_Cmd2 : BOOL := FALSE { EHMI };  (* = S3P2_Out *)
+    S3_Cmd3 : BOOL := FALSE { EHMI };  (* = S3P3_Out *)
+    S3_Lost1 : BOOL := FALSE { EHMI };  (* = S3P1_FbLost *)
+    S3_Lost2 : BOOL := FALSE { EHMI };  (* = S3P2_FbLost *)
+    S3_Lost3 : BOOL := FALSE { EHMI };  (* = S3P3_FbLost *)
+    S3_Dry1 : BOOL := FALSE { EHMI };  (* = S3P1_DryRun *)
+    S3_Dry2 : BOOL := FALSE { EHMI };  (* = S3P2_DryRun *)
+    S3_Dry3 : BOOL := FALSE { EHMI };  (* = S3P3_DryRun *)
+    S3_Kept1 : BOOL := FALSE { EHMI };  (* = S3P1_KeptOut *)
+    S3_Kept2 : BOOL := FALSE { EHMI };  (* = S3P2_KeptOut *)
+    S3_Kept3 : BOOL := FALSE { EHMI };  (* = S3P3_KeptOut *)
     S3_Area : REAL := 12.0 { EHMI };
     S3_LSet : REAL := 0.90 { EHMI };  (* = S3LIC_OpSp *)
     S3_LWeir : REAL := 2.7 { EHMI };
@@ -1842,6 +1979,14 @@ VAR
     S3_AlmStarts : BOOL := FALSE { EHMI };
     S3_AlmFm : BOOL := FALSE { EHMI };
     S3_AlmPSup : BOOL := FALSE { EHMI };
+    S3_AlmLoFl : BOOL := FALSE { EHMI };
+    S3_SupOk : BOOL := FALSE { EHMI };
+    S3_DipOut1 : BOOL := FALSE { EHMI };
+    S3_DipOut2 : BOOL := FALSE { EHMI };
+    S3_DipOut3 : BOOL := FALSE { EHMI };
+    S3_Spare : BOOL := FALSE { EHMI };
+    S3_BkRel : BOOL := FALSE { EHMI };
+    S3_Dips : INT := 0 { EHMI };
     (* --- LibPid --- *)
     fbS3LIC : LibPid;
     S3LIC_Pv : REAL := 0.0 { EHMI };  (* = S3LT_Pv *)
@@ -1849,9 +1994,9 @@ VAR
     S3LIC_SpExt : REAL := 0.0 { EHMI };
     S3LIC_TrkOn : BOOL := FALSE { EHMI };  (* = S3_TrkOn *)
     S3LIC_TrkVal : REAL := 0.0 { EHMI };  (* = S3_TrkVal *)
-    S3LIC_Sim : BOOL := FALSE { EHMI };
+    S3LIC_Sim : BOOL := FALSE { EHMI };  (* = FALSE *)
     S3LIC_Td : REAL := 0.0 { EHMI };
-    S3LIC_Dir : BOOL := TRUE { EHMI };
+    S3LIC_Dir : BOOL := TRUE { EHMI };  (* = TRUE *)
     S3LIC_PvLo : REAL := 0.0 { EHMI };
     S3LIC_PvHi : REAL := 4.0 { EHMI };
     S3LIC_SpLo : REAL := 0.6 { EHMI };
@@ -1859,7 +2004,7 @@ VAR
     S3LIC_SpRate : REAL := 0.0 { EHMI };
     S3LIC_OutLo : REAL := 0.0 { EHMI };  (* = S3_NMin *)
     S3LIC_OutHi : REAL := 100.0 { EHMI };
-    S3LIC_BadAct : INT := 0 { EHMI };
+    S3LIC_BadAct : INT := 0 { EHMI };  (* = 0 *)
     S3LIC_SafeOut : REAL := 0.0 { EHMI };
     S3LIC_DevLim : REAL := 0.0 { EHMI };
     S3LIC_DevDly : REAL := 60.0 { EHMI };
@@ -1879,7 +2024,7 @@ VAR
     S3LIC_Status : INT := 0 { EHMI };
     (* --- FB_PUMP --- *)
     fbS3P1 : FB_PUMP;
-    S3P1_Vsd : BOOL := TRUE { EHMI };
+    S3P1_Vsd : BOOL := TRUE { EHMI };  (* = TRUE *)
     S3P1_Req : BOOL := FALSE { EHMI };  (* = S3_Req1 *)
     S3P1_SpdReq : REAL := 100.0 { EHMI };  (* = S3_SpdReq *)
     S3P1_Force : BOOL := FALSE { EHMI };  (* = S3_Force1 *)
@@ -1890,12 +2035,12 @@ VAR
     S3P1_SpdFb : REAL := 0.0 { EHMI };  (* = S3W_SpdFb1 *)
     S3P1_Cur : REAL := 0.0 { EHMI };  (* = S3W_Cur1 *)
     S3P1_PwrDrv : REAL := -1.0 { EHMI };  (* = S3W_Pwr1 *)
-    S3P1_Supply : BOOL := TRUE { EHMI };  (* = S3W_Supply *)
+    S3P1_Supply : BOOL := TRUE { EHMI };  (* = S3_SupOk *)
     S3P1_NoMinRun : BOOL := FALSE { EHMI };  (* = S3_PdStep <> 0 *)
     S3P1_LoFloat : BOOL := TRUE { EHMI };  (* = S3W_LoFloat *)
     S3P1_QShare : REAL := 0.0 { EHMI };  (* = S3_QShare1 *)
     S3P1_FlowOk : BOOL := TRUE { EHMI };  (* = S3_FlowOk *)
-    S3P1_StartOk : BOOL := TRUE { EHMI };  (* = S3_StartOk1 AND ((S3P1_Out OR S3P1_Running OR S3_Req1) OR (S3_NAllow >= 3) OR ((S3_NAllow = 2) AND NOT ((S3P2_Out OR S3P2_Running OR S3_Req2) AND (S3P3_Out OR S3P3_Running OR S3_Req3))) OR ((S3_NAllow = 1) AND NOT (S3P2_Out OR S3P2_Running OR S3_Req2) AND NOT (S3P3_Out OR S3P3_Running OR S3_Req3))) *)
+    S3P1_StartOk : BOOL := TRUE { EHMI };  (* = S3_StartOk1 AND ((S3P1_Out OR S3P1_Running OR S3_Req1) OR (S3_NAllow >= 3) OR ((S3_NAllow = 2) AND NOT ((S3P2_Out OR (S3P2_Running AND (S3P2_CurRel >= 10.0)) OR S3_Req2) AND (S3P3_Out OR (S3P3_Running AND (S3P3_CurRel >= 10.0)) OR S3_Req3))) OR ((S3_NAllow = 1) AND NOT (S3P2_Out OR (S3P2_Running AND (S3P2_CurRel >= 10.0)) OR S3_Req2) AND NOT (S3P3_Out OR (S3P3_Running AND (S3P3_CurRel >= 10.0)) OR S3_Req3))) *)
     S3P1_CapStb : BOOL := FALSE { EHMI };  (* = S3_CapStb1 *)
     S3P1_CapVal : REAL := 0.0 { EHMI };  (* = S3_CapVal *)
     S3P1_DayPulse : BOOL := FALSE { EHMI };  (* = DayPulse *)
@@ -1908,6 +2053,9 @@ VAR
     S3P1_ThAutoRst : REAL := 900.0 { EHMI };
     S3P1_ThWin : REAL := 86400.0 { EHMI };
     S3P1_DryRetry : REAL := 600.0 { EHMI };
+    S3P1_HiFloat : BOOL := FALSE { EHMI };  (* = S3W_HiFloat *)
+    S3P1_Spare : BOOL := FALSE { EHMI };  (* = S3_Spare *)
+    S3P1_DipOut : BOOL := FALSE { EHMI };  (* = S3_DipOut1 *)
     S3P1_OpStart : BOOL := FALSE { EHMI };
     S3P1_OpStop : BOOL := FALSE { EHMI };
     S3P1_OpReset : BOOL := FALSE { EHMI };
@@ -1968,9 +2116,12 @@ VAR
     S3P1_C9 : REAL := 0.0 { EHMI };
     S3P1_C10 : REAL := 0.0 { EHMI };
     S3P1_CurBase : REAL := 0.0 { EHMI };
+    S3P1_FbLost : BOOL := FALSE { EHMI };
+    S3P1_KeptOut : BOOL := FALSE { EHMI };
+    S3P1_NotReady : BOOL := FALSE { EHMI };
     (* --- FB_PUMP --- *)
     fbS3P2 : FB_PUMP;
-    S3P2_Vsd : BOOL := TRUE { EHMI };
+    S3P2_Vsd : BOOL := TRUE { EHMI };  (* = TRUE *)
     S3P2_Req : BOOL := FALSE { EHMI };  (* = S3_Req2 *)
     S3P2_SpdReq : REAL := 100.0 { EHMI };  (* = S3_SpdReq *)
     S3P2_Force : BOOL := FALSE { EHMI };  (* = S3_Force2 *)
@@ -1981,12 +2132,12 @@ VAR
     S3P2_SpdFb : REAL := 0.0 { EHMI };  (* = S3W_SpdFb2 *)
     S3P2_Cur : REAL := 0.0 { EHMI };  (* = S3W_Cur2 *)
     S3P2_PwrDrv : REAL := -1.0 { EHMI };  (* = S3W_Pwr2 *)
-    S3P2_Supply : BOOL := TRUE { EHMI };  (* = S3W_Supply *)
+    S3P2_Supply : BOOL := TRUE { EHMI };  (* = S3_SupOk *)
     S3P2_NoMinRun : BOOL := FALSE { EHMI };  (* = S3_PdStep <> 0 *)
     S3P2_LoFloat : BOOL := TRUE { EHMI };  (* = S3W_LoFloat *)
     S3P2_QShare : REAL := 0.0 { EHMI };  (* = S3_QShare2 *)
     S3P2_FlowOk : BOOL := TRUE { EHMI };  (* = S3_FlowOk *)
-    S3P2_StartOk : BOOL := TRUE { EHMI };  (* = S3_StartOk2 AND ((S3P2_Out OR S3P2_Running OR S3_Req2) OR (S3_NAllow >= 3) OR ((S3_NAllow = 2) AND NOT ((S3P1_Out OR S3P1_Running OR S3_Req1) AND (S3P3_Out OR S3P3_Running OR S3_Req3))) OR ((S3_NAllow = 1) AND NOT (S3P1_Out OR S3P1_Running OR S3_Req1) AND NOT (S3P3_Out OR S3P3_Running OR S3_Req3))) *)
+    S3P2_StartOk : BOOL := TRUE { EHMI };  (* = S3_StartOk2 AND ((S3P2_Out OR S3P2_Running OR S3_Req2) OR (S3_NAllow >= 3) OR ((S3_NAllow = 2) AND NOT ((S3P1_Out OR (S3P1_Running AND (S3P1_CurRel >= 10.0)) OR S3_Req1) AND (S3P3_Out OR (S3P3_Running AND (S3P3_CurRel >= 10.0)) OR S3_Req3))) OR ((S3_NAllow = 1) AND NOT (S3P1_Out OR (S3P1_Running AND (S3P1_CurRel >= 10.0)) OR S3_Req1) AND NOT (S3P3_Out OR (S3P3_Running AND (S3P3_CurRel >= 10.0)) OR S3_Req3))) *)
     S3P2_CapStb : BOOL := FALSE { EHMI };  (* = S3_CapStb2 *)
     S3P2_CapVal : REAL := 0.0 { EHMI };  (* = S3_CapVal *)
     S3P2_DayPulse : BOOL := FALSE { EHMI };  (* = DayPulse *)
@@ -1999,6 +2150,9 @@ VAR
     S3P2_ThAutoRst : REAL := 900.0 { EHMI };
     S3P2_ThWin : REAL := 86400.0 { EHMI };
     S3P2_DryRetry : REAL := 600.0 { EHMI };
+    S3P2_HiFloat : BOOL := FALSE { EHMI };  (* = S3W_HiFloat *)
+    S3P2_Spare : BOOL := FALSE { EHMI };  (* = S3_Spare *)
+    S3P2_DipOut : BOOL := FALSE { EHMI };  (* = S3_DipOut2 *)
     S3P2_OpStart : BOOL := FALSE { EHMI };
     S3P2_OpStop : BOOL := FALSE { EHMI };
     S3P2_OpReset : BOOL := FALSE { EHMI };
@@ -2059,9 +2213,12 @@ VAR
     S3P2_C9 : REAL := 0.0 { EHMI };
     S3P2_C10 : REAL := 0.0 { EHMI };
     S3P2_CurBase : REAL := 0.0 { EHMI };
+    S3P2_FbLost : BOOL := FALSE { EHMI };
+    S3P2_KeptOut : BOOL := FALSE { EHMI };
+    S3P2_NotReady : BOOL := FALSE { EHMI };
     (* --- FB_PUMP --- *)
     fbS3P3 : FB_PUMP;
-    S3P3_Vsd : BOOL := FALSE { EHMI };
+    S3P3_Vsd : BOOL := FALSE { EHMI };  (* = FALSE *)
     S3P3_Req : BOOL := FALSE { EHMI };  (* = S3_Req3 *)
     S3P3_SpdReq : REAL := 100.0 { EHMI };  (* = S3_SpdReq *)
     S3P3_Force : BOOL := FALSE { EHMI };  (* = S3_Force3 *)
@@ -2072,12 +2229,12 @@ VAR
     S3P3_SpdFb : REAL := 0.0 { EHMI };  (* = S3W_SpdFb3 *)
     S3P3_Cur : REAL := 0.0 { EHMI };  (* = S3W_Cur3 *)
     S3P3_PwrDrv : REAL := -1.0 { EHMI };  (* = -1.0 *)
-    S3P3_Supply : BOOL := TRUE { EHMI };  (* = S3W_Supply *)
+    S3P3_Supply : BOOL := TRUE { EHMI };  (* = S3_SupOk *)
     S3P3_NoMinRun : BOOL := FALSE { EHMI };  (* = S3_PdStep <> 0 *)
     S3P3_LoFloat : BOOL := TRUE { EHMI };  (* = S3W_LoFloat *)
     S3P3_QShare : REAL := 0.0 { EHMI };  (* = S3_QShare3 *)
     S3P3_FlowOk : BOOL := TRUE { EHMI };  (* = S3_FlowOk *)
-    S3P3_StartOk : BOOL := TRUE { EHMI };  (* = S3_StartOk3 AND ((S3P3_Out OR S3P3_Running OR S3_Req3) OR (S3_NAllow >= 3) OR ((S3_NAllow = 2) AND NOT ((S3P1_Out OR S3P1_Running OR S3_Req1) AND (S3P2_Out OR S3P2_Running OR S3_Req2))) OR ((S3_NAllow = 1) AND NOT (S3P1_Out OR S3P1_Running OR S3_Req1) AND NOT (S3P2_Out OR S3P2_Running OR S3_Req2))) *)
+    S3P3_StartOk : BOOL := TRUE { EHMI };  (* = S3_StartOk3 AND ((S3P3_Out OR S3P3_Running OR S3_Req3) OR (S3_NAllow >= 3) OR ((S3_NAllow = 2) AND NOT ((S3P1_Out OR (S3P1_Running AND (S3P1_CurRel >= 10.0)) OR S3_Req1) AND (S3P2_Out OR (S3P2_Running AND (S3P2_CurRel >= 10.0)) OR S3_Req2))) OR ((S3_NAllow = 1) AND NOT (S3P1_Out OR (S3P1_Running AND (S3P1_CurRel >= 10.0)) OR S3_Req1) AND NOT (S3P2_Out OR (S3P2_Running AND (S3P2_CurRel >= 10.0)) OR S3_Req2))) *)
     S3P3_CapStb : BOOL := FALSE { EHMI };  (* = S3_CapStb3 *)
     S3P3_CapVal : REAL := 0.0 { EHMI };  (* = S3_CapVal *)
     S3P3_DayPulse : BOOL := FALSE { EHMI };  (* = DayPulse *)
@@ -2090,6 +2247,9 @@ VAR
     S3P3_ThAutoRst : REAL := 900.0 { EHMI };
     S3P3_ThWin : REAL := 86400.0 { EHMI };
     S3P3_DryRetry : REAL := 600.0 { EHMI };
+    S3P3_HiFloat : BOOL := FALSE { EHMI };  (* = S3W_HiFloat *)
+    S3P3_Spare : BOOL := FALSE { EHMI };  (* = S3_Spare *)
+    S3P3_DipOut : BOOL := FALSE { EHMI };  (* = S3_DipOut3 *)
     S3P3_OpStart : BOOL := FALSE { EHMI };
     S3P3_OpStop : BOOL := FALSE { EHMI };
     S3P3_OpReset : BOOL := FALSE { EHMI };
@@ -2150,6 +2310,9 @@ VAR
     S3P3_C9 : REAL := 0.0 { EHMI };
     S3P3_C10 : REAL := 0.0 { EHMI };
     S3P3_CurBase : REAL := 0.0 { EHMI };
+    S3P3_FbLost : BOOL := FALSE { EHMI };
+    S3P3_KeptOut : BOOL := FALSE { EHMI };
+    S3P3_NotReady : BOOL := FALSE { EHMI };
     (* --- FB_TLM --- *)
     fbS3T : FB_TLM;
     S3T_Link : BOOL := TRUE { EHMI };  (* = S3_LINK *)
@@ -2215,6 +2378,9 @@ VAR
     QP_ThAutoRst : REAL { EHMI };
     QP_ThWin : REAL { EHMI };
     QP_DryRetry : REAL { EHMI };
+    QP_HiFloat : BOOL { EHMI };
+    QP_Spare : BOOL { EHMI };
+    QP_DipOut : BOOL { EHMI };
     QP_OpMode : INT { EHMI };
     QP_OpStart : BOOL { EHMI };
     QP_OpStop : BOOL { EHMI };
@@ -2278,6 +2444,9 @@ VAR
     QP_C9 : REAL { EHMI };
     QP_C10 : REAL { EHMI };
     QP_CurBase : REAL { EHMI };
+    QP_FbLost : BOOL { EHMI };
+    QP_KeptOut : BOOL { EHMI };
+    QP_NotReady : BOOL { EHMI };
     S1LT_SimVal_ok : REAL;
     S1LT_RawLo_ok : REAL;
     S1LT_RawHi_ok : REAL;
@@ -2340,7 +2509,9 @@ VAR
     S1LIC_DevLim_ok : REAL;
     S1LIC_DevDly_ok : REAL;
     S1LIC_OpSp_ok : REAL;
+    S1LIC_OpSp_in : REAL;
     S1LIC_OpOut_ok : REAL;
+    S1LIC_OpOut_in : REAL;
     S1P1_QNom_ok : REAL;
     S1P1_INom_ok : REAL;
     S1P1_StartWin_ok : REAL;
@@ -2350,6 +2521,7 @@ VAR
     S1P1_ThWin_ok : REAL;
     S1P1_DryRetry_ok : REAL;
     S1P1_OpSpd_ok : REAL;
+    S1P1_OpSpd_in : REAL;
     S1P2_QNom_ok : REAL;
     S1P2_INom_ok : REAL;
     S1P2_StartWin_ok : REAL;
@@ -2359,6 +2531,7 @@ VAR
     S1P2_ThWin_ok : REAL;
     S1P2_DryRetry_ok : REAL;
     S1P2_OpSpd_ok : REAL;
+    S1P2_OpSpd_in : REAL;
     S1P3_QNom_ok : REAL;
     S1P3_INom_ok : REAL;
     S1P3_StartWin_ok : REAL;
@@ -2368,6 +2541,7 @@ VAR
     S1P3_ThWin_ok : REAL;
     S1P3_DryRetry_ok : REAL;
     S1P3_OpSpd_ok : REAL;
+    S1P3_OpSpd_in : REAL;
     S1T_D1_ok : REAL;
     S1T_D2_ok : REAL;
     S1T_D3_ok : REAL;
@@ -2378,15 +2552,27 @@ VAR
     S1T_D8_ok : REAL;
     S1T_Hb_ok : REAL;
     S1T_StaleT_ok : REAL;
+    S1W_LtMa_c : REAL;                   (* the checked copy the control reads *)
+    S1W_Flow_c : REAL;                   (* the checked copy the control reads *)
+    S1W_Press_c : REAL;                   (* the checked copy the control reads *)
     S1W_Press_ok : REAL;
+    S1W_Cur1_c : REAL;                   (* the checked copy the control reads *)
     S1W_Cur1_ok : REAL;
+    S1W_SpdFb1_c : REAL;                   (* the checked copy the control reads *)
     S1W_SpdFb1_ok : REAL;
+    S1W_Pwr1_c : REAL;                   (* the checked copy the control reads *)
     S1W_Pwr1_ok : REAL;
+    S1W_Cur2_c : REAL;                   (* the checked copy the control reads *)
     S1W_Cur2_ok : REAL;
+    S1W_SpdFb2_c : REAL;                   (* the checked copy the control reads *)
     S1W_SpdFb2_ok : REAL;
+    S1W_Pwr2_c : REAL;                   (* the checked copy the control reads *)
     S1W_Pwr2_ok : REAL;
+    S1W_Cur3_c : REAL;                   (* the checked copy the control reads *)
     S1W_Cur3_ok : REAL;
+    S1W_SpdFb3_c : REAL;                   (* the checked copy the control reads *)
     S1W_SpdFb3_ok : REAL;
+    S1W_Pwr3_c : REAL;                   (* the checked copy the control reads *)
     S1W_Pwr3_ok : REAL;
     S2LT_SimVal_ok : REAL;
     S2LT_RawLo_ok : REAL;
@@ -2450,7 +2636,9 @@ VAR
     S2LIC_DevLim_ok : REAL;
     S2LIC_DevDly_ok : REAL;
     S2LIC_OpSp_ok : REAL;
+    S2LIC_OpSp_in : REAL;
     S2LIC_OpOut_ok : REAL;
+    S2LIC_OpOut_in : REAL;
     S2P1_QNom_ok : REAL;
     S2P1_INom_ok : REAL;
     S2P1_StartWin_ok : REAL;
@@ -2460,6 +2648,7 @@ VAR
     S2P1_ThWin_ok : REAL;
     S2P1_DryRetry_ok : REAL;
     S2P1_OpSpd_ok : REAL;
+    S2P1_OpSpd_in : REAL;
     S2P2_QNom_ok : REAL;
     S2P2_INom_ok : REAL;
     S2P2_StartWin_ok : REAL;
@@ -2469,6 +2658,7 @@ VAR
     S2P2_ThWin_ok : REAL;
     S2P2_DryRetry_ok : REAL;
     S2P2_OpSpd_ok : REAL;
+    S2P2_OpSpd_in : REAL;
     S2P3_QNom_ok : REAL;
     S2P3_INom_ok : REAL;
     S2P3_StartWin_ok : REAL;
@@ -2478,6 +2668,7 @@ VAR
     S2P3_ThWin_ok : REAL;
     S2P3_DryRetry_ok : REAL;
     S2P3_OpSpd_ok : REAL;
+    S2P3_OpSpd_in : REAL;
     S2T_D1_ok : REAL;
     S2T_D2_ok : REAL;
     S2T_D3_ok : REAL;
@@ -2488,15 +2679,27 @@ VAR
     S2T_D8_ok : REAL;
     S2T_Hb_ok : REAL;
     S2T_StaleT_ok : REAL;
+    S2W_LtMa_c : REAL;                   (* the checked copy the control reads *)
+    S2W_Flow_c : REAL;                   (* the checked copy the control reads *)
+    S2W_Press_c : REAL;                   (* the checked copy the control reads *)
     S2W_Press_ok : REAL;
+    S2W_Cur1_c : REAL;                   (* the checked copy the control reads *)
     S2W_Cur1_ok : REAL;
+    S2W_SpdFb1_c : REAL;                   (* the checked copy the control reads *)
     S2W_SpdFb1_ok : REAL;
+    S2W_Pwr1_c : REAL;                   (* the checked copy the control reads *)
     S2W_Pwr1_ok : REAL;
+    S2W_Cur2_c : REAL;                   (* the checked copy the control reads *)
     S2W_Cur2_ok : REAL;
+    S2W_SpdFb2_c : REAL;                   (* the checked copy the control reads *)
     S2W_SpdFb2_ok : REAL;
+    S2W_Pwr2_c : REAL;                   (* the checked copy the control reads *)
     S2W_Pwr2_ok : REAL;
+    S2W_Cur3_c : REAL;                   (* the checked copy the control reads *)
     S2W_Cur3_ok : REAL;
+    S2W_SpdFb3_c : REAL;                   (* the checked copy the control reads *)
     S2W_SpdFb3_ok : REAL;
+    S2W_Pwr3_c : REAL;                   (* the checked copy the control reads *)
     S2W_Pwr3_ok : REAL;
     S3LT_SimVal_ok : REAL;
     S3LT_RawLo_ok : REAL;
@@ -2560,7 +2763,9 @@ VAR
     S3LIC_DevLim_ok : REAL;
     S3LIC_DevDly_ok : REAL;
     S3LIC_OpSp_ok : REAL;
+    S3LIC_OpSp_in : REAL;
     S3LIC_OpOut_ok : REAL;
+    S3LIC_OpOut_in : REAL;
     S3P1_QNom_ok : REAL;
     S3P1_INom_ok : REAL;
     S3P1_StartWin_ok : REAL;
@@ -2570,6 +2775,7 @@ VAR
     S3P1_ThWin_ok : REAL;
     S3P1_DryRetry_ok : REAL;
     S3P1_OpSpd_ok : REAL;
+    S3P1_OpSpd_in : REAL;
     S3P2_QNom_ok : REAL;
     S3P2_INom_ok : REAL;
     S3P2_StartWin_ok : REAL;
@@ -2579,6 +2785,7 @@ VAR
     S3P2_ThWin_ok : REAL;
     S3P2_DryRetry_ok : REAL;
     S3P2_OpSpd_ok : REAL;
+    S3P2_OpSpd_in : REAL;
     S3P3_QNom_ok : REAL;
     S3P3_INom_ok : REAL;
     S3P3_StartWin_ok : REAL;
@@ -2588,6 +2795,7 @@ VAR
     S3P3_ThWin_ok : REAL;
     S3P3_DryRetry_ok : REAL;
     S3P3_OpSpd_ok : REAL;
+    S3P3_OpSpd_in : REAL;
     S3T_D1_ok : REAL;
     S3T_D2_ok : REAL;
     S3T_D3_ok : REAL;
@@ -2598,15 +2806,27 @@ VAR
     S3T_D8_ok : REAL;
     S3T_Hb_ok : REAL;
     S3T_StaleT_ok : REAL;
+    S3W_LtMa_c : REAL;                   (* the checked copy the control reads *)
+    S3W_Flow_c : REAL;                   (* the checked copy the control reads *)
+    S3W_Press_c : REAL;                   (* the checked copy the control reads *)
     S3W_Press_ok : REAL;
+    S3W_Cur1_c : REAL;                   (* the checked copy the control reads *)
     S3W_Cur1_ok : REAL;
+    S3W_SpdFb1_c : REAL;                   (* the checked copy the control reads *)
     S3W_SpdFb1_ok : REAL;
+    S3W_Pwr1_c : REAL;                   (* the checked copy the control reads *)
     S3W_Pwr1_ok : REAL;
+    S3W_Cur2_c : REAL;                   (* the checked copy the control reads *)
     S3W_Cur2_ok : REAL;
+    S3W_SpdFb2_c : REAL;                   (* the checked copy the control reads *)
     S3W_SpdFb2_ok : REAL;
+    S3W_Pwr2_c : REAL;                   (* the checked copy the control reads *)
     S3W_Pwr2_ok : REAL;
+    S3W_Cur3_c : REAL;                   (* the checked copy the control reads *)
     S3W_Cur3_ok : REAL;
+    S3W_SpdFb3_c : REAL;                   (* the checked copy the control reads *)
     S3W_SpdFb3_ok : REAL;
+    S3W_Pwr3_c : REAL;                   (* the checked copy the control reads *)
     S3W_Pwr3_ok : REAL;
     GD_INIT : BOOL;  (* the guards' start values are set (not retained: set again after every start) *)
 END_VAR
@@ -2616,9 +2836,9 @@ VAR RETAIN
     CLKS : DINT { EHMI };  (* whole seconds of the day *)
     DAYNO : DINT { EHMI };  (* model days since the start (retained: the clock goes on after a warm start) *)
     MT : DINT { EHMI };  (* model seconds since the start *)
-    ALa : ARRAY[1..114] OF BOOL;
-    ALu : ARRAY[1..114] OF BOOL;
-    ALt : ARRAY[1..114] OF DINT;
+    ALa : ARRAY[1..126] OF BOOL;
+    ALu : ARRAY[1..126] OF BOOL;
+    ALt : ARRAY[1..126] OF DINT;
     S1_LStop : REAL := 0.6 { EHMI };
     S1_LStart1 : REAL := 1.2 { EHMI };
     S1_LStart2 : REAL := 1.5 { EHMI };

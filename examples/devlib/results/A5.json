@@ -11,7 +11,7 @@
     "TA1_Pv": 33.0,
     "TA1_Status": 66,
     "TA1_Bad": true,
-    "t": 873.1
+    "t": 852.1
    }
   },
   {
@@ -20,7 +20,7 @@
    "value": {
     "TA1_Bad": false,
     "TA1_Pv": 50.0,
-    "t": 873.8
+    "t": 852.7
    }
   },
   {
@@ -45,7 +45,7 @@
  ],
  "stimulus": [
   {
-   "t": 870.8,
+   "t": 849.9,
    "set": {
     "TA1_Raw": 12.0,
     "TA1_Supp": false,
@@ -61,32 +61,32 @@
    }
   },
   {
-   "t": 870.9,
+   "t": 849.9,
    "set": {
     "TA1_OpReset": true
    }
   },
   {
-   "t": 871.9,
+   "t": 851.0,
    "set": {
     "TA1_SubstMode": 1,
     "TA1_SubstVal": 33.0
    }
   },
   {
-   "t": 872.0,
+   "t": 851.0,
    "set": {
     "TA1_Raw": 3.0
    }
   },
   {
-   "t": 873.1,
+   "t": 852.1,
    "set": {
     "TA1_Raw": 12.0
    }
   },
   {
-   "t": 873.8,
+   "t": 852.7,
    "set": {
     "TA1_SubstMode": 0
    }
@@ -97,100 +97,100 @@
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 872.0
+   "t": 851.0
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 872.1
+   "t": 851.1
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 872.1
+   "t": 851.2
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 872.2
+   "t": 851.2
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 872.3
+   "t": 851.3
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 872.4
+   "t": 851.4
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 872.4
+   "t": 851.4
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
    "TA1_Status": 0,
-   "t": 872.5
+   "t": 851.5
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
    "TA1_Status": 66,
-   "t": 872.6
+   "t": 851.6
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 873.2
+   "t": 852.1
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 873.3
+   "t": 852.2
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 873.3
+   "t": 852.3
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 873.4
+   "t": 852.3
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 873.5
+   "t": 852.4
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 873.5
+   "t": 852.5
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 873.6
+   "t": 852.5
   },
   {
    "TA1_Bad": true,
    "TA1_Pv": 33.0,
-   "t": 873.7
+   "t": 852.6
   },
   {
    "TA1_Bad": false,
    "TA1_Pv": 50.0,
-   "t": 873.8
+   "t": 852.7
   }
  ],
  "restored": {
@@ -208,6 +208,8 @@
   "TA1_DlyHL": 5.0,
   "TA1_DlyHHLL": 2.0
  },
- "when": "2026-12-26 13:21:21",
- "build": "DEVLIB_125101"
+ "when": "2026-12-27 04:21:13",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
 }

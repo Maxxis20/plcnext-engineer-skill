@@ -1,0 +1,226 @@
+{
+ "test": "P6",
+ "what": "Out at OutLo 120 s by a fixed error, then reversed: leaves OutLo within 5 s",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "at OutLo for 120 s",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "leaves OutLo within 5 s",
+   "ok": true,
+   "value": 0.1
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1340.3,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1340.7,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 20.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 0.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1341.2,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1341.7,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1462.3,
+   "set": {
+    "TP1_Pv": 80.0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": false,
+   "t": 1341.8
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1346.8
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1351.8
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1356.8
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1361.9
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1366.9
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1371.9
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1376.9
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1381.9
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1386.9
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1392.0
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1397.0
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1402.0
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1407.0
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1412.1
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1417.1
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1422.1
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1427.1
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1432.1
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1437.1
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1442.2
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1447.2
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1452.2
+  },
+  {
+   "TP1_Out": 0.0,
+   "TP1_AtLim": true,
+   "t": 1457.2
+  },
+  {
+   "TP1_Out": 0.0,
+   "t": 1462.3
+  },
+  {
+   "TP1_Out": 100.0,
+   "t": 1462.4
+  }
+ ],
+ "restored": {
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2026-12-27 04:31:23",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
+}

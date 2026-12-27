@@ -1,0 +1,391 @@
+{
+ "test": "A4B",
+ "what": "LT01's Raw out of range (0 mA) or NaN already in the FIRST call after a warm start: Bad at once, P01 (interlocked\n    on LT01 Bad) gets no run command in that call and counts no start",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 1"
+   ]
+  },
+  {
+   "check": "Raw NaN from the start: LT01 Bad in the first call, P01 no run command in it",
+   "ok": true,
+   "value": {
+    "FC_LT01_BAD": true,
+    "FC_P01_OUT": false,
+    "P01_Starts": 8,
+    "P01_Running": false,
+    "LT01_Bad": true,
+    "t": 24.3
+   }
+  },
+  {
+   "check": "Raw NaN: no start counted, P01 not running 5 s later",
+   "ok": true,
+   "value": [
+    8,
+    8,
+    false
+   ]
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 2"
+   ]
+  },
+  {
+   "check": "Raw 0 mA from the start: LT01 Bad in the first call, P01 no run command in it",
+   "ok": true,
+   "value": {
+    "FC_LT01_BAD": true,
+    "FC_P01_OUT": false,
+    "P01_Starts": 8,
+    "P01_Running": false,
+    "LT01_Bad": true,
+    "t": 22.6
+   }
+  },
+  {
+   "check": "Raw 0 mA: no start counted, P01 not running 5 s later",
+   "ok": true,
+   "value": [
+    8,
+    8,
+    false
+   ]
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "LIC01_OpMode",
+    "LIC01_OpOut",
+    "LIC01_OpSp",
+    "P01_OpMode",
+    "RUN",
+    "SupplyOk",
+    "T01_HkFbBlk",
+    "T01_HkFbStk",
+    "T01_HkLshh",
+    "T01_HkOvl",
+    "T01_HkWire",
+    "T01_HkXvStk",
+    "T_RAWBAD",
+    "XV01_OpMode"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 18.8,
+   "set": {
+    "RUN": false,
+    "SupplyOk": true,
+    "T01_HkWire": false,
+    "T01_HkLshh": false,
+    "T01_HkOvl": false,
+    "T01_HkFbBlk": false,
+    "T01_HkFbStk": false,
+    "T01_HkXvStk": false,
+    "T01_Lvl": 1.0
+   }
+  },
+  {
+   "t": 18.9,
+   "set": {
+    "P01_OpMode": 2,
+    "XV01_OpMode": 2,
+    "LIC01_OpMode": 2,
+    "LIC01_OpSp": 50.0,
+    "P01_OpReset": true,
+    "XV01_OpReset": true,
+    "LT01_OpReset": true
+   }
+  },
+  {
+   "t": 19.9,
+   "set": {
+    "RUN": true
+   }
+  },
+  {
+   "t": 21.0,
+   "set": {
+    "T_RAWBAD": 1
+   }
+  },
+  {
+   "t": 24.4,
+   "set": {
+    "T_RAWBAD": 2
+   }
+  },
+  {
+   "t": 22.6,
+   "set": {
+    "T_RAWBAD": 0,
+    "LT01_OpReset": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "P01_Running": false,
+   "t": 19.9
+  },
+  {
+   "P01_Running": false,
+   "t": 20.0
+  },
+  {
+   "P01_Running": false,
+   "t": 20.1
+  },
+  {
+   "P01_Running": false,
+   "t": 20.2
+  },
+  {
+   "P01_Running": false,
+   "t": 20.3
+  },
+  {
+   "P01_Running": false,
+   "t": 20.3
+  },
+  {
+   "P01_Running": false,
+   "t": 20.4
+  },
+  {
+   "P01_Running": false,
+   "t": 20.5
+  },
+  {
+   "P01_Running": false,
+   "t": 20.6
+  },
+  {
+   "P01_Running": false,
+   "t": 20.6
+  },
+  {
+   "P01_Running": false,
+   "t": 20.7
+  },
+  {
+   "P01_Running": false,
+   "t": 20.8
+  },
+  {
+   "P01_Running": false,
+   "t": 20.9
+  },
+  {
+   "P01_Running": false,
+   "t": 20.9
+  },
+  {
+   "P01_Running": true,
+   "t": 21.0
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 21.0
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 21.1
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 21.2
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 21.3
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 21.3
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 21.4
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 21.5
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 21.5
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 21.6
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 21.7
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 21.8
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 21.8
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 21.9
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.0
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.0
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.1
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.2
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.3
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.3
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.4
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.5
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.5
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": false,
+   "t": 22.6
+  },
+  {
+   "FC_LT01_BAD": true,
+   "FC_P01_OUT": false,
+   "P01_Starts": 8,
+   "P01_Running": false,
+   "LT01_Bad": true,
+   "t": 24.3
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": false,
+   "t": 24.4
+  },
+  {
+   "FC_LT01_BAD": true,
+   "FC_P01_OUT": false,
+   "P01_Starts": 8,
+   "P01_Running": false,
+   "LT01_Bad": true,
+   "t": 22.6
+  },
+  {
+   "LT01_Bad": true,
+   "t": 22.6
+  },
+  {
+   "LT01_Bad": true,
+   "t": 22.7
+  },
+  {
+   "LT01_Bad": true,
+   "t": 22.8
+  },
+  {
+   "LT01_Bad": true,
+   "t": 22.9
+  },
+  {
+   "LT01_Bad": true,
+   "t": 22.9
+  },
+  {
+   "LT01_Bad": true,
+   "t": 23.0
+  },
+  {
+   "LT01_Bad": true,
+   "t": 23.1
+  },
+  {
+   "LT01_Bad": true,
+   "t": 23.1
+  },
+  {
+   "LT01_Bad": false,
+   "t": 23.2
+  }
+ ],
+ "restored": {
+  "RUN": false,
+  "SupplyOk": true,
+  "P01_OpMode": 2,
+  "XV01_OpMode": 2,
+  "LIC01_OpMode": 2,
+  "LIC01_OpOut": 0.0,
+  "LIC01_OpSp": 50.0,
+  "T01_HkWire": false,
+  "T01_HkLshh": false,
+  "T01_HkOvl": false,
+  "T01_HkFbBlk": false,
+  "T01_HkFbStk": false,
+  "T01_HkXvStk": false,
+  "T_RAWBAD": 0
+ },
+ "when": "2026-12-27 05:01:03",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
+}

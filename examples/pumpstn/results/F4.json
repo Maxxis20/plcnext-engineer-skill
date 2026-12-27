@@ -1,16 +1,19 @@
 {
  "test": "F4",
  "doc": "Man pressed during the reverse run of a cleaning: the pump stops; the operator's next start is forwards",
- "build": "PUMPSTN_013910",
+ "build": "PUMPSTN_074253",
  "backend": "controller",
- "wall_s": 58.1,
+ "date": "2026-12-27 08:38",
+ "sources": "3daba7112c5e",
+ "library": "blocks bfd35e4fb5ab",
+ "wall_s": 58.2,
  "model_s": 303,
  "pass": true,
  "checks": [
   {
    "name": "Pump01 runs in reverse",
    "expected": "within 1800 s",
-   "got": 455858,
+   "got": 455719,
    "ok": true
   },
   {

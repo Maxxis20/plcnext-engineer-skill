@@ -16,13 +16,13 @@
     "TM1_RunCmd": false,
     "TA1_Pv": 75.0,
     "TA1_LL": false,
-    "LT01_Pv": 0.233288,
-    "LT01_PvMeas": 0.68,
-    "t": 205.3
+    "LT01_Pv": 58.956635,
+    "LT01_PvMeas": 59.403355,
+    "t": 2357.5
    }
   },
   {
-   "check": "219 REAL variables and 5 start-age arrays x 4 kinds: 896 writes, none refused by the server",
+   "check": "239 REAL variables and 5 start-age arrays x 4 kinds: 976 writes, none refused by the server",
    "ok": true,
    "value": []
   },
@@ -34,7 +34,38 @@
   {
    "check": "the controller ran on",
    "ok": true,
-   "value": 9.9
+   "value": 11.1
+  },
+  {
+   "check": "start ages written back (5 motors)",
+   "ok": true,
+   "value": {
+    "P01": [
+     13.8,
+     1144.700017,
+     2255.100033
+    ],
+    "P02": [
+     1000000.0,
+     1000000.0,
+     1000000.0
+    ],
+    "TM1": [
+     1000000.0,
+     1000000.0,
+     1000000.0
+    ],
+    "P03": [
+     1000000.0,
+     1000000.0,
+     1000000.0
+    ],
+    "TS1": [
+     12.7,
+     1143.600017,
+     2254.000033
+    ]
+   }
   },
   {
    "check": "page values that are no number",
@@ -50,7 +81,7 @@
    "check": "Stop and warm start from the cockpit",
    "ok": true,
    "value": [
-    "CPU load (core 2): 2"
+    "CPU load (core 2): 1"
    ]
   },
   {
@@ -59,10 +90,10 @@
    "value": [
     2.7,
     {
-     "LIC01_Out": 23.508438,
+     "LIC01_Out": 69.959702,
      "LIC01_ParLim": true,
      "T_PINSET": 32,
-     "t": 299.2
+     "t": 2451.8
     }
    ]
   },
@@ -149,13 +180,13 @@
  ],
  "stimulus": [
   {
-   "t": 202.6,
+   "t": 2354.8,
    "set": {
     "RUN": true
    }
   },
   {
-   "t": 202.7,
+   "t": 2354.9,
    "set": {
     "TM1_AutoCmd": false,
     "TM1_RunFb": false,
@@ -176,7 +207,7 @@
    }
   },
   {
-   "t": 202.7,
+   "t": 2354.9,
    "set": {
     "TS1_AutoCmd": false,
     "TS1_RunFb": false,
@@ -210,7 +241,7 @@
    }
   },
   {
-   "t": 202.7,
+   "t": 2354.9,
    "set": {
     "TZ1_AutoPos": 0.0,
     "TZ1_PosFb": 0.0,
@@ -229,7 +260,7 @@
    }
   },
   {
-   "t": 202.7,
+   "t": 2355.0,
    "set": {
     "TA1_Raw": 4.0,
     "TA1_Supp": false,
@@ -245,20 +276,20 @@
    }
   },
   {
-   "t": 202.8,
+   "t": 2355.0,
    "set": {
     "TA1_Raw": 16.0,
     "TA1_FiltT": 0.0
    }
   },
   {
-   "t": 203.3,
+   "t": 2355.5,
    "set": {
     "TA1_FiltT": 60.0
    }
   },
   {
-   "t": 203.7,
+   "t": 2355.9,
    "set": {
     "TM1_OpReset": true,
     "TS1_OpReset": true,
@@ -266,14 +297,14 @@
    }
   },
   {
-   "t": 203.7,
+   "t": 2355.9,
    "set": {
     "TM1_OpMode": 2,
     "TM1_AutoCmd": false
    }
   },
   {
-   "t": 203.7,
+   "t": 2355.9,
    "set": {
     "TS1_SpdDevLim": 0.0,
     "TS1_RampUp": 50.0,
@@ -285,7 +316,7 @@
    }
   },
   {
-   "t": 203.8,
+   "t": 2355.9,
    "set": {
     "TZ1_FailPos": 100.0,
     "TZ1_PosRate": 1000.0,
@@ -294,26 +325,26 @@
    }
   },
   {
-   "t": 204.1,
+   "t": 2356.3,
    "set": {
     "TZ1_OpReset": true
    }
   },
   {
-   "t": 204.4,
+   "t": 2356.6,
    "set": {
     "TZ1_AutoPos": 60.0,
     "TZ1_PosFb": 60.0
    }
   },
   {
-   "t": 204.6,
+   "t": 2356.7,
    "set": {
     "TZ1_PosRate": 2.0
    }
   },
   {
-   "t": 215.4,
+   "t": 2368.9,
    "set": {
     "LIC01_Kp": 2.7
    }
@@ -321,12 +352,21 @@
  ],
  "samples": [
   {
-   "TZ1_PosRef": 0.0,
-   "t": 204.5
+   "TZ1_PosRef": 60.0,
+   "t": 2356.7
   },
   {
+   "TS1_SpdRef": 40.0,
+   "TS1_Fault": false,
    "TZ1_PosRef": 60.0,
-   "t": 204.6
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 58.800632,
+   "LT01_PvMeas": 59.083347,
+   "t": 2356.7
   },
   {
    "TS1_SpdRef": 45.0,
@@ -337,9 +377,9 @@
    "TM1_RunCmd": false,
    "TA1_Pv": 75.0,
    "TA1_LL": false,
-   "LT01_Pv": 0.093028,
-   "LT01_PvMeas": 0.400001,
-   "t": 204.6
+   "LT01_Pv": 58.816372,
+   "LT01_PvMeas": 59.123348,
+   "t": 2356.8
   },
   {
    "TS1_SpdRef": 50.0,
@@ -350,9 +390,22 @@
    "TM1_RunCmd": false,
    "TA1_Pv": 75.0,
    "TA1_LL": false,
-   "LT01_Pv": 0.10995,
-   "LT01_PvMeas": 0.440001,
-   "t": 204.7
+   "LT01_Pv": 58.833294,
+   "LT01_PvMeas": 59.163349,
+   "t": 2356.9
+  },
+  {
+   "TS1_SpdRef": 50.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 58.833294,
+   "LT01_PvMeas": 59.163349,
+   "t": 2356.9
   },
   {
    "TS1_SpdRef": 55.0,
@@ -363,22 +416,9 @@
    "TM1_RunCmd": false,
    "TA1_Pv": 75.0,
    "TA1_LL": false,
-   "LT01_Pv": 0.127998,
-   "LT01_PvMeas": 0.479999,
-   "t": 204.8
-  },
-  {
-   "TS1_SpdRef": 55.0,
-   "TS1_Fault": false,
-   "TZ1_PosRef": 60.0,
-   "TZ1_Out": 60.0,
-   "TZ1_Fault": false,
-   "TM1_RunCmd": false,
-   "TA1_Pv": 75.0,
-   "TA1_LL": false,
-   "LT01_Pv": 0.127998,
-   "LT01_PvMeas": 0.479999,
-   "t": 204.8
+   "LT01_Pv": 58.851341,
+   "LT01_PvMeas": 59.20335,
+   "t": 2357.0
   },
   {
    "TS1_SpdRef": 60.0,
@@ -389,9 +429,22 @@
    "TM1_RunCmd": false,
    "TA1_Pv": 75.0,
    "TA1_LL": false,
-   "LT01_Pv": 0.147116,
-   "LT01_PvMeas": 0.52,
-   "t": 204.9
+   "LT01_Pv": 58.870461,
+   "LT01_PvMeas": 59.243351,
+   "t": 2357.1
+  },
+  {
+   "TS1_SpdRef": 60.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 58.870461,
+   "LT01_PvMeas": 59.243351,
+   "t": 2357.1
   },
   {
    "TS1_SpdRef": 65.0,
@@ -402,9 +455,9 @@
    "TM1_RunCmd": false,
    "TA1_Pv": 75.0,
    "TA1_LL": false,
-   "LT01_Pv": 0.167253,
-   "LT01_PvMeas": 0.560001,
-   "t": 205.0
+   "LT01_Pv": 58.890598,
+   "LT01_PvMeas": 59.283352,
+   "t": 2357.2
   },
   {
    "TS1_SpdRef": 70.0,
@@ -415,9 +468,9 @@
    "TM1_RunCmd": false,
    "TA1_Pv": 75.0,
    "TA1_LL": false,
-   "LT01_Pv": 0.188358,
-   "LT01_PvMeas": 0.600001,
-   "t": 205.1
+   "LT01_Pv": 58.911705,
+   "LT01_PvMeas": 59.323353,
+   "t": 2357.3
   },
   {
    "TS1_SpdRef": 75.0,
@@ -428,9 +481,9 @@
    "TM1_RunCmd": false,
    "TA1_Pv": 75.0,
    "TA1_LL": false,
-   "LT01_Pv": 0.210385,
-   "LT01_PvMeas": 0.639999,
-   "t": 205.2
+   "LT01_Pv": 58.933731,
+   "LT01_PvMeas": 59.363354,
+   "t": 2357.4
   },
   {
    "TS1_SpdRef": 75.0,
@@ -441,9 +494,9 @@
    "TM1_RunCmd": false,
    "TA1_Pv": 75.0,
    "TA1_LL": false,
-   "LT01_Pv": 0.210385,
-   "LT01_PvMeas": 0.639999,
-   "t": 205.2
+   "LT01_Pv": 58.933731,
+   "LT01_PvMeas": 59.363354,
+   "t": 2357.4
   },
   {
    "TS1_SpdRef": 80.0,
@@ -454,9 +507,9 @@
    "TM1_RunCmd": false,
    "TA1_Pv": 75.0,
    "TA1_LL": false,
-   "LT01_Pv": 0.233288,
-   "LT01_PvMeas": 0.68,
-   "t": 205.3
+   "LT01_Pv": 58.956635,
+   "LT01_PvMeas": 59.403355,
+   "t": 2357.5
   },
   [
    "NaN",
@@ -467,9 +520,9 @@
     "TM1_RunCmd": false,
     "TA1_Pv": 75.0,
     "TA1_LL": false,
-    "LT01_Pv": 0.657346,
-    "LT01_PvMeas": 1.280001,
-    "t": 206.8
+    "LT01_Pv": 59.693745,
+    "LT01_PvMeas": 60.123367,
+    "t": 2359.3
    }
   ],
   [
@@ -481,9 +534,9 @@
     "TM1_RunCmd": false,
     "TA1_Pv": 75.0,
     "TA1_LL": false,
-    "LT01_Pv": 1.887252,
-    "LT01_PvMeas": 2.28,
-    "t": 209.3
+    "LT01_Pv": 60.831738,
+    "LT01_PvMeas": 61.243385,
+    "t": 2362.1
    }
   ],
   [
@@ -495,9 +548,9 @@
     "TM1_RunCmd": false,
     "TA1_Pv": 75.0,
     "TA1_LL": false,
-    "LT01_Pv": 2.868356,
-    "LT01_PvMeas": 3.279999,
-    "t": 211.8
+    "LT01_Pv": 61.670971,
+    "LT01_PvMeas": 62.352711,
+    "t": 2364.9
    }
   ],
   [
@@ -509,18 +562,18 @@
     "TM1_RunCmd": false,
     "TA1_Pv": 75.0,
     "TA1_LL": false,
-    "LT01_Pv": 3.570828,
-    "LT01_PvMeas": 4.239997,
-    "t": 214.2
+    "LT01_Pv": 62.657677,
+    "LT01_PvMeas": 63.383694,
+    "t": 2367.6
    }
   ],
   [
    2.7,
    {
-    "LIC01_Out": 23.508438,
+    "LIC01_Out": 69.959702,
     "LIC01_ParLim": true,
     "T_PINSET": 32,
-    "t": 299.2
+    "t": 2451.8
    }
   ]
  ],
@@ -600,6 +653,8 @@
   "T_PINSET": 0,
   "T_PINK": 1
  },
- "when": "2026-12-26 14:16:02",
- "build": "DEVLIB_125101"
+ "when": "2026-12-27 05:56:37",
+ "build": "DEVLIB_051052",
+ "sources": "5b61dca6db6a",
+ "library": "devlib 1.0, blocks 735f18506212"
 }

@@ -263,6 +263,35 @@ END_VAR
   the controller); the tests run against it unchanged. It proves the logic, not the tool (`reference/findings.md`,
   "Housing yard"). For it, an array a block fills is a `VAR_IN_OUT` owned by the program (it cannot index
   `fb.PE[i]` from outside), and a comment inside a declaration block stays on one line.
+  Offline one call is often a whole second: a stimulus shorter than a supervision time plus one call (a 3 s dip
+  against a 3 s feedback-loss time) passes there and trips on the controller; make it longer than the supervision.
+  A test of old blocks: `PUMPSTN_SRC=<copy>` style, the same tests on a copy of the published sources.
+- **A slow memory in REAL stops short**: `Y := Y + (X - Y) * TS / TAU` or an integral `I := I + Kp * TS / Ti * e`
+  stops moving once the step is below half a unit of the last place of a 32-bit REAL (TAU 900 s: 0.004 units short
+  at a 100 ms cycle, 0.86 at 1 ms). Keep such a memory in an `LREAL` (`TO_LREAL` / `TO_REAL` at its edges; the two
+  do not mix without them) and test it with `STSIM_F32=1` (`examples/devlib/f32check.py`, `examples/dh-ex2/lagcheck.py`).
+  A time sum `T := T + TS` is the same: exact to 0.1 % up to 600 s at cycles from 1 ms; above that it runs off
+  (3600 s at 3671.5 s with 1 ms), from 16 384 s at 1 ms it runs twice as fast and from 32 768 s it stands still. An
+  age or since-time gets an upper stop or an LREAL (a start age that stands still never frees a start).
+  LREAL memories in the device library's blocks are built and run on the controller (its whole suite passes).
+- **Read a client-writable value once per call**: a value checked in place (`IF x > hi THEN x := hi`) and read again
+  later in the same call is open to a write that lands in between: an in-out set value, a page command read in
+  several `IF`s and then cleared, `WARP` clamped and then used, a loop bound on the page. Copy it at the start, check
+  and use the copy; write an in-out back only when the block changed it and the pin still holds the value read
+  (`IF (z <> zIn) AND (x = zIn) THEN x := z`), so a write made meanwhile stays for the next call. Hand blocks the
+  time step as a number, never a variable a client can write (OPC UA visibility "all" exposes every variable).
+  Checks by reading: `examples/devlib/midcheck.py`, `guardcheck.py` M2, `pumpstn/offline/midcheck.py`. A write
+  does land inside a cycle on PLCnext: over OPC UA 2 to 60 of about 123 calls took a write between their first and
+  their last read, the more the longer the call (REST: none); `examples/devlib/midtest.py`, test A6M.
+- **Device library lessons** (`examples/devlib/libcheck.py`, any `src`): a "no start yet" age (1E6) must never count
+  inside a start window, however long the window; starts in simulation stay out of the start history; a negative
+  `Kp` shows `ParLim` and the anti-windup tests the sign of `Kp * e`, not of `e`.
+- **An output another block reads in the next call is a writable input**: a client may write it between two calls
+  (pump power 3E38 into a total, an alarm priority into an INT). Guard it where it is read, as a set value.
+- **Supply and drives, from the pump station rows (`examples/pumpstn`, "Rows R1..R16")**: a drive that loses
+  "ready" with the voltage is no fault (stop without a latch, a fault only 15 s after the supply is back); two or
+  more pumps that lose feedback together are a dip, not drive faults; a feedback without current holds no place on
+  a generator; little current at the high float is a shut main, not a dry run.
 
 ### I/O modules and ports
 

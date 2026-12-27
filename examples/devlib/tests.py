@@ -20,7 +20,23 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px                                            # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.join(HERE, "results")
+
+
+def srcid(folder, only=None):
+    """a fingerprint of the ST sources a result was made with: sha256 over the names and contents of the .st and .var
+    files (only: folder names starting so, e.g. "Lib" for the library blocks), 12 hex digits"""
+    import hashlib
+    h = hashlib.sha256()
+    for root, dirs, files in sorted(os.walk(folder)):
+        dirs.sort()
+        if only and os.path.relpath(root, folder).split(os.sep)[0][:len(only)] != only:
+            continue
+        for f in sorted(files):
+            if f.endswith((".st", ".var")):
+                p = os.path.join(root, f)
+                h.update(os.path.relpath(p, folder).encode() + b"\0" + open(p, "rb").read())
+    return h.hexdigest()[:12]
+RES = os.environ.get("DEVLIB_RES") or os.path.join(HERE, "results")
 PXE = os.environ.get("PXE") or os.path.join(HERE, "../../scripts/pxe.sh")    # the driver, for the restart tests
 CYCLE = 0.1                                          # s, the task; tolerances are as the task states plus one cycle
 I = "M."
@@ -36,6 +52,19 @@ def rd(*names):
 
 def wr(**kv):
     px.put({I + k: v for k, v in kv.items()})
+
+
+def built():
+    """what the running program was built from: SRCID / LIBID, written into the project by pxproj.py at build time
+    (the fingerprint srcid gives on a tree); a record names these, never the tree at test time"""
+    try:
+        v = px.read(I + "SRCID", I + "LIBID")
+        s, lib = v[I + "SRCID"], v[I + "LIBID"]
+    except Exception as e:                           # noqa: BLE001
+        return {"sources": "not read: %s" % e, "library": "not read"}
+    return {"sources": s or "build without a fingerprint",
+            "library": "devlib %s, blocks %s" % (json.load(open(os.path.join(HERE, "devices.json")))["version"],
+                                                 lib or "unknown")}
 
 
 class Test:
@@ -102,7 +131,8 @@ class Test:
         os.makedirs(RES, exist_ok=True)
         json.dump(rounded({"test": self.name, "what": self.what, "verdict": verdict, "error": err, "checks": self.checks,
                            "stimulus": self.stim, "samples": self.samples, "restored": self.saved,
-                           "when": time.strftime("%Y-%m-%d %H:%M:%S"), "build": os.environ.get("DEVLIB_BUILD", "")}),
+                           "when": time.strftime("%Y-%m-%d %H:%M:%S"), "build": os.environ.get("DEVLIB_BUILD", ""),
+                           **built()}),
                   open(os.path.join(RES, self.name + ".json"), "w"), indent=1)
         print("%-4s %-5s %s" % (self.name, verdict, "; ".join("%s=%s" % (c["check"], c["ok"]) for c in self.checks)))
         return verdict
@@ -231,7 +261,8 @@ def M3(T):
 def M4(T):
     """StartWin 120 s, 7 starts in 60 s: the 7th refused (StartInh); accepted once the 1st start is 120 s old"""
     motor_clean(T)
-    T.set(TM1_Sim=True, TM1_OpMode=1, TM1_StartWin=120.0, TM1_MaxStarts=6)
+    T.set(TM1_Sim=False, TM1_OpMode=1, TM1_StartWin=120.0, TM1_MaxStarts=6)   # real starts: a start in Sim is not
+                                                     # counted; 4 s each, below FbTime 5 s without feedback
     time.sleep(125.0)                                # own stage: the starts of earlier tests leave the 120 s window
     T.check("no start limit at the beginning", not rd("TM1_StartInh")["TM1_StartInh"])
     first = None
@@ -365,8 +396,22 @@ def M9(T):
     T.set(TM1_LocStop=True)
     T.watch(["TM1_RunCmd"], None, 2)
     T.check("LocStop let go with the start still held: no start", not any(x["TM1_RunCmd"] for x in T.samples[-10:]))
-    T.set(TM1_LocStart=False, TM1_StartWin=120.0, TM1_MaxStarts=2)     # two starts were made above
-    time.sleep(0.5)
+    # the start limit: starts in Sim are not counted (on build 191538 this row passed only because
+    # memtest had left TM1's start ages at "just now"): two real local starts with feedback, then the third
+    # a 15 s window, waited out first: real starts of the tests before (M4, the restart) must not count here
+    T.set(TM1_LocStart=False, TM1_Sim=False, TM1_StartWin=15.0, TM1_MaxStarts=2)
+    time.sleep(15.5)
+    for n in (1, 2):
+        T.set(TM1_LocStart=True)
+        T.check("real local start %d inside the window runs" % n, bool(T.watch(["TM1_RunCmd"], lambda s: s["TM1_RunCmd"], 2)))
+        T.set(TM1_RunFb=True)
+        time.sleep(0.5)
+        T.set(TM1_LocStop=False, TM1_LocStart=False)
+        T.watch(["TM1_RunCmd"], lambda s: not s["TM1_RunCmd"], 2)
+        T.set(TM1_RunFb=False)
+        time.sleep(0.3)
+        T.set(TM1_LocStop=True)
+        time.sleep(0.3)
     T.set(TM1_LocStart=True)
     T.watch(["TM1_RunCmd", "TM1_StartInh"], None, 2)
     T.check("third local start inside the window: refused, StartInh", T.samples[-1]["TM1_StartInh"] and not any(x["TM1_RunCmd"] for x in T.samples[-10:]))
@@ -426,7 +471,7 @@ def M11(T):
 def M12(T):
     """the start limit with 20 starts (the demo pump's setting) and a full history of 32: the 21st / the 33rd refused"""
     motor_clean(T)
-    T.set(TM1_Sim=True, TM1_OpMode=1, TM1_StartWin=120.0, TM1_MaxStarts=20)
+    T.set(TM1_Sim=False, TM1_OpMode=1, TM1_StartWin=120.0, TM1_MaxStarts=20)  # real starts (Sim ones are not counted)
     time.sleep(121.0)                                # the starts of the tests before age out of the window: the history
                                                      # cannot be cleared from outside (the first run failed its first check without this wait)
 
@@ -559,7 +604,8 @@ def V5(T):
     T.set(TV1_TravTime=3.0, TV1_AutoCmd=True)
     T.set(TV1_ZSC=False, TV1_ZSO=True)
     time.sleep(1.0)
-    T.check("open, no fault", rd("TV1_Opened", "TV1_Fault") == rd("TV1_Opened", "TV1_Fault") and rd("TV1_Opened")["TV1_Opened"] and not rd("TV1_Fault")["TV1_Fault"])
+    v = rd("TV1_Opened", "TV1_Fault")                # one read (two whole reads differed in their time stamp t)
+    T.check("open, no fault", v["TV1_Opened"] and not v["TV1_Fault"], v)
     T.set(TV1_AutoCmd=False)
     s0 = T.watch(["TV1_OpenCmd"], lambda s: not s["TV1_OpenCmd"], 2)
     s1 = T.watch(["TV1_Fault", "TV1_FaultCode"], lambda s: s["TV1_Fault"], 6, every=0.05)
@@ -1073,12 +1119,15 @@ def RST(T):
     the counters, the operator's mode and a changed parameter are still there; the motor does not run; the trip
     still needs its reset. Needs Engineer connected to this project (as after pxe.sh write)."""
     motor_clean(T)
-    T.set(TM1_Sim=True, TM1_OpMode=1, TM1_FbTime=7.0, TM1_StartWin=900.0, TM1_MaxStarts=1)
-    T.set(TM1_OpStart=True)
+    T.set(TM1_Sim=False, TM1_OpMode=1, TM1_FbTime=7.0, TM1_StartWin=900.0, TM1_MaxStarts=1)
+    T.set(TM1_OpStart=True)                          # a real start (one in Sim is not counted): the test is the contactor
+    T.watch(["TM1_RunCmd"], lambda s: s["TM1_RunCmd"], 2)
+    T.set(TM1_RunFb=True)
     T.watch(["TM1_Running"], lambda s: s["TM1_Running"], 4)
     T.set(TM1_SafIlk1=False)
     T.watch(["TM1_Tripped"], lambda s: s["TM1_Tripped"], 2)
-    T.set(TM1_SafIlk1=True)
+    T.set(TM1_RunFb=False, TM1_SafIlk1=True)
+    T.set(TM1_Sim=True)                              # tripped, no command: Sim on only to show the restart (back to 0)
     time.sleep(1.0)
     # one device of each other type: a latched valve fault, changed limits, a controller in Auto with its own values
     valve_clean(T)
@@ -1096,7 +1145,7 @@ def RST(T):
     names = ["TM1_Tripped", "TM1_FirstOut", "TM1_StartInh", "TM1_StartWait", "TM1_Starts", "TM1_RunHrs", "TM1_OpMode",
              "TM1_FbTime", "TM1_MaxStarts", "TM1_RunCmd", "TM1_Sim",
              "TV1_Fault", "TV1_FaultCode", "TV1_OpMode", "TV1_TravTime", "TA1_LimH", "TA1_DlyHL",
-             "TP1_OpMode", "TP1_OpSp", "TP1_Kp", "TP1_DevLim"]
+             "TP1_OpMode", "TP1_OpSp", "TP1_Kp", "TP1_DevLim", "TP1_Out", "TP1_OpOut"]
     before = rd(*names)
     T.samples.append(before)
     T.check("before: tripped, first-out 1, start inhibited, Man, FbTime 7",
@@ -1126,6 +1175,12 @@ def RST(T):
     T.check("PID: Auto, set value 61, gain 1.5, deviation limit 22 kept",
             after and after["TP1_OpMode"] == 2 and abs(after["TP1_OpSp"] - 61.0) < 0.001 and after["TP1_Kp"] == 1.5 and after["TP1_DevLim"] == 22.0,
             after and (after["TP1_OpMode"], after["TP1_OpSp"], after["TP1_Kp"], after["TP1_DevLim"]))
+    # repair "PID warm start" (README): Out is not retained; the first call takes it from the caller's OpOut, so Auto
+    # goes on from the last output (before: from 0, and at zero error it stayed there). The PV may differ after the
+    # restart (a plain test input starts again from its initial value): within 5 %, and not 0
+    T.check("PID: the output goes on from the last one (%.1f %% before; within 5 %%, not dropped to 0)" % before["TP1_Out"],
+            after and abs(after["TP1_Out"] - before["TP1_Out"]) < 5.0 and (before["TP1_Out"] < 5.0 or after["TP1_Out"] > 1.0),
+            after and (before["TP1_Out"], before["TP1_OpOut"], after["TP1_Out"], after["TP1_OpOut"]))
     T.set(TV1_OpReset=True, TP1_OpMode=1)
     T.set(TM1_OpReset=True)
     T.watch(["TM1_Tripped", "TM1_RunCmd"], None, 3)

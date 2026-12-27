@@ -9,15 +9,47 @@ overview, operator pages with one shared pump faceplate, scripted tests with res
 task ("the task" below: a wastewater pumping station); its content in a user's words is in
 [PROMPT.md](PROMPT.md).
 
-**Known fault in this version: some inputs of the library blocks inside the pump block are not set by the program
-in every call.** The calls of `LibMotor` and `LibMotorVsd` in `FB_PUMP` leave local / remote (`LocRem`), the local
-buttons (`LocStart`, `LocStop`), the safety interlocks (`SafIlk1` to `SafIlk4`), the fourth permissive (`Perm4`),
-simulation (`Sim`) and, on the variable speed pumps, `DrvReady` unset. The counters (`LibTotal`) of each pump and
-of each station leave `FlowBad`, `Sim` and, in the station, `Run` unset. Not reachable as delivered: the example
-publishes no block internals (it sets no OPC UA visibility, and the pages reach only page variables). With OPC UA
-visibility "All", one write to such a pin would stay until the next download, for example local mode on a running
-pump. Offline test, every BOOL input of every library block written once with the opposite value: 150 of 324 stayed.
-What such a write does to the pumps and the station model was not run. Repaired in the next version.
+**Repaired: every input of the library blocks inside the pump and station blocks is now set in every
+call.** The published version before had this as a known fault: the calls of `LibMotor` and `LibMotorVsd` in
+`FB_PUMP` left local / remote (`LocRem`), the local buttons, the safety interlocks (`SafIlk1` to `SafIlk4`), the
+fourth permissive (`Perm4`), simulation (`Sim`) and `DrvReady` unset, and the counters (`LibTotal`) of each pump and
+station left `FlowBad`, `Sim` and `Run`. A client write to such a pin would have stayed until the next download
+(for example local mode on a running pump); the example publishes no block internals, so no client reached them as
+delivered. Now the unused pins get the type's defaults in every call. `offline/pincheck.py` writes every BOOL input
+of every library block once with the opposite value: 324 of 324 are back after one call (150 stayed on the sources before: a lab run, no record shipped), and
+the pumps run as in an undisturbed twin. The faults and rows suites pass offline on these sources, and the controller
+results in the table come from build `PUMPSTN_074253`, built from them. In the PLC (`pintest.py`, build
+`PUMPSTN_101956`: the same sources with OPC UA visibility "all", Station 1 with one pump running and two resting):
+37 of 37 pins written once over OPC UA were back within 0.5 s, the pumps ran on as before, no fault
+(`results/L30.json`).
+
+**Known fault in this version, repaired in a later one: the level controller tracks on a running feedback alone.**
+`FB_STATION` puts the level controller to tracking (`TrkOn := Phase <> 2`), and the phase drops to 0 when no VSD
+pump shows its running feedback. So a feedback that is wrong for one sample ends the control phase while the pump
+runs on: the start phase runs again (60 s at 100 % instead of the controller's speed) and the pump block counts one
+more start (the start limit counts it too). Offline, Station 1, the running VSD pump's feedback FALSE beside the same
+station without it (lab runs, no record shipped): at 30 % and 50 % of one pump's flow, 0.1 s and 2 s of wrong
+feedback gave one more counted start, the speed request 16 points high for the 60 s, and the pumping cycles shifted
+(level up to 0.19 to 0.30 m apart from the twin, whose highest level was 1.21 m; the high level alarm is at 2.1 m);
+10 s trips the pump on its own feedback supervision (fault code 3, held) and the next pump takes over (one or two
+starts more, level up to 0.52 m apart). The repair: a feedback must be gone for a time before the controller tracks;
+the drive's own fault and the interlocks still act at once. A feedback that is really gone then holds the control
+phase for that time.
+
+**Known fault in this version, repaired in a later one: one client write of a pump's `Vsd` reaches the station for
+one call.** MAIN hands `S<s>P<p>_Vsd` to the station call before it sets the fixed value again later in the same
+call (all nine pumps). One write FALSE takes the pump out of the station's VSD pumps for that call and ends the
+control phase, the same as a wrong running feedback but without the counted start. Offline, Station 1 in its control
+phase with P1 at 84 %, beside a twin (a reader's port of the program, lab run, no record shipped): the start phase
+ran again, the speed request 16 points high for 60 s, the level 0.04 to 0.06 m apart, no extra start. The repair:
+the fixed values set before the call that reads them, and a test that writes each of them once.
+
+**Two more properties of the level controllers, not repaired in this version.** Each control phase starts
+without a bump: `LibPid` takes its integral from the one level sample of the release call, and a sample that is wrong
+in exactly that call stays in the integral until the loop works it back (the device library's `LibPid`, offline with
+a first-order plant, one sample 10 % of the span off in that call: 10 to 20 points off the output, more than 1 point
+for 90 to 691 s; see `../devlib/README.md`). And a bad level holds the controller's last output (`BadAct` 0): what the
+last sample before the fault made. The repair, for all builds, comes as a library milestone of its own.
 
 ## Status
 
@@ -47,13 +79,27 @@ compiled with 0 errors. The time-warp holds its pace at x600: 18060 model second
   permissive per pump from the other pumps' commands, every REAL parameter guarded, signals that are no number keep
   their last number, the meter alarm from its status or a latch only, alarm grace 360 s. F1..F21 and all 17 tests
   of the task pass on the controller; F1..F21 offline.
+- Build `PUMPSTN_001854` (2026-12-27): the device library's memory repairs (below: page copies read after their
+  refresh, buttons cleared only when seen, every page value set in every call, `LibPid` with the integral kept three
+  times). F1..F21 and all 17 tests of the task pass on the controller. F15 failed once because the warm start from
+  Engineer's cockpit did not happen (`RSTMARK` stayed 7: the test refuses a restart it cannot prove), and P1, run
+  straight after, saw the three pumps F14 left running in its first sample; both passed when run again.
+- Build `PUMPSTN_074253` (2026-12-27, sources `3daba7112c5e`, blocks `bfd35e4fb5ab` as the controller reports them in
+  `SRCID`/`LIBID`): the reader's repairs of the P12 read (unused pins set in the call, `OpSpd` written back
+  only when no client wrote it in the same call; `LibPid` with the copy guard and a
+  non-number `Out` taking the last output). F1..F21 and all 17 tests of the task pass, each in one run. The records
+  in `results/` are of this build.
+- Build `PUMPSTN_101956` (2026-12-27): the same sources (`3daba7112c5e`) with OPC UA visibility "all", for the pin
+  test in the PLC: L30 passes (`pintest.py`, above).
+- Since these runs the sources changed in comments only (numbers of internal findings taken out; without
+  comments the code is the same): sources now `98224b9c40d2`, blocks `235248157572`.
 
 Current state of the result files (filled in by `results_table.py`):
 
 <!-- status:start -->
 **38 of 38 tests run, 38 pass** (P1, P2, P3, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, N1, N2, N3, F1, F2, F3,
 F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21). Builds named by the result
-files: `PUMPSTN_013910`.
+files: `PUMPSTN_074253`.
 <!-- status:end -->
 
 ![Network overview: three stations along the main to the treatment plant](img/network.png)
@@ -69,6 +115,12 @@ More in `img/`: `station2.png`, `faceplate-pump03.png` (the fixed-speed pump), `
 `alarms-new-kinds.png` (two of the alarms added after the fault tests: flow meter fault, no supply at the pumps;
 `PUMPSTN_230331`). The pages themselves did not change with the fault repairs, only texts of states and alarms.
 
+- Sources of 2026-12-26 after the published build: the rows another make of controller found after its own
+  F1..F21 (section "Rows R1..R16 and F22"). These repairs are in the builds since `PUMPSTN_001854`; on the latest,
+  `PUMPSTN_074253`, F1..F21 and the 17 tests of the task pass; the rows' own tests R1..R16 and F22 run offline only. 12 of 24 were
+  present; repaired in `FB_PUMP`, `FB_STATION`, `FB_FLOATBK` and `gen.py`; `rows.py` holds a test for each. All
+  of F1..F22 and R1..R16 pass offline; the 12 fail on the published blocks (`results/old-blocks/`).
+
 ## What is built
 
 | Part | Where |
@@ -78,7 +130,7 @@ More in `img/`: `station2.png`, `faceplate-pump03.png` (the fixed-speed pump), `
 | Float backup `FB_FLOATBK` (sees the two floats and nothing else) | `src/FB_FLOATBK/` |
 | Telemetry link of one station to the overview `FB_TLM` (send on change + heartbeat, age, stale) | `src/FB_TLM/` |
 | Plant model `FB_WELL` (well, inflow, storm, pumps and main, weir, field signals, fault injection) and its Python mirror | `src/FB_WELL/`, `model.py` |
-| Library blocks, copied unchanged from `examples/devlib`: `LibMotorVsd`, `LibMotor`, `LibAnalog`, `LibPid`, `LibTotal` | `src/Lib*/` |
+| Library blocks, ported from `examples/devlib` (the same rules; REAL memories and the names of this example's older copy, not byte copies; `../devlib/libcheck.py src` checks the ported rules): `LibMotorVsd`, `LibMotor`, `LibAnalog`, `LibPid`, `LibTotal` | `src/Lib*/` |
 | The stations and every number of the task | `stations.json` |
 | One instance set per station, the wiring, time base, alarm list, shared faceplate | `gen.py` -> `src/MAIN/`, `program.json` |
 | Pages: Network, Station1..3, KPI, Trends, Alarms, Styles | `hmi.py`; offline preview `hmi_preview.py` |
@@ -144,7 +196,8 @@ A station is four blocks per station in `MAIN`, plus its three pumps, its plant 
   span), Ti 600 s, set value 0.90 m (operator limits 0.60..1.20 m), output limited to n_min..100 %, tracking
   whenever it is not in charge of the speed.
 
-Library blocks and what they do here (all from `examples/devlib`, copied byte for byte, not changed):
+Library blocks and what they do here (ported from `examples/devlib`: the same rules, REAL memories and the names of this
+example's older copy, not byte copies; `../devlib/libcheck.py src` checks the ported rules):
 
 | Block | Used for | Settings that matter here |
 |---|---|---|
@@ -388,6 +441,47 @@ per 100 ms task cycle, `TS = DTS = 0.1 x WARP / NSUB`: at most 1 s of model time
 calls of 1.0 s; x15: 2 calls of 0.75 s). The model clock (`CLK` s of the day, `CLKS`,
 `DAYNO`, `MT` s since the start, a one-call `DayPulse` at midnight, `CLK_SET` to set it) counts inside the same
 loop. Only the page's blink and flow animation run on wall time, and so does the trend chart's time axis.
+Time sums are REAL (32 bit on the controller) and `TS` is never below 0.1 s here, so they stay exact enough: a
+3600 s limit is reached at 3598.9 s (0.03 %), the 6 h flush count at 6.0005 h; ages and since-times stop at 1E6 s
+(since 2026-12-26 also `PhaseTime`, `OvfDur` and the float backup's `ActTime`, which had no stop: a REAL sum of
+0.1 s stands still from 2.1E6 s). With a faster task (`CYCLE_MS` in `gen.py`) the sums with limits above 600 s
+(start, trip, cycle and ready histories, frozen check 600 s, pump-down due 3600 s, the low float 1800 s) run off:
+3600 s is reached at 3671.5 s at 1 ms.
+
+**Writes inside a call (2026-12-26).** A client may write a value in the middle of a cycle, after its check and
+before the next read. Before, MAIN checked every set value in place and handed the variable itself to the block
+(300 set values; the in-outs `OpSp`, `OpSpd` by reference), checked every field signal in place and read it again
+(36), clamped `WARP` in place and read it three times more, and had `NSUB` (the loop's bound) and `DTS` (every
+block's step) on the page. Now each is read once: a set value into `<name>_ok`, which the blocks and the bindings
+get (an in-out goes back only when the block changed it and no client wrote it meanwhile), a signal into
+`<name>_c`, `WARP` into `zWarp`, `CLK_SET` into `zClkSet`; `NSUB` and `DTS` are no longer on the page.
+`offline/midcheck.py` fails on the sources before (M1 300, M2 36, M3 `WARP` 4 reads). The library blocks also got
+the device library's lessons (`../devlib/libcheck.py`, run on `src`: a start window above the 1E6 "no start yet"
+mark, starts in simulation in the start history, a negative `Kp`).
+
+The device library's memory repairs (2026-12-26/27): what a client can reach here is the page (REST, `{ EHMI }`
+variables only; the project sets no OPC UA visibility, so no block memory is reachable). Repaired and tested:
+- Page copies of block outputs were read before their refresh in the same call (`X := fbY.Z` later in the call
+  than a read of X): `gen.py` reads the block output instead (157 places); `offline/midcheck.py` M5.
+- Operator buttons and commands (`OpStart`, `OpStop`, `OpAck`, `OpReset`, `OpCapRst` of `FB_PUMP`; `OpReset`,
+  `OpAck`, `OpPdNow` of `FB_STATION`; `FCMD`, `FSEL` of MAIN) are read once and cleared only when seen: a press
+  landing between the read and the clear was lost. `offline/midcheck.py` M6 (`../devlib/btncheck.py`).
+- Every page value MAIN sets is set again in every call: `offline/outcheck.py` O1 writes each of the 1688 once
+  with a wrong value, in normal running, with the mains failed (Station 1 in its supply step 4) and with a flush
+  running, and compares with an undisturbed twin after 200 calls: all equal. 121 kept as written by design
+  (operator settings and clock: `BLINK`, `CLKS`, `DAYNO`, `FSEL`, `MT`, `QP_*`, the pumps' `MaxStarts`, `OpMode`).
+  Step flags and chain steps on the page (`S<s>_PwrStep`, `S<s>_PdStep`, `S<s>P<p>_SeqStep`) are copies of the
+  blocks' own states: one write is gone in the next call; the chains themselves are not on the page.
+- A restart test asserts that the restart happened: `RSTMARK` (not retained) is written 7 before and must read 0
+  after (`faults.py` warm start, also offline).
+- `LibPid` (the level controllers): the integral is kept three times and two that agree win, D starts at 0
+  on the way to Auto, no limit worked out from P or P + D, the ramped set value goes
+  back into the measuring span. No client reaches the integral here; the port keeps the library's rules.
+  A copy that is no number, infinite or beyond 1.1E12 has no vote: it takes a copy that is a number (two equal
+  infinities won the vote before: up to 100 points off), and a non-number in `Out` takes the last output
+  (`../devlib/libcheck.py src`: M10..M15 pass, M15 with every copy, `Out`, and two copies at once). No vote
+  catches two copies written with the same believable number, nor all three spoiled at once (the integral then
+  starts again from the last output); sizes in `../devlib/README.md`. No client reaches these copies here.
 
 ## Binding scheme
 
@@ -407,8 +501,28 @@ flagged `{ EHMI }`, so the pages and the REST tests reach them by name:
 - **Wired inputs** (`gen.py`, `BIND`) are assigned from their source before every call, e.g. `S1P1_Req :=
   S1_Req1;`, `S1W_Cmd1 := S1P1_Out;`, `S2W_QUp := S1W_QOut;`; the wiring is written into the declaration as a
   comment. A test or a page cannot change a wired input: it is overwritten every call.
+- **Fixed inputs** (`gen.py`, `FIXED`): configuration pins that are no operator setting, set in the call in every
+  call from `stations.json`: the level controller's `Dir` (TRUE), `Sim` (FALSE), `BadAct` (0, hold), the
+  transmitter's `Sim`, `Supp` (FALSE) and `SubstMode` (0, hold the last good value), each pump's `Vsd`, the
+  station's `DsValid`. Their page variables are copies; a write is gone in the next call, but a pump's `Vsd` is
+  read by the station call before it is set again, so one write reaches the station block for one call (known
+  fault above). As free inputs MAIN never
+  set them, and one write stayed for good: the transmitter's `Sim` TRUE took Station 1's level to 2.31 m in a
+  reader's 20 h run (twin 1.21 m; lab run, no record shipped).
 - **Free inputs** are plain variables with their value from `stations.json` as initial value: set values the
-  page may change, parameters, and the model's injections.
+  page may change, parameters, and the model's injections. What one client write does, kept until the next write
+  (or the next download for those not retained):
+
+  | Value | What a write does |
+  |---|---|
+  | `S<s>_LStop`, `_LStart1..3`, `_LHigh`, `_LSnore` | the levels of the stage control and of the high-level alarm (retained) |
+  | `S<s>_GenMax` | pumps allowed to run on the generator after a mains failure, 0..3 (from `gen_max_pumps`; not retained): a number above what the generator carries is not refused, and 0 lets no pump run on the generator |
+  | `S<s>_AltMode` | 0 next pump on every duty start, 1 fewest run hours (retained) |
+  | `S<s>_PdHour` | the hour of the daily pump-down (retained) |
+  | `S<s>LIC_OpMode`, `_OpSp`, `_OpOut`, `_Kp`, `_Ti` | the level controller's mode, set value, manual output, tuning (retained) |
+  | `S<s>P<p>_OpMode`, `_OpSpd`, `_MaxStarts` | a pump's mode, hand speed, starts allowed per hour (retained) |
+  | operator pulses (`_OpAck`, `_OpReset`, `_OpPdNow`, the faceplate's `FCMD`) | one command, cleared when the block saw it |
+  | `S<s>W_*` | the plant model and its fault injections (test only: they make the faults the tests need) |
 - **Retained** (`VAR RETAIN` in `MAIN`, the ones an operator changes): per station `LStop`, `LStart1..3`, `LHigh`,
   `LSnore`, `PdHour`, `AltMode`; per level controller `OpMode`, `OpSp`, `OpOut`, `Kp`, `Ti`; per pump `OpMode`,
   `OpSpd`, `MaxStarts`. Inside the blocks: their own latches, counters, histories, the lead pump, the flush hours,
@@ -510,6 +624,7 @@ python3 tests.py list                 # the tests and what they do
 PUMPSTN_BUILD=<build name> python3 tests.py P1      # one test (or several in order: tests.py S1 S2)
 PUMPSTN_BUILD=<build name> python3 faults.py F7     # the fault tests F1..F21 (python3 faults.py: the list)
 python3 faults.py --offline F1 F2                   # the same on the sources in offline/stsim.py, no controller
+python3 rows.py --offline all                       # R1..R16 and F22 (offline only)
 python3 results_table.py --write      # the table below and the status line from results/*.json
 ```
 
@@ -532,56 +647,56 @@ time = what the test covered on the model clock.
 
 | Test | Stimulus | Pass condition | Result | Build | Model time |
 |---|---|---|---|---|---|
-| P1 | one pump, dry-weather inflow | starts at 1.20 +- 0.02 m, stops at 0.60 +- 0.02 m, speed never below n_min | **PASS** | `PUMPSTN_013910` | 0.8 h |
-| P2 | rag r = 1.0 sticky | 3 anti-ragging cycles in 30 min, then fault 'blocked', next pump runs within 30 s | **PASS** | `PUMPSTN_013910` | 592 s |
-| P3 | thermal trip x3, then seal leak | trip: stop at once, auto reset 15 min, lockout at the 3rd in 24 h; seal leak: warning only | **PASS** | `PUMPSTN_013910` | 1.2 h |
-| S1 | inflow 38 l/s steady | duty at 1.20, assist at 1.50 (10 s stagger), never three pumps | **PASS** | `PUMPSTN_013910` | 0.8 h |
-| S2 | 12 + 6 + 6 cycles | duty 1-2-3-1..; in hours mode the lowest-hours pump starts; faulted pump skipped | **PASS** | `PUMPSTN_013910` | 4.2 h |
-| S3 | start limit 1/h per pump | 4th station start in the hour withheld until the level is at 2.10 m | **PASS** | `PUMPSTN_013910` | 1.8 h |
-| S4 | transmitter 3.0 mA; later frozen at 1.0 m | fault in 10 s / by the high float; 2 h within 0.30..2.40 m | **PASS** | `PUMPSTN_013910` | 4.3 h |
-| S5 | storm | storm mode; overflow logged: start / end within 60 s, volume within 20 % of the model | **PASS** | `PUMPSTN_013910` | 2.3 h |
-| S6 | 4 h dry weather across midnight | inflow estimate within 10 % or 0.5 l/s; daily totals at midnight | **PASS** | `PUMPSTN_013910` | 4.0 h |
-| S7 | rag r = 0.4 on Pump02 after its baseline | capacity warning within 10 of its starts, no anti-ragging | **PASS** | `PUMPSTN_013910` | 4.2 h |
-| S8 | mains failure at 1.0 m, back after 20 min | pumps stop; max 1 on the generator after 60 s; staggered restart | **PASS** | `PUMPSTN_013910` | 0.5 h |
-| S9 | 03:00 | pump-down to 0.35 +- 0.03 m or stop on current, within 180 s | **PASS** | `PUMPSTN_013910` | 482 s |
-| S10 | 7 days (at x600) | VSD flush every 6 h of low-speed running; kWh/m3 0.08..0.14 | **PASS** | `PUMPSTN_013910` | 7.0 d |
-| S11 | high float on, transmitter at 1.0 m | float backup starts a pump, contradiction alarm | **PASS** | `PUMPSTN_013910` | 365 s |
-| N1 | Station 1's link cut 30 min | same start / stop levels; stale + alarm within 180 s; fresh within 60 s | **PASS** | `PUMPSTN_013910` | 0.5 h |
-| N2 | Station 2 forced to 2.20 m | Station 1 holds (start 1.80 m) within 60 s; normal past its own 2.10 m | **PASS** | `PUMPSTN_013910` | 0.3 h |
-| N3 | storm at 02:00 on Station 1, one day | Stations 2 and 3 never overflow; each station balances within 5 % | **PASS** | `PUMPSTN_013910` | 24.0 h |
-| F1 | five dry days of the chain | no capacity warning or alarm; single readings within 15 % of q_nom | **PASS** | `PUMPSTN_013910` | 5.0 d |
-| F2 | storm, inflow = pumped flow at 2.2 m, 2 h | no 'frozen'; a frozen transmitter on a falling well still found | **PASS** | `PUMPSTN_013910` | 3.5 h |
-| F3 | VSD pump beside the fixed pump | >= 99 % 10 s after both run; no dry-run stop | **PASS** | `PUMPSTN_013910` | 3.0 h |
-| F4 | Man in the reverse run of a cleaning | stops in 10 s; the next start by hand is forwards | **PASS** | `PUMPSTN_013910` | 303 s |
-| F5 | high float hangs 1 h | <= 10 starts per pump; high float alarm | **PASS** | `PUMPSTN_013910` | 1.1 h |
-| F6 | meter reads 0 for 4 h at 17 l/s | no cleaning, none blocked; meter alarm; gone 30 min after | **PASS** | `PUMPSTN_013910` | 4.5 h |
-| F7 | supply at the pumps lost, mains signal on | alarm; back: first start after >= 55 s, then >= 25 s apart | **PASS** | `PUMPSTN_013910` | 0.2 h |
-| F8 | generator for 1 pump, two started in Man; two in one call | one pump runs | **PASS** | `PUMPSTN_013910` | 246 s |
-| F9 | low float wire broken at 1.0 m | priority-1 alarm within 10 s | **PASS** | `PUMPSTN_013910` | 67 s |
-| F10 | pump in Man / hold beside the fixed pump | no dry-run stop of the VSD pump | **PASS** | `PUMPSTN_013910` | 0.2 h |
-| F11 | speed feedback hangs in a cleaning | cleaning given up, fault, another pump runs | **PASS** | `PUMPSTN_013910` | 339 s |
-| F12 | NaN in five signals (Pump01 running) and six set values | no NaN in any page value; Pump01 runs on; set values keep their number; 1 h later all numbers | **PASS** | `PUMPSTN_013910` | 1.1 h |
-| F13 | a pump rests, another set to Auto | the other one starts within 15 s | **PASS** | `PUMPSTN_013910` | 191 s |
-| F14 | two pump-downs one after the other | both end at the snore level | **PASS** | `PUMPSTN_013910` | 0.3 h |
-| F15 | warm start during an overflow | clock goes on; event kept and logged once with its true start | **PASS** | `PUMPSTN_013910` | 1.7 h |
-| F16 | meter stuck at 0, inflow 30 l/s (near one pump) | not trusted within 120 s, meter alarm, no cleaning | **PASS** | `PUMPSTN_013910` | 1.2 h |
-| F17 | main almost shut, then half shut; meter healthy | no meter alarm; a meter at 0 still found | **PASS** | `PUMPSTN_013910` | 2.1 h |
-| F18 | steady overflow, then a pump trips | no 'transmitter frozen' in 1 h | **PASS** | `PUMPSTN_013910` | 1.4 h |
-| F19 | link and transmitter alarms acknowledged, warm start | same rows, time and acknowledgement at every poll | **PASS** | `PUMPSTN_013910` | 0.2 h |
-| F20 | dead transmitter and an almost shut main; held level far above the true one, a pump by hand | transmitter alarm, no meter alarm, meter trusted at every poll | **PASS** | `PUMPSTN_013910` | 0.4 h |
-| F21 | NaN, +-inf, 3E38 into each of 100 parameters; one retained, warm start | each keeps its number in the same call; no page value no number | **PASS** | `PUMPSTN_013910` | 0.3 h |
+| P1 | one pump, dry-weather inflow | starts at 1.20 +- 0.02 m, stops at 0.60 +- 0.02 m, speed never below n_min | **PASS** | `PUMPSTN_074253` | 0.8 h |
+| P2 | rag r = 1.0 sticky | 3 anti-ragging cycles in 30 min, then fault 'blocked', next pump runs within 30 s | **PASS** | `PUMPSTN_074253` | 591 s |
+| P3 | thermal trip x3, then seal leak | trip: stop at once, auto reset 15 min, lockout at the 3rd in 24 h; seal leak: warning only | **PASS** | `PUMPSTN_074253` | 1.2 h |
+| S1 | inflow 38 l/s steady | duty at 1.20, assist at 1.50 (10 s stagger), never three pumps | **PASS** | `PUMPSTN_074253` | 0.8 h |
+| S2 | 12 + 6 + 6 cycles | duty 1-2-3-1..; in hours mode the lowest-hours pump starts; faulted pump skipped | **PASS** | `PUMPSTN_074253` | 4.2 h |
+| S3 | start limit 1/h per pump | 4th station start in the hour withheld until the level is at 2.10 m | **PASS** | `PUMPSTN_074253` | 1.8 h |
+| S4 | transmitter 3.0 mA; later frozen at 1.0 m | fault in 10 s / by the high float; 2 h within 0.30..2.40 m | **PASS** | `PUMPSTN_074253` | 4.3 h |
+| S5 | storm | storm mode; overflow logged: start / end within 60 s, volume within 20 % of the model | **PASS** | `PUMPSTN_074253` | 2.3 h |
+| S6 | 4 h dry weather across midnight | inflow estimate within 10 % or 0.5 l/s; daily totals at midnight | **PASS** | `PUMPSTN_074253` | 4.0 h |
+| S7 | rag r = 0.4 on Pump02 after its baseline | capacity warning within 10 of its starts, no anti-ragging | **PASS** | `PUMPSTN_074253` | 4.1 h |
+| S8 | mains failure at 1.0 m, back after 20 min | pumps stop; max 1 on the generator after 60 s; staggered restart | **PASS** | `PUMPSTN_074253` | 0.5 h |
+| S9 | 03:00 | pump-down to 0.35 +- 0.03 m or stop on current, within 180 s | **PASS** | `PUMPSTN_074253` | 482 s |
+| S10 | 7 days (at x600) | VSD flush every 6 h of low-speed running; kWh/m3 0.08..0.14 | **PASS** | `PUMPSTN_074253` | 7.0 d |
+| S11 | high float on, transmitter at 1.0 m | float backup starts a pump, contradiction alarm | **PASS** | `PUMPSTN_074253` | 328 s |
+| N1 | Station 1's link cut 30 min | same start / stop levels; stale + alarm within 180 s; fresh within 60 s | **PASS** | `PUMPSTN_074253` | 0.5 h |
+| N2 | Station 2 forced to 2.20 m | Station 1 holds (start 1.80 m) within 60 s; normal past its own 2.10 m | **PASS** | `PUMPSTN_074253` | 0.3 h |
+| N3 | storm at 02:00 on Station 1, one day | Stations 2 and 3 never overflow; each station balances within 5 % | **PASS** | `PUMPSTN_074253` | 24.0 h |
+| F1 | five dry days of the chain | no capacity warning or alarm; single readings within 15 % of q_nom | **PASS** | `PUMPSTN_074253` | 5.0 d |
+| F2 | storm, inflow = pumped flow at 2.2 m, 2 h | no 'frozen'; a frozen transmitter on a falling well still found | **PASS** | `PUMPSTN_074253` | 3.4 h |
+| F3 | VSD pump beside the fixed pump | >= 99 % 10 s after both run; no dry-run stop | **PASS** | `PUMPSTN_074253` | 3.0 h |
+| F4 | Man in the reverse run of a cleaning | stops in 10 s; the next start by hand is forwards | **PASS** | `PUMPSTN_074253` | 303 s |
+| F5 | high float hangs 1 h | <= 10 starts per pump; high float alarm | **PASS** | `PUMPSTN_074253` | 1.1 h |
+| F6 | meter reads 0 for 4 h at 17 l/s | no cleaning, none blocked; meter alarm; gone 30 min after | **PASS** | `PUMPSTN_074253` | 4.5 h |
+| F7 | supply at the pumps lost, mains signal on | alarm; back: first start after >= 55 s, then >= 25 s apart | **PASS** | `PUMPSTN_074253` | 0.2 h |
+| F8 | generator for 1 pump, two started in Man; two in one call | one pump runs | **PASS** | `PUMPSTN_074253` | 252 s |
+| F9 | low float wire broken at 1.0 m | priority-1 alarm within 10 s | **PASS** | `PUMPSTN_074253` | 66 s |
+| F10 | pump in Man / hold beside the fixed pump | no dry-run stop of the VSD pump | **PASS** | `PUMPSTN_074253` | 0.2 h |
+| F11 | speed feedback hangs in a cleaning | cleaning given up, fault, another pump runs | **PASS** | `PUMPSTN_074253` | 345 s |
+| F12 | NaN in five signals (Pump01 running) and six set values | no NaN in any page value; Pump01 runs on; set values keep their number; 1 h later all numbers | **PASS** | `PUMPSTN_074253` | 1.1 h |
+| F13 | a pump rests, another set to Auto | the other one starts within 15 s | **PASS** | `PUMPSTN_074253` | 185 s |
+| F14 | two pump-downs one after the other | both end at the snore level | **PASS** | `PUMPSTN_074253` | 0.3 h |
+| F15 | warm start during an overflow | clock goes on; event kept and logged once with its true start | **PASS** | `PUMPSTN_074253` | 1.7 h |
+| F16 | meter stuck at 0, inflow 30 l/s (near one pump) | not trusted within 120 s, meter alarm, no cleaning | **PASS** | `PUMPSTN_074253` | 1.2 h |
+| F17 | main almost shut, then half shut; meter healthy | no meter alarm; a meter at 0 still found | **PASS** | `PUMPSTN_074253` | 2.1 h |
+| F18 | steady overflow, then a pump trips | no 'transmitter frozen' in 1 h | **PASS** | `PUMPSTN_074253` | 1.4 h |
+| F19 | link and transmitter alarms acknowledged, warm start | same rows, time and acknowledgement at every poll | **PASS** | `PUMPSTN_074253` | 0.2 h |
+| F20 | dead transmitter and an almost shut main; held level far above the true one, a pump by hand | transmitter alarm, no meter alarm, meter trusted at every poll | **PASS** | `PUMPSTN_074253` | 0.5 h |
+| F21 | NaN, +-inf, 3E38 into each of 100 parameters; one retained, warm start | each keeps its number in the same call; no page value no number | **PASS** | `PUMPSTN_074253` | 0.3 h |
 
 Notes the tests wrote:
 
 - P1: the task says n_min 'about 82 %': that is the speed for Q_min (82.0 %) without the + 2 % margin; the build
   shows 84.0 % (with the margin)
-- P2: model: Pump01 clean at 1.30 m 35.2 l/s; with r = 1.0 about 12.5 l/s (< 50 % of baseline 34.92176818847656
+- P2: model: Pump01 clean at 1.30 m 35.2 l/s; with r = 1.0 about 12.5 l/s (< 50 % of baseline 34.92536544799805
   l/s), current stays above 80 % (rag torque)
 - P3: before trip 3: 'transmitter frozen' from the held level reset (S1_OpReset)
 - P3: before the seal leak: the station reset (S1_OpReset): the held level reads as frozen after 600 s
 - P3: alarm list (8 rows, sorted by priority): 'seal' of station 1 pump 1 shown; rows [(1, 0, 4, 1, False, True),
   (1, 0, 10, 2, False, True), (1, 1, 6, 2, False, True), (1, 1, 8, 2, False, True), (1, 0, 19, 3, False, True), (1,
-  1, 17, 3, True, True)]
+  1, 17, 3, True, True), (1, 3, 15, 3, True, False)]
 - S2: C uses a held thermal trip as the fault: FaultCode 4 (auto reset pending, not available); the trip counts in
   Pump02's 24 h history (cleanup resets a lockout)
 - S5: dry-weather inflow held at 15 l/s (a daytime value): storm + 15 = 60 l/s against about 44 l/s of three pumps,
@@ -605,87 +720,87 @@ Notes the tests wrote:
   stayed near the three pumps' capacity
 - N3: the station's inflow estimate is meter + A dL/dt: it cannot see what leaves over the weir, so the logged
   overflow is added before comparing with the model's inflow
-- F1: readings (station, pump, t, l/s): [(1, 1, 1056, 34.9), (2, 1, 1056, 55.99), (3, 1, 1056, 58.95), (1, 2, 2076,
-  34.92), (2, 2, 2256, 55.94), (3, 2, 2316, 58.87), (1, 3, 3216, 34.91), (2, 3, 3336, 55.95), (3, 3, 3456, 59.03),
-  (1, 1, 4416, 34.93), (2, 1, 4536, 55.85), (3, 1, 4656, 58.91), (1, 2, 5736, 34.93), (2, 2, 5856, 55.78), (3, 2,
-  5976, 58.82), (1, 3, 7176, 34.9), (2, 3, 7236, 55.97), (3, 3, 7356, 59.03), (1, 1, 8616, 34.84), (2, 1, 8736,
-  55.91), (3, 1, 8856, 58.86), (1, 2, 10236, 34.95), (2, 2, 10356, 55.83), (3, 2, 10476, 58.83), (1, 3, 11916,
-  34.89), (2, 3, 12036, 55.97), (3, 3, 12156, 58.95), (1, 1, 13596, 34.97), (2, 1, 13716, 55.94), (3, 1, 13836,
-  58.84), (1, 2, 15276, 34.92), (2, 2, 15396, 55.92), (3, 2, 15516, 58.82), (1, 3, 16776, 34.83), (2, 3, 16896,
-  55.93), (3, 3, 16956, 58.99), (1, 1, 18156, 34.92), (2, 1, 18276, 55.85), (3, 1, 18336, 58.85), (1, 2, 19296,
-  34.92), (2, 2, 19416, 55.84), (3, 2, 19476, 58.95), (1, 3, 20256, 34.93), (2, 3, 20376, 55.98), (3, 3, 20376,
-  58.99), (1, 1, 21096, 34.91), (2, 1, 21216, 55.86), (3, 1, 21276, 58.85), (1, 2, 21876, 34.93), (2, 2, 21996,
-  55.88), (3, 2, 22116, 59.0), (1, 3, 22596, 34.98), (2, 3, 22716, 56.0), (3, 3, 22836, 58.89), (1, 1, 23256,
-  34.94), (2, 1, 23376, 55.96), (3, 1, 23496, 58.96), (1, 2, 23916, 34.92), (2, 2, 24096, 55.97), (3, 2, 24156,
-  58.87), (1, 3, 24636, 34.94), (2, 3, 24756, 55.96), (3, 3, 24876, 59.05), (1, 1, 25176, 34.91), (2, 1, 25296,
-  56.01), (3, 1, 25416, 58.95), (1, 2, 25896, 34.93), (2, 2, 26016, 56.03), (3, 2, 26136, 58.94), (1, 3, 26616,
-  34.96), (2, 3, 26736, 56.05), (3, 3, 26796, 59.05), (1, 1, 27096, 35.0), (2, 1, 27276, 55.97), (3, 1, 27336,
-  58.92), (1, 2, 27876, 34.93), (2, 2, 28056, 55.94), (3, 2, 28176, 59.01), (1, 3, 28716, 35.03), (2, 3, 28836,
-  55.98), (3, 3, 28956, 59.01), (1, 1, 29256, 35.01), (2, 1, 29376, 55.94), (3, 1, 29496, 59.09), (1, 2, 30096,
-  34.96), (2, 2, 30216, 55.92), (3, 2, 30336, 59.02), (1, 3, 30936, 34.94), (2, 3, 31056, 56.11), (3, 3, 31116,
-  59.01), (1, 1, 31476, 35.0), (2, 1, 31596, 56.1), (3, 1, 31716, 58.98), (1, 2, 32256, 35.04), (2, 2, 32376,
-  56.0), (3, 2, 32496, 58.86), (1, 3, 32976, 34.97), (2, 3, 33096, 56.04), (3, 3, 33156, 59.06), (1, 1, 33516,
-  34.93), (2, 1, 33636, 55.95), (3, 1, 33756, 59.0), (1, 2, 34296, 34.93), (2, 2, 34476, 55.97), (3, 2, 34536,
-  58.92), (1, 3, 35016, 34.96), (2, 3, 35136, 56.04), (3, 3, 35256, 59.02), (1, 1, 35556, 35.01), (2, 1, 35676,
-  56.02), (3, 1, 35796, 58.9), (1, 2, 36276, 35.0), (2, 2, 36396, 55.97), (3, 2, 36516, 59.01), (1, 3, 36996,
-  34.98), (2, 3, 37116, 56.0), (3, 3, 37176, 58.97), (1, 1, 37536, 34.99), (2, 1, 37656, 55.93), (3, 1, 37776,
-  58.96), (1, 2, 38256, 34.97), (2, 2, 38376, 56.0), (3, 2, 38496, 58.96), (1, 3, 38916, 34.96), (2, 3, 39036,
-  56.06), (3, 3, 39096, 58.97), (1, 1, 39516, 34.94), (2, 1, 39636, 55.92), (3, 1, 39756, 58.97), (1, 2, 40176,
-  34.95), (2, 2, 40356, 55.96), (3, 2, 40416, 58.96), (1, 3, 40896, 34.94), (2, 3, 41016, 56.05), (3, 3, 41136,
-  58.99), (1, 1, 41496, 34.97), (2, 1, 41616, 55.98), (3, 1, 41676, 58.96), (1, 2, 42156, 34.95), (2, 2, 42276,
-  55.99), (3, 2, 42396, 58.92), (1, 3, 42876, 34.94), (2, 3, 42996, 56.03), (3, 3, 43116, 59.02), (1, 1, 43416,
-  34.99), (2, 1, 43596, 55.93), (3, 1, 43656, 58.93), (1, 2, 44136, 34.96), (2, 2, 44256, 55.92), (3, 2, 44376,
-  58.95), (1, 3, 44856, 34.91), (2, 3, 44976, 56.07), (3, 3, 45036, 59.03), (1, 1, 45396, 34.93), (2, 1, 45576,
-  56.01), (3, 1, 45636, 59.01), (1, 2, 46116, 34.92), (2, 2, 46236, 55.92), (3, 2, 46356, 58.87), (1, 3, 46836,
-  34.95), (2, 3, 46956, 56.03), (3, 3, 46956, 59.03), (1, 1, 47436, 34.91), (2, 1, 47556, 55.96), (3, 1, 47616,
-  59.0), (1, 2, 48096, 34.99), (2, 2, 48276, 56.02), (3, 2, 48336, 58.97), (1, 3, 48816, 34.9), (2, 3, 48936,
-  56.11), (3, 3, 49056, 58.99), (1, 1, 49416, 34.94), (2, 1, 49536, 55.88), (3, 1, 49656, 58.98), (1, 2, 50136,
-  34.95), (2, 2, 50256, 55.95), (3, 2, 50376, 59.1), (1, 3, 50856, 34.99), (2, 3, 50976, 55.98), (3, 3, 50976,
-  58.99), (1, 1, 51456, 34.94), (2, 1, 51576, 55.91), (3, 1, 51696, 58.86), (1, 2, 52176, 34.94), (2, 2, 52296,
-  56.02), (3, 2, 52416, 58.92), (1, 3, 52896, 34.94), (2, 3, 53016, 55.94), (3, 3, 53076, 59.04), (1, 1, 53496,
-  34.91), (2, 1, 53616, 55.97), (3, 1, 53736, 58.98), (1, 2, 54216, 34.95), (2, 2, 54336, 55.97), (3, 2, 54456,
-  58.9), (1, 3, 54936, 34.91), (2, 3, 55056, 55.91), (3, 3, 55176, 58.96), (1, 1, 55596, 34.95), (2, 1, 55716,
-  55.9), (3, 1, 55776, 58.91), (1, 2, 56316, 34.96), (2, 2, 56436, 55.97), (3, 2, 56556, 58.87), (1, 3, 57036,
-  34.91), (2, 3, 57156, 56.11), (3, 3, 57216, 58.97), (1, 1, 57636, 34.99), (2, 1, 57756, 55.98), (3, 1, 57876,
-  58.94), (1, 2, 58356, 34.97), (2, 2, 58476, 56.02), (3, 2, 58596, 58.89), (1, 3, 59076, 34.91), (2, 3, 59196,
-  55.97), (3, 3, 59256, 58.97), (1, 1, 59676, 34.94), (2, 1, 59796, 55.96), (3, 1, 59916, 58.92), (1, 2, 60396,
-  34.85), (2, 2, 60516, 55.95), (3, 2, 60636, 58.93), (1, 3, 61056, 34.93), (2, 3, 61176, 55.93), (3, 3, 61296,
-  58.99), (1, 1, 61656, 34.98), (2, 1, 61776, 55.97), (3, 1, 61896, 59.02), (1, 2, 62376, 34.93), (2, 2, 62496,
-  55.95), (3, 2, 62616, 58.98), (1, 3, 63036, 34.96), (2, 3, 63156, 56.04), (3, 3, 63276, 59.05), (1, 1, 63636,
-  35.01), (2, 1, 63756, 55.96), (3, 1, 63816, 58.92), (1, 2, 64296, 34.92), (2, 2, 64476, 55.98), (3, 2, 64536,
-  58.98), (1, 3, 65016, 34.98), (2, 3, 65136, 56.06), (3, 3, 65256, 59.01), (1, 1, 65556, 34.96), (2, 1, 65676,
-  56.02), (3, 1, 65796, 58.98), (1, 2, 66276, 34.92), (2, 2, 66396, 56.04), (3, 2, 66516, 58.92), (1, 3, 66996,
-  34.94), (2, 3, 67116, 55.94), (3, 3, 67236, 59.1), (1, 1, 67536, 34.99), (2, 1, 67656, 55.95), (3, 1, 67776,
-  59.0), (1, 2, 68256, 34.93), (2, 2, 68376, 56.04), (3, 2, 68496, 58.93), (1, 3, 68976, 34.95), (2, 3, 69036,
-  55.99), (3, 3, 69156, 59.1), (1, 1, 69516, 34.96), (2, 1, 69636, 55.99), (3, 1, 69756, 58.96), (1, 2, 70236,
-  34.92), (2, 2, 70356, 55.91), (3, 2, 70476, 58.94), (1, 3, 70956, 34.94), (2, 3, 71076, 56.06), (3, 3, 71196,
-  59.05), (1, 1, 71496, 34.92), (2, 1, 71616, 55.98), (3, 1, 71736, 59.03), (1, 2, 72216, 34.98), (2, 2, 72336,
-  55.94), (3, 2, 72456, 58.93), (1, 3, 72936, 34.94), (2, 3, 73056, 56.02), (3, 3, 73056, 59.05), (1, 1, 73476,
-  34.89), (2, 1, 73596, 56.02), (3, 1, 73716, 58.99), (1, 2, 74196, 35.02), (2, 2, 74316, 55.95), (3, 2, 74436,
-  59.03), (1, 3, 74916, 34.97), (2, 3, 75036, 56.06), (3, 3, 75036, 59.14), (1, 1, 75516, 34.97), (2, 1, 75636,
-  55.95), (3, 1, 75756, 58.94), (1, 2, 76236, 34.98), (2, 2, 76356, 56.02), (3, 2, 76476, 58.99), (1, 3, 76956,
-  34.96), (2, 3, 77076, 55.96), (3, 3, 77076, 58.98), (1, 1, 77616, 34.96), (2, 1, 77736, 55.97), (3, 1, 77796,
-  58.96), (1, 2, 78336, 34.96), (2, 2, 78456, 55.96), (3, 2, 78576, 59.03), (1, 3, 79116, 34.97), (2, 3, 79236,
-  55.93), (3, 3, 79296, 58.93), (1, 1, 79776, 34.95), (2, 1, 79896, 55.87), (3, 1, 80016, 59.04), (1, 2, 80556,
-  34.95), (2, 2, 80676, 55.8), (3, 2, 80796, 58.87), (1, 3, 81396, 34.92), (2, 3, 81516, 55.94), (3, 3, 81576,
-  58.98), (1, 1, 82116, 34.97), (2, 1, 82236, 55.9), (3, 1, 82356, 58.97), (1, 2, 82956, 34.85), (2, 2, 83076,
-  55.9), (3, 2, 83196, 58.9), (1, 3, 83796, 34.93), (2, 3, 83916, 55.97), (3, 3, 83976, 58.98), (1, 1, 84636,
-  34.94), (2, 1, 84756, 55.94), (3, 1, 84876, 58.87), (1, 2, 85596, 34.92), (2, 2, 85716, 55.98), (3, 2, 85776,
-  58.89), (1, 3, 86556, 34.89), (2, 3, 86616, 55.87), (3, 3, 86736, 58.99), (1, 1, 87456, 34.9), (2, 1, 87636,
-  55.88), (3, 1, 87696, 58.88), (1, 2, 88536, 34.9), (2, 2, 88656, 55.97), (3, 2, 88776, 58.75), (1, 3, 89676,
-  34.89), (2, 3, 89796, 56.01), (3, 3, 89916, 58.93), (1, 1, 90876, 34.92), (2, 1, 90996, 55.97), (3, 1, 91116,
-  58.81), (1, 2, 92196, 34.9), (2, 2, 92316, 55.83), (3, 2, 92436, 58.88), (1, 3, 93636, 34.87), (2, 3, 93696,
-  55.97), (3, 3, 93816, 58.96), (1, 1, 95076, 34.92), (2, 1, 95256, 55.96), (3, 1, 95316, 58.84), (1, 2, 96696,
-  34.93), (2, 2, 96876, 55.93), (3, 2, 96936, 58.73), (1, 3, 98436, 34.92), (2, 3, 98556, 55.97), (3, 3, 98616,
-  58.97), (1, 1, 100056, 34.88), (2, 1, 100236, 55.91), (3, 1, 100296, 58.85), (1, 2, 101736, 34.9), (2, 2, 101856,
-  56.02), (3, 2, 101976, 58.86), (1, 3, 103236, 34.9), (2, 3, 103356, 55.89), (3, 3, 103416, 58.97), (1, 1, 104556,
-  34.96), (2, 1, 104676, 55.89), (3, 1, 104796, 58.91), (1, 2, 105696, 34.93), (2, 2, 105816, 55.92), (3, 2,
-  105936, 58.74), (1, 3, 106656, 34.87), (2, 3, 106776, 55.98), (3, 3, 106896, 59.04), (1, 1, 107496, 34.94), (2,
-  1, 107616, 55.95), (3, 1, 107736, 58.91), (1, 2, 108336, 34.92), (2, 2, 108456, 55.84), (3, 2, 108516, 58.92),
-  (1, 3, 109056, 34.94), (2, 3, 109176, 55.93), (3, 3, 109236, 59.04), (1, 1, 109716, 34.94), (2, 1, 109836,
-  55.91), (3, 1, 109896, 58.95), (1, 2, 110376, 34.96), (2, 2, 110496, 55.99), (3, 2, 110616, 59.07), (1, 3,
-  111036, 34.95), (2, 3, 111156, 56.02), (3, 3, 111276, 58.96), (1, 1, 111636, 35.0), (2, 1, 111756, 55.97), (3, 1,
-  111816, 58.88), (1, 2, 112296, 34.98)]
+- F1: readings (station, pump, t, l/s): [(1, 1, 1063, 34.88), (2, 1, 1063, 55.93), (3, 1, 1063, 58.97), (1, 2,
+  2083, 34.93), (2, 2, 2263, 55.88), (3, 2, 2323, 58.83), (1, 3, 3223, 34.92), (2, 3, 3343, 56.0), (3, 3, 3463,
+  59.02), (1, 1, 4423, 34.88), (2, 1, 4543, 55.93), (3, 1, 4663, 58.9), (1, 2, 5743, 34.89), (2, 2, 5863, 55.84),
+  (3, 2, 5983, 58.93), (1, 3, 7183, 34.91), (2, 3, 7243, 55.95), (3, 3, 7363, 59.02), (1, 1, 8623, 34.91), (2, 1,
+  8803, 55.9), (3, 1, 8863, 58.77), (1, 2, 10243, 34.93), (2, 2, 10363, 55.96), (3, 2, 10483, 58.87), (1, 3, 11983,
+  34.92), (2, 3, 12043, 55.91), (3, 3, 12163, 58.9), (1, 1, 13603, 34.92), (2, 1, 13783, 55.9), (3, 1, 13843,
+  58.84), (1, 2, 15283, 34.93), (2, 2, 15403, 55.87), (3, 2, 15523, 58.9), (1, 3, 16783, 34.88), (2, 3, 16903,
+  55.97), (3, 3, 17023, 59.0), (1, 1, 18163, 34.92), (2, 1, 18283, 55.82), (3, 1, 18343, 58.86), (1, 2, 19303,
+  34.91), (2, 2, 19423, 55.91), (3, 2, 19483, 58.83), (1, 3, 20263, 34.91), (2, 3, 20383, 55.97), (3, 3, 20383,
+  59.0), (1, 1, 21103, 34.93), (2, 1, 21223, 55.93), (3, 1, 21283, 58.92), (1, 2, 21883, 34.95), (2, 2, 22003,
+  55.93), (3, 2, 22123, 58.85), (1, 3, 22603, 34.89), (2, 3, 22723, 55.92), (3, 3, 22843, 58.98), (1, 1, 23263,
+  34.94), (2, 1, 23383, 55.89), (3, 1, 23503, 58.91), (1, 2, 23983, 34.93), (2, 2, 24103, 55.93), (3, 2, 24163,
+  58.99), (1, 3, 24643, 34.96), (2, 3, 24763, 56.01), (3, 3, 24883, 59.09), (1, 1, 25183, 34.97), (2, 1, 25303,
+  55.94), (3, 1, 25423, 58.89), (1, 2, 25903, 35.0), (2, 2, 26023, 55.87), (3, 2, 26143, 58.99), (1, 3, 26623,
+  34.98), (2, 3, 26743, 55.96), (3, 3, 26803, 59.09), (1, 1, 27163, 34.97), (2, 1, 27283, 56.02), (3, 1, 27343,
+  58.98), (1, 2, 27883, 35.01), (2, 2, 28063, 55.93), (3, 2, 28183, 58.99), (1, 3, 28723, 34.9), (2, 3, 28843,
+  56.04), (1, 1, 29263, 35.02), (2, 1, 29383, 55.96), (3, 1, 29503, 58.96), (1, 2, 30103, 34.99), (2, 2, 30223,
+  55.92), (3, 2, 30343, 59.03), (1, 3, 30943, 34.98), (2, 3, 31063, 56.06), (3, 3, 31123, 59.09), (1, 1, 31483,
+  34.97), (2, 1, 31603, 55.94), (3, 1, 31723, 58.92), (1, 2, 32263, 34.95), (2, 2, 32383, 55.98), (3, 2, 32503,
+  58.97), (1, 3, 32983, 34.97), (2, 3, 33103, 56.06), (3, 3, 33163, 58.98), (1, 1, 33523, 34.97), (2, 1, 33643,
+  55.96), (3, 1, 33763, 58.93), (1, 2, 34303, 34.97), (2, 2, 34423, 55.97), (3, 2, 34543, 58.88), (1, 3, 35023,
+  34.96), (2, 3, 35143, 55.95), (3, 3, 35203, 59.04), (1, 1, 35563, 34.95), (2, 1, 35683, 55.96), (3, 1, 35803,
+  58.96), (1, 2, 36283, 34.88), (2, 2, 36403, 56.01), (3, 2, 36523, 58.97), (1, 3, 37003, 34.92), (2, 3, 37123,
+  56.05), (3, 3, 37183, 59.03), (1, 1, 37543, 35.02), (2, 1, 37663, 55.92), (3, 1, 37783, 58.91), (1, 2, 38263,
+  34.97), (1, 3, 38983, 34.98), (2, 2, 38983, 55.95), (3, 2, 38983, 58.91), (2, 3, 39043, 55.99), (3, 3, 39103,
+  59.03), (1, 1, 39523, 34.93), (2, 1, 39643, 56.01), (3, 1, 39703, 59.02), (1, 2, 40183, 34.95), (2, 2, 40363,
+  55.99), (3, 2, 40423, 58.93), (1, 3, 40903, 34.99), (2, 3, 41023, 56.08), (3, 3, 41143, 59.04), (1, 1, 41503,
+  34.93), (2, 1, 41623, 55.95), (3, 1, 41683, 58.95), (1, 2, 42163, 34.93), (2, 2, 42283, 55.9), (3, 2, 42403,
+  58.94), (1, 3, 42883, 34.93), (2, 3, 43003, 56.04), (3, 3, 43123, 58.95), (1, 1, 43423, 34.9), (2, 1, 43603,
+  55.99), (3, 1, 43663, 58.94), (1, 2, 44143, 34.95), (2, 2, 44263, 55.95), (3, 2, 44383, 58.99), (1, 3, 44863,
+  34.97), (2, 3, 44983, 56.09), (3, 3, 45043, 58.97), (1, 1, 45403, 34.97), (2, 1, 45523, 55.97), (3, 1, 45643,
+  58.98), (1, 2, 46123, 34.94), (2, 2, 46243, 56.04), (3, 2, 46363, 58.93), (1, 3, 46843, 34.95), (2, 3, 46963,
+  55.94), (3, 3, 46963, 58.97), (1, 1, 47383, 34.93), (2, 1, 47563, 55.98), (3, 1, 47623, 58.97), (1, 2, 48103,
+  34.94), (2, 2, 48223, 55.98), (3, 2, 48343, 58.97), (1, 3, 48823, 34.94), (2, 3, 48943, 55.98), (3, 3, 49003,
+  59.04), (1, 1, 49423, 34.96), (2, 1, 49543, 55.96), (3, 1, 49663, 58.86), (1, 2, 50143, 34.95), (2, 2, 50263,
+  55.89), (3, 2, 50383, 58.95), (1, 3, 50863, 34.92), (2, 3, 50983, 55.94), (3, 3, 51043, 59.05), (1, 1, 51463,
+  34.95), (2, 1, 51583, 55.9), (3, 1, 51703, 58.97), (1, 2, 52183, 34.98), (2, 2, 52303, 56.02), (3, 2, 52423,
+  58.94), (1, 3, 52903, 34.93), (2, 3, 53023, 55.98), (3, 3, 53083, 59.06), (1, 1, 53503, 34.96), (2, 1, 53623,
+  55.95), (3, 1, 53743, 58.9), (1, 2, 54223, 34.9), (2, 2, 54343, 55.9), (3, 2, 54463, 58.88), (1, 3, 54943, 34.9),
+  (2, 3, 55063, 56.03), (3, 3, 55183, 59.03), (1, 1, 55603, 34.95), (2, 1, 55723, 55.91), (3, 1, 55783, 58.99), (1,
+  2, 56323, 34.95), (2, 2, 56443, 55.94), (3, 2, 56503, 58.91), (1, 3, 57043, 34.88), (2, 3, 57163, 56.04), (3, 3,
+  57223, 58.99), (1, 1, 57643, 34.95), (2, 1, 57763, 55.95), (3, 1, 57883, 58.9), (1, 2, 58363, 34.97), (2, 2,
+  58483, 55.99), (3, 2, 58603, 58.86), (1, 3, 59083, 34.94), (2, 3, 59203, 55.95), (3, 3, 59203, 58.99), (1, 1,
+  59683, 34.93), (2, 1, 59803, 55.91), (3, 1, 59923, 58.92), (1, 2, 60403, 35.0), (2, 2, 60523, 56.02), (3, 2,
+  60643, 58.83), (1, 3, 61063, 34.99), (2, 3, 61183, 55.91), (3, 3, 61243, 58.99), (1, 1, 61663, 34.98), (2, 1,
+  61783, 55.92), (3, 1, 61903, 58.98), (1, 2, 62383, 34.98), (2, 2, 62503, 55.96), (3, 2, 62623, 58.88), (1, 3,
+  63043, 34.92), (2, 3, 63163, 56.03), (3, 3, 63283, 58.98), (1, 1, 63643, 35.0), (2, 1, 63763, 56.01), (3, 1,
+  63883, 59.05), (1, 2, 64303, 34.98), (2, 2, 64483, 55.97), (3, 2, 64543, 58.96), (1, 3, 65023, 34.95), (2, 3,
+  65143, 55.99), (3, 3, 65263, 59.03), (1, 1, 65563, 34.94), (2, 1, 65683, 56.04), (3, 1, 65803, 58.92), (1, 2,
+  66283, 34.92), (2, 2, 66403, 56.01), (3, 2, 66523, 58.99), (1, 3, 67003, 34.94), (2, 3, 67123, 56.08), (3, 3,
+  67243, 59.1), (1, 1, 67543, 34.98), (2, 1, 67663, 56.0), (3, 1, 67783, 59.08), (1, 2, 68263, 34.96), (2, 2,
+  68383, 55.97), (3, 2, 68503, 58.97), (1, 3, 68983, 34.91), (2, 3, 69103, 56.06), (3, 3, 69223, 58.97), (1, 1,
+  69523, 34.95), (2, 1, 69643, 56.0), (3, 1, 69763, 59.03), (1, 2, 70243, 34.95), (2, 2, 70363, 56.02), (3, 2,
+  70483, 59.02), (1, 3, 70963, 34.98), (2, 3, 71083, 56.02), (3, 3, 71203, 58.97), (1, 1, 71503, 34.94), (2, 1,
+  71623, 56.05), (3, 1, 71743, 59.02), (1, 2, 72223, 34.92), (2, 2, 72343, 55.97), (3, 2, 72463, 58.9), (1, 3,
+  72943, 34.93), (2, 3, 73063, 56.05), (3, 3, 73123, 59.05), (1, 1, 73483, 34.92), (2, 1, 73603, 56.0), (3, 1,
+  73723, 58.95), (1, 2, 74203, 35.04), (2, 2, 74323, 56.01), (3, 2, 74443, 58.92), (1, 3, 74923, 34.98), (2, 3,
+  75043, 56.05), (3, 3, 75103, 58.98), (1, 1, 75523, 34.96), (2, 1, 75643, 55.91), (3, 1, 75763, 58.94), (1, 2,
+  76243, 34.94), (2, 2, 76363, 55.92), (3, 2, 76483, 58.91), (1, 3, 76963, 34.96), (2, 3, 77083, 55.99), (3, 3,
+  77203, 58.96), (1, 1, 77623, 34.93), (2, 1, 77743, 56.0), (3, 1, 77803, 58.93), (1, 2, 78343, 34.96), (2, 2,
+  78463, 55.99), (3, 2, 78583, 58.96), (1, 3, 79123, 34.88), (2, 3, 79243, 55.95), (3, 3, 79303, 59.06), (1, 1,
+  79783, 34.9), (2, 1, 79903, 56.0), (3, 1, 80023, 58.9), (1, 2, 80563, 34.97), (2, 2, 80743, 55.98), (3, 2, 80803,
+  58.81), (1, 3, 81403, 34.91), (2, 3, 81523, 56.01), (3, 3, 81583, 59.02), (1, 1, 82123, 34.92), (2, 1, 82243,
+  56.0), (3, 1, 82363, 58.93), (1, 2, 82963, 35.01), (2, 2, 83083, 55.92), (3, 2, 83203, 58.84), (1, 3, 83803,
+  34.86), (2, 3, 83923, 56.09), (3, 3, 84043, 58.99), (1, 1, 84643, 34.94), (2, 1, 84763, 55.97), (3, 1, 84883,
+  58.79), (1, 2, 85603, 34.94), (2, 2, 85723, 55.91), (3, 2, 85783, 58.97), (1, 3, 86563, 34.93), (2, 3, 86683,
+  55.91), (3, 3, 86683, 58.99), (1, 1, 87523, 34.94), (2, 1, 87643, 55.91), (3, 1, 87703, 58.81), (1, 2, 88543,
+  35.0), (2, 2, 88723, 55.8), (3, 2, 88783, 58.8), (1, 3, 89683, 34.91), (2, 3, 89803, 55.96), (3, 3, 89863,
+  58.97), (1, 1, 90883, 34.92), (2, 1, 91003, 55.87), (3, 1, 91123, 58.86), (1, 2, 92203, 34.95), (2, 2, 92323,
+  55.91), (3, 2, 92443, 58.84), (1, 3, 93643, 34.96), (2, 3, 93763, 55.92), (3, 3, 93823, 58.98), (1, 1, 95143,
+  34.94), (2, 1, 95263, 55.83), (3, 1, 95383, 58.77), (1, 2, 96763, 34.91), (2, 2, 96883, 55.77), (3, 2, 97003,
+  58.79), (1, 3, 98443, 34.9), (2, 3, 98623, 55.91), (3, 3, 98623, 58.88), (1, 1, 100123, 34.89), (2, 1, 100243,
+  55.88), (3, 1, 100363, 58.94), (1, 2, 101803, 34.87), (2, 2, 101923, 55.89), (3, 2, 101983, 58.91), (1, 3,
+  103303, 34.88), (2, 3, 103363, 55.79), (3, 3, 103483, 59.01), (1, 1, 104623, 34.9), (2, 1, 104743, 55.94), (3, 1,
+  104803, 58.95), (1, 2, 105763, 34.91), (2, 2, 105883, 55.79), (3, 2, 105943, 58.85), (1, 3, 106723, 34.88), (2,
+  3, 106843, 56.06), (3, 3, 106903, 58.98), (1, 1, 107503, 34.92), (2, 1, 107623, 55.89), (3, 1, 107743, 58.99),
+  (1, 2, 108343, 34.97), (2, 2, 108463, 55.95), (3, 2, 108523, 58.87), (1, 3, 109063, 34.89), (2, 3, 109183,
+  56.05), (3, 3, 109303, 58.96), (1, 1, 109723, 34.97), (2, 1, 109843, 56.04), (3, 1, 109903, 59.01), (1, 2,
+  110383, 34.92), (2, 2, 110503, 55.89), (3, 2, 110623, 59.02), (1, 3, 111103, 34.95), (2, 3, 111163, 56.02), (3,
+  3, 111283, 58.95), (1, 1, 111643, 35.03), (2, 1, 111763, 55.96), (3, 1, 111823, 58.93), (1, 2, 112303, 34.96),
+  (2, 2, 112483, 56.0)]
 - F9: alarms: [('nopump', 0, 1), ('lt', 0, 2)]
 <!-- results:end -->
 
@@ -731,6 +846,43 @@ Not present: F13 (a resting pump's place was never kept: the choice takes only `
 pump-down after another one ran to its level). The column "What this build did" is what these tests measured on
 the build as it was; the result files of that run are not kept here, `results/F<n>.json` are those of the repaired
 build.
+
+### Rows R1..R16 and F22 (another make of controller, 2026-12-26)
+
+Readers of the same station on another make of controller found more faults after F1..F21; four of them came with
+that build's own repairs. `rows.py` holds the same stimuli in this build's names (`python3 rows.py --offline all`,
+about 8 min; the plant model got switches for them: RunStick, Weld, DrvFail, DipHid, LoFlStick, ImpLost). Offline
+only. `PUMPSTN_SRC=<copy> PUMPSTN_RES=<folder>` runs the tests on another copy of the sources: that is how
+`results/old-blocks/` was made from the published blocks with this version's plant model (`FB_WELL`) and its new
+switches wired in `MAIN` (a lab copy, not shipped; each record names it: sources `faee0135c3c8`, library blocks
+`186cee459846`, the blocks of the published version). Made again on 2026-12-27 with the scripts of this version:
+the same 12 fail.
+
+| # | Stimulus | Published blocks | Now |
+|---|---|---|---|
+| R5 | generator for one pump: level down and up in a pump's minimum run; a hand start in the same call as a level start | **2 pumps; 3 on a generator for 2** | a pump that is commanded, or turns with current, holds a place; one still in its minimum run is taken back first |
+| R7 | NaN, infinity, 3E38, 1E6 into the clock's set command | **clock to 00:00; 3E38 stopped the program** | refused outside 0..86400 |
+| R8, R8b | drives lose "ready" with the voltage and come back 5..20 s after it | **fault 5 on both VSD pumps, reset by hand** | not ready stops at once without a latch; passed over 30 s after the supply, fault 5 after 15 s or the 3rd time in 30 min |
+| R8c | dip of 5 s that no signal shows, 2 or 3 pumps running | **all faulted** | 2+ pumps losing feedback together, none left: supply lost 3 s, staggered restart, supply alarm; one pump alone: its own fault |
+| R8d | Pump02 pulls the supply down 5 s after each start | **its drive faulted by chance (speed deviation); six unrelated dips left a pump faulted** | the pump started last within 30 s before two dips in a row: fault 14, alarm, kept over a warm start; never more than one pump |
+| R10 | low float never drops (healthy transmitter); broken low float wire with a dead transmitter | **pumps ran to 0.25 m, 9 dry stops; call-out only at the high float (47 min)** | backup ends at the snore level; low float down 30 min with the transmitter out: "No pump can run" |
+| R10b | low float never drops and the transmitter dead, 24 h | **110 / 231 dry stops, pumps locked** | the first dry stop ends the emptying, priority 1 alarm "Low float does not drop" |
+| R10c | float backup into a partly shut main | **dry stops at the high float** | no dry stop while the high float is lifted |
+| R11 | Man in the reverse run, then Start | **started at 30 %** | 100 % |
+| R12 | run feedback hangs on the generator (one pump) | **no pump: 199.7 m3 over the weir in 3 h** | a feedback without current holds no place |
+| F22 | every INT, DINT and REAL of Station 1 and the clock written with -1, 0, 33, 32767, NaN, -1E9, 3E38 (1259 writes) | **program stopped at 5** (alarm priority, clock, pump power) | each refused or limited |
+
+Not present here (their tests stay as guards): R1 blocked pump and start limit over a warm start, R2 hanging high
+float with a dead transmitter, R3 a trip counted again at warm starts, R4 meter fault at a steady level, R6
+change-over with a hanging feedback, R9 totals after years (whole units in a DINT; offline REAL is 64-bit, so the test
+also reads the type), R12b welded contactor keeps its place, R13 glitch after a storm, R14 wave at the low float,
+R15 transmitter back at the same reading, R16 no automatic reset in the first cycles after a warm start, R10d a lost
+impeller on the generator (a guard of the R10c repair: such a pump gives its place to a spare one, not counted as a
+dry run).
+
+Test changes: F20 now waits for Pump01's dry-run retry too (the backup's pump now runs on at the high float and
+dry-stops when the held level drops). New alarms: `lofl` (priority 1), `pdip` (pump, priority 2); they are in the
+alarm list and the pages of the builds since `PUMPSTN_001854`, with no screenshot of them yet.
 
 ### History
 
@@ -800,9 +952,9 @@ build.
 ## Files
 
 `stations.json`, `gen.py`, `hmi.py`, `hmi_preview.py`, `model.py`, `src/` (hand written `FB_PUMP`, `FB_STATION`,
-`FB_FLOATBK`, `FB_TLM`, `FB_WELL`; library `LibMotor`, `LibMotorVsd`, `LibAnalog`, `LibPid`, `LibTotal` copied
-from `examples/devlib`; generated `MAIN`; each a `Code.st` and a `Variables.var`), `program.json` (generated),
-`tests.py`, `faults.py` (F1..F21, on the controller or `--offline`), `offline/stsim.py` (the offline ST runner),
+`FB_FLOATBK`, `FB_TLM`, `FB_WELL`; library `LibMotor`, `LibMotorVsd`, `LibAnalog`, `LibPid`, `LibTotal` ported
+from `examples/devlib`, not byte copies (see above); generated `MAIN`; each a `Code.st` and a `Variables.var`), `program.json` (generated),
+`tests.py`, `faults.py` (F1..F21, on the controller or `--offline`), `rows.py` (R1..R16, F22, offline), `offline/stsim.py` (the offline ST runner),
 `px.py`, `results_table.py`, `results/` (one JSON per test; `F<n>.offline.json` from the offline runner: build, model time, warps, checks, notes,
 samples, snapshots of the station at the start and the end), `img/`, `PROMPT.md`. `program.json` holds the
 factory default address.

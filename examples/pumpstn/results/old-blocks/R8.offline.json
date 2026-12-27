@@ -1,0 +1,35 @@
+{
+ "test": "R8",
+ "doc": "the drives lose their ready contact with the voltage: after the outage the pumps run without a reset",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:13",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 0.7,
+ "model_s": 518,
+ "pass": false,
+ "checks": [
+  {
+   "name": "a pump runs again",
+   "expected": "within 900 s",
+   "got": 518,
+   "ok": true
+  },
+  {
+   "name": "pump faults",
+   "expected": [
+    false,
+    false,
+    false
+   ],
+   "got": [
+    true,
+    true,
+    false
+   ],
+   "ok": false
+  }
+ ],
+ "notes": []
+}

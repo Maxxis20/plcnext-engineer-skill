@@ -1,16 +1,19 @@
 {
  "test": "F19",
  "doc": "alarms still on over a warm start keep their time and their acknowledgement; they are not cleared and raised\n    again as new (the telemetry link's alarm, 180 s delay, and the transmitter's)",
- "build": "PUMPSTN_013910",
+ "build": "PUMPSTN_074253",
  "backend": "controller",
- "wall_s": 155.2,
- "model_s": 652,
+ "date": "2026-12-27 09:09",
+ "sources": "3daba7112c5e",
+ "library": "blocks bfd35e4fb5ab",
+ "wall_s": 170.2,
+ "model_s": 662,
  "pass": true,
  "checks": [
   {
    "name": "link and transmitter alarms on",
    "expected": "within 900 s",
-   "got": 509177,
+   "got": 508915,
    "ok": true
   },
   {
@@ -24,7 +27,7 @@
      false,
      true,
      21,
-     26
+     21
     ],
     [
      1,
@@ -33,7 +36,7 @@
      false,
      true,
      21,
-     20
+     15
     ]
    ],
    "ok": true
@@ -48,7 +51,7 @@
      false,
      true,
      21,
-     26
+     21
     ],
     [
      1,
@@ -57,7 +60,7 @@
      false,
      true,
      21,
-     20
+     15
     ]
    ],
    "got": [],

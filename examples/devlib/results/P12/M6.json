@@ -1,0 +1,515 @@
+{
+ "test": "M6",
+ "what": "fault 2: stopped with the feedback still there for FbTime; reset refused while it is there",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "code 2",
+   "ok": true,
+   "value": 2
+  },
+  {
+   "check": "at 5 s +-0.5 after the stop",
+   "ok": true,
+   "value": 5.1
+  },
+  {
+   "check": "reset refused while the feedback is still there",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "reset accepted once it is gone, motor stays off",
+   "ok": true,
+   "value": {
+    "TM1_Fault": false,
+    "TM1_RunCmd": false,
+    "t": 484.8
+   }
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TM1_AutoCmd",
+    "TM1_FbLoss",
+    "TM1_FbTime",
+    "TM1_LocRem",
+    "TM1_LocStart",
+    "TM1_LocStop",
+    "TM1_MaxStarts",
+    "TM1_OpMode",
+    "TM1_OvlOk",
+    "TM1_Perm1",
+    "TM1_PrcIlk1",
+    "TM1_PrcIlk2",
+    "TM1_RunFb",
+    "TM1_SafIlk1",
+    "TM1_Sim",
+    "TM1_StartWin"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 477.8,
+   "set": {
+    "TM1_AutoCmd": false,
+    "TM1_RunFb": false,
+    "TM1_OvlOk": true,
+    "TM1_LocRem": true,
+    "TM1_LocStart": false,
+    "TM1_LocStop": true,
+    "TM1_SafIlk1": true,
+    "TM1_PrcIlk1": true,
+    "TM1_PrcIlk2": true,
+    "TM1_Perm1": true,
+    "TM1_Sim": false,
+    "TM1_OpMode": 0,
+    "TM1_FbTime": 5.0,
+    "TM1_FbLoss": 1.0,
+    "TM1_MaxStarts": 0,
+    "TM1_StartWin": 3600.0
+   }
+  },
+  {
+   "t": 477.8,
+   "set": {
+    "TM1_OpReset": true
+   }
+  },
+  {
+   "t": 478.4,
+   "set": {
+    "TM1_OpMode": 1,
+    "TM1_RunFb": true
+   }
+  },
+  {
+   "t": 478.4,
+   "set": {
+    "TM1_OpStart": true
+   }
+  },
+  {
+   "t": 478.5,
+   "set": {
+    "TM1_OpStop": true
+   }
+  },
+  {
+   "t": 483.7,
+   "set": {
+    "TM1_OpReset": true
+   }
+  },
+  {
+   "t": 484.2,
+   "set": {
+    "TM1_RunFb": false
+   }
+  },
+  {
+   "t": 484.3,
+   "set": {
+    "TM1_OpReset": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TM1_Running": false,
+   "t": 478.4
+  },
+  {
+   "TM1_Running": true,
+   "t": 478.5
+  },
+  {
+   "TM1_RunCmd": true,
+   "t": 478.5
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 478.6
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 478.6
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 478.7
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 478.8
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 478.9
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 478.9
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.0
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.1
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.1
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.2
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.3
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.3
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.4
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.5
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.6
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.6
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.7
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.8
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.9
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 479.9
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.0
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.1
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.1
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.2
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.3
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.4
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.4
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.5
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.6
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.6
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.7
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.8
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.9
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 480.9
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.0
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.1
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.1
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.2
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.3
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.4
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.4
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.5
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.6
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.6
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.7
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.8
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.9
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 481.9
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.0
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.1
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.2
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.2
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.3
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.4
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.4
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.5
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.6
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.6
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.7
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.8
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.9
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 482.9
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 483.0
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 483.1
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 483.2
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 483.2
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 483.3
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 483.4
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 483.4
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 483.5
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 483.6
+  },
+  {
+   "TM1_Fault": true,
+   "TM1_FaultCode": 2,
+   "t": 483.7
+  }
+ ],
+ "restored": {
+  "TM1_AutoCmd": false,
+  "TM1_RunFb": false,
+  "TM1_OvlOk": true,
+  "TM1_LocRem": true,
+  "TM1_LocStart": false,
+  "TM1_LocStop": true,
+  "TM1_SafIlk1": true,
+  "TM1_PrcIlk1": true,
+  "TM1_PrcIlk2": true,
+  "TM1_Perm1": true,
+  "TM1_Sim": false,
+  "TM1_OpMode": 0,
+  "TM1_FbTime": 5.0,
+  "TM1_FbLoss": 1.0,
+  "TM1_MaxStarts": 6,
+  "TM1_StartWin": 3600.0
+ },
+ "when": "2026-12-27 04:15:06",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
+}

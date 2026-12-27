@@ -1,0 +1,25 @@
+{
+ "test": "R10d",
+ "doc": "the impeller of the running pump is lost while the well is high (high float lifted), on the generator (one pump\n    allowed): it gives its place to another pump, the stop is not counted against the others; with no other pump it\n    runs on",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 05:07",
+ "library": "blocks bfd35e4fb5ab",
+ "sources": "3daba7112c5e",
+ "wall_s": 6.9,
+ "model_s": 7384,
+ "pass": true,
+ "checks": [
+  {
+   "name": "2 h: another pump runs, highest level, overflow m3",
+   "expected": "yes, < 2.6 m, 0",
+   "got": [
+    true,
+    1.28,
+    0.0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

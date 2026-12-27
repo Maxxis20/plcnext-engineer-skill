@@ -41,7 +41,7 @@ VAR_INPUT
     SetHrsSvc : REAL;               (* run hours since service *)
     SetStarts : DINT;               (* total starts *)
     SetStartSvc : DINT;             (* starts since service *)
-    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+    TS : REAL := 0.1;               (* cycle time of the calling task, s: exactly it (larger: timers run fast; smaller: every delay runs slow) *)
 END_VAR
 
 VAR_IN_OUT
@@ -84,6 +84,7 @@ VAR_OUTPUT
 END_VAR
 
 VAR
+    zSimPrev : BOOL;                (* Sim in the last call: leaving Sim with the command on is a start *)
     zSpNum : BOOL;                  (* SpdFb is a number (else no speed, fault 6 when running) *)
     zRst : BOOL;
     zRstOld : BOOL;
@@ -133,7 +134,7 @@ VAR
     zLocStOld : BOOL;
     zAInit : BOOL;
     zFirst : BOOL;                  (* FALSE in the first cycle after a start of the program *)
-    zNth : REAL;
+    zNth : LREAL;
     zFrac : REAL;
     zAlm : BOOL;
     zAlmOld : BOOL;
@@ -150,7 +151,7 @@ VAR RETAIN
     zrFo : INT;
     zrStarts : DINT;
     zrStartsSvc : DINT;
-    zA : ARRAY[1..32] OF REAL;      (* ages of the last starts, newest first, s (1000000 = none) *)
+    zA : ARRAY[1..32] OF LREAL;     (* ages of the last starts, newest first, s (1000000 = none) *)
     zSec : DINT;                    (* run seconds, total *)
     zSecSvc : DINT;                 (* run seconds since service *)
 END_VAR
@@ -174,5 +175,20 @@ VAR RETAIN
     zgSetHrsSvc : REAL := 0.0;
     zgTS : REAL := 0.1;
     zgOpSpd : REAL := 0.0;
+    ziOpSpd : REAL;
+    zgOpMode : INT;
+    ziOpMode : INT;
+    zgOpStart : BOOL;
+    ziOpStart : BOOL;
+    zgOpStop : BOOL;
+    ziOpStop : BOOL;
+    zgOpSvcDone : BOOL;
+    ziOpSvcDone : BOOL;
+    zgOpReset : BOOL;
+    ziOpReset : BOOL;
+    zgOpAck : BOOL;
+    ziOpAck : BOOL;
+    zgCntSet : BOOL;
+    ziCntSet : BOOL;
     (* end of the number guards *)
 END_VAR

@@ -16,6 +16,6 @@ VAR
     rErr  : REAL;
     rKp   : REAL;
     rP    : REAL;
-    rI    : REAL;
+    rI    : LREAL;      (* integral, 64 bit: lagcheck.py *)
     rU    : REAL;
 END_VAR

@@ -1,0 +1,62 @@
+{
+ "test": "R8c",
+ "doc": "a dip of 5 s (offline one call is 1 s; the drive's feedback loss takes 3 s) that the voltage signal does not show: two or three pumps running together: no pump fault, they run\n    again without a reset; one pump alone: its own fault, the next one runs",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 05:01",
+ "library": "blocks bfd35e4fb5ab",
+ "sources": "3daba7112c5e",
+ "wall_s": 1.2,
+ "model_s": 191,
+ "pass": true,
+ "checks": [
+  {
+   "name": "3 pumps run",
+   "expected": "within 1800 s",
+   "got": 82,
+   "ok": true
+  },
+  {
+   "name": "3 pumps, dip 5 s: all run again, pump faults",
+   "expected": "within 900 s, none",
+   "got": [
+    231,
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "2 pumps run",
+   "expected": "within 1800 s",
+   "got": 72,
+   "ok": true
+  },
+  {
+   "name": "2 pumps, dip 5 s: all run again, pump faults",
+   "expected": "within 900 s, none",
+   "got": [
+    287,
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "one pump alone: its fault, another runs",
+   "expected": "fault, within 300 s",
+   "got": [
+    true,
+    191
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "test": "F22",
+ "doc": "every whole number and every Real of station 1, its pumps and the clock written with values out of any range\n    (some are array indexes): the program runs on",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:14",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 7.6,
+ "model_s": 858,
+ "pass": false,
+ "checks": [
+  {
+   "name": "1259 writes: the program stopped at",
+   "expected": "none",
+   "got": [
+    "S1_AP = 32767: INT overflow: 8388352",
+    "CLK_SET = 3e+38: DINT overflow: 300000000000000012135895401846682943488",
+    "S1P1_Pwr = 3e+38: DINT overflow: 83333333333333330719471756598312960",
+    "S1P2_Pwr = 3e+38: DINT overflow: 83333333333333330719471756598312960",
+    "S1P3_Pwr = 3e+38: DINT overflow: 83333333333333330719471756598312960"
+   ],
+   "ok": false
+  }
+ ],
+ "notes": []
+}

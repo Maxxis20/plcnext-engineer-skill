@@ -1,0 +1,345 @@
+{
+ "test": "V2",
+ "what": "Man open, Ilk2 0, then 1: fail position in one cycle, FirstOut 2; stays until OpOpen",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "fail position in the cycle the interlock is seen, or the next (cycles counted in the controller)",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "solenoid de-energised",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "FirstOut 2",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "stays at the fail position",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "OpOpen opens",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TV1_AutoCmd",
+    "TV1_Ilk1",
+    "TV1_Ilk2",
+    "TV1_OpMode",
+    "TV1_Sim",
+    "TV1_TravTime",
+    "TV1_ZSC",
+    "TV1_ZSO"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 698.5,
+   "set": {
+    "TV1_AutoCmd": false,
+    "TV1_ZSO": false,
+    "TV1_ZSC": true,
+    "TV1_Ilk1": true,
+    "TV1_Ilk2": true,
+    "TV1_Sim": false,
+    "TV1_OpMode": 2,
+    "TV1_TravTime": 15.0
+   }
+  },
+  {
+   "t": 698.5,
+   "set": {
+    "TV1_OpReset": true
+   }
+  },
+  {
+   "t": 699.1,
+   "set": {
+    "TV1_OpMode": 1
+   }
+  },
+  {
+   "t": 699.1,
+   "set": {
+    "TV1_OpOpen": true
+   }
+  },
+  {
+   "t": 699.2,
+   "set": {
+    "TV1_ZSC": false,
+    "TV1_ZSO": true
+   }
+  },
+  {
+   "t": 700.3,
+   "set": {
+    "SW_SEL": 5,
+    "SW_DONE": false
+   }
+  },
+  {
+   "t": 700.6,
+   "set": {
+    "SW_ARM": true
+   }
+  },
+  {
+   "t": 700.6,
+   "set": {
+    "TV1_Ilk2": false
+   }
+  },
+  {
+   "t": 700.7,
+   "set": {
+    "SW_SEL": 0
+   }
+  },
+  {
+   "t": 700.8,
+   "set": {
+    "TV1_ZSO": false,
+    "TV1_ZSC": true
+   }
+  },
+  {
+   "t": 700.8,
+   "set": {
+    "TV1_Ilk2": true
+   }
+  },
+  {
+   "t": 703.9,
+   "set": {
+    "TV1_OpOpen": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TV1_Out": false,
+   "t": 699.1
+  },
+  {
+   "TV1_Out": true,
+   "t": 699.2
+  },
+  {
+   "SW_DONE": false,
+   "SW_N": 0,
+   "t": 700.6
+  },
+  {
+   "SW_DONE": true,
+   "SW_N": 0,
+   "t": 700.7
+  },
+  {
+   "TV1_Out": false,
+   "t": 700.8
+  },
+  {
+   "TV1_Out": false,
+   "t": 700.9
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.0
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.1
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.1
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.2
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.3
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.4
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.4
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.5
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.6
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.6
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.7
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.8
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.8
+  },
+  {
+   "TV1_Out": false,
+   "t": 701.9
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.0
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.1
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.1
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.2
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.3
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.4
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.4
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.5
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.6
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.6
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.7
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.8
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.9
+  },
+  {
+   "TV1_Out": false,
+   "t": 702.9
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.0
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.1
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.1
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.2
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.3
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.3
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.4
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.5
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.6
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.6
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.7
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.8
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.8
+  },
+  {
+   "TV1_Out": false,
+   "t": 703.9
+  },
+  {
+   "TV1_Out": true,
+   "t": 704.0
+  }
+ ],
+ "restored": {
+  "TV1_AutoCmd": false,
+  "TV1_ZSO": false,
+  "TV1_ZSC": true,
+  "TV1_Ilk1": true,
+  "TV1_Ilk2": true,
+  "TV1_Sim": false,
+  "TV1_OpMode": 2,
+  "TV1_TravTime": 15.0
+ },
+ "when": "2026-12-27 04:18:45",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
+}

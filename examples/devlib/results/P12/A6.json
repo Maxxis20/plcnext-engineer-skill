@@ -1,0 +1,220 @@
+{
+ "test": "A6",
+ "what": "limited parameters are shown: limits out of order, RawHi = RawLo; OpReset during a wire break keeps the last good value",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "limits in order: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "LimH above LimHH: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "LimLL above LimL: ParLim",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "RawHi = RawLo: ParLim, value = EuLo",
+   "ok": true,
+   "value": {
+    "TA1_ParLim": true,
+    "TA1_Status": 1024,
+    "TA1_Pv": 0.0,
+    "t": 856.5
+   }
+  },
+  {
+   "check": "back in range: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "OpReset during the wire break: Pv still the last good value 50, bad, acknowledged",
+   "ok": true,
+   "value": {
+    "TA1_Pv": 50.0,
+    "TA1_Bad": true,
+    "TA1_Unack": false,
+    "t": 859.2
+   }
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TA1_DlyHHLL",
+    "TA1_DlyHL",
+    "TA1_FiltT",
+    "TA1_Hyst",
+    "TA1_LimH",
+    "TA1_LimHH",
+    "TA1_LimL",
+    "TA1_LimLL",
+    "TA1_Raw",
+    "TA1_RawHi",
+    "TA1_Sim",
+    "TA1_Supp"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 853.3,
+   "set": {
+    "TA1_Raw": 12.0,
+    "TA1_Supp": false,
+    "TA1_Sim": false,
+    "TA1_FiltT": 0.0,
+    "TA1_LimHH": 90.0,
+    "TA1_LimH": 80.0,
+    "TA1_LimL": 20.0,
+    "TA1_LimLL": 10.0,
+    "TA1_Hyst": 1.0,
+    "TA1_DlyHL": 5.0,
+    "TA1_DlyHHLL": 2.0
+   }
+  },
+  {
+   "t": 853.4,
+   "set": {
+    "TA1_OpReset": true
+   }
+  },
+  {
+   "t": 854.9,
+   "set": {
+    "TA1_LimH": 95.0
+   }
+  },
+  {
+   "t": 855.5,
+   "set": {
+    "TA1_LimH": 80.0,
+    "TA1_LimLL": 25.0
+   }
+  },
+  {
+   "t": 856.0,
+   "set": {
+    "TA1_LimLL": 10.0,
+    "TA1_RawHi": 4.0
+   }
+  },
+  {
+   "t": 856.6,
+   "set": {
+    "TA1_RawHi": 20.0
+   }
+  },
+  {
+   "t": 858.1,
+   "set": {
+    "TA1_Raw": 3.0
+   }
+  },
+  {
+   "t": 858.7,
+   "set": {
+    "TA1_OpReset": true
+   }
+  },
+  {
+   "t": 859.3,
+   "set": {
+    "TA1_Raw": 12.0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TA1_ParLim": false,
+   "TA1_Status": 0,
+   "TA1_Pv": 50.0,
+   "t": 854.9
+  },
+  {
+   "TA1_ParLim": true,
+   "TA1_Status": 1024,
+   "TA1_Pv": 50.0,
+   "t": 855.4
+  },
+  {
+   "TA1_ParLim": true,
+   "TA1_Status": 1024,
+   "TA1_Pv": 50.0,
+   "t": 856.0
+  },
+  {
+   "TA1_ParLim": true,
+   "TA1_Status": 1024,
+   "TA1_Pv": 0.0,
+   "t": 856.5
+  },
+  {
+   "TA1_ParLim": false,
+   "TA1_Status": 0,
+   "TA1_Pv": 50.0,
+   "t": 857.1
+  },
+  {
+   "TA1_Bad": false,
+   "t": 858.1
+  },
+  {
+   "TA1_Bad": false,
+   "t": 858.2
+  },
+  {
+   "TA1_Bad": false,
+   "t": 858.3
+  },
+  {
+   "TA1_Bad": false,
+   "t": 858.3
+  },
+  {
+   "TA1_Bad": false,
+   "t": 858.4
+  },
+  {
+   "TA1_Bad": false,
+   "t": 858.5
+  },
+  {
+   "TA1_Bad": false,
+   "t": 858.6
+  },
+  {
+   "TA1_Bad": false,
+   "t": 858.6
+  },
+  {
+   "TA1_Bad": true,
+   "t": 858.7
+  }
+ ],
+ "restored": {
+  "TA1_RawHi": 20.0,
+  "TA1_Raw": 12.0,
+  "TA1_Supp": false,
+  "TA1_Sim": false,
+  "TA1_FiltT": 2.0,
+  "TA1_LimHH": 90.0,
+  "TA1_LimH": 80.0,
+  "TA1_LimL": 20.0,
+  "TA1_LimLL": 10.0,
+  "TA1_Hyst": 1.0,
+  "TA1_DlyHL": 5.0,
+  "TA1_DlyHHLL": 2.0
+ },
+ "when": "2026-12-27 04:21:20",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
+}

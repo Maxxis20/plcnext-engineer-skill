@@ -2,6 +2,8 @@
    After example connection 2 of Finnish Energy publication K1/2013. See DESCRIPTION.md.
    Order: plant model (SIM only), OUTDOOR, TC1_DHW, TC2_HEAT, ALARM. *)
 
+SRCID := '';   (* build fingerprint: the sources, written by pxproj.py into the built project *)
+
 (* 0 Plant model: gives the three temperatures and the pump faults while SIM is TRUE.
    It reads the outputs of the previous cycle. *)
 IF SIM THEN

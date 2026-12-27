@@ -1,0 +1,49 @@
+{
+ "test": "R2",
+ "doc": "two faults together: the high float hangs and the transmitter is dead: the backup goes on, no overflow",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 05:01",
+ "library": "blocks bfd35e4fb5ab",
+ "sources": "3daba7112c5e",
+ "wall_s": 33.0,
+ "model_s": 406,
+ "pass": true,
+ "checks": [
+  {
+   "name": "4 h: highest level, overflow m3",
+   "expected": "< 2.6 m, 0",
+   "got": [
+    1.29,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "starts in the last hour",
+   "expected": "<= 10 each",
+   "got": [
+    6,
+    6,
+    6
+   ],
+   "ok": true
+  },
+  {
+   "name": "the transmitter dies 3 h later: highest level, overflow m3",
+   "expected": "< 2.6 m, 0",
+   "got": [
+    0.79,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "name": "storm, dead transmitter, the low float's wire flickers twice: a pump runs again",
+   "expected": "within 360 s",
+   "got": 82,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

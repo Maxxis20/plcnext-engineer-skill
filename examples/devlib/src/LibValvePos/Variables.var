@@ -14,7 +14,7 @@ VAR_INPUT
     SimLag : REAL := 2.0;           (* s: time constant of the simulated feedback *)
     OpenLim : REAL := 95.0;         (* %: Opened at a feedback at or above this *)
     CloseLim : REAL := 5.0;         (* %: Closed at a feedback at or below this *)
-    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+    TS : REAL := 0.1;               (* cycle time of the calling task, s: exactly it (larger: timers run fast; smaller: every delay runs slow) *)
 END_VAR
 
 VAR_IN_OUT
@@ -91,5 +91,12 @@ VAR RETAIN
     zgCloseLim : REAL := 5.0;
     zgTS : REAL := 0.1;
     zgOpPos : REAL := 0.0;
+    ziOpPos : REAL;
+    zgOpMode : INT;
+    ziOpMode : INT;
+    zgOpReset : BOOL;
+    ziOpReset : BOOL;
+    zgOpAck : BOOL;
+    ziOpAck : BOOL;
     (* end of the number guards *)
 END_VAR

@@ -1,0 +1,90 @@
+{
+ "when": "2026-12-27 07:32:54",
+ "build": "DH_EX2_072901",
+ "rows": [
+  {
+   "row": "N",
+   "ok": true,
+   "what": "normal state settled, both pumps on, no alarm, both valves controlling (recorded 2026-11-22: TE1 57.5 TV1 39, TE2A 44.75 / 45.25 TV2 23)",
+   "values": {
+    "TE1": 57.50242233276367,
+    "DHW_SP": 58.0,
+    "TV1": 39.02604293823242,
+    "TE2A": 44.749996185302734,
+    "HEAT_SP": 45.25,
+    "TV2": 24.389562606811523,
+    "P1_RUN": true,
+    "P2_RUN": true,
+    "P1_ST": 1,
+    "P2_ST": 1,
+    "ALARM_SUM": false,
+    "P1_FAULT": false,
+    "P2_FAULT": false,
+    "TE2B": -5.0,
+    "TE2B_F": -5.0,
+    "TOUT": -5.0
+   }
+  },
+  {
+   "row": "T2",
+   "ok": true,
+   "what": "P2 trip: P2 stops, fault and common alarm on, TV2 0 %, TE2A falls (30 s)",
+   "values": {
+    "before": 44.749996185302734,
+    "after 30 s": 28.762025833129883,
+    "TV2": 0.0
+   }
+  },
+  {
+   "row": "T2r",
+   "ok": true,
+   "what": "trip cleared: P2 runs, no alarm, TE2A back within 1 K of its set value (600 s at most)",
+   "values": {
+    "TE2A": 44.25352096557617,
+    "HEAT_SP": 45.25,
+    "TV2": 23.33855628967285,
+    "P2_ST": 1,
+    "ALARM_SUM": false
+   }
+  },
+  {
+   "row": "T1",
+   "ok": true,
+   "what": "P1 trip: P1 stops, fault and common alarm on, TV1 keeps controlling (30 s)",
+   "values": {
+    "TE1": 57.502418518066406,
+    "DHW_SP": 58.0,
+    "TV1": 39.02604293823242,
+    "P1_ST": 2,
+    "P1_FAULT": true,
+    "ALARM_SUM": true
+   }
+  },
+  {
+   "row": "T1r",
+   "ok": true,
+   "what": "trip cleared: P1 runs, no alarm",
+   "values": {
+    "P1_ST": 1,
+    "ALARM_SUM": false
+   }
+  },
+  {
+   "row": "O",
+   "ok": true,
+   "what": "outdoor -5 to -15: TE2B at once, TE2B_F slowly, HEAT_SP rises (5 s / 60 s)",
+   "values": {
+    "TE2B 5 s": -15.0,
+    "TE2B_F": [
+     -5.0,
+     -5.644964694976807
+    ],
+    "HEAT_SP": [
+     45.25,
+     45.7982177734375
+    ]
+   }
+  }
+ ],
+ "sources": "6f18e31f1841"
+}

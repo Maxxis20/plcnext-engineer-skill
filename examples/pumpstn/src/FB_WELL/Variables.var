@@ -46,6 +46,18 @@ VAR_INPUT
     SpdStick1 : BOOL;               (* speed feedback of pump 1 hangs *)
     XNeg : REAL := -1.0;            (* NanAt puts SQRT(XNeg) into a signal: NaN (the REST interface refuses to write a NaN) *)
     NanAt : INT;                    (* 1 transmitter mA, 2 flow meter, 3 pressure, 4 current pump 1, 5 speed pump 1 *)
+    RunStick1 : BOOL;               (* run feedback of pump 1 hangs on (the motor follows its command) *)
+    RunStick2 : BOOL;
+    RunStick3 : BOOL;
+    Weld1 : BOOL;                   (* contactor of pump 1 welded: the motor runs with supply, whatever the command *)
+    Weld2 : BOOL;
+    Weld3 : BOOL;
+    DrvFail1 : BOOL;                (* drive / starter of pump 1 not ready (DrvOk FALSE): the motor stops *)
+    DrvFail2 : BOOL;
+    DrvFail3 : BOOL;
+    DipHid : BOOL;                  (* a voltage dip at the pumps that no signal shows: motors stop, Supply stays on *)
+    LoFlStick : BOOL;               (* low float hangs lifted (never drops) *)
+    ImpLost : INT;                  (* 1..3: that pump has lost its impeller (turns, no head, little current) *)
 END_VAR
 
 VAR_OUTPUT
@@ -129,6 +141,8 @@ VAR
     zRag : ARRAY[1..3] OF REAL;
     zSticky : ARRAY[1..3] OF BOOL;
     zTrip : ARRAY[1..3] OF BOOL;
+    zDrvF : ARRAY[1..3] OF BOOL;    (* test switches DrvFail and Weld in arrays *)
+    zWeld : ARRAY[1..3] OF BOOL;
     zRun : ARRAY[1..3] OF BOOL;     (* motor energised *)
     zN : ARRAY[1..3] OF REAL;       (* actual speed, % (lagged) *)
     zFwd : ARRAY[1..3] OF BOOL;     (* running forward: may deliver *)

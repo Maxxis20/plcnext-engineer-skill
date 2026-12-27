@@ -84,6 +84,7 @@ VAR_OUTPUT
 END_VAR
 
 VAR
+    zSimPrev : BOOL;                (* Sim in the last call: leaving Sim with the command on is a start *)
     zRst : BOOL;
     zRstOld : BOOL;
     zStartCmd : BOOL;

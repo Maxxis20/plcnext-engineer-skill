@@ -37,13 +37,13 @@
  ],
  "stimulus": [
   {
-   "t": 1494.4,
+   "t": 1471.9,
    "set": {
     "TP1_OpMode": 1
    }
   },
   {
-   "t": 1494.8,
+   "t": 1472.3,
    "set": {
     "TP1_SpRate": 0.0,
     "TP1_Pv": 50.0,
@@ -59,13 +59,13 @@
    }
   },
   {
-   "t": 1495.3,
+   "t": 1472.8,
    "set": {
     "TP1_SpRate": 10.0
    }
   },
   {
-   "t": 1495.8,
+   "t": 1473.3,
    "set": {
     "TP1_BadAct": 0,
     "TP1_SafeOut": 0.0,
@@ -73,26 +73,26 @@
    }
   },
   {
-   "t": 1497.9,
+   "t": 1475.4,
    "set": {
     "TP1_PvBad": true,
     "TP1_Pv": 90.0
    }
   },
   {
-   "t": 1503.0,
+   "t": 1480.4,
    "set": {
     "TP1_Pv": 50.0
    }
   },
   {
-   "t": 1503.1,
+   "t": 1480.5,
    "set": {
     "TP1_PvBad": false
    }
   },
   {
-   "t": 1506.2,
+   "t": 1483.6,
    "set": {
     "TP1_OpMode": 1,
     "TP1_BadAct": 1
@@ -102,533 +102,573 @@
  "samples": [
   {
    "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1475.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1475.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1475.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1475.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1475.7
+  },
+  {
+   "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.0
+   "t": 1475.8
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.0
+   "t": 1475.8
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.1
+   "t": 1475.9
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.2
+   "t": 1476.0
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.3
+   "t": 1476.0
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.3
+   "t": 1476.1
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.4
+   "t": 1476.2
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.5
+   "t": 1476.3
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.6
+   "t": 1476.3
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.6
+   "t": 1476.4
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.7
+   "t": 1476.5
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.8
+   "t": 1476.5
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.9
+   "t": 1476.6
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1498.9
+   "t": 1476.7
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1499.0
+   "t": 1476.7
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1499.1
+   "t": 1476.8
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1499.2
+   "t": 1476.9
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1499.3
+   "t": 1476.9
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1499.3
+   "t": 1477.0
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1499.4
+   "t": 1477.1
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1499.5
+   "t": 1477.2
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1499.6
+   "t": 1477.2
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1499.6
+   "t": 1477.3
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1499.7
+   "t": 1477.4
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1499.8
+   "t": 1477.4
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1499.9
+   "t": 1477.5
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1499.9
+   "t": 1477.6
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1500.0
+   "t": 1477.7
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1500.1
+   "t": 1477.7
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1500.2
+   "t": 1477.8
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1500.2
+   "t": 1477.9
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1500.3
+   "t": 1477.9
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1500.4
+   "t": 1478.0
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1500.5
+   "t": 1478.1
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1500.6
+   "t": 1478.2
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1500.6
+   "t": 1478.2
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1500.7
+   "t": 1478.3
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1500.8
+   "t": 1478.4
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1500.9
+   "t": 1478.4
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.0
+   "t": 1478.5
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.0
+   "t": 1478.6
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.1
+   "t": 1478.6
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.2
+   "t": 1478.7
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.3
+   "t": 1478.8
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.3
+   "t": 1478.9
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.4
+   "t": 1478.9
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.5
+   "t": 1479.0
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.6
+   "t": 1479.1
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.6
+   "t": 1479.1
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.7
+   "t": 1479.2
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.8
+   "t": 1479.3
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.9
+   "t": 1479.4
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1501.9
+   "t": 1479.4
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1502.0
+   "t": 1479.5
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1502.1
+   "t": 1479.6
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1502.2
+   "t": 1479.6
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1502.2
+   "t": 1479.7
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1502.3
+   "t": 1479.8
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1502.4
+   "t": 1479.9
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1502.5
+   "t": 1479.9
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1502.6
+   "t": 1480.0
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1502.6
+   "t": 1480.1
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1502.7
+   "t": 1480.1
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1502.8
+   "t": 1480.2
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1502.9
+   "t": 1480.3
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1502.9
+   "t": 1480.4
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": true,
-   "t": 1503.1
+   "t": 1480.5
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1503.2
+   "t": 1480.6
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1503.2
+   "t": 1480.6
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1503.3
+   "t": 1480.7
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1503.4
+   "t": 1480.8
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1503.5
+   "t": 1480.8
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1503.6
+   "t": 1480.9
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1503.6
+   "t": 1481.0
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1503.7
+   "t": 1481.1
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1503.8
+   "t": 1481.1
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1503.9
+   "t": 1481.2
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1503.9
+   "t": 1481.3
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1504.0
+   "t": 1481.4
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1504.1
+   "t": 1481.4
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1504.2
+   "t": 1481.5
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1504.2
+   "t": 1481.6
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1504.3
+   "t": 1481.6
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1504.4
+   "t": 1481.7
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1504.5
+   "t": 1481.8
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1504.6
+   "t": 1481.8
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1504.6
+   "t": 1481.9
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1504.7
+   "t": 1482.0
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1504.8
+   "t": 1482.1
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1504.9
+   "t": 1482.1
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1504.9
+   "t": 1482.2
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1505.0
+   "t": 1482.3
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1505.1
+   "t": 1482.4
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1505.2
+   "t": 1482.4
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1505.2
+   "t": 1482.5
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1505.3
+   "t": 1482.6
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1505.4
+   "t": 1482.6
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1505.5
+   "t": 1482.7
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1505.5
+   "t": 1482.8
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1505.6
+   "t": 1482.8
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1505.7
+   "t": 1482.9
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1505.8
+   "t": 1483.0
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1505.9
+   "t": 1483.1
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1505.9
+   "t": 1483.1
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1506.0
+   "t": 1483.2
   },
   {
    "TP1_Out": 40.0,
    "TP1_Forced": false,
-   "t": 1506.1
+   "t": 1483.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1483.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1483.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1483.5
   }
  ],
  "restored": {
@@ -647,6 +687,8 @@
   "TP1_Ti": 120.0,
   "TP1_SpRate": 10.0
  },
- "when": "2026-12-26 13:31:54",
- "build": "DEVLIB_125101"
+ "when": "2026-12-27 04:31:44",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
 }

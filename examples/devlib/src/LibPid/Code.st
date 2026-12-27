@@ -1,7 +1,8 @@
 (* LibPid 1.0: positional PID, error in % of the PV span, output 0..100 %.
    Out = Kp x e + I - D, per sample I += Kp x TS / Ti x e, D on the PV filtered with Td / 10.
    Priority: TrkOn (TrkVal) > Forced (bad PV in Auto / Cas, per BadAct) > Man (OpOut) > Cas (SpExt) > Auto (OpSp).
-   Bumpless: the first cycle in control sets I = Out - Kp x e (+ D); entering Man copies Out to OpOut;
+   Bumpless: the first cycle in control sets I = Out - Kp x e (+ D); entering Man starts from the output (OpOut
+   follows Out in every other mode, so it holds; a manual output written in the same cycle as Man stands);
    leaving Cas copies Sp to OpSp. Anti-windup by conditional integration. *)
 
 (* ---- number guards: written by guards.py, do not edit by hand ---- *)
@@ -144,6 +145,7 @@ ELSE
     END_IF;
     OpSp := zgOpSp;
 END_IF;
+ziOpSp := zgOpSp;                (* the checked value: the block works on zgOpSp from here on *)
 IF (OpOut > -1.1E12) AND (OpOut < 1.1E12) THEN
     zgOpOut := OpOut;
 ELSE
@@ -153,11 +155,18 @@ ELSE
     END_IF;
     OpOut := zgOpOut;
 END_IF;
-(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)
+ziOpOut := zgOpOut;                (* the checked value: the block works on zgOpOut from here on *)
+(* buttons and the mode (in-outs): read ONCE; the block works on zg<pin>, and a button is cleared at the end only if it was seen: a press written inside the call stays for the next one *)
+zgOpMode := OpMode;
+ziOpMode := zgOpMode;
+zgOpReset := OpReset;
+ziOpReset := zgOpReset;
+zgOpAck := OpAck;
+ziOpAck := zgOpAck;
+(* memory that is not a number (written from outside, or an overflow): thrown away (A4d); a delay sum below 0 too: it would hold its alarm or trip back for years (guardcheck G23) *)
 IF NOT ((Out > -1.1E12) AND (Out < 1.1E12)) THEN
     Out := 0.0;
     Out := OpOut;                (* the last output (OpOut follows it outside Man) *)
-    zPidOld := FALSE;
 END_IF;
 IF NOT ((Sp > -1.1E12) AND (Sp < 1.1E12)) THEN
     Sp := 0.0;
@@ -175,6 +184,41 @@ IF NOT ((Err > -1.1E12) AND (Err < 1.1E12)) THEN
 END_IF;
 IF NOT ((PvUsed > -1.1E12) AND (PvUsed < 1.1E12)) THEN
     PvUsed := 0.0;
+END_IF;
+IF NOT ((zSpRLo > -1.1E12) AND (zSpRLo < 1.1E12)) THEN
+    zSpRLo := 0.0;
+END_IF;
+IF NOT ((zSpRHi > -1.1E12) AND (zSpRHi < 1.1E12)) THEN
+    zSpRHi := 0.0;
+END_IF;
+IF NOT ((zI3 > -1.1E12) AND (zI3 < 1.1E12)) THEN
+    zI3 := 0.0;
+    IF (zI > -1.1E12) AND (zI < 1.1E12) THEN
+        zI3 := zI;
+    ELSIF (zI2 > -1.1E12) AND (zI2 < 1.1E12) THEN
+        zI3 := zI2;
+    ELSE
+        zPidOld := FALSE;
+    END_IF;
+END_IF;
+IF NOT ((zIa > -1.1E12) AND (zIa < 1.1E12)) THEN
+    zIa := 0.0;
+END_IF;
+IF NOT ((zIb > -1.1E12) AND (zIb < 1.1E12)) THEN
+    zIb := 0.0;
+END_IF;
+IF NOT ((zIc > -1.1E12) AND (zIc < 1.1E12)) THEN
+    zIc := 0.0;
+END_IF;
+IF NOT ((zI2 > -1.1E12) AND (zI2 < 1.1E12)) THEN
+    zI2 := 0.0;
+    IF (zI > -1.1E12) AND (zI < 1.1E12) THEN
+        zI2 := zI;
+    ELSIF (zI3 > -1.1E12) AND (zI3 < 1.1E12) THEN
+        zI2 := zI3;
+    ELSE
+        zPidOld := FALSE;
+    END_IF;
 END_IF;
 IF NOT ((zSpan > -1.1E12) AND (zSpan < 1.1E12)) THEN
     zSpan := 0.0;
@@ -212,12 +256,18 @@ IF NOT ((zD > -1.1E12) AND (zD < 1.1E12)) THEN
 END_IF;
 IF NOT ((zI > -1.1E12) AND (zI < 1.1E12)) THEN
     zI := 0.0;
-    zPidOld := FALSE;
+    IF (zI2 > -1.1E12) AND (zI2 < 1.1E12) THEN
+        zI := zI2;
+    ELSIF (zI3 > -1.1E12) AND (zI3 < 1.1E12) THEN
+        zI := zI3;
+    ELSE
+        zPidOld := FALSE;
+    END_IF;
 END_IF;
 IF NOT ((zU > -1.1E12) AND (zU < 1.1E12)) THEN
     zU := 0.0;
 END_IF;
-IF NOT ((zDevT > -1.1E12) AND (zDevT < 1.1E12)) THEN
+IF NOT ((zDevT > -0.000001) AND (zDevT < 1.1E12)) THEN
     zDevT := 0.0;
 END_IF;
 IF NOT ((zSimX > -1.1E12) AND (zSimX < 1.1E12)) THEN
@@ -238,13 +288,13 @@ END_IF;
 (* ---- end of the number guards ---- *)
 
 
-IF OpAck OR OpReset THEN             (* a reset only acknowledges here: nothing is latched *)
+IF zgOpAck OR zgOpReset THEN             (* a reset only acknowledges here: nothing is latched *)
     Unack := FALSE;
-    OpAck := FALSE;
-    OpReset := FALSE;
+    zgOpAck := FALSE;
+    zgOpReset := FALSE;
 END_IF;
-IF (OpMode < 1) OR (OpMode > 3) THEN
-    OpMode := 1;
+IF (zgOpMode < 1) OR (zgOpMode > 3) THEN
+    zgOpMode := 1;
 END_IF;
 (* ---- parameters the block can work with: limited and shown (ParLim) ---- *)
 ParLim := FALSE;
@@ -261,6 +311,12 @@ IF zSpLo > zSpHi THEN                (* set value limits out of order: the PV sp
     zSpHi := zgPvLo + zSpan;
     ParLim := TRUE;
 END_IF;
+IF (zgSpRate < 0.0) OR (zgDevLim < 0.0) THEN   (* a negative ramp works as none, a negative deviation limit is always exceeded *)
+    ParLim := TRUE;
+END_IF;
+IF zgKp < 0.0 THEN                   (* a negative gain works, but the direction belongs to Dir: shown *)
+    ParLim := TRUE;
+END_IF;
 zOutLo := zgOutLo;
 zOutHi := zgOutHi;
 IF zOutLo > zOutHi THEN              (* output limits out of order: 0..100 *)
@@ -270,16 +326,13 @@ IF zOutLo > zOutHi THEN              (* output limits out of order: 0..100 *)
 END_IF;
 
 (* ---- mode changes ---- *)
-IF OpMode <> zModeOld THEN
+IF zgOpMode <> zModeOld THEN
     IF (zModeOld = 3) THEN
-        OpSp := Sp;                  (* leaving Cas: the internal set value takes over where the ramp is *)
+        zgOpSp := Sp;                  (* leaving Cas: the internal set value takes over where the ramp is *)
     END_IF;
-    IF (OpMode = 1) AND (zModeOld >= 0) THEN
-        OpOut := Out;             (* entering Man: hold the output *)
-    END_IF;
-    zModeOld := OpMode;
+    zModeOld := zgOpMode;
 END_IF;
-Mode := OpMode;
+Mode := zgOpMode;
 
 (* ---- PV: measured, or in Sim a first-order loop-back of the output (30 s, gain 1, sign so the loop is stable) ---- *)
 IF Sim THEN
@@ -303,16 +356,16 @@ END_IF;
 PvUsed := zX;
 
 (* ---- set value: target, limits, ramp ---- *)
-IF OpSp > zSpHi THEN
-    OpSp := zSpHi;
+IF zgOpSp > zSpHi THEN
+    zgOpSp := zSpHi;
 END_IF;
-IF OpSp < zSpLo THEN
-    OpSp := zSpLo;
+IF zgOpSp < zSpLo THEN
+    zgOpSp := zSpLo;
 END_IF;
-IF OpMode = 3 THEN
+IF zgOpMode = 3 THEN
     zTgt := zgSpExt;
 ELSE
-    zTgt := OpSp;
+    zTgt := zgOpSp;
 END_IF;
 IF zTgt > zSpHi THEN
     zTgt := zSpHi;
@@ -323,7 +376,27 @@ END_IF;
 IF NOT zInit THEN
     Sp := zTgt;
     zXOld := zX;
+    (* first call after a start: the output goes on from the last one (OpOut follows Out outside Man and is
+       retained by the caller), not from 0: Auto continues without a step (libcheck.py M7) *)
+    Out := LIMIT(zOutLo, zgOpOut, zOutHi);
     zInit := TRUE;
+END_IF;
+(* the ramped set value has the range of its function: a finite 1E11 written into it ramped down for years. Its
+   range is the measuring span (and SpLo..SpHi where they reach beyond it). Outside it Sp starts again as a
+   thrown-away one: a ramp from the measurement, else the target; the integral bumplessly (guardcheck G21, G22).
+   Inside the span but outside SpLo..SpHi (the operator tightened the limits below the running set value) the ramp
+   below carries it to the new limit at SpRate: no jump to the measurement, no bump of the loop *)
+zSpRLo := zgPvLo;
+zSpRHi := zgPvLo + zSpan;
+IF zSpLo < zSpRLo THEN zSpRLo := zSpLo; END_IF;
+IF zSpHi > zSpRHi THEN zSpRHi := zSpHi; END_IF;
+IF (Sp > zSpRHi) OR (Sp < zSpRLo) THEN
+    IF (zgSpRate > 0.0) AND (PvUsed > -1.1E12) AND (PvUsed < 1.1E12) THEN
+        Sp := LIMIT(zSpLo, PvUsed, zSpHi);
+    ELSE
+        Sp := zTgt;
+    END_IF;
+    zPidOld := FALSE;
 END_IF;
 IF zgSpRate > 0.0 THEN
     zStep := zgSpRate / 60.0 * zgTS;
@@ -357,7 +430,7 @@ END_IF;
 
 (* ---- output by priority ---- *)
 Trk := TrkOn;
-Forced := zBad AND (OpMode >= 2) AND NOT TrkOn;
+Forced := zBad AND (zgOpMode >= 2) AND NOT TrkOn;
 zPid := FALSE;
 IF TrkOn THEN
     zU := zgTrkVal;
@@ -371,23 +444,55 @@ ELSIF Forced THEN
     ELSE
         zU := Out;                (* hold *)
     END_IF;
-ELSIF OpMode = 1 THEN
-    IF OpOut > 100.0 THEN OpOut := 100.0; END_IF;
-    IF OpOut < 0.0 THEN OpOut := 0.0; END_IF;
-    zU := OpOut;
+ELSIF zgOpMode = 1 THEN
+    IF zgOpOut > 100.0 THEN zgOpOut := 100.0; END_IF;
+    IF zgOpOut < 0.0 THEN zgOpOut := 0.0; END_IF;
+    zU := zgOpOut;
 ELSE
     zPid := TRUE;
+    (* a written integral: the block keeps the integral three
+       times and writes all three last in every call; here each copy is read ONCE and two that agree win: a write
+       into one copy (a 1E11 held the output at a limit for years) is undone without a trace. Only when no two agree
+       is the integral worked out again from the last output. NO limit worked out from P or P + D of one call (it
+       pulled the integral in on one bad sample: libcheck M13, side by side with the plain law), and no working back
+       from the output while one copy still holds: at an output limit Out - P - D is up to 100 % wrong (M15) *)
+    zDin := zPidOld;                 (* the last output came from P + I + D *)
+    zIa := zI;
+    zIb := zI2;
+    zIc := zI3;
+    IF (zIa = zIb) OR (zIa = zIc) THEN
+        zI := zIa;
+    ELSIF zIb = zIc THEN
+        zI := zIb;
+    ELSE
+        zPidOld := FALSE;
+    END_IF;
     IF NOT zPidOld THEN
-        zI := Out - zgKp * zE - zD; (* bumpless: entering Auto / Cas, end of tracking, healed PV *)
+        (* bumpless: entering Auto / Cas, end of tracking, healed PV; from the output as the limits allow it (an output
+           below OutLo, e.g. a manual 0 with OutLo 20, sat at OutLo until the integral had climbed up: libcheck M8).
+           Coming from an output that did not hold D (Man, tracking, a held output) D starts at 0 here and the integral
+           takes Out - P: the filter runs in every mode, so a jump of the measurement shortly before held a
+           kick in D; an integral worked out from Out - P - D cancelled it and kept it when D had died away: the output
+           wrong by the kick (up to 100 %, Td 10) for the time of Ti (libcheck M14). After a written integral in Auto the
+           last output holds D: there D runs on and the integral takes Out - P - D *)
+        IF NOT zDin THEN
+            zD := 0.0;
+        END_IF;
+        zI := TO_LREAL(LIMIT(zOutLo, Out, zOutHi) - zgKp * zE - zD);
     ELSIF zgTi > 0.0 THEN
-        IF NOT (((Out >= zOutHi - 0.0001) AND (zE > 0.0)) OR ((Out <= zOutLo + 0.0001) AND (zE < 0.0))) THEN
-            zI := zI + zgKp * zgTS / zgTi * zE;
+        (* anti-windup by the sign of the step Kp * e, not of e: with a negative Kp the step of e > 0 goes down *)
+        IF NOT (((Out >= zOutHi - 0.0001) AND (zgKp * zE > 0.0)) OR ((Out <= zOutLo + 0.0001) AND (zgKp * zE < 0.0))) THEN
+            (* the integral is an LREAL: in a REAL a small step falls below half a unit of its last place and the
+               integral stops short (Kp 1, Ti 900 s, 1 ms cycle, integral near 60: for errors below about 1.7 %) *)
+            zI := zI + TO_LREAL(zgKp) * TO_LREAL(zgTS) / TO_LREAL(zgTi) * TO_LREAL(zE);
         END_IF;
     END_IF;
-    zU := zgKp * zE + zI + zD;
+    zU := TO_REAL(TO_LREAL(zgKp * zE) + zI + TO_LREAL(zD));
     IF zU > zOutHi THEN zU := zOutHi; END_IF;
     IF zU < zOutLo THEN zU := zOutLo; END_IF;
 END_IF;
+zI2 := zI;                           (* the second and third copy, written last: the vote at the head of the next call *)
+zI3 := zI;
 zPidOld := zPid;
 IF NOT ((zU > -1.1E12) AND (zU < 1.1E12)) THEN
     zU := Out;                       (* an overflow on the way (extreme but valid parameters): the output holds *)
@@ -397,8 +502,8 @@ AtLim := zPid AND ((zU >= zOutHi - 0.0001) OR (zU <= zOutLo + 0.0001));
 Out := zU;
 (* the manual output follows the output whenever Man does not set it (Auto, Cas, tracking also in Man, forced):
    entering Man, and leaving tracking while in Man, happen without a jump *)
-IF (OpMode <> 1) OR TrkOn THEN
-    OpOut := zU;
+IF (zgOpMode <> 1) OR TrkOn THEN
+    zgOpOut := zU;
 END_IF;
 
 (* ---- deviation alarm (in control only) ---- *)
@@ -420,9 +525,27 @@ zDevOld := AlmDev;
 Status := 0;
 IF zBad THEN Status := Status + 2; END_IF;
 IF Forced THEN Status := Status + 4; END_IF;
-IF OpMode = 1 THEN Status := Status + 8; END_IF;
+IF zgOpMode = 1 THEN Status := Status + 8; END_IF;
 IF Sim THEN Status := Status + 32; END_IF;
 IF Unack THEN Status := Status + 64; END_IF;
 IF TrkOn THEN Status := Status + 256; END_IF;
-IF OpMode = 3 THEN Status := Status + 512; END_IF;
+IF zgOpMode = 3 THEN Status := Status + 512; END_IF;
 IF ParLim THEN Status := Status + 1024; END_IF;
+
+(* ---- in-out pins back: written by guards.py ---- *)
+IF (zgOpMode <> ziOpMode) AND (OpMode = ziOpMode) THEN
+    OpMode := zgOpMode;
+END_IF;
+IF (zgOpSp <> ziOpSp) AND (OpSp = ziOpSp) THEN
+    OpSp := zgOpSp;
+END_IF;
+IF (zgOpOut <> ziOpOut) AND (OpOut = ziOpOut) THEN
+    OpOut := zgOpOut;
+END_IF;
+IF (zgOpReset <> ziOpReset) AND (OpReset = ziOpReset) THEN
+    OpReset := zgOpReset;
+END_IF;
+IF (zgOpAck <> ziOpAck) AND (OpAck = ziOpAck) THEN
+    OpAck := zgOpAck;
+END_IF;
+(* ---- end of the in-out pins ---- *)

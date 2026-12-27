@@ -143,7 +143,23 @@ ELSE
     END_IF;
     OpSpd := zgOpSpd;
 END_IF;
-(* memory that is not a number (written from outside, or an overflow): thrown away (A4d) *)
+ziOpSpd := zgOpSpd;                (* the checked value: the block works on zgOpSpd from here on *)
+(* buttons and the mode (in-outs): read ONCE; the block works on zg<pin>, and a button is cleared at the end only if it was seen: a press written inside the call stays for the next one *)
+zgOpMode := OpMode;
+ziOpMode := zgOpMode;
+zgOpStart := OpStart;
+ziOpStart := zgOpStart;
+zgOpStop := OpStop;
+ziOpStop := zgOpStop;
+zgOpSvcDone := OpSvcDone;
+ziOpSvcDone := zgOpSvcDone;
+zgOpReset := OpReset;
+ziOpReset := zgOpReset;
+zgOpAck := OpAck;
+ziOpAck := zgOpAck;
+zgCntSet := CntSet;
+ziCntSet := zgCntSet;
+(* memory that is not a number (written from outside, or an overflow): thrown away (A4d); a delay sum below 0 too: it would hold its alarm or trip back for years (guardcheck G23) *)
 IF NOT ((SpdSp > -1.1E12) AND (SpdSp < 1.1E12)) THEN
     SpdSp := 0.0;
 END_IF;
@@ -170,19 +186,19 @@ END_IF;
 IF NOT ((zSpF > -1.1E12) AND (zSpF < 1.1E12)) THEN
     zSpF := 0.0;
 END_IF;
-IF NOT ((zSimT > -1.1E12) AND (zSimT < 1.1E12)) THEN
+IF NOT ((zSimT > -0.000001) AND (zSimT < 1.1E12)) THEN
     zSimT := 0.0;
 END_IF;
-IF NOT ((zFbT > -1.1E12) AND (zFbT < 1.1E12)) THEN
+IF NOT ((zFbT > -0.000001) AND (zFbT < 1.1E12)) THEN
     zFbT := 0.0;
 END_IF;
-IF NOT ((zLossT > -1.1E12) AND (zLossT < 1.1E12)) THEN
+IF NOT ((zLossT > -0.000001) AND (zLossT < 1.1E12)) THEN
     zLossT := 0.0;
 END_IF;
-IF NOT ((zOffT > -1.1E12) AND (zOffT < 1.1E12)) THEN
+IF NOT ((zOffT > -0.000001) AND (zOffT < 1.1E12)) THEN
     zOffT := 0.0;
 END_IF;
-IF NOT ((zDevT > -1.1E12) AND (zDevT < 1.1E12)) THEN
+IF NOT ((zDevT > -0.000001) AND (zDevT < 1.1E12)) THEN
     zDevT := 0.0;
 END_IF;
 IF NOT ((zFbTm > -1.1E12) AND (zFbTm < 1.1E12)) THEN
@@ -221,7 +237,7 @@ END_IF;
 IF NOT ((zNth > -1.1E12) AND (zNth < 1.1E12)) THEN
     zNth := 0.0;
 END_IF;
-IF NOT ((zFrac > -1.1E12) AND (zFrac < 1.1E12)) THEN
+IF NOT ((zFrac > -0.000001) AND (zFrac < 2.0)) THEN
     zFrac := 0.0;
 END_IF;
 FOR iA := 1 TO 32 DO          (* a start age that is no number or below 0 counts as a start just now:
@@ -253,12 +269,12 @@ IF NOT zFirst THEN
 END_IF;
 
 (* ---- operator pulses of this cycle ---- *)
-zRst := OpReset OR (ResetIn AND NOT zRstOld);
+zRst := zgOpReset OR (ResetIn AND NOT zRstOld);
 zRstOld := ResetIn;
-OpReset := FALSE;
-IF OpAck OR zRst THEN                (* a reset acknowledges too *)
+zgOpReset := FALSE;
+IF zgOpAck OR zRst THEN                (* a reset acknowledges too *)
     Unack := FALSE;
-    OpAck := FALSE;
+    zgOpAck := FALSE;
 END_IF;
 
 (* ---- parameters the block can work with: limited and shown (ParLim), never silently.
@@ -267,7 +283,8 @@ END_IF;
    ramp); SpdDevLim below 0 (0 = no supervision); AtSpdBand below 0 (0) ---- *)
 zFbTm := zgFbTime;
 zFbLs := zgFbLoss;
-ParLim := (MaxStarts > 32) OR (MaxStarts < 0);
+ParLim := (MaxStarts > 32) OR (MaxStarts < 0) OR (zgStartWin > 1000000.0) OR (zgStartWin < 0.0)   (* a negative window: no start limit *)
+    OR (zgMaintHrs < 0.0);
 IF zGd THEN ParLim := TRUE; END_IF;   (* guards.py: a parameter that was no number shows *)
 IF zFbTm < zgTS THEN
     zFbTm := zgTS;                     (* a supervision time below one cycle: one cycle *)
@@ -324,12 +341,12 @@ IF zBand < 0.0 THEN
     zBand := 0.0;
     ParLim := TRUE;
 END_IF;
-zStartCmd := OpStart;
-zStopCmd := OpStop;
-OpStart := FALSE;
-OpStop := FALSE;
-IF (OpMode < 0) OR (OpMode > 2) THEN
-    OpMode := 0;
+zStartCmd := zgOpStart;
+zStopCmd := zgOpStop;
+zgOpStart := FALSE;
+zgOpStop := FALSE;
+IF (zgOpMode < 0) OR (zgOpMode > 2) THEN
+    zgOpMode := 0;
 END_IF;
 
 (* ---- conditions, TRUE = healthy ---- *)
@@ -377,7 +394,7 @@ Spd := zSpF;
 IF NOT LocRem THEN
     zMode := 3;
 ELSE
-    zMode := OpMode;
+    zMode := zgOpMode;
 END_IF;
 IF zMode <> zModeOld THEN
     IF zMode = 1 THEN
@@ -499,7 +516,7 @@ IF zMax < 0 THEN
 END_IF;
 FOR iA := 1 TO 32 DO
     IF zA[iA] < 1000000.0 THEN
-        zA[iA] := zA[iA] + zgTS;
+        zA[iA] := zA[iA] + TO_LREAL(zgTS);   (* LREAL: a REAL age stands still (1 ms: from 16 384 s on) *)
     END_IF;
 END_FOR;
 IF zMax >= 1 THEN
@@ -507,9 +524,10 @@ IF zMax >= 1 THEN
 ELSE
     zNth := 1000000.0;
 END_IF;
-StartInh := zNth < zgStartWin;
+StartInh := (zNth < 1000000.0) AND (zNth < TO_LREAL(zgStartWin));   (* 1E6 = no start yet: never inside a window, however
+                                                                        long (a window above 1E6 s works as 1E6 s, ParLim) *)
 IF StartInh THEN
-    StartWait := zgStartWin - zNth;
+    StartWait := TO_REAL(TO_LREAL(zgStartWin) - zNth);
 ELSE
     StartWait := 0.0;
 END_IF;
@@ -553,6 +571,12 @@ ELSE
 END_IF;
 (* a start: refused by the start limit or a drive that is not ready (every mode) or a missing permissive (Man,
    Auto). A request during a ramp stop is no start: the drive still turns, the ramp turns round *)
+(* leaving Sim with the run command on closes the real contactor: that is a start. It passes the same gate as any
+   start (start limit, permissives; interlocks act as always) and is counted; refused: the motor stops *)
+IF zSimPrev AND NOT Sim AND zCmd THEN
+    zCmd := FALSE;
+END_IF;
+zSimPrev := Sim;
 IF zWant AND NOT zCmd THEN
     IF StartInh OR (NOT zDrvR) OR ((zMode <> 3) AND NOT zPerm) THEN
         zWant := FALSE;
@@ -591,10 +615,12 @@ END_IF;
 (* ---- command: start, run, ramp stop or stop at once ---- *)
 IF zWant AND NOT zCmd THEN
     FirstOut := 0;                   (* the next start clears the first-out *)
-    FOR iA := 1 TO 31 DO
-        zA[33 - iA] := zA[32 - iA];
-    END_FOR;
-    zA[1] := 0.0;
+    IF NOT Sim THEN                  (* a start in simulation drives nothing (Out held 0): not in the start history *)
+        FOR iA := 1 TO 31 DO
+            zA[33 - iA] := zA[32 - iA];
+        END_FOR;
+        zA[1] := 0.0;
+    END_IF;
 END_IF;
 IF zWant THEN
     zCmd := TRUE;
@@ -607,11 +633,11 @@ ELSE
 END_IF;
 
 (* ---- speed: set value of the mode, limited; the ramp ---- *)
-IF OpSpd > zSpMx THEN
-    OpSpd := zSpMx;
+IF zgOpSpd > zSpMx THEN
+    zgOpSpd := zSpMx;
 END_IF;
-IF OpSpd < zSpMn THEN
-    OpSpd := zSpMn;
+IF zgOpSpd < zSpMn THEN
+    zgOpSpd := zSpMn;
 END_IF;
 IF zMode = 2 THEN
     zTgt := zgAutoSpd;
@@ -621,9 +647,9 @@ IF zMode = 2 THEN
     IF zTgt < zSpMn THEN
         zTgt := zSpMn;
     END_IF;
-    OpSpd := zTgt;                    (* Auto -> Man keeps the speed *)
+    zgOpSpd := zTgt;                    (* Auto -> Man keeps the speed *)
 ELSE
-    zTgt := OpSpd;                    (* Man, Local (and Off, where it does not act) *)
+    zTgt := zgOpSpd;                    (* Man, Local (and Off, where it does not act) *)
 END_IF;
 IF zCmd THEN
     IF zStop THEN
@@ -651,13 +677,13 @@ AtSpeed := zCmd AND zFb AND NOT zStop AND (ABS(SpdRef - zTgt) < 0.001) AND (ABS(
 IlkAct := Tripped OR NOT zSaf OR (((zMode = 1) OR (zMode = 2)) AND NOT zPrc);
 
 (* ---- counters: run seconds in whole seconds (DINT); frozen in Sim ---- *)
-IF CntSet THEN
+IF zgCntSet THEN
     zSec := TO_DINT(LIMIT(0.0, zgSetHrs, 500000.0) * 3600.0);         (* within a DINT of seconds *)
     zSecSvc := TO_DINT(LIMIT(0.0, zgSetHrsSvc, 500000.0) * 3600.0);
     Starts := SetStarts;
     StartsSvc := SetStartSvc;
     zFrac := 0.0;
-    CntSet := FALSE;
+    zgCntSet := FALSE;
 END_IF;
 IF NOT Sim THEN
     IF zFb AND NOT zFbOld THEN
@@ -674,10 +700,10 @@ IF NOT Sim THEN
     END_IF;
 END_IF;
 zFbOld := zFb;
-IF OpSvcDone THEN
+IF zgOpSvcDone THEN
     zSecSvc := 0;
     StartsSvc := 0;
-    OpSvcDone := FALSE;
+    zgOpSvcDone := FALSE;
 END_IF;
 RunHrs := TO_REAL(zSec) / 3600.0;
 RunHrsSvc := TO_REAL(zSecSvc) / 3600.0;
@@ -710,3 +736,30 @@ zrCode := FaultCode;
 zrFo := FirstOut;
 zrStarts := Starts;
 zrStartsSvc := StartsSvc;
+
+(* ---- in-out pins back: written by guards.py ---- *)
+IF (zgOpMode <> ziOpMode) AND (OpMode = ziOpMode) THEN
+    OpMode := zgOpMode;
+END_IF;
+IF (zgOpStart <> ziOpStart) AND (OpStart = ziOpStart) THEN
+    OpStart := zgOpStart;
+END_IF;
+IF (zgOpStop <> ziOpStop) AND (OpStop = ziOpStop) THEN
+    OpStop := zgOpStop;
+END_IF;
+IF (zgOpSvcDone <> ziOpSvcDone) AND (OpSvcDone = ziOpSvcDone) THEN
+    OpSvcDone := zgOpSvcDone;
+END_IF;
+IF (zgOpReset <> ziOpReset) AND (OpReset = ziOpReset) THEN
+    OpReset := zgOpReset;
+END_IF;
+IF (zgOpAck <> ziOpAck) AND (OpAck = ziOpAck) THEN
+    OpAck := zgOpAck;
+END_IF;
+IF (zgCntSet <> ziCntSet) AND (CntSet = ziCntSet) THEN
+    CntSet := zgCntSet;
+END_IF;
+IF (zgOpSpd <> ziOpSpd) AND (OpSpd = ziOpSpd) THEN
+    OpSpd := zgOpSpd;
+END_IF;
+(* ---- end of the in-out pins ---- *)

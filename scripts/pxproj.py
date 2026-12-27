@@ -557,6 +557,35 @@ def strip(src, dst):
     return len(p.files)
 
 
+def srcid(folder, only=None):
+    """a fingerprint of the ST sources: sha256 over the names and contents of the .st and .var files (only: folder
+    names starting so, e.g. "Lib" for the library blocks), 12 hex digits. The examples' test scripts use the same
+    function on the tree; the build writes it into the program (stamp), so a record can name what really ran."""
+    import hashlib
+    h = hashlib.sha256()
+    for root, dirs, files in sorted(os.walk(folder)):
+        dirs.sort()
+        if only and os.path.relpath(root, folder).split(os.sep)[0][:len(only)] != only:
+            continue
+        for f in sorted(files):
+            if f.endswith((".st", ".var")):
+                q = os.path.join(root, f)
+                h.update(os.path.relpath(q, folder).encode() + b"\0" + open(q, "rb").read())
+    return h.hexdigest()[:12]
+
+
+STAMP = re.compile(r"^(\s*)(SRCID|LIBID) := '[0-9a-f]*';(\s*\(\* build fingerprint)", re.M)
+
+
+def stamp(code, src):
+    """the build fingerprint into a program's code: a line 'SRCID := '';   (* build fingerprint ... *)' gets the
+    fingerprint of all of src, 'LIBID' the one of the library blocks (folders Lib*). Only in the built project; the
+    file on disk keeps '' (so the fingerprint does not depend on itself)"""
+    ids = {}
+    return STAMP.sub(lambda m: "%s%s := '%s';%s" % (m.group(1), m.group(2), ids.setdefault(
+        m.group(2), srcid(src, "Lib" if m.group(2) == "LIBID" else None)), m.group(3)), code)
+
+
 def build(pdir, out=None):
     spec = json.load(open(os.path.join(pdir, "program.json")))
     p = Project(find_base(pdir, spec["base"]))
@@ -576,7 +605,8 @@ def build(pdir, out=None):
             mod.code(d)
             p.add_pou(pou["name"], pou["kind"], var, d.xml(), n, lang="ld")
         else:
-            p.add_pou(pou["name"], pou["kind"], var, env_tokens(open(os.path.join(src, "Code.st")).read(), pou["name"]), n)
+            code = stamp(open(os.path.join(src, "Code.st")).read(), os.path.join(pdir, "src"))
+            p.add_pou(pou["name"], pou["kind"], var, env_tokens(code, pou["name"]), n)
     p.set_tasks(spec["tasks"])
     p.instances = {i["name"]: i["program"] for t in spec["tasks"] for i in t["instances"]}
     if "modbus_tcp" in spec:                             # registers of the remote server in the base project

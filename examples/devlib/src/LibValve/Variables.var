@@ -10,7 +10,7 @@ VAR_INPUT
     Sim : BOOL;                     (* the block simulates its limit switches (5 s travel) *)
     FailPos : BOOL;                 (* FALSE: fail closed, TRUE: fail open (spring return) *)
     TravTime : REAL := 15.0;        (* s: travel supervision, about 2 x stroke *)
-    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+    TS : REAL := 0.1;               (* cycle time of the calling task, s: exactly it (larger: timers run fast; smaller: every delay runs slow) *)
 END_VAR
 
 VAR_IN_OUT
@@ -77,5 +77,15 @@ VAR RETAIN
     zGd : BOOL;                     (* a parameter pin was no number in this call: ParLim *)
     zgTravTime : REAL := 15.0;
     zgTS : REAL := 0.1;
+    zgOpMode : INT;
+    ziOpMode : INT;
+    zgOpOpen : BOOL;
+    ziOpOpen : BOOL;
+    zgOpClose : BOOL;
+    ziOpClose : BOOL;
+    zgOpReset : BOOL;
+    ziOpReset : BOOL;
+    zgOpAck : BOOL;
+    ziOpAck : BOOL;
     (* end of the number guards *)
 END_VAR

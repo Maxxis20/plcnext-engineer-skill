@@ -1,0 +1,42 @@
+{
+ "test": "R10c",
+ "doc": "float backup with two pumps and the main partly shut: little current with a full well is not dry: no dry stop\n    at the high float, pumps running",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 04:15",
+ "library": "blocks 186cee459846",
+ "sources": "faee0135c3c8",
+ "wall_s": 88.2,
+ "model_s": 28802,
+ "pass": false,
+ "checks": [
+  {
+   "name": "main x 3.5, 25 l/s: dry stops at the high float, pumps running",
+   "expected": "0, 2",
+   "got": [
+    1,
+    2
+   ],
+   "ok": false
+  },
+  {
+   "name": "main x 4, 24 l/s: dry stops at the high float, pumps running",
+   "expected": "0, 2",
+   "got": [
+    1,
+    1
+   ],
+   "ok": false
+  },
+  {
+   "name": "main x 5, 25 l/s: dry stops at the high float, pumps running",
+   "expected": "0, 2",
+   "got": [
+    1,
+    1
+   ],
+   "ok": false
+  }
+ ],
+ "notes": []
+}

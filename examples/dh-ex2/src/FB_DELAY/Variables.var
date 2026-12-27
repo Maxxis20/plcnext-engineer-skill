@@ -9,5 +9,5 @@ VAR_OUTPUT
 END_VAR
 
 VAR
-    rAcc : REAL;
+    rAcc : LREAL;        (* s, 64 bit: lagcheck.py *)
 END_VAR

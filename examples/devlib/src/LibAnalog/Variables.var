@@ -21,7 +21,7 @@ VAR_INPUT
     DlyHHLL : REAL := 2.0;          (* s: on-delay of HH and LL (trip limits react faster) *)
     SubstMode : INT;                (* on bad: 0 hold the last good value, 1 use SubstVal *)
     SubstVal : REAL;
-    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+    TS : REAL := 0.1;               (* cycle time of the calling task, s: exactly it (larger: timers run fast; smaller: every delay runs slow) *)
 END_VAR
 
 VAR_IN_OUT
@@ -48,6 +48,9 @@ VAR_OUTPUT
 END_VAR
 
 VAR
+    zFA : REAL;                     (* the filter's range: Eu(BadLo), Eu(BadHi), and a tolerance *)
+    zFB : REAL;
+    zFTol : REAL;
     zOor : BOOL;
     zNum : BOOL;                    (* Raw is a number *)
     zRan : BOOL;                    (* called before since the start (not retained: FALSE again after a start) *)
@@ -55,7 +58,7 @@ VAR
     zGoodT : REAL;
     zSpan : REAL;
     zEu : REAL;
-    zF : REAL;
+    zF : LREAL;                     (* filter memory, 64 bit: f32check.py *)
     zInit : BOOL;
     zTHH : REAL;
     zTH : REAL;
@@ -89,5 +92,9 @@ VAR RETAIN
     zgDlyHHLL : REAL := 2.0;
     zgSubstVal : REAL := 0.0;
     zgTS : REAL := 0.1;
+    zgOpReset : BOOL;
+    ziOpReset : BOOL;
+    zgOpAck : BOOL;
+    ziOpAck : BOOL;
     (* end of the number guards *)
 END_VAR

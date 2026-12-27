@@ -1,9 +1,12 @@
 VAR
     (* --- cycle, page, demo plant --- *)
     TS : REAL := 0.1;  (* cycle of the task this program runs in, s, from the task's interval in program.json: every block
-          integrates and delays with it. Not on the page, not writable from outside *)
+          integrates and delays with it. Shown only: the blocks get the number itself (with OPC UA visibility 'all' a
+          client could write this variable) *)
     UPMS : DINT { EHMI };  (* ms counted with TS since the start: the time base of the test samples *)
     RUN : BOOL { EHMI };  (* plant run *)
+    SRCID : STRING { EHMI };  (* the fingerprint of src the program was built from (pxproj.py writes it at build time; the tests' records name it) *)
+    LIBID : STRING { EHMI };  (* the same of the library blocks src/Lib* *)
     SupplyOk : BOOL := TRUE { EHMI };  (* feed supply available *)
     (* --- test stopwatch: cycles from a start condition to its delayed output (SW_SEL: 1 TA1 limit H, 2 TM1 feedback, 3 TV1 travel, 4 TM1 process interlock to off, 5 TV1 interlock to the fail position) --- *)
     SW_SEL : INT { EHMI };
@@ -46,6 +49,16 @@ VAR
     xLoad : BOOL;
     xWr : BOOL;
     xAckAll : BOOL;
+    zFcmd : INT;  (* FCMD read once per call: checked and used is the same number *)
+    zFsel : INT;  (* FSEL read once per call, checked *)
+    MC_X : DINT { EHMI };  (* test of writes inside a call: a client writes it, MAIN reads it at the start and the end *)
+    MC_HIT : DINT { EHMI };  (* calls in which MC_X changed between the start and the end: a write landed inside *)
+    MC_CALLS : DINT { EHMI };  (* calls counted *)
+    MC_BUSY : DINT { EHMI };  (* test: extra loop rounds per call to make the call long, 0..400000 *)
+    zMcA : DINT;
+    zMcN : DINT;
+    iMc : DINT;
+    zMcF : REAL;
     N_ALM : INT { EHMI };  (* active alarms *)
     N_UNACK : INT { EHMI };
     SL1D : INT { EHMI };

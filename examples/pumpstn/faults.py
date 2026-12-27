@@ -18,10 +18,27 @@ set value (the REST interface refuses to write one)."""
 import json, math, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def srcid(folder, only=None):
+    """a fingerprint of the ST sources a result was made with: sha256 over the names and contents of the .st and .var
+    files (only: folder names starting so, e.g. "Lib" for the library blocks), 12 hex digits"""
+    import hashlib
+    h = hashlib.sha256()
+    for root, dirs, files in sorted(os.walk(folder)):
+        dirs.sort()
+        if only and os.path.relpath(root, folder).split(os.sep)[0][:len(only)] != only:
+            continue
+        for f in sorted(files):
+            if f.endswith((".st", ".var")):
+                p = os.path.join(root, f)
+                h.update(os.path.relpath(p, folder).encode() + b"\0" + open(p, "rb").read())
+    return h.hexdigest()[:12]
 sys.path.insert(0, HERE)
 import gen                                                     # noqa: E402  (KINDS, ALARMS; main() not run)
 
-RES = os.path.join(HERE, "results")
+RES = os.environ.get("PUMPSTN_RES") or os.path.join(HERE, "results")
+SRC = os.environ.get("PUMPSTN_SRC") or os.path.join(HERE, "src")   # offline: another copy of the sources (old blocks)
 BUILD = os.environ.get("PUMPSTN_BUILD", "offline")
 KIND = [k[0] for k in gen.KINDS]
 PRIO = {k[0]: k[1] for k in gen.KINDS}
@@ -49,7 +66,7 @@ class Offline:
         sys.path.insert(0, os.path.join(HERE, "offline"))
         import stsim
         self.stsim = stsim
-        self.p = stsim.load(os.path.join(HERE, "src"), "MAIN")
+        self.p = stsim.load(SRC, "MAIN")
         self.p.set(WARP=10)                                    # one call of 1.0 s
         self.t = 0
         self.watch = []
@@ -77,9 +94,13 @@ class Offline:
         return None
 
     def warmstart(self):
-        """a fresh program with only VAR RETAIN copied over (recursively through the instances)"""
+        """a fresh program with only VAR RETAIN copied over (recursively through the instances); RSTMARK proves it
+        as on the controller (sources older than RSTMARK: the fresh program is the proof itself)"""
+        mark = hasattr(self.p, "rstmark")
+        if mark:
+            self.p.set(RSTMARK=7)
         decl = {}
-        src = os.path.join(HERE, "src")
+        src = SRC
         for n in os.listdir(src):
             f = os.path.join(src, n, "Variables.var")
             if os.path.exists(f):
@@ -100,6 +121,8 @@ class Offline:
         walk(self.p, new, "MAIN")
         new.set(WARP=10)
         self.p = new
+        if mark and self.p.v("RSTMARK") != 0:
+            raise SystemExit("warmstart: RSTMARK still 7: the program did not restart")
 
 
 class Rest:
@@ -135,7 +158,9 @@ class Rest:
         extra = {}
         for s in (1, 2, 3):
             extra.update({"S%dW_%s" % (s, k): False for k in ("FlowZero", "PumpVLoss", "HiFlStick", "LoFlBroken",
-                                                                 "SpdStick1")})
+                                                                 "SpdStick1", "DipHid", "LoFlStick")})
+            extra.update({"S%dW_ImpLost" % s: 0})
+            extra.update({"S%dW_%s%d" % (s, k, p): False for k in ("RunStick", "Weld", "DrvFail") for p in (1, 2, 3)})
             extra.update({"S%dW_NanAt" % s: 0, "S%d_TNanSet" % s: 0, "S%dW_MainK" % s: 0.0})
         self.tests.restore((1, 2, 3), extra)
 
@@ -189,10 +214,19 @@ class Rest:
         return None
 
     def warmstart(self):
+        """a real warm start from the cockpit; it must have happened: pxe.sh ends well and RSTMARK (not retained,
+        never written by the program) is back at 0 (before: a test passed as well when no restart came)"""
+        self.tests.wr({"RSTMARK": 7})
+        if int(self.tests.rd("RSTMARK")["RSTMARK"]) != 7:
+            raise SystemExit("warmstart: RSTMARK could not be set before the restart")
         sk = os.path.join(HERE, "..", "..", "scripts", "pxe.sh")
         out = subprocess.run([sk, "warmstart"], capture_output=True, text=True, timeout=600)
         print(out.stdout.strip().splitlines()[-1:] if out.stdout else out.stderr[-200:])
+        if out.returncode != 0:
+            raise SystemExit("warmstart: pxe.sh warmstart failed")
         time.sleep(5)
+        if int(self.tests.rd("RSTMARK")["RSTMARK"]) != 0:
+            raise SystemExit("warmstart: RSTMARK still 7: the program did not restart")
         self.cache = {}
         self.refresh()
 
@@ -208,7 +242,11 @@ def alarms(s, st=1):
     """active alarms of station st: [(kind, pump, prio)], from the same conditions gen.py puts in the list"""
     out = []
     for k, p, code, c in ALARM_PY:
-        if eval(code, {"v": lambda n: s.v(n.format(s=st))}):
+        try:
+            on = eval(code, {"v": lambda n: s.v(n.format(s=st))})
+        except AttributeError:                         # an alarm the sources under test do not have (old blocks)
+            continue
+        if on:
             out.append((k, p, PRIO[k]))
     return out
 
@@ -246,7 +284,11 @@ class Result:
     def done(self, s):
         ok = all(c["ok"] for c in self.checks) and self.checks
         os.makedirs(RES, exist_ok=True)
+        # the sources a record names: offline the tree it ran; on the controller what the running program was built
+        # from (SRCID / LIBID, written at build time), never the tree at test time
+        ids = {"library": "blocks %s" % srcid(SRC, "Lib"), "sources": srcid(SRC)} if OFFLINE else __import__("tests").built()
         json.dump({"test": self.name, "doc": self.doc, "build": BUILD, "backend": "offline" if OFFLINE else "controller",
+                   "date": time.strftime("%Y-%m-%d %H:%M"), **ids,
                    "wall_s": round(time.time() - self.t0, 1), "model_s": (s.t - getattr(s, "t_start", 0)) if s else None, "pass": bool(ok),
                    "checks": rnd(self.checks), "notes": rnd(self.notes)},
                   open(os.path.join(RES, self.name + (".offline" if OFFLINE else "") + ".json"), "w"), indent=1,
@@ -277,7 +319,7 @@ def page_reals(st=1):
     """every REAL page variable of a station's control (not the plant model's own signals, not the test hooks)"""
     import re
     out = []
-    for line in open(os.path.join(HERE, "src", "MAIN", "Variables.var")):
+    for line in open(os.path.join(SRC, "MAIN", "Variables.var")):
         m = re.match(r"\s+(S%d(?!W_)\w+)\s*:\s*REAL\b.*\{\s*EHMI" % st, line)
         if m and "_TNan" not in m.group(1) and "_TNeg" not in m.group(1) and "_TBig" not in m.group(1):
             out.append(m.group(1))
@@ -825,6 +867,8 @@ def F20():
     s.inj(1, LvlForce=0.6, MainK=5000.0)
     s.set(S1P1_OpMode=1, S1P1_OpSpd=100.0)
     s.run(int(s.v("S1P1_MinRest")) + 30, warp=10)     # Pump01's minimum rest after the float backup's run
+    s.run(900, until=lambda s: s.v("S1P1_DryWait") <= 0.0 and s.v("S1P1_RestWait") <= 0.0, warp=10)   # and a dry-run
+    s.run(2, warp=1)                                 # stop of the backup's pump when the held level dropped to 0.6 m
     seen.clear()
     ran, distrust = [0], [0]
 

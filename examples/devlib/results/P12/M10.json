@@ -1,0 +1,334 @@
+{
+ "test": "M10",
+ "what": "ResetIn acts on its rising edge: resets a healed trip once; held, it does not reset the next one",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "healed, still tripped",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "ResetIn: trip cleared",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "ResetIn still held: the next trip stays",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TM1_AutoCmd",
+    "TM1_FbLoss",
+    "TM1_FbTime",
+    "TM1_LocRem",
+    "TM1_LocStart",
+    "TM1_LocStop",
+    "TM1_MaxStarts",
+    "TM1_OpMode",
+    "TM1_OvlOk",
+    "TM1_Perm1",
+    "TM1_PrcIlk1",
+    "TM1_PrcIlk2",
+    "TM1_ResetIn",
+    "TM1_RunFb",
+    "TM1_SafIlk1",
+    "TM1_Sim",
+    "TM1_StartWin"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 529.9,
+   "set": {
+    "TM1_AutoCmd": false,
+    "TM1_RunFb": false,
+    "TM1_OvlOk": true,
+    "TM1_LocRem": true,
+    "TM1_LocStart": false,
+    "TM1_LocStop": true,
+    "TM1_SafIlk1": true,
+    "TM1_PrcIlk1": true,
+    "TM1_PrcIlk2": true,
+    "TM1_Perm1": true,
+    "TM1_Sim": false,
+    "TM1_OpMode": 0,
+    "TM1_FbTime": 5.0,
+    "TM1_FbLoss": 1.0,
+    "TM1_MaxStarts": 0,
+    "TM1_StartWin": 3600.0
+   }
+  },
+  {
+   "t": 529.9,
+   "set": {
+    "TM1_OpReset": true
+   }
+  },
+  {
+   "t": 530.5,
+   "set": {
+    "TM1_SafIlk1": false
+   }
+  },
+  {
+   "t": 530.6,
+   "set": {
+    "TM1_SafIlk1": true
+   }
+  },
+  {
+   "t": 531.2,
+   "set": {
+    "TM1_ResetIn": true
+   }
+  },
+  {
+   "t": 531.3,
+   "set": {
+    "TM1_SafIlk1": false
+   }
+  },
+  {
+   "t": 531.8,
+   "set": {
+    "TM1_SafIlk1": true
+   }
+  },
+  {
+   "t": 534.9,
+   "set": {
+    "TM1_ResetIn": false
+   }
+  },
+  {
+   "t": 535.0,
+   "set": {
+    "TM1_OpReset": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TM1_Tripped": false,
+   "t": 530.5
+  },
+  {
+   "TM1_Tripped": false,
+   "t": 530.5
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 530.6
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 531.2
+  },
+  {
+   "TM1_Tripped": false,
+   "t": 531.3
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 531.9
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.0
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.0
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.1
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.2
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.2
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.3
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.4
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.4
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.5
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.6
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.7
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.7
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.8
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.9
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 532.9
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.0
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.1
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.2
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.2
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.3
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.4
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.4
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.5
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.6
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.7
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.7
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.8
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.9
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 533.9
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 534.0
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 534.1
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 534.2
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 534.2
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 534.3
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 534.4
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 534.5
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 534.5
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 534.6
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 534.7
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 534.7
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 534.8
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 534.9
+  }
+ ],
+ "restored": {
+  "TM1_AutoCmd": false,
+  "TM1_RunFb": false,
+  "TM1_OvlOk": true,
+  "TM1_LocRem": true,
+  "TM1_LocStart": false,
+  "TM1_LocStop": true,
+  "TM1_SafIlk1": true,
+  "TM1_PrcIlk1": true,
+  "TM1_PrcIlk2": true,
+  "TM1_Perm1": true,
+  "TM1_Sim": false,
+  "TM1_OpMode": 0,
+  "TM1_FbTime": 5.0,
+  "TM1_FbLoss": 1.0,
+  "TM1_MaxStarts": 6,
+  "TM1_StartWin": 3600.0,
+  "TM1_ResetIn": false
+ },
+ "when": "2026-12-27 04:15:56",
+ "build": "DEVLIB_040229",
+ "sources": "84c4feea697c",
+ "library": "devlib 1.0, blocks c8dc832a3f80"
+}

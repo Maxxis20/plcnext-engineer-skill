@@ -71,6 +71,12 @@ zSticky[3] := RagSticky3;
 zTrip[1] := Trip1;
 zTrip[2] := Trip2;
 zTrip[3] := Trip3;
+zDrvF[1] := DrvFail1;
+zDrvF[2] := DrvFail2;
+zDrvF[3] := DrvFail3;
+zWeld[1] := Weld1;
+zWeld[2] := Weld2;
+zWeld[3] := Weld3;
 
 zA := Area;
 IF zA < 0.1 THEN zA := 0.1; END_IF;
@@ -156,10 +162,13 @@ zLag := 1.0 - EXP(-TS / 1.0);
 zHst := ZOut - Lvl;
 zHmax := zHst;
 FOR zP := 1 TO 3 DO
-    zRun[zP] := zCmd[zP] AND Supply AND NOT zTrip[zP];
+    zRun[zP] := ((zCmd[zP] AND NOT zTrip[zP] AND NOT zDrvF[zP]) OR zWeld[zP]) AND Supply AND NOT DipHid;
     zTgt := 0.0;
     IF zRun[zP] THEN
         zTgt := zSpd[zP];
+        IF zWeld[zP] AND NOT (zCmd[zP] AND NOT zTrip[zP] AND NOT zDrvF[zP]) THEN
+            zTgt := 100.0;          (* welded contactor: the motor is on the line *)
+        END_IF;
         IF zTgt < 0.0 THEN zTgt := 0.0; END_IF;
         IF zTgt > 100.0 THEN zTgt := 100.0; END_IF;
     END_IF;
@@ -186,6 +195,9 @@ FOR zP := 1 TO 3 DO
     zHs[zP] := 0.0;
     IF zFwd[zP] THEN
         zHs[zP] := H0 * zNr * zNr * (1.0 - 0.5 * zRagA[zP]);
+    END_IF;
+    IF zP = ImpLost THEN
+        zHs[zP] := 0.0;
     END_IF;
     IF zHs[zP] > zHmax THEN zHmax := zHs[zP]; END_IF;
 END_FOR;
@@ -335,19 +347,19 @@ END_IF;
 
 (* ---- switches ---- *)
 HiFloat := (Lvl >= cHiFl) OR HiFlStick;
-LoFloat := (Lvl >= cLoFl) AND NOT LoFlBroken;
+LoFloat := ((Lvl >= cLoFl) OR LoFlStick) AND NOT LoFlBroken;
 OvfSens := Lvl >= cCrest;
 
 (* ---- arrays out to pins ---- *)
-RunFb1 := zRun[1];
-RunFb2 := zRun[2];
-RunFb3 := zRun[3];
+RunFb1 := zRun[1] OR RunStick1;
+RunFb2 := zRun[2] OR RunStick2;
+RunFb3 := zRun[3] OR RunStick3;
 OvlOk1 := NOT Trip1;
 OvlOk2 := NOT Trip2;
 OvlOk3 := NOT Trip3;
-DrvOk1 := TRUE;
-DrvOk2 := TRUE;
-DrvOk3 := TRUE;
+DrvOk1 := NOT DrvFail1;
+DrvOk2 := NOT DrvFail2;
+DrvOk3 := NOT DrvFail3;
 SealLeak1 := Seal1;
 SealLeak2 := Seal2;
 SealLeak3 := Seal3;

@@ -29,6 +29,9 @@ VAR_INPUT
     ThAutoRst : REAL := 900.0;      (* s: thermal auto reset after the motor protection is healthy again *)
     ThWin : REAL := 86400.0;        (* s: window of the thermal trip count (3 trips inside = lockout) *)
     DryRetry : REAL := 600.0;       (* s: retry after a dry-run stop *)
+    HiFloat : BOOL;                 (* high float lifted: little current is a shut main or a lost impeller, not dry *)
+    Spare : BOOL;                   (* the station has another pump that is available and stands *)
+    DipOut : BOOL;                  (* the station found this pump pulling the supply down at its starts: keep it out *)
     TS : REAL := 0.1;               (* s of model time per call (0.1 .. 1.0) *)
 END_VAR
 
@@ -98,6 +101,9 @@ VAR_OUTPUT
     C9 : REAL;
     C10 : REAL;
     CurBase : REAL;                 (* baseline current in use, A (INom until 10 measurements, then their median) *)
+    FbLost : BOOL;                  (* commanded, the feedback was there and is gone now (before the drive's fault) *)
+    KeptOut : BOOL;                 (* kept out: it pulled the supply down at two starts in a row (fault 14) *)
+    NotReady : BOOL;                (* drive / starter not ready with the supply on (passed over; fault 5 after 15 s) *)
 END_VAR
 
 VAR
@@ -153,9 +159,17 @@ VAR
     zPerm2 : BOOL;
     zPerm3 : BOOL;
     zPrc1 : BOOL;
+    zPrc4 : BOOL;
     zDevLim : REAL;
     zOpMode : INT;                  (* copies of the operator pins for the drive call *)
     zOpStart : BOOL;
+    ziOpMode : INT;                 (* the buttons and the mode as read once at the start of the call *)
+    ziOpStart : BOOL;
+    ziOpStop : BOOL;
+    ziOpAck : BOOL;
+    ziOpReset : BOOL;
+    ziOpCapRst : BOOL;
+    ziOpSpd : REAL;                 (* the hand speed as read once *)
     zOpStop : BOOL;
     zOpAck : BOOL;
     zOpSpd : REAL;
@@ -180,6 +194,18 @@ VAR
     zTRst2 : BOOL;
     zTAck2 : BOOL;
     zN : INT;
+    zSupT : REAL;                   (* s since the supply is on (capped) *)
+    zNRdy : BOOL;                   (* not ready while the supply has been on for 30 s *)
+    zNRdyOld : BOOL;
+    zRdyT : REAL;                   (* s not ready (zNRdy) *)
+    zRdyN : INT;
+    zRdyA : ARRAY[1..3] OF REAL;    (* ages of the last times the drive went not ready, s, newest first *)
+    zFbSeen : BOOL;                 (* the feedback came after the run command rose *)
+    zYieldC : BOOL;                 (* little current at the high float with a spare pump *)
+    zYieldT : REAL;
+    zYield : BOOL;                  (* gave its place to a spare pump: waits DryRetry, not counted as a dry run *)
+    zYieldWT : REAL;
+    zAbStep : INT;                  (* chain step left by an abort *)
 END_VAR
 
 VAR RETAIN
@@ -201,4 +227,6 @@ VAR RETAIN
     zrCapN : INT;
     zrCapBase : REAL;
     zrIBase : REAL;
+    zrRdyFlt : BOOL;                (* fault 5: drive / starter not ready 15 s with the supply on, or 3 times in 30 min *)
+    zrDipFlt : BOOL;                (* fault 14: kept out, it pulled the supply down at its starts *)
 END_VAR

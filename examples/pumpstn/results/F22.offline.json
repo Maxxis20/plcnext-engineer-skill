@@ -1,0 +1,21 @@
+{
+ "test": "F22",
+ "doc": "every whole number and every Real of station 1, its pumps and the clock written with values out of any range\n    (some are array indexes): the program runs on",
+ "build": "offline",
+ "backend": "offline",
+ "date": "2026-12-27 05:08",
+ "library": "blocks bfd35e4fb5ab",
+ "sources": "3daba7112c5e",
+ "wall_s": 4.3,
+ "model_s": 4389,
+ "pass": true,
+ "checks": [
+  {
+   "name": "1263 writes: the program stopped at",
+   "expected": "none",
+   "got": [],
+   "ok": true
+  }
+ ],
+ "notes": []
+}
