@@ -35,6 +35,31 @@ the sensor range:
 
 A real room is slower than the model, so the temperature moves less. A repair follows.
 
+**Known faults in this version: one wrong sample, a hand-over and a restart.** Measured offline on the
+sources as published, each beside a twin that runs the same sources without the event (AHU01's `MAIN` with its plant
+model; `FB_ROOM` with its room model, room time constant 300 s and 30 min, outdoor 5 degC: valve at about 68 %):
+
+- **A damper's OPEN end switch wrong for one call stops both fans.** The fans' interlock is the two OPEN switches as
+  they are read (`NOT (FZ1_OPN AND FZ2_OPN)`). FZ01's switch FALSE for one call of 0.1 s, 0.5 s or 2 s in RUN: supply
+  fan speed 45.9 points off, extract 34.2, supply duct pressure up to 41 Pa off (set 80 Pa), fan speeds more than 1
+  point off for 126 to 127 s, one more start counted on each fan; no trip, the step chain stayed in RUN.
+- **Pre-heat is decided from one outdoor sample.** `PH_NEED` is set from the outdoor reading of the one call that
+  enters step 1. That reading 15 degC in that call, the real outdoor -10 degC: no pre-heat, supply air down to 7.2
+  degC (18.6 with pre-heat); at -20 degC: supply air 6.0 degC, the freeze protection latched at 338 s and stopped the
+  unit until a reset by hand.
+- **A loop released with the room past its set value shuts and empties its integral.** Heating valve by hand at 100 %
+  for 3 min, then auto with the room above 21 degC: the valve goes to 0 and the integral to 0 (`FB_ROOM`, `IF xRel
+  AND (rE <= 0.0)`); beside a plain PI whose integral stood still while the valve was by hand: valve up to 44.6
+  points off and more than 1 point for 522 s, the room up to 1.9 K colder (room 300 s); 63.7 points, 4329 s, 1.3 K
+  (room 30 min). The same at the end of a sensor fault.
+- **A restart starts every loop from 0.** No value of the example is retained: after a restart of the program each
+  valve loop, the stage flags and the step chain start from 0 (the unit runs its start sequence again). A fresh room
+  block on the room as it was, against the block that ran on: valve 69.3 points off, more than 1 point for 5521 s
+  (room 300 s) and 6867 s (room 30 min), the room up to 2.2 K colder.
+
+Repairs follow: the fans and the step chain on end switches that have been wrong for a time, pre-heat from a filtered
+outdoor value, a release that takes the loop's output from where it was, and retained loop states.
+
 The example was built from a written specification of an office floor and refined in several passes; the table "Requirements, item by item"
 says for each item how it is done and which test proves it. The prompt a stranger with the public skill would give
 for this result: [`PROMPT.md`](PROMPT.md).
