@@ -2,10 +2,12 @@
  "test": "T8",
  "what": "time-out: plant gain 0 (valve stuck) -> Aborted 'no oscillation' at TMax (TMax shortened to 240 s for the test)",
  "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
- "commit": "c6d4cd8",
+ "commit": "fca5c8c5+uncommitted",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 20:20",
+ "date": "2026-12-27 18:01",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
  "checks": [
   {
    "check": "Aborted",

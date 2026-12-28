@@ -1,11 +1,13 @@
 {
  "test": "T2",
  "what": "model B: Ku 1.9..3.8, Tu 17..27 s",
- "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_192623 (page REST interface, PIDTUNE_WARP=10)",
- "commit": "acf4c4f+uncommitted",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "9ab5eb8b+uncommitted",
  "warp": 10,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 19:30",
+ "date": "2026-12-27 21:05",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
  "checks": [
   {
    "check": "steps 1 -> 2 -> 3 -> 4 in order",
@@ -27,7 +29,7 @@
   },
   {
    "check": "PV inside Sp +- 5 % of span: highest, %",
-   "value": 54.851,
+   "value": 54.85,
    "limit": "..55.0",
    "pass": true
   },
@@ -39,7 +41,7 @@
   },
   {
    "check": "finished within 10 min (Start to Result), s",
-   "value": 114.799,
+   "value": 114.8,
    "limit": "..600.0",
    "pass": true
   }
@@ -48,29 +50,31 @@
  "data": {
   "STEP": 4,
   "SEQ": 1234,
-  "KU": 2.637881,
-  "TU": 19.7997,
-  "AMP": 4.852579,
+  "KU": 2.637895,
+  "TU": 19.8,
+  "AMP": 4.852554,
   "HZ": 0.5,
   "DZ": 10.0,
-  "OUT0": 25.00038,
+  "OUT0": 24.99978,
   "CYC": 4,
-  "HMIN": 9.899849,
-  "J0": -10.00001,
+  "HMIN": 9.900001,
+  "J0": -10.00005,
   "JB": 0.0,
   "REASON": 0,
   "REFUSED": 0,
-  "PKP": 0.8243379,
-  "PTI": 43.55934,
+  "PKP": 0.8243421,
+  "PTI": 43.56001,
   "PTD": 0.0,
-  "RUNT": 114.7988,
-  "RMAX": 54.8511,
-  "RMIN": 45.11623,
+  "RUNT": 114.8,
+  "RMAX": 54.84993,
+  "RMIN": 45.11558,
   "KP": 2.0,
   "TI": 120.0,
   "TD": 0.0,
-  "NOISE": 0.0,
-  "CLAMP": false
+  "NOISE": 2.353801e-06,
+  "CLAMP": false,
+  "DEAD": 5.2,
+  "NOTD": false
  },
  "verdict": "PASS"
 }

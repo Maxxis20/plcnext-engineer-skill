@@ -1,0 +1,17 @@
+{
+ "test": "G12",
+ "what": "NaN or infinity in the PV, in a typed relay amplitude, or written straight to Kp, Ti or an output limit, during a test: the output never becomes no number, the test ends or goes on with good values; afterwards a test still gives a result (offline: REST refuses NaN)",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_020121 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "dd5a544c+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-28 02:14",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [],
+ "notes": [
+  "not run on this bench: REST refuses NaN (TypeMismatch)"
+ ],
+ "data": {},
+ "verdict": "NOT RUN"
+}

@@ -1,0 +1,80 @@
+{
+ "test": "G11",
+ "what": "Ti negative or 0: typed on the page it is limited to TiMin; written straight to the controller the PID runs P only (LibPid: Ti <= 0 = no integral) and stays a number; the PID rule's proposal has Td > 0",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "c9c0f820+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 21:42",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "PID rule: proposal Td, s",
+   "value": 7.577,
+   "limit": "0.001..",
+   "pass": true
+  },
+  {
+   "check": "typed Ti -10 -> TiMin 5 s",
+   "value": 5.0,
+   "limit": "= 5.0",
+   "pass": true
+  },
+  {
+   "check": "typed Ti 0 -> TiMin 5 s",
+   "value": 5.0,
+   "limit": "= 5.0",
+   "pass": true
+  },
+  {
+   "check": "Ti -10 written straight: the output 60 s later is a number",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "rule3": {
+   "STEP": 4,
+   "SEQ": 1234,
+   "KU": 6.703639,
+   "TU": 47.73333,
+   "AMP": 1.964036,
+   "HZ": 0.5,
+   "DZ": 10.0,
+   "OUT0": 49.98857,
+   "CYC": 4,
+   "HMIN": 23.8,
+   "J0": 9.998585,
+   "JB": 0.0,
+   "REASON": 0,
+   "REFUSED": 0,
+   "PKP": 3.047109,
+   "PTI": 105.0133,
+   "PTD": 7.576719,
+   "RUNT": 258.0,
+   "RMAX": 52.90133,
+   "RMIN": 0.0,
+   "KP": 2.0,
+   "TI": 120.0,
+   "TD": 0.0,
+   "NOISE": 5.869661e-05,
+   "CLAMP": false,
+   "DEAD": 11.7,
+   "NOTD": false
+  },
+  "typed_-10": {
+   "A_TI": 5.0
+  },
+  "typed_0": {
+   "A_TI": 5.0
+  },
+  "written_-10": {
+   "A_OUT": 51.64819,
+   "A_TI": -10.0
+  }
+ },
+ "verdict": "PASS"
+}

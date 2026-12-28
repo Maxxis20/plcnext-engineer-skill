@@ -16,6 +16,20 @@ REAL is coarser, which is why the sources keep long sums as whole units plus a r
 """
 import math, os, re
 
+FLOATS = ("REAL", "LREAL", "ANYREAL")     # ANYREAL: a literal such as 1.0, takes the type of the other side (both
+                                          # 64 bit here; the 32-bit check is ../../devlib/f32check.py)
+
+
+def ftype(t, t2, where=""):
+    """result type of an operation on two operands; REAL and LREAL do not mix without TO_REAL / TO_LREAL"""
+    s = (t, t2)
+    if "LREAL" in s and "REAL" in s:
+        raise TypeError("REAL and LREAL mixed without a conversion %s" % where)
+    for x in ("LREAL", "REAL", "ANYREAL"):
+        if x in s:
+            return x
+    return t if t in INTS else t2
+
 TOK = re.compile(r"""\s*(?:(\(\*.*?\*\))|(\d+\.\d+(?:[eE][-+]?\d+)?|\d+[eE][-+]?\d+)|(\d+)|(:=|<=|>=|<>|\.\.|[-+*/()\[\],;:=<>.])|([A-Za-z_][A-Za-z0-9_]*)|(\{[^}]*\})|('(?:[^']|'')*'))""", re.S)
 INTS = {"INT": (-32768, 32767), "DINT": (-2147483648, 2147483647)}
 
@@ -78,6 +92,9 @@ def imod(a, b):
 
 
 def rnd(x):
+    """REAL to an integer: a NaN gives 0 as on the controller (proven: TO_DINT); +-infinity taken as 0 too"""
+    if x != x or x in (math.inf, -math.inf):
+        return 0
     return int(math.floor(x + 0.5)) if x >= 0 else -int(math.floor(-x + 0.5))
 
 
@@ -89,6 +106,7 @@ class Decl:
 def parse_vars(text):
     """-> list of Decl; typ is BOOL / INT / DINT / REAL / WORD or a POU name; arr = (lo, hi) or None"""
     decls, section = [], None
+    text = re.sub(r"\(\*.*?\*\)", "", text, flags=re.S)     # comments, also those over several lines
     for raw in text.splitlines():
         line = re.sub(r"\(\*.*?\*\)", "", raw).strip()
         if not line:
@@ -108,7 +126,7 @@ def parse_vars(text):
     return decls
 
 
-FUNCS = {"TO_INT": "INT", "TO_DINT": "DINT", "TO_REAL": "REAL", "ABS": None, "MIN": None, "MAX": None, "LIMIT": None,
+FUNCS = {"TO_INT": "INT", "TO_DINT": "DINT", "TO_REAL": "REAL", "TO_LREAL": "LREAL", "ABS": None, "MIN": None, "MAX": None, "LIMIT": None,
          "SEL": None, "SIN": "REAL", "COS": "REAL", "ASIN": "REAL", "ACOS": "REAL", "EXP": "REAL", "LN": "REAL", "SQRT": "REAL"}
 
 
@@ -174,10 +192,13 @@ class Tr:
             return "(not %s)" % c, "BOOL"
         if k == "real":
             self.take()
-            return v, "REAL"
+            return v, "ANYREAL"
         if k == "int":
             self.take()
             return v, "ANYINT"
+        if k == "str":
+            self.take()
+            return repr(v[1:-1]), "STRING"
         if v in ("TRUE", "FALSE"):
             self.take()
             return ("True" if v == "TRUE" else "False"), "BOOL"
@@ -199,13 +220,17 @@ class Tr:
     def func(self, f, args):
         cs = [a[0] for a in args]
         ts = [a[1] for a in args]
-        num = lambda: "REAL" if "REAL" in ts else next((t for t in ts if t in INTS), "ANYINT")
+        def num():
+            r = ts[0]
+            for x in ts[1:]:
+                r = ftype(r, x, "in %s near %s" % (f, self.ctx()))
+            return r if r in FLOATS or r in INTS else next((t for t in ts if t in INTS), "ANYINT")
         if f in ("TO_INT", "TO_DINT"):
-            if ts[0] == "REAL":
+            if ts[0] in FLOATS:
                 return "chk(rnd(%s), '%s')" % (cs[0], FUNCS[f]), FUNCS[f]
             return "chk(int(%s), '%s')" % (cs[0], FUNCS[f]), FUNCS[f]
-        if f == "TO_REAL":
-            return "float(%s)" % cs[0], "REAL"
+        if f in ("TO_REAL", "TO_LREAL"):
+            return "float(%s)" % cs[0], FUNCS[f]
         if f == "ABS":
             return "abs(%s)" % cs[0], ts[0]
         if f in ("MIN", "MAX"):
@@ -216,7 +241,7 @@ class Tr:
             return "(%s if %s else %s)" % (cs[2], cs[0], cs[1]), (ts[1] if ts[1] != "ANYINT" else ts[2])
         m = {"SIN": "math.sin", "COS": "math.cos", "ASIN": "math.asin", "ACOS": "math.acos", "EXP": "math.exp",
              "LN": "math.log", "SQRT": "math.sqrt"}[f]
-        return "%s(%s)" % (m, cs[0]), "REAL"
+        return "%s(%s)" % (m, cs[0]), ("LREAL" if ts[0] == "LREAL" else "REAL")
 
     def unary(self):
         return self.atom()
@@ -226,8 +251,8 @@ class Tr:
         while self.peek()[1] in ("*", "/", "MOD"):
             op = self.take()[1]
             c2, t2 = self.unary()
-            real = "REAL" in (t, t2)
-            rt = "REAL" if real else (t if t in INTS else t2)
+            rt = ftype(t, t2, "near %s" % self.ctx())
+            real = rt in FLOATS
             if op == "*":
                 c = "(%s * %s)" % (c, c2)
             elif op == "/":
@@ -243,7 +268,7 @@ class Tr:
             op = self.take()[1]
             c2, t2 = self.term()
             c = "(%s %s %s)" % (c, op, c2)
-            t = "REAL" if "REAL" in (t, t2) else (t if t in INTS else t2)
+            t = ftype(t, t2, "near %s" % self.ctx())
         return c, t
 
     def cmp(self):
@@ -282,10 +307,13 @@ class Tr:
     # -- statements
     def assign(self, target, ttype, code, etype):
         if ttype in INTS:
-            if etype == "REAL":
-                raise TypeError("%s: REAL into %s %s near %s" % (self.pou, ttype, target, self.ctx()))
+            if etype in FLOATS:
+                raise TypeError("%s: %s into %s %s near %s" % (self.pou, etype, ttype, target, self.ctx()))
             code = "chk(%s, '%s')" % (code, ttype)
-        elif ttype == "REAL":
+        elif ttype in ("REAL", "LREAL"):
+            if {ttype, etype} == {"REAL", "LREAL"}:
+                raise TypeError("%s: %s into %s %s without a conversion near %s" % (self.pou, etype, ttype, target,
+                                                                                    self.ctx()))
             code = "float(%s)" % code
         elif ttype == "BOOL":
             code = "bool(%s)" % code
@@ -468,11 +496,11 @@ class Tr:
 
 def init_val(dcl):
     if dcl.init is None:
-        return {"BOOL": "False", "REAL": "0.0", "INT": "0", "DINT": "0", "WORD": "0"}.get(dcl.typ)
+        return {"BOOL": "False", "REAL": "0.0", "LREAL": "0.0", "INT": "0", "DINT": "0", "WORD": "0"}.get(dcl.typ)
     v = dcl.init.strip().upper()
     if v in ("TRUE", "FALSE"):
         return "True" if v == "TRUE" else "False"
-    if dcl.typ == "REAL":
+    if dcl.typ in ("REAL", "LREAL"):
         return "float(%s)" % v
     return v
 

@@ -2,10 +2,12 @@
  "test": "T7",
  "what": "PV guard: plant gain x 8 during the relay -> Aborted 'PV guard' within 1 s of the crossing, output back at Out0, values untouched (gain x 5 kept as part a, a record)",
  "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
- "commit": "c6d4cd8",
+ "commit": "fca5c8c5+uncommitted",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 20:20",
+ "date": "2026-12-27 18:01",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
  "checks": [
   {
    "check": "x 5: no guard crossing while the tuner drove, largest error % (guard 10)",

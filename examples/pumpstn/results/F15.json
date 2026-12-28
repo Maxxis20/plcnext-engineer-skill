@@ -1,52 +1,52 @@
 {
  "test": "F15",
  "doc": "a warm start of the controller during an overflow: the model clock goes on where it stood, the running\n    overflow event is kept and logged with its true start and volume",
- "build": "PUMPSTN_074253",
+ "build": "PUMPSTN_173431",
  "backend": "controller",
- "date": "2026-12-27 08:59",
- "sources": "3daba7112c5e",
- "library": "blocks bfd35e4fb5ab",
- "wall_s": 186.8,
- "model_s": 6121,
+ "date": "2026-12-27 18:48",
+ "sources": "cfa369afcc75",
+ "library": "blocks 235248157572",
+ "wall_s": 224.5,
+ "model_s": 6117,
  "pass": true,
  "checks": [
   {
    "name": "overflow event running",
    "expected": "within 3 h",
-   "got": 489366,
+   "got": 489673,
    "ok": true
   },
   {
    "name": "model clock after the warm start",
-   "expected": "57667 s of day 5 (+- 120 s)",
+   "expected": "57974 s of day 5 (+- 120 s)",
    "got": {
-    "CLK": 57724,
+    "CLK": 58036,
     "DAYNO": 5,
     "Ovf": true,
-    "OvfVol": 11.2,
-    "OvN": 0
+    "OvfVol": 11.3,
+    "OvN": 1
    },
    "ok": true
   },
   {
    "name": "overflow event after the warm start",
-   "expected": "running, volume >= 9.9",
+   "expected": "running, volume >= 9.8",
    "got": {
-    "CLK": 57724,
+    "CLK": 58036,
     "DAYNO": 5,
     "Ovf": true,
-    "OvfVol": 11.2,
-    "OvN": 0
+    "OvfVol": 11.3,
+    "OvN": 1
    },
    "ok": true
   },
   {
    "name": "logged once, start before the warm start, volume",
-   "expected": "count 1, start < 57667, m3 >= 9.9",
+   "expected": "count 2, start < 57974, m3 >= 9.8",
    "got": [
-    1,
-    57355,
-    11.2
+    2,
+    57664,
+    11.3
    ],
    "ok": true
   }

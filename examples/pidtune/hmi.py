@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Operator page of the PID auto-tuner: the loops with a small info / settings button beside every controller, a
-TUNE marker on a loop under test, the tuner's event log, and ONE shared pop-up for the selected loop (PSEL, the
-program copies that loop's values into Q_*; buttons write Q_* and Q_CMD, the program writes them back to the loop).
+"""Operator pages of the PID auto-tuner: the loops with a small info / settings button beside every controller, a
+TUNE marker on a loop under test, the tuner's event log; the info button loads that loop's pop-up page "Tuner<tag>"
+(one per loop, the same drawing: the program copies loop T's values into Q<T>_*, buttons write Q<T>_* and Q<T>_CMD,
+the program writes them back to the loop). Which page a browser shows is the browser's own: two browsers on the
+pop-ups of two loops each see their own loop (G16; one shared selection variable would be shared by every browser).
+The drawing is written with Q_* and P.qp turns that into the page's loop.
 
 STYLE picks the pop-up's layout: 1 one tall card, 2 tabs "Values" / "Tuner" / "Trend", 3 values and tuner left,
 trend right. The trend is drawn by the page from 120 points the program keeps per test (TuneTrend): per point a
@@ -34,10 +37,14 @@ REASONS = {1: "Aborted by the operator", 2: "PV bad: the controller's own bad-va
            3: "PV left the guard band (set value +- 10 % of span)", 4: "No oscillation within the time limit",
            5: "Mode changed by the operator", 6: "Output held by an interlock or another function",
            7: "Cycles not repeatable", 8: "PV not steady before the test", 9: "Output too near its limit for the relay",
-           10: "Swing under twice the hysteresis: no dead time, Ku not measurable"}
+           10: "Swing under twice the hysteresis: no dead time, Ku not measurable",
+           18: "A setting or an output limit is no number", 19: "Too noisy: a swing of 2 x hysteresis reaches the guard",
+           20: "The tuner's memory was no number: thrown away"}
 REFUSALS = {11: "Start refused: the controller is not in Auto", 12: "Start refused: PV bad",
             14: "Start refused: output too near its limit (relay below 2 %)", 15: "Start refused: output held",
-            16: "Start refused: a loop of the same plant group is being tuned", 17: "Start refused: a test already runs"}
+            16: "Start refused: a loop of the same plant group is being tuned", 17: "Start refused: a test already runs",
+            18: "Start refused: a setting or an output limit is no number",
+            21: "Apply refused: span or direction changed since the test", 22: "Apply / Undo refused: the values do not fit"}
 EVENTS = {1: "start", 2: "result", 3: "aborted", 4: "refused", 5: "applied", 6: "undone"}
 RULES = [(1, "Calm PI"), (2, "Fast PI"), (3, "PID")]
 
@@ -45,8 +52,15 @@ RULES = [(1, "Calm PI"), (2, "Fast PI"), (3, "PID")]
 class P:
     """pxhmi Page with short names, automatic ids and a visibility gate that every object takes"""
 
-    def __init__(self, page):
-        self.p, self.n, self.gate = page, 0, None
+    def __init__(self, page, qp="Q_"):
+        self.p, self.n, self.gate, self.qp = page, 0, None, qp
+
+    def fix(self, s):
+        """the drawing's Q_* names to this page's loop copy Q<T>_*"""
+        return s.replace("M.Q_", "M." + self.qp) if isinstance(s, str) else s
+
+    def fix2(self, tup):
+        return (self.fix(tup[0]),) + tuple(tup[1:]) if tup else tup
 
     def id(self, pre="o"):
         self.n += 1
@@ -54,25 +68,26 @@ class P:
 
     def g(self, vis):
         parts = [x for x in (self.gate, vis) if x]
-        return " AND ".join("(%s)" % x for x in parts) if len(parts) > 1 else (parts[0] if parts else None)
+        return self.fix(" AND ".join("(%s)" % x for x in parts) if len(parts) > 1 else (parts[0] if parts else None))
 
     def r(self, x, y, w, h, fill=CARD, line=LINE, lw=1, radius=0, vis=None, fill_by=None, grow=None, axis="x"):
         self.p.rect(self.id("r"), x, y, w, h, fill=fill, line=line, line_width=lw, radius=radius,
-                    visible=self.g(vis), fill_by=fill_by, grow=grow, axis=axis)
+                    visible=self.g(vis), fill_by=self.fix2(fill_by), grow=self.fix2(grow), axis=axis)
 
     def t(self, x, y, w, h, s, size=14, color=INK, weight=400, align="Left", vis=None):
         self.p.text(self.id("t"), x, y, w, h, s, size=size, color=color, weight=weight, align=align, visible=self.g(vis))
 
     def v(self, x, y, w, h, var, fmt="fixed1", size=14, color=INK, weight=700, align="Right", vis=None):
-        self.p.value(self.id("v"), x, y, w, h, M + var, fmt=fmt, size=size, color=color, weight=weight, align=align,
+        self.p.value(self.id("v"), x, y, w, h, self.fix(M + var), fmt=fmt, size=size, color=color, weight=weight, align=align,
                      visible=self.g(vis))
 
     def e(self, x, y, w, h, fill=FAINT, line=NONE, lw=0, vis=None, fill_by=None):
-        self.p.ellipse(self.id("e"), x, y, w, h, fill=fill, line=line, line_width=lw, visible=self.g(vis), fill_by=fill_by)
+        self.p.ellipse(self.id("e"), x, y, w, h, fill=fill, line=line, line_width=lw, visible=self.g(vis),
+                       fill_by=self.fix2(fill_by))
 
-    def b(self, x, y, w, h, s, write=None, step=None, size=13, vis=None, fill="#FFECEDED", lw=1):
-        self.p.button(self.id("b"), x, y, w, h, s, write=write, step=step, size=size, visible=self.g(vis),
-                      fill=fill, line_width=lw)
+    def b(self, x, y, w, h, s, write=None, step=None, size=13, vis=None, fill="#FFECEDED", lw=1, page=None):
+        self.p.button(self.id("b"), x, y, w, h, s, write=self.fix2(write), step=self.fix2(step), size=size,
+                      visible=self.g(vis), fill=fill, line_width=lw, page=page)
 
 
 def card(q, x, y, w, h, title=None):
@@ -90,19 +105,18 @@ def two(q, x, y, var, size=13, color=INK):
 
 
 # ------------------------------------------------------------------------------------------------ pop-up blocks
-def header(q, x, y, w):
+def header(q, x, y, w, lp):
     q.r(x, y, w, 58, fill=SLATE, line=SLATE, radius=10)
     q.r(x, y + 40, w, 18, fill=SLATE, line=SLATE, lw=0)
-    for k, lp in enumerate(LOOPS, 1):
-        q.t(x + 18, y + 9, 60, 26, "TIC " + lp["tag"], size=20, weight=700, color="#FFFFFFFF", vis="M.PSEL = %d" % k)
-        q.t(x + 96, y + 14, w - 330, 20, lp["text"], size=15, color="#FFDDE3E8", vis="M.PSEL = %d" % k)
+    q.t(x + 18, y + 9, 60, 26, "TIC " + lp["tag"], size=20, weight=700, color="#FFFFFFFF")
+    q.t(x + 96, y + 14, w - 330, 20, lp["text"], size=15, color="#FFDDE3E8")
     q.r(x + w - 222, y + 15, 76, 28, fill=OK, line=OK, radius=14, vis="M.Q_MODE = 2")
     q.t(x + w - 222, y + 20, 76, 18, "AUTO", size=13, weight=700, color="#FFFFFFFF", align="Center", vis="M.Q_MODE = 2")
     q.r(x + w - 222, y + 15, 76, 28, fill=AMBER, line=AMBER, radius=14, vis="M.Q_MODE = 1")
     q.t(x + w - 222, y + 20, 76, 18, "MAN", size=13, weight=700, color="#FFFFFFFF", align="Center", vis="M.Q_MODE = 1")
     q.r(x + w - 222, y + 15, 76, 28, fill=AMBER, line=AMBER, radius=14, vis="M.Q_TUNE")
     q.t(x + w - 222, y + 20, 76, 18, "TUNE", size=13, weight=700, color=INK, align="Center", vis="M.Q_TUNE")
-    q.b(x + w - 132, y + 14, 116, 30, "Close  x", write=(M + "PSEL", "0"), size=13)
+    q.b(x + w - 132, y + 14, 116, 30, "Close  x", page="Loops", size=13)
 
 
 def values(q, x, y, w, compact=False):
@@ -240,6 +254,9 @@ def tuner(q, x, y, w, compact=False):
         q.v(cols[3], ry + 3, 76, 18, c, fmt="fixed0", size=14, weight=400, vis="M.Q_VALID AND M.Q_STEP = 4")
         q.t(cols[3] + 80, ry + 4, 16, 18, "%", size=12, color=DIM, vis="M.Q_VALID AND M.Q_STEP = 4")
     q.t(cols[2] - 20, yy + 96, 220, 16, "clamped to the limits", size=12, color=AMBER, weight=700, vis="M.Q_CLAMP AND M.Q_STEP = 4")
+    # the PID rule without D where the PV turns late after a relay switch (a long dead time)
+    q.t(cols[2] - 20, yy + 112, 260, 16, "Td 0: long dead time (a D part would swing)", size=12, color=AMBER, weight=700,
+        vis="M.Q_NOTD AND M.Q_STEP = 4 AND M.Q_RULE = 3")
     bx = x + w - 112
     q.b(bx, yy + 20, 112, 34, "Apply", write=(M + "Q_CMD", "3"), size=14, fill=OK_L, vis="M.Q_VALID AND M.Q_STEP = 4")
     q.b(bx, yy + 60, 112, 30, "Undo", write=(M + "Q_CMD", "4"), size=13, vis="M.Q_HASOLD AND NOT M.Q_TUNE")
@@ -307,13 +324,12 @@ def ask(q, x, y, w):
 
 
 # ------------------------------------------------------------------------------------------------ the pop-up
-def popup(q):
-    q.gate = "M.PSEL > 0"
-    q.r(0, 0, 1280, 800, fill=VEIL, line=NONE, lw=0)
+def popup(q, lp):
+    q.gate = None
     if STYLE == 1:                                   # one tall card
         x, y, w = 370, 6, 540
         card(q, x, y, w, 788)
-        header(q, x, y, w)
+        header(q, x, y, w, lp)
         values(q, x + 16, y + 68, w - 32, compact=True)
         q.r(x + 16, y + 308, w - 32, 1, fill=LINE, line=NONE, lw=0)
         th = tuner(q, x + 16, y + 316, w - 32, compact=True)
@@ -322,7 +338,7 @@ def popup(q):
     elif STYLE == 2:                                 # tabs
         x, y, w = 330, 90, 620
         card(q, x, y, w, 590)
-        header(q, x, y, w)
+        header(q, x, y, w, lp)
         for i, name in enumerate(("Values", "Tuner", "Trend")):
             tx = x + 16 + i * 150
             q.r(tx, y + 70, 144, 34, fill="#FFE6EAEE", line=LINE, radius=8,
@@ -334,18 +350,18 @@ def popup(q):
         q.t(x + w - 150, y + 80, 134, 16, "test running", size=12, weight=700, color=INK, align="Center",
             vis="M.Q_TUNE AND M.Q_TAB <> 2")
         g0 = q.gate
-        q.gate = g0 + " AND M.Q_TAB = 1"
+        q.gate = ((g0 + " AND ") if g0 else "") + "M.Q_TAB = 1"
         values(q, x + 20, y + 124, w - 40)
-        q.gate = g0 + " AND M.Q_TAB = 2"
+        q.gate = ((g0 + " AND ") if g0 else "") + "M.Q_TAB = 2"
         tuner(q, x + 20, y + 124, w - 40)
-        q.gate = g0 + " AND M.Q_TAB = 3"
+        q.gate = ((g0 + " AND ") if g0 else "") + "M.Q_TAB = 3"
         trend(q, x + 20, y + 124, w - 40, 450)
         q.gate = g0
         ask(q, x + 80, y + 200, w - 160)
     else:                                            # values and tuner left, trend right
         x, y, w = 30, 62, 1220                       # below the page's title bar (56 px): nothing cut off
         card(q, x, y, w, 732)
-        header(q, x, y, w)
+        header(q, x, y, w, lp)
         values(q, x + 18, y + 72, 560)
         q.r(x + 18, y + 340, 560, 1, fill=LINE, line=NONE, lw=0)
         tuner(q, x + 18, y + 352, 560)
@@ -380,7 +396,7 @@ def loop_card(q, k, lp, x, y, w, h):
     ix, iy = cx + 40, cy - 34
     q.e(ix, iy, 26, 26, fill=TEAL, line=NONE, lw=0)
     q.t(ix, iy + 3, 26, 20, "i", size=16, weight=700, color="#FFFFFFFF", align="Center")
-    q.b(ix - 4, iy - 4, 34, 34, " ", write=(M + "PSEL", str(k)), fill=NONE, lw=0)
+    q.b(ix - 4, iy - 4, 34, 34, " ", page=popup_name(lp), fill=NONE, lw=0)
     # TUNE marker
     q.r(cx - 104, cy - 34, 62, 24, fill=AMBER, line=NONE, lw=0, radius=12, vis="M.%s_TUNE" % T)
     q.t(cx - 104, cy - 30, 62, 16, "TUNE", size=12, weight=700, color=INK, align="Center", vis="M.%s_TUNE" % T)
@@ -417,10 +433,36 @@ def log_card(q, x, y, w, h):
         for n, s in EVENTS.items():
             q.t(x + 220, ry + 5, 90, 18, s, size=13, weight=700, color={3: RED, 4: RED, 2: OK, 5: TEAL}.get(n, INK),
                 vis="M.L%d_EV = %d" % (i, n))
-        for n, s in list(REASONS.items()) + list(REFUSALS.items()):
-            q.t(x + 310, ry + 5, w - 330, 18, s.replace("Start refused: ", ""), size=13, color=DIM,
-                vis="M.L%d_RS = %d AND (M.L%d_EV = 3 OR M.L%d_EV = 4)" % (i, n, i, i))
+        for ev, table in ((3, REASONS), (4, REFUSALS)):           # an abort and a refusal may share a number (18)
+            for n, s in table.items():
+                q.t(x + 310, ry + 5, w - 330, 18, s.replace("Start refused: ", ""), size=13, color=DIM,
+                    vis="M.L%d_RS = %d AND M.L%d_EV = %d" % (i, n, i, ev))
         q.gate = None
+
+
+def info_xy(k):
+    """page coordinates of the centre of loop k's info button on the page Loops (for pxe.sh tap)"""
+    n = len(LOOPS)
+    cw = (1280 - 24 * (n + 1)) / float(n)
+    cx = 24 + (k - 1) * (cw + 24) + cw / 2.0
+    return round(cx + 53), 76 + 100 - 21
+
+
+CLOSE_XY = (30 + 1220 - 74, 62 + 29)                 # the Close button of a pop-up page, layout 3
+
+
+def popup_name(lp):
+    return "Tuner" + lp["tag"]
+
+
+def popup_page(lp):
+    """the pop-up of one loop, a page of its own"""
+    p = Page(popup_name(lp), 1280, 800, fill=PAGE)
+    q = P(p, qp="Q%s_" % lp["tag"])
+    q.r(0, 0, 1280, 56, fill=SLATE, line=SLATE, lw=0)
+    q.t(24, 14, 900, 28, "PID auto-tuner  ·  loop " + lp["tag"], size=20, weight=700, color="#FFFFFFFF")
+    popup(q, lp)
+    return p
 
 
 def pages():
@@ -436,5 +478,4 @@ def pages():
     log_card(q, 24, 496, 1232, 220)
     q.t(24, 740, 1232, 18, "Tuning on a real plant needs a person present: the test moves the valve and the PV.",
         size=13, color=DIM)
-    popup(q)
-    return [p]
+    return [p] + [popup_page(lp) for lp in LOOPS]

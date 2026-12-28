@@ -1,0 +1,44 @@
+{
+ "test": "G6",
+ "what": "Abort just after a refused start (loop in Man): the next test does not end at once",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "e139cf23+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 21:37",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "the start was refused 11",
+   "value": 11,
+   "limit": "= 11",
+   "pass": true
+  },
+  {
+   "check": "the next test runs on into its second relay cycle",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "steps 1 -> 2 -> 3, no abort",
+   "value": 123,
+   "limit": "= 123",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "refused": {
+   "A_REFUSED": 11,
+   "A_STEP": 0
+  },
+  "next": {
+   "A_STEP": 3,
+   "A_SEQ": 123,
+   "A_REASON": 0
+  }
+ },
+ "verdict": "PASS"
+}

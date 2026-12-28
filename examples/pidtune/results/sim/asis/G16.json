@@ -1,0 +1,25 @@
+{
+ "test": "G16",
+ "what": "two browsers open the pop-ups of two loops: each sees its own loop. The pop-up's selection PSEL is one controller variable, shared by every browser",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "1c34e9c+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-26 07:22",
+ "checks": [
+  {
+   "check": "browser 1 (opened loop A) still sees loop A",
+   "value": 2,
+   "limit": "= 1",
+   "pass": false
+  }
+ ],
+ "notes": [],
+ "data": {
+  "PSEL": 2,
+  "Q_PV": 50.0,
+  "A_PV": 50.0,
+  "B_PV": 50.0
+ },
+ "verdict": "FAIL"
+}

@@ -1,0 +1,17 @@
+{
+ "test": "G14",
+ "what": "NaN or 1E-30 in the kept old tuning (memory, as a client could write it), then Undo: refused, the controller keeps its values (offline: memory writes)",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_020121 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "dd5a544c+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-28 02:14",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [],
+ "notes": [
+  "not run on this bench: memory writes need OPC UA"
+ ],
+ "data": {},
+ "verdict": "NOT RUN"
+}

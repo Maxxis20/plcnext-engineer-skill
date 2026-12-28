@@ -95,13 +95,12 @@ def step_test(t, T, tu):
     b = LP[T]["bind"]
     settle(T, first=30)
     B.run(60)
-    wr(**{T + "_REC": True})
-    B.run(0.3)
     sp0 = B.read(b["sp"])[b["sp"]]
+    # the recorder's clock and the step in one write: the settle time counts from the step
     if T == "T1":
-        wr(DHW_SP=58.0 + STEP_K)
+        wr(**{T + "_REC": True}, DHW_SP=58.0 + STEP_K)
     else:
-        wr(CRV_N20=58.0 + STEP_K, CRV_0=41.0 + STEP_K)
+        wr(**{T + "_REC": True}, CRV_N20=58.0 + STEP_K, CRV_0=41.0 + STEP_K)
     hold = max(12 * tu, 300.0)
     tr = trace(T, hold)
     v = B.read(*["%s_%s" % (T, n) for n in ("RMAX", "RT", "TOUT")], b["sp"])

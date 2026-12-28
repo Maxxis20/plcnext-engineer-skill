@@ -1,11 +1,13 @@
 {
  "test": "T14",
  "what": "independence: tuner T1 in Relay does not move loop T2's output or tuning; a second start on a running tuner is refused; the two tuners of the plant group never run at the same time",
- "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build DHTUNE_201651 (page REST interface, real time, no time-warp)",
- "commit": "a67f7b1",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build DHTUNE_021518 (page REST interface, real time, no time-warp)",
+ "commit": "75766948+uncommitted",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 21:56",
+ "date": "2026-12-28 03:27",
+ "sources": "e126c6fcedb6",
+ "library": "blocks none in this program",
  "checks": [
   {
    "check": "T1 in Relay",
@@ -40,7 +42,7 @@
   },
   {
    "check": "T2's PV meanwhile: spread, K",
-   "value": 0.122,
+   "value": 0.121,
    "limit": "..0.5",
    "pass": true
   },
@@ -63,10 +65,10 @@
    "T2_SEL": false
   },
   "t2_spread": {
-   "T2_OMAX": 25.13156,
-   "T2_OMIN": 25.13156,
-   "T2_RMAX": 45.65903,
-   "T2_RMIN": 45.53683
+   "T2_OMAX": 25.13167,
+   "T2_OMIN": 25.13167,
+   "T2_RMAX": 45.65913,
+   "T2_RMIN": 45.5377
   }
  },
  "verdict": "PASS"

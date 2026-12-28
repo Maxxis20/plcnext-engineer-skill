@@ -46,6 +46,8 @@ VAR_OUTPUT
     PTi : REAL;                     (* s *)
     PTd : REAL;                     (* s *)
     Clamp : BOOL;                   (* the proposal was clamped to KpMin..KpMax / TiMin..TiMax *)
+    Dead : REAL;                    (* s from a relay switch to the turn of the PV, mean of the last two halves *)
+    NoTd : BOOL;                    (* PID rule: Td 0, a long dead time *)
     Valid : BOOL;                   (* a result exists (kept over a restart) *)
     Reason : INT;                   (* abort: 1 operator 2 PV bad 3 guard 4 time-out 5 mode 6 held 7 not repeatable 8 not steady 9 limit 10 a < 2 h *)
     Refused : INT;                  (* start refused: 11 not Auto 12 PV bad 14 output near limit 15 held 16 group busy 17 running *)
@@ -55,8 +57,14 @@ END_VAR
 VAR
     zHi : BOOL;                     (* relay high *)
     zUp : BOOL;                     (* an up-switch has been seen *)
-    zTUp : REAL;                    (* RunT at the last up-switch *)
-    zTSw : REAL;                    (* RunT at the last switch *)
+    zRunT : LREAL;                  (* s since Start, 64 bit (RunT shows it) *)
+    zStepT : LREAL;                 (* s in this step, 64 bit (StepT shows it) *)
+    zXe : REAL;                     (* the error's extreme in this half cycle of the relay *)
+    zTx : LREAL;                    (* when it came *)
+    zDl1 : REAL;                    (* switch to turn of the last two half cycles, s *)
+    zDl2 : REAL;
+    zTUp : LREAL;                    (* RunT at the last up-switch *)
+    zTSw : LREAL;                    (* RunT at the last switch *)
     zEMax : REAL;
     zEMin : REAL;
     zP1 : REAL;                     (* the last three periods and amplitudes *)
@@ -83,10 +91,20 @@ VAR
     zX : REAL;
     zStepOld : INT := -1;
     zFirst : BOOL := TRUE;
+    zMem : BOOL;                    (* the memory below is all numbers *)
+    zBadMem : BOOL;
+    zOut0Ok : BOOL;                 (* Out0 was a number: a hand-back there is possible *)
+    zKeep : BOOL;                   (* the kept result is all numbers *)
+    zPvBad : BOOL;                  (* PvBad, or E no number *)
+    zLimOk : BOOL;                  (* OutLo, OutHi numbers and in order *)
+    zSetOk : BOOL;                  (* the settings numbers and in order *)
+    zStepB : INT;                   (* the step before a start (a refused start goes back to 4 or 9) *)
+    zRun : INT;                     (* relay cycles in a row that agree, 0..3 (Good) *)
 END_VAR
 
 VAR RETAIN
     rKu : REAL;
+    rDead : REAL;
     rTu : REAL;
     rAmp : REAL;
     rH : REAL;

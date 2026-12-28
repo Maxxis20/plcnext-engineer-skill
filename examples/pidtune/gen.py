@@ -12,6 +12,8 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "loops.json")))
 LOOPS = CFG["loops"]
+if os.environ.get("PIDTUNE_DT"):                   # test build of the dead-time rule: the dead-time loops too
+    LOOPS = LOOPS + CFG["deadtime_loops"]
 RESERVED = {"SEL", "MUX", "LIMIT", "MAX", "MIN", "MOVE", "LEN", "DT", "T", "EN", "ENO", "IN", "TIME", "DATE", "NEG", "RS"}
 
 
@@ -69,6 +71,8 @@ def loop_vars(lp):
         ("CHTI", "REAL", None, ""),
         ("CHTD", "REAL", None, ""),
         ("CLAMP", "BOOL", None, "proposal clamped"),
+        ("DEAD", "REAL", None, "s from a relay switch to the turn of the PV"),
+        ("NOTD", "BOOL", None, "PID rule: Td 0, the dead time is long"),
         ("VALID", "BOOL", None, "a result exists"),
         ("REASON", "INT", None, "abort reason"),
         ("REFUSED", "INT", None, "start refused, reason"),
@@ -84,6 +88,7 @@ def loop_vars(lp):
         ("GAINF", "REAL", "1.0", "test: plant gain factor"),
         ("STUCK", "BOOL", None, "test: valve stuck"),
         ("NOISEA", "REAL", None, "test: PV noise, +- % of span"),
+        ("SEEDSET", "DINT", None, "test: > 0 restarts the PV noise generator from this value (taken in one call, then 0)"),
         ("LOAD", "REAL", f(m["load"]), "test: plant load offset, % of span"),
         ("ILK", "BOOL", None, "test: output interlocked by another function"),
         # recorders for the tests (counted inside the controller, every sub-step)
@@ -113,39 +118,46 @@ PANEL = [("PV", "PV", "REAL"), ("SP", "SP", "REAL"), ("OUT", "OUT", "REAL"), ("M
          ("SETT", "SETT", "REAL"), ("OUT0", "OUT0", "REAL"), ("DZ", "DZ", "REAL"), ("HZ", "HZ", "REAL"),
          ("NOISE", "NOISE", "REAL"), ("KU", "KU", "REAL"), ("TU", "TU", "REAL"), ("AMP", "AMP", "REAL"),
          ("PKP", "PKP", "REAL"), ("PTI", "PTI", "REAL"), ("PTD", "PTD", "REAL"), ("CHKP", "CHKP", "REAL"),
-         ("CHTI", "CHTI", "REAL"), ("CHTD", "CHTD", "REAL"), ("CLAMP", "CLAMP", "BOOL"), ("VALID", "VALID", "BOOL"),
+         ("CHTI", "CHTI", "REAL"), ("CHTD", "CHTD", "REAL"), ("CLAMP", "CLAMP", "BOOL"), ("DEAD", "DEAD", "REAL"),
+         ("NOTD", "NOTD", "BOOL"), ("VALID", "VALID", "BOOL"),
          ("REASON", "REASON", "INT"), ("REFUSED", "REFUSED", "INT"), ("OKP", "OKP", "REAL"), ("OTI", "OTI", "REAL"),
          ("OTD", "OTD", "REAL"), ("HASOLD", "HASOLD", "BOOL"), ("SWING", "SWING", "REAL"), ("D0", "D0", "REAL"),
          ("TMAX", "TMAX", "REAL")]
 
 
+def qp(T):
+    """prefix of loop T's pop-up copy: one copy per loop, so two browsers on the pop-ups of two loops each see
+    their own (G16; a page is chosen per browser, a variable is shared by all)"""
+    return "Q%s_" % T
+
+
 def panel_vars():
-    V = ["    (* ---- the shared pop-up: PSEL = loop number (0 closed), Q_* = the selected loop ---- *)",
-         "    PSEL : INT { EHMI };               (* selected loop, 0 = pop-up closed *)",
-         "    PSELO : INT;",
-         "    PLOCK : REAL;                      (* s: no write-back just after the selection changed *)",
-         "    xWr : BOOL;"]
-    for n, _, typ in PANEL:
-        V.append("    Q_%s : %s { EHMI };" % (n, typ))
-    V += ["    Q_KP100 : INT { EHMI };            (* Kp x 100: page buttons step whole numbers only *)",
-          "    Q_TI1 : INT { EHMI };              (* Ti, s *)",
-          "    Q_TD1 : INT { EHMI };              (* Td, s *)",
-          "    Q_RULEW : INT { EHMI };            (* rule chosen on the page *)",
-          "    zKP100 : INT;", "    zTI1 : INT;", "    zTD1 : INT;", "    zRULEW : INT;",
-          "    Q_CMD : INT { EHMI };              (* page: 1 start, 2 abort / close, 3 apply, 4 undo, 11 Man, 12 Auto *)",
-          "    Q_ASK : BOOL { EHMI };             (* page: the start question is open *)",
-          "    Q_TAB : INT := 1 { EHMI };         (* page: tab of the pop-up (version 2) *)",
-          "    Q_DIR : BOOL { EHMI };", "    Q_OLO : REAL { EHMI };", "    Q_OHI : REAL { EHMI };",
-          "    Q_GUARD : REAL { EHMI };",
-          "    Q_TY : INT { EHMI };               (* last result: year, month, day, hour, minute *)",
-          "    Q_TMO : INT { EHMI };", "    Q_TDY : INT { EHMI };", "    Q_THH : INT { EHMI };", "    Q_TMI : INT { EHMI };",
-          "    Q_TRN : INT { EHMI };              (* trend points *)",
-          "    Q_TRW : REAL { EHMI };             (* trend window, s *)",
-          "    zDate : DINT;", "    zTime : INT;"]
-    for i in range(1, NTR + 1):
-        V.append("    Q_E%d : REAL { EHMI };" % i)
-    for i in range(1, NTR + 1):
-        V.append("    Q_U%d : REAL { EHMI };" % i)
+    V = []
+    for lp in LOOPS:
+        Q = qp(lp["tag"])
+        V.append("    (* ---- pop-up page of loop %s: %s* = its values, written back on a change ---- *)" % (lp["tag"], Q))
+        for n, _, typ in PANEL:
+            V.append("    %s%s : %s { EHMI };" % (Q, n, typ))
+        V += ["    %sKP100 : INT { EHMI };            (* Kp x 100: page buttons step whole numbers only *)" % Q,
+              "    %sTI1 : INT { EHMI };              (* Ti, s *)" % Q,
+              "    %sTD1 : INT { EHMI };              (* Td, s *)" % Q,
+              "    %sRULEW : INT { EHMI };            (* rule chosen on the page *)" % Q,
+              "    z%sKP100 : INT;" % Q, "    z%sTI1 : INT;" % Q, "    z%sTD1 : INT;" % Q, "    z%sRULEW : INT;" % Q,
+              "    %sCMD : INT { EHMI };              (* page: 1 start, 2 abort / close, 3 apply, 4 undo, 11 Man, 12 Auto *)" % Q,
+              "    %sASK : BOOL { EHMI };             (* page: the start question is open (closes by itself after 60 s) *)" % Q,
+              "    z%sASKT : REAL;" % Q,
+              "    %sTAB : INT := 1 { EHMI };         (* page: tab of the pop-up (version 2) *)" % Q,
+              "    %sDIR : BOOL { EHMI };" % Q, "    %sOLO : REAL { EHMI };" % Q, "    %sOHI : REAL { EHMI };" % Q,
+              "    %sGUARD : REAL { EHMI };" % Q,
+              "    %sTY : INT { EHMI };               (* last result: year, month, day, hour, minute *)" % Q,
+              "    %sTMO : INT { EHMI };" % Q, "    %sTDY : INT { EHMI };" % Q, "    %sTHH : INT { EHMI };" % Q,
+              "    %sTMI : INT { EHMI };" % Q,
+              "    %sTRN : INT { EHMI };              (* trend points *)" % Q,
+              "    %sTRW : REAL { EHMI };             (* trend window, s *)" % Q]
+        for i in range(1, NTR + 1):
+            V.append("    %sE%d : REAL { EHMI };" % (Q, i))
+        for i in range(1, NTR + 1):
+            V.append("    %sU%d : REAL { EHMI };" % (Q, i))
     for i in range(1, NLOG + 1):
         V += ["    L%d_LP : INT { EHMI };             (* event log line %d: loop number, event, reason, date, time *)" % (i, i),
               "    L%d_EV : INT { EHMI };" % i, "    L%d_RS : INT { EHMI };" % i, "    L%d_MO : INT { EHMI };" % i,
@@ -154,42 +166,37 @@ def panel_vars():
 
 
 def panel_in():
-    """write-back of what the operator changed in the pop-up, before the loops run"""
-    C = ["(* ---- pop-up: selection lock, then what the operator changed goes to the selected loop ---- *)",
-         "IF PSEL <> PSELO THEN",
-         "    PLOCK := 0.5;",
-         "    PSELO := PSEL;",
-         "    Q_ASK := FALSE;",
-         "    Q_CMD := 0;",
-         "END_IF;",
-         "IF PLOCK > 0.0 THEN",
-         "    PLOCK := PLOCK - %s;" % f(CFG["task_ms"] / 1000.0),
-         "END_IF;",
-         "xWr := PLOCK <= 0.0;"]
-    for k, lp in enumerate(LOOPS, 1):
-        T, t = lp["tag"], lp["tune"]
-        C += ["IF (PSEL = %d) AND xWr THEN" % k,
-              "    IF Q_KP100 <> zKP100 THEN",
-              "        %s_KP := LIMIT(%s, TO_REAL(Q_KP100) / 100.0, %s);" % (T, f(t["kp_min"]), f(t["kp_max"])),
-              "    END_IF;",
-              "    IF Q_TI1 <> zTI1 THEN",
-              "        %s_TI := LIMIT(%s, TO_REAL(Q_TI1), %s);" % (T, f(t["ti_min"]), f(t["ti_max"])),
-              "    END_IF;",
-              "    IF Q_TD1 <> zTD1 THEN",
-              "        %s_TD := LIMIT(0.0, TO_REAL(Q_TD1), %s);" % (T, f(t["ti_max"] / 4.0)),
-              "    END_IF;",
-              "    IF (Q_RULEW <> zRULEW) AND (Q_RULEW >= 1) AND (Q_RULEW <= 3) THEN",
-              "        %s_RULE := Q_RULEW;" % T,
-              "    END_IF;",
-              "    IF (Q_CMD >= 1) AND (Q_CMD <= 4) THEN",
-              "        %s_CMD := Q_CMD;" % T,
-              "    ELSIF Q_CMD = 11 THEN",
-              "        %s_MODE := 1;" % T,
-              "    ELSIF Q_CMD = 12 THEN",
-              "        %s_MODE := 2;" % T,
-              "    END_IF;",
-              "END_IF;"]
-    C += ["IF Q_CMD = 1 THEN", "    Q_ASK := FALSE;", "END_IF;", "Q_CMD := 0;", ""]
+    """write-back of what the operator changed on a loop's pop-up page, before the loops run"""
+    C = ["(* ---- pop-up pages: what the operator changed goes to that page's loop ---- *)"]
+    for lp in LOOPS:
+        T, t, Q = lp["tag"], lp["tune"], qp(lp["tag"])
+        # every page value is read once into zW: checked and used is the same number (a client's write in the
+        # middle of the call waits for the next call); the command is cleared only if no new one came meanwhile
+        C += ["zW := %sKP100;" % Q, "IF zW <> z%sKP100 THEN" % Q,
+              "    %s_KP := LIMIT(%s, TO_REAL(zW) / 100.0, %s);" % (T, f(t["kp_min"]), f(t["kp_max"])),
+              "END_IF;",
+              "zW := %sTI1;" % Q, "IF zW <> z%sTI1 THEN" % Q,
+              "    %s_TI := LIMIT(%s, TO_REAL(zW), %s);" % (T, f(t["ti_min"]), f(t["ti_max"])),
+              "END_IF;",
+              "zW := %sTD1;" % Q, "IF zW <> z%sTD1 THEN" % Q,
+              "    %s_TD := LIMIT(0.0, TO_REAL(zW), %s);" % (T, f(t["ti_max"] / 4.0)),
+              "END_IF;",
+              "zW := %sRULEW;" % Q, "IF (zW <> z%sRULEW) AND (zW >= 1) AND (zW <= 3) THEN" % Q,
+              "    %s_RULE := zW;" % T,
+              "END_IF;",
+              "zW := %sCMD;" % Q,
+              "IF (zW >= 1) AND (zW <= 4) THEN",
+              "    %s_CMD := zW;" % T,
+              "ELSIF zW = 11 THEN",
+              "    %s_MODE := 1;" % T,
+              "ELSIF zW = 12 THEN",
+              "    %s_MODE := 2;" % T,
+              "END_IF;",
+              "IF zW = 1 THEN", "    %sASK := FALSE;" % Q, "END_IF;", "IF %sCMD = zW THEN" % Q, "    %sCMD := 0;" % Q, "END_IF;",
+              "IF %sASK THEN" % Q,
+              "    z%sASKT := z%sASKT + %s;" % (Q, Q, f(CFG["task_ms"] / 1000.0)),
+              "    IF z%sASKT > 60.0 THEN" % Q, "        %sASK := FALSE;" % Q, "    END_IF;",
+              "ELSE", "    z%sASKT := 0.0;" % Q, "END_IF;", ""]
     return C
 
 
@@ -211,28 +218,28 @@ def log_code(T, k):
 
 
 def panel_out():
-    C = ["(* ---- pop-up: the selected loop's values ---- *)"]
-    for k, lp in enumerate(LOOPS, 1):
-        T, p, t = lp["tag"], lp["pid"], lp["tune"]
-        C.append("IF PSEL = %d THEN" % k)
+    C = ["(* ---- pop-up pages: each loop's values into its own copy ---- *)"]
+    for lp in LOOPS:
+        T, t, Q = lp["tag"], lp["tune"], qp(lp["tag"])
         for n, src, _ in PANEL:
-            C.append("    Q_%s := %s_%s;" % (n, T, src))
-        C += ["    Q_DIR := %s_DIR;" % T,
-              "    Q_OLO := %s_OLO;" % T, "    Q_OHI := %s_OHI;" % T,
-              "    Q_GUARD := %s;" % f(t["guard"]),
-              "    zDate := %s_TDATE;" % T, "    zTime := %s_TTIME;" % T,
-              "    Q_TRN := %s_TR.N;" % T, "    Q_TRW := %s_TR.Iv * 120.0;" % T]
+            C.append("%s%s := %s_%s;" % (Q, n, T, src))
+        C += ["%sDIR := %s_DIR;" % (Q, T),
+              "%sOLO := %s_OLO;" % (Q, T), "%sOHI := %s_OHI;" % (Q, T),
+              "%sGUARD := %s;" % (Q, f(t["guard"])),
+              "%sTRN := %s_TR.N;" % (Q, T), "%sTRW := %s_TR.Iv * 120.0;" % (Q, T)]
         for i in range(1, NTR + 1):
-            C.append("    Q_E%d := %s_PE[%d];" % (i, T, i))
+            C.append("%sE%d := %s_PE[%d];" % (Q, i, T, i))
         for i in range(1, NTR + 1):
-            C.append("    Q_U%d := %s_PU[%d];" % (i, T, i))
-        C.append("END_IF;")
-    C += ["Q_TY := TO_INT(zDate / 10000);", "Q_TMO := TO_INT((zDate / 100) MOD 100);", "Q_TDY := TO_INT(zDate MOD 100);",
-          "Q_THH := zTime / 100;", "Q_TMI := zTime MOD 100;",
-          "zKP100 := TO_INT(Q_KP * 100.0);", "Q_KP100 := zKP100;",
-          "zTI1 := TO_INT(Q_TI);", "Q_TI1 := zTI1;",
-          "zTD1 := TO_INT(Q_TD);", "Q_TD1 := zTD1;",
-          "zRULEW := Q_RULE;", "Q_RULEW := zRULEW;"]
+            C.append("%sU%d := %s_PU[%d];" % (Q, i, T, i))
+        C += ["%sTY := TO_INT(%s_TDATE / 10000);" % (Q, T), "%sTMO := TO_INT((%s_TDATE / 100) MOD 100);" % (Q, T),
+              "%sTDY := TO_INT(%s_TDATE MOD 100);" % (Q, T),
+              "%sTHH := %s_TTIME / 100;" % (Q, T), "%sTMI := %s_TTIME MOD 100;" % (Q, T),
+              # in INT range before the conversion: the copy runs every cycle, also with a value written past the
+              # pop-up (3E38; a NaN gives 0 in TO_INT, proven on the controller)
+              "z%sKP100 := TO_INT(LIMIT(-32000.0, %sKP * 100.0, 32000.0));" % (Q, Q), "%sKP100 := z%sKP100;" % (Q, Q),
+              "z%sTI1 := TO_INT(LIMIT(-32000.0, %sTI, 32000.0));" % (Q, Q), "%sTI1 := z%sTI1;" % (Q, Q),
+              "z%sTD1 := TO_INT(LIMIT(-32000.0, %sTD, 32000.0));" % (Q, Q), "%sTD1 := z%sTD1;" % (Q, Q),
+              "z%sRULEW := %sRULE;" % (Q, Q), "%sRULEW := z%sRULEW;" % (Q, Q), ""]
     return C
 
 
@@ -247,10 +254,13 @@ def old_ip():
 def main():
     tags = [lp["tag"] for lp in LOOPS]
     assert len(set(t.upper() for t in tags)) == len(tags), "two loops with the same tag"
+    assert not any(t.upper().startswith("Q") for t in tags), "a tag starting with Q: its variables could meet a pop-up copy"
     V, C = [], []
     V.append("VAR")
     V.append("    WARP : INT := 1 { EHMI };          (* time-warp 1..50: sub-steps of one task cycle per cycle *)")
     V.append("    NSUB : INT;")
+    V.append("    zWarp : INT;                       (* WARP read once per call: checked and used is the same number *)")
+    V.append("    zW : INT;                          (* a page value read once: checked and used is the same number *)")
     V.append("    DTS : REAL := 0.1;                (* model seconds per sub-step *)")
     V.append("    iSub : INT;")
     V.append("    CLKS : DINT { EHMI };             (* model clock, whole seconds *)")
@@ -259,6 +269,10 @@ def main():
     V.append("    DATEN : DINT { EHMI };            (* YYYYMMDD of the controller clock *)")
     V.append("    TIMEN : INT { EHMI };             (* hhmm *)")
     V.append("    xInit : BOOL;")
+    for lp in LOOPS:
+        V.append("    z%s_SS : DINT;                    (* %s_SEEDSET read once per call *)" % (lp["tag"], lp["tag"]))
+    V.append("    SRCID : STRING { EHMI };          (* the fingerprint of src the program was built from (pxproj.py writes it at build time; the records name it) *)")
+    V.append("    LIBID : STRING { EHMI };          (* the same of the library blocks src/Lib* *)")
     for lp in LOOPS:
         T = lp["tag"]
         V.append("    (* ---- loop %s: %s ---- *)" % (T, lp["text"]))
@@ -290,11 +304,14 @@ def main():
     C.append("DATEN := TO_DINT(RTC.YEAR) * 10000 + TO_DINT(RTC.MONTH) * 100 + TO_DINT(RTC.DAY);")
     C.append("TIMEN := TO_INT(RTC.HOURS) * 100 + TO_INT(RTC.MINUTES);")
     C.append("(* END ONLINE *)")
-    C.append("IF WARP < 1 THEN WARP := 1; END_IF;")
-    C.append("IF WARP > 50 THEN WARP := 50; END_IF;")
-    C.append("NSUB := WARP;                       (* every sub-step is one task cycle of model time: the same result at any warp *)")
+    C.append("zWarp := WARP;")
+    C.append("IF zWarp < 1 THEN zWarp := 1; WARP := 1; END_IF;")
+    C.append("IF zWarp > 50 THEN zWarp := 50; WARP := 50; END_IF;")
+    C.append("NSUB := zWarp;                      (* every sub-step is one task cycle of model time: the same result at any warp *)")
     C.append("DTS := %s;" % f(CFG["task_ms"] / 1000.0))
     C += panel_in()
+    for lp in LOOPS:
+        C.append("z%s_SS := %s_SEEDSET;" % (lp["tag"], lp["tag"]))
     C.append("FOR iSub := 1 TO NSUB DO")
     C.append("    CLKF := CLKF + DTS;")
     C.append("    IF CLKF >= 1.0 THEN")
@@ -310,16 +327,18 @@ def main():
         C.append("    (* ---- loop %s ---- *)" % T)
         C.append("    %s_M(U := %s_C.Out, K := %s, Tau := %s, L := %s, Uref := %s, Load := %s_LOAD, GainF := %s_GAINF,"
                  % (T, T, f(m["K"]), f(m["tau"]), f(m["L"]), f(m["uref"]), T, T))
-        C.append("        Stuck := %s_STUCK, NoiseA := %s_NOISEA, Seed := %d, TS := DTS);" % (T, T, m["seed"]))
+        C.append("        Stuck := %s_STUCK, NoiseA := %s_NOISEA, Seed := %d, SeedSet := SEL(iSub = 1, 0, z%s_SS), TS := DTS);"
+                 % (T, T, m["seed"], T))
         C.append("    %s_PV := %s + %s_M.Y * %s;" % (T, f(p["pv_lo"]), T, f(span / 100.0)))
-        C.append("    %s_T(Pv := %s_PV, PvBad := %s_PVBAD, Sp := %s_C.Sp, Out := %s_C.Out, Mode := %s_C.Mode,"
-                 % (T, T, T, T, T, T))
+        C.append("    %s_T(Pv := %s_PV, PvBad := %s_PVBAD, Sp := %s_C.Sp, Out := %s_C.Out, Mode := %s_MODE,"
+                 % (T, T, T, T, T, T))   # the mode the operator set in this cycle (the PID takes it in this call)
         C.append("        OutLo := %s_OLO, OutHi := %s_OHI, Dir := %s_DIR, PvLo := %s_PVLO, PvHi := %s_PVHI, Ilk := %s_ILK, GroupBusy := %s,"
                  % (T, T, T, T, T, T, busy))
         C.append("        D0 := %s_D0, H0 := %s, TMax := %s_TMAX, Guard := %s, KpMin := %s, KpMax := %s, TiMin := %s, TiMax := %s,"
                  % (T, f(t["h"]), T, f(t["guard"]), f(t["kp_min"]), f(t["kp_max"]), f(t["ti_min"]), f(t["ti_max"])))
         C.append("        DateNow := DATEN, TimeNow := TIMEN, TS := DTS,")
-        C.append("        Kp := %s_KP, Ti := %s_TI, Td := %s_TD, Cmd := %s_CMD, Rule := %s_RULE);" % (T, T, T, T, T))
+        C.append("        Kp := %s_KP, Ti := %s_TI, Td := %s_TD, Cmd := %s_CMD, Rule := %s_RULE, TSet := 30.0, Band := 2.0);"
+                 % (T, T, T, T, T))
         C.append("    %s_zU := %s_C.Out;" % (T, T))
         C.append("    %s_C(Pv := %s_PV, PvBad := %s_PVBAD, TrkOn := %s_T.TrkOn, TrkVal := %s_T.TrkVal,"
                  % (T, T, T, T, T))
@@ -327,11 +346,13 @@ def main():
                  % (T, T, T, T, T, T))
         C.append("        SpLo := %s_PVLO, SpHi := %s_PVHI, SpRate := 0.0, OutLo := %s_OLO, OutHi := %s_OHI, BadAct := 0, TS := DTS,"
                  % (T, T, T, T))
-        C.append("        OpMode := %s_MODE, OpSp := %s_OPSP, OpOut := %s_OPOUT, OpReset := %s_RST, OpAck := %s_ACK);"
+        C.append("        OpMode := %s_MODE, OpSp := %s_OPSP, OpOut := %s_OPOUT, OpReset := %s_RST, OpAck := %s_ACK,"
                  % (T, T, T, T, T))
+        # the pins this example does not use, set in every call (a client write would stay for good)
+        C.append("        Sim := FALSE, SpExt := 0.0, SafeOut := 0.0, DevLim := 10.0, DevDly := 60.0);")
         C.append("    %s_TR(Clear := %s_T.Event = 1, Rec := %s_T.Running, E := (%s_PV - %s_C.Sp) / %s * 100.0, U := %s_C.Out, TS := DTS,"
                  % (T, T, T, T, T, f(span), T))
-        C.append("        PE := %s_PE, PU := %s_PU);" % (T, T))
+        C.append("        PE := %s_PE, PU := %s_PU, Iv0 := 1.0);" % (T, T))
         C += log_code(T, LOOPS.index(lp) + 1)
         C.append("    (* recorders *)")
         C.append("    %s_zP := (%s_PV - %s) / %s;" % (T, T, f(p["pv_lo"]), f(span / 100.0)))
@@ -379,6 +400,8 @@ def main():
         C.append("        %s_EMX := MAX(%s_EMX, ABS(%s_C.Err));" % (T, T, T))
         C.append("    END_IF;")
     C.append("END_FOR;")
+    for lp in LOOPS:
+        C.append("IF (z{t}_SS <> 0) AND ({t}_SEEDSET = z{t}_SS) THEN\n    {t}_SEEDSET := 0;               (* taken: cleared only if no client wrote another meanwhile *)\nEND_IF;".format(t=lp["tag"]))
     C.append("CLK := TO_REAL(CLKS) + CLKF;")
     C.append("")
     C.append("(* page values *)")
@@ -389,7 +412,7 @@ def main():
                          ("GOOD", "T.Good"), ("PROG", "T.Progress"), ("SETT", "T.SetT"), ("OUT0", "T.Out0"),
                          ("DZ", "T.Dz"), ("HZ", "T.Hz"), ("NOISE", "T.Noise"), ("HMIN", "T.HalfMin"), ("KU", "T.Ku"),
                          ("TU", "T.Tu"), ("AMP", "T.Amp"), ("PKP", "T.PKp"), ("PTI", "T.PTi"), ("PTD", "T.PTd"),
-                         ("CHKP", "T.ChKp"), ("CHTI", "T.ChTi"), ("CHTD", "T.ChTd"), ("CLAMP", "T.Clamp"),
+                         ("CHKP", "T.ChKp"), ("CHTI", "T.ChTi"), ("CHTD", "T.ChTd"), ("CLAMP", "T.Clamp"), ("DEAD", "T.Dead"), ("NOTD", "T.NoTd"),
                          ("VALID", "T.Valid"), ("REASON", "T.Reason"), ("REFUSED", "T.Refused"), ("OKP", "T.OldKp"),
                          ("OTI", "T.OldTi"), ("OTD", "T.OldTd"), ("HASOLD", "T.HasOld"), ("TDATE", "T.TDate"),
                          ("TTIME", "T.TTime"), ("SWING", "T.Swing")]:
@@ -398,6 +421,8 @@ def main():
     C += panel_out()
     C.append("")
     C.append("(* first cycle: every loop starts in Man at its working output, then goes to Auto without a jump *)")
+    C.append("SRCID := '';   (* build fingerprint: the sources, written by pxproj.py into the built project *)")
+    C.append("LIBID := '';   (* build fingerprint: the library blocks *)")
     C.append("IF NOT xInit THEN")
     C.append("    xInit := TRUE;")
     for lp in LOOPS:

@@ -1,0 +1,48 @@
+{
+ "test": "G1",
+ "what": "output limit OutHi narrowed during the relay to Out0 + Dz / 2: the test ends (no result), the output never above the new limit",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "fca5c8c5+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 18:01",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "no result (step 4 never reached)",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "the test ended (Aborted)",
+   "value": 9,
+   "limit": "= 9",
+   "pass": true
+  },
+  {
+   "check": "highest output after the narrowing - the new limit, %",
+   "value": -1.94,
+   "limit": "..0.001",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "before": {
+   "A_OUT0": 50.00164,
+   "A_DZ": 10.0,
+   "A_KU": 0.0,
+   "A_VALID": false
+  },
+  "limit": 55.00164,
+  "end": {
+   "A_OUT": 50.09886,
+   "A_STEP": 9,
+   "A_REASON": 9
+  },
+  "out_max": 53.06158
+ },
+ "verdict": "PASS"
+}

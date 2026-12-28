@@ -1,0 +1,44 @@
+{
+ "test": "G9",
+ "what": "PV noise so high that 2 h reaches the PV guard: refused before the valve moves",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_020121 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "dd5a544c+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-28 02:14",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "2 h at least the guard (the stimulus works), %",
+   "value": 11.649,
+   "limit": "10.0..",
+   "pass": true
+  },
+  {
+   "check": "the relay never started (no step 3)",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "ended with reason 19 (too noisy for the guard)",
+   "value": 19,
+   "limit": "= 19",
+   "pass": true
+  }
+ ],
+ "notes": [
+  "noise measured 1.94 %, h 5.82 %, guard 10 %"
+ ],
+ "data": {
+  "A_STEP": 9,
+  "A_SEQ": 129,
+  "A_REASON": 19,
+  "A_REFUSED": 0,
+  "A_HZ": 5.824703,
+  "A_NOISE": 1.941568,
+  "A_J0": 0.0
+ },
+ "verdict": "PASS"
+}

@@ -2,10 +2,12 @@
  "test": "T2",
  "what": "model B: Ku 1.9..3.8, Tu 17..27 s",
  "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
- "commit": "c6d4cd8",
+ "commit": "fca5c8c5+uncommitted",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 20:20",
+ "date": "2026-12-27 18:01",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
  "checks": [
   {
    "check": "steps 1 -> 2 -> 3 -> 4 in order",
@@ -70,7 +72,9 @@
   "TI": 120.0,
   "TD": 0.0,
   "NOISE": 2.468722e-07,
-  "CLAMP": false
+  "CLAMP": false,
+  "DEAD": 5.2,
+  "NOTD": false
  },
  "verdict": "PASS"
 }

@@ -1,0 +1,32 @@
+{
+ "test": "G7",
+ "what": "the loop's interlock (enable off) in the high half of the relay: the tuner lets go in the same cycle, test ended (6)",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "e139cf23+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 21:37",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "the tuner no longer drives after one cycle",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "Aborted, reason 6",
+   "value": 6,
+   "limit": "= 6",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "A_TRK": false,
+  "A_STEP": 9,
+  "A_REASON": 6
+ },
+ "verdict": "PASS"
+}

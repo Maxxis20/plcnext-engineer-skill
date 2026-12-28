@@ -1,0 +1,57 @@
+{
+ "test": "G13",
+ "what": "span (PvHi 100 -> 150) or direction changed while a result waits: Apply refused (21), the controller's Kp unchanged",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "1c34e9c+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-26 07:22",
+ "checks": [
+  {
+   "check": "span changed: Kp unchanged by Apply",
+   "value": 0.093,
+   "limit": "= 0.0",
+   "pass": false
+  },
+  {
+   "check": "span changed: refused 21",
+   "value": 0,
+   "limit": "= 21",
+   "pass": false
+  },
+  {
+   "check": "direction changed: Kp unchanged by Apply",
+   "value": 0.095,
+   "limit": "= 0.0",
+   "pass": false
+  },
+  {
+   "check": "direction changed: refused 21",
+   "value": 0,
+   "limit": "= 21",
+   "pass": false
+  }
+ ],
+ "notes": [],
+ "data": {
+  "span": {
+   "kp_before": 2.0,
+   "after_apply": {
+    "A_KP": 2.093149,
+    "A_STEP": 0,
+    "A_REFUSED": 0,
+    "A_PKP": 2.093149
+   }
+  },
+  "direction": {
+   "kp_before": 2.0,
+   "after_apply": {
+    "A_KP": 2.094922,
+    "A_STEP": 0,
+    "A_REFUSED": 0,
+    "A_PKP": 2.094922
+   }
+  }
+ },
+ "verdict": "FAIL"
+}

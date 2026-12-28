@@ -2805,6 +2805,17 @@ FOR iSub := 1 TO NSUB DO
     END_IF;
     CLK := TO_REAL(CLKS) + zFrac;
 
+    (* ---- Station 1: fixed configuration values, before any call that reads them ---- *)
+    S1LT_Sim := FALSE;
+    S1LT_Supp := FALSE;
+    S1LT_SubstMode := 0;
+    S1_DsValid := TRUE;
+    S1LIC_Dir := TRUE;
+    S1LIC_Sim := FALSE;
+    S1LIC_BadAct := 0;
+    S1P1_Vsd := TRUE;
+    S1P2_Vsd := TRUE;
+    S1P3_Vsd := FALSE;
     (* ---- Station 1: FB_WELL ---- *)
     S1W_Clk := CLK;
     S1W_QUp := 0.0;
@@ -3364,6 +3375,17 @@ FOR iSub := 1 TO NSUB DO
     S1T_Age := fbS1T.Age;
     S1_OvAP := TO_INT(S1T_R6) / 256;
     S1_OvHold := (TO_INT(S1T_R6) MOD 256) >= 128;
+    (* ---- Station 2: fixed configuration values, before any call that reads them ---- *)
+    S2LT_Sim := FALSE;
+    S2LT_Supp := FALSE;
+    S2LT_SubstMode := 0;
+    S2_DsValid := TRUE;
+    S2LIC_Dir := TRUE;
+    S2LIC_Sim := FALSE;
+    S2LIC_BadAct := 0;
+    S2P1_Vsd := TRUE;
+    S2P2_Vsd := TRUE;
+    S2P3_Vsd := FALSE;
     (* ---- Station 2: FB_WELL ---- *)
     S2W_Clk := CLK;
     S2W_QUp := S1W_QOut;
@@ -3923,6 +3945,17 @@ FOR iSub := 1 TO NSUB DO
     S2T_Age := fbS2T.Age;
     S2_OvAP := TO_INT(S2T_R6) / 256;
     S2_OvHold := (TO_INT(S2T_R6) MOD 256) >= 128;
+    (* ---- Station 3: fixed configuration values, before any call that reads them ---- *)
+    S3LT_Sim := FALSE;
+    S3LT_Supp := FALSE;
+    S3LT_SubstMode := 0;
+    S3_DsValid := FALSE;
+    S3LIC_Dir := TRUE;
+    S3LIC_Sim := FALSE;
+    S3LIC_BadAct := 0;
+    S3P1_Vsd := TRUE;
+    S3P2_Vsd := TRUE;
+    S3P3_Vsd := FALSE;
     (* ---- Station 3: FB_WELL ---- *)
     S3W_Clk := CLK;
     S3W_QUp := S2W_QOut;

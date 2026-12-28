@@ -2,10 +2,12 @@
  "test": "T4",
  "what": "model A, calm PI applied: 10 % set value step, overshoot <= 5 %, inside +- 0.5 % within 6 Tu",
  "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
- "commit": "c6d4cd8",
+ "commit": "",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 20:20",
+ "date": "2026-12-27 21:40",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
  "checks": [
   {
    "check": "result reached",
@@ -38,15 +40,15 @@
    "pass": true
   },
   {
-   "check": "inside +- 0.5 % of span within 6 Tu (286 s), s",
-   "value": 202.1,
-   "limit": "..286.4",
+   "check": "inside +- 0.5 % of span within 6 Tu (287 s), s",
+   "value": 202.5,
+   "limit": "..286.8",
    "pass": true
   },
   {
-   "check": "no lasting oscillation: inside the band for the rest of 573 s",
-   "value": 370.9,
-   "limit": "286.399..",
+   "check": "no lasting oscillation: inside the band for the rest of 574 s",
+   "value": 371.2,
+   "limit": "286.799..",
    "pass": true
   }
  ],
@@ -55,44 +57,47 @@
   "tune": {
    "STEP": 4,
    "SEQ": 1234,
-   "KU": 6.703751,
-   "TU": 47.73333,
-   "AMP": 1.964006,
+   "KU": 6.698152,
+   "TU": 47.8,
+   "AMP": 1.965541,
    "HZ": 0.5,
    "DZ": 10.0,
-   "OUT0": 49.98831,
+   "OUT0": 50.00164,
    "CYC": 4,
-   "HMIN": 23.8,
-   "J0": 9.998905,
+   "HMIN": 23.9,
+   "J0": -9.999846,
    "JB": 0.0,
    "REASON": 0,
    "REFUSED": 0,
-   "PKP": 2.094922,
-   "PTI": 105.0133,
+   "PKP": 2.093173,
+   "PTI": 105.16,
    "PTD": 0.0,
-   "RUNT": 258.0,
+   "RUNT": 234.3,
    "RMAX": 51.97071,
-   "RMIN": 48.02989,
+   "RMIN": 0.0,
    "KP": 2.0,
    "TI": 120.0,
    "TD": 0.0,
-   "NOISE": 9.947308e-05,
-   "CLAMP": false
+   "NOISE": 1.394796e-05,
+   "CLAMP": false,
+   "DEAD": 11.7,
+   "NOTD": false
   },
   "applied": {
-   "A_KP": 2.094922,
-   "A_TI": 105.0133,
+   "A_KP": 2.093173,
+   "A_TI": 105.16,
    "A_TD": 0.0,
-   "A_PKP": 2.094922,
-   "A_PTI": 105.0133,
+   "A_PKP": 2.093173,
+   "A_PTI": 105.16,
    "A_PTD": 0.0,
    "A_HASOLD": true,
    "A_OKP": 2.0,
    "A_STEP": 0
   },
   "overshoot_pct": 0.0,
-  "settle_s": 202.1,
-  "Tu": 47.73333
+  "settle_s": 202.5,
+  "Tu": 47.8,
+  "rt_at_step_s": 0.1
  },
  "verdict": "PASS"
 }

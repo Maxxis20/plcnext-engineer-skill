@@ -2,10 +2,12 @@
  "test": "T11",
  "what": "noise +- 0.3 % of span on the PV: h rises to 3 x noise, no half cycle shorter than L, result inside the T1 limits widened by a quarter (Ku 4.4..13.75, Tu 28.8..70 s)",
  "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
- "commit": "c6d4cd8",
+ "commit": "fca5c8c5+uncommitted",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 20:20",
+ "date": "2026-12-27 18:01",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
  "checks": [
   {
    "check": "Result",
@@ -15,31 +17,31 @@
   },
   {
    "check": "noise measured, % of span (0.3 injected)",
-   "value": 0.304,
+   "value": 0.299,
    "limit": "0.2..0.35",
    "pass": true
   },
   {
    "check": "h = 3 x the measured noise, %",
-   "value": 0.911,
+   "value": 0.897,
    "limit": "0.6..1.05",
    "pass": true
   },
   {
    "check": "no half cycle shorter than L = 10 s, shortest",
-   "value": 25.7,
+   "value": 25.1,
    "limit": "10.0..",
    "pass": true
   },
   {
    "check": "Ku",
-   "value": 5.944,
+   "value": 6.093,
    "limit": "4.4..13.75",
    "pass": true
   },
   {
    "check": "Tu, s",
-   "value": 52.167,
+   "value": 51.367,
    "limit": "28.8..70.0",
    "pass": true
   }
@@ -48,29 +50,31 @@
  "data": {
   "STEP": 4,
   "SEQ": 1234,
-  "KU": 5.944373,
-  "TU": 52.16667,
-  "AMP": 2.32749,
-  "HZ": 0.910697,
+  "KU": 6.092577,
+  "TU": 51.36667,
+  "AMP": 2.274084,
+  "HZ": 0.8967212,
   "DZ": 10.0,
-  "OUT0": 50.10585,
+  "OUT0": 49.89459,
   "CYC": 4,
-  "HMIN": 25.7,
-  "J0": -9.705778,
+  "HMIN": 25.1,
+  "J0": 9.746897,
   "JB": 0.0,
   "REASON": 0,
   "REFUSED": 0,
-  "PKP": 1.857616,
-  "PTI": 114.7667,
+  "PKP": 1.90393,
+  "PTI": 113.0067,
   "PTD": 0.0,
-  "RUNT": 255.5,
-  "RMAX": 53.0731,
+  "RUNT": 276.2,
+  "RMAX": 52.37809,
   "RMIN": 38.74651,
   "KP": 2.0,
   "TI": 120.0,
   "TD": 0.0,
-  "NOISE": 0.3035657,
-  "CLAMP": false
+  "NOISE": 0.2989071,
+  "CLAMP": false,
+  "DEAD": 13.4,
+  "NOTD": false
  },
  "verdict": "PASS"
 }

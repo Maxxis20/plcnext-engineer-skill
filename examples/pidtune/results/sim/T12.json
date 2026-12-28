@@ -2,10 +2,12 @@
  "test": "T12",
  "what": "Out0 95 %: d cut to 5 %, runs; Out0 99 %: start refused; a < 2 h is no result (reason 10); reverse-acting copy passes T1; Undo after Apply; result and proposal survive a restart",
  "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
- "commit": "1adad1a",
+ "commit": "fca5c8c5+uncommitted",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 22:17",
+ "date": "2026-12-27 18:01",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
  "checks": [
   {
    "check": "Out0 95 %: Out0",
@@ -249,15 +251,15 @@
   "out95": {
    "STEP": 4,
    "SEQ": 1234,
-   "KU": 5.895214,
+   "KU": 5.895215,
    "TU": 58.1,
-   "AMP": 1.203883,
+   "AMP": 1.203882,
    "HZ": 0.5,
-   "DZ": 5.070605,
+   "DZ": 5.070601,
    "OUT0": 94.9294,
    "CYC": 4,
    "HMIN": 28.7,
-   "J0": 5.063989,
+   "J0": 5.063986,
    "JB": 0.0,
    "REASON": 0,
    "REFUSED": 0,
@@ -265,27 +267,29 @@
    "PTI": 127.82,
    "PTD": 0.0,
    "RUNT": 308.7,
-   "RMAX": 51.19311,
-   "RMIN": 0.0,
+   "RMAX": 52.37809,
+   "RMIN": 35.97926,
    "KP": 2.0,
    "TI": 120.0,
    "TD": 0.0,
-   "NOISE": 0.0006009123,
-   "CLAMP": false
+   "NOISE": 0.0006008831,
+   "CLAMP": false,
+   "DEAD": 13.4,
+   "NOTD": false
   },
   "out99": {
    "A_STEP": 0,
    "A_REFUSED": 14,
    "A_LEV": 4,
    "A_TRK": false,
-   "A_EVN": 3
+   "A_EVN": 29
   },
   "a_under_2h": {
    "STEP": 9,
    "SEQ": 1239,
-   "KU": 5.895214,
+   "KU": 5.895215,
    "TU": 58.1,
-   "AMP": 1.203883,
+   "AMP": 1.203882,
    "HZ": 0.5,
    "DZ": 3.0,
    "OUT0": 50.15625,
@@ -300,12 +304,14 @@
    "PTD": 0.0,
    "RUNT": 349.1,
    "RMAX": 65.13188,
-   "RMIN": 0.0,
+   "RMIN": 35.97926,
    "KP": 2.0,
    "TI": 120.0,
    "TD": 0.0,
    "NOISE": 0.001329829,
-   "CLAMP": false
+   "CLAMP": false,
+   "DEAD": 13.4,
+   "NOTD": false
   },
   "reverse": {
    "STEP": 4,
@@ -332,7 +338,9 @@
    "TI": 120.0,
    "TD": 0.0,
    "NOISE": 0.0,
-   "CLAMP": false
+   "CLAMP": false,
+   "DEAD": 11.7,
+   "NOTD": false
   },
   "restart": {
    "before": {

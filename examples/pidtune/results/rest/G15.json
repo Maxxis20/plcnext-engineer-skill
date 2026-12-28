@@ -1,0 +1,17 @@
+{
+ "test": "G15",
+ "what": "a group lock left over while no test runs (a client sets the other tuner's Running): starts are not refused for ever. Here: the group lock is not stored, it is the OR of the other tuners' Running in every call; loops A, B, R are in groups of their own",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_020121 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "dd5a544c+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-28 02:14",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [],
+ "notes": [
+  "offline only (memory write)"
+ ],
+ "data": {},
+ "verdict": "NOT RUN"
+}

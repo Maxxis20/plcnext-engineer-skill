@@ -1,0 +1,40 @@
+{
+ "test": "G5",
+ "what": "Abort, Man and a manual output of 40 % written in the same cycle during the relay: the manual output stands",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "e139cf23+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 21:35",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "the test ended",
+   "value": 9,
+   "limit": "= 9",
+   "pass": true
+  },
+  {
+   "check": "in Man",
+   "value": 1,
+   "limit": "= 1",
+   "pass": true
+  },
+  {
+   "check": "the output 30 s later, %",
+   "value": 40.0,
+   "limit": "39.99..40.01",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "A_OUT": 40.0,
+  "A_MODE": 1,
+  "A_STEP": 9,
+  "A_REASON": 1,
+  "A_OPOUT": 40.0
+ },
+ "verdict": "PASS"
+}

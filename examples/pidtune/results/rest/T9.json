@@ -1,11 +1,13 @@
 {
  "test": "T9",
  "what": "operator: Abort button -> Aborted 'operator', hand-back; then Man in mid-test -> Aborted 'mode changed', the operator's manual output stands",
- "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_193859 (page REST interface, PIDTUNE_WARP=10)",
- "commit": "fe7a0eb",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "43bb1230+uncommitted",
  "warp": 10,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 19:45",
+ "date": "2026-12-27 21:17",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
  "checks": [
   {
    "check": "Abort button: Aborted",

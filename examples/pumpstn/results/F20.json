@@ -1,13 +1,13 @@
 {
  "test": "F20",
  "doc": "a dead transmitter and an almost shut main together: the flow meter is not blamed from the pressure",
- "build": "PUMPSTN_074253",
+ "build": "PUMPSTN_173431",
  "backend": "controller",
- "date": "2026-12-27 09:14",
- "sources": "3daba7112c5e",
- "library": "blocks bfd35e4fb5ab",
- "wall_s": 293.0,
- "model_s": 1795,
+ "date": "2026-12-27 19:03",
+ "sources": "cfa369afcc75",
+ "library": "blocks 235248157572",
+ "wall_s": 253.9,
+ "model_s": 1400,
  "pass": true,
  "checks": [
   {
@@ -17,7 +17,6 @@
     "no fm"
    ],
    "got": [
-    "cap15",
     "hifloat",
     "lt",
     "ovf"
@@ -38,10 +37,9 @@
     "no fm"
    ],
    "got": [
-    250,
+    242,
     0,
     [
-     "cap15",
      "dry",
      "lofl",
      "lt",

@@ -6,16 +6,29 @@
      proposal goes back as Pband = span / PKpN. Ti is seconds on both sides. The PI has no D: rule 3 is not offered;
    - Apply keeps the old values, Undo (one level) puts them back; all retained, put back after a restart. *)
 
+(* the in-out pins are read once, here: a client's write in the middle of the call cannot reach the logic;
+   at the end a pin the block changed is written back, unless a client wrote it meanwhile (then the next call
+   takes that value) *)
+ioPband := Pband;
+ioTi := Ti;
+ioCmd := Cmd;
+ioRule := Rule;
+inPband := ioPband;
+inTi := ioTi;
+inCmd := ioCmd;
+inRule := ioRule;
+
+
 IF zFirst THEN
     IF rSet THEN
-        Pband := rPb;
-        Ti := rTi;
-        Rule := rRule;
+        ioPband := rPb;
+        ioTi := rTi;
+        ioRule := rRule;
     END_IF;
     zFirst := FALSE;
 END_IF;
-IF (Rule < 1) OR (Rule > 2) THEN
-    Rule := 1;
+IF (ioRule < 1) OR (ioRule > 2) THEN
+    ioRule := 1;
 END_IF;
 
 zSpan := PvHi - PvLo;
@@ -28,29 +41,29 @@ ELSE
     zE := (Sp - Pv) / zSpan * 100.0;
 END_IF;
 
-zStart := Cmd = 1;
-zAbort := Cmd = 2;
+zStart := ioCmd = 1;
+zAbort := ioCmd = 2;
 zClose := FALSE;
 Event := 0;
-IF (Cmd = 3) AND zCore.Valid AND (zCore.Step = 4) THEN       (* only in Result: never in Idle, after an abort or twice *)
-    rOldPb := Pband;
-    rOldTi := Ti;
+IF (ioCmd = 3) AND zCore.Valid AND (zCore.Step = 4) THEN       (* only in Result: never in Idle, after an abort or twice *)
+    rOldPb := ioPband;
+    rOldTi := ioTi;
     rHasOld := TRUE;
-    Pband := PPband;
-    Ti := PTi;
+    ioPband := PPband;
+    ioTi := PTi;
     Event := 5;
     zClose := TRUE;
-ELSIF (Cmd = 4) AND rHasOld AND NOT zCore.Running THEN
-    Pband := rOldPb;
-    Ti := rOldTi;
+ELSIF (ioCmd = 4) AND rHasOld AND NOT zCore.Running THEN
+    ioPband := rOldPb;
+    ioTi := rOldTi;
     rHasOld := FALSE;
     Event := 6;
 END_IF;
-Cmd := 0;
+ioCmd := 0;
 
 zCore(Start := zStart, Cancel := zAbort OR zClose, E := zE, U := Out, OutLo := OutLo, OutHi := OutHi,
       Auto := Auto, PvBad := PvBad, Held := Ilk, GroupBusy := GroupBusy,
-      D0 := D0, H0 := H0, TSet := TSet, Band := Band, TMax := TMax, Guard := Guard, Rule := Rule,
+      D0 := D0, H0 := H0, TSet := TSet, Band := Band, TMax := TMax, Guard := Guard, Rule := ioRule,
       KpMin := KpMin, KpMax := KpMax, TiMin := TiMin, TiMax := TiMax, TS := TS);
 
 IF zCore.Event = 2 THEN
@@ -87,8 +100,8 @@ Refused := zCore.Refused;
 (* units: normalised gain -> proportional band of the PI *)
 PKpN := zCore.PKp;
 PTi := zCore.PTi;
-IF Pband > 0.0 THEN
-    KpN := zSpan / Pband;
+IF ioPband > 0.0 THEN
+    KpN := zSpan / ioPband;
 ELSE
     KpN := 0.0;
 END_IF;
@@ -100,8 +113,8 @@ END_IF;
 ChPb := 0.0;
 ChTi := 0.0;
 IF Valid THEN
-    IF Pband > 0.0 THEN ChPb := (PPband - Pband) / Pband * 100.0; END_IF;
-    IF Ti > 0.0 THEN ChTi := (PTi - Ti) / Ti * 100.0; END_IF;
+    IF ioPband > 0.0 THEN ChPb := (PPband - ioPband) / ioPband * 100.0; END_IF;
+    IF ioTi > 0.0 THEN ChTi := (PTi - ioTi) / ioTi * 100.0; END_IF;
 END_IF;
 IF Valid AND (zCore.Dz > 0.0) THEN
     Swing := Amp * D0 / zCore.Dz;   (* the last test scaled to the present relay amplitude *)
@@ -109,12 +122,26 @@ ELSE
     Swing := Guard;                 (* unknown: at most the PV guard, where the test stops *)
 END_IF;
 
-rPb := Pband;
-rTi := Ti;
-rRule := Rule;
+rPb := ioPband;
+rTi := ioTi;
+rRule := ioRule;
 rSet := TRUE;
 OldPb := rOldPb;
 OldTi := rOldTi;
 HasOld := rHasOld;
 TDate := rDate;
 TTime := rTime;
+
+(* ---- in-out pins back ---- *)
+IF (ioPband <> inPband) AND (Pband = inPband) THEN
+    Pband := ioPband;
+END_IF;
+IF (ioTi <> inTi) AND (Ti = inTi) THEN
+    Ti := ioTi;
+END_IF;
+IF (ioCmd <> inCmd) AND (Cmd = inCmd) THEN
+    Cmd := ioCmd;
+END_IF;
+IF (ioRule <> inRule) AND (Rule = inRule) THEN
+    Rule := ioRule;
+END_IF;

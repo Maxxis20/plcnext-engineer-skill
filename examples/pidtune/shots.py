@@ -7,6 +7,7 @@ import os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bench as BM
+import hmi
 
 B = BM.bench()
 OUT = os.path.join(HERE, "img", "controller")
@@ -45,7 +46,7 @@ def wait(cond, names, s=1800):
         sys.exit("shots: state not reached: %s" % v)
 
 
-B.write(PSEL=0, A_CMD=2, B_CMD=2, R_CMD=2)
+B.write(A_CMD=2, B_CMD=2, R_CMD=2)
 B.run(30)
 B.write(B_CMD=1)
 wait(lambda v: v["B_STEP"] == 3 and v["B_CYC"] >= 1, ["B_STEP", "B_CYC"])
@@ -53,30 +54,30 @@ shot("1-plant-page-tune-marker")
 wait(lambda v: v["B_STEP"] in (4, 9), ["B_STEP"])
 B.write(B_CMD=3)
 B.run(30)
-B.write(PSEL=1)
+subprocess.run([PXE, "tap"] + [str(c) for c in hmi.info_xy(1)], check=True, stdout=subprocess.DEVNULL)   # loop A's page
 B.run(2)
 shot("2-popup-idle")
-B.write(Q_ASK=True)
+B.write(QA_ASK=True)
 B.run(1)
 shot("3-popup-start-question")
-B.write(Q_CMD=1)
+B.write(QA_CMD=1)
 wait(lambda v: v["A_STEP"] == 3 and v["A_CYC"] >= 3, ["A_STEP", "A_CYC"])
 shot("4-popup-relay-trend")
 wait(lambda v: v["A_STEP"] in (4, 9), ["A_STEP"])
 B.run(2)
 shot("5-popup-result-proposal")
-B.write(Q_CMD=3)
+B.write(QA_CMD=3)
 B.run(2)
 shot("6-popup-applied-undo")
-B.write(Q_CMD=1)
+B.write(QA_CMD=1)
 wait(lambda v: v["A_STEP"] == 3 and v["A_CYC"] >= 1, ["A_STEP", "A_CYC"])
-B.write(Q_CMD=2)
+B.write(QA_CMD=2)
 B.run(2)
 shot("7-popup-aborted")
-B.write(Q_CMD=2)
+B.write(QA_CMD=2)
 B.run(1)
-B.write(Q_CMD=4)                                  # Undo: loop A back to its first tuning
+B.write(QA_CMD=4)                                  # Undo: loop A back to its first tuning
 B.run(1)
-B.write(PSEL=0)
+subprocess.run([PXE, "tap"] + [str(c) for c in hmi.CLOSE_XY], check=True, stdout=subprocess.DEVNULL)    # back to Loops
 B.run(2)
 shot("8-plant-page-log")

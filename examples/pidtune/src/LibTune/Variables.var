@@ -60,6 +60,8 @@ VAR_OUTPUT
     ChTi : REAL;
     ChTd : REAL;
     Clamp : BOOL;
+    Dead : REAL;                    (* s from a relay switch to the turn of the PV *)
+    NoTd : BOOL;                    (* PID rule: Td 0 because of a long dead time *)
     Valid : BOOL;
     Reason : INT;
     Refused : INT;
@@ -74,6 +76,16 @@ VAR_OUTPUT
 END_VAR
 
 VAR
+    ioKp : REAL;                    (* the pin's value in this call *)
+    inKp : REAL;                    (* the pin as read at the start of the call *)
+    ioTi : REAL;                    (* the pin's value in this call *)
+    inTi : REAL;                    (* the pin as read at the start of the call *)
+    ioTd : REAL;                    (* the pin's value in this call *)
+    inTd : REAL;                    (* the pin as read at the start of the call *)
+    ioCmd : INT;                    (* the pin's value in this call *)
+    inCmd : INT;                    (* the pin as read at the start of the call *)
+    ioRule : INT;                    (* the pin's value in this call *)
+    inRule : INT;                    (* the pin as read at the start of the call *)
     zCore : TuneCore;
     zSpan : REAL;
     zE : REAL;
@@ -81,6 +93,10 @@ VAR
     zAbort : BOOL;
     zClose : BOOL;
     zFirst : BOOL := TRUE;
+    zFitK : BOOL;                   (* the retained tuning fits (numbers, Kp > 0, Ti 0 or >= 0.1 s, Td >= 0) *)
+    zFitO : BOOL;                   (* the kept old values fit *)
+    zFitP : BOOL;                   (* the proposal fits *)
+    zRefT : INT;                    (* Apply / Undo refused: 21 span or direction changed, 22 values that do not fit *)
 END_VAR
 
 VAR RETAIN
@@ -95,4 +111,7 @@ VAR RETAIN
     rHasOld : BOOL;
     rDate : DINT;
     rTime : INT;
+    rPvLo : REAL;                   (* the span and direction of the last result *)
+    rPvHi : REAL;
+    rDir : BOOL;
 END_VAR

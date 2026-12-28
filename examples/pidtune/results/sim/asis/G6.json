@@ -1,0 +1,42 @@
+{
+ "test": "G6",
+ "what": "Abort just after a refused start (loop in Man): the next test does not end at once",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "1c34e9c+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-26 07:22",
+ "checks": [
+  {
+   "check": "the start was refused 11",
+   "value": 11,
+   "limit": "= 11",
+   "pass": true
+  },
+  {
+   "check": "the next test runs on into its second relay cycle",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "steps 1 -> 2 -> 3, no abort",
+   "value": 123,
+   "limit": "= 123",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "refused": {
+   "A_REFUSED": 11,
+   "A_STEP": 0
+  },
+  "next": {
+   "A_STEP": 3,
+   "A_SEQ": 123,
+   "A_REASON": 0
+  }
+ },
+ "verdict": "PASS"
+}

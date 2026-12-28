@@ -36,5 +36,8 @@ IF zW > 599 THEN
 END_IF;
 zYss := K * zUe + Load;
 YClean := zYss + (YClean - zYss) * EXP(-TS / MAX(Tau, 0.1));
+IF SeedSet > 0 THEN
+    zSeed := SeedSet;
+END_IF;
 zSeed := (zSeed * 75 + 74) MOD 65537;
 Y := YClean + NoiseA * (2.0 * TO_REAL(zSeed) / 65536.0 - 1.0);

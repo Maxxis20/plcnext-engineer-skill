@@ -1,0 +1,40 @@
+{
+ "test": "G2",
+ "what": "PV bad in the high half of the relay, the PID set to hold on a bad PV (BadAct 0): it holds the output from before the test (Out0), not the relay's level",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "7772187c+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 21:33",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "Aborted, reason 2 PV bad",
+   "value": 2,
+   "limit": "= 2",
+   "pass": true
+  },
+  {
+   "check": "output held 20 s later - Out0, %",
+   "value": 0.0,
+   "limit": "..1.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "before": {
+   "A_OUT": 60.00107,
+   "A_OUT0": 50.00107,
+   "A_DZ": 10.0
+  },
+  "after_20s": {
+   "A_OUT": 50.00107,
+   "A_STEP": 9,
+   "A_REASON": 2,
+   "A_TRK": false
+  }
+ },
+ "verdict": "PASS"
+}

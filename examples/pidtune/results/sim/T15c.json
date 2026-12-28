@@ -1,0 +1,2349 @@
+{
+ "test": "T15c",
+ "what": "dead-time rule (rule 3) on models A and B with noise 0.6 / 0.8 / 1 / 1.2 / 1.4 % of span, each from 8 start values of the noise generator: a result that sorts right and settles, or the guard's refusal (reason 3)",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "1ec289ed+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 18:10",
+ "sources": "669fe7e3b0eb",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "A noise 0.6 seed 11 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.1 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.15,
+   "limit": "9.3..25.8",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.19
+   ],
+   "limit": "= (False, 8.19)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.878, Tu 51.6 s: Kp 2.672, Ti 113.5, Td 8.2): swing of the error shrinks over 2-Tu windows, last / second ([1.27, 0.88, 0.7, 0.68, 0.62, 0.69, 0.64, 0.64, 0.65, 0.65, 0.59]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.59,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 seed 101 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 12.7 s after a relay switch, model dead time 10 s (0.24 Tu)",
+   "value": 12.75,
+   "limit": "9.3..26.36667",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.37
+   ],
+   "limit": "= (False, 8.37)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.698, Tu 52.7 s: Kp 2.590, Ti 116.0, Td 8.4): swing of the error shrinks over 2-Tu windows, last / second ([1.51, 0.97, 0.73, 0.68, 0.69, 0.66, 0.65, 0.63, 0.64, 0.6, 0.64]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.64,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 seed 2003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 12.1 s after a relay switch, model dead time 10 s (0.23 Tu)",
+   "value": 12.15,
+   "limit": "9.3..26.61667",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.45
+   ],
+   "limit": "= (False, 8.45)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.736, Tu 53.2 s: Kp 2.607, Ti 117.1, Td 8.4): swing of the error shrinks over 2-Tu windows, last / second ([1.28, 0.82, 0.79, 0.66, 0.64, 0.63, 0.64, 0.62, 0.64, 0.62, 0.62]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.62,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 seed 4001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.5 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.5,
+   "limit": "9.3..27.23333",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.646
+   ],
+   "limit": "= (False, 8.646)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.728, Tu 54.5 s: Kp 2.604, Ti 119.8, Td 8.6): swing of the error shrinks over 2-Tu windows, last / second ([1.18, 0.85, 0.73, 0.64, 0.62, 0.7, 0.65, 0.6, 0.6, 0.63, 0.64]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.64,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 seed 9001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.4 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.35,
+   "limit": "9.3..26.36667",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.37
+   ],
+   "limit": "= (False, 8.37)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.737, Tu 52.7 s: Kp 2.608, Ti 116.0, Td 8.4): swing of the error shrinks over 2-Tu windows, last / second ([1.23, 0.84, 0.72, 0.66, 0.64, 0.64, 0.64, 0.6, 0.68, 0.65, 0.63]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.63,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 seed 17003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 12.6 s after a relay switch, model dead time 10 s (0.24 Tu)",
+   "value": 12.55,
+   "limit": "9.3..25.75",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.175
+   ],
+   "limit": "= (False, 8.175)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.890, Tu 51.5 s: Kp 2.677, Ti 113.3, Td 8.2): swing of the error shrinks over 2-Tu windows, last / second ([1.14, 0.77, 0.68, 0.67, 0.63, 0.65, 0.65, 0.63, 0.61, 0.65, 0.6]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.6,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 seed 30011 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 12.9 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 12.95,
+   "limit": "9.3..25.9",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.222
+   ],
+   "limit": "= (False, 8.222)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.970, Tu 51.8 s: Kp 2.714, Ti 114.0, Td 8.2): swing of the error shrinks over 2-Tu windows, last / second ([1.27, 0.83, 0.71, 0.67, 0.6, 0.63, 0.61, 0.63, 0.6, 0.62, 0.65]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.65,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 seed 50021 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.5 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.45,
+   "limit": "9.3..26.81667",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.513
+   ],
+   "limit": "= (False, 8.513)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.704, Tu 53.6 s: Kp 2.593, Ti 118.0, Td 8.5): swing of the error shrinks over 2-Tu windows, last / second ([1.26, 0.85, 0.7, 0.66, 0.65, 0.61, 0.66, 0.61, 0.62, 0.61, 0.62]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.62,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 seed 11 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.1 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.15,
+   "limit": "9.3..25.8",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.19
+   ],
+   "limit": "= (False, 8.19)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.841, Tu 51.6 s: Kp 2.655, Ti 113.5, Td 8.2): swing of the error shrinks over 2-Tu windows, last / second ([1.52, 1.1, 0.92, 0.9, 0.83, 0.91, 0.85, 0.85, 0.87, 0.87, 0.79]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.79,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 seed 101 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.1 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.1,
+   "limit": "9.3..25.85",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.206
+   ],
+   "limit": "= (False, 8.206)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.942, Tu 51.7 s: Kp 2.701, Ti 113.7, Td 8.2): swing of the error shrinks over 2-Tu windows, last / second ([1.62, 1.12, 0.96, 0.84, 0.88, 0.92, 0.9, 0.83, 0.78, 0.83, 0.82]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.82,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 seed 2003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 12.1 s after a relay switch, model dead time 10 s (0.23 Tu)",
+   "value": 12.15,
+   "limit": "9.3..26.61667",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.45
+   ],
+   "limit": "= (False, 8.45)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.735, Tu 53.2 s: Kp 2.607, Ti 117.1, Td 8.4): swing of the error shrinks over 2-Tu windows, last / second ([1.51, 1.09, 0.95, 0.86, 0.87, 0.85, 0.84, 0.94, 0.88, 0.89, 0.84]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.84,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 seed 4001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.8 s after a relay switch, model dead time 10 s (0.26 Tu)",
+   "value": 13.85,
+   "limit": "9.3..27.15",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.619
+   ],
+   "limit": "= (False, 8.619)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.861, Tu 54.3 s: Kp 2.664, Ti 119.5, Td 8.6): swing of the error shrinks over 2-Tu windows, last / second ([1.46, 1.09, 0.95, 0.84, 0.82, 0.93, 0.87, 0.8, 0.8, 0.85, 0.86]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.86,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 seed 9001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.4 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.35,
+   "limit": "9.3..26.36667",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.37
+   ],
+   "limit": "= (False, 8.37)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.745, Tu 52.7 s: Kp 2.611, Ti 116.0, Td 8.4): swing of the error shrinks over 2-Tu windows, last / second ([1.51, 1.11, 0.96, 0.91, 0.84, 0.83, 0.82, 0.87, 0.83, 0.77, 0.84]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.84,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 seed 17003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.1 s after a relay switch, model dead time 10 s (0.26 Tu)",
+   "value": 13.1,
+   "limit": "9.3..25.58333",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.122
+   ],
+   "limit": "= (False, 8.122)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.996, Tu 51.2 s: Kp 2.726, Ti 112.6, Td 8.1): swing of the error shrinks over 2-Tu windows, last / second ([1.3, 1.06, 1.0, 0.87, 0.8, 0.83, 0.84, 0.85, 0.9, 0.88, 0.84]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.84,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 seed 30011 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 12.9 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 12.95,
+   "limit": "9.3..25.9",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.222
+   ],
+   "limit": "= (False, 8.222)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.975, Tu 51.8 s: Kp 2.716, Ti 114.0, Td 8.2): swing of the error shrinks over 2-Tu windows, last / second ([1.51, 1.05, 0.91, 0.89, 0.8, 0.84, 0.81, 0.84, 0.8, 0.83, 0.87]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.87,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 seed 50021 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.5 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.45,
+   "limit": "9.3..26.81667",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.513
+   ],
+   "limit": "= (False, 8.513)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.703, Tu 53.6 s: Kp 2.592, Ti 118.0, Td 8.5): swing of the error shrinks over 2-Tu windows, last / second ([1.55, 1.02, 0.85, 0.93, 0.94, 0.84, 0.78, 0.84, 0.83, 0.87, 0.83]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.83,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 seed 11 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 12.8 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 12.85,
+   "limit": "9.3..25.75",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.175
+   ],
+   "limit": "= (False, 8.175)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.877, Tu 51.5 s: Kp 2.671, Ti 113.3, Td 8.2): swing of the error shrinks over 2-Tu windows, last / second ([1.66, 1.31, 1.1, 1.09, 1.05, 1.08, 1.05, 1.02, 1.03, 1.04, 1.07]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.07,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 seed 101 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.1 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.1,
+   "limit": "9.3..25.85",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.206
+   ],
+   "limit": "= (False, 8.206)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.943, Tu 51.7 s: Kp 2.701, Ti 113.7, Td 8.2): swing of the error shrinks over 2-Tu windows, last / second ([1.91, 1.36, 1.18, 1.04, 1.1, 1.15, 1.12, 1.03, 0.97, 1.04, 1.03]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.03,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 seed 2003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 12.1 s after a relay switch, model dead time 10 s (0.23 Tu)",
+   "value": 12.15,
+   "limit": "9.3..26.61667",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.45
+   ],
+   "limit": "= (False, 8.45)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.741, Tu 53.2 s: Kp 2.610, Ti 117.1, Td 8.4): swing of the error shrinks over 2-Tu windows, last / second ([1.65, 1.29, 1.16, 1.08, 1.02, 1.13, 1.03, 1.08, 1.08, 1.05, 1.02]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.02,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 seed 4001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.8 s after a relay switch, model dead time 10 s (0.26 Tu)",
+   "value": 13.85,
+   "limit": "9.3..27.15",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.619
+   ],
+   "limit": "= (False, 8.619)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.863, Tu 54.3 s: Kp 2.665, Ti 119.5, Td 8.6): swing of the error shrinks over 2-Tu windows, last / second ([1.71, 1.3, 1.17, 1.05, 1.02, 1.16, 1.09, 1.01, 1.0, 1.06, 1.07]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.07,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 seed 9001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.4 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.35,
+   "limit": "9.3..26.35",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.365
+   ],
+   "limit": "= (False, 8.365)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.769, Tu 52.7 s: Kp 2.622, Ti 115.9, Td 8.4): swing of the error shrinks over 2-Tu windows, last / second ([1.74, 1.36, 1.14, 1.05, 1.07, 1.05, 1.2, 1.06, 1.06, 1.06, 1.0]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.0,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 seed 17003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.0 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.0,
+   "limit": "9.3..25.93333",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.233
+   ],
+   "limit": "= (False, 8.233)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.890, Tu 51.9 s: Kp 2.677, Ti 114.1, Td 8.2): swing of the error shrinks over 2-Tu windows, last / second ([1.73, 1.32, 1.27, 1.1, 0.99, 1.04, 1.05, 1.12, 1.1, 1.09, 1.05]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.05,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 seed 30011 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.2 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.15,
+   "limit": "9.3..26.16667",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.307
+   ],
+   "limit": "= (False, 8.307)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.906, Tu 52.3 s: Kp 2.684, Ti 115.1, Td 8.3): swing of the error shrinks over 2-Tu windows, last / second ([1.65, 1.42, 1.26, 1.06, 1.12, 1.04, 1.05, 1.03, 1.02, 1.07, 1.04]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.04,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 seed 50021 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.5 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.45,
+   "limit": "9.3..26.66667",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.466
+   ],
+   "limit": "= (False, 8.466)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.704, Tu 53.3 s: Kp 2.593, Ti 117.3, Td 8.5): swing of the error shrinks over 2-Tu windows, last / second ([1.51, 1.15, 1.06, 1.1, 1.04, 1.05, 1.08, 1.03, 1.08, 1.07, 1.05]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.05,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.2 seed 11 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.2 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 12.8 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 12.85,
+   "limit": "9.3..25.75",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.175
+   ],
+   "limit": "= (False, 8.175)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.877, Tu 51.5 s: Kp 2.671, Ti 113.3, Td 8.2): swing of the error shrinks over 2-Tu windows, last / second ([1.89, 1.54, 1.31, 1.3, 1.26, 1.29, 1.26, 1.23, 1.24, 1.25, 1.29]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 2.2 % of span at the end (last window)",
+   "value": 1.29,
+   "limit": "..2.2",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.2 seed 101 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.2 seed 2003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.2 seed 4001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.2 seed 9001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.2 seed 17003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.2 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 13.0 s after a relay switch, model dead time 10 s (0.25 Tu)",
+   "value": 13.0,
+   "limit": "9.3..25.75",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    8.175
+   ],
+   "limit": "= (False, 8.175)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 5.931, Tu 51.5 s: Kp 2.696, Ti 113.3, Td 8.2): swing of the error shrinks over 2-Tu windows, last / second ([1.77, 1.5, 1.39, 1.24, 1.28, 1.24, 1.29, 1.24, 1.25, 1.29, 1.3]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 2.2 % of span at the end (last window)",
+   "value": 1.3,
+   "limit": "..2.2",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.2 seed 30011 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.2 seed 50021 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.4 seed 11 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.4 seed 101 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.4 seed 2003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.4 seed 4001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.4 seed 9001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.4 seed 17003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.4 seed 30011 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "A noise 1.4 seed 50021 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 seed 11 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.0 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 6.0,
+   "limit": "4.55..11.86667",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.767
+   ],
+   "limit": "= (False, 3.767)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.196, Tu 23.7 s: Kp 0.998, Ti 52.2, Td 3.8): swing of the error shrinks over 2-Tu windows, last / second ([2.06, 1.27, 1.0, 0.74, 0.69, 0.58, 0.64, 0.62, 0.66, 0.69, 0.62]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.62,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 seed 101 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 5.9 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 5.95,
+   "limit": "4.55..11.88333",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.772
+   ],
+   "limit": "= (False, 3.772)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.197, Tu 23.8 s: Kp 0.999, Ti 52.3, Td 3.8): swing of the error shrinks over 2-Tu windows, last / second ([2.12, 1.37, 1.04, 0.73, 0.66, 0.69, 0.65, 0.65, 0.69, 0.58, 0.68]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.68,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 seed 2003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.0 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 6.0,
+   "limit": "4.55..12.1",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.841
+   ],
+   "limit": "= (False, 3.841)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.202, Tu 24.2 s: Kp 1.001, Ti 53.2, Td 3.8): swing of the error shrinks over 2-Tu windows, last / second ([1.86, 1.06, 0.93, 0.8, 0.66, 0.65, 0.66, 0.58, 0.64, 0.67, 0.6]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.6,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 seed 4001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.0 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 6.0,
+   "limit": "4.55..12.16667",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.862
+   ],
+   "limit": "= (False, 3.862)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.148, Tu 24.3 s: Kp 0.976, Ti 53.5, Td 3.9): swing of the error shrinks over 2-Tu windows, last / second ([2.24, 1.29, 0.89, 0.86, 0.67, 0.62, 0.63, 0.68, 0.59, 0.63, 0.68]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.68,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 seed 9001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.0 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 6.05,
+   "limit": "4.55..12.08333",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.836
+   ],
+   "limit": "= (False, 3.836)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.200, Tu 24.2 s: Kp 1.000, Ti 53.2, Td 3.8): swing of the error shrinks over 2-Tu windows, last / second ([1.94, 1.31, 1.0, 0.73, 0.61, 0.67, 0.55, 0.62, 0.64, 0.6, 0.68]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.68,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 seed 17003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 5.8 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 5.85,
+   "limit": "4.55..11.78333",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.741
+   ],
+   "limit": "= (False, 3.741)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.252, Tu 23.6 s: Kp 1.023, Ti 51.8, Td 3.7): swing of the error shrinks over 2-Tu windows, last / second ([1.98, 1.12, 0.9, 0.67, 0.56, 0.69, 0.64, 0.7, 0.64, 0.69, 0.63]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.63,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 seed 30011 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 5.7 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 5.75,
+   "limit": "4.55..11.63333",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.693
+   ],
+   "limit": "= (False, 3.693)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.227, Tu 23.3 s: Kp 1.012, Ti 51.2, Td 3.7): swing of the error shrinks over 2-Tu windows, last / second ([1.85, 1.22, 0.82, 0.78, 0.62, 0.67, 0.68, 0.69, 0.59, 0.71, 0.64]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.64,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 seed 50021 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.6 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 5.9 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 5.9,
+   "limit": "4.55..12.01667",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.815
+   ],
+   "limit": "= (False, 3.815)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.164, Tu 24.0 s: Kp 0.984, Ti 52.9, Td 3.8): swing of the error shrinks over 2-Tu windows, last / second ([2.07, 1.27, 0.89, 0.74, 0.63, 0.61, 0.66, 0.59, 0.59, 0.67, 0.62]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.6 % of span at the end (last window)",
+   "value": 0.62,
+   "limit": "..1.6",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 seed 11 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 5.9 s after a relay switch, model dead time 5 s (0.24 Tu)",
+   "value": 5.95,
+   "limit": "4.55..12.58333",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.995
+   ],
+   "limit": "= (False, 3.995)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.073, Tu 25.2 s: Kp 0.942, Ti 55.4, Td 4.0): swing of the error shrinks over 2-Tu windows, last / second ([2.31, 1.55, 1.37, 0.82, 0.87, 0.84, 0.85, 0.85, 0.84, 0.92, 0.82]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.82,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 seed 101 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 5.8 s after a relay switch, model dead time 5 s (0.23 Tu)",
+   "value": 5.8,
+   "limit": "4.55..12.35",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.921
+   ],
+   "limit": "= (False, 3.921)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.116, Tu 24.7 s: Kp 0.962, Ti 54.3, Td 3.9): swing of the error shrinks over 2-Tu windows, last / second ([2.27, 1.85, 1.05, 1.03, 0.89, 0.94, 0.87, 0.92, 0.76, 0.9, 0.91]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.91,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 seed 2003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.3 s after a relay switch, model dead time 5 s (0.24 Tu)",
+   "value": 6.3,
+   "limit": "4.55..12.98333",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    4.122
+   ],
+   "limit": "= (False, 4.122)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.057, Tu 26.0 s: Kp 0.935, Ti 57.1, Td 4.1): swing of the error shrinks over 2-Tu windows, last / second ([2.42, 1.68, 1.28, 0.9, 1.05, 1.01, 0.77, 0.87, 0.77, 0.86, 0.84]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.84,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 seed 4001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.2 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 6.25,
+   "limit": "4.55..12.7",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    4.032
+   ],
+   "limit": "= (False, 4.032)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.130, Tu 25.4 s: Kp 0.968, Ti 55.9, Td 4.0): swing of the error shrinks over 2-Tu windows, last / second ([2.57, 1.44, 1.22, 1.05, 0.9, 0.84, 0.91, 0.8, 0.85, 0.88, 0.9]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.9,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 seed 9001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.1 s after a relay switch, model dead time 5 s (0.24 Tu)",
+   "value": 6.1,
+   "limit": "4.55..12.63333",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    4.011
+   ],
+   "limit": "= (False, 4.011)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.090, Tu 25.3 s: Kp 0.950, Ti 55.6, Td 4.0): swing of the error shrinks over 2-Tu windows, last / second ([2.4, 1.44, 1.31, 0.98, 0.89, 0.89, 0.73, 0.83, 0.85, 0.78, 0.9]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.9,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 seed 17003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.2 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 6.25,
+   "limit": "4.55..12.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.968
+   ],
+   "limit": "= (False, 3.968)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.135, Tu 25.0 s: Kp 0.970, Ti 55.0, Td 4.0): swing of the error shrinks over 2-Tu windows, last / second ([2.66, 1.58, 1.31, 0.88, 0.89, 0.82, 0.93, 0.84, 0.92, 0.84, 0.78]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.78,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 seed 30011 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 5.9 s after a relay switch, model dead time 5 s (0.24 Tu)",
+   "value": 5.9,
+   "limit": "4.55..12.15",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.857
+   ],
+   "limit": "= (False, 3.857)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.159, Tu 24.3 s: Kp 0.981, Ti 53.5, Td 3.9): swing of the error shrinks over 2-Tu windows, last / second ([2.37, 1.6, 1.2, 0.91, 0.86, 0.92, 0.9, 0.78, 0.95, 0.86, 0.87]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.87,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 seed 50021 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 0.8 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.4 s after a relay switch, model dead time 5 s (0.26 Tu)",
+   "value": 6.45,
+   "limit": "4.55..12.45",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.952
+   ],
+   "limit": "= (False, 3.952)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.118, Tu 24.9 s: Kp 0.963, Ti 54.8, Td 4.0): swing of the error shrinks over 2-Tu windows, last / second ([2.27, 1.42, 1.08, 1.01, 0.93, 0.88, 0.85, 0.78, 0.81, 0.82, 0.84]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1.8 % of span at the end (last window)",
+   "value": 0.84,
+   "limit": "..1.8",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 seed 11 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.2 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 6.2,
+   "limit": "4.55..12.41667",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.942
+   ],
+   "limit": "= (False, 3.942)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.150, Tu 24.8 s: Kp 0.977, Ti 54.6, Td 3.9): swing of the error shrinks over 2-Tu windows, last / second ([2.64, 1.82, 1.34, 1.3, 1.03, 1.17, 1.19, 0.99, 1.06, 1.15, 1.11]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.11,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 seed 101 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 5.8 s after a relay switch, model dead time 5 s (0.23 Tu)",
+   "value": 5.8,
+   "limit": "4.55..12.35",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.921
+   ],
+   "limit": "= (False, 3.921)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.115, Tu 24.7 s: Kp 0.962, Ti 54.3, Td 3.9): swing of the error shrinks over 2-Tu windows, last / second ([2.75, 1.75, 1.45, 1.16, 1.05, 1.06, 1.05, 1.12, 1.06, 1.05, 1.07]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.07,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 seed 2003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.2 s after a relay switch, model dead time 5 s (0.24 Tu)",
+   "value": 6.25,
+   "limit": "4.55..12.95",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    4.111
+   ],
+   "limit": "= (False, 4.111)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.056, Tu 25.9 s: Kp 0.935, Ti 57.0, Td 4.1): swing of the error shrinks over 2-Tu windows, last / second ([2.55, 1.91, 1.63, 1.23, 1.06, 1.17, 1.07, 1.08, 1.05, 1.04, 1.0]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.0,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 seed 4001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.3 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 6.35,
+   "limit": "4.55..12.88333",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    4.09
+   ],
+   "limit": "= (False, 4.09)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.131, Tu 25.8 s: Kp 0.969, Ti 56.7, Td 4.1): swing of the error shrinks over 2-Tu windows, last / second ([2.68, 1.92, 1.33, 1.19, 0.94, 1.14, 1.14, 0.99, 1.24, 1.12, 0.97]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 0.97,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 seed 9001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.1 s after a relay switch, model dead time 5 s (0.24 Tu)",
+   "value": 6.1,
+   "limit": "4.55..12.63333",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    4.011
+   ],
+   "limit": "= (False, 4.011)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.090, Tu 25.3 s: Kp 0.950, Ti 55.6, Td 4.0): swing of the error shrinks over 2-Tu windows, last / second ([2.79, 1.65, 1.49, 1.31, 1.17, 1.14, 1.06, 1.03, 1.12, 1.15, 1.02]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.02,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 seed 17003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.2 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 6.25,
+   "limit": "4.55..12.51667",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.974
+   ],
+   "limit": "= (False, 3.974)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.130, Tu 25.0 s: Kp 0.968, Ti 55.1, Td 4.0): swing of the error shrinks over 2-Tu windows, last / second ([3.02, 1.82, 1.56, 1.06, 1.12, 1.03, 1.16, 1.06, 1.15, 1.05, 0.98]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 0.98,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 seed 30011 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 5.9 s after a relay switch, model dead time 5 s (0.24 Tu)",
+   "value": 5.9,
+   "limit": "4.55..12.15",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.857
+   ],
+   "limit": "= (False, 3.857)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.152, Tu 24.3 s: Kp 0.978, Ti 53.5, Td 3.9): swing of the error shrinks over 2-Tu windows, last / second ([2.83, 1.7, 1.37, 1.2, 1.23, 1.08, 1.07, 1.29, 1.0, 1.15, 1.09]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.09,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 seed 50021 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "result",
+   "limit": "= 'result'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 6.1 s after a relay switch, model dead time 5 s (0.25 Tu)",
+   "value": 6.1,
+   "limit": "4.55..12.31667",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.91
+   ],
+   "limit": "= (False, 3.91)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.116, Tu 24.6 s: Kp 0.962, Ti 54.2, Td 3.9): swing of the error shrinks over 2-Tu windows, last / second ([2.47, 1.78, 1.31, 1.09, 1.14, 1.07, 0.98, 1.17, 1.03, 1.03, 1.07]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 2 % of span at the end (last window)",
+   "value": 1.07,
+   "limit": "..2.0",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.2 seed 11 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.2 seed 101 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.2 seed 2003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.2 seed 4001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.2 seed 9001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.2 seed 17003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.2 seed 30011 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.2 seed 50021 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.4 seed 11 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.4 seed 101 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.4 seed 2003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.4 seed 4001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.4 seed 9001 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.4 seed 17003 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.4 seed 30011 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  },
+  {
+   "check": "B noise 1.4 seed 50021 rule 3: a result or the guard's refusal (reason 3)",
+   "value": "reason 3",
+   "limit": "= 'reason 3'",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "A": {
+   "0.6": {
+    "results": 8,
+    "of": 8,
+    "other": [],
+    "Ku": [
+     5.697846,
+     5.970004
+    ],
+    "Tu": [
+     51.5,
+     54.46667
+    ],
+    "Kp": [
+     2.58993,
+     2.713638
+    ],
+    "Ti": [
+     113.3,
+     119.8267
+    ],
+    "Td": [
+     8.174603,
+     8.645503
+    ]
+   },
+   "0.8": {
+    "results": 8,
+    "of": 8,
+    "other": [],
+    "Ku": [
+     5.703234,
+     5.996165
+    ],
+    "Tu": [
+     51.16667,
+     54.3
+    ],
+    "Kp": [
+     2.592379,
+     2.725529
+    ],
+    "Ti": [
+     112.5667,
+     119.46
+    ],
+    "Td": [
+     8.121693,
+     8.619048
+    ]
+   },
+   "1": {
+    "results": 8,
+    "of": 8,
+    "other": [],
+    "Ku": [
+     5.703695,
+     5.94299
+    ],
+    "Tu": [
+     51.5,
+     54.3
+    ],
+    "Kp": [
+     2.592589,
+     2.701359
+    ],
+    "Ti": [
+     113.3,
+     119.46
+    ],
+    "Td": [
+     8.174603,
+     8.619048
+    ]
+   },
+   "1.2": {
+    "results": 2,
+    "of": 8,
+    "other": [
+     "reason 3"
+    ],
+    "Ku": [
+     5.876952,
+     5.931411
+    ],
+    "Tu": [
+     51.5,
+     51.5
+    ],
+    "Kp": [
+     2.671342,
+     2.696096
+    ],
+    "Ti": [
+     113.3,
+     113.3
+    ],
+    "Td": [
+     8.174603,
+     8.174603
+    ]
+   },
+   "1.4": {
+    "results": 0,
+    "of": 8,
+    "other": [
+     "reason 3"
+    ]
+   }
+  },
+  "B": {
+   "0.6": {
+    "results": 8,
+    "of": 8,
+    "other": [],
+    "Ku": [
+     2.14763,
+     2.251538
+    ],
+    "Tu": [
+     23.26667,
+     24.33333
+    ],
+    "Kp": [
+     0.9761955,
+     1.023426
+    ],
+    "Ti": [
+     51.18667,
+     53.53333
+    ],
+    "Td": [
+     3.693122,
+     3.862434
+    ]
+   },
+   "0.8": {
+    "results": 8,
+    "of": 8,
+    "other": [],
+    "Ku": [
+     2.056637,
+     2.15921
+    ],
+    "Tu": [
+     24.3,
+     25.96667
+    ],
+    "Kp": [
+     0.9348348,
+     0.9814591
+    ],
+    "Ti": [
+     53.46,
+     57.12667
+    ],
+    "Td": [
+     3.857143,
+     4.121693
+    ]
+   },
+   "1": {
+    "results": 8,
+    "of": 8,
+    "other": [],
+    "Ku": [
+     2.056336,
+     2.151551
+    ],
+    "Tu": [
+     24.3,
+     25.9
+    ],
+    "Kp": [
+     0.9346982,
+     0.9779777
+    ],
+    "Ti": [
+     53.46,
+     56.98
+    ],
+    "Td": [
+     3.857143,
+     4.111111
+    ]
+   },
+   "1.2": {
+    "results": 0,
+    "of": 8,
+    "other": [
+     "reason 3"
+    ]
+   },
+   "1.4": {
+    "results": 0,
+    "of": 8,
+    "other": [
+     "reason 3"
+    ]
+   }
+  }
+ },
+ "verdict": "PASS"
+}

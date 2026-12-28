@@ -1,0 +1,33 @@
+{
+ "test": "G10",
+ "what": "relay cycles that do not agree (plant gain toggled 1 / 1.6 every cycle): the display counts only cycles that agree",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "1c34e9c+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-26 07:22",
+ "checks": [
+  {
+   "check": "no result",
+   "value": 9,
+   "limit": "= 9",
+   "pass": true
+  },
+  {
+   "check": "most cycles shown as alike from cycle 4 on",
+   "value": 3,
+   "limit": "..1",
+   "pass": false
+  }
+ ],
+ "notes": [],
+ "data": {
+  "good_max": 3,
+  "end": {
+   "A_STEP": 9,
+   "A_REASON": 7,
+   "A_CYC": 10
+  }
+ },
+ "verdict": "FAIL"
+}

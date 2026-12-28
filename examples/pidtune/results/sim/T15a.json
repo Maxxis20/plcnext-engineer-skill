@@ -1,0 +1,176 @@
+{
+ "test": "T15a",
+ "what": "dead-time rule, for comparison: the calm PI rule (Ku/3.2, 2.2 Tu) on the same loops",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "fca5c8c5+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 18:03",
+ "sources": "669fe7e3b0eb",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "D4 noise 0 rule 1: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "D4: PV turns 20.1 s after a relay switch, model dead time 20 s (0.42 Tu)",
+   "value": 20.1,
+   "limit": "18.8..24.0",
+   "pass": true
+  },
+  {
+   "check": "D4 rule 1 (Ku 1.301, Tu 48.0 s: Kp 0.407, Ti 105.6, Td 0.0): swing of the error shrinks over 2-Tu windows, last / second ([5.43, 4.18, 3.17, 2.41, 1.82, 1.38, 1.05, 0.8, 0.6, 0.46, 0.35])",
+   "value": 0.064,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "D4 rule 1: inside +- 1 % of span at the end (last window)",
+   "value": 0.35,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "D6 noise 0 rule 1: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "D6: PV turns 30.1 s after a relay switch, model dead time 30 s (0.44 Tu)",
+   "value": 30.1,
+   "limit": "28.3..35.5",
+   "pass": true
+  },
+  {
+   "check": "D6 rule 1 (Ku 1.283, Tu 68.0 s: Kp 0.401, Ti 149.6, Td 0.0): swing of the error shrinks over 2-Tu windows, last / second ([5.44, 4.2, 3.2, 2.43, 1.85, 1.41, 1.07, 0.81, 0.62, 0.47, 0.36])",
+   "value": 0.066,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "D6 rule 1: inside +- 1 % of span at the end (last window)",
+   "value": 0.36,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "D10 noise 0 rule 1: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "D10: PV turns 50.1 s after a relay switch, model dead time 50 s (0.46 Tu)",
+   "value": 50.1,
+   "limit": "47.3..58.5",
+   "pass": true
+  },
+  {
+   "check": "D10 rule 1 (Ku 1.280, Tu 108.0 s: Kp 0.400, Ti 237.6, Td 0.0): swing of the error shrinks over 2-Tu windows, last / second ([5.44, 4.2, 3.2, 2.44, 1.86, 1.41, 1.08, 0.82, 0.62, 0.47, 0.36])",
+   "value": 0.066,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "D10 rule 1: inside +- 1 % of span at the end (last window)",
+   "value": 0.36,
+   "limit": "..1.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "D4": {
+   "noise": 0.0,
+   "seed": null,
+   "result": "result",
+   "Ku": 1.301111,
+   "Tu": 48.0,
+   "Dead": 20.1,
+   "Dead_Tu": 0.419,
+   "NoTd": false,
+   "D0": 5.0,
+   "overshoot_pct": 0.0,
+   "Kp": 0.4065972,
+   "Ti": 105.6,
+   "Td": 0.0,
+   "windows": [
+    5.43,
+    4.18,
+    3.17,
+    2.41,
+    1.82,
+    1.38,
+    1.05,
+    0.8,
+    0.6,
+    0.46,
+    0.35
+   ],
+   "ratio": 0.064
+  },
+  "D6": {
+   "noise": 0.0,
+   "seed": null,
+   "result": "result",
+   "Ku": 1.282536,
+   "Tu": 68.0,
+   "Dead": 30.1,
+   "Dead_Tu": 0.443,
+   "NoTd": false,
+   "D0": 5.0,
+   "overshoot_pct": 0.0,
+   "Kp": 0.4007927,
+   "Ti": 149.6,
+   "Td": 0.0,
+   "windows": [
+    5.44,
+    4.2,
+    3.2,
+    2.43,
+    1.85,
+    1.41,
+    1.07,
+    0.81,
+    0.62,
+    0.47,
+    0.36
+   ],
+   "ratio": 0.066
+  },
+  "D10": {
+   "noise": 0.0,
+   "seed": null,
+   "result": "result",
+   "Ku": 1.279707,
+   "Tu": 108.0,
+   "Dead": 50.1,
+   "Dead_Tu": 0.464,
+   "NoTd": false,
+   "D0": 5.0,
+   "overshoot_pct": 0.0,
+   "Kp": 0.3999083,
+   "Ti": 237.6,
+   "Td": 0.0,
+   "windows": [
+    5.44,
+    4.2,
+    3.2,
+    2.44,
+    1.86,
+    1.41,
+    1.08,
+    0.82,
+    0.62,
+    0.47,
+    0.36
+   ],
+   "ratio": 0.066
+  }
+ },
+ "verdict": "PASS"
+}

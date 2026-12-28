@@ -1,0 +1,388 @@
+{
+ "test": "G12",
+ "what": "NaN or infinity in the PV, in a typed relay amplitude, or written straight to Kp, Ti or an output limit, during a test: the output never becomes no number, the test ends or goes on with good values; afterwards a test still gives a result (offline: REST refuses NaN)",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "1c34e9c+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-26 07:22",
+ "checks": [
+  {
+   "check": "relay, PV (model noise NaN): outputs that are no number (the test, then 60 s)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "relay, PV (model noise NaN): the test is over within 600 s",
+   "value": false,
+   "limit": "= True",
+   "pass": false
+  },
+  {
+   "check": "relay, PV (model noise NaN): 30 s after the good value is back, the output is a number",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "relay, relay amplitude D0: outputs that are no number (the test, then 60 s)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "relay, relay amplitude D0: the test is over within 600 s",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "relay, relay amplitude D0: 30 s after the good value is back, the output is a number",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "relay, Kp: outputs that are no number (the test, then 60 s)",
+   "value": 121,
+   "limit": "= 0",
+   "pass": false
+  },
+  {
+   "check": "relay, Kp: the test is over within 600 s",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "relay, Kp: 30 s after the good value is back, the output is a number",
+   "value": true,
+   "limit": "= False",
+   "pass": false
+  },
+  {
+   "check": "relay, Ti: outputs that are no number (the test, then 60 s)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "relay, Ti: the test is over within 600 s",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "relay, Ti: 30 s after the good value is back, the output is a number",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "relay, OutHi: outputs that are no number (the test, then 60 s)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "relay, OutHi: the test is over within 600 s",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "relay, OutHi: 30 s after the good value is back, the output is a number",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "relay, OutLo: outputs that are no number (the test, then 60 s)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "relay, OutLo: the test is over within 600 s",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "relay, OutLo: 30 s after the good value is back, the output is a number",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "relay, D0 before the start: outputs that are no number (the test, then 60 s)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "relay, D0 before the start: the test is over within 600 s",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "relay, D0 before the start: 30 s after the good value is back, the output is a number",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "idle, PV (model noise NaN): outputs that are no number (the test, then 60 s)",
+   "value": 121,
+   "limit": "= 0",
+   "pass": false
+  },
+  {
+   "check": "idle, PV (model noise NaN): 30 s after the good value is back, the output is a number",
+   "value": true,
+   "limit": "= False",
+   "pass": false
+  },
+  {
+   "check": "idle, relay amplitude D0: outputs that are no number (the test, then 60 s)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "idle, relay amplitude D0: 30 s after the good value is back, the output is a number",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "idle, Kp: outputs that are no number (the test, then 60 s)",
+   "value": 121,
+   "limit": "= 0",
+   "pass": false
+  },
+  {
+   "check": "idle, Kp: 30 s after the good value is back, the output is a number",
+   "value": true,
+   "limit": "= False",
+   "pass": false
+  },
+  {
+   "check": "idle, Ti: outputs that are no number (the test, then 60 s)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "idle, Ti: 30 s after the good value is back, the output is a number",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "idle, OutHi: outputs that are no number (the test, then 60 s)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "idle, OutHi: 30 s after the good value is back, the output is a number",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "idle, OutLo: outputs that are no number (the test, then 60 s)",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  },
+  {
+   "check": "idle, OutLo: 30 s after the good value is back, the output is a number",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "afterwards: a test gives a result",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "relay, PV (model noise NaN)": {
+   "outputs_no_number": 0,
+   "ended_within_600s": false,
+   "end": {
+    "A_OUT": 60.00164,
+    "A_STEP": 3,
+    "A_TRK": true
+   },
+   "after_restore": {
+    "A_OUT": 51.66659,
+    "A_STEP": 9
+   }
+  },
+  "relay, relay amplitude D0": {
+   "outputs_no_number": 0,
+   "ended_within_600s": true,
+   "end": {
+    "A_OUT": 50.05671,
+    "A_STEP": 4,
+    "A_TRK": false
+   },
+   "after_restore": {
+    "A_OUT": 49.97145,
+    "A_STEP": 4
+   }
+  },
+  "relay, Kp": {
+   "outputs_no_number": 121,
+   "ended_within_600s": true,
+   "end": {
+    "A_OUT": NaN,
+    "A_STEP": 4,
+    "A_TRK": false
+   },
+   "after_restore": {
+    "A_OUT": NaN,
+    "A_STEP": 4
+   }
+  },
+  "relay, Ti": {
+   "outputs_no_number": 0,
+   "ended_within_600s": true,
+   "end": {
+    "A_OUT": 49.68437,
+    "A_STEP": 4,
+    "A_TRK": false
+   },
+   "after_restore": {
+    "A_OUT": 49.79122,
+    "A_STEP": 4
+   }
+  },
+  "relay, OutHi": {
+   "outputs_no_number": 0,
+   "ended_within_600s": true,
+   "end": {
+    "A_OUT": 50.05671,
+    "A_STEP": 4,
+    "A_TRK": false
+   },
+   "after_restore": {
+    "A_OUT": 49.97145,
+    "A_STEP": 4
+   }
+  },
+  "relay, OutLo": {
+   "outputs_no_number": 0,
+   "ended_within_600s": true,
+   "end": {
+    "A_OUT": 50.05671,
+    "A_STEP": 4,
+    "A_TRK": false
+   },
+   "after_restore": {
+    "A_OUT": 49.97145,
+    "A_STEP": 4
+   }
+  },
+  "relay, D0 before the start": {
+   "outputs_no_number": 0,
+   "ended_within_600s": true,
+   "end": {
+    "A_OUT": 50.85236,
+    "A_STEP": 4,
+    "A_TRK": false
+   },
+   "after_restore": {
+    "A_OUT": 50.33432,
+    "A_STEP": 4
+   }
+  },
+  "idle, PV (model noise NaN)": {
+   "outputs_no_number": 121,
+   "ended_within_600s": true,
+   "end": {
+    "A_OUT": NaN,
+    "A_STEP": 0,
+    "A_TRK": false
+   },
+   "after_restore": {
+    "A_OUT": NaN,
+    "A_STEP": 0
+   }
+  },
+  "idle, relay amplitude D0": {
+   "outputs_no_number": 0,
+   "ended_within_600s": true,
+   "end": {
+    "A_OUT": 50.00122,
+    "A_STEP": 0,
+    "A_TRK": false
+   },
+   "after_restore": {
+    "A_OUT": 50.001,
+    "A_STEP": 0
+   }
+  },
+  "idle, Kp": {
+   "outputs_no_number": 121,
+   "ended_within_600s": true,
+   "end": {
+    "A_OUT": NaN,
+    "A_STEP": 0,
+    "A_TRK": false
+   },
+   "after_restore": {
+    "A_OUT": NaN,
+    "A_STEP": 0
+   }
+  },
+  "idle, Ti": {
+   "outputs_no_number": 0,
+   "ended_within_600s": true,
+   "end": {
+    "A_OUT": 50.0027,
+    "A_STEP": 0,
+    "A_TRK": false
+   },
+   "after_restore": {
+    "A_OUT": 50.00162,
+    "A_STEP": 0
+   }
+  },
+  "idle, OutHi": {
+   "outputs_no_number": 0,
+   "ended_within_600s": true,
+   "end": {
+    "A_OUT": 50.00122,
+    "A_STEP": 0,
+    "A_TRK": false
+   },
+   "after_restore": {
+    "A_OUT": 50.001,
+    "A_STEP": 0
+   }
+  },
+  "idle, OutLo": {
+   "outputs_no_number": 0,
+   "ended_within_600s": true,
+   "end": {
+    "A_OUT": 50.00122,
+    "A_STEP": 0,
+    "A_TRK": false
+   },
+   "after_restore": {
+    "A_OUT": 50.001,
+    "A_STEP": 0
+   }
+  }
+ },
+ "verdict": "FAIL"
+}

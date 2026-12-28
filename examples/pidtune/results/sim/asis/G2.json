@@ -1,0 +1,38 @@
+{
+ "test": "G2",
+ "what": "PV bad in the high half of the relay, the PID set to hold on a bad PV (BadAct 0): it holds the output from before the test (Out0), not the relay's level",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "1c34e9c+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-26 07:22",
+ "checks": [
+  {
+   "check": "Aborted, reason 2 PV bad",
+   "value": 2,
+   "limit": "= 2",
+   "pass": true
+  },
+  {
+   "check": "output held 20 s later - Out0, %",
+   "value": 10.0,
+   "limit": "..1.0",
+   "pass": false
+  }
+ ],
+ "notes": [],
+ "data": {
+  "before": {
+   "A_OUT": 60.00164,
+   "A_OUT0": 50.00164,
+   "A_DZ": 10.0
+  },
+  "after_20s": {
+   "A_OUT": 60.00164,
+   "A_STEP": 9,
+   "A_REASON": 2,
+   "A_TRK": false
+  }
+ },
+ "verdict": "FAIL"
+}

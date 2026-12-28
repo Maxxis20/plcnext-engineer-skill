@@ -72,6 +72,14 @@ VAR_OUTPUT
 END_VAR
 
 VAR
+    ioPband : REAL;                    (* the pin's value in this call *)
+    inPband : REAL;                    (* the pin as read at the start of the call *)
+    ioTi : REAL;                    (* the pin's value in this call *)
+    inTi : REAL;                    (* the pin as read at the start of the call *)
+    ioCmd : INT;                    (* the pin's value in this call *)
+    inCmd : INT;                    (* the pin as read at the start of the call *)
+    ioRule : INT;                    (* the pin's value in this call *)
+    inRule : INT;                    (* the pin as read at the start of the call *)
     zCore : TuneCore;
     zSpan : REAL;
     zE : REAL;

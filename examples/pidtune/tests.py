@@ -11,11 +11,27 @@ gives the same numbers as the offline run however slowly it is polled."""
 import re, json, math, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def srcid(folder, only=None):
+    """a fingerprint of the ST sources a result was made with: sha256 over the names and contents of the .st and .var
+    files (only: folder names starting so, e.g. "Lib" for the library blocks), 12 hex digits"""
+    import hashlib
+    h = hashlib.sha256()
+    for root, dirs, files in sorted(os.walk(folder)):
+        dirs.sort()
+        if only and os.path.relpath(root, folder).split(os.sep)[0][:len(only)] != only:
+            continue
+        for f in sorted(files):
+            if f.endswith((".st", ".var")):
+                p = os.path.join(root, f)
+                h.update(os.path.relpath(p, folder).encode() + b"\0" + open(p, "rb").read())
+    return h.hexdigest()[:12]
 sys.path.insert(0, HERE)
 from bench import bench, MODE                      # noqa: E402
 
 CFG = json.load(open(os.path.join(HERE, "loops.json")))
-LP = {lp["tag"]: lp for lp in CFG["loops"]}
+LP = {lp["tag"]: lp for lp in CFG["loops"] + CFG.get("deadtime_loops", [])}
 RES = os.path.join(HERE, "results", MODE)
 B = None
 
@@ -66,13 +82,31 @@ class Test:
 
     def save(self):
         verdict = "PASS" if self.checks and all(c["pass"] for c in self.checks) else "FAIL"
+        if not self.checks and any(n.startswith(("not run on this bench", "offline only")) for n in self.notes):
+            verdict = "NOT RUN"           # a test this bench cannot drive (REST refuses the value): no check made
         os.makedirs(RES, exist_ok=True)
         json.dump({"test": self.name, "what": self.what, "bench": B.name, "commit": commit(),
                    "warp": B.warp, "task_cycle_s": 0.1, "date": time.strftime("%Y-%m-%d %H:%M"),
+                   **built(),
                    "checks": self.short(self.checks), "notes": self.notes, "data": self.short(self.data), "verdict": verdict},
                   open(os.path.join(RES, self.name + ".json"), "w"), indent=1)
         print("%s %s" % (self.name, verdict))
         return verdict
+
+
+def built():
+    """what the run was made from: on the controller SRCID / LIBID as the running program reports them (pxproj.py
+    writes them into the project at build time), offline the fingerprint of the tree the simulator loads"""
+    if hasattr(B, "px"):
+        # the program instance of this bench (M: the model loops, DH: the district heating program, which has
+        # SRCID only: its blocks are dh-ex2's own and the tuner's, no device library)
+        src = B.px.read(B.inst + "SRCID")[B.inst + "SRCID"]
+        try:
+            lib = B.px.read(B.inst + "LIBID")[B.inst + "LIBID"] or "unknown"
+        except KeyError:
+            lib = "none in this program"
+        return {"sources": src or "build without a fingerprint", "library": "blocks %s" % lib}
+    return {"sources": srcid(B.src), "library": "blocks %s" % srcid(B.src, "Lib")}
 
 
 def rd(*names):
@@ -114,7 +148,7 @@ def run_tune(T, max_s=1200):
                     ["%s_STEP" % T, "%s_SEQ" % T], max_s)
     B.run(1.0)                                     # the hand-back call and the PID's first own output
     names = ["STEP", "SEQ", "KU", "TU", "AMP", "HZ", "DZ", "OUT0", "CYC", "HMIN", "J0", "JB", "REASON", "REFUSED",
-             "PKP", "PTI", "PTD", "RUNT", "RMAX", "RMIN", "KP", "TI", "TD", "NOISE", "CLAMP"]
+             "PKP", "PTI", "PTD", "RUNT", "RMAX", "RMIN", "KP", "TI", "TD", "NOISE", "CLAMP", "DEAD", "NOTD"]
     r = B.read(*["%s_%s" % (T, n) for n in names])
     return {n: r["%s_%s" % (T, n)] for n in names}
 
@@ -144,16 +178,31 @@ def tuned(T, rule=1):
     return run_tune(T)
 
 
+def landed_rt(T, sp0):
+    """the recorder's clock at the first read that shows the step landed (REC taken, the PID's set value moved off
+    sp0): the time from the recorder's start to the step, plus at most one read"""
+    for _ in range(2000):
+        v = rd("%s_RT" % T, "%s_SP" % T, "%s_REC" % T)
+        if not v["%s_REC" % T] and abs(float(v["%s_SP" % T]) - sp0) > 1e-4:
+            return float(v["%s_RT" % T])
+        if MODE == "sim":
+            B.run(0.1)
+    return -1.0
+
+
 def step_response(T, step, hold, trace=False):
     """set value step of `step` % of span; observe `hold` s; -> overshoot % of the step, settle time, trace"""
     sp0 = float(g(T, "OPSP"))
-    wr(T, REC=True)
-    B.run(0.2)
-    wr(T, OPSP=sp0 + step)
+    # the recorder's clock (RT, TOUT) and the step in ONE write: the settle time counts from the step. Two writes
+    # left a gap before the step (0.2 s offline; on the controller the poll and the REST round trip, several
+    # seconds of model time at WARP 10) that was counted as settle time
+    wr(T, REC=True, OPSP=sp0 + step)
+    rt_step = landed_rt(T, sp0)
     tr = trace_run(T, hold) if trace else None
     if not trace:
         B.run(hold)
     v = B.read(*["%s_%s" % (T, n) for n in ("RMAX", "RMIN", "TOUT", "RT", "PV")])
+    v["rt_at_step"] = rt_step
     over = (v["%s_RMAX" % T] - (sp0 + step)) / step * 100.0
     return max(0.0, over), v["%s_TOUT" % T], v, tr
 
@@ -230,7 +279,8 @@ def apply_and_step(t, T, rule, over_max, n_tu, trace=False):
     B.run(60)
     tu = r["TU"]
     over, tout, vv, tr = step_response(T, 10.0, max(12 * tu, 400.0), trace)
-    t.data = {"tune": r, "applied": v, "overshoot_pct": round(over, 2), "settle_s": round(tout, 1), "Tu": tu}
+    t.data = {"tune": r, "applied": v, "overshoot_pct": round(over, 2), "settle_s": round(tout, 1), "Tu": tu,
+              "rt_at_step_s": round(vv["rt_at_step"], 2)}
     t.check("overshoot on a 10 % set value step, % of the step", over, None, over_max)
     t.check("inside +- 0.5 %% of span within %d Tu (%.0f s), s" % (n_tu, n_tu * tu), tout, None, n_tu * tu)
     t.check("no lasting oscillation: inside the band for the rest of %.0f s" % vv["%s_RT" % T], vv["%s_RT" % T] - tout,
@@ -270,11 +320,27 @@ def T6():
     t = Test("T6", "model B: present 2.0 / 120 s overshoots about 23 %; after tuning and Apply (calm PI) <= 5 %; "
                    "before / after trend as a picture")
     prep("B")
+    # the gap between the recorder's start and the step, the old way (two writes, 0.2 s of bench time between them)
+    # against the present one (one write): the recorder's clock at the first read that shows the step; the probe
+    # step is 0.05 % of span, taken back at once. Each figure includes at most one read
+    sp0 = float(g("B", "OPSP"))
+    old = []
+    for _ in range(3):
+        wr("B", REC=True)
+        B.run(0.2)
+        wr("B", OPSP=sp0 + 0.05)          # a step of 0.05 % of span, taken back at once
+        old.append(round(landed_rt("B", sp0), 2))
+        wr("B", OPSP=sp0)
+        B.run(5)
     over0, tout0, v0, tr0 = step_response("B", 10.0, 400.0, trace=True)
     t.check("before: overshoot with 2.0 / 120 s, % of the step (about 23 expected)", over0, 15.0, 35.0)
     wr("B", OPSP=LP["B"]["pid"]["sp"])
     r, tr1 = apply_and_step(t, "B", 1, 5.0, 6, trace=True)
     t.data["before"] = {"overshoot_pct": round(over0, 2), "settle_s": round(tout0, 1)}
+    t.data["rec_to_step_s"] = {"two writes (the test before)": old, "one write (now)": [round(v0["rt_at_step"], 2),
+                               t.data["rt_at_step_s"]]}
+    t.note("recorder clock when the step is first seen, model s (includes at most one read): two writes as before "
+           "%s, one write now %s" % (old, t.data["rec_to_step_s"]["one write (now)"]))
     t.data["traces"] = {"before": tr0, "after": tr1}
     pic = t6_picture(os.path.join(HERE, "img", "T6-before-after-%s.png" % MODE), t.data, r)
     t.note("picture: img/%s (bench %s)" % (os.path.basename(pic), B.name))
@@ -501,6 +567,159 @@ def T12():
 
 STAGE1 = ["T1", "T2", "T3", "T4", "T5", "T6"]
 STAGE2 = ["T7", "T8", "T9", "T10", "T11", "T12"]
+
+
+# ------------------------------------------------------------------ the dead-time rule (test build PIDTUNE_DT=1)
+
+def ku_est(T):
+    """the ultimate gain the relay will find, near enough to size the relay: exact for the dead-time loops (first
+    order + dead time), measured (T1, T2) for A and B"""
+    if T in ("A", "B"):
+        return {"A": 6.7, "B": 2.64}[T]
+    m = LP[T]["model"]
+    lo, hi = 0.0, math.pi / m["L"]                 # phase: -w L - atan(w tau) = -pi
+    for _ in range(60):
+        w = (lo + hi) / 2
+        if w * m["L"] + math.atan(w * m["tau"]) < math.pi:
+            lo = w
+        else:
+            hi = w
+    return math.sqrt(1 + (w * m["tau"]) ** 2) / m["K"]
+
+
+DT_ROWS = ("D1", "D2", "D3", "D4", "D6", "D10", "A", "B")
+
+
+def deadtime(t, rule, noise=0.0, rows=DT_ROWS, seed=None, refuse_ok=False):
+    """The dead-time rule. Rows: dead time 1, 2, 3, 4, 6, 10 x the lag (lag 5 s) and models A, B. Each: tune, check the
+    MEASURED turn of the PV against the model's known dead time (not only the refusal: a sign that looks in the
+    wrong place passes a refusal-only test), check that Td 0 comes exactly where the turn is later than 0.34 Tu,
+    apply the proposal of `rule`, a 10 % set value step, the loop closed for 25 Tu. The error's largest swing in
+    each 2-Tu window after the first must shrink (last / second < 0.5) and end inside +- (1 + noise) % of span.
+    With noise the relay is sized for a swing of about 2.5 h (h = 3 x noise): a result needs a >= 2 h.
+    Each row starts its model's noise generator from a fixed value (`seed`, else the model's own), so a row does not
+    depend on the rows run before it. refuse_ok: a refusal for the PV guard (reason 3) counts as a right answer;
+    anything else that is not a result fails"""
+    res = {}
+    for T in rows:
+        prep(T)
+        wr(T, SEEDSET=seed or LP[T]["model"]["seed"])
+        B.run(0.5)
+        if noise:
+            wr(T, NOISEA=noise)
+        h = max(LP[T]["tune"]["h"], 3.0 * noise)
+        # a = 4 d / (pi Ku) about 2.5 h (the relay's Ku reads up to a quarter high on these loops); A and B keep
+        # their guard of 10 %, so there just over 2 h
+        k = 2.15 if T in ("A", "B") else 2.5
+        d = max(LP[T]["tune"]["d"], round(k * h * math.pi * ku_est(T) / 4.0, 1))
+        wr(T, D0=d)
+        B.run(60)
+        r = tuned(T, rule)
+        if refuse_ok:
+            # the relay must swing a >= 2 h = 6 x noise, the noise adds to it, A's and B's guard is 10 %: near the
+            # border the tuner stops on its guard (reason 3) and proposes nothing. That is a right answer; a result
+            # (judged below) is the other one; nothing else is
+            got = "result" if r["STEP"] == 4 else "reason 3" if (r["STEP"], r["REASON"]) == (9, 3) else \
+                "step %s reason %s" % (r["STEP"], r["REASON"])
+            t.check("%s noise %g seed %s rule %d: a result or the guard's refusal (reason 3)" % (T, noise, seed, rule),
+                    got, eq=got if got in ("result", "reason 3") else "result or reason 3")
+            if r["STEP"] != 4:
+                res[T] = {"noise": noise, "seed": seed, "result": got}
+                wr(T, CMD=2)
+                B.run(1)
+                continue
+        t.check("%s noise %g rule %d: result reached (reason if not: %s)" % (T, noise, rule, r["REASON"]), r["STEP"], eq=4)
+        if r["STEP"] != 4:
+            wr(T, CMD=2)
+            B.run(1)
+            continue
+        lag = LP[T]["model"]["L"]
+        tu = r["TU"]
+        # the turn: never read short (that lets the D through); for a first order + dead time it IS the dead time,
+        # for A and B (more than one lag) it comes later, but inside the half cycle
+        hi = 1.15 * lag + 1.0 if T.startswith("D") else tu / 2.0
+        t.check("%s: PV turns %.1f s after a relay switch, model dead time %.0f s (%.2f Tu)" % (T, r["DEAD"], lag,
+                r["DEAD"] / tu), r["DEAD"], 0.95 * lag - 0.2, hi)
+        if rule == 3:
+            want = r["DEAD"] > 0.34 * tu
+            t.check("%s rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here %s)" % (T, want),
+                    (r["NOTD"], round(r["PTD"], 3)), eq=(want, 0.0 if want else round(tu / 6.3, 3)))
+        wr(T, CMD=3)
+        B.run(0.5)
+        ok, _ = B.until(lambda x: abs(x["%s_ERR" % T]) < 0.3 + 2.0 * noise, ["%s_ERR" % T], 1800)
+        B.run(60)
+        sp0 = float(g(T, "OPSP"))
+        wr(T, OPSP=sp0 + 10.0)
+        tr = trace_run(T, 25 * tu)
+        e = [p - s_ for p, s_ in zip(tr["pv"], tr["sp"])]
+        win = []
+        for k in range(1, 12):
+            w = [abs(x) for tt, x in zip(tr["t"], e) if 2 * k * tu <= tt < 2 * (k + 1) * tu]
+            if w:
+                win.append(round(max(w), 2))
+        ratio = win[-1] / win[0] if win and win[0] > 0 else 0.0
+        over = max(0.0, max(p - (sp0 + 10.0) for p in tr["pv"]) / 10.0 * 100.0)
+        res[T] = {"noise": noise, "seed": seed, "result": "result", "Ku": r["KU"], "Tu": tu, "Dead": r["DEAD"], "Dead_Tu": round(r["DEAD"] / tu, 3),
+                  "NoTd": r["NOTD"], "D0": d, "overshoot_pct": round(over, 1), "Kp": r["PKP"], "Ti": r["PTI"],
+                  "Td": r["PTD"], "windows": win, "ratio": round(ratio, 3), "trace": tr}
+        # where the error is already near the noise floor in the second window (A at 1.2 %) the ratio says nothing:
+        # then only the end band below counts
+        floor = bool(win) and win[0] <= 2.0 * (1.0 + noise)
+        t.check("%s rule %d (Ku %.3f, Tu %.1f s: Kp %.3f, Ti %.1f, Td %.1f): swing of the error shrinks over 2-Tu "
+                "windows, last / second (%s)%s" % (T, rule, r["KU"], tu, r["PKP"], r["PTI"], r["PTD"], win,
+                ", at the noise floor already" if floor else ""), 0.0 if floor else ratio, None, 0.5)
+        t.check("%s rule %d: inside +- %g %% of span at the end (last window)" % (T, rule, 1.0 + noise),
+                win[-1] if win else 99.0, None, 1.0 + noise)
+        wr(T, OPSP=sp0, CMD=4)
+        B.run(1)
+    t.data = {k: {kk: vv for kk, vv in v.items() if kk != "trace"} for k, v in res.items()}
+    t.traces = {k: v["trace"] for k, v in res.items() if "trace" in v}
+    return t
+
+
+def T15():
+    return deadtime(Test("T15", "dead-time rule, noise 0: the PID rule (Ku/2.2, 2.2 Tu, Tu/6.3; Td 0 where the PV turns "
+                                "later than 0.34 Tu) on dead time 1..10 x the lag and models A, B: the measured turn "
+                                "against the model, applied, loop closed, 10 % step: the swing shrinks"), 3)
+
+
+def T15b():
+    return deadtime(Test("T15b", "dead-time rule as T15 with noise +- 0.6 %"), 3, 0.6)
+
+
+SWEEP_SEEDS = (11, 101, 2003, 4001, 9001, 17003, 30011, 50021)    # 8 start values of the noise generator
+SWEEP_NOISE = [float(x) for x in os.environ.get("PIDTUNE_SWEEP", "0.6 0.8 1.0 1.2 1.4").split()]
+
+
+def T15c():
+    """A and B with noise, each level from 8 start values of the noise generator: every case gives a result that
+    sorts the D right and settles, or the guard's refusal (reason 3); never anything else. The record holds n of 8
+    results per level and the spread of what was proposed"""
+    t = Test("T15c", "dead-time rule (rule 3) on models A and B with noise %s %% of span, each from 8 start values of "
+                     "the noise generator: a result that sorts right and settles, or the guard's refusal (reason 3)"
+             % " / ".join("%g" % n for n in SWEEP_NOISE))
+    table = {}
+    for T in ("A", "B"):
+        for n in SWEEP_NOISE:
+            row = []
+            for sd in SWEEP_SEEDS:
+                deadtime(t, 3, n, rows=(T,), seed=sd, refuse_ok=True)
+                row.append(t.data[T])
+            got = [x for x in row if x["result"] == "result"]
+            ent = {"results": len(got), "of": len(row), "other": sorted({x["result"] for x in row} - {"result"})}
+            for k in ("Ku", "Tu", "Kp", "Ti", "Td"):
+                if got:
+                    ent[k] = [min(x[k] for x in got), max(x[k] for x in got)]
+            table.setdefault(T, {})["%g" % n] = ent
+            print("  %s noise %g: %d of 8 results %s" % (T, n, len(got), {k: v for k, v in ent.items() if k in ("Kp", "Ti", "Td")}))
+    t.data = table
+    t.traces = {}
+    return t
+
+
+def T15a():
+    return deadtime(Test("T15a", "dead-time rule, for comparison: the calm PI rule (Ku/3.2, 2.2 Tu) on the same loops"), 1,
+                    rows=("D4", "D6", "D10"))
 
 
 def main(args):

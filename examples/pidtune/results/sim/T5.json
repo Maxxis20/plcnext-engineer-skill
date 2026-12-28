@@ -2,10 +2,12 @@
  "test": "T5",
  "what": "model A, fast PI applied: overshoot <= 25 %, inside +- 0.5 % within 3 Tu",
  "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
- "commit": "c6d4cd8",
+ "commit": "",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 20:20",
+ "date": "2026-12-27 21:40",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
  "checks": [
   {
    "check": "result reached",
@@ -33,19 +35,19 @@
   },
   {
    "check": "overshoot on a 10 % set value step, % of the step",
-   "value": 16.71,
+   "value": 16.712,
    "limit": "..25.0",
    "pass": true
   },
   {
    "check": "inside +- 0.5 % of span within 3 Tu (143 s), s",
-   "value": 80.9,
+   "value": 80.7,
    "limit": "..143.5",
    "pass": true
   },
   {
    "check": "no lasting oscillation: inside the band for the rest of 574 s",
-   "value": 493.3,
+   "value": 493.4,
    "limit": "286.999..",
    "pass": true
   }
@@ -60,7 +62,7 @@
    "AMP": 1.967007,
    "HZ": 0.5,
    "DZ": 10.0,
-   "OUT0": 50.15618,
+   "OUT0": 50.15617,
    "CYC": 4,
    "HMIN": 23.6,
    "J0": -9.985367,
@@ -71,13 +73,15 @@
    "PTI": 39.86111,
    "PTD": 0.0,
    "RUNT": 235.9,
-   "RMAX": 59.97328,
-   "RMIN": 48.05262,
+   "RMAX": 59.97319,
+   "RMIN": 48.05261,
    "KP": 2.0,
    "TI": 120.0,
    "TD": 0.0,
-   "NOISE": 0.001329225,
-   "CLAMP": false
+   "NOISE": 0.001329183,
+   "CLAMP": false,
+   "DEAD": 11.75,
+   "NOTD": false
   },
   "applied": {
    "A_KP": 3.011766,
@@ -91,8 +95,9 @@
    "A_STEP": 0
   },
   "overshoot_pct": 16.71,
-  "settle_s": 80.9,
-  "Tu": 47.83333
+  "settle_s": 80.7,
+  "Tu": 47.83333,
+  "rt_at_step_s": 0.1
  },
  "verdict": "PASS"
 }

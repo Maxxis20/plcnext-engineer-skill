@@ -1,0 +1,63 @@
+{
+ "test": "G16",
+ "what": "two browsers open the pop-ups of two loops: each sees its own loop. Each loop has a pop-up page of its own (TunerA, TunerB, ...: which page a browser shows is the browser's own) with its own copy QA_*, QB_*; no shared selection variable. Here: both copies at once show their loop, a change on B's page reaches B only, and no page binds another loop's copy or a selection",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "fca5c8c5+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 18:01",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "page A shows loop A, page B loop B, at the same time",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "Kp + 0.1 on B's page: B takes it, A keeps its own",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "each pop-up page binds its own copy only, no page a selection variable",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "values": {
+   "QA_PV": 50.0,
+   "A_PV": 50.0,
+   "QB_PV": 50.0,
+   "B_PV": 50.0,
+   "QA_KP": 2.0,
+   "A_KP": 2.0,
+   "QB_KP": 2.0,
+   "B_KP": 2.0
+  },
+  "after_b": {
+   "A_KP": 2.0,
+   "B_KP": 2.1,
+   "QA_KP": 2.0,
+   "QB_KP": 2.1
+  },
+  "page_binds": {
+   "Loops": [],
+   "TunerA": [
+    "QA_"
+   ],
+   "TunerB": [
+    "QB_"
+   ],
+   "TunerR": [
+    "QR_"
+   ]
+  }
+ },
+ "verdict": "PASS"
+}

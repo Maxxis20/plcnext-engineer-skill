@@ -1,0 +1,59 @@
+{
+ "test": "G13",
+ "what": "span (PvHi 100 -> 150) or direction changed while a result waits: Apply refused (21), the controller's Kp unchanged",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "c9c0f820+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 21:44",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "span changed: Kp unchanged by Apply",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  },
+  {
+   "check": "span changed: refused 21",
+   "value": 21,
+   "limit": "= 21",
+   "pass": true
+  },
+  {
+   "check": "direction changed: Kp unchanged by Apply",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  },
+  {
+   "check": "direction changed: refused 21",
+   "value": 21,
+   "limit": "= 21",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "span": {
+   "kp_before": 2.0,
+   "after_apply": {
+    "A_KP": 2.0,
+    "A_STEP": 4,
+    "A_REFUSED": 21,
+    "A_PKP": 2.093135
+   }
+  },
+  "direction": {
+   "kp_before": 2.0,
+   "after_apply": {
+    "A_KP": 2.0,
+    "A_STEP": 4,
+    "A_REFUSED": 21,
+    "A_PKP": 2.094461
+   }
+  }
+ },
+ "verdict": "PASS"
+}

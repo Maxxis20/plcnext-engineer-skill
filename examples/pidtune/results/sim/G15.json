@@ -1,0 +1,25 @@
+{
+ "test": "G15",
+ "what": "a group lock left over while no test runs (a client sets the other tuner's Running): starts are not refused for ever. Here: the group lock is not stored, it is the OR of the other tuners' Running in every call; loops A, B, R are in groups of their own",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "fca5c8c5+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 18:01",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "the start is taken",
+   "value": 2,
+   "limit": "1..3",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "A_STEP": 2,
+  "A_REFUSED": 0
+ },
+ "verdict": "PASS"
+}

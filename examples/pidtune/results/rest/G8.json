@@ -1,0 +1,31 @@
+{
+ "test": "G8",
+ "what": "tuning written past the pop-up after an Apply (Kp 3.33, Ti 80 s), then a warm start: the last written values come back",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "595ce66d+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 21:39",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "Kp after the restart",
+   "value": 3.33,
+   "limit": "= 3.33",
+   "pass": true
+  },
+  {
+   "check": "Ti after the restart, s",
+   "value": 80.0,
+   "limit": "= 80.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "A_KP": 3.33,
+  "A_TI": 80.0
+ },
+ "verdict": "PASS"
+}

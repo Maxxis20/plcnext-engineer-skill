@@ -1,0 +1,74 @@
+{
+ "test": "G3",
+ "what": "Start pressed while a result waits for Apply, refused (loop in Man): the result stays and can still be applied",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "fca5c8c5+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 18:01",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "the start is refused (11 not Auto)",
+   "value": 11,
+   "limit": "= 11",
+   "pass": true
+  },
+  {
+   "check": "the result still waits (step 4)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "Apply afterwards writes the proposal: Kp - PKp",
+   "value": 0.0,
+   "limit": "..0.001",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "result": {
+   "STEP": 4,
+   "SEQ": 1234,
+   "KU": 6.698152,
+   "TU": 47.8,
+   "AMP": 1.965541,
+   "HZ": 0.5,
+   "DZ": 10.0,
+   "OUT0": 50.00164,
+   "CYC": 4,
+   "HMIN": 23.9,
+   "J0": -9.999846,
+   "JB": 0.0,
+   "REASON": 0,
+   "REFUSED": 0,
+   "PKP": 2.093173,
+   "PTI": 105.16,
+   "PTD": 0.0,
+   "RUNT": 234.3,
+   "RMAX": 51.97071,
+   "RMIN": 0.0,
+   "KP": 2.0,
+   "TI": 120.0,
+   "TD": 0.0,
+   "NOISE": 1.394796e-05,
+   "CLAMP": false,
+   "DEAD": 11.7,
+   "NOTD": false
+  },
+  "after_refused_start": {
+   "A_STEP": 4,
+   "A_REFUSED": 11,
+   "A_VALID": true,
+   "A_PKP": 2.093173
+  },
+  "after_apply": {
+   "A_KP": 2.093173,
+   "A_STEP": 0
+  }
+ },
+ "verdict": "PASS"
+}

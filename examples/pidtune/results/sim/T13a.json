@@ -2,10 +2,12 @@
  "test": "T13a",
  "what": "record: the plant as dh-ex2 has it (no dead time): the relay swing stays under 2 h, both loops end in reason 10, no proposal",
  "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
- "commit": "c6d4cd8",
+ "commit": "",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 20:20",
+ "date": "2026-12-28 02:00",
+ "sources": "e126c6fcedb6",
+ "library": "blocks e3b0c44298fc",
  "checks": [
   {
    "check": "T1: Aborted with reason 10 (swing under twice the hysteresis: no dead time)",

@@ -201,13 +201,12 @@ def scenarios():
     prog.set(R_CMD=1)
     run(2)
     prog.set(R_LOAD=100.0)
-    prog.set(PSEL=1)
-    run(1)
-    prog.set(Q_ASK=True)
+    run(1)                                          # loop A's pop-up page: QA_*
+    prog.set(QA_ASK=True)
     run(1)
     ask = snapshot(prog, names)
-    prog.set(Q_ASK=False)
-    prog.set(Q_CMD=1)
+    prog.set(QA_ASK=False)
+    prog.set(QA_CMD=1)
     while not (prog.v("A_STEP") == 3 and prog.v("A_CYC") >= 2):
         run(1)
     run(12)
@@ -216,13 +215,13 @@ def scenarios():
         run(1)
     run(3)
     result = snapshot(prog, names)
-    prog.set(Q_CMD=3)
+    prog.set(QA_CMD=3)
     run(2)
     applied = snapshot(prog, names)
-    prog.set(Q_CMD=1)
+    prog.set(QA_CMD=1)
     while not (prog.v("A_STEP") == 3 and prog.v("A_CYC") >= 1):
         run(1)
-    prog.set(Q_CMD=2)
+    prog.set(QA_CMD=2)
     run(2)
     aborted = snapshot(prog, names)
     return {"ask": ask, "relay": relay, "result": result, "applied": applied, "aborted": aborted}
@@ -241,13 +240,14 @@ def main():
         mod = type(sys)("hmi_style_%d" % style)
         mod.__file__ = os.path.join(HERE, "hmi.py")
         exec(compile(src, mod.__file__, "exec"), mod.__dict__)
-        page = mod.pages()[0]
-        xml = page.xml("x")
+        allp = mod.pages()
+        page = allp[1]                               # loop A's pop-up page
+        xml = "".join(p.xml("x") for p in allp)
         rep = ["not a program variable (EHMI): " + n for n in sorted(set(re.findall(r"\bM\.(\w+)", xml))) if n not in known]
         for state in (("relay", "result") if style != 3 else ("ask", "relay", "result", "applied", "aborted")):
             vals = dict(sc[state])
             if style == 2:
-                vals["Q_TAB"] = 3 if state == "relay" else 2
+                vals["QA_TAB"] = 3 if state == "relay" else 2
             r = []
             path = os.path.join(out, "%s_style%d.png" % (state, style))
             imgs[(style, state)] = render(page, vals, path, r)

@@ -1,11 +1,13 @@
 {
  "test": "T1",
  "what": "model A: relay test, steps in order, Ku 5.5..11, Tu 36..56 s, PV inside Sp +- 5 %, within 10 min",
- "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_195312 (page REST interface, PIDTUNE_WARP=10)",
- "commit": "09219ba",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "9ab5eb8b+uncommitted",
  "warp": 10,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 19:57",
+ "date": "2026-12-27 21:04",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
  "checks": [
   {
    "check": "steps 1 -> 2 -> 3 -> 4 in order",
@@ -21,7 +23,7 @@
   },
   {
    "check": "Tu, s",
-   "value": 47.802,
+   "value": 47.8,
    "limit": "36.0..56.0",
    "pass": true
   },
@@ -33,13 +35,13 @@
   },
   {
    "check": "PV inside Sp +- 5 % of span: lowest, %",
-   "value": 48.035,
+   "value": 48.036,
    "limit": "45.0..",
    "pass": true
   },
   {
    "check": "finished within 10 min (Start to Result), s",
-   "value": 234.305,
+   "value": 234.3,
    "limit": "..600.0",
    "pass": true
   }
@@ -48,29 +50,31 @@
  "data": {
   "STEP": 4,
   "SEQ": 1234,
-  "KU": 6.698102,
-  "TU": 47.80197,
-  "AMP": 1.965555,
+  "KU": 6.698084,
+  "TU": 47.8,
+  "AMP": 1.96556,
   "HZ": 0.5,
   "DZ": 10.0,
-  "OUT0": 50.00047,
+  "OUT0": 50.00113,
   "CYC": 4,
-  "HMIN": 23.89964,
-  "J0": -10.00018,
+  "HMIN": 23.9,
+  "J0": -9.999725,
   "JB": 0.0,
   "REASON": 0,
   "REFUSED": 0,
-  "PKP": 2.093157,
-  "PTI": 105.1643,
+  "PKP": 2.093151,
+  "PTI": 105.16,
   "PTD": 0.0,
-  "RUNT": 234.3051,
-  "RMAX": 51.96971,
-  "RMIN": 48.03522,
+  "RUNT": 234.3,
+  "RMAX": 51.97026,
+  "RMIN": 48.03587,
   "KP": 2.0,
   "TI": 120.0,
   "TD": 0.0,
-  "NOISE": 7.284747e-05,
-  "CLAMP": false
+  "NOISE": 8.263194e-05,
+  "CLAMP": false,
+  "DEAD": 11.7,
+  "NOTD": false
  },
  "verdict": "PASS"
 }

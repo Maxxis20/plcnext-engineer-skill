@@ -1,0 +1,17 @@
+{
+ "test": "G17",
+ "what": "NaN, infinity or 3E38 written into the MEMORY of the tuner and of the loop (step chain, timers, peaks, kept result, integral, filter) in Idle, Relay and Result: the output never becomes no number, a running test ends with its own abort code (20) and hands the loop back, memory is thrown away (offline: memory writes)",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_020121 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "dd5a544c+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-28 02:14",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [],
+ "notes": [
+  "not run on this bench: memory writes need OPC UA"
+ ],
+ "data": {},
+ "verdict": "NOT RUN"
+}

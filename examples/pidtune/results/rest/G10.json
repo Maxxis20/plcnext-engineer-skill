@@ -1,0 +1,35 @@
+{
+ "test": "G10",
+ "what": "relay cycles that do not agree (plant gain toggled 1 / 1.6 every cycle): the display counts only cycles that agree",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "c9c0f820+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 21:41",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "no result",
+   "value": 9,
+   "limit": "= 9",
+   "pass": true
+  },
+  {
+   "check": "most cycles shown as alike from cycle 4 on",
+   "value": 1,
+   "limit": "..1",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "good_max": 1,
+  "end": {
+   "A_STEP": 9,
+   "A_REASON": 7,
+   "A_CYC": 10
+  }
+ },
+ "verdict": "PASS"
+}

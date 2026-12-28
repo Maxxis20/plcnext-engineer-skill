@@ -1,0 +1,43 @@
+{
+ "test": "G4",
+ "what": "a second Start while a test runs: refused 17 'already runs', and that message goes at the end of the test",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "e139cf23+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 21:35",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "second start refused 17",
+   "value": 17,
+   "limit": "= 17",
+   "pass": true
+  },
+  {
+   "check": "the test went on",
+   "value": 2,
+   "limit": "1..3",
+   "pass": true
+  },
+  {
+   "check": "at the end (Result or Aborted) no refusal shown",
+   "value": 0,
+   "limit": "= 0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "second_start": {
+   "A_STEP": 2,
+   "A_REFUSED": 17
+  },
+  "end": {
+   "A_STEP": 4,
+   "A_REFUSED": 0
+  }
+ },
+ "verdict": "PASS"
+}

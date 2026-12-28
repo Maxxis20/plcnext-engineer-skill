@@ -1,11 +1,13 @@
 {
  "test": "T5",
  "what": "model A, fast PI applied: overshoot <= 25 %, inside +- 0.5 % within 3 Tu",
- "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_192623 (page REST interface, PIDTUNE_WARP=10)",
- "commit": "acf4c4f+uncommitted",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_020121 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "dd5a544c+uncommitted",
  "warp": 10,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 19:35",
+ "date": "2026-12-28 02:10",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
  "checks": [
   {
    "check": "result reached",
@@ -33,20 +35,20 @@
   },
   {
    "check": "overshoot on a 10 % set value step, % of the step",
-   "value": 16.683,
+   "value": 16.705,
    "limit": "..25.0",
    "pass": true
   },
   {
    "check": "inside +- 0.5 % of span within 3 Tu (143 s), s",
-   "value": 84.599,
-   "limit": "..143.406",
+   "value": 80.499,
+   "limit": "..143.4",
    "pass": true
   },
   {
-   "check": "no lasting oscillation: inside the band for the rest of 579 s",
-   "value": 494.406,
-   "limit": "286.811..",
+   "check": "no lasting oscillation: inside the band for the rest of 578 s",
+   "value": 497.507,
+   "limit": "286.799..",
    "pass": true
   }
  ],
@@ -55,44 +57,47 @@
   "tune": {
    "STEP": 4,
    "SEQ": 1234,
-   "KU": 6.69535,
-   "TU": 47.802,
-   "AMP": 1.966311,
+   "KU": 6.698212,
+   "TU": 47.8,
+   "AMP": 1.965525,
    "HZ": 0.5,
    "DZ": 10.0,
-   "OUT0": 50.15316,
+   "OUT0": 50.15218,
    "CYC": 4,
-   "HMIN": 23.49964,
-   "J0": -9.985756,
+   "HMIN": 23.6,
+   "J0": -9.985847,
    "JB": 0.0,
    "REASON": 0,
    "REFUSED": 0,
-   "PKP": 3.012908,
-   "PTI": 39.835,
+   "PKP": 3.014195,
+   "PTI": 39.83333,
    "PTD": 0.0,
-   "RUNT": 235.6052,
-   "RMAX": 59.97377,
-   "RMIN": 48.05586,
+   "RUNT": 235.7,
+   "RMAX": 59.97384,
+   "RMIN": 48.06309,
    "KP": 2.0,
    "TI": 120.0,
    "TD": 0.0,
-   "NOISE": 0.0013078,
-   "CLAMP": false
+   "NOISE": 0.001300186,
+   "CLAMP": false,
+   "DEAD": 11.7,
+   "NOTD": false
   },
   "applied": {
-   "A_KP": 3.012908,
-   "A_TI": 39.835,
+   "A_KP": 3.014195,
+   "A_TI": 39.83333,
    "A_TD": 0.0,
-   "A_PKP": 3.012908,
-   "A_PTI": 39.835,
+   "A_PKP": 3.014195,
+   "A_PTI": 39.83333,
    "A_PTD": 0.0,
    "A_HASOLD": true,
    "A_OKP": 2.0,
    "A_STEP": 0
   },
-  "overshoot_pct": 16.68,
-  "settle_s": 84.6,
-  "Tu": 47.802
+  "overshoot_pct": 16.71,
+  "settle_s": 80.5,
+  "Tu": 47.8,
+  "rt_at_step_s": 1.0
  },
  "verdict": "PASS"
 }

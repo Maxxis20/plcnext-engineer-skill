@@ -1,0 +1,74 @@
+{
+ "test": "G3",
+ "what": "Start pressed while a result waits for Apply, refused (loop in Man): the result stays and can still be applied",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "e139cf23+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 21:34",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "the start is refused (11 not Auto)",
+   "value": 11,
+   "limit": "= 11",
+   "pass": true
+  },
+  {
+   "check": "the result still waits (step 4)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "Apply afterwards writes the proposal: Kp - PKp",
+   "value": 0.0,
+   "limit": "..0.001",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "result": {
+   "STEP": 4,
+   "SEQ": 1234,
+   "KU": 6.705418,
+   "TU": 47.73333,
+   "AMP": 1.963549,
+   "HZ": 0.5,
+   "DZ": 10.0,
+   "OUT0": 49.92175,
+   "CYC": 4,
+   "HMIN": 23.7,
+   "J0": 9.99255,
+   "JB": 0.0,
+   "REASON": 0,
+   "REFUSED": 0,
+   "PKP": 2.095443,
+   "PTI": 105.0133,
+   "PTD": 0.0,
+   "RUNT": 258.6,
+   "RMAX": 51.97025,
+   "RMIN": 0.0,
+   "KP": 2.0,
+   "TI": 120.0,
+   "TD": 0.0,
+   "NOISE": 0.0006730556,
+   "CLAMP": false,
+   "DEAD": 11.7,
+   "NOTD": false
+  },
+  "after_refused_start": {
+   "A_STEP": 4,
+   "A_REFUSED": 11,
+   "A_VALID": true,
+   "A_PKP": 2.095443
+  },
+  "after_apply": {
+   "A_KP": 2.095443,
+   "A_STEP": 0
+  }
+ },
+ "verdict": "PASS"
+}

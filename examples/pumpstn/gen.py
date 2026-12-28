@@ -489,6 +489,12 @@ END_IF;
     for st in stations:
         s = st["id"]
         ds = st.get("downstream") or 0
+        # the fixed values of every block of the station first, before any call: a call reads the page copy of
+        # another block's pin (the station reads each pump's Vsd), and one client write must not reach that call
+        c(ind + "(* ---- %s: fixed configuration values, before any call that reads them ---- *)" % st["name"])
+        for key, typ, pre in INST:
+            for name, e in FIXED(st, key).items():
+                c(ind + "%s := %s;" % (var(s, key, name), e))
         for key, typ, pre in INST:
             b = binds(s, key)
             c(ind + "(* ---- %s: %s ---- *)" % (st["name"], typ))

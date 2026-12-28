@@ -9,6 +9,7 @@ VAR_INPUT
     Stuck : BOOL;                   (* test: the valve stays where it is *)
     NoiseA : REAL;                  (* test: PV noise, +- % of span, uniform *)
     Seed : DINT := 1;
+    SeedSet : DINT;                 (* test: > 0 sets the generator to this value in this call (a fixed start for a test row) *)
     TS : REAL := 0.1;
 END_VAR
 

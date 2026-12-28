@@ -1,0 +1,32 @@
+{
+ "test": "G7",
+ "what": "the loop's interlock (enable off) in the high half of the relay: the tuner lets go in the same cycle, test ended (6)",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "fca5c8c5+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 18:01",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "the tuner no longer drives after one cycle",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "Aborted, reason 6",
+   "value": 6,
+   "limit": "= 6",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "A_TRK": false,
+  "A_STEP": 9,
+  "A_REASON": 6
+ },
+ "verdict": "PASS"
+}

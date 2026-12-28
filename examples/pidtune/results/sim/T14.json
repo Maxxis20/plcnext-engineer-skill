@@ -2,10 +2,12 @@
  "test": "T14",
  "what": "independence: tuner T1 in Relay does not move loop T2's output or tuning; a second start on a running tuner is refused; the two tuners of the plant group never run at the same time",
  "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
- "commit": "c6d4cd8",
+ "commit": "",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 20:20",
+ "date": "2026-12-28 02:00",
+ "sources": "e126c6fcedb6",
+ "library": "blocks e3b0c44298fc",
  "checks": [
   {
    "check": "T1 in Relay",

@@ -1,0 +1,513 @@
+{
+ "test": "T15",
+ "what": "dead-time rule, noise 0: the PID rule (Ku/2.2, 2.2 Tu, Tu/6.3; Td 0 where the PV turns later than 0.34 Tu) on dead time 1..10 x the lag and models A, B: the measured turn against the model, applied, loop closed, 10 % step: the swing shrinks",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_214607 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "b1200525+uncommitted",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 22:15",
+ "sources": "669fe7e3b0eb",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "D1 noise 0 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "D1: PV turns 5.2 s after a relay switch, model dead time 5 s (0.32 Tu)",
+   "value": 5.2,
+   "limit": "4.55..6.75",
+   "pass": true
+  },
+  {
+   "check": "D1 rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    2.571
+   ],
+   "limit": "= (False, 2.571)",
+   "pass": true
+  },
+  {
+   "check": "D1 rule 3 (Ku 1.923, Tu 16.2 s: Kp 0.874, Ti 35.6, Td 2.6): swing of the error shrinks over 2-Tu windows, last / second ([3.29, 2.11, 1.31, 0.83, 0.52, 0.32, 0.2, 0.13, 0.08, 0.05, 0.03])",
+   "value": 0.009,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "D1 rule 3: inside +- 1 % of span at the end (last window)",
+   "value": 0.03,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "D2 noise 0 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "D2: PV turns 10.1 s after a relay switch, model dead time 10 s (0.37 Tu)",
+   "value": 10.1,
+   "limit": "9.3..12.5",
+   "pass": true
+  },
+  {
+   "check": "D2 rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here True)",
+   "value": [
+    true,
+    0.0
+   ],
+   "limit": "= (True, 0.0)",
+   "pass": true
+  },
+  {
+   "check": "D2 rule 3 (Ku 1.458, Tu 27.4 s: Kp 0.663, Ti 60.3, Td 0.0): swing of the error shrinks over 2-Tu windows, last / second ([3.97, 2.81, 1.91, 1.29, 0.87, 0.6, 0.41, 0.28, 0.19, 0.13, 0.09])",
+   "value": 0.023,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "D2 rule 3: inside +- 1 % of span at the end (last window)",
+   "value": 0.09,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "D3 noise 0 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "D3: PV turns 15.1 s after a relay switch, model dead time 15 s (0.40 Tu)",
+   "value": 15.1,
+   "limit": "14.05..18.25",
+   "pass": true
+  },
+  {
+   "check": "D3 rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here True)",
+   "value": [
+    true,
+    0.0
+   ],
+   "limit": "= (True, 0.0)",
+   "pass": true
+  },
+  {
+   "check": "D3 rule 3 (Ku 1.340, Tu 37.8 s: Kp 0.609, Ti 83.2, Td 0.0): swing of the error shrinks over 2-Tu windows, last / second ([4.25, 3.0, 2.1, 1.45, 1.01, 0.7, 0.48, 0.34, 0.23, 0.16, 0.11])",
+   "value": 0.026,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "D3 rule 3: inside +- 1 % of span at the end (last window)",
+   "value": 0.11,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "D4 noise 0 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "D4: PV turns 20.1 s after a relay switch, model dead time 20 s (0.42 Tu)",
+   "value": 20.1,
+   "limit": "18.8..24.0",
+   "pass": true
+  },
+  {
+   "check": "D4 rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here True)",
+   "value": [
+    true,
+    0.0
+   ],
+   "limit": "= (True, 0.0)",
+   "pass": true
+  },
+  {
+   "check": "D4 rule 3 (Ku 1.301, Tu 48.0 s: Kp 0.591, Ti 105.6, Td 0.0): swing of the error shrinks over 2-Tu windows, last / second ([4.36, 3.05, 2.16, 1.5, 1.05, 0.74, 0.52, 0.36, 0.25, 0.18, 0.12])",
+   "value": 0.028,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "D4 rule 3: inside +- 1 % of span at the end (last window)",
+   "value": 0.12,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "D6 noise 0 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "D6: PV turns 30.1 s after a relay switch, model dead time 30 s (0.44 Tu)",
+   "value": 30.1,
+   "limit": "28.3..35.5",
+   "pass": true
+  },
+  {
+   "check": "D6 rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here True)",
+   "value": [
+    true,
+    0.0
+   ],
+   "limit": "= (True, 0.0)",
+   "pass": true
+  },
+  {
+   "check": "D6 rule 3 (Ku 1.283, Tu 68.0 s: Kp 0.583, Ti 149.6, Td 0.0): swing of the error shrinks over 2-Tu windows, last / second ([4.49, 3.09, 2.18, 1.53, 1.08, 0.76, 0.53, 0.37, 0.26, 0.18, 0.13])",
+   "value": 0.029,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "D6 rule 3: inside +- 1 % of span at the end (last window)",
+   "value": 0.13,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "D10 noise 0 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "D10: PV turns 50.1 s after a relay switch, model dead time 50 s (0.46 Tu)",
+   "value": 50.1,
+   "limit": "47.3..58.5",
+   "pass": true
+  },
+  {
+   "check": "D10 rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here True)",
+   "value": [
+    true,
+    0.0
+   ],
+   "limit": "= (True, 0.0)",
+   "pass": true
+  },
+  {
+   "check": "D10 rule 3 (Ku 1.280, Tu 108.0 s: Kp 0.582, Ti 237.6, Td 0.0): swing of the error shrinks over 2-Tu windows, last / second ([4.74, 3.03, 2.17, 1.53, 1.08, 0.76, 0.53, 0.37, 0.26, 0.18, 0.13])",
+   "value": 0.027,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "D10 rule 3: inside +- 1 % of span at the end (last window)",
+   "value": 0.13,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "A noise 0 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "A: PV turns 11.7 s after a relay switch, model dead time 10 s (0.24 Tu)",
+   "value": 11.7,
+   "limit": "9.3..23.9",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    7.587
+   ],
+   "limit": "= (False, 7.587)",
+   "pass": true
+  },
+  {
+   "check": "A rule 3 (Ku 6.697, Tu 47.8 s: Kp 3.044, Ti 105.2, Td 7.6): swing of the error shrinks over 2-Tu windows, last / second ([0.44, 0.15, 0.06, 0.03, 0.01, 0.01, 0.0, 0.0, 0.0, 0.0, 0.0]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "A rule 3: inside +- 1 % of span at the end (last window)",
+   "value": 0.0,
+   "limit": "..1.0",
+   "pass": true
+  },
+  {
+   "check": "B noise 0 rule 3: result reached (reason if not: 0)",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "B: PV turns 5.2 s after a relay switch, model dead time 5 s (0.26 Tu)",
+   "value": 5.2,
+   "limit": "4.55..9.900001",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: Td 0 and flagged exactly where the turn > 0.34 Tu (here False)",
+   "value": [
+    false,
+    3.143
+   ],
+   "limit": "= (False, 3.143)",
+   "pass": true
+  },
+  {
+   "check": "B rule 3 (Ku 2.639, Tu 19.8 s: Kp 1.200, Ti 43.6, Td 3.1): swing of the error shrinks over 2-Tu windows, last / second ([0.84, 0.37, 0.18, 0.08, 0.04, 0.02, 0.01, 0.0, 0.0, 0.0, 0.0]), at the noise floor already",
+   "value": 0.0,
+   "limit": "..0.5",
+   "pass": true
+  },
+  {
+   "check": "B rule 3: inside +- 1 % of span at the end (last window)",
+   "value": 0.0,
+   "limit": "..1.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "D1": {
+   "noise": 0.0,
+   "seed": null,
+   "result": "result",
+   "Ku": 1.923019,
+   "Tu": 16.2,
+   "Dead": 5.2,
+   "Dead_Tu": 0.321,
+   "NoTd": false,
+   "D0": 5.0,
+   "overshoot_pct": 0.0,
+   "Kp": 0.8740994,
+   "Ti": 35.64,
+   "Td": 2.571429,
+   "windows": [
+    3.29,
+    2.11,
+    1.31,
+    0.83,
+    0.52,
+    0.32,
+    0.2,
+    0.13,
+    0.08,
+    0.05,
+    0.03
+   ],
+   "ratio": 0.009
+  },
+  "D2": {
+   "noise": 0.0,
+   "seed": null,
+   "result": "result",
+   "Ku": 1.458489,
+   "Tu": 27.4,
+   "Dead": 10.1,
+   "Dead_Tu": 0.369,
+   "NoTd": true,
+   "D0": 5.0,
+   "overshoot_pct": 0.0,
+   "Kp": 0.6629496,
+   "Ti": 60.28,
+   "Td": 0.0,
+   "windows": [
+    3.97,
+    2.81,
+    1.91,
+    1.29,
+    0.87,
+    0.6,
+    0.41,
+    0.28,
+    0.19,
+    0.13,
+    0.09
+   ],
+   "ratio": 0.023
+  },
+  "D3": {
+   "noise": 0.0,
+   "seed": null,
+   "result": "result",
+   "Ku": 1.340074,
+   "Tu": 37.8,
+   "Dead": 15.1,
+   "Dead_Tu": 0.399,
+   "NoTd": true,
+   "D0": 5.0,
+   "overshoot_pct": 0.0,
+   "Kp": 0.6091246,
+   "Ti": 83.16,
+   "Td": 0.0,
+   "windows": [
+    4.25,
+    3.0,
+    2.1,
+    1.45,
+    1.01,
+    0.7,
+    0.48,
+    0.34,
+    0.23,
+    0.16,
+    0.11
+   ],
+   "ratio": 0.026
+  },
+  "D4": {
+   "noise": 0.0,
+   "seed": null,
+   "result": "result",
+   "Ku": 1.301111,
+   "Tu": 48.0,
+   "Dead": 20.1,
+   "Dead_Tu": 0.419,
+   "NoTd": true,
+   "D0": 5.0,
+   "overshoot_pct": 0.0,
+   "Kp": 0.5914142,
+   "Ti": 105.6,
+   "Td": 0.0,
+   "windows": [
+    4.36,
+    3.05,
+    2.16,
+    1.5,
+    1.05,
+    0.74,
+    0.52,
+    0.36,
+    0.25,
+    0.18,
+    0.12
+   ],
+   "ratio": 0.028
+  },
+  "D6": {
+   "noise": 0.0,
+   "seed": null,
+   "result": "result",
+   "Ku": 1.282537,
+   "Tu": 68.0,
+   "Dead": 30.1,
+   "Dead_Tu": 0.443,
+   "NoTd": true,
+   "D0": 5.0,
+   "overshoot_pct": 0.0,
+   "Kp": 0.5829713,
+   "Ti": 149.6,
+   "Td": 0.0,
+   "windows": [
+    4.49,
+    3.09,
+    2.18,
+    1.53,
+    1.08,
+    0.76,
+    0.53,
+    0.37,
+    0.26,
+    0.18,
+    0.13
+   ],
+   "ratio": 0.029
+  },
+  "D10": {
+   "noise": 0.0,
+   "seed": null,
+   "result": "result",
+   "Ku": 1.27971,
+   "Tu": 108.0,
+   "Dead": 50.1,
+   "Dead_Tu": 0.464,
+   "NoTd": true,
+   "D0": 5.0,
+   "overshoot_pct": 0.0,
+   "Kp": 0.5816864,
+   "Ti": 237.6,
+   "Td": 0.0,
+   "windows": [
+    4.74,
+    3.03,
+    2.17,
+    1.53,
+    1.08,
+    0.76,
+    0.53,
+    0.37,
+    0.26,
+    0.18,
+    0.13
+   ],
+   "ratio": 0.027
+  },
+  "A": {
+   "noise": 0.0,
+   "seed": null,
+   "result": "result",
+   "Ku": 6.697044,
+   "Tu": 47.8,
+   "Dead": 11.7,
+   "Dead_Tu": 0.245,
+   "NoTd": false,
+   "D0": 10.0,
+   "overshoot_pct": 0.0,
+   "Kp": 3.044111,
+   "Ti": 105.16,
+   "Td": 7.587301,
+   "windows": [
+    0.44,
+    0.15,
+    0.06,
+    0.03,
+    0.01,
+    0.01,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ratio": 0.0
+  },
+  "B": {
+   "noise": 0.0,
+   "seed": null,
+   "result": "result",
+   "Ku": 2.638957,
+   "Tu": 19.8,
+   "Dead": 5.2,
+   "Dead_Tu": 0.263,
+   "NoTd": false,
+   "D0": 10.0,
+   "overshoot_pct": 0.0,
+   "Kp": 1.199526,
+   "Ti": 43.56001,
+   "Td": 3.142857,
+   "windows": [
+    0.84,
+    0.37,
+    0.18,
+    0.08,
+    0.04,
+    0.02,
+    0.01,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ratio": 0.0
+  }
+ },
+ "verdict": "PASS"
+}

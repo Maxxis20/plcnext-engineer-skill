@@ -1,0 +1,74 @@
+{
+ "test": "G14",
+ "what": "NaN or 1E-30 in the kept old tuning (memory, as a client could write it), then Undo: refused, the controller keeps its values (offline: memory writes)",
+ "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
+ "commit": "fca5c8c5+uncommitted",
+ "warp": 1,
+ "task_cycle_s": 0.1,
+ "date": "2026-12-27 18:01",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
+ "checks": [
+  {
+   "check": "old Kp NaN: Kp, Ti, Td unchanged by Undo",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "old Ti 1E-30: Kp, Ti, Td unchanged by Undo",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "old Td inf: Kp, Ti, Td unchanged by Undo",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "old Kp NaN": {
+   "before": {
+    "A_KP": 2.093173,
+    "A_TI": 105.16,
+    "A_TD": 0.0
+   },
+   "after_undo": {
+    "A_KP": 2.093173,
+    "A_TI": 105.16,
+    "A_TD": 0.0,
+    "A_OUT": 51.02806
+   }
+  },
+  "old Ti 1E-30": {
+   "before": {
+    "A_KP": 2.093173,
+    "A_TI": 105.16,
+    "A_TD": 0.0
+   },
+   "after_undo": {
+    "A_KP": 2.093173,
+    "A_TI": 105.16,
+    "A_TD": 0.0,
+    "A_OUT": 51.02806
+   }
+  },
+  "old Td inf": {
+   "before": {
+    "A_KP": 2.093173,
+    "A_TI": 105.16,
+    "A_TD": 0.0
+   },
+   "after_undo": {
+    "A_KP": 2.093173,
+    "A_TI": 105.16,
+    "A_TD": 0.0,
+    "A_OUT": 51.02806
+   }
+  }
+ },
+ "verdict": "PASS"
+}

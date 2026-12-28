@@ -1,11 +1,13 @@
 {
  "test": "T12",
  "what": "Out0 95 %: d cut to 5 %, runs; Out0 99 %: start refused; a < 2 h is no result (reason 10); reverse-acting copy passes T1; Undo after Apply; result and proposal survive a restart",
- "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_195312 (page REST interface, PIDTUNE_WARP=10)",
- "commit": "b6a05a2",
+ "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "89f89b04+uncommitted",
  "warp": 10,
  "task_cycle_s": 0.1,
- "date": "2026-12-23 20:04",
+ "date": "2026-12-27 21:25",
+ "sources": "d0992ce6847e",
+ "library": "blocks 99858b2615e1",
  "checks": [
   {
    "check": "Out0 95 %: Out0",
@@ -62,6 +64,18 @@
    "pass": true
   },
   {
+   "check": "Apply after an abort: refused, Kp / Ti / Undo values unchanged",
+   "value": [
+    0.0,
+    0.0,
+    false,
+    0.0,
+    9
+   ],
+   "limit": "= (0.0, 0.0, False, 0.0, 9)",
+   "pass": true
+  },
+  {
    "check": "reverse copy: steps 1 -> 2 -> 3 -> 4 in order",
    "value": 1234,
    "limit": "= 1234",
@@ -69,31 +83,31 @@
   },
   {
    "check": "reverse copy: Ku",
-   "value": 6.698,
+   "value": 6.697,
    "limit": "5.5..11.0",
    "pass": true
   },
   {
    "check": "reverse copy: Tu, s",
-   "value": 47.802,
+   "value": 47.8,
    "limit": "36.0..56.0",
    "pass": true
   },
   {
    "check": "reverse copy: PV inside Sp +- 5 % of span: highest, %",
-   "value": 51.965,
+   "value": 51.969,
    "limit": "..55.0",
    "pass": true
   },
   {
    "check": "reverse copy: PV inside Sp +- 5 % of span: lowest, %",
-   "value": 48.031,
+   "value": 48.036,
    "limit": "45.0..",
    "pass": true
   },
   {
    "check": "reverse copy: finished within 10 min (Start to Result), s",
-   "value": 234.305,
+   "value": 258.2,
    "limit": "..600.0",
    "pass": true
   },
@@ -104,21 +118,23 @@
    "pass": true
   },
   {
-   "check": "Undo: Kp back to 2.0",
-   "value": 2.0,
-   "limit": "= 2.0",
+   "check": "Apply: Undo holds the original Kp 2.0 / Ti 120 s",
+   "value": [
+    2.0,
+    120.0
+   ],
+   "limit": "= (2.0, 120.0)",
    "pass": true
   },
   {
-   "check": "Undo: Ti back to 120 s",
-   "value": 120.0,
-   "limit": "= 120.0",
-   "pass": true
-  },
-  {
-   "check": "Undo: one level only (no second Undo)",
-   "value": false,
-   "limit": "= False",
+   "check": "second Apply (Idle): refused, Undo still holds Kp 2.0 / Ti 120 s",
+   "value": [
+    0,
+    0.0,
+    2.0,
+    120.0
+   ],
+   "limit": "= (0, 0.0, 2.0, 120.0)",
    "pass": true
   },
   {
@@ -195,20 +211,38 @@
   },
   {
    "check": "restart keeps TDATE",
-   "value": 20261223,
-   "limit": "= 20261223",
+   "value": 20261227,
+   "limit": "= 20261227",
    "pass": true
   },
   {
    "check": "restart keeps TTIME",
-   "value": 1804,
-   "limit": "= 1804",
+   "value": 1924,
+   "limit": "= 1924",
    "pass": true
   },
   {
    "check": "restart keeps RULE",
    "value": 1,
    "limit": "= 1",
+   "pass": true
+  },
+  {
+   "check": "Undo: Kp back to 2.0",
+   "value": 2.0,
+   "limit": "= 2.0",
+   "pass": true
+  },
+  {
+   "check": "Undo: Ti back to 120 s",
+   "value": 120.0,
+   "limit": "= 120.0",
+   "pass": true
+  },
+  {
+   "check": "Undo: one level only (no second Undo)",
+   "value": false,
+   "limit": "= False",
    "pass": true
   }
  ],
@@ -217,124 +251,130 @@
   "out95": {
    "STEP": 4,
    "SEQ": 1234,
-   "KU": 5.895587,
-   "TU": 58.10354,
-   "AMP": 1.203585,
+   "KU": 5.895775,
+   "TU": 58.1,
+   "AMP": 1.203415,
    "HZ": 0.5,
-   "DZ": 5.069405,
-   "OUT0": 94.9306,
+   "DZ": 5.068703,
+   "OUT0": 94.9313,
    "CYC": 4,
-   "HMIN": 28.69956,
-   "J0": 5.062706,
+   "HMIN": 28.7,
+   "J0": 5.062035,
    "JB": 0.0,
    "REASON": 0,
    "REFUSED": 0,
-   "PKP": 1.842371,
-   "PTI": 127.8278,
+   "PKP": 1.84243,
+   "PTI": 127.82,
    "PTD": 0.0,
-   "RUNT": 308.7096,
-   "RMAX": 52.4944,
-   "RMIN": 35.99251,
+   "RUNT": 308.7,
+   "RMAX": 59.56877,
+   "RMIN": 35.95205,
    "KP": 2.0,
    "TI": 120.0,
    "TD": 0.0,
-   "NOISE": 0.0005874634,
-   "CLAMP": false
+   "NOISE": 0.0005789064,
+   "CLAMP": false,
+   "DEAD": 13.4,
+   "NOTD": false
   },
   "out99": {
    "A_STEP": 0,
    "A_REFUSED": 14,
    "A_LEV": 4,
    "A_TRK": false,
-   "A_EVN": 7
+   "A_EVN": 29
   },
   "a_under_2h": {
    "STEP": 9,
    "SEQ": 1239,
-   "KU": 5.895587,
-   "TU": 58.10354,
-   "AMP": 1.203585,
+   "KU": 5.895775,
+   "TU": 58.1,
+   "AMP": 1.203415,
    "HZ": 0.5,
    "DZ": 3.0,
-   "OUT0": 50.15424,
+   "OUT0": 50.15224,
    "CYC": 4,
-   "HMIN": 34.89947,
-   "J0": -2.985683,
+   "HMIN": 34.9,
+   "J0": -2.985836,
    "JB": 0.0,
    "REASON": 10,
    "REFUSED": 0,
-   "PKP": 1.842371,
-   "PTI": 127.8278,
+   "PKP": 1.84243,
+   "PTI": 127.82,
    "PTD": 0.0,
-   "RUNT": 349.1121,
-   "RMAX": 65.13687,
-   "RMIN": 35.99251,
+   "RUNT": 348.8,
+   "RMAX": 65.13552,
+   "RMIN": 35.95205,
    "KP": 2.0,
    "TI": 120.0,
    "TD": 0.0,
-   "NOISE": 0.001315698,
-   "CLAMP": false
+   "NOISE": 0.001300946,
+   "CLAMP": false,
+   "DEAD": 13.4,
+   "NOTD": false
   },
   "reverse": {
    "STEP": 4,
    "SEQ": 1234,
-   "KU": 6.698089,
-   "TU": 47.80197,
-   "AMP": 1.965558,
+   "KU": 6.697044,
+   "TU": 47.8,
+   "AMP": 1.965845,
    "HZ": 0.5,
    "DZ": 10.0,
-   "OUT0": 50.0002,
+   "OUT0": 49.99867,
    "CYC": 4,
-   "HMIN": 23.89964,
-   "J0": -10.00019,
+   "HMIN": 23.9,
+   "J0": 9.999805,
    "JB": 0.0,
    "REASON": 0,
    "REFUSED": 0,
-   "PKP": 2.093153,
-   "PTI": 105.1643,
+   "PKP": 2.092826,
+   "PTI": 105.16,
    "PTD": 0.0,
-   "RUNT": 234.3051,
-   "RMAX": 51.96505,
-   "RMIN": 48.03062,
+   "RUNT": 258.2,
+   "RMAX": 51.96928,
+   "RMIN": 48.03574,
    "KP": 2.0,
    "TI": 120.0,
    "TD": 0.0,
    "NOISE": 0.0,
-   "CLAMP": false
+   "CLAMP": false,
+   "DEAD": 11.7,
+   "NOTD": false
   },
   "restart": {
    "before": {
-    "KU": 6.698089,
-    "TU": 47.80197,
-    "AMP": 1.965558,
-    "PKP": 2.093153,
-    "PTI": 105.1643,
+    "KU": 6.697044,
+    "TU": 47.8,
+    "AMP": 1.965845,
+    "PKP": 2.092826,
+    "PTI": 105.16,
     "PTD": 0.0,
     "VALID": true,
-    "KP": 2.093153,
-    "TI": 105.1643,
+    "KP": 2.092826,
+    "TI": 105.16,
     "OKP": 2.0,
     "OTI": 120.0,
     "HASOLD": true,
-    "TDATE": 20261223,
-    "TTIME": 1804,
+    "TDATE": 20261227,
+    "TTIME": 1924,
     "RULE": 1
    },
    "after": {
-    "KU": 6.698089,
-    "TU": 47.80197,
-    "AMP": 1.965558,
-    "PKP": 2.093153,
-    "PTI": 105.1643,
+    "KU": 6.697044,
+    "TU": 47.8,
+    "AMP": 1.965845,
+    "PKP": 2.092826,
+    "PTI": 105.16,
     "PTD": 0.0,
     "VALID": true,
-    "KP": 2.093153,
-    "TI": 105.1643,
+    "KP": 2.092826,
+    "TI": 105.16,
     "OKP": 2.0,
     "OTI": 120.0,
     "HASOLD": true,
-    "TDATE": 20261223,
-    "TTIME": 1804,
+    "TDATE": 20261227,
+    "TTIME": 1924,
     "RULE": 1
    }
   }

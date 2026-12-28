@@ -25,10 +25,11 @@ runner, Step sequences, the operator page, Checking the result) and `reference/f
 4. **`RTC` declared in `VAR` instead of `VAR_EXTERNAL` compiles without a word and reads 0.** The log showed
    00.00 00:00 until it moved to `VAR_EXTERNAL`. The skill says system variables are `VAR_EXTERNAL`; add: "a system
    variable in `VAR` is a new, empty variable of the same name: no error, no warning".
-5. **One shared pop-up for many loops, opened relative to an instance.** The info button writes the loop number
-   to `PSEL`; the program copies that loop's values into `Q_*` page variables each cycle and writes operator edits
-   back, guarded by `PLOCK` while an edit is open (else the copy overwrites the edit); commands go through one
-   `Q_CMD` integer that the program clears. The pop-up is drawn once. Recipe in `hmi.py` / `gen.py`.
+5. **One pop-up drawing, one page per loop.** The info button loads the loop's page (`Load page`, chosen per
+   browser); the program copies loop A's values into `QA_*` page variables each cycle and writes operator edits
+   back; commands go through one `QA_CMD` integer that the program clears. The drawing is written once with `Q_*`
+   and turned into each loop's names (`hmi.py`, `P.qp`). Not a selection variable: a variable is shared by every
+   browser, so a second browser opening loop B switched the first browser's pop-up to B too (G16, 2026-12-26).
 6. **A trend drawn by the page itself.** The eHMI trend chart records only while a page shows it. The pop-up trend
    is 120 points in program arrays (`TuneTrend`, interval doubling and decimation when full) drawn as dots: per
    point a coloured column whose height follows the value and a mask column in the background colour above it.
