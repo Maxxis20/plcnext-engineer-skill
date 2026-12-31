@@ -1,0 +1,46 @@
+{
+ "test": "F21",
+ "doc": "NaN, +infinity, -infinity and 3E38 written into every REAL parameter of Station 1 in turn (a field bus or OPC\n    UA client can, REST and the page cannot): each keeps its last number in the same call, the program runs on and no\n    page value of the station becomes no number; then one into a retained set value right before a warm start",
+ "build": "PUMPSTN_225537",
+ "backend": "controller",
+ "date": "2026-12-31 00:25",
+ "sources": "6b36ae43b5b8",
+ "library": "blocks 493228dd83bb",
+ "wall_s": 889.5,
+ "model_s": 1055,
+ "pass": false,
+ "checks": [
+  {
+   "name": "100 parameters x 4: each kept its number",
+   "expected": "none changed",
+   "got": [
+    [
+     "S1P1_OpSpd",
+     "NaN",
+     84.4951,
+     83.997
+    ]
+   ],
+   "ok": false
+  },
+  {
+   "name": "the program ran on (model time)",
+   "expected": "> 799 s",
+   "got": 800,
+   "ok": true
+  },
+  {
+   "name": "then 60 s: page values of Station 1 that are no number",
+   "expected": "none",
+   "got": [],
+   "ok": true
+  },
+  {
+   "name": "NaN into the retained LStart1, then a warm start: runs, LStart1",
+   "expected": 1.2,
+   "got": 1.2,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

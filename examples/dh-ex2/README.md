@@ -10,6 +10,19 @@ pump each, after example connection 2 of Finnish Energy publication K1/2013. Tar
 pump faults as in the Schneider version (P1 fault alarms only; P2 fault alarms and closes TV2), and no fixed I/O
 or Modbus map yet.
 
+**Known fault in this version: a temperature that is no number (NaN) is taken as good, and the outdoor value stays
+NaN for good.** The range checks are written as `(TE2B < -45.0) OR (TE2B > 50.0)` (TE2A and TE1 alike); on PLCnext
+every comparison with a NaN is FALSE for `<` and `>`, so a NaN is no fault and goes into the filter and the
+controllers. Offline (the program with its plant model, outdoor -5 degC; found by reading for this check): ONE call
+with the outdoor reading NaN made the filtered outdoor value NaN for good, the heating set value 58 degC (the curve's
+end: `<=` with a NaN is TRUE on PLCnext) and TV2 46.8 % instead of 23.6 %. The right form of a range check: the value
+is good only when it is inside, `NOT ((TE2B > -45.0) AND (TE2B < 50.0))` is the fault (strict compares are FALSE for
+a NaN, so a NaN is outside). Two more of the same kind (found by another build of this example, measured here
+offline): **the outdoor filter (900 s) starts from ONE sample**: a first reading 30 K wrong left the heating set value
+10.6 K off after 15 min; **one call of a pump P2 trip empties the heating integral**: TV2 22 points off, more than 1
+point for 141 s. Repairs in a later version: the range checks as above, the filter from the mean of all values since
+the start until its time is over, the trip acting on the valve only after 1 s.
+
 **Known fault in this version: a temperature out of range for one sample switches its controller off.**
 `FB_TC1_DHW` and `FB_TC2_HEAT` take the controller's enable away while TE1 or TE2A is outside -20..120 C, and
 `FB_PI` without enable sets its integral and output to 0. Offline, the program with its plant model beside the same
@@ -17,7 +30,10 @@ program without the wrong sample (steady state: TE1 57.5 C, TV1 39 %; TE2A 44.8 
 one call of 0.1 s took TV1 36 points off, more than 1 point off for 62 s, the hot water up to 10 K apart (2 s:
 59 s, 11.4 K; 10 s: 35 K); TE2A for one call took TV2 22 points off, 141 s, the heating flow 4.5 K apart (2 s:
 139 s; 10 s: 131 s, 5.6 K). The repair, in a later version: a sensor out of range is replaced by its last good value
-at once and the controller goes on; the fault and the safe state come after a delay.
+at once and the controller goes on; the fault and the safe state come after a delay, and a controller let go
+again after a fault waits for three good values and begins from the middle one of them (the device library's start;
+here, by reading: `FB_PI` begins from an integral of 0, so a wrong value in the first call costs one call of P part,
+not an integral; the switching-off above is the fault).
 
 | File | What |
 |---|---|

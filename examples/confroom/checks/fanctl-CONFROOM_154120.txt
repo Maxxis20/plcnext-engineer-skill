@@ -1,0 +1,8 @@
+build CONFROOM_154120 (2026-12-30), virtual controller, python3 fanctl.py
+instance M
+ok   no write: supply fan FAULT at 15.1 s, extract fan command off 0.0 s after it, on at the end False, SQ_ALARM True, step 0
+ok   SUP_T := -1E9 once at 16 s: supply fan FAULT at 15.0 s, extract fan command off 0.0 s after it, on at the end False, SQ_ALARM True, step 0
+ok   SQ_STEP := 4 once at 16 s: supply fan FAULT at 15.1 s, extract fan command off 0.0 s after it, on at the end False, SQ_ALARM True, step 0
+ok   SUP_T := 0 every 1 s: supply fan FAULT at 15.1 s, extract fan command off 0.0 s after it, on at the end False, SQ_ALARM False, step 6
+ok   SUP_T := 0 every 1 s, stop command at 60 s (control): supply fan FAULT at 15.1 s, extract fan command off 0.0 s after it, on at the end False, SQ_ALARM False, step 8
+fanctl: 5 of 5 passed

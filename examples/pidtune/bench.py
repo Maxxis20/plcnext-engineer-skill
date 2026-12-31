@@ -82,6 +82,9 @@ class Rest:
 
     def __init__(self, inst="M"):
         self.inst = inst + "."
+        for v in ("PIDTUNE_CONTROLLER", "PIDTUNE_BUILD"):     # a record must say what it ran on (12 records once
+            if not os.environ.get(v):                        # said "controller ?": the variable was not set)
+                raise SystemExit("set %s (the controller: model and firmware; the build: its project name)" % v)
         self.name = "controller %s, build %s (page REST interface, %s)" % (
             os.environ.get("PIDTUNE_CONTROLLER", "?"), os.environ.get("PIDTUNE_BUILD", "?"),
             "PIDTUNE_WARP=%s" % os.environ.get("PIDTUNE_WARP", "10") if inst == "M" else "real time, no time-warp")

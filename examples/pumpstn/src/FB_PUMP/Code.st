@@ -53,6 +53,10 @@ IF NOT zFirst THEN
         zrCapN := 0;
         zrCapBase := 0.0;
         zrIBase := 0.0;
+        zrCapB2 := 0.0;
+        zrCapB3 := 0.0;
+        zrIB2 := 0.0;
+        zrIB3 := 0.0;
         zrThLock := FALSE;
         zrBlocked := FALSE;
         zrDryFlt := FALSE;
@@ -109,6 +113,60 @@ END_FOR;
 FOR zI := 1 TO 3 DO
     IF zRdyA[zI] < 1000000.0 THEN
         zRdyA[zI] := zRdyA[zI] + TS;
+    END_IF;
+END_FOR;
+
+(* ---- the capacity memories, checked in every call (they are retained and a client may write them). A baseline
+   is good when it is a number above 0 and below 1E6 (strict: on PLCnext a NaN makes >= and <= TRUE); two of the
+   three copies that are good and agree win and are written back into all three. Learned = the capacity baseline is
+   good. Learned: the count is 10 at least (the ring is full). Not learned: a count of 10 or more, or one below 0,
+   starts the learning again at 0 (the baseline is made at the 10th measurement and nowhere else). A ring value that
+   is no number takes the baseline when learned (stated: that one measurement is lost), else the learning starts
+   again. Before: one write of 0 made CapWarn / CapAlm dead for good, a NaN too; a count written past 10 before the
+   baseline, or to -32768, likewise (capcheck.py) ---- *)
+zCapOk := FALSE;
+IF (zrCapBase > 0.0) AND (zrCapBase < 1000000.0) AND ((zrCapBase = zrCapB2) OR (zrCapBase = zrCapB3)) THEN
+    zCapOk := TRUE;
+ELSIF (zrCapB2 > 0.0) AND (zrCapB2 < 1000000.0) AND (zrCapB2 = zrCapB3) THEN
+    zrCapBase := zrCapB2;
+    zCapOk := TRUE;
+END_IF;
+IF zCapOk THEN
+    zrCapB2 := zrCapBase;
+    zrCapB3 := zrCapBase;
+ELSE
+    zrCapBase := 0.0;
+    zrCapB2 := 0.0;
+    zrCapB3 := 0.0;
+END_IF;
+IF (zrIBase > 0.0) AND (zrIBase < 1000000.0) AND ((zrIBase = zrIB2) OR (zrIBase = zrIB3)) THEN
+    zrIB2 := zrIBase;
+    zrIB3 := zrIBase;
+ELSIF (zrIB2 > 0.0) AND (zrIB2 < 1000000.0) AND (zrIB2 = zrIB3) THEN
+    zrIBase := zrIB2;
+ELSE
+    zrIBase := 0.0;                  (* no current baseline: the nominal current is used (INom) *)
+    zrIB2 := 0.0;
+    zrIB3 := 0.0;
+END_IF;
+IF zCapOk THEN
+    IF (zrCapN < 10) OR (zrCapN > 10000) THEN
+        zrCapN := 10;
+    END_IF;
+ELSIF (zrCapN < 0) OR (zrCapN >= 10) THEN
+    zrCapN := 0;
+END_IF;
+FOR zI := 1 TO 10 DO
+    IF NOT ((zrCR[zI] > -0.000001) AND (zrCR[zI] < 1000000.0)) THEN
+        IF zCapOk THEN
+            zrCR[zI] := zrCapBase;
+        ELSE
+            zrCR[zI] := 0.0;
+            zrCapN := 0;
+        END_IF;
+    END_IF;
+    IF NOT ((zrIR[zI] > -0.000001) AND (zrIR[zI] < 1000000.0)) THEN
+        zrIR[zI] := 0.0;
     END_IF;
 END_FOR;
 
@@ -617,6 +675,10 @@ IF zCapRst THEN
     zrCapN := 0;
     zrCapBase := 0.0;
     zrIBase := 0.0;
+    zrCapB2 := 0.0;
+    zrCapB3 := 0.0;
+    zrIB2 := 0.0;
+    zrIB3 := 0.0;
 END_IF;
 IF CapStb THEN
     FOR zI := 1 TO 9 DO
@@ -656,8 +718,12 @@ IF CapStb THEN
             END_FOR;
             IF zK = 1 THEN
                 zrCapBase := (zS[5] + zS[6]) / 2.0;
+                zrCapB2 := zrCapBase;
+                zrCapB3 := zrCapBase;
             ELSE
                 zrIBase := (zS[5] + zS[6]) / 2.0;
+                zrIB2 := zrIBase;
+                zrIB3 := zrIBase;
             END_IF;
         END_FOR;
     END_IF;

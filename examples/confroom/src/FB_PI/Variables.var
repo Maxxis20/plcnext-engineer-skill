@@ -20,4 +20,9 @@ VAR
     rE : REAL;
     rI : REAL;
     rU : REAL;
+    rP1 : REAL;          (* the last two measured values *)
+    rP2 : REAL;
+    iCnt : INT;            (* how many of them are there, 0..2 *)
+    rXm : REAL;          (* the middle one of three *)
+    rEm : REAL;
 END_VAR

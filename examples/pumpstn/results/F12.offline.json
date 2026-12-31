@@ -3,10 +3,10 @@
  "doc": "a NaN in a signal or a set value: the program runs on, the set value keeps its last number, a signal NaN is\n    refused as a bad value with an alarm and nothing downstream becomes NaN",
  "build": "offline",
  "backend": "offline",
- "date": "2026-12-27 17:31",
- "library": "blocks 235248157572",
- "sources": "cfa369afcc75",
- "wall_s": 3.6,
+ "date": "2026-12-31 02:18",
+ "library": "blocks 8895dfed6a0f",
+ "sources": "b585c849388a",
+ "wall_s": 3.9,
  "model_s": 3993,
  "pass": true,
  "checks": [
@@ -116,11 +116,11 @@
    "name": "an hour later: totals and signals are numbers",
    "expected": "no NaN",
    "got": {
-    "S1_M3Tot": 34.1979,
-    "S1_KwhDay": 3.5192,
-    "S1_InDay": 30.3516,
-    "S1_QInEst": 2.1521,
-    "S1LT_Pv": 0.6162,
+    "S1_M3Tot": 34.1909,
+    "S1_KwhDay": 3.5161,
+    "S1_InDay": 30.3575,
+    "S1_QInEst": 2.3979,
+    "S1LT_Pv": 0.6173,
     "S1LIC_Out": 100.0
    },
    "ok": true

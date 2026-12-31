@@ -1,5 +1,7 @@
 (* LibAnalog 1.0: one measurement. Value source in priority Sim > bad (hold or substitute) > measured. Limits with
-   on-delay and hysteresis (no off-delay); while bad the limits hold and their delays stop. *)
+   on-delay and hysteresis (no off-delay); while bad the limits hold and their delays stop.
+   A held value (SubstMode 0) is the middle one of the filter values of the last three good calls,
+   taken in the first call out of the band; after a pause in the calls (real time) the kept ones are forgotten. *)
 
 (* ---- number guards: written by guards.py, do not edit by hand ---- *)
 (* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)
@@ -206,7 +208,56 @@ END_IF;
 IF NOT ((zTLL > -0.000001) AND (zTLL < 1.1E12)) THEN
     zTLL := 0.0;
 END_IF;
+IF NOT ((zF1 > -1.1E12) AND (zF1 < 1.1E12)) THEN
+    zF1 := 0.0;
+    zFN := 0;
+END_IF;
+IF NOT ((zF2 > -1.1E12) AND (zF2 < 1.1E12)) THEN
+    zF2 := 0.0;
+    zFN := 0;
+END_IF;
+IF NOT ((zDtS > -1.1E12) AND (zDtS < 1.1E12)) THEN
+    zDtS := 0.0;
+END_IF;
+IF NOT ((zIv1 > -1.1E12) AND (zIv1 < 1.1E12)) THEN
+    zIv1 := 0.0;
+END_IF;
+IF NOT ((zIv2 > -1.1E12) AND (zIv2 < 1.1E12)) THEN
+    zIv2 := 0.0;
+END_IF;
+IF NOT ((zIv3 > -1.1E12) AND (zIv3 < 1.1E12)) THEN
+    zIv3 := 0.0;
+END_IF;
+IF NOT ((zUsu > -1.1E12) AND (zUsu < 1.1E12)) THEN
+    zUsu := 0.0;
+END_IF;
 (* ---- end of the number guards ---- *)
+IF (zFN < 0) OR (zFN > 2) THEN       (* the count of the kept values: outside 0..2 (written) nothing is kept *)
+    zFN := 0;
+END_IF;
+
+(* ---- a pause in the calls, from the real time (a TON, not TS): more than 1 s AND more than three times the usual
+   step, the LONGEST of the last three intervals (TS until three are measured) ---- *)
+zTon(IN := TRUE, PT := T#20D);
+zEt := zTon.ET;
+zDtS := TO_REAL(TO_DINT(MAX(zEt - zEtOld, zEt - zEtOl2))) * 0.001;   (* the longer of the two copies *)
+zUsu := MAX(zIv1, MAX(zIv2, zIv3));
+IF NOT ((zIv1 > 0.0) AND (zIv2 > 0.0) AND (zIv3 > 0.0)) THEN
+    zUsu := zgTS;                    (* three intervals not measured yet (after a start): TS stands in *)
+END_IF;
+zGap := zRan AND (zDtS > 1.0) AND (zDtS > 3.0 * zUsu);
+IF zRan THEN
+    zIv3 := zIv2;                    (* every interval goes in, a pause too: a task that really got slower is no pause for good *)
+    zIv2 := zIv1;
+    zIv1 := zDtS;
+END_IF;
+IF zEt > T#10D THEN                  (* the timer starts again long before its end *)
+    zTon(IN := FALSE, PT := T#20D);
+    zTon(IN := TRUE, PT := T#20D);
+    zEt := zTon.ET;
+END_IF;
+zEtOld := zEt;
+zEtOl2 := zEt;
 
 
 IF zgOpAck OR zgOpReset THEN             (* a reset only acknowledges here: nothing is latched *)
@@ -250,6 +301,26 @@ ELSE
         zGoodT := zgBadDly;
     END_IF;
 END_IF;
+
+(* ---- the value to hold: out of the band, from the first such call on (also while BadDly runs), the middle one of
+   the filter values of the last three good calls. Kept only from good calls in a row since the filter has a value,
+   and not across a pause in the calls (a block that is always called late keeps them) ---- *)
+IF NOT zOor THEN
+    zF2 := zF1;
+    zF1 := zF;
+    IF zInit AND NOT (zGap AND NOT zGapOld) THEN
+        IF zFN < 2 THEN
+            zFN := zFN + 1;
+        END_IF;
+    ELSE
+        zFN := 0;
+    END_IF;
+ELSIF zFN = 2 THEN
+    zF := MAX(MIN(zF, zF1), MIN(MAX(zF, zF1), zF2));
+    zF1 := zF;                       (* the same value in every call of the fault *)
+    zF2 := zF;
+END_IF;
+zGapOld := zGap;
 
 (* ---- scaling and filter; the filter takes only in-band values, so a bad signal never pulls the value ---- *)
 zSpan := zgRawHi - zgRawLo;

@@ -11,29 +11,20 @@ as AHU01's program `MAIN` and is connected to it by ports. One operator page wit
 one room panel shared by all rooms; AHU01's own five pages behind it. Tests are a Python script over the page
 server's REST interface with PASS / FAIL per check.
 
-**Known fault in this version: a room temperature that is wrong for a few seconds can take a room's heating or
-cooling loop out of its integral.** If the room temperature reads several kelvin wrong, the value can still be inside
-the sensor range, so it is not reported as a sensor fault. A wrong value held for a few seconds is enough. A bus sensor
-read every few seconds holds one bad read that long. Two causes in `FB_ROOM`:
-
-- **The other valve takes over.** At low load the heating valve runs down at its rate limit. Below 0.5 % the cooling
-  loop is free. A value 10 K too high is cooling demand, so the cooling valve opens past 0.5 %. That blocks the
-  heating loop, which then follows its valve and loses its integral: it starts again from about 0.
-- **The integral runs at the lower limit.** The loops stop integrating at the upper limit only and cut the integral
-  at 0. A plain PI also stops at the lower limit.
-
-Measured offline on the block and its room model, beside a plain PI on the same model, with values that stay inside
-the sensor range:
-
-- **Low load:** a value 10 K too high, held 5 s. The heating valve stayed up to 7.5 percentage points below the plain
-  PI's after the first minute, 81 % of its opening. It took about 6.5 minutes to come back. The room got 0.3 K colder
-  at most.
-- **Half load and cooling:** a wrong value held 10 s. The valve stayed about 7.5 percentage points below, 14 to 15 % of
-  its opening.
-- **One call alone does not do it.** A single wrong sample of +-10 K or +-3 K left the valve within 0.1 percentage
-  points of the plain PI.
-
-A real room is slower than the model, so the temperature moves less. A repair follows.
+**Repaired: a room temperature that is wrong for a few seconds no longer takes a loop out of its
+integral.** The published version before had this as a known fault. A wrong value still inside the sensor range,
+held for a few seconds, did two things. It ran the heating valve under 0.5 %, the wrong value looked like cooling
+demand, the cooling valve opened and the heating loop, now blocked, followed its valve and lost its integral. And the
+loops integrated at the lower limit. Offline, at low load, a value 10 K too high held 5 s left the heating valve 7.5
+percentage points (81 % of its opening) below a plain PI for about 6.5 minutes. Now a shut valve opens only when the
+other one has been shut for 120 s, an open valve stays with its loop, and the integral stops at both limits. The
+same test (`l29check.py`: the block and its room model beside a plain PI, one call and held 2, 5, 10 s, +-10 K and
++-3 K, low, small and half load and cooling) passes. After the first minute the valve is at most 2.3 percentage
+points below the plain PI: that is the rate limit of 2 %/s catching up after a 10 s hold. The price is the wait: a
+real change-over between heating and cooling comes up to 2 minutes later (measured 120.3 s). What the wait must not
+break is tested beside it: change-over both ways and never both valves open, sensor fault (safe positions at once),
+manual cooling in a cold room (when the hand goes the cooling valve shuts at once, it is not held open), manual
+heating, restart (no wait). The controller run follows.
 
 **Known faults in this version: one wrong sample, a hand-over and a restart.** Measured offline on the
 sources as published, each beside a twin that runs the same sources without the event (AHU01's `MAIN` with its plant
@@ -51,7 +42,8 @@ model; `FB_ROOM` with its room model, room time constant 300 s and 30 min, outdo
   for 3 min, then auto with the room above 21 degC: the valve goes to 0 and the integral to 0 (`FB_ROOM`, `IF xRel
   AND (rE <= 0.0)`); beside a plain PI whose integral stood still while the valve was by hand: valve up to 44.6
   points off and more than 1 point for 522 s, the room up to 1.9 K colder (room 300 s); 63.7 points, 4329 s, 1.3 K
-  (room 30 min). The same at the end of a sensor fault.
+  (room 30 min). The same at the end of a sensor fault. (Still so in this version; the decision is now taken from the
+  middle one of three temperatures, see below.)
 - **A restart starts every loop from 0.** No value of the example is retained: after a restart of the program each
   valve loop, the stage flags and the step chain start from 0 (the unit runs its start sequence again). A fresh room
   block on the room as it was, against the block that ran on: valve 69.3 points off, more than 1 point for 5521 s
@@ -60,36 +52,46 @@ model; `FB_ROOM` with its room model, room time constant 300 s and 30 min, outdo
 Repairs follow: the fans and the step chain on end switches that have been wrong for a time, pre-heat from a filtered
 outdoor value, a release that takes the loop's output from where it was, and retained loop states.
 
-**Known fault in this version: a fan fault stops the other fan only through the step chain, and one page write can
-hold the chain.** A supply or extract fan whose running feedback is lost is stopped by its own module after its
-feedback supervision (15 s, a latched fault). The other fan has no interlock on that fault: it stops when the
-supervision of the run step (5 s) raises the sequence alarm and the chain goes to its stop steps. Measured offline (the published sources and plant model beside a twin) and on a Virtual PLCnext
-Control 2000 (the published `ahu01` example, whose step chain this unit uses unchanged; values written over the
-page's REST interface); lab runs, no record shipped.
-Running feedback lost at 0 s in the run step:
+**Repaired in this version: a fan fault stops BOTH fans at the device, beside the step chain, and the chain's page
+values cannot hold it.** Before, a supply or extract fan whose running feedback was lost was stopped by its own module
+(feedback supervision 15 s, a latched fault), and the other fan only through the chain: the run step's supervision
+(5 s) raised the sequence alarm and the chain went to its stop steps; in the start steps after that step's supervision
+time (19 to 130 s). One page write held the chain and the other fan ran on for good: `SUP_T` (the step's
+supervision time) := -1E9, or `SUP_T` := 0 repeated at least every 5 s; `SQ_STEP` := 4 held it about 140 s, repeated
+for good (offline and on a Virtual PLCnext Control 2000, values written over the page's REST interface). Now:
+- a fault of either fan module (`FAN_FLT`, the faults of the last call) is in BOTH fans' interlock: the other fan's
+  command goes off one call (0.1 s) after the faulted fan's fault, in every step, also with the chain held; the chain
+  still raises its alarm and goes through its stop steps for the order of the stop (dampers closed after the run-on);
+- `SUP_T` below 0 (or no number) is set to 0 in the step: the supervision cannot be switched off by a write (strict
+  compares: on PLCnext `>=` and `<=` are TRUE for NaN);
+- the step itself is a memory of the program (`zSqStep`); `SQ_STEP` is its copy for the page, overwritten in every
+  call: a client's write never reaches the chain. `TMAX` needs nothing: the step sets it in every call.
+Test `../confroom/fancheck.py` (offline, the unit's `MAIN` with its plant model, the ladder sheet `FB_PROTECT`
+translated): a fault of each fan in each step it runs in, and in run with the chain held four ways (`SUP_T` := 0 every
+1 s, `SUP_T` := -1E9 once, `SQ_STEP` := 4 once and every 1 s): the other fan's command off within 0.3 s and still off
+at the end; `SUP_T` := -1E9 still gives the alarm; `SQ_STEP` := 4 without a fault leaves the unit in run; the stop
+command and a freeze still stop both. 18 of 18 on this version; on the version before 3 of 18 (the three controls),
+`checks/fancheck*.txt` in `../confroom` (the version before: the published `5a46fc4`). On the controller (`fanctl.py` over REST, build `CONFROOM_154120` on the virtual controller): a
+supply fan fault in run with no write, `SUP_T` := -1E9 once, `SQ_STEP` := 4 once, `SUP_T` := 0 every 1 s, and the stop
+command as control: the extract fan's command off in the same poll, off at the end, 5 of 5
+(`checks/fanctl-CONFROOM_154120.txt`); the room and floor tests (`test.py room`, `test.py floor`) all passed on the same
+build (`checks/room-CONFROOM_154120.txt`, `checks/floor-CONFROOM_154120.txt`). The published sources
+differ from the ones built for these runs by comments only (internal references taken out of comments in `MAIN`,
+`FB_PI` and, in the room, `FB_ROOM`: with every comment removed the code is the same as built).
+Still true: a client that reaches the page server can write the operating mode and the devices' modes; keep the page
+server out of reach of untrusted clients (login on, REST off where it is not needed).
 
-- **No write:** fault at 15 s, alarm and the other fan's command off at 20 s, the other fan below 5 % at 29 s, the
-  dampers commanded closed at 31 s (41 s on the controller).
-- **One write into the chain's page variables before the alarm (at 18 s),** watched 300 s offline, 150 s on the
-  controller. `SUP_T` (the step's supervision time) := -1E9: the other fan runs on and no sequence alarm comes, for
-  the whole time: one write is enough (offline and controller). `SUP_T` := -100: 105 s more. `SUP_T` := 0: 3 s more;
-  repeated at least every 5 s it holds the fan as long as it is repeated. `SQ_STEP` := 4 (pressure up, supervision
-  120 s): the other fan stops at about 140 s (controller 138 s); := 3 with an extract fan fault likewise. `SQ_STEP`
-  := 6 repeated every second: the alarm comes, the fan runs on. `TMAX` has no effect: the step sets it in every call.
-  `SQ_STEP` 0, 1, 7, 8 or 9 stops the other fan at once.
-- **A fan fault during a start step, no write:** with the extract fan faulted in the supply fan step, or either fan in
-  the pressure step, the other fan runs until that step's supervision time is over: 119 to 130 s. In the supply fan
-  step with the supply fan faulted, and in the pre-heat step, 19 to 20 s.
-- **The stop command and the protection chain still act with the chain held** (`SUP_T` -1E9): operating mode Off
-  stops both fans at once, and so do freeze, fire and emergency stop, which are in every fan's interlock (with the
-  freeze test input the coil reaches the freeze limit some 30 s after it is set; the trip comes in that call).
-
-Who can write: `SQ_STEP`, `SUP_T` and `TMAX` are page variables (`{ EHMI }`), and the page server runs without login
-and with REST on, so any client that reaches the controller's page server can write them. The project sets no OPC UA
-visibility, so OPC UA cannot. What to do today: keep the page server out of reach of untrusted clients (login on,
-REST off where it is not needed, the network); on a fan fault check that the other fan has stopped, and if it has
-not, stop the unit with the operating mode Off. The repair, in a later version: a fan fault takes the command from
-both fans in the fan interlock, in every step.
+**Changed in this version: the law of the unit's own PI loops (`FB_PI`), in two places.**
+- Anti wind-up: the integral now stands still while the output is at the limit the P part pushes towards (conditional
+  integration); only the output is limited. Before, at a limit the integral was SET to "HI - P" (or "LO - P"): one
+  bad sample of the measurement went into the integral, and the output sat at the limit until TI had worked it back.
+- The start: while a loop is not in control its integral is set so that the first call in control gives the tracked
+  output, now from the error of the middle one of the last three measured values; before, of the one last call.
+Offline, `FB_PI` on a first-order plant beside a twin (`../confroom/pistart.py`): 7 of 7 on this version; on the
+published version before (`5a46fc4`, `checks/pistart-before.txt`) 4 of 7: one value 10 K wrong in the last tracking
+call stayed in the integral (the output up to 50 % off the twin, more than 1 % off for the whole 600 s watched), and so
+did +10 K wrong in the release call itself (40 %, 600 s). Now a wrong value in the release call costs one call of P
+part. Not covered: the first two calls after a restart, two wrong values of three.
 
 The example was built from a written specification of an office floor and refined in several passes; the table "Requirements, item by item"
 says for each item how it is done and which test proves it. The prompt a stranger with the public skill would give
@@ -163,9 +165,12 @@ initial values and the floor's parameters (`F.*`, one value for all rooms).
   debounce; the 60 s do not come on top), and goes off `COND_D` after the value is back and dry.
 - **Two PI loops** (`KP` 20 %/K, `TI` 300 s), heating on `SP_H - rTg`, cooling on `rTg - SP_C`: sequence heating
   valve - dead band - cooling valve. A loop is **blocked** while its valve is not its own: temperature fault, valve
-  by hand, the other valve open, condensation guard (cooling). Blocked, it tracks the value that really went to the
-  valve (output = that value, integrator back-calculated and limited to it). Free, it integrates only while its
-  output is not at 100 % with the error pushing further (conditional integration), and its output moves at most
+  by hand, condensation guard (cooling). Blocked, it tracks the value that really went to the valve (output = that
+  value, integrator back-calculated and limited to it). **Change-over**: a shut valve opens only when the other valve
+  has been shut for `CO_WAIT` 120 s; while it waits it stays shut and its integrator stands still (it does not
+  track), and an open valve always stays with its loop. The price: a real change-over between heating and cooling
+  comes up to 2 minutes later. Free, a loop integrates only while its output is not at a limit with the error
+  pushing further, at 0 % as at 100 % (conditional integration), and its output moves at most
   `VLV_RATE` 2 %/s: released from a block it starts from the applied value and never steps open. Released
   **without demand** (the room is already past its set value) the valve shuts at once and the integrator is
   cleared: a heating valve left open in a warm room is the fault to avoid.
@@ -475,7 +480,7 @@ The requirements beyond the specification came in three groups: A control, B tes
 | C4 plan marks | one mark per cause: "forced" (mode override), "hand" (a valve by hand), "interlock" (never both / condensation guard), "fault" / "CO2 fault" / "RH fault" instead of the number, "rogue" | screenshots |
 | C5 screenshots after the last page change | date at the top of this file | - |
 | 2.1 crowded room is not a fault | no "stuck high" rule; the flat-line fault of this item is replaced by item 3 | `crowd` |
-| 2.2 no wind-up, no bad measurement | blocked loops track the applied value, conditional integration, `rTg` last good value, rate 2 %/s when opening, shut at once when released without demand | `cond`, `interlock`, `spike`, `6-alarms` |
+| 2.2 no wind-up, no bad measurement | blocked loops track the applied value, conditional integration at both limits, change-over wait 120 s for a shut valve (`l29check.py`), `rTg` last good value, rate 2 %/s when opening, shut at once when released without demand | `cond`, `interlock`, `spike`, `6-alarms` |
 | 2.3 interlock on the final commands, one threshold | interlock on `rHc` / `rCc` after the hand values; 0.5 % in the loops, the interlock and the test latch | `interlock`, `4-seq` |
 | 2.4 run request from the mode, run-on stated | `N_REQ` counts mode occupied (and forced standby); 15 min hold + 15 min run-on = 30 min, by choice | `night`, `floor-night` |
 | 2.5 guard fails safe, no chatter | dew point: 0.5 K, `COND_D` 60 s both ways; temperature or RH bad for `T_BAD_D` 5 s: guard on at once, without the 60 s on top; off `COND_D` after the value is back and dry | `cond`, `flat` |

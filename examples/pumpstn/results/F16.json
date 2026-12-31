@@ -1,13 +1,13 @@
 {
  "test": "F16",
  "doc": "the flow meter stuck at 0 with a good status while the inflow is near one pump's capacity (the well does not\n    fall): found from the pressure of the rising main",
- "build": "PUMPSTN_173431",
+ "build": "PUMPSTN_040944",
  "backend": "controller",
- "date": "2026-12-27 18:50",
- "sources": "cfa369afcc75",
- "library": "blocks 235248157572",
- "wall_s": 122.9,
- "model_s": 4224,
+ "date": "2026-12-31 05:11",
+ "sources": "b585c849388a",
+ "library": "blocks 8895dfed6a0f",
+ "wall_s": 123.1,
+ "model_s": 4230,
  "pass": true,
  "checks": [
   {
@@ -50,7 +50,9 @@
   {
    "name": "meter back 30 min: its alarm",
    "expected": "gone",
-   "got": [],
+   "got": [
+    "lt"
+   ],
    "ok": true
   }
  ],

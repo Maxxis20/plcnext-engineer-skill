@@ -49,7 +49,7 @@
  ],
  "stimulus": [
   {
-   "t": 295.3,
+   "t": 311.0,
    "set": {
     "TM1_AutoCmd": false,
     "TM1_RunFb": false,
@@ -70,13 +70,13 @@
    }
   },
   {
-   "t": 295.4,
+   "t": 311.0,
    "set": {
     "TM1_OpReset": true
    }
   },
   {
-   "t": 295.9,
+   "t": 311.6,
    "set": {
     "TM1_SetHrs": 12000.0,
     "TM1_SetHrsSvc": 3999.95,
@@ -86,33 +86,33 @@
    }
   },
   {
-   "t": 296.0,
+   "t": 311.6,
    "set": {
     "TM1_CntSet": true
    }
   },
   {
-   "t": 296.0,
+   "t": 311.7,
    "set": {
     "TM1_OpMode": 1,
     "TM1_RunFb": true
    }
   },
   {
-   "t": 296.0,
+   "t": 311.7,
    "set": {
     "TM1_OpStart": true
    }
   },
   {
-   "t": 476.3,
+   "t": 491.7,
    "set": {
     "TM1_OpStop": true,
     "TM1_RunFb": false
    }
   },
   {
-   "t": 476.4,
+   "t": 491.8,
    "set": {
     "TM1_OpSvcDone": true
    }
@@ -120,1066 +120,1066 @@
  ],
  "samples": [
   {
-   "TM1_RunHrs": 0.000278,
-   "TM1_RunHrsSvc": 0.000278,
+   "TM1_RunHrs": 12000.0,
+   "TM1_RunHrsSvc": 3999.949951,
    "TM1_MaintDue": false,
-   "t": 296.0
+   "t": 311.7
   },
   {
    "TM1_RunHrs": 12000.0,
    "TM1_RunHrsSvc": 3999.950195,
    "TM1_MaintDue": false,
-   "t": 297.1
+   "t": 312.7
   },
   {
    "TM1_RunHrs": 12000.0,
    "TM1_RunHrsSvc": 3999.950439,
    "TM1_MaintDue": false,
-   "t": 298.1
+   "t": 313.7
   },
   {
    "TM1_RunHrs": 12000.000977,
    "TM1_RunHrsSvc": 3999.950928,
    "TM1_MaintDue": false,
-   "t": 299.1
+   "t": 314.8
   },
   {
    "TM1_RunHrs": 12000.000977,
    "TM1_RunHrsSvc": 3999.951172,
    "TM1_MaintDue": false,
-   "t": 300.1
+   "t": 315.8
   },
   {
    "TM1_RunHrs": 12000.000977,
    "TM1_RunHrsSvc": 3999.951416,
    "TM1_MaintDue": false,
-   "t": 301.2
+   "t": 316.8
   },
   {
    "TM1_RunHrs": 12000.001953,
    "TM1_RunHrsSvc": 3999.95166,
    "TM1_MaintDue": false,
-   "t": 302.2
+   "t": 317.8
   },
   {
    "TM1_RunHrs": 12000.001953,
    "TM1_RunHrsSvc": 3999.951904,
    "TM1_MaintDue": false,
-   "t": 303.2
+   "t": 318.8
   },
   {
    "TM1_RunHrs": 12000.001953,
    "TM1_RunHrsSvc": 3999.952148,
    "TM1_MaintDue": false,
-   "t": 304.2
+   "t": 319.9
   },
   {
    "TM1_RunHrs": 12000.001953,
    "TM1_RunHrsSvc": 3999.952393,
    "TM1_MaintDue": false,
-   "t": 305.2
+   "t": 320.9
   },
   {
    "TM1_RunHrs": 12000.001953,
    "TM1_RunHrsSvc": 3999.952881,
    "TM1_MaintDue": false,
-   "t": 306.3
+   "t": 321.9
   },
   {
    "TM1_RunHrs": 12000.00293,
    "TM1_RunHrsSvc": 3999.953125,
    "TM1_MaintDue": false,
-   "t": 307.3
+   "t": 322.9
   },
   {
    "TM1_RunHrs": 12000.00293,
    "TM1_RunHrsSvc": 3999.953369,
    "TM1_MaintDue": false,
-   "t": 308.3
+   "t": 324.0
   },
   {
    "TM1_RunHrs": 12000.00293,
    "TM1_RunHrsSvc": 3999.953613,
    "TM1_MaintDue": false,
-   "t": 309.3
+   "t": 325.0
   },
   {
    "TM1_RunHrs": 12000.004883,
    "TM1_RunHrsSvc": 3999.953857,
    "TM1_MaintDue": false,
-   "t": 310.3
+   "t": 326.0
   },
   {
    "TM1_RunHrs": 12000.004883,
    "TM1_RunHrsSvc": 3999.954102,
    "TM1_MaintDue": false,
-   "t": 311.4
+   "t": 327.0
   },
   {
    "TM1_RunHrs": 12000.004883,
    "TM1_RunHrsSvc": 3999.954346,
    "TM1_MaintDue": false,
-   "t": 312.4
+   "t": 328.1
   },
   {
    "TM1_RunHrs": 12000.004883,
    "TM1_RunHrsSvc": 3999.954834,
    "TM1_MaintDue": false,
-   "t": 313.4
+   "t": 329.1
   },
   {
    "TM1_RunHrs": 12000.004883,
    "TM1_RunHrsSvc": 3999.955078,
    "TM1_MaintDue": false,
-   "t": 314.4
+   "t": 330.1
   },
   {
    "TM1_RunHrs": 12000.005859,
    "TM1_RunHrsSvc": 3999.955322,
    "TM1_MaintDue": false,
-   "t": 315.5
+   "t": 331.1
   },
   {
    "TM1_RunHrs": 12000.005859,
    "TM1_RunHrsSvc": 3999.955566,
    "TM1_MaintDue": false,
-   "t": 316.5
+   "t": 332.2
   },
   {
    "TM1_RunHrs": 12000.005859,
    "TM1_RunHrsSvc": 3999.955811,
    "TM1_MaintDue": false,
-   "t": 317.5
+   "t": 333.2
   },
   {
    "TM1_RunHrs": 12000.006836,
    "TM1_RunHrsSvc": 3999.956055,
    "TM1_MaintDue": false,
-   "t": 318.5
+   "t": 334.2
   },
   {
    "TM1_RunHrs": 12000.006836,
    "TM1_RunHrsSvc": 3999.956299,
    "TM1_MaintDue": false,
-   "t": 319.5
+   "t": 335.2
   },
   {
    "TM1_RunHrs": 12000.006836,
    "TM1_RunHrsSvc": 3999.956787,
    "TM1_MaintDue": false,
-   "t": 320.6
+   "t": 336.2
   },
   {
    "TM1_RunHrs": 12000.006836,
    "TM1_RunHrsSvc": 3999.957031,
    "TM1_MaintDue": false,
-   "t": 321.6
+   "t": 337.3
   },
   {
    "TM1_RunHrs": 12000.006836,
    "TM1_RunHrsSvc": 3999.957275,
    "TM1_MaintDue": false,
-   "t": 322.6
+   "t": 338.3
   },
   {
    "TM1_RunHrs": 12000.007812,
    "TM1_RunHrsSvc": 3999.95752,
    "TM1_MaintDue": false,
-   "t": 323.6
+   "t": 339.3
   },
   {
    "TM1_RunHrs": 12000.007812,
    "TM1_RunHrsSvc": 3999.957764,
    "TM1_MaintDue": false,
-   "t": 324.6
+   "t": 340.3
   },
   {
    "TM1_RunHrs": 12000.007812,
    "TM1_RunHrsSvc": 3999.958008,
    "TM1_MaintDue": false,
-   "t": 325.7
+   "t": 341.4
   },
   {
    "TM1_RunHrs": 12000.008789,
    "TM1_RunHrsSvc": 3999.958252,
    "TM1_MaintDue": false,
-   "t": 326.7
+   "t": 342.4
   },
   {
    "TM1_RunHrs": 12000.008789,
    "TM1_RunHrsSvc": 3999.958496,
    "TM1_MaintDue": false,
-   "t": 327.7
+   "t": 343.4
   },
   {
    "TM1_RunHrs": 12000.008789,
    "TM1_RunHrsSvc": 3999.958984,
    "TM1_MaintDue": false,
-   "t": 328.7
+   "t": 344.4
   },
   {
    "TM1_RunHrs": 12000.008789,
    "TM1_RunHrsSvc": 3999.959229,
    "TM1_MaintDue": false,
-   "t": 329.8
+   "t": 345.5
   },
   {
    "TM1_RunHrs": 12000.008789,
    "TM1_RunHrsSvc": 3999.959473,
    "TM1_MaintDue": false,
-   "t": 330.8
+   "t": 346.5
   },
   {
    "TM1_RunHrs": 12000.009766,
    "TM1_RunHrsSvc": 3999.959717,
    "TM1_MaintDue": false,
-   "t": 331.8
+   "t": 347.5
   },
   {
    "TM1_RunHrs": 12000.009766,
    "TM1_RunHrsSvc": 3999.959961,
    "TM1_MaintDue": false,
-   "t": 332.8
+   "t": 348.5
   },
   {
    "TM1_RunHrs": 12000.009766,
    "TM1_RunHrsSvc": 3999.960205,
    "TM1_MaintDue": false,
-   "t": 333.9
+   "t": 349.5
   },
   {
    "TM1_RunHrs": 12000.010742,
    "TM1_RunHrsSvc": 3999.960449,
    "TM1_MaintDue": false,
-   "t": 334.9
+   "t": 350.6
   },
   {
    "TM1_RunHrs": 12000.010742,
    "TM1_RunHrsSvc": 3999.960938,
    "TM1_MaintDue": false,
-   "t": 335.9
+   "t": 351.6
   },
   {
    "TM1_RunHrs": 12000.010742,
    "TM1_RunHrsSvc": 3999.961182,
    "TM1_MaintDue": false,
-   "t": 336.9
+   "t": 352.6
   },
   {
    "TM1_RunHrs": 12000.010742,
    "TM1_RunHrsSvc": 3999.961426,
    "TM1_MaintDue": false,
-   "t": 337.9
+   "t": 353.6
   },
   {
-   "TM1_RunHrs": 12000.012695,
-   "TM1_RunHrsSvc": 3999.961914,
+   "TM1_RunHrs": 12000.010742,
+   "TM1_RunHrsSvc": 3999.96167,
    "TM1_MaintDue": false,
-   "t": 339.0
+   "t": 354.6
   },
   {
    "TM1_RunHrs": 12000.012695,
    "TM1_RunHrsSvc": 3999.962158,
    "TM1_MaintDue": false,
-   "t": 340.0
+   "t": 355.7
   },
   {
    "TM1_RunHrs": 12000.012695,
    "TM1_RunHrsSvc": 3999.962402,
    "TM1_MaintDue": false,
-   "t": 341.0
+   "t": 356.7
   },
   {
    "TM1_RunHrs": 12000.013672,
    "TM1_RunHrsSvc": 3999.962891,
    "TM1_MaintDue": false,
-   "t": 342.0
+   "t": 357.7
   },
   {
    "TM1_RunHrs": 12000.013672,
    "TM1_RunHrsSvc": 3999.963135,
    "TM1_MaintDue": false,
-   "t": 343.1
+   "t": 358.7
   },
   {
    "TM1_RunHrs": 12000.013672,
    "TM1_RunHrsSvc": 3999.963379,
    "TM1_MaintDue": false,
-   "t": 344.1
+   "t": 359.7
   },
   {
    "TM1_RunHrs": 12000.013672,
    "TM1_RunHrsSvc": 3999.963623,
    "TM1_MaintDue": false,
-   "t": 345.1
+   "t": 360.7
   },
   {
    "TM1_RunHrs": 12000.013672,
    "TM1_RunHrsSvc": 3999.963867,
    "TM1_MaintDue": false,
-   "t": 346.1
+   "t": 361.8
   },
   {
    "TM1_RunHrs": 12000.014648,
    "TM1_RunHrsSvc": 3999.964111,
    "TM1_MaintDue": false,
-   "t": 347.1
+   "t": 362.8
   },
   {
    "TM1_RunHrs": 12000.014648,
    "TM1_RunHrsSvc": 3999.964355,
    "TM1_MaintDue": false,
-   "t": 348.2
+   "t": 363.8
   },
   {
    "TM1_RunHrs": 12000.014648,
    "TM1_RunHrsSvc": 3999.964844,
    "TM1_MaintDue": false,
-   "t": 349.2
+   "t": 364.8
   },
   {
    "TM1_RunHrs": 12000.015625,
    "TM1_RunHrsSvc": 3999.965088,
    "TM1_MaintDue": false,
-   "t": 350.2
+   "t": 365.8
   },
   {
    "TM1_RunHrs": 12000.015625,
    "TM1_RunHrsSvc": 3999.965332,
    "TM1_MaintDue": false,
-   "t": 351.2
+   "t": 366.9
   },
   {
    "TM1_RunHrs": 12000.015625,
    "TM1_RunHrsSvc": 3999.965576,
    "TM1_MaintDue": false,
-   "t": 352.2
+   "t": 367.9
   },
   {
    "TM1_RunHrs": 12000.015625,
    "TM1_RunHrsSvc": 3999.96582,
    "TM1_MaintDue": false,
-   "t": 353.3
+   "t": 368.9
   },
   {
    "TM1_RunHrs": 12000.015625,
    "TM1_RunHrsSvc": 3999.966064,
    "TM1_MaintDue": false,
-   "t": 354.3
+   "t": 369.9
   },
   {
    "TM1_RunHrs": 12000.016602,
    "TM1_RunHrsSvc": 3999.966309,
    "TM1_MaintDue": false,
-   "t": 355.3
+   "t": 371.0
   },
   {
    "TM1_RunHrs": 12000.016602,
    "TM1_RunHrsSvc": 3999.966553,
    "TM1_MaintDue": false,
-   "t": 356.3
+   "t": 372.0
   },
   {
    "TM1_RunHrs": 12000.016602,
    "TM1_RunHrsSvc": 3999.967041,
    "TM1_MaintDue": false,
-   "t": 357.4
+   "t": 373.0
   },
   {
    "TM1_RunHrs": 12000.017578,
    "TM1_RunHrsSvc": 3999.967285,
    "TM1_MaintDue": false,
-   "t": 358.4
+   "t": 374.0
   },
   {
    "TM1_RunHrs": 12000.017578,
    "TM1_RunHrsSvc": 3999.967529,
    "TM1_MaintDue": false,
-   "t": 359.4
+   "t": 375.1
   },
   {
    "TM1_RunHrs": 12000.017578,
    "TM1_RunHrsSvc": 3999.967773,
    "TM1_MaintDue": false,
-   "t": 360.4
+   "t": 376.1
   },
   {
    "TM1_RunHrs": 12000.017578,
    "TM1_RunHrsSvc": 3999.968018,
    "TM1_MaintDue": false,
-   "t": 361.5
+   "t": 377.1
   },
   {
    "TM1_RunHrs": 12000.017578,
    "TM1_RunHrsSvc": 3999.968262,
    "TM1_MaintDue": false,
-   "t": 362.5
+   "t": 378.1
   },
   {
    "TM1_RunHrs": 12000.018555,
    "TM1_RunHrsSvc": 3999.968506,
    "TM1_MaintDue": false,
-   "t": 363.5
+   "t": 379.2
   },
   {
    "TM1_RunHrs": 12000.018555,
    "TM1_RunHrsSvc": 3999.968994,
    "TM1_MaintDue": false,
-   "t": 364.5
+   "t": 380.2
   },
   {
    "TM1_RunHrs": 12000.018555,
    "TM1_RunHrsSvc": 3999.969238,
    "TM1_MaintDue": false,
-   "t": 365.6
+   "t": 381.2
   },
   {
    "TM1_RunHrs": 12000.019531,
    "TM1_RunHrsSvc": 3999.969482,
    "TM1_MaintDue": false,
-   "t": 366.6
+   "t": 382.2
   },
   {
    "TM1_RunHrs": 12000.019531,
    "TM1_RunHrsSvc": 3999.969727,
    "TM1_MaintDue": false,
-   "t": 367.6
+   "t": 383.3
   },
   {
    "TM1_RunHrs": 12000.019531,
    "TM1_RunHrsSvc": 3999.969971,
    "TM1_MaintDue": false,
-   "t": 368.6
+   "t": 384.3
   },
   {
    "TM1_RunHrs": 12000.019531,
    "TM1_RunHrsSvc": 3999.970215,
    "TM1_MaintDue": false,
-   "t": 369.7
+   "t": 385.3
   },
   {
    "TM1_RunHrs": 12000.019531,
    "TM1_RunHrsSvc": 3999.970459,
    "TM1_MaintDue": false,
-   "t": 370.7
+   "t": 386.3
   },
   {
    "TM1_RunHrs": 12000.021484,
    "TM1_RunHrsSvc": 3999.970947,
    "TM1_MaintDue": false,
-   "t": 371.7
+   "t": 387.4
   },
   {
    "TM1_RunHrs": 12000.021484,
    "TM1_RunHrsSvc": 3999.971191,
    "TM1_MaintDue": false,
-   "t": 372.7
+   "t": 388.4
   },
   {
    "TM1_RunHrs": 12000.021484,
    "TM1_RunHrsSvc": 3999.971436,
    "TM1_MaintDue": false,
-   "t": 373.7
+   "t": 389.4
   },
   {
    "TM1_RunHrs": 12000.022461,
    "TM1_RunHrsSvc": 3999.97168,
    "TM1_MaintDue": false,
-   "t": 374.8
+   "t": 390.4
   },
   {
    "TM1_RunHrs": 12000.022461,
    "TM1_RunHrsSvc": 3999.971924,
    "TM1_MaintDue": false,
-   "t": 375.8
+   "t": 391.4
   },
   {
    "TM1_RunHrs": 12000.022461,
    "TM1_RunHrsSvc": 3999.972168,
    "TM1_MaintDue": false,
-   "t": 376.8
+   "t": 392.4
   },
   {
    "TM1_RunHrs": 12000.022461,
    "TM1_RunHrsSvc": 3999.972412,
    "TM1_MaintDue": false,
-   "t": 377.8
+   "t": 393.5
   },
   {
    "TM1_RunHrs": 12000.022461,
    "TM1_RunHrsSvc": 3999.972656,
    "TM1_MaintDue": false,
-   "t": 378.9
+   "t": 394.5
   },
   {
    "TM1_RunHrs": 12000.023438,
    "TM1_RunHrsSvc": 3999.973145,
    "TM1_MaintDue": false,
-   "t": 379.9
+   "t": 395.5
   },
   {
    "TM1_RunHrs": 12000.023438,
    "TM1_RunHrsSvc": 3999.973389,
    "TM1_MaintDue": false,
-   "t": 380.9
+   "t": 396.5
+  },
+  {
+   "TM1_RunHrs": 12000.023438,
+   "TM1_RunHrsSvc": 3999.973633,
+   "TM1_MaintDue": false,
+   "t": 397.5
   },
   {
    "TM1_RunHrs": 12000.024414,
    "TM1_RunHrsSvc": 3999.973877,
    "TM1_MaintDue": false,
-   "t": 382.0
+   "t": 398.6
   },
   {
    "TM1_RunHrs": 12000.024414,
    "TM1_RunHrsSvc": 3999.974121,
    "TM1_MaintDue": false,
-   "t": 383.0
+   "t": 399.6
   },
   {
    "TM1_RunHrs": 12000.024414,
    "TM1_RunHrsSvc": 3999.974365,
    "TM1_MaintDue": false,
-   "t": 384.0
+   "t": 400.6
   },
   {
    "TM1_RunHrs": 12000.024414,
    "TM1_RunHrsSvc": 3999.974609,
    "TM1_MaintDue": false,
-   "t": 385.0
+   "t": 401.6
   },
   {
    "TM1_RunHrs": 12000.024414,
    "TM1_RunHrsSvc": 3999.975098,
    "TM1_MaintDue": false,
-   "t": 386.0
-  },
-  {
-   "TM1_RunHrs": 12000.025391,
-   "TM1_RunHrsSvc": 3999.975342,
-   "TM1_MaintDue": false,
-   "t": 387.1
+   "t": 402.6
   },
   {
    "TM1_RunHrs": 12000.025391,
    "TM1_RunHrsSvc": 3999.975586,
    "TM1_MaintDue": false,
-   "t": 388.1
+   "t": 403.7
   },
   {
    "TM1_RunHrs": 12000.025391,
    "TM1_RunHrsSvc": 3999.97583,
    "TM1_MaintDue": false,
-   "t": 389.1
+   "t": 404.7
   },
   {
    "TM1_RunHrs": 12000.026367,
    "TM1_RunHrsSvc": 3999.976074,
    "TM1_MaintDue": false,
-   "t": 390.1
+   "t": 405.7
   },
   {
    "TM1_RunHrs": 12000.026367,
    "TM1_RunHrsSvc": 3999.976318,
    "TM1_MaintDue": false,
-   "t": 391.2
+   "t": 406.7
   },
   {
    "TM1_RunHrs": 12000.026367,
    "TM1_RunHrsSvc": 3999.976562,
    "TM1_MaintDue": false,
-   "t": 392.2
+   "t": 407.7
   },
   {
    "TM1_RunHrs": 12000.026367,
    "TM1_RunHrsSvc": 3999.977051,
    "TM1_MaintDue": false,
-   "t": 393.2
+   "t": 408.8
   },
   {
    "TM1_RunHrs": 12000.026367,
    "TM1_RunHrsSvc": 3999.977295,
    "TM1_MaintDue": false,
-   "t": 394.2
+   "t": 409.8
   },
   {
    "TM1_RunHrs": 12000.027344,
    "TM1_RunHrsSvc": 3999.977539,
    "TM1_MaintDue": false,
-   "t": 395.3
+   "t": 410.8
   },
   {
    "TM1_RunHrs": 12000.027344,
    "TM1_RunHrsSvc": 3999.977783,
    "TM1_MaintDue": false,
-   "t": 396.3
+   "t": 411.8
   },
   {
    "TM1_RunHrs": 12000.027344,
    "TM1_RunHrsSvc": 3999.978027,
    "TM1_MaintDue": false,
-   "t": 397.3
+   "t": 412.9
   },
   {
    "TM1_RunHrs": 12000.029297,
    "TM1_RunHrsSvc": 3999.978271,
    "TM1_MaintDue": false,
-   "t": 398.3
+   "t": 413.9
   },
   {
    "TM1_RunHrs": 12000.029297,
    "TM1_RunHrsSvc": 3999.978516,
    "TM1_MaintDue": false,
-   "t": 399.4
+   "t": 414.9
   },
   {
    "TM1_RunHrs": 12000.029297,
    "TM1_RunHrsSvc": 3999.979004,
    "TM1_MaintDue": false,
-   "t": 400.4
+   "t": 415.9
   },
   {
    "TM1_RunHrs": 12000.029297,
    "TM1_RunHrsSvc": 3999.979248,
    "TM1_MaintDue": false,
-   "t": 401.4
+   "t": 416.9
   },
   {
    "TM1_RunHrs": 12000.029297,
    "TM1_RunHrsSvc": 3999.979492,
    "TM1_MaintDue": false,
-   "t": 402.4
+   "t": 418.0
   },
   {
    "TM1_RunHrs": 12000.030273,
    "TM1_RunHrsSvc": 3999.979736,
    "TM1_MaintDue": false,
-   "t": 403.5
+   "t": 419.0
   },
   {
    "TM1_RunHrs": 12000.030273,
    "TM1_RunHrsSvc": 3999.97998,
    "TM1_MaintDue": false,
-   "t": 404.5
+   "t": 420.0
   },
   {
    "TM1_RunHrs": 12000.030273,
    "TM1_RunHrsSvc": 3999.980225,
    "TM1_MaintDue": false,
-   "t": 405.5
+   "t": 421.0
   },
   {
    "TM1_RunHrs": 12000.03125,
    "TM1_RunHrsSvc": 3999.980469,
    "TM1_MaintDue": false,
-   "t": 406.6
+   "t": 422.1
   },
   {
    "TM1_RunHrs": 12000.03125,
    "TM1_RunHrsSvc": 3999.980713,
    "TM1_MaintDue": false,
-   "t": 407.6
+   "t": 423.1
   },
   {
    "TM1_RunHrs": 12000.03125,
    "TM1_RunHrsSvc": 3999.981201,
    "TM1_MaintDue": false,
-   "t": 408.6
+   "t": 424.1
   },
   {
    "TM1_RunHrs": 12000.03125,
    "TM1_RunHrsSvc": 3999.981445,
    "TM1_MaintDue": false,
-   "t": 409.7
+   "t": 425.1
   },
   {
    "TM1_RunHrs": 12000.03125,
    "TM1_RunHrsSvc": 3999.981689,
    "TM1_MaintDue": false,
-   "t": 410.7
+   "t": 426.2
   },
   {
    "TM1_RunHrs": 12000.032227,
    "TM1_RunHrsSvc": 3999.981934,
    "TM1_MaintDue": false,
-   "t": 411.7
+   "t": 427.2
   },
   {
    "TM1_RunHrs": 12000.032227,
    "TM1_RunHrsSvc": 3999.982178,
    "TM1_MaintDue": false,
-   "t": 412.7
+   "t": 428.2
   },
   {
    "TM1_RunHrs": 12000.032227,
    "TM1_RunHrsSvc": 3999.982422,
    "TM1_MaintDue": false,
-   "t": 413.8
+   "t": 429.2
   },
   {
    "TM1_RunHrs": 12000.033203,
    "TM1_RunHrsSvc": 3999.982666,
    "TM1_MaintDue": false,
-   "t": 414.8
+   "t": 430.3
   },
   {
    "TM1_RunHrs": 12000.033203,
    "TM1_RunHrsSvc": 3999.983154,
    "TM1_MaintDue": false,
-   "t": 415.8
+   "t": 431.3
   },
   {
    "TM1_RunHrs": 12000.033203,
    "TM1_RunHrsSvc": 3999.983398,
    "TM1_MaintDue": false,
-   "t": 416.8
+   "t": 432.3
   },
   {
    "TM1_RunHrs": 12000.033203,
    "TM1_RunHrsSvc": 3999.983643,
    "TM1_MaintDue": false,
-   "t": 417.9
+   "t": 433.3
   },
   {
    "TM1_RunHrs": 12000.033203,
    "TM1_RunHrsSvc": 3999.983887,
    "TM1_MaintDue": false,
-   "t": 418.9
+   "t": 434.4
   },
   {
    "TM1_RunHrs": 12000.03418,
    "TM1_RunHrsSvc": 3999.984131,
    "TM1_MaintDue": false,
-   "t": 419.9
+   "t": 435.4
+  },
+  {
+   "TM1_RunHrs": 12000.03418,
+   "TM1_RunHrsSvc": 3999.984375,
+   "TM1_MaintDue": false,
+   "t": 436.4
   },
   {
    "TM1_RunHrs": 12000.03418,
    "TM1_RunHrsSvc": 3999.984619,
    "TM1_MaintDue": false,
-   "t": 421.0
+   "t": 437.4
   },
   {
    "TM1_RunHrs": 12000.035156,
    "TM1_RunHrsSvc": 3999.985107,
    "TM1_MaintDue": false,
-   "t": 422.0
+   "t": 438.4
   },
   {
    "TM1_RunHrs": 12000.035156,
    "TM1_RunHrsSvc": 3999.985352,
    "TM1_MaintDue": false,
-   "t": 423.0
+   "t": 439.5
   },
   {
    "TM1_RunHrs": 12000.035156,
    "TM1_RunHrsSvc": 3999.985596,
    "TM1_MaintDue": false,
-   "t": 424.0
+   "t": 440.5
   },
   {
    "TM1_RunHrs": 12000.035156,
    "TM1_RunHrsSvc": 3999.98584,
    "TM1_MaintDue": false,
-   "t": 425.1
+   "t": 441.5
   },
   {
    "TM1_RunHrs": 12000.035156,
    "TM1_RunHrsSvc": 3999.986084,
    "TM1_MaintDue": false,
-   "t": 426.1
+   "t": 442.5
   },
   {
    "TM1_RunHrs": 12000.037109,
    "TM1_RunHrsSvc": 3999.986328,
    "TM1_MaintDue": false,
-   "t": 427.1
+   "t": 443.6
   },
   {
    "TM1_RunHrs": 12000.037109,
    "TM1_RunHrsSvc": 3999.986572,
    "TM1_MaintDue": false,
-   "t": 428.2
+   "t": 444.6
   },
   {
    "TM1_RunHrs": 12000.037109,
    "TM1_RunHrsSvc": 3999.987061,
    "TM1_MaintDue": false,
-   "t": 429.2
+   "t": 445.6
   },
   {
    "TM1_RunHrs": 12000.038086,
    "TM1_RunHrsSvc": 3999.987305,
    "TM1_MaintDue": false,
-   "t": 430.2
-  },
-  {
-   "TM1_RunHrs": 12000.038086,
-   "TM1_RunHrsSvc": 3999.987549,
-   "TM1_MaintDue": false,
-   "t": 431.2
+   "t": 446.6
   },
   {
    "TM1_RunHrs": 12000.038086,
    "TM1_RunHrsSvc": 3999.987793,
    "TM1_MaintDue": false,
-   "t": 432.3
+   "t": 447.7
   },
   {
    "TM1_RunHrs": 12000.038086,
    "TM1_RunHrsSvc": 3999.988037,
    "TM1_MaintDue": false,
-   "t": 433.3
+   "t": 448.7
   },
   {
    "TM1_RunHrs": 12000.038086,
    "TM1_RunHrsSvc": 3999.988281,
    "TM1_MaintDue": false,
-   "t": 434.3
+   "t": 449.7
   },
   {
    "TM1_RunHrs": 12000.039062,
    "TM1_RunHrsSvc": 3999.988525,
    "TM1_MaintDue": false,
-   "t": 435.4
+   "t": 450.7
   },
   {
    "TM1_RunHrs": 12000.039062,
    "TM1_RunHrsSvc": 3999.98877,
    "TM1_MaintDue": false,
-   "t": 436.4
+   "t": 451.8
   },
   {
    "TM1_RunHrs": 12000.039062,
    "TM1_RunHrsSvc": 3999.989258,
    "TM1_MaintDue": false,
-   "t": 437.4
+   "t": 452.8
   },
   {
    "TM1_RunHrs": 12000.040039,
    "TM1_RunHrsSvc": 3999.989502,
    "TM1_MaintDue": false,
-   "t": 438.4
+   "t": 453.8
   },
   {
    "TM1_RunHrs": 12000.040039,
    "TM1_RunHrsSvc": 3999.989746,
    "TM1_MaintDue": false,
-   "t": 439.4
+   "t": 454.8
   },
   {
    "TM1_RunHrs": 12000.040039,
    "TM1_RunHrsSvc": 3999.98999,
    "TM1_MaintDue": false,
-   "t": 440.5
+   "t": 455.9
   },
   {
    "TM1_RunHrs": 12000.040039,
    "TM1_RunHrsSvc": 3999.990234,
    "TM1_MaintDue": false,
-   "t": 441.5
+   "t": 456.9
   },
   {
    "TM1_RunHrs": 12000.040039,
    "TM1_RunHrsSvc": 3999.990479,
    "TM1_MaintDue": false,
-   "t": 442.5
+   "t": 457.9
   },
   {
    "TM1_RunHrs": 12000.041016,
    "TM1_RunHrsSvc": 3999.990723,
    "TM1_MaintDue": false,
-   "t": 443.6
+   "t": 458.9
   },
   {
    "TM1_RunHrs": 12000.041016,
    "TM1_RunHrsSvc": 3999.991211,
    "TM1_MaintDue": false,
-   "t": 444.6
+   "t": 460.0
   },
   {
    "TM1_RunHrs": 12000.041016,
    "TM1_RunHrsSvc": 3999.991455,
    "TM1_MaintDue": false,
-   "t": 445.6
+   "t": 461.0
   },
   {
    "TM1_RunHrs": 12000.041992,
    "TM1_RunHrsSvc": 3999.991699,
    "TM1_MaintDue": false,
-   "t": 446.6
+   "t": 462.0
   },
   {
    "TM1_RunHrs": 12000.041992,
    "TM1_RunHrsSvc": 3999.991943,
    "TM1_MaintDue": false,
-   "t": 447.7
+   "t": 463.0
   },
   {
    "TM1_RunHrs": 12000.041992,
    "TM1_RunHrsSvc": 3999.992188,
    "TM1_MaintDue": false,
-   "t": 448.7
+   "t": 464.0
   },
   {
    "TM1_RunHrs": 12000.041992,
    "TM1_RunHrsSvc": 3999.992432,
    "TM1_MaintDue": false,
-   "t": 449.7
+   "t": 465.1
   },
   {
    "TM1_RunHrs": 12000.041992,
    "TM1_RunHrsSvc": 3999.992676,
    "TM1_MaintDue": false,
-   "t": 450.7
+   "t": 466.1
   },
   {
    "TM1_RunHrs": 12000.042969,
    "TM1_RunHrsSvc": 3999.993164,
    "TM1_MaintDue": false,
-   "t": 451.8
+   "t": 467.1
   },
   {
    "TM1_RunHrs": 12000.042969,
    "TM1_RunHrsSvc": 3999.993408,
    "TM1_MaintDue": false,
-   "t": 452.8
+   "t": 468.1
   },
   {
    "TM1_RunHrs": 12000.042969,
    "TM1_RunHrsSvc": 3999.993652,
    "TM1_MaintDue": false,
-   "t": 453.8
+   "t": 469.2
   },
   {
    "TM1_RunHrs": 12000.044922,
    "TM1_RunHrsSvc": 3999.993896,
    "TM1_MaintDue": false,
-   "t": 454.8
+   "t": 470.2
   },
   {
    "TM1_RunHrs": 12000.044922,
    "TM1_RunHrsSvc": 3999.994141,
    "TM1_MaintDue": false,
-   "t": 455.9
+   "t": 471.2
   },
   {
    "TM1_RunHrs": 12000.044922,
    "TM1_RunHrsSvc": 3999.994385,
    "TM1_MaintDue": false,
-   "t": 456.9
+   "t": 472.2
   },
   {
    "TM1_RunHrs": 12000.044922,
    "TM1_RunHrsSvc": 3999.994629,
    "TM1_MaintDue": false,
-   "t": 457.9
+   "t": 473.3
   },
   {
    "TM1_RunHrs": 12000.044922,
    "TM1_RunHrsSvc": 3999.995117,
    "TM1_MaintDue": false,
-   "t": 458.9
+   "t": 474.3
   },
   {
    "TM1_RunHrs": 12000.045898,
    "TM1_RunHrsSvc": 3999.995361,
    "TM1_MaintDue": false,
-   "t": 459.9
+   "t": 475.3
+  },
+  {
+   "TM1_RunHrs": 12000.045898,
+   "TM1_RunHrsSvc": 3999.995605,
+   "TM1_MaintDue": false,
+   "t": 476.3
   },
   {
    "TM1_RunHrs": 12000.045898,
    "TM1_RunHrsSvc": 3999.99585,
    "TM1_MaintDue": false,
-   "t": 461.0
+   "t": 477.4
   },
   {
    "TM1_RunHrs": 12000.046875,
    "TM1_RunHrsSvc": 3999.996094,
    "TM1_MaintDue": false,
-   "t": 462.0
+   "t": 478.4
   },
   {
    "TM1_RunHrs": 12000.046875,
    "TM1_RunHrsSvc": 3999.996338,
    "TM1_MaintDue": false,
-   "t": 463.0
+   "t": 479.4
   },
   {
    "TM1_RunHrs": 12000.046875,
    "TM1_RunHrsSvc": 3999.996582,
    "TM1_MaintDue": false,
-   "t": 464.0
+   "t": 480.4
   },
   {
    "TM1_RunHrs": 12000.046875,
    "TM1_RunHrsSvc": 3999.996826,
    "TM1_MaintDue": false,
-   "t": 465.1
+   "t": 481.5
   },
   {
    "TM1_RunHrs": 12000.046875,
    "TM1_RunHrsSvc": 3999.997314,
    "TM1_MaintDue": false,
-   "t": 466.1
+   "t": 482.5
   },
   {
    "TM1_RunHrs": 12000.047852,
    "TM1_RunHrsSvc": 3999.997559,
    "TM1_MaintDue": false,
-   "t": 467.1
+   "t": 483.5
   },
   {
    "TM1_RunHrs": 12000.047852,
    "TM1_RunHrsSvc": 3999.997803,
    "TM1_MaintDue": false,
-   "t": 468.1
+   "t": 484.5
   },
   {
    "TM1_RunHrs": 12000.047852,
    "TM1_RunHrsSvc": 3999.998047,
    "TM1_MaintDue": false,
-   "t": 469.1
+   "t": 485.6
   },
   {
    "TM1_RunHrs": 12000.048828,
    "TM1_RunHrsSvc": 3999.998291,
    "TM1_MaintDue": false,
-   "t": 470.2
+   "t": 486.6
   },
   {
    "TM1_RunHrs": 12000.048828,
    "TM1_RunHrsSvc": 3999.998535,
    "TM1_MaintDue": false,
-   "t": 471.2
+   "t": 487.6
   },
   {
    "TM1_RunHrs": 12000.048828,
    "TM1_RunHrsSvc": 3999.998779,
    "TM1_MaintDue": false,
-   "t": 472.2
+   "t": 488.6
   },
   {
    "TM1_RunHrs": 12000.048828,
    "TM1_RunHrsSvc": 3999.999268,
    "TM1_MaintDue": false,
-   "t": 473.2
-  },
-  {
-   "TM1_RunHrs": 12000.048828,
-   "TM1_RunHrsSvc": 3999.999512,
-   "TM1_MaintDue": false,
-   "t": 474.3
+   "t": 489.6
   },
   {
    "TM1_RunHrs": 12000.049805,
    "TM1_RunHrsSvc": 3999.999756,
    "TM1_MaintDue": false,
-   "t": 475.3
+   "t": 490.7
   },
   {
    "TM1_RunHrs": 12000.049805,
    "TM1_RunHrsSvc": 4000.0,
    "TM1_MaintDue": true,
-   "t": 476.3
+   "t": 491.7
   },
   {
    "TM1_RunHrs": 12000.049805,
@@ -1187,7 +1187,7 @@
    "TM1_Starts": 501,
    "TM1_StartsSvc": 0,
    "TM1_MaintDue": false,
-   "t": 476.9
+   "t": 492.3
   }
  ],
  "restored": {
@@ -1213,8 +1213,8 @@
   "TM1_SetStartSvc": 0,
   "TM1_MaintHrs": 4000.0
  },
- "when": "2026-12-27 04:14:58",
- "build": "DEVLIB_040229",
- "sources": "84c4feea697c",
- "library": "devlib 1.0, blocks c8dc832a3f80"
+ "when": "2026-12-31 02:47:47",
+ "build": "DEVLIB_023621",
+ "sources": "b2ca89d0739d",
+ "library": "devlib 1.0, blocks adcbc16bef49"
 }

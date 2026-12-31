@@ -1,13 +1,13 @@
 {
  "test": "F11",
  "doc": "the speed feedback hangs during a cleaning: the cleaning is given up within 60 s, the pump is locked with a\n    fault, another pump takes over",
- "build": "PUMPSTN_173431",
+ "build": "PUMPSTN_040944",
  "backend": "controller",
- "date": "2026-12-27 18:39",
- "sources": "cfa369afcc75",
- "library": "blocks 235248157572",
- "wall_s": 42.0,
- "model_s": 339,
+ "date": "2026-12-31 05:01",
+ "sources": "b585c849388a",
+ "library": "blocks 8895dfed6a0f",
+ "wall_s": 42.2,
+ "model_s": 340,
  "pass": true,
  "checks": [
   {

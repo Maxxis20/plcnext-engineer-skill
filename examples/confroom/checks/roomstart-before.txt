@@ -1,0 +1,9 @@
+sources: FB_ROOM at 5a46fc4 (published)
+FAIL S1 sensor back, first value +10 K: valve at start 64.8 %, more than 1 % off the twin for 354.7 s, at most 30.2 %
+ok   S2 sensor back, first value -10 K: valve at start 64.8 %, more than 1 % off the twin for 0.0 s, at most 0.0 %
+FAIL M1 hand valve released, last manual call +10 K: valve at start 64.8 %, more than 1 % off the twin for 141.9 s, at most 6.5 %
+FAIL M2 hand valve released, last manual call -10 K: valve at start 64.8 %, more than 1 % off the twin for 368.5 s, at most 33.2 %
+FAIL M3 hand valve released, release call +10 K: valve at start 64.8 %, more than 1 % off the twin for 360.8 s, at most 39.8 %
+ok   W1 rT1 := NaN in the last manual call: valve at start 64.8 %, more than 1 % off the twin for 0.0 s, at most 0.0 %
+FAIL N1 temperature NaN for 30 s: sensor fault within 6 s, valve always a number: T_FLT after None s, valve NaN True, valve now nan
+roomstart: 2 of 7 passed

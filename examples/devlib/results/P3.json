@@ -12,7 +12,7 @@
   {
    "check": "leaves OutHi within 5 s (I frozen: without it I would have grown by 150 %)",
    "ok": true,
-   "value": 0.2
+   "value": 0.1
   },
   {
    "check": "restored and read back",
@@ -35,13 +35,13 @@
  ],
  "stimulus": [
   {
-   "t": 892.3,
+   "t": 907.5,
    "set": {
     "TP1_OpMode": 1
    }
   },
   {
-   "t": 892.6,
+   "t": 907.9,
    "set": {
     "TP1_SpRate": 0.0,
     "TP1_Pv": 80.0,
@@ -57,19 +57,19 @@
    }
   },
   {
-   "t": 893.2,
+   "t": 908.4,
    "set": {
     "TP1_SpRate": 10.0
    }
   },
   {
-   "t": 893.7,
+   "t": 908.9,
    "set": {
     "TP1_OpMode": 2
    }
   },
   {
-   "t": 1195.0,
+   "t": 1210.3,
    "set": {
     "TP1_Pv": 20.0
    }
@@ -79,310 +79,310 @@
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": false,
-   "t": 893.7
+   "t": 909.0
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 898.8
+   "t": 914.0
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 903.8
+   "t": 919.0
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 908.8
+   "t": 924.1
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 913.8
+   "t": 929.1
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 918.8
+   "t": 934.1
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 923.9
+   "t": 939.1
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 928.9
+   "t": 944.1
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 933.9
+   "t": 949.2
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 938.9
+   "t": 954.2
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 943.9
+   "t": 959.2
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 949.0
+   "t": 964.2
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 954.0
+   "t": 969.2
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 959.0
+   "t": 974.3
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 964.0
+   "t": 979.3
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 969.0
+   "t": 984.3
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 974.1
+   "t": 989.3
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 979.1
+   "t": 994.3
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 984.1
+   "t": 999.4
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 989.1
+   "t": 1004.4
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 994.1
+   "t": 1009.4
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 999.2
+   "t": 1014.4
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1004.2
+   "t": 1019.5
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1009.2
+   "t": 1024.5
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1014.2
+   "t": 1029.5
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1019.2
+   "t": 1034.5
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1024.3
+   "t": 1039.5
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1029.3
+   "t": 1044.6
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1034.3
+   "t": 1049.6
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1039.3
+   "t": 1054.6
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1044.3
+   "t": 1059.6
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1049.4
+   "t": 1064.7
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1054.4
+   "t": 1069.7
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1059.4
+   "t": 1074.7
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1064.4
+   "t": 1079.7
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1069.5
+   "t": 1084.7
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1074.5
+   "t": 1089.8
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1079.5
+   "t": 1094.8
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1084.5
+   "t": 1099.8
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1089.5
+   "t": 1104.8
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1094.6
+   "t": 1109.8
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1099.6
+   "t": 1114.9
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1104.6
+   "t": 1119.9
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1109.6
+   "t": 1124.9
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1114.6
+   "t": 1129.9
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1119.7
+   "t": 1134.9
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1124.7
+   "t": 1140.0
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1129.7
+   "t": 1145.0
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1134.7
+   "t": 1150.0
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1139.8
+   "t": 1155.0
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1144.8
+   "t": 1160.1
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1149.8
+   "t": 1165.1
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1154.8
+   "t": 1170.1
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1159.8
+   "t": 1175.1
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1164.9
+   "t": 1180.1
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1169.9
+   "t": 1185.2
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1174.9
+   "t": 1190.2
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1179.9
+   "t": 1195.2
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1184.9
+   "t": 1200.2
   },
   {
    "TP1_Out": 100.0,
    "TP1_AtLim": true,
-   "t": 1190.0
+   "t": 1205.3
   },
   {
    "TP1_Out": 100.0,
-   "t": 1195.0
+   "t": 1210.3
   },
   {
    "TP1_Out": 0.0,
-   "t": 1195.2
+   "t": 1210.4
   }
  ],
  "restored": {
@@ -399,8 +399,8 @@
   "TP1_Ti": 120.0,
   "TP1_SpRate": 10.0
  },
- "when": "2026-12-27 04:26:56",
- "build": "DEVLIB_040229",
- "sources": "84c4feea697c",
- "library": "devlib 1.0, blocks c8dc832a3f80"
+ "when": "2026-12-31 02:59:45",
+ "build": "DEVLIB_023621",
+ "sources": "b2ca89d0739d",
+ "library": "devlib 1.0, blocks adcbc16bef49"
 }

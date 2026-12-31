@@ -1,0 +1,12 @@
+first start of Pump01 at t = 3 s; {'zFrzT': 2.0, 'zFrzChg': False, 'zFrzRiseT': 0.0}
+Pump01 Off at t = 5 s (ran 2 s); {'zFrzT': 4.0, 'zFrzChg': True, 'zFrzRiseT': 2.0}
+Pump01 back to Auto at t = 705 s; LtCode 0; {'zFrzT': 704.0, 'zFrzChg': True, 'zFrzRiseT': 702.0}
+second start at t = 708 s; LtCode 0; {'zFrzT': 707.0, 'zFrzChg': True, 'zFrzRiseT': 705.0}
+code 2 latched at t = 709 s: 1 s after the second start
+the 2 h after (changes only): t, S1_LtCode, S1_State, S1_Phase, S1_NRun, S1P1_Running, S1W_LoFloat, S1W_HiFloat, S1W_Lvl
+   [710, 2, 1, 4, 1, True, True, False, 1.3]
+   [828, 2, 1, 4, 1, False, True, False, 1.3]
+   [829, 2, 0, 0, 0, False, True, False, 1.3]
+LtCode after 2 h: 2
+after S1_OpReset: LtCode 0, NRun 0
+frzcheck FAIL: latch 1 s after the second start (pass: none, or >= 120 s)

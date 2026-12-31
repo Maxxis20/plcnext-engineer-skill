@@ -25,6 +25,19 @@ description, with `FlowBad` TRUE the counter adds nothing, with `Sim` TRUE it co
 the power (not run). Offline test, every BOOL input of every block written once with the opposite value: 12 of 263
 stayed, these two pins of the six counters. Repaired in the next version.
 
+**Known fault in this version: the controller's start takes ONE measured value.** This example keeps its own,
+older copy of the device library's `LibPid` and `LibAnalog`. In every call that starts the PID part (the first call
+after a start, Manual to Auto, the end of tracking, a bad value good again) the integral is set from the error of
+that one call, and an output that is held through a bad value is the output of the last call. A value that is wrong
+in exactly that call stays in the integral until the loop has worked it off. Measured on blocks with the same start
+(the device library before its repair, offline in the bench of the device library, 86 cases beside a twin and the
+plain law): 45 of 86 cases clean. The worst case, a heated room (20 %/K, Ti 400 s): one value 10 K too high in the
+call that goes from Manual at 100 % to Auto: output 85 % above and 50 % below the twin's, more than 5 % apart for
+5781 s, the room 3.8 K off. A fast loop (Kp 1, Ti 5 s): 10 % of output for 3.6 s. Here that is the pressure
+controller of the master (trim speed); not measured on this plant. The device library has the repair (the middle
+one of three good values, a held output the middle one of the last three, `devlib/README.md`); this example takes it
+with its next version.
+
 **Known fault in this version: the trim compressor's "loaded" feedback switches the pressure controller to
 tracking on its own.** `FB_MASTER` sets `TrkOn := NOT Loaded` of the trim machine, so a Loaded signal that is wrong
 for one sample takes the controller's integral to the minimum speed. Offline, beside the same station without the

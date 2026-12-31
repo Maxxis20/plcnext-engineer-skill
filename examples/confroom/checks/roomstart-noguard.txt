@@ -1,0 +1,9 @@
+sources: a copy of src without the guard of the new memories
+ok   S1 sensor back, first value +10 K: valve at start 64.8 %, more than 1 % off the twin for 0.0 s, at most 0.0 %
+ok   S2 sensor back, first value -10 K: valve at start 64.8 %, more than 1 % off the twin for 0.0 s, at most 0.0 %
+ok   M1 hand valve released, last manual call +10 K: valve at start 64.8 %, more than 1 % off the twin for 0.0 s, at most 0.0 %
+ok   M2 hand valve released, last manual call -10 K: valve at start 64.8 %, more than 1 % off the twin for 0.0 s, at most 0.0 %
+ok   M3 hand valve released, release call +10 K: valve at start 64.8 %, more than 1 % off the twin for 0.0 s, at most 0.0 %
+FAIL W1 rT1 := NaN in the last manual call: valve at start 64.8 %, more than 1 % off the twin for 360.9 s, at most 39.6 %
+ok   N1 temperature NaN for 30 s: sensor fault within 6 s, valve always a number: T_FLT after 5.2 s, valve NaN False, valve now 30.0
+roomstart: 6 of 7 passed

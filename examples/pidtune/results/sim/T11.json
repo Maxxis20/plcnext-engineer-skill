@@ -2,12 +2,12 @@
  "test": "T11",
  "what": "noise +- 0.3 % of span on the PV: h rises to 3 x noise, no half cycle shorter than L, result inside the T1 limits widened by a quarter (Ku 4.4..13.75, Tu 28.8..70 s)",
  "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
- "commit": "fca5c8c5+uncommitted",
+ "commit": "37d72246",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-27 18:01",
- "sources": "d0992ce6847e",
- "library": "blocks 99858b2615e1",
+ "date": "2026-12-31 02:10",
+ "sources": "79c1f32353be",
+ "library": "blocks 99599c78f92d",
  "checks": [
   {
    "check": "Result",
@@ -17,31 +17,31 @@
   },
   {
    "check": "noise measured, % of span (0.3 injected)",
-   "value": 0.299,
+   "value": 0.333,
    "limit": "0.2..0.35",
    "pass": true
   },
   {
    "check": "h = 3 x the measured noise, %",
-   "value": 0.897,
+   "value": 0.999,
    "limit": "0.6..1.05",
    "pass": true
   },
   {
    "check": "no half cycle shorter than L = 10 s, shortest",
-   "value": 25.1,
+   "value": 26.4,
    "limit": "10.0..",
    "pass": true
   },
   {
    "check": "Ku",
-   "value": 6.093,
+   "value": 5.733,
    "limit": "4.4..13.75",
    "pass": true
   },
   {
    "check": "Tu, s",
-   "value": 51.367,
+   "value": 54.1,
    "limit": "28.8..70.0",
    "pass": true
   }
@@ -50,30 +50,30 @@
  "data": {
   "STEP": 4,
   "SEQ": 1234,
-  "KU": 6.092577,
-  "TU": 51.36667,
-  "AMP": 2.274084,
-  "HZ": 0.8967212,
+  "KU": 5.73349,
+  "TU": 54.1,
+  "AMP": 2.434906,
+  "HZ": 0.9986156,
   "DZ": 10.0,
-  "OUT0": 49.89459,
+  "OUT0": 49.91289,
   "CYC": 4,
-  "HMIN": 25.1,
-  "J0": 9.746897,
+  "HMIN": 26.4,
+  "J0": 10.05862,
   "JB": 0.0,
   "REASON": 0,
   "REFUSED": 0,
-  "PKP": 1.90393,
-  "PTI": 113.0067,
+  "PKP": 1.791716,
+  "PTI": 119.02,
   "PTD": 0.0,
-  "RUNT": 276.2,
-  "RMAX": 52.37809,
-  "RMIN": 38.74651,
+  "RUNT": 292.0,
+  "RMAX": 52.52029,
+  "RMIN": 38.75937,
   "KP": 2.0,
   "TI": 120.0,
   "TD": 0.0,
-  "NOISE": 0.2989071,
+  "NOISE": 0.3328719,
   "CLAMP": false,
-  "DEAD": 13.4,
+  "DEAD": 13.2,
   "NOTD": false
  },
  "verdict": "PASS"

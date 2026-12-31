@@ -199,6 +199,9 @@ IF RST THEN
 END_IF;
 
 (* ---- start / stop step chain ---- *)
+(* the step is a memory of the program (zSqStep); SQ_STEP is its copy for the page: a client's write into SQ_STEP
+   is overwritten here and never reaches the chain (one write of 4 held the start step for good) *)
+SQ_STEP := zSqStep;
 IF TRIP THEN
     SQ_STEP := 0;                                   (* class A: stop at once, the interlocks close everything *)
 ELSE
@@ -289,6 +292,11 @@ ELSIF RQ_AT < FBAD AND TICK >= 0.5 THEN
     TICK := 0.0;
 END_IF;
 IF SQ_STEP > 0 THEN
+    IF NOT ((SUP_T > -0.001) AND (SUP_T < 1.0E6)) THEN
+        SUP_T := 0.0;                               (* a written time below 0 (or no number) must not switch the
+                                                       supervision off: -1E9 held it for good; strict compares,
+                                                       true for no NaN *)
+    END_IF;
     IF FBAD <= SQ_N THEN
         SUP_T := SUP_T + TS;
     ELSIF SQ_STEP = 6 THEN
@@ -318,6 +326,7 @@ END_IF;
 IF SETTLE > 0.0 THEN SETTLE_PCT := SETTLE_T / SETTLE * 100.0; ELSE SETTLE_PCT := 0.0; END_IF;
 IF TMAX > 0.0 THEN SUP_PCT := SUP_T / TMAX * 100.0; ELSE SUP_PCT := 0.0; END_IF;
 UNIT_RUN := SQ_STEP >= 1 AND SQ_STEP <= 6;
+zSqStep := SQ_STEP;
 IF TRIP THEN UNIT_ST := 4;
 ELSIF SQ_ALARM THEN UNIT_ST := 5;
 ELSIF SQ_STEP = 6 THEN UNIT_ST := 2;
@@ -394,13 +403,13 @@ ELSE
 END_IF;
 IF RO_MODE <> 2 THEN
     fbHRU(PV := TE2, SP := ACTIVE_SP, KP := HRU_KP, TI := HRU_TI, DZ := T_DZ, REV := COOL_SIDE, EN := FALSE,
-          TRK := rRotShare, TS := TS);
+          TRK := rRotShare, LO := 0.0, HI := 100.0, TS := TS);
 ELSIF ROT_HELD THEN
     fbHRU(PV := TE2, SP := ACTIVE_SP, KP := HRU_KP, TI := HRU_TI, DZ := T_DZ, REV := COOL_SIDE, EN := HRU_ACT,
-          TRK := 100.0, TS := TS);
+          TRK := 100.0, LO := 0.0, HI := 100.0, TS := TS);
 ELSE
     fbHRU(PV := TE2, SP := ACTIVE_SP, KP := HRU_KP, TI := HRU_TI, DZ := T_DZ, REV := COOL_SIDE, EN := HRU_ACT,
-          TRK := 0.0, TS := TS);
+          TRK := 0.0, LO := 0.0, HI := 100.0, TS := TS);
 END_IF;
 IF HRU_ACT THEN
     SC3_SEQ := fbHRU.Y;
@@ -411,19 +420,19 @@ ELSE
 END_IF;
 IF TV2_MODE <> 2 THEN
     fbCCH(PV := TE2, SP := ACTIVE_SP, KP := CCH_KP, TI := CCH_TI, DZ := T_DZ, REV := FALSE, EN := FALSE,
-          TRK := fbTV2.POS, TS := TS);
+          TRK := fbTV2.POS, LO := 0.0, HI := 100.0, TS := TS);
     fbCOOL(PV := TE2, SP := ACTIVE_SP, KP := COOL_KP, TI := COOL_TI, DZ := T_DZ, REV := TRUE, EN := FALSE,
-           TRK := fbTV2.POS, TS := TS);
+           TRK := fbTV2.POS, LO := 0.0, HI := 100.0, TS := TS);
 ELSE
     IF ST_CCH AND ST_HC THEN
         fbCCH(PV := TE2, SP := ACTIVE_SP, KP := CCH_KP, TI := CCH_TI, DZ := T_DZ, REV := FALSE, EN := CCH_ACT,
-              TRK := 100.0, TS := TS);
+              TRK := 100.0, LO := 0.0, HI := 100.0, TS := TS);
     ELSE
         fbCCH(PV := TE2, SP := ACTIVE_SP, KP := CCH_KP, TI := CCH_TI, DZ := T_DZ, REV := FALSE, EN := CCH_ACT,
-              TRK := 0.0, TS := TS);
+              TRK := 0.0, LO := 0.0, HI := 100.0, TS := TS);
     END_IF;
     fbCOOL(PV := TE2, SP := ACTIVE_SP, KP := COOL_KP, TI := COOL_TI, DZ := T_DZ, REV := TRUE, EN := COOL_ACT,
-           TRK := 0.0, TS := TS);
+           TRK := 0.0, LO := 0.0, HI := 100.0, TS := TS);
 END_IF;
 IF CCH_ACT THEN
     TV2_HEAT_SEQ := fbCCH.Y;
@@ -440,17 +449,17 @@ END_IF;
 TV2_SEQ := TV2_HEAT_SEQ + TV2_COOL_SEQ;
 IF TV1_MODE <> 2 THEN
     fbHC(PV := TE2, SP := ACTIVE_SP, KP := HC_KP, TI := HC_TI, DZ := T_DZ, REV := FALSE, EN := FALSE,
-         TRK := fbTV1.POS, TS := TS);
+         TRK := fbTV1.POS, LO := 0.0, HI := 100.0, TS := TS);
 ELSIF PREHEAT THEN
     fbHC(PV := TE2, SP := ACTIVE_SP, KP := HC_KP, TI := HC_TI, DZ := T_DZ, REV := FALSE, EN := FALSE,
-         TRK := rPhv, TS := TS);
+         TRK := rPhv, LO := 0.0, HI := 100.0, TS := TS);
 ELSIF xPhPrev THEN                 (* first cycle after the pre-heat: the controller starts from PH_START, not
                                       from the pre-heat load, which is far above what the running unit needs *)
     fbHC(PV := TE2, SP := ACTIVE_SP, KP := HC_KP, TI := HC_TI, DZ := T_DZ, REV := FALSE, EN := FALSE,
-         TRK := MIN(rPhv, PH_START), TS := TS);
+         TRK := MIN(rPhv, PH_START), LO := 0.0, HI := 100.0, TS := TS);
 ELSE
     fbHC(PV := TE2, SP := ACTIVE_SP, KP := HC_KP, TI := HC_TI, DZ := T_DZ, REV := FALSE, EN := HC_ACT,
-         TRK := 0.0, TS := TS);
+         TRK := 0.0, LO := 0.0, HI := 100.0, TS := TS);
 END_IF;
 xPhPrev := PREHEAT;
 IF PREHEAT THEN
@@ -502,10 +511,10 @@ IF TE1 - COIL_ST < 10.0 THEN COIL_EN := TRUE; END_IF;
 IF TE1 - COIL_ST > 12.0 THEN COIL_EN := FALSE; END_IF;
 IF FREEZE_GRP THEN
     fbCOIL(PV := TE1, SP := COIL_ST, KP := COIL_KP, TI := COIL_TI, DZ := 0.1, REV := FALSE, EN := FALSE,
-           TRK := 100.0, TS := TS);
+           TRK := 100.0, LO := 0.0, HI := 100.0, TS := TS);
 ELSE
     fbCOIL(PV := TE1, SP := COIL_ST, KP := COIL_KP, TI := COIL_TI, DZ := 0.1, REV := FALSE, EN := COIL_EN,
-           TRK := 0.0, TS := TS);
+           TRK := 0.0, LO := 0.0, HI := 100.0, TS := TS);
 END_IF;
 IF FREEZE_GRP OR COIL_EN THEN
     COIL_CTRL := fbCOIL.Y;
@@ -567,11 +576,15 @@ fbFZ1(MODE := FZ1_MODE, AUTO_CMD := FZ1_AC, ILK := TRIP, FB_OPEN := FZ1_OPN, FB_
       RESET := RST, TS := TS, MAN_CMD := FZ1_MCMD);
 fbFZ2(MODE := FZ2_MODE, AUTO_CMD := FZ2_AC, ILK := TRIP, FB_OPEN := FZ2_OPN, FB_CLOSED := FZ2_CLS, SUP_T := 45.0,
       RESET := RST, TS := TS, MAN_CMD := FZ2_MCMD);
-(* fans: never against a closed damper (end switches), never on a trip *)
-fbEF(MODE := EF_MODE, AUTO_CMD := EF_AC, AUTO_SPD := EF_AV, ILK := TRIP OR NOT (FZ1_OPN AND FZ2_OPN),
+(* fans: never against a closed damper (end switches), never on a trip, and a fault of either fan stops BOTH at the
+   device, beside the step chain (before, the other fan stopped only through the chain's supervision and step 7:
+   a held chain kept it running). FAN_FLT is the faults of the last call: the other fan
+   stops one call (0.1 s) after the faulted one *)
+FAN_FLT := fbEF.FAULT OR fbSF.FAULT;
+fbEF(MODE := EF_MODE, AUTO_CMD := EF_AC, AUTO_SPD := EF_AV, ILK := TRIP OR NOT (FZ1_OPN AND FZ2_OPN) OR FAN_FLT,
      ILK_CMD := FALSE, ILK_SPD := 0.0, FDB := EF_FDB, DRV_OK := TRUE, SUP_T := 15.0, MIN_SPD := 0.0,
      MAX_SPD := 100.0, RESET := RST, TS := TS, MAN_CMD := EF_MCMD, MAN_SPD := EF_MSPD);
-fbSF(MODE := SF_MODE, AUTO_CMD := SF_AC, AUTO_SPD := SF_AV, ILK := TRIP OR NOT (FZ1_OPN AND FZ2_OPN),
+fbSF(MODE := SF_MODE, AUTO_CMD := SF_AC, AUTO_SPD := SF_AV, ILK := TRIP OR NOT (FZ1_OPN AND FZ2_OPN) OR FAN_FLT,
      ILK_CMD := FALSE, ILK_SPD := 0.0, FDB := SF_FDB, DRV_OK := TRUE, SUP_T := 15.0, MIN_SPD := 0.0,
      MAX_SPD := 100.0, RESET := RST, TS := TS, MAN_CMD := SF_MCMD, MAN_SPD := SF_MSPD);
 (* rotor: only with supply air moving *)
@@ -584,9 +597,9 @@ fbP1(MODE := P1_MODE, AUTO_CMD := P1_AC, AUTO_SPD := 100.0, ILK := FREEZE_GRP, I
      MAN_CMD := P1_MCMD, MAN_SPD := P1_MSPD);
 (* heating valve: the freeze group opens it fully; cooling valve: a trip closes it *)
 fbTV1(MODE := TV1_MODE, AUTO_POS := TV1_AV, ILK := FREEZE_GRP, ILK_POS := 100.0, FDB_POS := TV1_FB,
-      RESET := RST, TS := TS, MAN_POS := TV1_MPOS);
+      RESET := RST, TS := TS, MAN_POS := TV1_MPOS, SUP_T := 150.0, TOL := 5.0);
 fbTV2(MODE := TV2_MODE, AUTO_POS := TV2_AV, ILK := TRIP, ILK_POS := 0.0, FDB_POS := TV2_FB,
-      RESET := RST, TS := TS, MAN_POS := TV2_MPOS);
+      RESET := RST, TS := TS, MAN_POS := TV2_MPOS, SUP_T := 150.0, TOL := 5.0);
 
 (* ---- device states for the page ---- *)
 SF_CMD := fbSF.CMD; SF_SPD := fbSF.SPD; SF_ST := fbSF.STATE; SF_FLT := fbSF.FAULT; SF_ILK := fbSF.ILK_ON;

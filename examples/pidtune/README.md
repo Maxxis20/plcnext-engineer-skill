@@ -199,7 +199,12 @@ the simulator loaded. Model loops: sources `d0992ce6847e`, blocks `99858b2615e1`
 (`PIDTUNE_DT=1`, T15*): sources `669fe7e3b0eb`, the same blocks. Controller builds: `PIDTUNE_205841` (T1..T3,
 T7..T12, G1..G8, G10, G11, G13, G16), `PIDTUNE_020121` (the same sources, built again: T4..T6 and G9 after the two
 test repairs below; G12, G14, G15, G17 recorded NOT RUN), `PIDTUNE_214607` (T15, T15a, T15b, T15c), `DHTUNE_021518`
-(T13a, T13, T14). Numbers in the result files are kept to 7 significant digits.
+(T13a, T13, T14). 2026-12-31, the device library's `LibPid` with the start of three values, the final pause rule and no wait after
+a fault (sources `79c1f32353be`, blocks `99599c78f92d`): T1..T12 pass offline and on `PIDTUNE_034309`; the other
+tests keep the builds above. (Earlier builds had the first pause rule, `PIDTUNE_124954`, the wait after a fault,
+`PIDTUNE_202321`, and the same code with older comments, `PIDTUNE_223003`, whose records named no controller: the
+variable was not set, and a controller run now refuses to start without it. Their records are replaced.) Numbers in the result files are kept to 7
+significant digits.
 
 Two faults of the test scripts, found on the controller and repaired; their failed records are kept beside the
 new ones:
@@ -266,6 +271,12 @@ What some tests prove less than they look:
 `dh/gen_dh.py` copies every block of `examples/dh-ex2` byte for byte (and checks it) and adds the binding to the
 copy of its program `DH_EX2` only: a tuner call per loop before the outputs, and the output line of each loop made a
 selector (`TV1_OUT := TV1;` -> the tuner's value while it drives). Both loops are in one plant group.
+
+**The copy carries dh-ex2's known faults** (see `../dh-ex2/README.md`): a temperature that is no number (NaN) is taken
+as good (range checks with `<` / `>`, FALSE for a NaN): one NaN outdoor call made the filtered outdoor value NaN for
+good, the heating set value 58 degC, TV2 46.8 % instead of 23.6 % (offline, found by reading); the outdoor filter
+(900 s) starts from one sample (a first reading 30 K wrong: the set value 10.6 K off after 15 min); one call of a P2
+trip empties the heating integral (TV2 22 points off, more than 1 point for 141 s). Repaired in dh-ex2's next version.
 
 The example's PI (`FB_PI`) has no tracking input, and its blocks are not changed, so it is **not held** during the
 test: it keeps integrating on the swinging error and the output jumps when it takes over again. Measured: 1.4 %
@@ -360,4 +371,5 @@ is kept) and, for the tests, `PXC_URL=https://<controller>` with `PIDTUNE_BENCH=
     scripts/pxe.sh build examples/pidtune
     PLC_HOST=<address> scripts/pxe.sh open examples/pidtune/PIDTUNE.plcnx2
     PLC_HOST=<address> scripts/pxe.sh write
-    cd examples/pidtune && PIDTUNE_BENCH=rest PXC_URL=https://<controller> PIDTUNE_WARP=10 python3 tests.py stage1
+    cd examples/pidtune && PIDTUNE_BENCH=rest PXC_URL=https://<controller> PIDTUNE_WARP=10 \
+        PIDTUNE_CONTROLLER="<model, firmware>" PIDTUNE_BUILD=<project name> python3 tests.py stage1

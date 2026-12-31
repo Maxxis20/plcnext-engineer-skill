@@ -50,7 +50,7 @@ def r32(code, typ):
     """the code of a REAL result, rounded in F32 mode"""
     return "_f(%s)" % code if (F32 and typ == "REAL") else code
 
-TOK = re.compile(r"""\s*(?:(\(\*.*?\*\))|(\d+\.\d+(?:[eE][-+]?\d+)?|\d+[eE][-+]?\d+)|(\d+)|(:=|<=|>=|<>|\.\.|[-+*/()\[\],;:=<>.])|([A-Za-z_][A-Za-z0-9_]*)|(\{[^}]*\})|('(?:[^']|'')*'))""", re.S)
+TOK = re.compile(r"""\s*(?:(\(\*.*?\*\))|((?:T|TIME)\#[0-9A-Za-z_.]+)|(\d+\.\d+(?:[eE][-+]?\d+)?|\d+[eE][-+]?\d+)|(\d+)|(:=|<=|>=|<>|\.\.|[-+*/()\[\],;:=<>.])|([A-Za-z_][A-Za-z0-9_]*)|(\{[^}]*\})|('(?:[^']|'')*'))""", re.S)
 INTS = {"INT": (-32768, 32767), "DINT": (-2147483648, 2147483647)}
 
 
@@ -62,10 +62,12 @@ def tokens(text):
         if not m or m.end() == pos:
             raise SyntaxError("cannot read at: %r" % text[pos:pos + 40])
         pos = m.end()
-        com, real, num, op, name, prag, s = m.groups()
+        com, tlit, real, num, op, name, prag, s = m.groups()
         if com or prag:
             continue
-        if real:
+        if tlit:
+            out.append(("int", str(time_ms(tlit))))
+        elif real:
             out.append(("real", real))
         elif num:
             out.append(("int", num))
@@ -76,6 +78,36 @@ def tokens(text):
         elif s:
             out.append(("str", s))
     return out
+
+
+def time_ms(lit):
+    """T#1D2H3M4S5MS (also with _ and fractions) -> milliseconds, as a TIME literal of the controller (32-bit ms)"""
+    body = lit.split("#", 1)[1].upper().replace("_", "")
+    ms, unit = 0.0, {"D": 86400000.0, "H": 3600000.0, "M": 60000.0, "S": 1000.0, "MS": 1.0}
+    for num, u in re.findall(r"(\d+(?:\.\d+)?)(MS|D|H|M|S)", body):
+        ms += float(num) * unit[u]
+    if not re.fullmatch(r"(?:\d+(?:\.\d+)?(?:MS|D|H|M|S))+", body):
+        raise SyntaxError("TIME literal: %r" % lit)
+    return int(ms)
+
+
+NOW_MS = 0          # the real-time clock the standard timers see, ms; a test moves it (TON below)
+
+
+class TON:
+    """IEC on-delay timer on the clock NOW_MS (offline: stands still unless a test moves it)"""
+    def __init__(s):
+        s.in_, s.pt, s.q, s.et, s._t0, s._old = False, 0, False, 0, 0, False
+
+    def _run_(s):
+        if not s.in_:
+            s.q, s.et = False, 0
+        else:
+            if not s._old:
+                s._t0 = NOW_MS
+            s.et = min(NOW_MS - s._t0, s.pt)
+            s.q = s.et >= s.pt
+        s._old = s.in_
 
 
 class Arr:
@@ -237,7 +269,7 @@ class Tr:
             md = self.pous[dcl.typ].get(mem)
             if md is None:
                 raise NameError("%s: %s has no %s" % (self.pou, dcl.typ, mem))
-            code, typ = "%s.%s" % (code, mem.lower()), md.typ
+            code, typ = "%s.%s" % (code, md.name.lower()), md.typ
         return code, typ
 
     def atom(self):
@@ -404,11 +436,11 @@ class Tr:
                 raise NameError("%s: %s has no pin %s" % (self.pou, dcl.typ, pin))
             if pd.section == "VAR_IN_OUT":
                 c, t = self.expr()
-                self.emit("s.%s.%s = %s" % (inst.lower(), pin.lower(), c))
-                back.append((c, pin))
+                self.emit("s.%s.%s = %s" % (inst.lower(), pd.name.lower(), c))
+                back.append((c, pd.name))
             else:
                 c, t = self.expr()
-                self.assign("s.%s.%s" % (inst.lower(), pin.lower()), pd.typ, c, t)
+                self.assign("s.%s.%s" % (inst.lower(), pd.name.lower()), pd.typ, c, t)
             if self.peek()[1] == ",":
                 self.take()
         self.take(")")
@@ -568,7 +600,7 @@ class Tr:
 
 def init_val(dcl):
     if dcl.init is None:
-        return {"BOOL": "False", "REAL": "0.0", "LREAL": "0.0", "INT": "0", "DINT": "0", "WORD": "0", "STRING": "''"}.get(dcl.typ)
+        return {"BOOL": "False", "REAL": "0.0", "LREAL": "0.0", "INT": "0", "DINT": "0", "WORD": "0", "STRING": "''", "TIME": "0"}.get(dcl.typ)
     v = dcl.init.strip().upper()
     if v in ("TRUE", "FALSE"):
         return "True" if v == "TRUE" else "False"
@@ -584,10 +616,12 @@ def load(src, program="MAIN"):
     names = sorted(d for d in os.listdir(src) if os.path.exists(os.path.join(src, d, "Variables.var")))
     decls = {n.upper(): parse_vars(open(os.path.join(src, n, "Variables.var")).read()) for n in names}
     pous = {n: {d.name: d for d in ds} for n, ds in decls.items()}
+    pous["TON"] = {"IN": Decl("IN_", "BOOL", None, "VAR_INPUT"), "PT": Decl("PT", "TIME", None, "VAR_INPUT"),
+                   "Q": Decl("Q", "BOOL", None, "VAR_OUTPUT"), "ET": Decl("ET", "TIME", None, "VAR_OUTPUT")}
     for n, ds in decls.items():                    # names are not case sensitive: a clash is a compile error there
         assert len(ds) == len(pous[n]), "%s: two variables differ only in case: %s" % (
             n, sorted({d.name for d in ds if sum(e.name == d.name for e in ds) > 1}))
-    code = ["import math", "from stsim import Arr, chk, idiv, imod, rnd, _sqrt, _min, _max, _rdiv, _exp, _ln, _f", ""]
+    code = ["import math", "from stsim import Arr, chk, idiv, imod, rnd, _sqrt, _min, _max, _rdiv, _exp, _ln, _f, TON", ""]
     for n in names:
         N = n.upper()
         code.append("class %s:" % N)

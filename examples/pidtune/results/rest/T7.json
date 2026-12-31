@@ -1,13 +1,13 @@
 {
  "test": "T7",
  "what": "PV guard: plant gain x 8 during the relay -> Aborted 'PV guard' within 1 s of the crossing, output back at Out0, values untouched (gain x 5 kept as part a, a record)",
- "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
- "commit": "ef48cdcb+uncommitted",
+ "bench": "controller virtual PLCnext Control 2000 (firmware not read in this run), build PIDTUNE_034309 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "0ee5313d",
  "warp": 10,
  "task_cycle_s": 0.1,
- "date": "2026-12-27 21:14",
- "sources": "d0992ce6847e",
- "library": "blocks 99858b2615e1",
+ "date": "2026-12-31 03:57",
+ "sources": "79c1f32353be",
+ "library": "blocks 99599c78f92d",
  "checks": [
   {
    "check": "x 5: no guard crossing while the tuner drove, largest error % (guard 10)",
@@ -47,7 +47,7 @@
   },
   {
    "check": "x 8: crossing seen, s since REC",
-   "value": 103.599,
+   "value": 103.699,
    "limit": "0.001..",
    "pass": true
   },
@@ -83,8 +83,8 @@
   "x5": {
    "A_STEP": 4,
    "A_REASON": 0,
-   "A_EMX": 8.144386,
-   "A_AMP": 8.119697,
+   "A_EMX": 8.144405,
+   "A_AMP": 8.119696,
    "A_KU": 1.571069,
    "A_TU": 39.36666,
    "A_JB": 0.0,
@@ -93,13 +93,13 @@
   "x8": {
    "A_STEP": 9,
    "A_REASON": 3,
-   "A_TX": 103.599,
-   "A_TA": 103.599,
-   "A_EMX": 10.04238,
+   "A_TX": 103.699,
+   "A_TA": 103.699,
+   "A_EMX": 10.10555,
    "A_JB": 0.0,
    "A_KP": 2.0,
    "A_TI": 120.0,
-   "A_OUT0": 50.02531
+   "A_OUT0": 50.05546
   }
  },
  "verdict": "PASS"

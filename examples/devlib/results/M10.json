@@ -45,7 +45,7 @@
  ],
  "stimulus": [
   {
-   "t": 529.9,
+   "t": 545.2,
    "set": {
     "TM1_AutoCmd": false,
     "TM1_RunFb": false,
@@ -66,49 +66,49 @@
    }
   },
   {
-   "t": 529.9,
+   "t": 545.2,
    "set": {
     "TM1_OpReset": true
    }
   },
   {
-   "t": 530.5,
+   "t": 545.8,
    "set": {
     "TM1_SafIlk1": false
    }
   },
   {
-   "t": 530.6,
+   "t": 545.9,
    "set": {
     "TM1_SafIlk1": true
    }
   },
   {
-   "t": 531.2,
+   "t": 546.4,
    "set": {
     "TM1_ResetIn": true
    }
   },
   {
-   "t": 531.3,
+   "t": 546.6,
    "set": {
     "TM1_SafIlk1": false
    }
   },
   {
-   "t": 531.8,
+   "t": 547.1,
    "set": {
     "TM1_SafIlk1": true
    }
   },
   {
-   "t": 534.9,
+   "t": 550.2,
    "set": {
     "TM1_ResetIn": false
    }
   },
   {
-   "t": 535.0,
+   "t": 550.2,
    "set": {
     "TM1_OpReset": true
    }
@@ -117,195 +117,195 @@
  "samples": [
   {
    "TM1_Tripped": false,
-   "t": 530.5
+   "t": 545.8
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 545.9
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 546.5
+  },
+  {
+   "TM1_Tripped": true,
+   "t": 546.5
   },
   {
    "TM1_Tripped": false,
-   "t": 530.5
+   "t": 546.6
   },
   {
    "TM1_Tripped": true,
-   "t": 530.6
+   "t": 547.2
   },
   {
    "TM1_Tripped": true,
-   "t": 531.2
-  },
-  {
-   "TM1_Tripped": false,
-   "t": 531.3
+   "t": 547.3
   },
   {
    "TM1_Tripped": true,
-   "t": 531.9
+   "t": 547.3
   },
   {
    "TM1_Tripped": true,
-   "t": 532.0
+   "t": 547.4
   },
   {
    "TM1_Tripped": true,
-   "t": 532.0
+   "t": 547.5
   },
   {
    "TM1_Tripped": true,
-   "t": 532.1
+   "t": 547.5
   },
   {
    "TM1_Tripped": true,
-   "t": 532.2
+   "t": 547.6
   },
   {
    "TM1_Tripped": true,
-   "t": 532.2
+   "t": 547.7
   },
   {
    "TM1_Tripped": true,
-   "t": 532.3
+   "t": 547.7
   },
   {
    "TM1_Tripped": true,
-   "t": 532.4
+   "t": 547.8
   },
   {
    "TM1_Tripped": true,
-   "t": 532.4
+   "t": 547.9
   },
   {
    "TM1_Tripped": true,
-   "t": 532.5
+   "t": 548.0
   },
   {
    "TM1_Tripped": true,
-   "t": 532.6
+   "t": 548.0
   },
   {
    "TM1_Tripped": true,
-   "t": 532.7
+   "t": 548.1
   },
   {
    "TM1_Tripped": true,
-   "t": 532.7
+   "t": 548.2
   },
   {
    "TM1_Tripped": true,
-   "t": 532.8
+   "t": 548.2
   },
   {
    "TM1_Tripped": true,
-   "t": 532.9
+   "t": 548.3
   },
   {
    "TM1_Tripped": true,
-   "t": 532.9
+   "t": 548.4
   },
   {
    "TM1_Tripped": true,
-   "t": 533.0
+   "t": 548.5
   },
   {
    "TM1_Tripped": true,
-   "t": 533.1
+   "t": 548.5
   },
   {
    "TM1_Tripped": true,
-   "t": 533.2
+   "t": 548.6
   },
   {
    "TM1_Tripped": true,
-   "t": 533.2
+   "t": 548.7
   },
   {
    "TM1_Tripped": true,
-   "t": 533.3
+   "t": 548.7
   },
   {
    "TM1_Tripped": true,
-   "t": 533.4
+   "t": 548.8
   },
   {
    "TM1_Tripped": true,
-   "t": 533.4
+   "t": 548.9
   },
   {
    "TM1_Tripped": true,
-   "t": 533.5
+   "t": 548.9
   },
   {
    "TM1_Tripped": true,
-   "t": 533.6
+   "t": 549.0
   },
   {
    "TM1_Tripped": true,
-   "t": 533.7
+   "t": 549.1
   },
   {
    "TM1_Tripped": true,
-   "t": 533.7
+   "t": 549.2
   },
   {
    "TM1_Tripped": true,
-   "t": 533.8
+   "t": 549.2
   },
   {
    "TM1_Tripped": true,
-   "t": 533.9
+   "t": 549.3
   },
   {
    "TM1_Tripped": true,
-   "t": 533.9
+   "t": 549.4
   },
   {
    "TM1_Tripped": true,
-   "t": 534.0
+   "t": 549.4
   },
   {
    "TM1_Tripped": true,
-   "t": 534.1
+   "t": 549.5
   },
   {
    "TM1_Tripped": true,
-   "t": 534.2
+   "t": 549.6
   },
   {
    "TM1_Tripped": true,
-   "t": 534.2
+   "t": 549.7
   },
   {
    "TM1_Tripped": true,
-   "t": 534.3
+   "t": 549.7
   },
   {
    "TM1_Tripped": true,
-   "t": 534.4
+   "t": 549.8
   },
   {
    "TM1_Tripped": true,
-   "t": 534.5
+   "t": 549.9
   },
   {
    "TM1_Tripped": true,
-   "t": 534.5
+   "t": 549.9
   },
   {
    "TM1_Tripped": true,
-   "t": 534.6
+   "t": 550.0
   },
   {
    "TM1_Tripped": true,
-   "t": 534.7
+   "t": 550.1
   },
   {
    "TM1_Tripped": true,
-   "t": 534.7
-  },
-  {
-   "TM1_Tripped": true,
-   "t": 534.8
-  },
-  {
-   "TM1_Tripped": true,
-   "t": 534.9
+   "t": 550.1
   }
  ],
  "restored": {
@@ -327,8 +327,8 @@
   "TM1_StartWin": 3600.0,
   "TM1_ResetIn": false
  },
- "when": "2026-12-27 04:15:56",
- "build": "DEVLIB_040229",
- "sources": "84c4feea697c",
- "library": "devlib 1.0, blocks c8dc832a3f80"
+ "when": "2026-12-31 02:48:45",
+ "build": "DEVLIB_023621",
+ "sources": "b2ca89d0739d",
+ "library": "devlib 1.0, blocks adcbc16bef49"
 }

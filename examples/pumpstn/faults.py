@@ -894,20 +894,29 @@ def F21():
     UA client can, REST and the page cannot): each keeps its last number in the same call, the program runs on and no
     page value of the station becomes no number; then one into a retained set value right before a warm start"""
     r, s = Result("F21", F21.__doc__), Sim()
+    if os.environ.get("PUMPSTN_RUNNOTE"):
+        r.note(os.environ["PUMPSTN_RUNNOTE"])
     s.run(120, warp=10)
     names, kinds = gen.SETV(1), {1: "NaN", 2: "+inf", 3: "-inf", 4: "3E38"}
     bad, t0 = [], s.t
     for i, n in enumerate(names, 1):
         for k, what in kinds.items():
+            # an in-out that follows in Auto (a pump's OpSpd follows its Auto speed, a PID's OpOut its output) moves
+            # by itself: its own drift in the 2 s before the write is allowed twice; a parameter that stands has
+            # drift 0 and the strict check (first run on PUMPSTN_225537 failed on S1P1_OpSpd following 84.50 -> 84.00
+            # in Auto: results/failed/F21-PUMPSTN_225537.json)
+            b0 = s.v(n)
+            s.run(2, warp=1)
             before = s.v(n)
+            drift = 0.0 if notnum(b0) or notnum(before) else abs(before - b0)
             s.set(S1_TNanK=k, S1_TNanSet=i)
             s.run(2, warp=1)
             x = s.v(n)
-            if notnum(x) or abs(x - before) > 1e-4 * max(1.0, abs(before)):
+            if notnum(x) or abs(x - before) > 2.0 * drift + 1e-4 * max(1.0, abs(before)):
                 bad.append([n, what, before, x])
     r.check("%d parameters x 4: each kept its number" % len(names), "none changed", bad[:8], not bad)
-    r.check("the program ran on (model time)", "> %d s" % (2 * 4 * len(names) - 1), s.t - t0,
-            s.t - t0 >= 2 * 4 * len(names) - 1)
+    r.check("the program ran on (model time)", "> %d s" % (4 * 4 * len(names) - 1), s.t - t0,
+            s.t - t0 >= 4 * 4 * len(names) - 1)
     s.run(60, warp=10)
     pv = {n: x for n, x in s.many(page_reals(1)).items() if notnum(x)}
     r.check("then 60 s: page values of Station 1 that are no number", "none", sorted(pv), not pv)

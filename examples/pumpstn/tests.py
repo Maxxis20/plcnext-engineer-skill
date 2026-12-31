@@ -507,6 +507,12 @@ def t_P3(r):
                     x is not None)
     # seal leak
     r.warp(60)
+    # the frozen check latches at the moment a pump starts again in the held level (zNR > 0); the start before
+    # trip 3 can come just after the check above, and the latch then keeps the station on its floats through the
+    # lockout (found on PUMPSTN_131528): the test's own hold, reset here as an operator would
+    if rd("S1_LtCode")["S1_LtCode"] == 2:
+        r.note("before the seal leak: 'transmitter frozen' from the held level reset (S1_OpReset)")
+        wr({"S1_OpReset": True})
     wait_for(r, names, lambda x, _: x["S1P1_Running"], 600, "Pump01 not running before the seal leak")
     r.warp(10)
     wr({"S1_OpReset": True})          # a 'frozen' from the held level (above) must not stop the pump in these 120 s

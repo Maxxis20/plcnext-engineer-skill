@@ -181,6 +181,8 @@ VAR
     (* --- start / stop sequence --- *)
     SQ_STEP : INT { EHMI };  (* 0 idle, 1 dampers, 2 extract fan, 3 supply fan, 4 pressure, 5 pre-heat, 6 run, 7 fans off, 8 dampers closed *)
     SQ_PREV : INT;
+    zSqStep : INT;                  (* the step itself; SQ_STEP is its page copy *)
+    FAN_FLT : BOOL;                 (* a fan module in fault (last call): both fans interlocked *)
     SQ_T : REAL { EHMI };
     ST_D1 : REAL { EHMI };  (* duration of step 1, last time *)
     ST_D2 : REAL { EHMI };  (* duration of step 2, last time *)

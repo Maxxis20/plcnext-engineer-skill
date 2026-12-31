@@ -2,12 +2,12 @@
  "test": "T2",
  "what": "model B: Ku 1.9..3.8, Tu 17..27 s",
  "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
- "commit": "fca5c8c5+uncommitted",
+ "commit": "03c6a3d6+uncommitted",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-27 18:01",
- "sources": "d0992ce6847e",
- "library": "blocks 99858b2615e1",
+ "date": "2026-12-31 02:10",
+ "sources": "79c1f32353be",
+ "library": "blocks 99599c78f92d",
  "checks": [
   {
    "check": "steps 1 -> 2 -> 3 -> 4 in order",

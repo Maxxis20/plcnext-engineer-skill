@@ -1,0 +1,100 @@
+V1 Sim off and Auto in the same call (source of the PV changes)
+  ok   V1 output stays at 40 % (PV in Sim 60.0, measured 50) off by 0.00 %
+  ok   V1 on the block without the rule: FAILS (it must) off by 20.00 %
+V2 writes into the new memories of LibPid
+  ok   V2 zP1=nan in the release call Out 40.000
+  ok   V2 zP1=inf in the release call Out 40.000
+  ok   V2 zP1=-inf in the release call Out 40.000
+  ok   V2 zP1=1e+30 in the release call Out 40.000
+  ok   V2 zP2=nan in the release call Out 40.000
+  ok   V2 zP2=inf in the release call Out 40.000
+  ok   V2 zP2=-inf in the release call Out 40.000
+  ok   V2 zP2=1e+30 in the release call Out 40.000
+  ok   V2 zO1=nan when the output is held Out 40.000
+  ok   V2 zO1=inf when the output is held Out 40.000
+  ok   V2 zO1=1e+30 when the output is held Out 40.000
+  ok   V2 zO2=nan when the output is held Out 40.000
+  ok   V2 zO2=inf when the output is held Out 40.000
+  ok   V2 zO2=1e+30 when the output is held Out 40.000
+  ok   V2 zPN=3, wrong PV in the release call Out 40.000
+  ok   V2 zPN=-1, wrong PV in the release call Out 40.000
+  ok   V2 zPN=32767, wrong PV in the release call Out 40.000
+  ok   V2 zON=3, wrong PV in the release call Out 40.000
+  ok   V2 zON=-1, wrong PV in the release call Out 40.000
+  ok   V2 zON=32767, wrong PV in the release call Out 40.000
+  ok   V2 pause of 5 s with zEtOld written: not hidden off by 0.00 %
+  ok   V2 pause of 5 s with zEtOl2 written: not hidden off by 0.00 %
+  ok   V2 pause of 5 s with zWaitOld written: not hidden off by 0.00 %
+  ok   V2 pause of 5 s with zWaitOl2 written: not hidden off by 0.00 %
+  ok   V2 one copy of the time only: a write of zEtOld hides the pause, FAILS (it must) off by 20.00 %
+  ok   V2 one copy of the wait flag only: a write hides the pause, FAILS (it must) off by 20.00 %
+V4 a slow task: no call is a pause by itself
+  ok   V4 task 0.1 s, ramp 0.1/s for 60 s: output change 12 (P 6, D 6) 12.00
+  ok   V4 task 0.5 s, ramp 0.1/s for 60 s: output change 12 (P 6, D 6) 12.00
+  ok   V4 task 2.0 s, ramp 0.1/s for 60 s: output change 12 (P 6, D 6) 12.00
+  ok   V4 task 5.0 s, ramp 0.1/s for 60 s: output change 12 (P 6, D 6) 12.00
+  ok   V4 task 10.0 s, ramp 0.1/s for 60 s: output change 12 (P 6, D 6) 11.98
+  ok   V4 task 2 s, a pause of 10 s, PV +5: no D kick (P 5 only) 5.00
+  ok   V4 task 2.0 s on the rule before (1 s): D lost, FAILS (it must) 6.00
+  ok   V4 task 5.0 s on the rule before (1 s): D lost, FAILS (it must) 6.00
+  ok   V4 task 2 s, held output after a jump in the call before bad: unchanged 0.00
+  ok   V4 task 2 s, held output on the rule before: the jump is held, FAILS (it must) 40.13
+V5 uneven calls beside the plain law with the true time, against the published block
+  ok   V5 (a) off the plain law: output 0.210 (published 0.210), PV 0.0036 (published 0.0036) 
+  ok   V5 (b) off the plain law: output 4.379 (published 4.379), PV 0.1418 (published 0.1418) 
+  ok   V5 (c) off the plain law: output 6.092 (published 6.092), PV 3.3270 (published 3.3270) 
+  ok   V5 (d) off the plain law: output 8.695 (published 8.825), PV 3.6389 (published 3.6947) 
+  ok   V5 (e) off the plain law: output 0.008 (published 0.008), PV 0.0013 (published 0.0013) 
+  ok   V5 (b) on the rule 3 x the LAST interval: worse than published, FAILS (it must): output 4.420, PV 0.1925 
+V6 after a fault in a 1 s task, FiltT 2 s: deviation added up and peak, against the published block
+  ok   V6 self-regulating, held output, load +0: added up 0.0 (published 0.0), peak 0.00 (published 0.00) 
+  ok   V6 self-regulating, held output, load +5: added up 226.3 (published 226.3), peak 2.24 (published 2.24) 
+  ok   V6 self-regulating, safe value 30 %, load +0: added up 897.6 (published 897.6), peak 8.81 (published 8.81) 
+  ok   V6 self-regulating, safe value 30 %, load +5: added up 1124.0 (published 1124.0), peak 11.05 (published 11.05) 
+  ok   V6 integrating level, held output, load +0: added up 0.0 (published 0.0), peak 0.00 (published 0.00) 
+  ok   V6 integrating level, held output, load +5: added up 924.8 (published 924.8), peak 2.81 (published 2.81) 
+  ok   V6 integrating level, safe value 30 %, load +0: added up 3664.4 (published 3664.4), peak 11.11 (published 11.11) 
+  ok   V6 integrating level, safe value 30 %, load +5: added up 4589.2 (published 4589.2), peak 13.91 (published 13.91) 
+  ok   V6 on the rule before (LibPid waits after a fault too): 4 of 8 rows outside, peak up to +0.96, FAILS (it must) 
+V7 one wrong reading (40 % of the span) in the first good call after the fault, against the published block
+  ok   V7 +40 behind LibAnalog, self-regulating, held output, load +0: added up 558.0 (published 558.0), peak 4.77 (4.77), output step 7.32 (7.32) 
+  ok   V7 +40 behind LibAnalog, self-regulating, held output, load +5: added up 360.4 (published 360.4), peak 2.96 (2.96), output step 8.01 (8.01) 
+  ok   V7 +40 behind LibAnalog, self-regulating, safe value 30 %, load +0: added up 339.7 (published 339.7), peak 8.15 (8.15), output step 10.02 (10.02) 
+  ok   V7 +40 behind LibAnalog, self-regulating, safe value 30 %, load +5: added up 566.0 (published 566.0), peak 10.27 (10.27), output step 10.70 (10.70) 
+  ok   V7 +40 behind LibAnalog, integrating level, held output, load +0: added up 2496.5 (published 2496.5), peak 7.51 (7.51), output step 7.47 (7.47) 
+  ok   V7 +40 behind LibAnalog, integrating level, held output, load +5: added up 3421.3 (published 3421.3), peak 10.25 (10.25), output step 6.97 (6.97) 
+  ok   V7 +40 behind LibAnalog, integrating level, safe value 30 %, load +0: added up 6160.9 (published 6160.9), peak 18.47 (18.47), output step 5.51 (5.51) 
+  ok   V7 +40 behind LibAnalog, integrating level, safe value 30 %, load +5: added up 7085.7 (published 7085.7), peak 21.26 (21.26), output step 5.00 (5.00) 
+  ok   V7 +40 LibPid alone, self-regulating, held output, load +0: added up 2399.6 (published 2399.6), peak 19.89 (19.89), output step 50.00 (50.00) 
+  ok   V7 +40 LibPid alone, self-regulating, held output, load +5: added up 2136.6 (published 2136.6), peak 17.69 (17.69), output step 50.00 (50.00) 
+  ok   V7 +40 LibPid alone, self-regulating, safe value 30 %, load +0: added up 1374.9 (published 1374.9), peak 11.17 (11.17), output step 70.00 (70.00) 
+  ok   V7 +40 LibPid alone, self-regulating, safe value 30 %, load +5: added up 1140.2 (published 1140.2), peak 10.15 (10.15), output step 70.00 (70.00) 
+  ok   V7 +40 LibPid alone, integrating level, held output, load +0: added up 10483.6 (published 10483.6), peak 31.27 (31.27), output step 50.00 (50.00) 
+  ok   V7 +40 LibPid alone, integrating level, held output, load +5: added up 11551.4 (published 11551.4), peak 34.41 (34.41), output step 50.00 (50.00) 
+  ok   V7 +40 LibPid alone, integrating level, safe value 30 %, load +0: added up 14681.0 (published 14681.0), peak 43.42 (43.42), output step 30.00 (30.00) 
+  ok   V7 +40 LibPid alone, integrating level, safe value 30 %, load +5: added up 15754.5 (published 15754.5), peak 46.61 (46.61), output step 30.00 (30.00) 
+  ok   V7 -40 behind LibAnalog, self-regulating, held output, load +0: added up 558.0 (published 558.0), peak 4.77 (4.77), output step 7.32 (7.32) 
+  ok   V7 -40 behind LibAnalog, self-regulating, held output, load +5: added up 784.3 (published 784.3), peak 6.70 (6.70), output step 6.63 (6.63) 
+  ok   V7 -40 behind LibAnalog, self-regulating, safe value 30 %, load +0: added up 1455.6 (published 1455.6), peak 12.76 (12.76), output step 4.62 (4.62) 
+  ok   V7 -40 behind LibAnalog, self-regulating, safe value 30 %, load +5: added up 1681.9 (published 1681.9), peak 14.88 (14.88), output step 3.93 (3.93) 
+  ok   V7 -40 behind LibAnalog, integrating level, held output, load +0: added up 2496.5 (published 2496.5), peak 7.51 (7.51), output step 7.47 (7.47) 
+  ok   V7 -40 behind LibAnalog, integrating level, held output, load +5: added up 1599.9 (published 1599.9), peak 4.81 (4.81), output step 7.98 (7.98) 
+  ok   V7 -40 behind LibAnalog, integrating level, safe value 30 %, load +0: added up 1167.9 (published 1167.9), peak 6.36 (6.36), output step 9.44 (9.44) 
+  ok   V7 -40 behind LibAnalog, integrating level, safe value 30 %, load +5: added up 2092.7 (published 2092.7), peak 8.13 (8.13), output step 9.94 (9.94) 
+  ok   V7 -40 LibPid alone, self-regulating, held output, load +0: added up 2399.6 (published 2399.6), peak 19.89 (19.89), output step 50.00 (50.00) 
+  ok   V7 -40 LibPid alone, self-regulating, held output, load +5: added up 2668.3 (published 2668.3), peak 22.11 (22.11), output step 50.00 (50.00) 
+  ok   V7 -40 LibPid alone, self-regulating, safe value 30 %, load +0: added up 3474.6 (published 3474.6), peak 27.79 (27.79), output step 30.00 (30.00) 
+  ok   V7 -40 LibPid alone, self-regulating, safe value 30 %, load +5: added up 3743.4 (published 3743.4), peak 30.16 (30.16), output step 30.00 (30.00) 
+  ok   V7 -40 LibPid alone, integrating level, held output, load +0: added up 10483.6 (published 10483.6), peak 31.27 (31.27), output step 50.00 (50.00) 
+  ok   V7 -40 LibPid alone, integrating level, held output, load +5: added up 9420.1 (published 9420.1), peak 28.15 (28.15), output step 50.00 (50.00) 
+  ok   V7 -40 LibPid alone, integrating level, safe value 30 %, load +0: added up 6311.6 (published 6311.6), peak 18.83 (18.83), output step 70.00 (70.00) 
+  ok   V7 -40 LibPid alone, integrating level, safe value 30 %, load +5: added up 5285.7 (published 5285.7), peak 15.72 (15.72), output step 70.00 (70.00) 
+V3 writes into the new memories of LibAnalog, in the call the signal breaks
+  ok   V3 zF1=nan: held value a number, the last good one (50) Pv 50.0
+  ok   V3 zF2=nan: held value a number, the last good one (50) Pv 50.0
+  ok   V3 zF1=inf: held value a number, the last good one (50) Pv 50.0
+  ok   V3 zF2=-inf: held value a number, the last good one (50) Pv 50.0
+  ok   V3 zFN=3: held value a number, the last good one (50) Pv 50.0
+  ok   V3 zFN=-1: held value a number, the last good one (50) Pv 50.0
+  ok   V3 zF1 NaN on the block without its guard: FAILS (it must) Pv 0.0
+startcheck: 0 failed

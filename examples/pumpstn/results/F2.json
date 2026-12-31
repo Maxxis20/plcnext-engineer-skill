@@ -1,19 +1,19 @@
 {
  "test": "F2",
  "doc": "storm, then the inflow equal to the pumped flow (the level stands still with every pump at 100 %): no\n    'transmitter frozen' in 2 h; a transmitter frozen while the pumped flow changes is still found",
- "build": "PUMPSTN_173431",
+ "build": "PUMPSTN_040944",
  "backend": "controller",
- "date": "2026-12-27 18:08",
- "sources": "cfa369afcc75",
- "library": "blocks 235248157572",
- "wall_s": 298.0,
- "model_s": 12485,
+ "date": "2026-12-31 04:30",
+ "sources": "b585c849388a",
+ "library": "blocks 8895dfed6a0f",
+ "wall_s": 301.2,
+ "model_s": 12479,
  "pass": true,
  "checks": [
   {
    "name": "storm reached",
    "expected": "within 1 h",
-   "got": 432676,
+   "got": 432703,
    "ok": true
   },
   {

@@ -36,7 +36,7 @@
  ],
  "stimulus": [
   {
-   "t": 2887.1,
+   "t": 2901.6,
    "set": {
     "RUN": false,
     "SupplyOk": true,
@@ -50,7 +50,7 @@
    }
   },
   {
-   "t": 2887.1,
+   "t": 2901.7,
    "set": {
     "P01_OpMode": 2,
     "XV01_OpMode": 2,
@@ -62,19 +62,19 @@
    }
   },
   {
-   "t": 2888.1,
+   "t": 2902.7,
    "set": {
     "RUN": true
    }
   },
   {
-   "t": 2918.2,
+   "t": 2932.7,
    "set": {
     "T01_HkWire": true
    }
   },
   {
-   "t": 2919.9,
+   "t": 2934.4,
    "set": {
     "T01_HkWire": false
    }
@@ -84,56 +84,56 @@
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.254898,
-   "t": 2918.2
+   "LIC01_Out": 19.353737,
+   "t": 2932.8
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.270964,
-   "t": 2918.3
+   "LIC01_Out": 19.353737,
+   "t": 2932.8
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.287029,
-   "t": 2918.4
+   "LIC01_Out": 19.311644,
+   "t": 2932.9
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.287029,
-   "t": 2918.4
+   "LIC01_Out": 19.327635,
+   "t": 2933.0
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.303095,
-   "t": 2918.5
+   "LIC01_Out": 19.343626,
+   "t": 2933.1
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.31916,
-   "t": 2918.6
+   "LIC01_Out": 19.343626,
+   "t": 2933.1
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.335226,
-   "t": 2918.7
+   "LIC01_Out": 19.359617,
+   "t": 2933.2
   },
   {
    "LT01_Bad": false,
    "P01_RunCmd": true,
-   "LIC01_Out": 19.335226,
-   "t": 2918.7
+   "LIC01_Out": 19.375607,
+   "t": 2933.3
   },
   {
    "LT01_Bad": true,
    "P01_RunCmd": false,
    "LIC01_Out": 0.0,
-   "t": 2918.8
+   "t": 2933.4
   }
  ],
  "restored": {
@@ -151,8 +151,8 @@
   "T01_HkFbStk": false,
   "T01_HkXvStk": false
  },
- "when": "2026-12-27 04:55:41",
- "build": "DEVLIB_040229",
- "sources": "84c4feea697c",
- "library": "devlib 1.0, blocks c8dc832a3f80"
+ "when": "2026-12-31 03:28:29",
+ "build": "DEVLIB_023621",
+ "sources": "b2ca89d0739d",
+ "library": "devlib 1.0, blocks adcbc16bef49"
 }

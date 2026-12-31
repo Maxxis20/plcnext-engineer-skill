@@ -56,7 +56,9 @@ SPEC = {
                                   "    END_IF;",
                             "zF": "IF (Pv > -1.1E12) AND (Pv < 1.1E12) THEN\n        zF := TO_LREAL(Pv);    "
                                   "(* the filter and a held value go on from the last output *)\n    ELSE\n"
-                                  "        zInit := FALSE;\n    END_IF;"}},
+                                  "        zInit := FALSE;\n    END_IF;",
+                            # the filter values kept for a held value: one that is no number empties the row
+                            "zF1": "zFN := 0;", "zF2": "zFN := 0;"}},
     "LibPid": {"signals": {"Pv"},
                # the integral's three copies: a copy that is no number takes a copy
                # that is a number, so the vote at the head of the PID part still finds the two good ones; only when
@@ -82,7 +84,10 @@ SPEC = {
                                   "        zInit := FALSE;\n    END_IF;",
                          # the output: the last good one; the integral stays (the vote decides it), not worked back
                          # from the output (that was 10 points off for 70 s at a limit)
-                         "Out": "Out := OpOut;                (* the last output (OpOut follows it outside Man) *)"}},
+                         "Out": "Out := OpOut;                (* the last output (OpOut follows it outside Man) *)",
+                         # the values kept for a start from three good PVs and for a held output: one that
+                         # is no number empties the row, the block waits for three new ones
+                         "zP1": "zPN := 0;", "zP2": "zPN := 0;", "zO1": "zON := 0;", "zO2": "zON := 0;"}},
     "LibMotor": {"ages": "zA", "limit": {"zFrac": FRAC}},
     "LibMotorVsd": {"ages": "zA", "signals": {"SpdFb"},
                     # running: from the speed, never raised (not up to SpdMin: a ramp stop or a soft start below it

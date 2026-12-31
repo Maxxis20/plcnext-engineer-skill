@@ -43,7 +43,7 @@ VAR_OUTPUT
     AlmDev : BOOL;                  (* deviation alarm *)
     ParLim : BOOL;                  (* a parameter was limited or is suspect: PvHi <= PvLo, SpLo > SpHi, OutLo > OutHi, Kp below 0 (Dir sets the action) *)
     Unack : BOOL;
-    Status : INT;                   (* bits: 1 bad PV, 2 forced, 3 manual, 5 sim, 6 unack, 8 tracking, 9 cascade, 10 parameter limited *)
+    Status : INT;                   (* bits: 1 bad PV, 2 forced, 3 manual, 4 waits for three good PVs, 5 sim, 6 unack, 8 tracking, 9 cascade, 10 parameter limited *)
 END_VAR
 
 VAR
@@ -78,6 +78,36 @@ VAR
     zSpHi : REAL;
     zOutLo : REAL;
     zOutHi : REAL;
+    (* the start from three good values: in the call that starts the PID part (first call, Man
+       to Auto, end of tracking, a bad PV good again) the error is taken from the middle one of the PV of this call
+       and of the two calls before, all three good and in a row; until there are three the output stands *)
+    zP1 : REAL;                     (* the good PV of the call before *)
+    zP2 : REAL;                     (* and of the call before that *)
+    zPN : INT;                      (* how many of zP1, zP2 hold good values of the calls just before, in a row: 0..2 *)
+    zO1 : REAL;                     (* the output of the call before the last one: a held output is the middle one of three *)
+    zO2 : REAL;
+    zON : INT;                      (* how many of zO1, zO2 are of the calls just before: 0..2 *)
+    zXe : REAL;                     (* the PV for the error of this call: zX, in a start call the middle one *)
+    zLast : REAL;                   (* the output as the call found it *)
+    zBegin : BOOL;                  (* this call would start the PID part *)
+    zWait : BOOL;                   (* and waits for three good values: the output stands *)
+    zWaitOld : BOOL;                (* the last call waited, two copies: one written from outside changes nothing *)
+    zWaitOl2 : BOOL;
+    (* a pause in the calls (an instance called in an IF, a step that is not active): the values kept from before it
+       are forgotten. Taken from the real time between two calls (a standard timer), not from TS *)
+    zTon : TON;
+    zEt : TIME;
+    zEtOld : TIME;
+    zEtOl2 : TIME;                  (* its second copy: one written from outside cannot hide a pause *)
+    zDtS : REAL;                    (* s of real time since the last call *)
+    zBadR : BOOL;                   (* the PV was bad in the call before: kept twice *)
+    zBadR2 : BOOL;
+    zIv1 : REAL;                    (* s: the real time between the last calls, newest first *)
+    zIv2 : REAL;
+    zIv3 : REAL;
+    zUsu : REAL;                    (* the usual step: the longest of the three *)
+    zGap : BOOL;
+    zSimOld : BOOL;                 (* Sim of the last call: a change of the PV's source empties the row *)
 END_VAR
 
 VAR RETAIN

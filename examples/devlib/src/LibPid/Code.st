@@ -3,7 +3,13 @@
    Priority: TrkOn (TrkVal) > Forced (bad PV in Auto / Cas, per BadAct) > Man (OpOut) > Cas (SpExt) > Auto (OpSp).
    Bumpless: the first cycle in control sets I = Out - Kp x e (+ D); entering Man starts from the output (OpOut
    follows Out in every other mode, so it holds; a manual output written in the same cycle as Man stands);
-   leaving Cas copies Sp to OpSp. Anti-windup by conditional integration. *)
+   leaving Cas copies Sp to OpSp. Anti-windup by conditional integration.
+   Start from three good values: a call that starts the PID part (first call after a start,
+   Man to Auto, end of tracking) takes its error from the middle one of the PV of this call and of the two calls
+   before, all three good and in a row, and waits (output stands, Status bit 4) until there are three; a bad PV
+   good again begins at once from that PV (no wait: LibAnalog in front covers it; LibPid alone has no cover against
+   one wrong first reading after a fault, as published); an output held on a bad PV (BadAct 0) is the middle one of the last three outputs. After a pause in the
+   calls (real time, not TS) the kept values are forgotten. *)
 
 (* ---- number guards: written by guards.py, do not edit by hand ---- *)
 (* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)
@@ -285,7 +291,80 @@ END_IF;
 IF NOT ((zOutHi > -1.1E12) AND (zOutHi < 1.1E12)) THEN
     zOutHi := 0.0;
 END_IF;
+IF NOT ((zP1 > -1.1E12) AND (zP1 < 1.1E12)) THEN
+    zP1 := 0.0;
+    zPN := 0;
+END_IF;
+IF NOT ((zP2 > -1.1E12) AND (zP2 < 1.1E12)) THEN
+    zP2 := 0.0;
+    zPN := 0;
+END_IF;
+IF NOT ((zO1 > -1.1E12) AND (zO1 < 1.1E12)) THEN
+    zO1 := 0.0;
+    zON := 0;
+END_IF;
+IF NOT ((zO2 > -1.1E12) AND (zO2 < 1.1E12)) THEN
+    zO2 := 0.0;
+    zON := 0;
+END_IF;
+IF NOT ((zXe > -1.1E12) AND (zXe < 1.1E12)) THEN
+    zXe := 0.0;
+END_IF;
+IF NOT ((zLast > -1.1E12) AND (zLast < 1.1E12)) THEN
+    zLast := 0.0;
+END_IF;
+IF NOT ((zDtS > -1.1E12) AND (zDtS < 1.1E12)) THEN
+    zDtS := 0.0;
+END_IF;
+IF NOT ((zIv1 > -1.1E12) AND (zIv1 < 1.1E12)) THEN
+    zIv1 := 0.0;
+END_IF;
+IF NOT ((zIv2 > -1.1E12) AND (zIv2 < 1.1E12)) THEN
+    zIv2 := 0.0;
+END_IF;
+IF NOT ((zIv3 > -1.1E12) AND (zIv3 < 1.1E12)) THEN
+    zIv3 := 0.0;
+END_IF;
+IF NOT ((zUsu > -1.1E12) AND (zUsu < 1.1E12)) THEN
+    zUsu := 0.0;
+END_IF;
 (* ---- end of the number guards ---- *)
+(* the counts of the kept values: outside 0..2 (written) nothing is kept *)
+IF (zPN < 0) OR (zPN > 2) THEN
+    zPN := 0;
+END_IF;
+IF (zON < 0) OR (zON > 2) THEN
+    zON := 0;
+END_IF;
+
+(* ---- a pause in the calls, from the real time (a TON, not TS): more than 1 s AND more than three times the usual
+   step, the LONGEST of the last three intervals (TS until three are measured). Uneven calls are no pause (1.9 s /
+   0.1 s in turn; a late call of up to 1 s); a task of any length is no pause in every call. A pause shortly after a
+   pause (within three calls) is not seen: stated. Not while the block waits for three good values ---- *)
+zTon(IN := TRUE, PT := T#20D);
+zEt := zTon.ET;
+zDtS := TO_REAL(TO_DINT(MAX(zEt - zEtOld, zEt - zEtOl2))) * 0.001;   (* the longer of the two copies *)
+zUsu := MAX(zIv1, MAX(zIv2, zIv3));
+IF NOT ((zIv1 > 0.0) AND (zIv2 > 0.0) AND (zIv3 > 0.0)) THEN
+    zUsu := zgTS;                    (* three intervals not measured yet (after a start): TS stands in *)
+END_IF;
+zGap := zInit AND (zDtS > 1.0) AND (zDtS > 3.0 * zUsu);
+IF zInit THEN
+    zIv3 := zIv2;                    (* every interval goes in, a pause too: a task that really got slower is no pause for good *)
+    zIv2 := zIv1;
+    zIv1 := zDtS;
+END_IF;
+IF zEt > T#10D THEN                  (* the timer starts again long before its end *)
+    zTon(IN := FALSE, PT := T#20D);
+    zTon(IN := TRUE, PT := T#20D);
+    zEt := zTon.ET;
+END_IF;
+zEtOld := zEt;
+zEtOl2 := zEt;
+IF zGap AND NOT (zWaitOld AND zWaitOl2) THEN
+    zPN := 0;                        (* the values kept from before the pause *)
+    zON := 0;
+END_IF;
 
 
 IF zgOpAck OR zgOpReset THEN             (* a reset only acknowledges here: nothing is latched *)
@@ -354,6 +433,13 @@ ELSE
     END_IF;
 END_IF;
 PvUsed := zX;
+IF Sim <> zSimOld THEN
+    zPN := 0;                        (* the kept values are of the other source (Sim on or off) *)
+END_IF;
+zSimOld := Sim;
+IF zGap THEN
+    zXOld := zX;                     (* after a pause the D part does not see the whole way of the PV as one step *)
+END_IF;
 
 (* ---- set value: target, limits, ramp ---- *)
 IF zgOpSp > zSpHi THEN
@@ -376,6 +462,8 @@ END_IF;
 IF NOT zInit THEN
     Sp := zTgt;
     zXOld := zX;
+    zPN := 0;                        (* the first call: nothing kept from before *)
+    zON := 0;
     (* first call after a start: the output goes on from the last one (OpOut follows Out outside Man and is
        retained by the caller), not from 0: Auto continues without a step (libcheck.py M7) *)
     Out := LIMIT(zOutLo, zgOpOut, zOutHi);
@@ -411,15 +499,43 @@ ELSE
     Sp := zTgt;
 END_IF;
 
+(* ---- the start of the PID part: from the middle one of three good PVs in a row, or wait for them ---- *)
+IF NOT zBad AND (zBadR AND zBadR2) THEN
+    zP1 := zX;                       (* the first good PV after a fault: begin at once, no wait (LibAnalog already
+                                        gave the middle value and the late Bad); waiting cost up to 10 % more
+                                        deviation and up to 1 of peak after a fault in a 1 s task (startcheck.py V6) *)
+    zP2 := zX;
+    zPN := 2;
+END_IF;
+zBadR := zBad;
+zBadR2 := zBad;
+zBegin := (zgOpMode >= 2) AND NOT TrkOn AND NOT zBad AND NOT zPidOld;
+zWait := zBegin AND (zPN < 2);
+zXe := zX;
+IF zBegin AND NOT zWait THEN
+    zXe := MAX(MIN(zX, zP1), MIN(MAX(zX, zP1), zP2));
+END_IF;
+zWaitOld := zWait;
+zWaitOl2 := zWait;
+IF zBad THEN
+    zPN := 0;                        (* a bad or replaced PV breaks the row *)
+ELSE
+    zP2 := zP1;
+    zP1 := zX;
+    IF zPN < 2 THEN
+        zPN := zPN + 1;
+    END_IF;
+END_IF;
+
 (* ---- error and derivative on the PV ---- *)
 IF Dir THEN
-    zE := (zX - Sp) / zSpan * 100.0;
-    zDx := (zX - zXOld) / zSpan * 100.0;
+    zE := (zXe - Sp) / zSpan * 100.0;
+    zDx := (zXe - zXOld) / zSpan * 100.0;
 ELSE
-    zE := (Sp - zX) / zSpan * 100.0;
-    zDx := (zXOld - zX) / zSpan * 100.0;
+    zE := (Sp - zXe) / zSpan * 100.0;
+    zDx := (zXOld - zXe) / zSpan * 100.0;
 END_IF;
-zXOld := zX;
+zXOld := zXe;
 Err := zE;
 IF (zgTd > 0.0) AND (zgTS > 0.0) AND NOT zBad THEN
     zDr := zgKp * zgTd * zDx / zgTS;
@@ -432,6 +548,7 @@ END_IF;
 Trk := TrkOn;
 Forced := zBad AND (zgOpMode >= 2) AND NOT TrkOn;
 zPid := FALSE;
+zLast := Out;
 IF TrkOn THEN
     zU := zgTrkVal;
     IF zU > 100.0 THEN zU := 100.0; END_IF;
@@ -441,6 +558,10 @@ ELSIF Forced THEN
         zU := zgSafeOut;
         IF zU > 100.0 THEN zU := 100.0; END_IF;
         IF zU < 0.0 THEN zU := 0.0; END_IF;
+    ELSIF zPidOld AND (zON = 2) THEN
+        (* hold: the middle one of the last three outputs. The last PV before a sensor fails is often wild, and the
+           output of that one call would stand for the whole fault *)
+        zU := MAX(MIN(Out, zO1), MIN(MAX(Out, zO1), zO2));
     ELSE
         zU := Out;                (* hold *)
     END_IF;
@@ -448,6 +569,8 @@ ELSIF zgOpMode = 1 THEN
     IF zgOpOut > 100.0 THEN zgOpOut := 100.0; END_IF;
     IF zgOpOut < 0.0 THEN zgOpOut := 0.0; END_IF;
     zU := zgOpOut;
+ELSIF zWait THEN
+    zU := Out;                       (* two calls at most, unless the PV is bad again *)
 ELSE
     zPid := TRUE;
     (* a written integral: the block keeps the integral three
@@ -500,6 +623,11 @@ IF NOT ((zU > -1.1E12) AND (zU < 1.1E12)) THEN
 END_IF;
 AtLim := zPid AND ((zU >= zOutHi - 0.0001) OR (zU <= zOutLo + 0.0001));
 Out := zU;
+zO2 := zO1;                          (* the outputs of the calls before: Out of this call is the third *)
+zO1 := zLast;
+IF zON < 2 THEN
+    zON := zON + 1;
+END_IF;
 (* the manual output follows the output whenever Man does not set it (Auto, Cas, tracking also in Man, forced):
    entering Man, and leaving tracking while in Man, happen without a jump *)
 IF (zgOpMode <> 1) OR TrkOn THEN
@@ -525,6 +653,7 @@ zDevOld := AlmDev;
 Status := 0;
 IF zBad THEN Status := Status + 2; END_IF;
 IF Forced THEN Status := Status + 4; END_IF;
+IF zWait THEN Status := Status + 16; END_IF;
 IF zgOpMode = 1 THEN Status := Status + 8; END_IF;
 IF Sim THEN Status := Status + 32; END_IF;
 IF Unack THEN Status := Status + 64; END_IF;

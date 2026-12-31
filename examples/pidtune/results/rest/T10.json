@@ -1,13 +1,13 @@
 {
  "test": "T10",
  "what": "PV bad in mid-test -> Aborted 'PV bad', the PID's own bad-value action rules (BadAct 0: hold)",
- "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
- "commit": "43bb1230+uncommitted",
+ "bench": "controller virtual PLCnext Control 2000 (firmware not read in this run), build PIDTUNE_034309 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "ceead218",
  "warp": 10,
  "task_cycle_s": 0.1,
- "date": "2026-12-27 21:18",
- "sources": "d0992ce6847e",
- "library": "blocks 99858b2615e1",
+ "date": "2026-12-31 04:01",
+ "sources": "79c1f32353be",
+ "library": "blocks 99599c78f92d",
  "checks": [
   {
    "check": "Aborted",
@@ -40,10 +40,10 @@
    "A_STEP": 9,
    "A_REASON": 2,
    "A_TRK": false,
-   "A_OUT": 49.8461
+   "A_OUT": 49.84468
   },
   "after_20s": {
-   "A_OUT": 49.8461,
+   "A_OUT": 49.84468,
    "A_TRK": false
   }
  },

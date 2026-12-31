@@ -10,7 +10,7 @@
    "value": {
     "TV1_Opened": true,
     "TV1_Fault": false,
-    "t": 713.9
+    "t": 729.0
    }
   },
   {
@@ -40,7 +40,7 @@
  ],
  "stimulus": [
   {
-   "t": 712.2,
+   "t": 727.4,
    "set": {
     "TV1_AutoCmd": false,
     "TV1_ZSO": false,
@@ -53,40 +53,40 @@
    }
   },
   {
-   "t": 712.3,
+   "t": 727.4,
    "set": {
     "TV1_OpReset": true
    }
   },
   {
-   "t": 712.8,
+   "t": 728.0,
    "set": {
     "TV1_TravTime": 3.0,
     "TV1_AutoCmd": true
    }
   },
   {
-   "t": 712.8,
+   "t": 728.0,
    "set": {
     "TV1_ZSC": false,
     "TV1_ZSO": true
    }
   },
   {
-   "t": 713.9,
+   "t": 729.0,
    "set": {
     "TV1_AutoCmd": false
    }
   },
   {
-   "t": 717.1,
+   "t": 732.3,
    "set": {
     "TV1_ZSO": false,
     "TV1_ZSC": true
    }
   },
   {
-   "t": 717.1,
+   "t": 732.4,
    "set": {
     "TV1_OpReset": true
    }
@@ -95,231 +95,240 @@
  "samples": [
   {
    "TV1_OpenCmd": true,
-   "t": 713.9
+   "t": 729.1
+  },
+  {
+   "TV1_OpenCmd": true,
+   "t": 729.1
   },
   {
    "TV1_OpenCmd": false,
-   "t": 714.0
+   "t": 729.2
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.0
+   "t": 729.2
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.1
+   "t": 729.3
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.1
+   "t": 729.4
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.2
+   "t": 729.4
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.3
+   "t": 729.5
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.4
+   "t": 729.6
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.4
+   "t": 729.6
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.5
+   "t": 729.7
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.6
+   "t": 729.8
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.6
+   "t": 729.9
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.7
+   "t": 729.9
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.8
+   "t": 730.0
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.9
+   "t": 730.1
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 714.9
+   "t": 730.1
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.0
+   "t": 730.2
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.1
+   "t": 730.3
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.1
+   "t": 730.3
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.2
+   "t": 730.4
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.3
+   "t": 730.5
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.3
+   "t": 730.6
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.4
+   "t": 730.6
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.5
+   "t": 730.7
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.6
+   "t": 730.8
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.6
+   "t": 730.8
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.7
+   "t": 730.9
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.8
+   "t": 731.0
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.9
+   "t": 731.0
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 715.9
+   "t": 731.1
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.0
+   "t": 731.2
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.1
+   "t": 731.3
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.1
+   "t": 731.3
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.2
+   "t": 731.4
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.3
+   "t": 731.5
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.4
+   "t": 731.5
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.4
+   "t": 731.6
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.5
+   "t": 731.7
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.6
+   "t": 731.8
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.6
+   "t": 731.8
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.7
+   "t": 731.9
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.8
+   "t": 732.0
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.9
+   "t": 732.0
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 716.9
+   "t": 732.1
   },
   {
    "TV1_Fault": false,
    "TV1_FaultCode": 0,
-   "t": 717.0
+   "t": 732.2
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 732.2
   },
   {
    "TV1_Fault": true,
    "TV1_FaultCode": 2,
-   "t": 717.1
+   "t": 732.3
   }
  ],
  "restored": {
@@ -332,8 +341,8 @@
   "TV1_OpMode": 2,
   "TV1_TravTime": 15.0
  },
- "when": "2026-12-27 04:18:58",
- "build": "DEVLIB_040229",
- "sources": "84c4feea697c",
- "library": "devlib 1.0, blocks c8dc832a3f80"
+ "when": "2026-12-31 02:51:47",
+ "build": "DEVLIB_023621",
+ "sources": "b2ca89d0739d",
+ "library": "devlib 1.0, blocks adcbc16bef49"
 }

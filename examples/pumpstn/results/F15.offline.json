@@ -3,27 +3,27 @@
  "doc": "a warm start of the controller during an overflow: the model clock goes on where it stood, the running\n    overflow event is kept and logged with its true start and volume",
  "build": "offline",
  "backend": "offline",
- "date": "2026-12-27 17:31",
- "library": "blocks 235248157572",
- "sources": "cfa369afcc75",
- "wall_s": 5.5,
- "model_s": 6022,
+ "date": "2026-12-31 02:18",
+ "library": "blocks 8895dfed6a0f",
+ "sources": "b585c849388a",
+ "wall_s": 5.8,
+ "model_s": 6023,
  "pass": true,
  "checks": [
   {
    "name": "overflow event running",
    "expected": "within 3 h",
-   "got": 3919,
+   "got": 3920,
    "ok": true
   },
   {
    "name": "model clock after the warm start",
-   "expected": "4219 s of day 0 (+- 120 s)",
+   "expected": "4220 s of day 0 (+- 120 s)",
    "got": {
-    "CLK": 4222,
+    "CLK": 4223,
     "DAYNO": 0,
     "Ovf": true,
-    "OvfVol": 9.9,
+    "OvfVol": 10.0,
     "OvN": 0
    },
    "ok": true
@@ -32,20 +32,20 @@
    "name": "overflow event after the warm start",
    "expected": "running, volume >= 9.9",
    "got": {
-    "CLK": 4222,
+    "CLK": 4223,
     "DAYNO": 0,
     "Ovf": true,
-    "OvfVol": 9.9,
+    "OvfVol": 10.0,
     "OvN": 0
    },
    "ok": true
   },
   {
    "name": "logged once, start before the warm start, volume",
-   "expected": "count 1, start < 4219, m3 >= 9.9",
+   "expected": "count 1, start < 4220, m3 >= 9.9",
    "got": [
     1,
-    3909,
+    3910,
     10.1
    ],
    "ok": true

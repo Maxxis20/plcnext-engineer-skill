@@ -5910,56 +5910,56 @@ FOR iSub := 1 TO 3 DO
     END_FOR;
 END_FOR;
 iA := SL1N;
-IF iA > 0 THEN
+IF (iA >= 1) AND (iA <= 126) THEN
     SL1S := ALs[iA]; SL1P := ALp[iA]; SL1K := ALk[iA]; SL1PR := ALpr[iA]; SL1U := ALu[iA]; SL1A := ALa[iA];
     SL1H := TO_INT(ALt[iA] / 3600); SL1M := TO_INT((ALt[iA] MOD 3600) / 60);
 ELSE
     SL1S := 0; SL1P := 0; SL1K := 0; SL1PR := 0; SL1U := FALSE; SL1A := FALSE; SL1H := 0; SL1M := 0;
 END_IF;
 iA := SL2N;
-IF iA > 0 THEN
+IF (iA >= 1) AND (iA <= 126) THEN
     SL2S := ALs[iA]; SL2P := ALp[iA]; SL2K := ALk[iA]; SL2PR := ALpr[iA]; SL2U := ALu[iA]; SL2A := ALa[iA];
     SL2H := TO_INT(ALt[iA] / 3600); SL2M := TO_INT((ALt[iA] MOD 3600) / 60);
 ELSE
     SL2S := 0; SL2P := 0; SL2K := 0; SL2PR := 0; SL2U := FALSE; SL2A := FALSE; SL2H := 0; SL2M := 0;
 END_IF;
 iA := SL3N;
-IF iA > 0 THEN
+IF (iA >= 1) AND (iA <= 126) THEN
     SL3S := ALs[iA]; SL3P := ALp[iA]; SL3K := ALk[iA]; SL3PR := ALpr[iA]; SL3U := ALu[iA]; SL3A := ALa[iA];
     SL3H := TO_INT(ALt[iA] / 3600); SL3M := TO_INT((ALt[iA] MOD 3600) / 60);
 ELSE
     SL3S := 0; SL3P := 0; SL3K := 0; SL3PR := 0; SL3U := FALSE; SL3A := FALSE; SL3H := 0; SL3M := 0;
 END_IF;
 iA := SL4N;
-IF iA > 0 THEN
+IF (iA >= 1) AND (iA <= 126) THEN
     SL4S := ALs[iA]; SL4P := ALp[iA]; SL4K := ALk[iA]; SL4PR := ALpr[iA]; SL4U := ALu[iA]; SL4A := ALa[iA];
     SL4H := TO_INT(ALt[iA] / 3600); SL4M := TO_INT((ALt[iA] MOD 3600) / 60);
 ELSE
     SL4S := 0; SL4P := 0; SL4K := 0; SL4PR := 0; SL4U := FALSE; SL4A := FALSE; SL4H := 0; SL4M := 0;
 END_IF;
 iA := SL5N;
-IF iA > 0 THEN
+IF (iA >= 1) AND (iA <= 126) THEN
     SL5S := ALs[iA]; SL5P := ALp[iA]; SL5K := ALk[iA]; SL5PR := ALpr[iA]; SL5U := ALu[iA]; SL5A := ALa[iA];
     SL5H := TO_INT(ALt[iA] / 3600); SL5M := TO_INT((ALt[iA] MOD 3600) / 60);
 ELSE
     SL5S := 0; SL5P := 0; SL5K := 0; SL5PR := 0; SL5U := FALSE; SL5A := FALSE; SL5H := 0; SL5M := 0;
 END_IF;
 iA := SL6N;
-IF iA > 0 THEN
+IF (iA >= 1) AND (iA <= 126) THEN
     SL6S := ALs[iA]; SL6P := ALp[iA]; SL6K := ALk[iA]; SL6PR := ALpr[iA]; SL6U := ALu[iA]; SL6A := ALa[iA];
     SL6H := TO_INT(ALt[iA] / 3600); SL6M := TO_INT((ALt[iA] MOD 3600) / 60);
 ELSE
     SL6S := 0; SL6P := 0; SL6K := 0; SL6PR := 0; SL6U := FALSE; SL6A := FALSE; SL6H := 0; SL6M := 0;
 END_IF;
 iA := SL7N;
-IF iA > 0 THEN
+IF (iA >= 1) AND (iA <= 126) THEN
     SL7S := ALs[iA]; SL7P := ALp[iA]; SL7K := ALk[iA]; SL7PR := ALpr[iA]; SL7U := ALu[iA]; SL7A := ALa[iA];
     SL7H := TO_INT(ALt[iA] / 3600); SL7M := TO_INT((ALt[iA] MOD 3600) / 60);
 ELSE
     SL7S := 0; SL7P := 0; SL7K := 0; SL7PR := 0; SL7U := FALSE; SL7A := FALSE; SL7H := 0; SL7M := 0;
 END_IF;
 iA := SL8N;
-IF iA > 0 THEN
+IF (iA >= 1) AND (iA <= 126) THEN
     SL8S := ALs[iA]; SL8P := ALp[iA]; SL8K := ALk[iA]; SL8PR := ALpr[iA]; SL8U := ALu[iA]; SL8A := ALa[iA];
     SL8H := TO_INT(ALt[iA] / 3600); SL8M := TO_INT((ALt[iA] MOD 3600) / 60);
 ELSE

@@ -1,0 +1,20 @@
+sources: ahu01 at 5a46fc4 (published)
+ok   EF fault in step 2 (extract fan): other fan command off within 0.3 s, still off at the end: off after 0.0 s, on at the end False, SQ_ALARM True, step 0
+FAIL EF fault in step 3 (supply fan): other fan command off within 0.3 s, still off at the end: off after 114.5 s, on at the end False, SQ_ALARM True, step 8
+FAIL EF fault in step 4 (pressure up): other fan command off within 0.3 s, still off at the end: off after 104.0 s, on at the end False, SQ_ALARM True, step 8
+FAIL EF fault in step 5 (pre-heat): other fan command off within 0.3 s, still off at the end: off after 5.1 s, on at the end False, SQ_ALARM True, step 0
+FAIL EF fault in step 6 (run): other fan command off within 0.3 s, still off at the end: off after 5.1 s, on at the end False, SQ_ALARM True, step 0
+FAIL SF fault in step 3 (supply fan): other fan command off within 0.3 s, still off at the end: off after 5.0 s, on at the end False, SQ_ALARM True, step 0
+FAIL SF fault in step 4 (pressure up): other fan command off within 0.3 s, still off at the end: off after 104.0 s, on at the end False, SQ_ALARM True, step 8
+FAIL SF fault in step 5 (pre-heat): other fan command off within 0.3 s, still off at the end: off after 5.1 s, on at the end False, SQ_ALARM True, step 0
+FAIL SF fault in step 6 (run): other fan command off within 0.3 s, still off at the end: off after 5.1 s, on at the end False, SQ_ALARM True, step 0
+FAIL SF fault in run, chain held: SUP_T := 0 every 1 s: other fan command off within 0.3 s, still off at the end: off after None s, on at the end True, SQ_ALARM False, step 6
+FAIL EF fault in run, chain held: SUP_T := 0 every 1 s: other fan command off within 0.3 s, still off at the end: off after None s, on at the end True, SQ_ALARM False, step 6
+FAIL SF fault in run, SUP_T := -1E9 once at 16 s (after the fault, before the alarm): other fan command off within 0.3 s, still off at the end: off after None s, on at the end True, SQ_ALARM False, step 6
+FAIL SF fault in run, SQ_STEP := 4 once at 16 s: other fan command off within 0.3 s, still off at the end: off after 124.5 s, on at the end False, SQ_ALARM True, step 7
+FAIL SF fault in run, SQ_STEP := 4 every 1 s: other fan command off within 0.3 s, still off at the end: off after 124.5 s, on at the end True, SQ_ALARM True, step 4
+FAIL SF fault, SUP_T := -1E9 once at 16 s: SQ_ALARM still raised (the lower bound): SQ_ALARM False
+ok   control: chain held, stop command at 20 s: other fan off: on at the end False
+ok   control: chain held, freeze at 20 s: other fan off: on at the end False
+FAIL SQ_STEP := 4 in run without a fault: step 6 in the next call and 60 s later, no alarm, both fans on: step 4 then 6, SQ_ALARM False, SF_CMD True, EF_CMD True
+fancheck: 3 of 18 passed

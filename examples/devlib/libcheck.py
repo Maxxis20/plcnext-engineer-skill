@@ -234,7 +234,7 @@ if os.path.isdir(os.path.join(SRC, "LibPid")):
               abs(o1 - 40.0) < 1.0 and abs(p.v("Out") - 40.0) < 1.0, (o1, p.v("Out")))
 
 
-# ---- M12: a derivative kick does not wind the integral (controller test P11 found it on the lesson-21 blocks) ----
+# ---- M12: a derivative kick does not wind the integral (controller test P11 found it on the blocks of an earlier version) ----
 if os.path.isdir(os.path.join(SRC, "LibPid")):
     for ti in (0.0, 600.0):
         p = block("LibPid", TS=0.1, Kp=2.0, Ti=ti, Td=0.0, Dir=True, PvLo=0.0, PvHi=100.0, SpLo=0.0, SpHi=100.0,

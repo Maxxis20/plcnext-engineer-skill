@@ -11,7 +11,7 @@
     "TV1_Out": true,
     "TV1_OpenCmd": false,
     "TV1_Closed": true,
-    "t": 709.1
+    "t": 724.2
    }
   },
   {
@@ -21,7 +21,7 @@
     "TV1_Out": false,
     "TV1_OpenCmd": true,
     "TV1_IlkAct": true,
-    "t": 709.2
+    "t": 724.4
    }
   },
   {
@@ -30,7 +30,7 @@
    "value": {
     "TV1_Fault": false,
     "TV1_Out": true,
-    "t": 711.3
+    "t": 726.5
    }
   },
   {
@@ -51,7 +51,7 @@
  ],
  "stimulus": [
   {
-   "t": 707.5,
+   "t": 722.6,
    "set": {
     "TV1_AutoCmd": false,
     "TV1_ZSO": false,
@@ -64,45 +64,45 @@
    }
   },
   {
-   "t": 707.5,
+   "t": 722.7,
    "set": {
     "TV1_OpReset": true
    }
   },
   {
-   "t": 708.1,
+   "t": 723.2,
    "set": {
     "TV1_FailPos": true
    }
   },
   {
-   "t": 709.1,
+   "t": 724.3,
    "set": {
     "TV1_Ilk1": false
    }
   },
   {
-   "t": 709.2,
+   "t": 724.4,
    "set": {
     "TV1_ZSC": false,
     "TV1_ZSO": true
    }
   },
   {
-   "t": 709.2,
+   "t": 724.4,
    "set": {
     "TV1_Ilk1": true
    }
   },
   {
-   "t": 710.3,
+   "t": 725.4,
    "set": {
     "TV1_ZSO": false,
     "TV1_ZSC": true
    }
   },
   {
-   "t": 711.3,
+   "t": 726.5,
    "set": {
     "TV1_FailPos": false
    }
@@ -113,13 +113,13 @@
    "TV1_Out": true,
    "TV1_OpenCmd": false,
    "TV1_IlkAct": false,
-   "t": 709.1
+   "t": 724.3
   },
   {
    "TV1_Out": false,
    "TV1_OpenCmd": true,
    "TV1_IlkAct": true,
-   "t": 709.2
+   "t": 724.4
   }
  ],
  "restored": {
@@ -133,8 +133,8 @@
   "TV1_OpMode": 2,
   "TV1_TravTime": 15.0
  },
- "when": "2026-12-27 04:18:52",
- "build": "DEVLIB_040229",
- "sources": "84c4feea697c",
- "library": "devlib 1.0, blocks c8dc832a3f80"
+ "when": "2026-12-31 02:51:41",
+ "build": "DEVLIB_023621",
+ "sources": "b2ca89d0739d",
+ "library": "devlib 1.0, blocks adcbc16bef49"
 }

@@ -107,9 +107,11 @@ ELSIF (MODE = 1) AND (tFlH < 999999.0) THEN
     tFlH := tFlH + TS;
 END_IF;
 FLAT_W := (tFlT >= FLAT_D) OR (tFlC >= FLAT_D) OR (tFlH >= FLAT_D);
-T_BAD := RT_BAD OR NOT ((RT >= 0.0) AND (RT <= 50.0));
-CO2_BAD := CO2_SBAD OR NOT ((CO2 >= 250.0) AND (CO2 <= CO2_RANGE));
-RH_BAD := RH_SBAD OR NOT ((RH >= 1.0) AND (RH <= 100.0));
+(* strict compares: on PLCnext >= and <= are TRUE for NaN, so NOT ((RT >= 0.0) AND (RT <= 50.0)) took a NaN for a
+   good value (found by reading); > and < are FALSE for NaN *)
+T_BAD := RT_BAD OR NOT ((RT > -0.0001) AND (RT < 50.0001));
+CO2_BAD := CO2_SBAD OR NOT ((CO2 > 249.9999) AND (CO2 < CO2_RANGE + 0.0001));
+RH_BAD := RH_SBAD OR NOT ((RH > 0.9999) AND (RH < 100.0001));
 IF T_BAD THEN
     IF tTb < 99999.0 THEN
         tTb := tTb + TS;
@@ -119,6 +121,32 @@ ELSE
     rTg := RT;                      (* the loops only ever see a good value *)
 END_IF;
 T_FLT := T_BAD AND (tTb >= T_BAD_D + TS);   (* + TS: counted from the cycle after the edge, never early *)
+(* the start of a loop: a loop that is let go, and a blocked loop that follows its valve, take the error
+   from the MIDDLE ONE of the last three good temperatures (rTm), not from one sample: one wrong value at the return
+   of the sensor, or in the call a hand valve or the condensation guard lets go, set the integral or shut the valve
+   (TIA's room controller: 99.6 % of the valve). After a sensor fault (T_FLT) the loops stay blocked until three
+   good values have come (xTHold). Not covered: two wrong values of three *)
+IF NOT ((ABS(rT1) < 1.0E12) AND (ABS(rT2) < 1.0E12) AND (iTN >= 0) AND (iTN <= 3)) THEN
+    iTN := 0;                       (* a memory written with no number or out of range: begin again *)
+END_IF;
+IF T_BAD THEN
+    iTN := 0;
+ELSE
+    IF iTN >= 2 THEN
+        rTm := MAX(MIN(RT, rT1), MIN(MAX(RT, rT1), rT2));
+    ELSE
+        rTm := RT;
+    END_IF;
+    rT2 := rT1;
+    rT1 := RT;
+    IF iTN < 3 THEN
+        iTN := iTN + 1;
+    END_IF;
+END_IF;
+IF iTN < 3 THEN
+    rTm := rTg;
+END_IF;
+xTHold := T_FLT OR (xTHold AND (iTN < 3));
 
 (* ---- dew point (Magnus) and the condensation guard of the cooling radiator: on when the dew point is within
    DEW_MARGIN of the chilled water (0.5 K and COND_D both ways), and on when it cannot be known (temperature or
@@ -150,31 +178,40 @@ ELSE
 END_IF;
 COND_ON := xCond;
 
-(* ---- the two loops: one PI per valve. A loop is blocked while its valve is not its own: sensor fault (safe
-   position), valve by hand, the other valve open (above 0.5 %, the one threshold for "open"), condensation
-   guard. A blocked loop follows the value that really goes to the valve; released, it starts from there and
-   moves at most VLV_RATE: it never steps OPEN. Released without demand (the room is already past the set
-   value) it shuts at once: a heating valve left open in a warm room is the fault to avoid. The integrator stops
-   while the output is at its upper limit. ---- *)
+(* ---- the two loops: one PI per valve. A loop follows the value that really goes to its valve (bumpless) only
+   while the valve is not its own: sensor fault (safe position), valve by hand, condensation guard (cooling).
+   Released, it starts from there and moves at most VLV_RATE: it never steps OPEN. Released without demand (the room
+   is already past the set value) it shuts at once: a heating valve left open in a warm room is the fault to avoid.
+   Change-over: a SHUT valve opens only when the other valve has been shut for CO_WAIT (120 s). While it
+   waits it stays shut and its integral stands still; it does not track. An open valve always stays with its loop.
+   Before, the other valve's opening made a loop track: a room temperature several K wrong for a few seconds ran the
+   heating valve under 0.5 %, the wrong value was cooling demand, the cooling valve opened and the heating loop lost
+   its integral (offline: 81 % of its opening at low load, l29check.py). The price: a real change-over comes up to
+   CO_WAIT later. Anti wind-up by conditional integration: the integral stands still while the output is at the limit
+   P pushes towards, at either end; only the output is limited (the plain law). ---- *)
+IF CV > 0.5 THEN zShutC := 0.0; ELSIF zShutC < CO_WAIT THEN zShutC := zShutC + TS; END_IF;
+IF HV > 0.5 THEN zShutH := 0.0; ELSIF zShutH < CO_WAIT THEN zShutH := zShutH + TS; END_IF;
 xRel := xBlkH;
-xBlkH := T_FLT OR HV_MAN_EN OR (CV > 0.5);
+xBlkH := xTHold OR HV_MAN_EN;
+xWaitH := (HV <= 0.5) AND (zShutC < CO_WAIT) AND NOT xBlkH;
 rE := SP_H - rTg;
+rEm := SP_H - rTm;
 IF xBlkH THEN
     rOutH := HV;
-    rIH := HV - KP * rE;
+    rIH := HV - KP * rEm;
     IF rIH > HV THEN rIH := HV; END_IF;
     IF rIH < 0.0 THEN rIH := 0.0; END_IF;
+ELSIF xWaitH THEN
+    rOutH := 0.0;
 ELSE
-    IF xRel AND (rE <= 0.0) THEN
+    IF xRel AND (rEm <= 0.0) THEN
         rOutH := 0.0;
         rIH := 0.0;
     END_IF;
     rY := KP * rE + rIH;
-    IF (TI > 0.0) AND NOT ((rY >= 100.0) AND (rE > 0.0)) THEN
+    IF (TI > 0.0) AND NOT (((rY >= 100.0) AND (rE > 0.0)) OR ((rY <= 0.0) AND (rE < 0.0))) THEN
         rIH := rIH + KP * rE * TS / TI;
     END_IF;
-    IF rIH > 100.0 THEN rIH := 100.0; END_IF;
-    IF rIH < 0.0 THEN rIH := 0.0; END_IF;
     rY := KP * rE + rIH;
     IF rY > 100.0 THEN rY := 100.0; END_IF;
     IF rY < 0.0 THEN rY := 0.0; END_IF;
@@ -184,24 +221,26 @@ ELSE
     rOutH := rOutH + rD;
 END_IF;
 xRel := xBlkC;
-xBlkC := T_FLT OR CV_MAN_EN OR (HV > 0.5) OR xCond;
+xBlkC := xTHold OR CV_MAN_EN OR xCond;
+xWaitC := (CV <= 0.5) AND (zShutH < CO_WAIT) AND NOT xBlkC;
 rE := rTg - SP_C;
+rEm := rTm - SP_C;
 IF xBlkC THEN
     rOutC := CV;
-    rIC := CV - KP * rE;
+    rIC := CV - KP * rEm;
     IF rIC > CV THEN rIC := CV; END_IF;
     IF rIC < 0.0 THEN rIC := 0.0; END_IF;
+ELSIF xWaitC THEN
+    rOutC := 0.0;
 ELSE
-    IF xRel AND (rE <= 0.0) THEN
+    IF xRel AND (rEm <= 0.0) THEN
         rOutC := 0.0;
         rIC := 0.0;
     END_IF;
     rY := KP * rE + rIC;
-    IF (TI > 0.0) AND NOT ((rY >= 100.0) AND (rE > 0.0)) THEN
+    IF (TI > 0.0) AND NOT (((rY >= 100.0) AND (rE > 0.0)) OR ((rY <= 0.0) AND (rE < 0.0))) THEN
         rIC := rIC + KP * rE * TS / TI;
     END_IF;
-    IF rIC > 100.0 THEN rIC := 100.0; END_IF;
-    IF rIC < 0.0 THEN rIC := 0.0; END_IF;
     rY := KP * rE + rIC;
     IF rY > 100.0 THEN rY := 100.0; END_IF;
     IF rY < 0.0 THEN rY := 0.0; END_IF;

@@ -1,13 +1,13 @@
 {
  "test": "T8",
  "what": "time-out: plant gain 0 (valve stuck) -> Aborted 'no oscillation' at TMax (TMax shortened to 240 s for the test)",
- "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
- "commit": "43bb1230+uncommitted",
+ "bench": "controller virtual PLCnext Control 2000 (firmware not read in this run), build PIDTUNE_034309 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "18a11f2a",
  "warp": 10,
  "task_cycle_s": 0.1,
- "date": "2026-12-27 21:15",
- "sources": "d0992ce6847e",
- "library": "blocks 99858b2615e1",
+ "date": "2026-12-31 03:58",
+ "sources": "79c1f32353be",
+ "library": "blocks 99599c78f92d",
  "checks": [
   {
    "check": "Aborted",
@@ -45,7 +45,7 @@
   "A_STEP": 9,
   "A_REASON": 4,
   "A_RUNT": 240.0,
-  "A_JB": 3.814697e-06,
+  "A_JB": 0.0,
   "A_KP": 2.0
  },
  "verdict": "PASS"

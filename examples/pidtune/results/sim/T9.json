@@ -2,12 +2,12 @@
  "test": "T9",
  "what": "operator: Abort button -> Aborted 'operator', hand-back; then Man in mid-test -> Aborted 'mode changed', the operator's manual output stands",
  "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
- "commit": "fca5c8c5+uncommitted",
+ "commit": "37d72246",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-27 18:01",
- "sources": "d0992ce6847e",
- "library": "blocks 99858b2615e1",
+ "date": "2026-12-31 02:10",
+ "sources": "79c1f32353be",
+ "library": "blocks 99599c78f92d",
  "checks": [
   {
    "check": "Abort button: Aborted",

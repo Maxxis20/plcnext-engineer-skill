@@ -27,14 +27,14 @@
     "TQ1_Cutoff": 0.7,
     "TQ1_PulseQty": 2.0,
     "TQ1_SimFlow": 1.5,
-    "t": 32.4
+    "t": 32.2
    }
   },
   {
    "check": "Stop and warm start from the cockpit",
    "ok": true,
    "value": [
-    "CPU load (core 2): 3"
+    "CPU load (core 2): 1"
    ]
   },
   {
@@ -60,7 +60,7 @@
     "TQ1_Cutoff": 0.7,
     "TQ1_PulseQty": 2.0,
     "TQ1_SimFlow": 0.0,
-    "t": 17.3
+    "t": 19.3
    }
   },
   {
@@ -86,7 +86,7 @@
     "TQ1_Cutoff": 0.7,
     "TQ1_PulseQty": 2.0,
     "TQ1_SimFlow": 0.0,
-    "t": 17.3
+    "t": 19.3
    }
   },
   {
@@ -112,7 +112,7 @@
     "TQ1_Cutoff": 0.7,
     "TQ1_PulseQty": 2.0,
     "TQ1_SimFlow": 0.0,
-    "t": 17.3
+    "t": 19.3
    }
   },
   {
@@ -138,7 +138,7 @@
     "TQ1_Cutoff": 0.7,
     "TQ1_PulseQty": 2.0,
     "TQ1_SimFlow": 0.0,
-    "t": 17.3
+    "t": 19.3
    }
   },
   {
@@ -148,7 +148,7 @@
     "TS1_Fault": false,
     "TZ1_Fault": false,
     "TS1_RunCmd": false,
-    "t": 17.9
+    "t": 19.9
    }
   },
   {
@@ -216,7 +216,7 @@
  ],
  "stimulus": [
   {
-   "t": 22.8,
+   "t": 22.5,
    "set": {
     "TS1_AutoCmd": false,
     "TS1_RunFb": false,
@@ -250,32 +250,32 @@
    }
   },
   {
-   "t": 23.2,
+   "t": 22.9,
    "set": {
     "TS1_OpReset": true
    }
   },
   {
-   "t": 23.7,
+   "t": 23.4,
    "set": {
     "TS1_OpSpd": 33.0,
     "TS1_SpdMin": 25.0
    }
   },
   {
-   "t": 23.7,
+   "t": 23.4,
    "set": {
     "TS1_DrvOk": false
    }
   },
   {
-   "t": 23.8,
+   "t": 23.6,
    "set": {
     "TS1_DrvOk": true
    }
   },
   {
-   "t": 23.8,
+   "t": 23.7,
    "set": {
     "TZ1_AutoPos": 0.0,
     "TZ1_PosFb": 0.0,
@@ -294,26 +294,26 @@
    }
   },
   {
-   "t": 24.2,
+   "t": 24.0,
    "set": {
     "TZ1_OpReset": true
    }
   },
   {
-   "t": 24.7,
+   "t": 24.5,
    "set": {
     "TZ1_DevTime": 1.0,
     "TZ1_OpMode": 1
    }
   },
   {
-   "t": 25.0,
+   "t": 24.9,
    "set": {
     "TZ1_OpPos": 50.0
    }
   },
   {
-   "t": 26.3,
+   "t": 26.1,
    "set": {
     "TQ1_Flow": 0.0,
     "TQ1_FlowBad": false,
@@ -331,13 +331,13 @@
    }
   },
   {
-   "t": 26.6,
+   "t": 26.5,
    "set": {
     "TQ1_OpReset": true
    }
   },
   {
-   "t": 27.2,
+   "t": 27.1,
    "set": {
     "TQ1_Cutoff": 0.7,
     "TQ1_PulseQty": 2.0,
@@ -345,7 +345,7 @@
    }
   },
   {
-   "t": 27.2,
+   "t": 27.1,
    "set": {
     "TQ1_Flow": 5.0
    }
@@ -357,13 +357,13 @@
    }
   },
   {
-   "t": 31.3,
+   "t": 31.2,
    "set": {
     "TQ1_Flow": 0.0
    }
   },
   {
-   "t": 17.4,
+   "t": 19.3,
    "set": {
     "TS1_OpReset": true,
     "TZ1_OpReset": true
@@ -372,8 +372,28 @@
  ],
  "samples": [
   {
+   "TS1_Fault": false,
+   "t": 23.5
+  },
+  {
+   "TS1_Fault": false,
+   "t": 23.5
+  },
+  {
    "TS1_Fault": true,
-   "t": 23.8
+   "t": 23.6
+  },
+  {
+   "TZ1_Fault": false,
+   "t": 24.9
+  },
+  {
+   "TZ1_Fault": false,
+   "t": 25.0
+  },
+  {
+   "TZ1_Fault": false,
+   "t": 25.0
   },
   {
    "TZ1_Fault": false,
@@ -385,7 +405,7 @@
   },
   {
    "TZ1_Fault": false,
-   "t": 25.2
+   "t": 25.3
   },
   {
    "TZ1_Fault": false,
@@ -397,7 +417,7 @@
   },
   {
    "TZ1_Fault": false,
-   "t": 25.4
+   "t": 25.5
   },
   {
    "TZ1_Fault": false,
@@ -428,20 +448,8 @@
    "t": 26.0
   },
   {
-   "TZ1_Fault": false,
-   "t": 26.1
-  },
-  {
-   "TZ1_Fault": false,
-   "t": 26.1
-  },
-  {
-   "TZ1_Fault": false,
-   "t": 26.2
-  },
-  {
    "TZ1_Fault": true,
-   "t": 26.3
+   "t": 26.1
   },
   {
    "TS1_Fault": true,
@@ -463,7 +471,7 @@
    "TQ1_Cutoff": 0.7,
    "TQ1_PulseQty": 2.0,
    "TQ1_SimFlow": 1.5,
-   "t": 32.4
+   "t": 32.2
   },
   {
    "TS1_Fault": true,
@@ -485,13 +493,13 @@
    "TQ1_Cutoff": 0.7,
    "TQ1_PulseQty": 2.0,
    "TQ1_SimFlow": 0.0,
-   "t": 17.3
+   "t": 19.3
   },
   {
    "TS1_Fault": false,
    "TZ1_Fault": false,
    "TS1_RunCmd": false,
-   "t": 17.9
+   "t": 19.9
   }
  ],
  "restored": {
@@ -552,8 +560,8 @@
   "TQ1_RollOver": 1000000,
   "TQ1_PulseQty": 10.0
  },
- "when": "2026-12-27 04:58:50",
- "build": "DEVLIB_040229",
- "sources": "84c4feea697c",
- "library": "devlib 1.0, blocks c8dc832a3f80"
+ "when": "2026-12-31 03:31:40",
+ "build": "DEVLIB_023621",
+ "sources": "b2ca89d0739d",
+ "library": "devlib 1.0, blocks adcbc16bef49"
 }

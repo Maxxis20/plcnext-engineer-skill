@@ -11,35 +11,50 @@ plant model in the controller closes every loop, so the whole example runs on a 
 **Proven** on an AXC F 2152 (firmware 2026.6.1) and on a Virtual PLCnext Control 2000 (x86), PLCnext Engineer
 2026.6: written and running, the tests below passed. What was not tried is at the end.
 
-**Known fault in this version: a fan fault stops the other fan only through the step chain, and one page write can
-hold the chain.** A supply or extract fan whose running feedback is lost is stopped by its own module after its
-feedback supervision (15 s, a latched fault). The other fan has no interlock on that fault: it stops when the
-supervision of the run step (5 s) raises the sequence alarm and the chain goes to its stop steps. Measured offline (the published sources and plant model beside a twin) and on a Virtual PLCnext
-Control 2000 (the published sources, values written over the page's REST interface); lab runs, no record shipped.
-Running feedback lost at 0 s in the run step:
+**Repaired in this version: a fan fault stops BOTH fans at the device, beside the step chain, and the chain's page
+values cannot hold it.** Before, a supply or extract fan whose running feedback was lost was stopped by its own module
+(feedback supervision 15 s, a latched fault), and the other fan only through the chain: the run step's supervision
+(5 s) raised the sequence alarm and the chain went to its stop steps; in the start steps after that step's supervision
+time (19 to 130 s). One page write held the chain and the other fan ran on for good: `SUP_T` (the step's
+supervision time) := -1E9, or `SUP_T` := 0 repeated at least every 5 s; `SQ_STEP` := 4 held it about 140 s, repeated
+for good (offline and on a Virtual PLCnext Control 2000, values written over the page's REST interface). Now:
+- a fault of either fan module (`FAN_FLT`, the faults of the last call) is in BOTH fans' interlock: the other fan's
+  command goes off one call (0.1 s) after the faulted fan's fault, in every step, also with the chain held; the chain
+  still raises its alarm and goes through its stop steps for the order of the stop (dampers closed after the run-on);
+- `SUP_T` below 0 (or no number) is set to 0 in the step: the supervision cannot be switched off by a write (strict
+  compares: on PLCnext `>=` and `<=` are TRUE for NaN);
+- the step itself is a memory of the program (`zSqStep`); `SQ_STEP` is its copy for the page, overwritten in every
+  call: a client's write never reaches the chain. `TMAX` needs nothing: the step sets it in every call.
+Test `../confroom/fancheck.py` (offline, the unit's `MAIN` with its plant model, the ladder sheet `FB_PROTECT`
+translated): a fault of each fan in each step it runs in, and in run with the chain held four ways (`SUP_T` := 0 every
+1 s, `SUP_T` := -1E9 once, `SQ_STEP` := 4 once and every 1 s): the other fan's command off within 0.3 s and still off
+at the end; `SUP_T` := -1E9 still gives the alarm; `SQ_STEP` := 4 without a fault leaves the unit in run; the stop
+command and a freeze still stop both. 18 of 18 on this version; on the version before 3 of 18 (the three controls),
+`checks/fancheck*.txt` in `../confroom` (the version before: the published `5a46fc4`). On the controller (`../confroom/fanctl.py` over REST, build `AHU01_171023` on the virtual
+controller): a supply fan fault in run with no write, `SUP_T` := -1E9 once, `SQ_STEP` := 4 once, `SUP_T` := 0 every
+1 s, and the stop command as control: the extract fan's command off in the same poll, off at the end, 5 of 5
+(`checks/fanctl-AHU01_171023.txt` in `../confroom`). The published sources
+differ from the ones built for these runs by comments only (internal references taken out of comments in `MAIN` and
+`FB_PI`: with every comment removed the code is the same as built).
+Still true: a client that reaches the page server can write the operating mode and the devices' modes; keep the page
+server out of reach of untrusted clients (login on, REST off where it is not needed).
 
-- **No write:** fault at 15 s, alarm and the other fan's command off at 20 s, the other fan below 5 % at 29 s, the
-  dampers commanded closed at 31 s (41 s on the controller).
-- **One write into the chain's page variables before the alarm (at 18 s),** watched 300 s offline, 150 s on the
-  controller. `SUP_T` (the step's supervision time) := -1E9: the other fan runs on and no sequence alarm comes, for
-  the whole time: one write is enough (offline and controller). `SUP_T` := -100: 105 s more. `SUP_T` := 0: 3 s more;
-  repeated at least every 5 s it holds the fan as long as it is repeated. `SQ_STEP` := 4 (pressure up, supervision
-  120 s): the other fan stops at about 140 s (controller 138 s); := 3 with an extract fan fault likewise. `SQ_STEP`
-  := 6 repeated every second: the alarm comes, the fan runs on. `TMAX` has no effect: the step sets it in every call.
-  `SQ_STEP` 0, 1, 7, 8 or 9 stops the other fan at once.
-- **A fan fault during a start step, no write:** with the extract fan faulted in the supply fan step, or either fan in
-  the pressure step, the other fan runs until that step's supervision time is over: 119 to 130 s. In the supply fan
-  step with the supply fan faulted, and in the pre-heat step, 19 to 20 s.
-- **The stop command and the protection chain still act with the chain held** (`SUP_T` -1E9): operating mode Off
-  stops both fans at once, and so do freeze, fire and emergency stop, which are in every fan's interlock (with the
-  freeze test input the coil reaches the freeze limit some 30 s after it is set; the trip comes in that call).
+This version's `MAIN` and `FB_PI` ran on the virtual controller only: as the unit of the conference-room build
+`CONFROOM_154120` (its room and floor tests all passed) and alone in `AHU01_171023` (`fanctl.py`). The AXC F 2152 runs
+in the test table below are of the version before; its rows 5 and 17 show that version's fan-fault behaviour (the
+other fan stopped through the step chain).
 
-Who can write: `SQ_STEP`, `SUP_T` and `TMAX` are page variables (`{ EHMI }`), and the page server runs without login
-and with REST on, so any client that reaches the controller's page server can write them. The project sets no OPC UA
-visibility, so OPC UA cannot. What to do today: keep the page server out of reach of untrusted clients (login on,
-REST off where it is not needed, the network); on a fan fault check that the other fan has stopped, and if it has
-not, stop the unit with the operating mode Off. The repair, in a later version: a fan fault takes the command from
-both fans in the fan interlock, in every step.
+**Changed in this version: the law of the unit's own PI loops (`FB_PI`), in two places.**
+- Anti wind-up: the integral now stands still while the output is at the limit the P part pushes towards (conditional
+  integration); only the output is limited. Before, at a limit the integral was SET to "HI - P" (or "LO - P"): one
+  bad sample of the measurement went into the integral, and the output sat at the limit until TI had worked it back.
+- The start: while a loop is not in control its integral is set so that the first call in control gives the tracked
+  output, now from the error of the middle one of the last three measured values; before, of the one last call.
+Offline, `FB_PI` on a first-order plant beside a twin (`../confroom/pistart.py`): 7 of 7 on this version; on the
+published version before (`5a46fc4`, `checks/pistart-before.txt`) 4 of 7: one value 10 K wrong in the last tracking
+call stayed in the integral (the output up to 50 % off the twin, more than 1 % off for the whole 600 s watched), and so
+did +10 K wrong in the release call itself (40 %, 600 s). Now a wrong value in the release call costs one call of P
+part. Not covered: the first two calls after a restart, two wrong values of three.
 
 ![Overview: the unit with live values, set value boxes, the stage in control](img/overview.png)
 

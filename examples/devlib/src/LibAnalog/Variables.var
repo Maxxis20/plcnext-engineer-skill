@@ -69,6 +69,23 @@ VAR
     zO3 : BOOL;
     zO4 : BOOL;
     zO5 : BOOL;
+    (* a held value is the middle one of the last three good values: the last value before a
+       sensor fails is often wild *)
+    zF1 : LREAL;                    (* the filter value of the call before *)
+    zF2 : LREAL;                    (* and of the call before that *)
+    zFN : INT;                      (* how many of zF1, zF2 are good values of the calls just before, in a row: 0..2 *)
+    (* a pause in the calls: the values kept from before it are forgotten. Real time (a standard timer), not TS *)
+    zTon : TON;
+    zEt : TIME;
+    zEtOld : TIME;
+    zEtOl2 : TIME;                  (* its second copy: one written from outside cannot hide a pause *)
+    zDtS : REAL;                    (* s of real time since the last call *)
+    zIv1 : REAL;                    (* s: the real time between the last calls, newest first *)
+    zIv2 : REAL;
+    zIv3 : REAL;
+    zUsu : REAL;                    (* the usual step: the longest of the three *)
+    zGap : BOOL;
+    zGapOld : BOOL;                 (* the last call was after a pause too *)
 END_VAR
 
 VAR RETAIN

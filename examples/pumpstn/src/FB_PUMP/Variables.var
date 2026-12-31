@@ -107,6 +107,7 @@ VAR_OUTPUT
 END_VAR
 
 VAR
+    zCapOk : BOOL;                  (* the capacity baseline is good: learned *)
     zVsd : LibMotorVsd;             (* drive of a VSD pump *)
     zMot : LibMotor;                (* drive of a fixed speed pump *)
     zTotM3 : LibTotal;              (* pumped m3 *)
@@ -227,6 +228,11 @@ VAR RETAIN
     zrCapN : INT;
     zrCapBase : REAL;
     zrIBase : REAL;
+    zrCapB2 : REAL;                 (* the baselines are kept three times: two that agree win (a client's write of 0 or a
+                                       NaN into one made the capacity warning dead for good) *)
+    zrCapB3 : REAL;
+    zrIB2 : REAL;
+    zrIB3 : REAL;
     zrRdyFlt : BOOL;                (* fault 5: drive / starter not ready 15 s with the supply on, or 3 times in 30 min *)
     zrDipFlt : BOOL;                (* fault 14: kept out, it pulled the supply down at its starts *)
 END_VAR

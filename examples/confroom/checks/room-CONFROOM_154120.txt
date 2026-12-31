@@ -1,0 +1,286 @@
+15:45:11  === cycle (CR103, 8 room(s) on the controller): the task runs every 100 ms, as every timer of the program assumes (TS = 0.1)
+15:45:41  PASS  program seconds / real seconds inside 0.97..1.03  [0.9990]
+15:45:41  === cycle: PASSED
+15:45:41  === 1-unocc (CR103, 8 room(s) on the controller): 1: outside the schedule an empty room settles on its unoccupied set values (FF 10)
+15:45:41  PASS  mode unoccupied  [3.00 after 0 s]
+15:45:41  PASS  set values 16 / 28, airflow set value 0  [(16.0, 28.0, 0.0)]
+15:45:42  PASS  room temperature reaches 15.6..16.6  [16.54 after 2 s]
+15:47:43  PASS  settled: 15.7..16.3 for 5 min (30 s at FF 10)  [min 15.83 max 16.00, 30 samples]
+15:47:43  PASS  cooling valve shut
+15:47:44  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, PIR_HOLD
+15:47:44  === 1-unocc: PASSED
+15:47:44  === 2-occ (CR103, 8 room(s) on the controller): 2: people in the room: occupied, set values switch, airflow to the occupied minimum (FF 10)
+15:48:43  PASS  empty in the schedule: standby  [2.00 after 0 s]
+15:48:43  PASS  4 people: mode occupied  [1.00 after 0 s]
+15:48:43  PASS  set values 21 / 24  [(21.0, 24.0)]
+15:48:43  PASS  airflow set value = occupied minimum 38 l/s  [38.00 after 0 s]
+15:48:48  PASS  measured airflow follows  [36.28 after 5 s]
+15:48:49  PASS  room temperature reaches the heating set value (20.6..21.6)  [20.62 after 1 s]
+15:48:50  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, PIR_HOLD
+15:48:50  === 2-occ: PASSED
+15:48:50  === 3-co2 (CR103, 8 room(s) on the controller): 3: more people: CO2 rises, the airflow rises, CO2 is held between set value and limit (FF 10)
+15:49:01  PASS  CO2 above its set value 800  [822.16 after 11 s]
+15:49:01  PASS  airflow set value above the occupied minimum  [45.07 after 0 s]
+15:50:17  PASS  CO2 stays between set value and limit for 5 min (30 s at FF 10)  [min 935.28 max 941.85, 30 samples]
+15:50:17  airflow set value 79.2 l/s, CO2 942 ppm
+15:50:18  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD
+15:50:18  === 3-co2: PASSED
+15:50:18  === 4-seq (CR103, 8 room(s) on the controller): 4 / B1: heating -> dead band -> cooling -> dead band -> heating, both valves above 20 % in turn; the controller's own latch BOTH (heating > 1 % and cooling > 1 % in one cycle) must stay false (FF 10)
+15:50:19  PASS  latch BOTH reset at the start
+15:50:26  PASS  cold outdoor (0 degC): HV valve above 20 %  [20.87 after 7 s]
+15:50:26  PASS  cold outdoor (0 degC): the other valve shut  [0.0]
+15:50:27  PASS  warming up: dead band, both valves shut  [at 21.42 degC]
+15:50:40  PASS  hot outdoor (35 degC, 800 W): CV valve above 20 %  [26.00 after 13 s]
+15:50:40  PASS  hot outdoor (35 degC, 800 W): the other valve shut  [0.0]
+15:50:50  PASS  cooling down: dead band, both valves shut  [at 23.20 degC]
+15:51:03  PASS  cold again: HV valve above 20 %  [26.00 after 13 s]
+15:51:03  PASS  cold again: the other valve shut  [0.0]
+15:51:03  PASS  latch BOTH still false at the end
+15:51:04  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, COND_D, MON_RST
+15:51:04  === 4-seq: PASSED
+15:51:04  === 5-standby (CR103, 8 room(s) on the controller): 5: the last person leaves: occupied for the off-delay, then standby (off-delay 30 s for the test, FF 1)
+15:51:04  PASS  occupied  [1.00 after 0 s]
+15:51:24  PASS  still occupied 20 s after the last person left  [20 s]
+15:51:35  PASS  standby after the 30 s off-delay (28..36 s)  [30.3 s]
+15:51:35  PASS  set values 19 / 26  [(19.0, 26.0)]
+15:51:35  PASS  airflow set value = the room's standby airflow (12.0 l/s)  [(12.0, 12.0)]
+15:52:50  PASS  measured airflow within 5 % of the standby airflow (12.0 l/s)  [12.60 after 75 s]
+15:52:51  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, PIR_HOLD
+15:52:51  === 5-standby: PASSED
+15:52:51  === 6-alarms (CR103, 8 room(s) on the controller): 6 / B2: CO2-high alarm not before its delay and there after it; temperature sensor fault: debounce, safe valve positions, alarm not before its delay and there after it
+15:52:51  PASS  CO2 alarm delay is not zero  [600.0]
+15:53:44  PASS  no CO2-high alarm 48 s (of 60 s at FF 10) after CO2 passed 1200 ppm
+15:54:00  PASS  CO2-high alarm 64 s after
+15:54:00  PASS  the CO2 value is not called faulted
+15:54:34  PASS  alarm gone when CO2 is back below 1150 ppm  [0.00 after 34 s]
+15:54:34  PASS  stage: heating demand, the heating valve is open  [22.22 after 0 s]
+15:55:32        heating valve at rest at 95.4 % before the fault
+15:55:33  PASS  -40 degC: value marked bad at once, no safe positions yet (debounce 5 s)  [(True, False)]
+15:55:33  PASS  valves have not moved by more than 2 %% during the debounce  [(95.4378662109375, 95.73846435546875, 0.0, 0.0)]
+15:55:40  PASS  after the debounce: heating valve 30 %, cooling valve 0, interlock 2 shown  [(True, 30.0, 0.0, 2)]
+15:55:52  PASS  no sensor alarm 20 s after the fault (delay 30 s)
+15:56:06  PASS  sensor alarm 34 s after
+15:56:06  PASS  stage: demand (room 21.1 below its heating set value 24.0)
+15:56:06  PASS  sensor back WITH demand (valve was at 95.4 % before the fault): the heating valve goes on from 30 % without a jump (within 4 % after 0.6 s)  [30.800003051757812]
+15:56:12  PASS  and moves on at the loop's pace (<= 2 %/s, 2.5 allowed for the sampling; seen 2.3 %/s, now 42.4 %)
+15:56:13  PASS  sensor alarm gone  [0.00 after 0 s]
+15:56:23  PASS  second fault, no demand staged: safe position 30 % again  [(True, 30.0)]
+15:56:23  PASS  stage: no demand (room 21.0 above its heating set value 18.0)
+15:56:23  PASS  sensor back WITHOUT demand: the heating valve shuts at once, no step open  [0.0]
+15:56:24  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, CR103_QMAX
+15:56:24  === 6-alarms: PASSED
+15:56:24  === spike (CR103, 8 room(s) on the controller): A9 / requirement 2.2: a 3 s spike of -40 degC moves no valve by more than 2 % (FF 1)
+15:56:31        at rest: heating valve 0.4 %, cooling valve 0.0 %
+15:56:38  PASS  largest valve movement during and after the spike <= 2 %  [0.40 %]
+15:56:38  PASS  no safe positions were taken
+15:56:39  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD
+15:56:39  === spike: PASSED
+15:56:39  === interlock (CR103, 8 room(s) on the controller): A2: an operator's forced valve cannot open both valves; hand -> automatic without a step (FF 1)
+15:56:45  PASS  stage: the condensation guard is not on  [0.00 after 6 s]
+15:56:47  PASS  heating valve by hand at 40 %
+15:56:49  PASS  cooling valve forced to 50 % as well: it stays shut, heating stays, interlock 1 shown  [(40.0, 0.0, 1)]
+15:56:52  PASS  heating by hand at 0 %, cooling by hand at 50 %: cooling opens alone  [(0.0, 50.0, 1)]
+15:56:54  PASS  then heating by hand to 30 %: cooling is shut by the interlock  [(30.0, 0.0, 1)]
+15:56:57  PASS  stage: the heating loop has demand (room 20.8 below its set value 24.0)
+15:57:05  PASS  hand (60 %) -> automatic with demand: no step, the valve moves at the loop's pace (<= 2 %/s, 2.5 allowed for the sampling; seen 2.3 %/s)
+15:57:08  PASS  stage: no demand (room 20.7 above its heating set value 18.0)
+15:57:09  PASS  hand (60 %) -> automatic without demand: the heating valve shuts at once  [0.0]
+15:57:09  PASS  latch BOTH false
+15:57:10  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, MON_RST, CR103_HVM, CR103_CVM
+15:57:10  === interlock: PASSED
+15:57:10  === ilkmark (CR103, 8 room(s) on the controller): the interlock mark stays as long as the blocked loop wants: heating forced, room hot, cooling held shut 3 min
+15:57:25  PASS  stage: hot room, the cooling valve is above 50 %  [56.00 after 14 s]
+15:57:28  PASS  heating by hand at 30 %, room above its cooling set value: cooling shut, interlock 1 shown  [(30.0, 0.0, 1, 34.06999588012695, 24.0)]
+16:00:28  PASS  interlock 1 still shown through 3 min of the same situation (real time)  [min 1.00 max 1.00, 176 samples]
+16:00:28  PASS  after the 3 min: cooling still shut, the room still above its cooling set value  [(0.0, 45.84408950805664, 24.0)]
+16:00:29  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, T_CHW, CR103_HVM
+16:00:29  === ilkmark: PASSED
+16:00:29  === override (CR103, 8 room(s) on the controller): A7 and the mode override: an enumeration, shown as forced, ending by itself; the offset (FF 1)
+16:00:32  PASS  override 7 is not accepted: back to 0, mode automatic (standby), not shown as forced  [(0, 2, 0)]
+16:00:34  PASS  override -1 is not accepted
+16:00:35  PASS  override 1: mode 1, shown as forced, set values 21 / 24  [(1, 1, 21.0, 24.0)]
+16:00:37  PASS  override 3: mode 3, shown as forced, set values 16 / 28  [(3, 3, 16.0, 28.0)]
+16:00:38  PASS  override 2: mode 2, shown as forced, set values 19 / 26  [(2, 2, 19.0, 26.0)]
+16:00:45  PASS  override with a 12 s limit: still on after 7 s
+16:00:53  PASS  and ended by itself after 15 s: override 0, mode standby  [(0, 2)]
+16:00:55  PASS  offset +2.0 K in standby: 21 / 28  [(21.0, 28.0)]
+16:00:57  PASS  offset +5.0 K is limited to +3: 22 / 29  [(22.0, 29.0)]
+16:00:58  PASS  no offset in unoccupied: 16 / 28  [(16.0, 28.0)]
+16:01:00  PASS  CO2 limit set equal to the set value is pushed 50 ppm above it  [950.0]
+16:01:01  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, PIR_HOLD, OVR_TIME, CR103_CO2_SP, CR103_CO2_LIM
+16:01:01  === override: PASSED
+16:01:01  === assist (CR103, 8 room(s) on the controller): cooling assist and RH demand: each raises the airflow to the room's maximum (FF 10)
+16:01:15  PASS  hot room (35 degC outdoor, 2.5 kW): cooling valve at 100 %  [100.00 after 14 s]
+16:01:15  PASS  cooling assist: airflow set value at the maximum 96 l/s  [96.00 after 0 s]
+16:01:15  PASS  CO2 is below its set value (the demand is not from CO2)  [600.6749877929688]
+16:01:39  PASS  load gone: cooling valve shut  [0.00 after 25 s]
+16:01:39  PASS  airflow back at the occupied minimum  [38.00 after 0 s]
+16:01:55  PASS  humid room: RH above the limit + 10 %RH  [71.20 after 15 s]
+16:01:55  PASS  RH demand: airflow set value at the maximum  [96.00 after 0 s]
+16:02:06  PASS  dry again: airflow back at the occupied minimum  [38.00 after 11 s]
+16:02:07  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, COND_D, T_CHW
+16:02:07  === assist: PASSED
+16:02:07  === cond (CR103, 8 room(s) on the controller): A8 / requirement 2.5: condensation guard: cooling valve shut with its alarm, released without a step
+16:02:25  PASS  room above its cooling set value, cooling valve above 30 %  [36.00 after 18 s]
+16:02:26  PASS  dry room (dew point 9.7 degC, chilled water 15.0 degC): guard off
+16:02:44  PASS  dew point within 2 K of the chilled water: guard not yet on after 35 s of 60 s (FF 10)  [3.5 s]
+16:02:49  PASS  guard on after its 60 s: alarm (cooling is wanted), cooling valve shut, interlock 3 shown  [(True, True, 0.0, 3)]
+16:03:49  PASS  cooling valve stays shut for 10 min (60 s at FF 10) with the room warm  [min 0.00 max 0.00, 59 samples]
+16:03:49  PASS  the room is above its cooling set value meanwhile  [(33.6418571472168, 24.0)]
+16:04:14        dry again: RH 26.3 %, dew point 12.4 degC, room 34.4 degC
+16:04:26  PASS  guard off: the cooling valve opens from 0 at the loop's pace, no step above 10 % (largest 0.8 %, now 23.6 %)
+16:04:27  PASS  stage: guard off, cooling valve open  [[False, 26.400028228759766]]
+16:04:29  PASS  RH faulted for 2.5 s (debounce 5 s): guard not on yet
+16:04:32  PASS  guard on 5.3 s after the RH fault (debounce 5 s + 2, not the guard's 60 s)
+16:04:33  PASS  cooling valve shut
+16:04:33  PASS  guard on because the humidity is bad: no condensation alarm on top (the sensor alarm is the one)
+16:04:34  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, COND_D, CR103_RH_LIM
+16:04:34  === cond: PASSED
+16:04:34  === crowd (CR103, 8 room(s) on the controller): requirement 2.1: three times the seats for two hours: maximum airflow throughout, CO2-high alarm, no sensor fault, the room stays in the aggregates (FF 20: two hours = 6 min)
+16:04:36  PASS  24 people: airflow set value at the maximum  [96.00 after 2 s]
+16:05:11  PASS  CO2-high alarm  [1.00 after 35 s]
+16:11:11  PASS  two hours: airflow set value never below the maximum  [lowest 96.0 of 96]
+16:11:11  PASS  two hours: never a sensor fault, the room always in the CO2 aggregate (178 samples)  [0]
+16:11:11  PASS  CO2-high alarm still on
+16:11:11  CO2 at the end 1696 ppm
+16:11:12  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD
+16:11:12  === crowd: PASSED
+16:11:12  === flat (CR103, 8 room(s) on the controller): requirement 3: a sensor is faulted by its status or its range, never by a flat value. A frozen CO2 value in standby: nothing. Frozen through 8 h of occupied time (120 s here, FF 10): the warning only, airflow and aggregates unchanged. Status bad for 10 s (CO2, RH, temperature in turn): the fault and its safe reaction
+16:11:13  PASS  stage: standby  [2]
+16:11:44  PASS  standby, value frozen for 2.5 times the warning time: no fault, no warning  [0]
+16:11:45  PASS  people in: occupied  [1.00 after 1 s]
+16:11:53  PASS  occupied, frozen for 80 s of 120 s: no warning yet
+16:11:56  PASS  frozen for the warning time of occupied time: warning  [1.00 after 4 s]
+16:11:56        11.8 s after the room became occupied
+16:12:00  PASS  a warning only: no sensor fault, no alarm, not a rogue zone, still in the CO2 aggregate (8 rooms)  [(False, False, False, 8)]
+16:12:00  PASS  airflow set value unchanged (96.0 l/s)  [96.0]
+16:12:00  PASS  value moves again: the warning goes by itself  [0.00 after 1 s]
+16:12:01  PASS  CO2 status bad: value faulted at once  [1.00 after 1 s]
+16:12:01  PASS  airflow falls back to minimum + half the span = 67.0 l/s  [67.00 after 0 s]
+16:12:01  PASS  the room is left out of the CO2 aggregate  [7]
+16:12:04  PASS  no sensor alarm 3 s after (delay 5 s)
+16:12:05  PASS  sensor alarm after its delay  [1.00 after 2 s]
+16:12:06  PASS  status good: fault gone  [0.00 after 1 s]
+16:12:06  PASS  back in the aggregate  [8]
+16:12:06  PASS  RH status bad: value faulted at once  [1.00 after 1 s]
+16:12:11  PASS  condensation guard on (the dew point cannot be known)  [1.00 after 5 s]
+16:12:16  PASS  status good: guard off after its time  [0.00 after 5 s]
+16:12:17  PASS  temperature status bad: value marked at once  [1.00 after 1 s]
+16:12:20  PASS  no safe positions 3 s after (debounce 5 s), heating valve where it was (63.2 %)  [63.25871276855469]
+16:12:22  PASS  temperature fault after the debounce  [1.00 after 2 s]
+16:12:22  PASS  safe positions: heating valve 30 %, cooling valve shut  [(30.0, 0.0)]
+16:12:22  PASS  status good: fault gone  [0.00 after 1 s]
+16:12:23  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, PIR_HOLD, FLAT_D, SEN_ALM_D, COND_D
+16:12:23  === flat: PASSED
+16:12:23  === talarm (CR103, 8 room(s) on the controller): A4: temperature alarm: held off after a mode change, then after its delay, not before; a new mode change holds it off again (hold-off 300 s and delay 100 s for the test, FF 10: 30 s and 10 s)
+16:12:25  PASS  stage: standby  [2]
+16:12:31  PASS  cooling valve held shut, 1 kW, 30 degC outdoor: room more than 2 K above its cooling set value (24.0)  [26.65 after 5 s]
+16:12:52  PASS  deviation for 21 s (delay 10 s), 26 s after the mode change (hold-off 30 s): no alarm
+16:13:02  PASS  36 s after the mode change: hold-off over, delay not: no alarm yet
+16:13:06  PASS  temperature alarm after hold-off + delay  [1.00 after 4 s]
+16:13:06  PASS  the temperature is a good value meanwhile (36.1 degC)
+16:13:06        40.3 s after the mode change
+16:13:07  PASS  mode forced to standby (new set values): the alarm is held off again  [0.00 after 1 s]
+16:13:08  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, PIR_HOLD, TEMP_HOLD, TEMP_ALM_D, CR103_CVM
+16:13:08  === talarm: PASSED
+16:13:08  === clock (CR103, 8 room(s) on the controller): requirement 2.6: weekday, date and summer time from a test clock (UTC in, local out); holidays
+16:13:09  PASS  last Sunday of March, before the change
+16:13:09  PASS  last Sunday of March, after it (01:30 UTC = 04:30)
+16:13:10  PASS  last Sunday of October, before
+16:13:11  PASS  last Sunday of October, after (03:30 a second time)
+16:13:12  PASS  Sunday 31 May 21:30 UTC = Monday the 1st, 00:30
+16:13:13  PASS  Monday 1 June 08:00: in use
+16:13:14  PASS  Monday 18:30: closed
+16:13:15  PASS  Saturday noon: closed
+16:13:15  PASS  31 December 22:30 UTC = 1 January 00:30, Friday, holiday
+16:13:16  PASS  New Year, a Friday at noon: holiday, closed
+16:13:17  PASS  24 December, a Thursday at noon: holiday, closed
+16:13:18  PASS  23 December, Wednesday noon: in use
+16:13:19  PASS  29 February 2028, a Tuesday
+16:13:20  PASS  schedule in automatic follows the calendar: building in use
+16:13:20  PASS  and closed on the Saturday
+16:13:22  PASS  restored and read back: TCLK, TZ_H, DST_EU, SCH_OVR, TC_Y, TC_MO, TC_D, TC_H, TC_MI
+16:13:22  === clock: PASSED
+16:13:22  === night (CR103, 8 room(s) on the controller): A3 / requirement 2.4: outside the schedule a room in the occupied mode (forced, or by its PIR) starts AHU01; the floor's step chain runs 0 -> 1 -> 2 -> 3, and 4 (run-on) -> 0 when the room is left
+16:13:43  PASS  building closed, room empty: step 0  [0.00 after 20 s]
+16:13:43  PASS  AHU01's supply fan has stopped  [0.00 after 0 s]
+16:13:43  PASS  room forced to occupied: step 1, AHU01 requested  [1.00 after 1 s]
+16:13:43  PASS  'after hours' shown (within 2 s of step 1)  [1.00 after 0 s]
+16:13:43  PASS  AHU01 has the request (the other program, one port later; within 2 s)  [1.00 after 0 s]
+16:13:43  PASS  airflow alarm held off, pressure reset frozen
+16:15:22  PASS  supply fan proven: step 2, hold-off  [2.00 after 99 s]
+16:15:37  PASS  hold-off over: step 3, in operation  [3.00 after 15 s]
+16:15:37  PASS  the room gets air  [26.50 after 0 s]
+16:15:37  PASS  override released, room empty: step 4, run-on  [4.00 after 1 s]
+16:15:37  PASS  AHU01 keeps its request during the run-on
+16:15:57  PASS  step 0 after the 20 s run-on (18..24 s)  [19.8 s]
+16:15:57  PASS  request to AHU01 gone  [0.00 after 0 s]
+16:15:58  PASS  a person at night (PIR): AHU01 requested again  [1.00 after 1 s]
+16:15:59  PASS  left before the fan ran: back to step 0  [0.00 after 0 s]
+16:16:00  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, RUNON, PIR_HOLD
+16:16:00  === night: PASSED
+16:16:00  === reset (CR103, 8 room(s) on the controller): A5: duct pressure reset: steps of at most 4 Pa, down on an empty floor, up with full rooms, frozen while AHU01 is stopped and during the hold-off (one step every 6 s for the test instead of 120 s)
+16:17:50  PASS  empty floor: most open damper below 70 %  [17.73 after 0 s]
+16:18:30  PASS  pressure set value trims down in steps of 2 Pa  [steps seen [2.0], 80 -> 72 Pa]
+16:20:19  PASS  down to the lower limit 50 Pa and no further  [50.00 after 109 s]
+16:20:19  PASS  AHU01 uses it as its duct pressure set value  [50.00 after 0 s]
+16:20:19  PASS  and the duct pressure follows  [54.38 after 0 s]
+16:20:23  PASS  full rooms at 50 Pa: most open damper above 90 %  [99.56 after 4 s]
+16:20:29  PASS  the set value steps up  [54.00 after 5 s]
+16:21:41  PASS  until the most open damper is back inside 70..90 %  [89.97 after 73 s]
+16:22:02  PASS  and holds there (82 Pa)  [min 82.00 max 82.00, 20 samples]
+16:22:02  PASS  largest step the controller saw: not above 4 Pa  [4.0]
+16:22:11  PASS  rooms empty: no room asks for air  [0.00 after 0 s]
+16:22:11  PASS  building closed: AHU01 stopped  [0.00 after 1 s]
+16:22:37  PASS  stopped: the set value is frozen at 82 Pa (4 step times)  [min 82.00 max 82.00, 25 samples]
+16:22:37  PASS  reset shown as not active
+16:23:54  PASS  started again: hold-off  [2.00 after 77 s]
+16:24:19  PASS  hold-off: still frozen  [min 82.00 max 82.00, 25 samples]
+16:24:34  PASS  in operation  [3.00 after 14 s]
+16:24:44  PASS  released: it steps again  [80.00 after 10 s]
+16:24:45  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR101_PPL, CR101_OVR, CR101_OFS10, CR101_HVM_EN, CR101_CVM_EN, CR101_TBRK, CR101_VFAIL, CR101_CO2STK, CR101_TSB, CR101_CSB, CR101_FSB, CR101_DSB, CR101_HSB, CR101_GAIN, CR101_RHADD, CR102_PPL, CR102_OVR, CR102_OFS10, CR102_HVM_EN, CR102_CVM_EN, CR102_TBRK, CR102_VFAIL, CR102_CO2STK, CR102_TSB, CR102_CSB, CR102_FSB, CR102_DSB, CR102_HSB, CR102_GAIN, CR102_RHADD, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, CR104_PPL, CR104_OVR, CR104_OFS10, CR104_HVM_EN, CR104_CVM_EN, CR104_TBRK, CR104_VFAIL, CR104_CO2STK, CR104_TSB, CR104_CSB, CR104_FSB, CR104_DSB, CR104_HSB, CR104_GAIN, CR104_RHADD, CR105_PPL, CR105_OVR, CR105_OFS10, CR105_HVM_EN, CR105_CVM_EN, CR105_TBRK, CR105_VFAIL, CR105_CO2STK, CR105_TSB, CR105_CSB, CR105_FSB, CR105_DSB, CR105_HSB, CR105_GAIN, CR105_RHADD, CR106_PPL, CR106_OVR, CR106_OFS10, CR106_HVM_EN, CR106_CVM_EN, CR106_TBRK, CR106_VFAIL, CR106_CO2STK, CR106_TSB, CR106_CSB, CR106_FSB, CR106_DSB, CR106_HSB, CR106_GAIN, CR106_RHADD, CR107_PPL, CR107_OVR, CR107_OFS10, CR107_HVM_EN, CR107_CVM_EN, CR107_TBRK, CR107_VFAIL, CR107_CO2STK, CR107_TSB, CR107_CSB, CR107_FSB, CR107_DSB, CR107_HSB, CR107_GAIN, CR107_RHADD, CR108_PPL, CR108_OVR, CR108_OFS10, CR108_HVM_EN, CR108_CVM_EN, CR108_TBRK, CR108_VFAIL, CR108_CO2STK, CR108_TSB, CR108_CSB, CR108_FSB, CR108_DSB, CR108_HSB, CR108_GAIN, CR108_RHADD, PIR_HOLD, RST_T, MON_RST
+16:24:45  === reset: PASSED
+16:24:45  === rogue (CR103, 8 room(s) on the controller): A5: a rogue zone (damper fully open with an airflow alarm for a long time) does not drive the reset; a room in sensor fault neither; with no room left the reset holds (delays 30 s instead of 5 and 30 min, FF 1)
+16:24:46  PASS  blocked branch: the damper drives fully open  [100.00 after 1 s]
+16:25:08  PASS  no airflow alarm 23 s after (delay 30 s)
+16:25:15  PASS  airflow alarm after its delay (it starts when the airflow has fallen 20 % below its set value)  [1.00 after 7 s]
+16:25:37  PASS  not yet a rogue zone 22 s after the alarm (30 s)
+16:25:37  PASS  meanwhile it drives the reset: most open damper 100 %
+16:25:45  PASS  rogue zone after its time  [1.00 after 8 s]
+16:25:47  PASS  left out: the reset now looks at the other rooms' most open damper (10 %)  [9.727231979370117]
+16:25:47  PASS  the floor counts it: rogue zones 2  [2]
+16:25:47  PASS  branch free again: alarm and rogue mark go  [0.00 after 1 s]
+16:25:52  PASS  a room in sensor fault is left out as well  [1.00 after 5 s]
+16:25:53  PASS  and counts again when the sensor is back  [0.00 after 1 s]
+16:25:54  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR101_PPL, CR101_OVR, CR101_OFS10, CR101_HVM_EN, CR101_CVM_EN, CR101_TBRK, CR101_VFAIL, CR101_CO2STK, CR101_TSB, CR101_CSB, CR101_FSB, CR101_DSB, CR101_HSB, CR101_GAIN, CR101_RHADD, CR102_PPL, CR102_OVR, CR102_OFS10, CR102_HVM_EN, CR102_CVM_EN, CR102_TBRK, CR102_VFAIL, CR102_CO2STK, CR102_TSB, CR102_CSB, CR102_FSB, CR102_DSB, CR102_HSB, CR102_GAIN, CR102_RHADD, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, CR104_PPL, CR104_OVR, CR104_OFS10, CR104_HVM_EN, CR104_CVM_EN, CR104_TBRK, CR104_VFAIL, CR104_CO2STK, CR104_TSB, CR104_CSB, CR104_FSB, CR104_DSB, CR104_HSB, CR104_GAIN, CR104_RHADD, CR105_PPL, CR105_OVR, CR105_OFS10, CR105_HVM_EN, CR105_CVM_EN, CR105_TBRK, CR105_VFAIL, CR105_CO2STK, CR105_TSB, CR105_CSB, CR105_FSB, CR105_DSB, CR105_HSB, CR105_GAIN, CR105_RHADD, CR106_PPL, CR106_OVR, CR106_OFS10, CR106_HVM_EN, CR106_CVM_EN, CR106_TBRK, CR106_VFAIL, CR106_CO2STK, CR106_TSB, CR106_CSB, CR106_FSB, CR106_DSB, CR106_HSB, CR106_GAIN, CR106_RHADD, CR107_PPL, CR107_OVR, CR107_OFS10, CR107_HVM_EN, CR107_CVM_EN, CR107_TBRK, CR107_VFAIL, CR107_CO2STK, CR107_TSB, CR107_CSB, CR107_FSB, CR107_DSB, CR107_HSB, CR107_GAIN, CR107_RHADD, CR108_PPL, CR108_OVR, CR108_OFS10, CR108_HVM_EN, CR108_CVM_EN, CR108_TBRK, CR108_VFAIL, CR108_CO2STK, CR108_TSB, CR108_CSB, CR108_FSB, CR108_DSB, CR108_HSB, CR108_GAIN, CR108_RHADD, RST_T, VAV_ALM_D, ROGUE_D, SEN_ALM_D
+16:25:54  === rogue: PASSED
+16:25:54  === delays (CR103, 8 room(s) on the controller): requirement 4.4: every delay from its condition's own edge to a sample: sensor fault debounce, sensor alarm, airflow alarm, rogue zone, temperature alarm (FF 1; a delay of zero fails each of them)
+16:26:05  PASS  sensor fault debounce: 5 s = 50 samples from the condition's own edge, counted in the controller: never early, at most 2 late (seen 51)  [51]
+16:26:05  PASS  stage: sensor good again, no sensor alarm  [0.00 after 0 s]
+16:26:15  PASS  sensor alarm: 8 s = 80 samples from the condition's own edge, counted in the controller: never early, at most 2 late (seen 81)  [81]
+16:26:16  PASS  stage: sensor good again, no sensor alarm  [0.00 after 1 s]
+16:26:20  PASS  stage: airflow alarm not on, the alarm released (step 3)  [0.00 after 4 s]
+16:26:26  PASS  airflow alarm: 6 s = 60 samples from the condition's own edge, counted in the controller: never early, at most 2 late (seen 61)  [61]
+16:26:41  PASS  stage: the box works again, no airflow alarm  [0.00 after 15 s]
+16:26:59  PASS  rogue zone (from: damper above 95 % with the airflow alarm on): 9 s = 90 samples from the condition's own edge, counted in the controller: never early, at most 2 late (seen 91)  [91]
+16:27:24  PASS  stage: the box works again  [0.00 after 24 s]
+16:27:24  PASS  stage: room inside its set values +-2 K (21.7 in 19.0..26.0)
+16:27:31  PASS  temperature alarm (room more than 2 K above its cooling set value): 7 s = 70 samples from the condition's own edge, counted in the controller: never early, at most 2 late (seen 71)  [71]
+16:27:32  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, SEN_ALM_D, VAV_ALM_D, TEMP_ALM_D, ROGUE_D, TEMP_HOLD, SW_DONE, SW_ARM, CR103_C_OCC, CR103_H_OCC
+16:27:32  === delays: PASSED
+16:27:32  === links (CR103, 8 room(s) on the controller): requirement 4.1: a value that comes over a link is never a plausible number when the link is dead: the beat from AHU01, the measured airflow's and the damper feedback's status (FF 1)
+16:27:35  PASS  link alive: not bad, alarms released, fan seen running, reset active  [[False, False, True, True, False, False]]
+16:27:38  PASS  no beat: link bad after 2.1 s (not before 2 s, at most 0.6 s later)  [2.103170156478882]
+16:27:38  PASS  dead link: airflow alarms inhibited, fan not taken as running, reset frozen, supply air and duct pressure marked bad  [[True, False, False, True, True]]
+16:27:50  PASS  no airflow alarm in 12 s (delay 5 s) while the duct pressure is unknown
+16:28:06  PASS  beat back: link good, floor in operation again
+16:28:06  PASS  stage: no airflow alarm  [0.00 after 0 s]
+16:28:09  PASS  damper feedback bad: the room is left out of the reset at once (rogue count 1 -> 2)  [(True, 2)]
+16:28:09  PASS  stage: no sensor alarm  [0.00 after 0 s]
+16:28:11  PASS  measured airflow bad: left out of the floor's total (153 -> 101 l/s, the room's 51)  [(152.56748962402344, 101.03214263916016, 51.48158645629883)]
+16:28:11  PASS  no sensor alarm yet (delay 6 s)
+16:28:16  PASS  sensor alarm 6.1 s after (6.0 .. 6.6)  [6.146198987960815]
+16:28:16  PASS  and no airflow alarm from the unknown airflow
+16:28:17  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, VAV_ALM_D, SEN_ALM_D
+16:28:17  === links: PASSED
+all passed

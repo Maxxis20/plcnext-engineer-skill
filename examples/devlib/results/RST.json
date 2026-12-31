@@ -31,7 +31,7 @@
     "TP1_DevLim": 22.0,
     "TP1_Out": 0.0,
     "TP1_OpOut": 0.0,
-    "t": 2971.7
+    "t": 2986.3
    }
   },
   {
@@ -48,7 +48,7 @@
     "TM1_Tripped": true,
     "TM1_FirstOut": 1,
     "TM1_StartInh": true,
-    "TM1_StartWait": 851.200012,
+    "TM1_StartWait": 846.700012,
     "TM1_Starts": 506,
     "TM1_RunHrs": 12000.051758,
     "TM1_OpMode": 1,
@@ -68,7 +68,7 @@
     "TP1_DevLim": 22.0,
     "TP1_Out": 0.0,
     "TP1_OpOut": 0.0,
-    "t": 18.8
+    "t": 18.4
    }
   },
   {
@@ -79,7 +79,7 @@
   {
    "check": "after: start history kept (still inhibited, wait not longer than before)",
    "ok": true,
-   "value": 851.200012
+   "value": 846.700012
   },
   {
    "check": "after: counters kept",
@@ -193,7 +193,7 @@
  ],
  "stimulus": [
   {
-   "t": 2963.3,
+   "t": 2977.9,
    "set": {
     "TM1_AutoCmd": false,
     "TM1_RunFb": false,
@@ -214,13 +214,13 @@
    }
   },
   {
-   "t": 2963.3,
+   "t": 2977.9,
    "set": {
     "TM1_OpReset": true
    }
   },
   {
-   "t": 2963.9,
+   "t": 2978.4,
    "set": {
     "TM1_Sim": false,
     "TM1_OpMode": 1,
@@ -230,38 +230,38 @@
    }
   },
   {
-   "t": 2963.9,
+   "t": 2978.5,
    "set": {
     "TM1_OpStart": true
    }
   },
   {
-   "t": 2964.0,
+   "t": 2978.6,
    "set": {
     "TM1_RunFb": true
    }
   },
   {
-   "t": 2964.1,
+   "t": 2978.7,
    "set": {
     "TM1_SafIlk1": false
    }
   },
   {
-   "t": 2964.2,
+   "t": 2978.8,
    "set": {
     "TM1_RunFb": false,
     "TM1_SafIlk1": true
    }
   },
   {
-   "t": 2964.3,
+   "t": 2978.8,
    "set": {
     "TM1_Sim": true
    }
   },
   {
-   "t": 2965.3,
+   "t": 2979.9,
    "set": {
     "TV1_AutoCmd": false,
     "TV1_ZSO": false,
@@ -274,34 +274,34 @@
    }
   },
   {
-   "t": 2965.4,
+   "t": 2979.9,
    "set": {
     "TV1_OpReset": true
    }
   },
   {
-   "t": 2965.9,
+   "t": 2980.4,
    "set": {
     "TV1_OpMode": 1,
     "TV1_TravTime": 9.0
    }
   },
   {
-   "t": 2965.9,
+   "t": 2980.5,
    "set": {
     "TV1_ZSC": false,
     "TV1_ZSO": true
    }
   },
   {
-   "t": 2968.0,
+   "t": 2982.6,
    "set": {
     "TV1_ZSO": false,
     "TV1_ZSC": true
    }
   },
   {
-   "t": 2968.1,
+   "t": 2982.7,
    "set": {
     "TA1_Raw": 12.0,
     "TA1_Supp": false,
@@ -317,26 +317,26 @@
    }
   },
   {
-   "t": 2968.1,
+   "t": 2982.7,
    "set": {
     "TA1_OpReset": true
    }
   },
   {
-   "t": 2969.2,
+   "t": 2983.7,
    "set": {
     "TA1_LimH": 77.0,
     "TA1_DlyHL": 3.0
    }
   },
   {
-   "t": 2969.2,
+   "t": 2983.8,
    "set": {
     "TP1_OpMode": 1
    }
   },
   {
-   "t": 2969.5,
+   "t": 2984.1,
    "set": {
     "TP1_SpRate": 0.0,
     "TP1_Pv": 50.0,
@@ -352,13 +352,13 @@
    }
   },
   {
-   "t": 2970.1,
+   "t": 2984.7,
    "set": {
     "TP1_SpRate": 10.0
    }
   },
   {
-   "t": 2970.6,
+   "t": 2985.2,
    "set": {
     "TP1_OpSp": 61.0,
     "TP1_Kp": 1.5,
@@ -366,20 +366,20 @@
    }
   },
   {
-   "t": 2970.7,
+   "t": 2985.3,
    "set": {
     "TP1_OpMode": 2
    }
   },
   {
-   "t": 18.8,
+   "t": 18.5,
    "set": {
     "TV1_OpReset": true,
     "TP1_OpMode": 1
    }
   },
   {
-   "t": 18.8,
+   "t": 18.5,
    "set": {
     "TM1_OpReset": true
    }
@@ -388,143 +388,147 @@
  "samples": [
   {
    "TM1_RunCmd": false,
-   "t": 2963.9
+   "t": 2978.5
   },
   {
    "TM1_RunCmd": true,
-   "t": 2964.0
+   "t": 2978.6
   },
   {
    "TM1_Running": false,
-   "t": 2964.0
+   "t": 2978.6
   },
   {
    "TM1_Running": true,
-   "t": 2964.1
-  },
-  {
-   "TM1_Tripped": false,
-   "t": 2964.1
+   "t": 2978.7
   },
   {
    "TM1_Tripped": true,
-   "t": 2964.2
+   "t": 2978.8
   },
   {
    "TV1_Fault": false,
-   "t": 2966.0
+   "t": 2980.5
   },
   {
    "TV1_Fault": false,
-   "t": 2966.0
+   "t": 2980.6
   },
   {
    "TV1_Fault": false,
-   "t": 2966.1
+   "t": 2980.6
   },
   {
    "TV1_Fault": false,
-   "t": 2966.2
+   "t": 2980.7
   },
   {
    "TV1_Fault": false,
-   "t": 2966.3
+   "t": 2980.8
   },
   {
    "TV1_Fault": false,
-   "t": 2966.3
+   "t": 2980.8
   },
   {
    "TV1_Fault": false,
-   "t": 2966.4
+   "t": 2980.9
   },
   {
    "TV1_Fault": false,
-   "t": 2966.5
+   "t": 2981.0
   },
   {
    "TV1_Fault": false,
-   "t": 2966.6
+   "t": 2981.1
   },
   {
    "TV1_Fault": false,
-   "t": 2966.6
+   "t": 2981.1
   },
   {
    "TV1_Fault": false,
-   "t": 2966.7
+   "t": 2981.2
   },
   {
    "TV1_Fault": false,
-   "t": 2966.8
+   "t": 2981.3
   },
   {
    "TV1_Fault": false,
-   "t": 2966.8
+   "t": 2981.3
   },
   {
    "TV1_Fault": false,
-   "t": 2966.9
+   "t": 2981.4
   },
   {
    "TV1_Fault": false,
-   "t": 2967.0
+   "t": 2981.5
   },
   {
    "TV1_Fault": false,
-   "t": 2967.1
+   "t": 2981.6
   },
   {
    "TV1_Fault": false,
-   "t": 2967.1
+   "t": 2981.6
   },
   {
    "TV1_Fault": false,
-   "t": 2967.2
+   "t": 2981.7
   },
   {
    "TV1_Fault": false,
-   "t": 2967.3
+   "t": 2981.8
   },
   {
    "TV1_Fault": false,
-   "t": 2967.4
+   "t": 2981.8
   },
   {
    "TV1_Fault": false,
-   "t": 2967.4
+   "t": 2981.9
   },
   {
    "TV1_Fault": false,
-   "t": 2967.5
+   "t": 2982.0
   },
   {
    "TV1_Fault": false,
-   "t": 2967.6
+   "t": 2982.1
   },
   {
    "TV1_Fault": false,
-   "t": 2967.7
+   "t": 2982.1
   },
   {
    "TV1_Fault": false,
-   "t": 2967.7
+   "t": 2982.2
   },
   {
    "TV1_Fault": false,
-   "t": 2967.8
+   "t": 2982.3
   },
   {
    "TV1_Fault": false,
-   "t": 2967.9
+   "t": 2982.3
   },
   {
    "TV1_Fault": false,
-   "t": 2967.9
+   "t": 2982.4
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2982.5
+  },
+  {
+   "TV1_Fault": false,
+   "t": 2982.5
   },
   {
    "TV1_Fault": true,
-   "t": 2968.0
+   "t": 2982.6
   },
   {
    "TM1_Tripped": true,
@@ -550,13 +554,13 @@
    "TP1_DevLim": 22.0,
    "TP1_Out": 0.0,
    "TP1_OpOut": 0.0,
-   "t": 2971.7
+   "t": 2986.3
   },
   {
    "TM1_Tripped": true,
    "TM1_FirstOut": 1,
    "TM1_StartInh": true,
-   "TM1_StartWait": 851.200012,
+   "TM1_StartWait": 846.700012,
    "TM1_Starts": 506,
    "TM1_RunHrs": 12000.051758,
    "TM1_OpMode": 1,
@@ -576,6 +580,31 @@
    "TP1_DevLim": 22.0,
    "TP1_Out": 0.0,
    "TP1_OpOut": 0.0,
+   "t": 18.4
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 18.6
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 18.6
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 18.7
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
+   "t": 18.8
+  },
+  {
+   "TM1_Tripped": false,
+   "TM1_RunCmd": false,
    "t": 18.8
   },
   {
@@ -586,7 +615,7 @@
   {
    "TM1_Tripped": false,
    "TM1_RunCmd": false,
-   "t": 18.9
+   "t": 19.0
   },
   {
    "TM1_Tripped": false,
@@ -606,7 +635,7 @@
   {
    "TM1_Tripped": false,
    "TM1_RunCmd": false,
-   "t": 19.2
+   "t": 19.3
   },
   {
    "TM1_Tripped": false,
@@ -626,7 +655,7 @@
   {
    "TM1_Tripped": false,
    "TM1_RunCmd": false,
-   "t": 19.5
+   "t": 19.6
   },
   {
    "TM1_Tripped": false,
@@ -646,11 +675,6 @@
   {
    "TM1_Tripped": false,
    "TM1_RunCmd": false,
-   "t": 19.8
-  },
-  {
-   "TM1_Tripped": false,
-   "TM1_RunCmd": false,
    "t": 19.9
   },
   {
@@ -661,7 +685,7 @@
   {
    "TM1_Tripped": false,
    "TM1_RunCmd": false,
-   "t": 20.1
+   "t": 20.0
   },
   {
    "TM1_Tripped": false,
@@ -701,7 +725,7 @@
   {
    "TM1_Tripped": false,
    "TM1_RunCmd": false,
-   "t": 20.6
+   "t": 20.7
   },
   {
    "TM1_Tripped": false,
@@ -721,7 +745,7 @@
   {
    "TM1_Tripped": false,
    "TM1_RunCmd": false,
-   "t": 20.9
+   "t": 21.0
   },
   {
    "TM1_Tripped": false,
@@ -741,7 +765,7 @@
   {
    "TM1_Tripped": false,
    "TM1_RunCmd": false,
-   "t": 21.2
+   "t": 21.3
   },
   {
    "TM1_Tripped": false,
@@ -757,31 +781,6 @@
    "TM1_Tripped": false,
    "TM1_RunCmd": false,
    "t": 21.5
-  },
-  {
-   "TM1_Tripped": false,
-   "TM1_RunCmd": false,
-   "t": 21.5
-  },
-  {
-   "TM1_Tripped": false,
-   "TM1_RunCmd": false,
-   "t": 21.6
-  },
-  {
-   "TM1_Tripped": false,
-   "TM1_RunCmd": false,
-   "t": 21.7
-  },
-  {
-   "TM1_Tripped": false,
-   "TM1_RunCmd": false,
-   "t": 21.7
-  },
-  {
-   "TM1_Tripped": false,
-   "TM1_RunCmd": false,
-   "t": 21.8
   }
  ],
  "restored": {
@@ -834,8 +833,8 @@
   "TP1_SpRate": 10.0,
   "TP1_DevLim": 10.0
  },
- "when": "2026-12-27 04:57:38",
- "build": "DEVLIB_040229",
- "sources": "84c4feea697c",
- "library": "devlib 1.0, blocks c8dc832a3f80"
+ "when": "2026-12-31 03:30:30",
+ "build": "DEVLIB_023621",
+ "sources": "b2ca89d0739d",
+ "library": "devlib 1.0, blocks adcbc16bef49"
 }

@@ -21,7 +21,7 @@ VAR_INPUT
     DlyHHLL : REAL := 2.0;          (* s: on-delay of HH and LL (trip limits react faster) *)
     SubstMode : INT;                (* on bad: 0 hold the last good value, 1 use SubstVal *)
     SubstVal : REAL;
-    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+    TS : REAL := 0.1;               (* cycle time of the calling task, s: exactly it (larger: timers run fast; smaller: every delay runs slow) *)
 END_VAR
 
 VAR_IN_OUT
@@ -48,12 +48,17 @@ VAR_OUTPUT
 END_VAR
 
 VAR
+    zFA : REAL;                     (* the filter's range: Eu(BadLo), Eu(BadHi), and a tolerance *)
+    zFB : REAL;
+    zFTol : REAL;
     zOor : BOOL;
+    zNum : BOOL;                    (* Raw is a number *)
+    zRan : BOOL;                    (* called before since the start (not retained: FALSE again after a start) *)
     zBadT : REAL;
     zGoodT : REAL;
     zSpan : REAL;
     zEu : REAL;
-    zF : REAL;
+    zF : LREAL;                     (* filter memory, 64 bit: f32check.py *)
     zInit : BOOL;
     zTHH : REAL;
     zTH : REAL;
@@ -64,4 +69,49 @@ VAR
     zO3 : BOOL;
     zO4 : BOOL;
     zO5 : BOOL;
+    (* a held value is the middle one of the last three good values: the last value before a
+       sensor fails is often wild *)
+    zF1 : LREAL;                    (* the filter value of the call before *)
+    zF2 : LREAL;                    (* and of the call before that *)
+    zFN : INT;                      (* how many of zF1, zF2 are good values of the calls just before, in a row: 0..2 *)
+    (* a pause in the calls: the values kept from before it are forgotten. Real time (a standard timer), not TS *)
+    zTon : TON;
+    zEt : TIME;
+    zEtOld : TIME;
+    zEtOl2 : TIME;                  (* its second copy: one written from outside cannot hide a pause *)
+    zDtS : REAL;                    (* s of real time since the last call *)
+    zIv1 : REAL;                    (* s: the real time between the last calls, newest first *)
+    zIv2 : REAL;
+    zIv3 : REAL;
+    zUsu : REAL;                    (* the usual step: the longest of the three *)
+    zGap : BOOL;
+    zGapOld : BOOL;                 (* the last call was after a pause too *)
+END_VAR
+
+VAR RETAIN
+    (* number guards: written by guards.py *)
+    zGd : BOOL;                     (* a parameter pin was no number in this call: ParLim *)
+    zgSimVal : REAL := 0.0;
+    zgRawLo : REAL := 4.0;
+    zgRawHi : REAL := 20.0;
+    zgEuLo : REAL := 0.0;
+    zgEuHi : REAL := 100.0;
+    zgBadLo : REAL := 3.6;
+    zgBadHi : REAL := 21.0;
+    zgBadDly : REAL := 0.5;
+    zgFiltT : REAL := 2.0;
+    zgLimHH : REAL := 90.0;
+    zgLimH : REAL := 80.0;
+    zgLimL : REAL := 20.0;
+    zgLimLL : REAL := 10.0;
+    zgHyst : REAL := 1.0;
+    zgDlyHL : REAL := 5.0;
+    zgDlyHHLL : REAL := 2.0;
+    zgSubstVal : REAL := 0.0;
+    zgTS : REAL := 0.1;
+    zgOpReset : BOOL;
+    ziOpReset : BOOL;
+    zgOpAck : BOOL;
+    ziOpAck : BOOL;
+    (* end of the number guards *)
 END_VAR

@@ -1,12 +1,12 @@
 {
  "test": "F5",
  "doc": "the high float hangs: the start limit holds (at most 10 starts per pump in the hour)",
- "build": "PUMPSTN_173431",
+ "build": "PUMPSTN_040944",
  "backend": "controller",
- "date": "2026-12-27 18:30",
- "sources": "cfa369afcc75",
- "library": "blocks 235248157572",
- "wall_s": 166.9,
+ "date": "2026-12-31 04:52",
+ "sources": "b585c849388a",
+ "library": "blocks 8895dfed6a0f",
+ "wall_s": 167.1,
  "model_s": 4007,
  "pass": true,
  "checks": [
@@ -23,7 +23,7 @@
   {
    "name": "level stays below the weir",
    "expected": "< 2.70 m",
-   "got": 0.69,
+   "got": 0.67,
    "ok": true
   },
   {

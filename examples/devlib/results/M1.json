@@ -22,7 +22,7 @@
   {
    "check": "at 1 s +-0.2",
    "ok": true,
-   "value": 1.0
+   "value": 1.1
   },
   {
    "check": "reset: stays off",
@@ -54,7 +54,7 @@
  ],
  "stimulus": [
   {
-   "t": 22.3,
+   "t": 38.3,
    "set": {
     "TM1_AutoCmd": false,
     "TM1_RunFb": false,
@@ -75,49 +75,49 @@
    }
   },
   {
-   "t": 22.3,
+   "t": 38.4,
    "set": {
     "TM1_OpReset": true
    }
   },
   {
-   "t": 22.9,
+   "t": 38.9,
    "set": {
     "TM1_OpMode": 1
    }
   },
   {
-   "t": 22.9,
+   "t": 38.9,
    "set": {
     "TM1_OpStart": true
    }
   },
   {
-   "t": 28.1,
+   "t": 44.1,
    "set": {
     "TM1_OpReset": true
    }
   },
   {
-   "t": 28.7,
+   "t": 44.6,
    "set": {
     "TM1_RunFb": true
    }
   },
   {
-   "t": 28.7,
+   "t": 44.6,
    "set": {
     "TM1_OpStart": true
    }
   },
   {
-   "t": 29.8,
+   "t": 45.7,
    "set": {
     "TM1_RunFb": false
    }
   },
   {
-   "t": 30.9,
+   "t": 46.8,
    "set": {
     "TM1_OpReset": true
    }
@@ -128,780 +128,775 @@
    "TM1_RunCmd": false,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 22.9
+   "t": 38.9
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.0
+   "t": 39.0
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.0
+   "t": 39.0
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.1
+   "t": 39.1
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.2
+   "t": 39.2
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.2
+   "t": 39.2
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.3
+   "t": 39.3
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.4
+   "t": 39.4
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.4
+   "t": 39.5
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.5
+   "t": 39.5
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.6
+   "t": 39.6
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.7
+   "t": 39.7
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.7
+   "t": 39.8
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.8
+   "t": 39.8
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 23.9
+   "t": 39.9
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.0
+   "t": 40.0
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.0
+   "t": 40.0
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.1
+   "t": 40.1
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.2
+   "t": 40.2
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.2
+   "t": 40.3
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.3
+   "t": 40.3
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.4
+   "t": 40.4
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.5
+   "t": 40.5
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.5
+   "t": 40.5
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.6
+   "t": 40.6
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.7
+   "t": 40.7
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.8
+   "t": 40.7
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.8
+   "t": 40.8
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 24.9
+   "t": 40.9
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.0
+   "t": 41.0
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.0
+   "t": 41.0
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.1
+   "t": 41.1
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.2
+   "t": 41.2
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.2
+   "t": 41.2
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.3
+   "t": 41.3
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.4
+   "t": 41.4
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.5
+   "t": 41.4
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.5
+   "t": 41.5
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.6
+   "t": 41.6
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.7
+   "t": 41.7
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.7
+   "t": 41.7
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.8
+   "t": 41.8
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 25.9
+   "t": 41.9
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.0
+   "t": 41.9
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.0
+   "t": 42.0
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.1
+   "t": 42.1
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.2
+   "t": 42.2
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.2
+   "t": 42.2
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.3
+   "t": 42.3
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.4
+   "t": 42.4
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.5
+   "t": 42.4
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.5
+   "t": 42.5
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.6
+   "t": 42.6
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.7
+   "t": 42.7
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.7
+   "t": 42.7
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.8
+   "t": 42.8
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 26.9
+   "t": 42.9
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.0
+   "t": 42.9
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.0
+   "t": 43.0
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.1
+   "t": 43.1
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.2
+   "t": 43.1
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.2
+   "t": 43.2
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.3
+   "t": 43.3
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.4
+   "t": 43.4
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.5
+   "t": 43.4
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.5
+   "t": 43.5
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.6
+   "t": 43.6
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.7
+   "t": 43.6
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.8
+   "t": 43.7
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.8
+   "t": 43.8
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 27.9
+   "t": 43.9
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 28.0
+   "t": 43.9
   },
   {
    "TM1_RunCmd": true,
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 28.0
+   "t": 44.0
   },
   {
    "TM1_RunCmd": false,
    "TM1_Fault": true,
    "TM1_FaultCode": 1,
-   "t": 28.1
-  },
-  {
-   "TM1_Running": false,
-   "t": 28.7
+   "t": 44.1
   },
   {
    "TM1_Running": true,
-   "t": 28.8
+   "t": 44.7
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 29.9
+   "t": 45.7
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 29.9
+   "t": 45.8
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 30.0
+   "t": 45.9
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 30.1
+   "t": 45.9
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 30.2
+   "t": 46.0
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 30.2
+   "t": 46.1
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 30.3
+   "t": 46.2
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 30.4
+   "t": 46.2
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 30.4
+   "t": 46.3
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 30.5
+   "t": 46.4
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 30.6
+   "t": 46.4
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 30.7
+   "t": 46.5
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 30.7
+   "t": 46.6
   },
   {
    "TM1_Fault": false,
    "TM1_FaultCode": 0,
-   "t": 30.8
+   "t": 46.7
+  },
+  {
+   "TM1_Fault": false,
+   "TM1_FaultCode": 0,
+   "t": 46.7
   },
   {
    "TM1_Fault": true,
    "TM1_FaultCode": 3,
-   "t": 30.9
+   "t": 46.8
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": true,
-   "t": 30.9
+   "t": 46.8
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 31.0
+   "t": 46.9
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 31.1
+   "t": 47.0
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 31.2
+   "t": 47.1
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 31.2
+   "t": 47.1
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 31.3
+   "t": 47.2
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 31.4
+   "t": 47.3
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 31.4
+   "t": 47.3
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 31.5
+   "t": 47.4
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 31.6
+   "t": 47.5
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 31.7
+   "t": 47.6
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 31.7
+   "t": 47.6
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 31.8
+   "t": 47.7
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 31.9
+   "t": 47.8
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.0
+   "t": 47.9
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.0
+   "t": 47.9
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.1
+   "t": 48.0
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.2
+   "t": 48.1
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.2
+   "t": 48.1
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.3
+   "t": 48.2
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.4
+   "t": 48.3
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.5
+   "t": 48.4
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.5
+   "t": 48.4
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.6
+   "t": 48.5
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.7
+   "t": 48.6
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.7
+   "t": 48.6
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.8
+   "t": 48.7
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 32.9
+   "t": 48.8
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 33.0
+   "t": 48.9
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 33.0
+   "t": 48.9
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 33.1
+   "t": 49.0
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 33.2
+   "t": 49.1
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 33.3
+   "t": 49.1
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 33.3
+   "t": 49.2
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 33.4
+   "t": 49.3
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 33.5
+   "t": 49.3
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 33.6
+   "t": 49.4
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 33.6
+   "t": 49.5
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 33.7
+   "t": 49.6
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 33.8
+   "t": 49.6
   },
   {
    "TM1_RunCmd": false,
    "TM1_Out": false,
    "TM1_Fault": false,
-   "t": 33.9
-  },
-  {
-   "TM1_RunCmd": false,
-   "TM1_Out": false,
-   "TM1_Fault": false,
-   "t": 33.9
+   "t": 49.7
   }
  ],
  "restored": {
@@ -922,8 +917,8 @@
   "TM1_MaxStarts": 6,
   "TM1_StartWin": 3600.0
  },
- "when": "2026-12-27 04:07:35",
- "build": "DEVLIB_040229",
- "sources": "84c4feea697c",
- "library": "devlib 1.0, blocks c8dc832a3f80"
+ "when": "2026-12-31 02:40:24",
+ "build": "DEVLIB_023621",
+ "sources": "b2ca89d0739d",
+ "library": "devlib 1.0, blocks adcbc16bef49"
 }

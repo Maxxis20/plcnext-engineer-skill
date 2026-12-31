@@ -46,6 +46,7 @@ VAR_INPUT
     RES_H : REAL := 0.1;
     COND_D : REAL := 60.0;     (* the condensation guard switches after this long, on and off, s *)
     VLV_RATE : REAL := 2.0;    (* a loop moves its valve at most this fast, % per s *)
+    CO_WAIT : REAL := 120.0;   (* change-over: a shut valve opens only when the other one has been shut this long, s *)
     T_CHW : REAL := 15.0;      (* chilled water flow temperature, degC *)
     DEW_MARGIN : REAL := 2.0;  (* cooling valve shut when the dew point is closer than this to T_CHW, K *)
     CO2_ALM : REAL := 1200.0;  (* CO2 high alarm limit, ppm *)
@@ -116,8 +117,19 @@ VAR
     tFlC : REAL;
     tFlH : REAL;
     xRel : BOOL;               (* the loop was blocked in the cycle before *)
+    rT1 : REAL;                (* the last two good temperatures *)
+    rT2 : REAL;
+    iTN : INT;                 (* good temperatures in a row, 0..3 *)
+    rTm : REAL := 20.0;        (* the middle one of the last three good temperatures *)
+    rEm : REAL;                (* the error from rTm *)
+    xTHold : BOOL;             (* after a sensor fault: blocked until three good values *)
     xBlkH : BOOL;
     xBlkC : BOOL;
+    xWaitH : BOOL;             (* the shut heating valve waits for the cooling valve to have been shut CO_WAIT *)
+    xWaitC : BOOL;
+    zShutH : REAL := 120.0;    (* s the heating valve has been shut, up to CO_WAIT (starts full: no wait after a
+                                  restart, both valves start shut) *)
+    zShutC : REAL := 120.0;
     xCraw : BOOL;
     tCond : REAL;
     tCb : REAL;                (* s the temperature or the humidity has been bad *)

@@ -8,9 +8,9 @@
    "check": "Pv 40, Sp 50, reverse: Err +10, output above 50",
    "ok": true,
    "value": {
-    "TP1_Out": 51.316666,
+    "TP1_Out": 51.333332,
     "TP1_Err": 10.0,
-    "t": 1330.3
+    "t": 1345.3
    }
   },
   {
@@ -18,14 +18,14 @@
    "ok": true,
    "value": [
     {
-     "TP1_Out": 11.133333,
+     "TP1_Out": 11.166667,
      "TP1_Err": -10.0,
-     "t": 1331.4
+     "t": 1346.3
     },
     {
-     "TP1_Out": 9.8,
+     "TP1_Out": 9.833333,
      "TP1_Err": -10.0,
-     "t": 1339.4
+     "t": 1354.3
     }
    ]
   },
@@ -51,13 +51,13 @@
  ],
  "stimulus": [
   {
-   "t": 1320.8,
+   "t": 1335.8,
    "set": {
     "TP1_OpMode": 1
    }
   },
   {
-   "t": 1321.2,
+   "t": 1336.1,
    "set": {
     "TP1_SpRate": 0.0,
     "TP1_Pv": 40.0,
@@ -73,37 +73,37 @@
    }
   },
   {
-   "t": 1321.7,
+   "t": 1336.7,
    "set": {
     "TP1_SpRate": 10.0
    }
   },
   {
-   "t": 1322.3,
+   "t": 1337.2,
    "set": {
     "TP1_Dir": false
    }
   },
   {
-   "t": 1322.3,
+   "t": 1337.2,
    "set": {
     "TP1_OpMode": 2
    }
   },
   {
-   "t": 1330.3,
+   "t": 1345.3,
    "set": {
     "TP1_Pv": 60.0
    }
   },
   {
-   "t": 1339.4,
+   "t": 1354.3,
    "set": {
     "TP1_OpMode": 1
    }
   },
   {
-   "t": 1339.4,
+   "t": 1354.4,
    "set": {
     "TP1_Dir": true
    }
@@ -125,8 +125,8 @@
   "TP1_Ti": 120.0,
   "TP1_SpRate": 10.0
  },
- "when": "2026-12-27 04:29:20",
- "build": "DEVLIB_040229",
- "sources": "84c4feea697c",
- "library": "devlib 1.0, blocks c8dc832a3f80"
+ "when": "2026-12-31 03:02:09",
+ "build": "DEVLIB_023621",
+ "sources": "b2ca89d0739d",
+ "library": "devlib 1.0, blocks adcbc16bef49"
 }

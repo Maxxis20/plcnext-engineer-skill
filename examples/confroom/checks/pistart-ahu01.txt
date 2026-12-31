@@ -1,0 +1,9 @@
+sources: ../ahu01/src
+ok   +10 K wrong in the last tracking call: more than 1 % off the twin for 0.0 s, at most 0.0 %
+ok   -10 K wrong in the last tracking call: more than 1 % off the twin for 0.0 s, at most 0.0 %
+ok   +10 K wrong in the release call: more than 1 % off the twin for 0.1 s, at most 40.0 %
+ok   -10 K wrong in the release call: more than 1 % off the twin for 0.1 s, at most 50.0 %
+ok   rP1 := nan in the last tracking call: more than 1 % off the twin for 0.0 s
+ok   rP2 := 1e+30 in the last tracking call: more than 1 % off the twin for 0.0 s
+ok   iCnt := -1 in the last tracking call: more than 1 % off the twin for 0.0 s
+pistart: 7 of 7 passed

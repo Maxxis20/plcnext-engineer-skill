@@ -1,13 +1,13 @@
 {
  "test": "T11",
  "what": "noise +- 0.3 % of span on the PV: h rises to 3 x noise, no half cycle shorter than L, result inside the T1 limits widened by a quarter (Ku 4.4..13.75, Tu 28.8..70 s)",
- "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
- "commit": "43bb1230+uncommitted",
+ "bench": "controller virtual PLCnext Control 2000 (firmware not read in this run), build PIDTUNE_034309 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "ceead218",
  "warp": 10,
  "task_cycle_s": 0.1,
- "date": "2026-12-27 21:19",
- "sources": "d0992ce6847e",
- "library": "blocks 99858b2615e1",
+ "date": "2026-12-31 04:02",
+ "sources": "79c1f32353be",
+ "library": "blocks 99599c78f92d",
  "checks": [
   {
    "check": "Result",
@@ -17,31 +17,31 @@
   },
   {
    "check": "noise measured, % of span (0.3 injected)",
-   "value": 0.322,
+   "value": 0.307,
    "limit": "0.2..0.35",
    "pass": true
   },
   {
    "check": "h = 3 x the measured noise, %",
-   "value": 0.965,
+   "value": 0.922,
    "limit": "0.6..1.05",
    "pass": true
   },
   {
    "check": "no half cycle shorter than L = 10 s, shortest",
-   "value": 26.2,
+   "value": 25.5,
    "limit": "10.0..",
    "pass": true
   },
   {
    "check": "Ku",
-   "value": 5.592,
+   "value": 5.823,
    "limit": "4.4..13.75",
    "pass": true
   },
   {
    "check": "Tu, s",
-   "value": 54.533,
+   "value": 52.433,
    "limit": "28.8..70.0",
    "pass": true
   }
@@ -50,30 +50,30 @@
  "data": {
   "STEP": 4,
   "SEQ": 1234,
-  "KU": 5.592247,
-  "TU": 54.53334,
-  "AMP": 2.472828,
-  "HZ": 0.9649288,
+  "KU": 5.82344,
+  "TU": 52.43333,
+  "AMP": 2.37267,
+  "HZ": 0.9215189,
   "DZ": 10.0,
-  "OUT0": 49.94047,
+  "OUT0": 49.92247,
   "CYC": 4,
-  "HMIN": 26.2,
-  "J0": -10.23524,
+  "HMIN": 25.5,
+  "J0": 9.927788,
   "JB": 0.0,
   "REASON": 0,
   "REFUSED": 0,
-  "PKP": 1.747577,
-  "PTI": 119.9733,
+  "PKP": 1.819825,
+  "PTI": 115.3533,
   "PTD": 0.0,
-  "RUNT": 261.3,
-  "RMAX": 59.56877,
-  "RMIN": 38.00894,
+  "RUNT": 285.2,
+  "RMAX": 59.55787,
+  "RMIN": 37.95428,
   "KP": 2.0,
   "TI": 120.0,
   "TD": 0.0,
-  "NOISE": 0.3216429,
+  "NOISE": 0.307173,
   "CLAMP": false,
-  "DEAD": 13.25,
+  "DEAD": 13.05,
   "NOTD": false
  },
  "verdict": "PASS"

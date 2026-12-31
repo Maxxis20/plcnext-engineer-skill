@@ -368,6 +368,8 @@ END_IF;
         c("    DAMPER := %s_DMP, VAV_INH := VAV_INH, OVR_TIME := OVR_TIME, HV_MAN_EN := %s_HVM_EN, HV_MAN := %s_HVM," % (n, n, n))
         c("    CV_MAN_EN := %s_CVM_EN, CV_MAN := %s_CVM, T_BAD_D := T_BAD_D, T_CHW := T_CHW, DEW_MARGIN := DEW_MARGIN," % (n, n))
         c("    TEMP_HOLD := TEMP_HOLD, ROGUE_D := ROGUE_D, FLAT_D := FLAT_D, COND_D := COND_D, VLV_RATE := VLV_RATE,")
+        # the type's own defaults, but set in every call (a client write to an unassigned pin would stay)
+        c("    CO2_RANGE := 5000.0, RES_T := 0.1, RES_C := 1.0, RES_H := 0.1, CO_WAIT := 120.0,")
         c("    HV_FAULT := %s, CV_FAULT := %s, MODE_OVR := %s_OVR, H_OCC := %s_H_OCC, C_OCC := %s_C_OCC," % (fault("HV_Fault"), fault("CV_Fault"), n, n, n))
         c("    H_STBY := %s_H_STBY, C_STBY := %s_C_STBY, H_UNOCC := %s_H_UNOCC, C_UNOCC := %s_C_UNOCC," % (n, n, n, n))
         c("    OFFSET := TO_REAL(%s_OFS10) / 10.0, CO2_SP := %s_CO2_SP, CO2_LIM := %s_CO2_LIM, RH_LIM := %s_RH_LIM," % (n, n, n, n))

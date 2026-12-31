@@ -1,13 +1,13 @@
 {
  "test": "F6",
  "doc": "the flow meter reads 0: no cleaning of healthy pumps, none blocked; an alarm for the meter; it clears",
- "build": "PUMPSTN_173431",
+ "build": "PUMPSTN_040944",
  "backend": "controller",
- "date": "2026-12-27 18:32",
- "sources": "cfa369afcc75",
- "library": "blocks 235248157572",
- "wall_s": 155.3,
- "model_s": 16212,
+ "date": "2026-12-31 04:54",
+ "sources": "b585c849388a",
+ "library": "blocks 8895dfed6a0f",
+ "wall_s": 155.4,
+ "model_s": 16224,
  "pass": true,
  "checks": [
   {

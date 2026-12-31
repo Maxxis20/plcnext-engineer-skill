@@ -1,13 +1,13 @@
 {
  "test": "F21",
  "doc": "NaN, +infinity, -infinity and 3E38 written into every REAL parameter of Station 1 in turn (a field bus or OPC\n    UA client can, REST and the page cannot): each keeps its last number in the same call, the program runs on and no\n    page value of the station becomes no number; then one into a retained set value right before a warm start",
- "build": "PUMPSTN_173431",
+ "build": "PUMPSTN_040944",
  "backend": "controller",
- "date": "2026-12-27 20:47",
- "sources": "cfa369afcc75",
- "library": "blocks 235248157572",
- "wall_s": 892.3,
- "model_s": 1066,
+ "date": "2026-12-31 05:53",
+ "sources": "b585c849388a",
+ "library": "blocks 8895dfed6a0f",
+ "wall_s": 1693.6,
+ "model_s": 1858,
  "pass": true,
  "checks": [
   {
@@ -18,8 +18,8 @@
   },
   {
    "name": "the program ran on (model time)",
-   "expected": "> 799 s",
-   "got": 800,
+   "expected": "> 1599 s",
+   "got": 1600,
    "ok": true
   },
   {

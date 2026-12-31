@@ -1,0 +1,99 @@
+16:28:17  === floor (CR103, 8 room(s) on the controller): floor: two rooms occupied -> only they respond, the aggregates follow; B3: aggregates asserted, with all rooms good and with one faulted (left out, count one lower)
+16:28:18  PASS  all rooms empty: occupied rooms 0  [0.00 after 0 s]
+16:28:23  PASS  every room at its standby airflow (what the test before left in the air is gone): 112 l/s  [112.47 after 5 s]
+16:28:24  PASS  CR101 12 people, CR106 3: occupied rooms 2  [2.00 after 1 s]
+16:28:24  PASS  only those two are in the occupied mode, the others in standby  [{'CR101': 1, 'CR102': 2, 'CR103': 2, 'CR104': 2, 'CR105': 2, 'CR106': 1, 'CR107': 2, 'CR108': 2}]
+16:28:24  PASS  total airflow set value rises by the two rooms' share (112 -> at least 192 l/s)  [192.53 after 0 s]
+16:28:54  PASS  floor's measured airflow = sum of the rooms (220.5 l/s)  [220.46441650390625]
+16:28:54  PASS  AHU01's model gets that airflow  [220.10853576660156]
+16:28:54  PASS  all rooms good: T avg / low / high / rooms = 19.86 / 17.81 / 22.76 / 7  [floor: 19.86 / 17.81 / 22.76 / 7]
+16:28:54  PASS  all rooms good: CO2 avg / low / high / rooms = 543.48 / 418.97 / 861.48 / 8  [floor: 543.48 / 418.97 / 861.48 / 8]
+16:28:54  PASS  all rooms good: RH avg / low / high / rooms = 42.37 / 36.70 / 60.42 / 8  [floor: 42.37 / 36.70 / 60.42 / 8]
+16:28:55  PASS  CR102 reads -40 degC: T avg / low / high / rooms = 19.96 / 17.89 / 22.63 / 6  [floor: 19.96 / 17.89 / 22.63 / 6]
+16:28:55  PASS  CR102 reads -40 degC: CO2 avg / low / high / rooms = 547.63 / 422.86 / 869.09 / 8  [floor: 547.63 / 422.86 / 869.09 / 8]
+16:28:55  PASS  CR102 reads -40 degC: RH avg / low / high / rooms = 42.20 / 36.77 / 60.18 / 8  [floor: 42.20 / 36.77 / 60.18 / 8]
+16:28:55  PASS  temperature counts 6 of 8 rooms (one fewer than before), lowest is not -40  [(6, 17.890493392944336)]
+16:28:57  PASS  back in the aggregate  [7]
+16:28:58  PASS  CR105: its temperature is the external value EXT_T1 (22.3 written)  [22.299999237060547]
+16:28:59  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR101_PPL, CR101_OVR, CR101_OFS10, CR101_HVM_EN, CR101_CVM_EN, CR101_TBRK, CR101_VFAIL, CR101_CO2STK, CR101_TSB, CR101_CSB, CR101_FSB, CR101_DSB, CR101_HSB, CR101_GAIN, CR101_RHADD, CR102_PPL, CR102_OVR, CR102_OFS10, CR102_HVM_EN, CR102_CVM_EN, CR102_TBRK, CR102_VFAIL, CR102_CO2STK, CR102_TSB, CR102_CSB, CR102_FSB, CR102_DSB, CR102_HSB, CR102_GAIN, CR102_RHADD, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, CR104_PPL, CR104_OVR, CR104_OFS10, CR104_HVM_EN, CR104_CVM_EN, CR104_TBRK, CR104_VFAIL, CR104_CO2STK, CR104_TSB, CR104_CSB, CR104_FSB, CR104_DSB, CR104_HSB, CR104_GAIN, CR104_RHADD, CR105_PPL, CR105_OVR, CR105_OFS10, CR105_HVM_EN, CR105_CVM_EN, CR105_TBRK, CR105_VFAIL, CR105_CO2STK, CR105_TSB, CR105_CSB, CR105_FSB, CR105_DSB, CR105_HSB, CR105_GAIN, CR105_RHADD, CR106_PPL, CR106_OVR, CR106_OFS10, CR106_HVM_EN, CR106_CVM_EN, CR106_TBRK, CR106_VFAIL, CR106_CO2STK, CR106_TSB, CR106_CSB, CR106_FSB, CR106_DSB, CR106_HSB, CR106_GAIN, CR106_RHADD, CR107_PPL, CR107_OVR, CR107_OFS10, CR107_HVM_EN, CR107_CVM_EN, CR107_TBRK, CR107_VFAIL, CR107_CO2STK, CR107_TSB, CR107_CSB, CR107_FSB, CR107_DSB, CR107_HSB, CR107_GAIN, CR107_RHADD, CR108_PPL, CR108_OVR, CR108_OFS10, CR108_HVM_EN, CR108_CVM_EN, CR108_TBRK, CR108_VFAIL, CR108_CO2STK, CR108_TSB, CR108_CSB, CR108_FSB, CR108_DSB, CR108_HSB, CR108_GAIN, CR108_RHADD, PIR_HOLD
+16:28:59  === floor: PASSED
+16:28:59  === schedule (CR103, 8 room(s) on the controller): floor: schedule closed -> every room unoccupied and AHU01 stops; open again -> standby and it runs
+16:29:03  PASS  schedule closed: all 8 rooms unoccupied  [[3, 3, 3, 3, 3, 3, 3, 3]]
+16:29:03  PASS  AHU01 loses its request  [0.00 after 0 s]
+16:29:03  PASS  and its supply fan stops  [0.00 after 0 s]
+16:29:57  PASS  AHU01 stopped  [0.00 after 54 s]
+16:29:59  PASS  in use again: all rooms standby  [[2, 2, 2, 2, 2, 2, 2, 2]]
+16:30:41  PASS  AHU01 runs again  [1.00 after 42 s]
+16:30:56  PASS  floor in operation  [3.00 after 15 s]
+16:30:57  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR101_PPL, CR101_OVR, CR101_OFS10, CR101_HVM_EN, CR101_CVM_EN, CR101_TBRK, CR101_VFAIL, CR101_CO2STK, CR101_TSB, CR101_CSB, CR101_FSB, CR101_DSB, CR101_HSB, CR101_GAIN, CR101_RHADD, CR102_PPL, CR102_OVR, CR102_OFS10, CR102_HVM_EN, CR102_CVM_EN, CR102_TBRK, CR102_VFAIL, CR102_CO2STK, CR102_TSB, CR102_CSB, CR102_FSB, CR102_DSB, CR102_HSB, CR102_GAIN, CR102_RHADD, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, CR104_PPL, CR104_OVR, CR104_OFS10, CR104_HVM_EN, CR104_CVM_EN, CR104_TBRK, CR104_VFAIL, CR104_CO2STK, CR104_TSB, CR104_CSB, CR104_FSB, CR104_DSB, CR104_HSB, CR104_GAIN, CR104_RHADD, CR105_PPL, CR105_OVR, CR105_OFS10, CR105_HVM_EN, CR105_CVM_EN, CR105_TBRK, CR105_VFAIL, CR105_CO2STK, CR105_TSB, CR105_CSB, CR105_FSB, CR105_DSB, CR105_HSB, CR105_GAIN, CR105_RHADD, CR106_PPL, CR106_OVR, CR106_OFS10, CR106_HVM_EN, CR106_CVM_EN, CR106_TBRK, CR106_VFAIL, CR106_CO2STK, CR106_TSB, CR106_CSB, CR106_FSB, CR106_DSB, CR106_HSB, CR106_GAIN, CR106_RHADD, CR107_PPL, CR107_OVR, CR107_OFS10, CR107_HVM_EN, CR107_CVM_EN, CR107_TBRK, CR107_VFAIL, CR107_CO2STK, CR107_TSB, CR107_CSB, CR107_FSB, CR107_DSB, CR107_HSB, CR107_GAIN, CR107_RHADD, CR108_PPL, CR108_OVR, CR108_OFS10, CR108_HVM_EN, CR108_CVM_EN, CR108_TBRK, CR108_VFAIL, CR108_CO2STK, CR108_TSB, CR108_CSB, CR108_FSB, CR108_DSB, CR108_HSB, CR108_GAIN, CR108_RHADD, PIR_HOLD
+16:30:57  === schedule: PASSED
+16:30:57  === supply (CR103, 8 room(s) on the controller): floor: a lower supply air temperature from AHU01 is seen by the rooms: three rooms' heating valves answer
+16:33:08  supply air 22.2 degC, heating valves 39.2, 35.2, 21.7
+16:36:20  PASS  AHU01's supply set value curve 4 K lower: the rooms' supply air falls by more than 2.5 K  [19.68 after 192 s]
+16:38:20  PASS  CR101: heating valve opens further (39.2 -> 58.0 %)
+16:38:20  PASS  CR102: heating valve opens further (35.2 -> 55.3 %)
+16:38:20  PASS  CR103: heating valve opens further (21.7 -> 44.9 %)
+16:38:20  PASS  the three rooms hold their set value (20.5..21.6)  [[20.695175170898438, 20.676265716552734, 20.626827239990234]]
+16:38:21  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR101_PPL, CR101_OVR, CR101_OFS10, CR101_HVM_EN, CR101_CVM_EN, CR101_TBRK, CR101_VFAIL, CR101_CO2STK, CR101_TSB, CR101_CSB, CR101_FSB, CR101_DSB, CR101_HSB, CR101_GAIN, CR101_RHADD, CR102_PPL, CR102_OVR, CR102_OFS10, CR102_HVM_EN, CR102_CVM_EN, CR102_TBRK, CR102_VFAIL, CR102_CO2STK, CR102_TSB, CR102_CSB, CR102_FSB, CR102_DSB, CR102_HSB, CR102_GAIN, CR102_RHADD, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, CR104_PPL, CR104_OVR, CR104_OFS10, CR104_HVM_EN, CR104_CVM_EN, CR104_TBRK, CR104_VFAIL, CR104_CO2STK, CR104_TSB, CR104_CSB, CR104_FSB, CR104_DSB, CR104_HSB, CR104_GAIN, CR104_RHADD, CR105_PPL, CR105_OVR, CR105_OFS10, CR105_HVM_EN, CR105_CVM_EN, CR105_TBRK, CR105_VFAIL, CR105_CO2STK, CR105_TSB, CR105_CSB, CR105_FSB, CR105_DSB, CR105_HSB, CR105_GAIN, CR105_RHADD, CR106_PPL, CR106_OVR, CR106_OFS10, CR106_HVM_EN, CR106_CVM_EN, CR106_TBRK, CR106_VFAIL, CR106_CO2STK, CR106_TSB, CR106_CSB, CR106_FSB, CR106_DSB, CR106_HSB, CR106_GAIN, CR106_RHADD, CR107_PPL, CR107_OVR, CR107_OFS10, CR107_HVM_EN, CR107_CVM_EN, CR107_TBRK, CR107_VFAIL, CR107_CO2STK, CR107_TSB, CR107_CSB, CR107_FSB, CR107_DSB, CR107_HSB, CR107_GAIN, CR107_RHADD, CR108_PPL, CR108_OVR, CR108_OFS10, CR108_HVM_EN, CR108_CVM_EN, CR108_TBRK, CR108_VFAIL, CR108_CO2STK, CR108_TSB, CR108_CSB, CR108_FSB, CR108_DSB, CR108_HSB, CR108_GAIN, CR108_RHADD, SP_Y1, SP_Y2
+16:38:21  === supply: PASSED
+16:38:21  === keep (CR103, 8 room(s) on the controller): requirement 2.9: sets.py saves the operators' set values and puts them back (as around a deploy)
+saved 166 values (14 of the floor, 8 rooms) to results/sets-test.json
+restored 166 values
+16:38:23  PASS  two changed set values come back from the saved file
+16:38:23  PASS  two floor values (chilled water temperature, sensor alarm delay) come back too  [[14.0, 90.0]]
+16:38:24  PASS  restored and read back: CR101_CO2_SP, CR108_H_OCC, T_CHW, SEN_ALM_D
+16:38:24  === keep: PASSED
+16:38:24  === floor-reset (CR103, 8 room(s) on the controller): A5: duct pressure reset: steps of at most 4 Pa, down on an empty floor, up with full rooms, frozen while AHU01 is stopped and during the hold-off (one step every 6 s for the test instead of 120 s)
+16:38:27  PASS  empty floor: most open damper below 70 %  [9.95 after 0 s]
+16:39:07  PASS  pressure set value trims down in steps of 2 Pa  [steps seen [2.0], 80 -> 72 Pa]
+16:40:56  PASS  down to the lower limit 50 Pa and no further  [50.00 after 109 s]
+16:40:56  PASS  AHU01 uses it as its duct pressure set value  [50.00 after 1 s]
+16:41:12  PASS  and the duct pressure follows  [54.96 after 16 s]
+16:41:16  PASS  full rooms at 50 Pa: most open damper above 90 %  [99.29 after 4 s]
+16:41:26  PASS  the set value steps up  [54.00 after 9 s]
+16:42:37  PASS  until the most open damper is back inside 70..90 %  [89.92 after 72 s]
+16:42:58  PASS  and holds there (82 Pa)  [min 82.00 max 82.00, 20 samples]
+16:42:58  PASS  largest step the controller saw: not above 4 Pa  [4.0]
+16:43:07  PASS  rooms empty: no room asks for air  [0.00 after 0 s]
+16:43:07  PASS  building closed: AHU01 stopped  [0.00 after 1 s]
+16:43:33  PASS  stopped: the set value is frozen at 82 Pa (4 step times)  [min 82.00 max 82.00, 25 samples]
+16:43:33  PASS  reset shown as not active
+16:44:50  PASS  started again: hold-off  [2.00 after 76 s]
+16:45:15  PASS  hold-off: still frozen  [min 82.00 max 82.00, 25 samples]
+16:45:30  PASS  in operation  [3.00 after 15 s]
+16:45:40  PASS  released: it steps again  [80.00 after 10 s]
+16:45:41  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR101_PPL, CR101_OVR, CR101_OFS10, CR101_HVM_EN, CR101_CVM_EN, CR101_TBRK, CR101_VFAIL, CR101_CO2STK, CR101_TSB, CR101_CSB, CR101_FSB, CR101_DSB, CR101_HSB, CR101_GAIN, CR101_RHADD, CR102_PPL, CR102_OVR, CR102_OFS10, CR102_HVM_EN, CR102_CVM_EN, CR102_TBRK, CR102_VFAIL, CR102_CO2STK, CR102_TSB, CR102_CSB, CR102_FSB, CR102_DSB, CR102_HSB, CR102_GAIN, CR102_RHADD, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, CR104_PPL, CR104_OVR, CR104_OFS10, CR104_HVM_EN, CR104_CVM_EN, CR104_TBRK, CR104_VFAIL, CR104_CO2STK, CR104_TSB, CR104_CSB, CR104_FSB, CR104_DSB, CR104_HSB, CR104_GAIN, CR104_RHADD, CR105_PPL, CR105_OVR, CR105_OFS10, CR105_HVM_EN, CR105_CVM_EN, CR105_TBRK, CR105_VFAIL, CR105_CO2STK, CR105_TSB, CR105_CSB, CR105_FSB, CR105_DSB, CR105_HSB, CR105_GAIN, CR105_RHADD, CR106_PPL, CR106_OVR, CR106_OFS10, CR106_HVM_EN, CR106_CVM_EN, CR106_TBRK, CR106_VFAIL, CR106_CO2STK, CR106_TSB, CR106_CSB, CR106_FSB, CR106_DSB, CR106_HSB, CR106_GAIN, CR106_RHADD, CR107_PPL, CR107_OVR, CR107_OFS10, CR107_HVM_EN, CR107_CVM_EN, CR107_TBRK, CR107_VFAIL, CR107_CO2STK, CR107_TSB, CR107_CSB, CR107_FSB, CR107_DSB, CR107_HSB, CR107_GAIN, CR107_RHADD, CR108_PPL, CR108_OVR, CR108_OFS10, CR108_HVM_EN, CR108_CVM_EN, CR108_TBRK, CR108_VFAIL, CR108_CO2STK, CR108_TSB, CR108_CSB, CR108_FSB, CR108_DSB, CR108_HSB, CR108_GAIN, CR108_RHADD, PIR_HOLD, RST_T, MON_RST
+16:45:41  === floor-reset: PASSED
+16:45:41  === floor-rogue (CR103, 8 room(s) on the controller): A5: a rogue zone (damper fully open with an airflow alarm for a long time) does not drive the reset; a room in sensor fault neither; with no room left the reset holds (delays 30 s instead of 5 and 30 min, FF 1)
+16:45:42  PASS  blocked branch: the damper drives fully open  [100.00 after 1 s]
+16:46:04  PASS  no airflow alarm 23 s after (delay 30 s)
+16:46:11  PASS  airflow alarm after its delay (it starts when the airflow has fallen 20 % below its set value)  [1.00 after 7 s]
+16:46:33  PASS  not yet a rogue zone 22 s after the alarm (30 s)
+16:46:33  PASS  meanwhile it drives the reset: most open damper 100 %
+16:46:41  PASS  rogue zone after its time  [1.00 after 8 s]
+16:46:43  PASS  left out: the reset now looks at the other rooms' most open damper (10 %)  [9.726837158203125]
+16:46:43  PASS  the floor counts it: rogue zones 2  [2]
+16:46:43  PASS  branch free again: alarm and rogue mark go  [0.00 after 1 s]
+16:46:49  PASS  a room in sensor fault is left out as well  [1.00 after 5 s]
+16:46:49  PASS  and counts again when the sensor is back  [0.00 after 1 s]
+16:46:50  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR101_PPL, CR101_OVR, CR101_OFS10, CR101_HVM_EN, CR101_CVM_EN, CR101_TBRK, CR101_VFAIL, CR101_CO2STK, CR101_TSB, CR101_CSB, CR101_FSB, CR101_DSB, CR101_HSB, CR101_GAIN, CR101_RHADD, CR102_PPL, CR102_OVR, CR102_OFS10, CR102_HVM_EN, CR102_CVM_EN, CR102_TBRK, CR102_VFAIL, CR102_CO2STK, CR102_TSB, CR102_CSB, CR102_FSB, CR102_DSB, CR102_HSB, CR102_GAIN, CR102_RHADD, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, CR104_PPL, CR104_OVR, CR104_OFS10, CR104_HVM_EN, CR104_CVM_EN, CR104_TBRK, CR104_VFAIL, CR104_CO2STK, CR104_TSB, CR104_CSB, CR104_FSB, CR104_DSB, CR104_HSB, CR104_GAIN, CR104_RHADD, CR105_PPL, CR105_OVR, CR105_OFS10, CR105_HVM_EN, CR105_CVM_EN, CR105_TBRK, CR105_VFAIL, CR105_CO2STK, CR105_TSB, CR105_CSB, CR105_FSB, CR105_DSB, CR105_HSB, CR105_GAIN, CR105_RHADD, CR106_PPL, CR106_OVR, CR106_OFS10, CR106_HVM_EN, CR106_CVM_EN, CR106_TBRK, CR106_VFAIL, CR106_CO2STK, CR106_TSB, CR106_CSB, CR106_FSB, CR106_DSB, CR106_HSB, CR106_GAIN, CR106_RHADD, CR107_PPL, CR107_OVR, CR107_OFS10, CR107_HVM_EN, CR107_CVM_EN, CR107_TBRK, CR107_VFAIL, CR107_CO2STK, CR107_TSB, CR107_CSB, CR107_FSB, CR107_DSB, CR107_HSB, CR107_GAIN, CR107_RHADD, CR108_PPL, CR108_OVR, CR108_OFS10, CR108_HVM_EN, CR108_CVM_EN, CR108_TBRK, CR108_VFAIL, CR108_CO2STK, CR108_TSB, CR108_CSB, CR108_FSB, CR108_DSB, CR108_HSB, CR108_GAIN, CR108_RHADD, RST_T, VAV_ALM_D, ROGUE_D, SEN_ALM_D
+16:46:50  === floor-rogue: PASSED
+16:46:50  === floor-night (CR103, 8 room(s) on the controller): A3 / requirement 2.4: outside the schedule a room in the occupied mode (forced, or by its PIR) starts AHU01; the floor's step chain runs 0 -> 1 -> 2 -> 3, and 4 (run-on) -> 0 when the room is left
+16:47:11  PASS  building closed, room empty: step 0  [0.00 after 20 s]
+16:47:11  PASS  AHU01's supply fan has stopped  [0.00 after 0 s]
+16:47:12  PASS  room forced to occupied: step 1, AHU01 requested  [1.00 after 1 s]
+16:47:12  PASS  'after hours' shown (within 2 s of step 1)  [1.00 after 0 s]
+16:47:12  PASS  AHU01 has the request (the other program, one port later; within 2 s)  [1.00 after 0 s]
+16:47:12  PASS  airflow alarm held off, pressure reset frozen
+16:48:51  PASS  supply fan proven: step 2, hold-off  [2.00 after 98 s]
+16:49:05  PASS  hold-off over: step 3, in operation  [3.00 after 15 s]
+16:49:05  PASS  the room gets air  [26.45 after 0 s]
+16:49:05  PASS  override released, room empty: step 4, run-on  [4.00 after 0 s]
+16:49:05  PASS  AHU01 keeps its request during the run-on
+16:49:26  PASS  step 0 after the 20 s run-on (18..24 s)  [20.3 s]
+16:49:26  PASS  request to AHU01 gone  [0.00 after 0 s]
+16:49:26  PASS  a person at night (PIR): AHU01 requested again  [1.00 after 1 s]
+16:49:27  PASS  left before the fan ran: back to step 0  [0.00 after 0 s]
+16:49:28  PASS  restored and read back: TCLK, SCH_OVR, FF, OT, HOLDOFF, RST_EN, HB_HOLD, SW_SEL, CR103_PPL, CR103_OVR, CR103_OFS10, CR103_HVM_EN, CR103_CVM_EN, CR103_TBRK, CR103_VFAIL, CR103_CO2STK, CR103_TSB, CR103_CSB, CR103_FSB, CR103_DSB, CR103_HSB, CR103_GAIN, CR103_RHADD, RUNON, PIR_HOLD
+16:49:28  === floor-night: PASSED
+all passed

@@ -1,19 +1,19 @@
 {
  "test": "F12",
  "doc": "a NaN in a signal or a set value: the program runs on, the set value keeps its last number, a signal NaN is\n    refused as a bad value with an alarm and nothing downstream becomes NaN",
- "build": "PUMPSTN_173431",
+ "build": "PUMPSTN_040944",
  "backend": "controller",
- "date": "2026-12-27 18:42",
- "sources": "cfa369afcc75",
- "library": "blocks 235248157572",
- "wall_s": 136.9,
- "model_s": 3998,
+ "date": "2026-12-31 05:04",
+ "sources": "b585c849388a",
+ "library": "blocks 8895dfed6a0f",
+ "wall_s": 138.6,
+ "model_s": 4009,
  "pass": true,
  "checks": [
   {
    "name": "Pump01 runs",
    "expected": "within 600 s",
-   "got": 479994,
+   "got": 480071,
    "ok": true
   },
   {
@@ -116,11 +116,11 @@
    "name": "an hour later: totals and signals are numbers",
    "expected": "no NaN",
    "got": {
-    "S1_M3Tot": 5537.2119,
-    "S1_KwhDay": 174.9305,
-    "S1_InDay": 1258.4908,
-    "S1_QInEst": 6.7237,
-    "S1LT_Pv": 0.9274,
+    "S1_M3Tot": 5540.0728,
+    "S1_KwhDay": 175.433,
+    "S1_InDay": 1261.735,
+    "S1_QInEst": 6.7324,
+    "S1LT_Pv": 0.9341,
     "S1LIC_Out": 83.997
    },
    "ok": true

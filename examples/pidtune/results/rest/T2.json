@@ -1,13 +1,13 @@
 {
  "test": "T2",
  "what": "model B: Ku 1.9..3.8, Tu 17..27 s",
- "bench": "controller virtual VPLCNEXT CONTROL 2000, firmware 2026.6.1, build PIDTUNE_205841 (page REST interface, PIDTUNE_WARP=10)",
- "commit": "9ab5eb8b+uncommitted",
+ "bench": "controller virtual PLCnext Control 2000 (firmware not read in this run), build PIDTUNE_034309 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "fe6d3a1a",
  "warp": 10,
  "task_cycle_s": 0.1,
- "date": "2026-12-27 21:05",
- "sources": "d0992ce6847e",
- "library": "blocks 99858b2615e1",
+ "date": "2026-12-31 03:48",
+ "sources": "79c1f32353be",
+ "library": "blocks 99599c78f92d",
  "checks": [
   {
    "check": "steps 1 -> 2 -> 3 -> 4 in order",
@@ -67,11 +67,11 @@
   "PTD": 0.0,
   "RUNT": 114.8,
   "RMAX": 54.84993,
-  "RMIN": 45.11558,
+  "RMIN": 45.11557,
   "KP": 2.0,
   "TI": 120.0,
   "TD": 0.0,
-  "NOISE": 2.353801e-06,
+  "NOISE": 2.823677e-06,
   "CLAMP": false,
   "DEAD": 5.2,
   "NOTD": false

@@ -27,7 +27,7 @@
   {
    "check": "the controller ran on (controller time advanced)",
    "ok": true,
-   "value": 426.8
+   "value": 434.3
   },
   {
    "check": "then: page values that are no number",
@@ -49,7 +49,7 @@
     "LIC01_ParLim": true,
     "LIC01_Kp": 2.0,
     "T_PINSET": 32,
-    "t": 18.1
+    "t": 20.6
    }
   },
   {
@@ -68,15 +68,15 @@
    "LIC01_ParLim": true,
    "LIC01_Kp": 2.0,
    "T_PINSET": 32,
-   "t": 18.1
+   "t": 20.6
   }
  ],
  "restored": {
   "T_PINSET": 0,
   "T_PINK": 1
  },
- "when": "2026-12-27 05:09:43",
- "build": "DEVLIB_040229",
- "sources": "84c4feea697c",
- "library": "devlib 1.0, blocks c8dc832a3f80"
+ "when": "2026-12-31 03:42:06",
+ "build": "DEVLIB_023621",
+ "sources": "b2ca89d0739d",
+ "library": "devlib 1.0, blocks adcbc16bef49"
 }

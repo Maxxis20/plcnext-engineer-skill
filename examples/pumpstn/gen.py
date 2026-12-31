@@ -639,13 +639,15 @@ END_FOR;""" % (NAL, NAL))
         c("                %d:\n                    IF ALa[iA] AND ((S%d_AP = 0) OR (iSub < S%d_AP)) THEN\n                        S%d_AP := iSub;\n                    END_IF;\n                    IF ALu[iA] THEN\n                        S%d_AU := TRUE;\n                    END_IF;" % (s, s, s, s, s))
     c("            END_CASE;\n        END_IF;\n    END_FOR;\nEND_FOR;")
     for r in range(1, NSLOT + 1):
+        # the row's alarm number is a page variable: a client's write that lands inside the call between the list
+        # above and this line could hold any number; outside 1..NAL the task stops (IndexOutOfRangeException)
         c("""iA := SL%dN;
-IF iA > 0 THEN
+IF (iA >= 1) AND (iA <= NAL_) THEN
     SL%dS := ALs[iA]; SL%dP := ALp[iA]; SL%dK := ALk[iA]; SL%dPR := ALpr[iA]; SL%dU := ALu[iA]; SL%dA := ALa[iA];
     SL%dH := TO_INT(ALt[iA] / 3600); SL%dM := TO_INT((ALt[iA] MOD 3600) / 60);
 ELSE
     SL%dS := 0; SL%dP := 0; SL%dK := 0; SL%dPR := 0; SL%dU := FALSE; SL%dA := FALSE; SL%dH := 0; SL%dM := 0;
-END_IF;""" % ((r,) * 17))
+END_IF;""".replace("NAL_", str(NAL)) % ((r,) * 17))
 
     # ---- shared pump faceplate ----
     c("""

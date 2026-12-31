@@ -1,0 +1,6 @@
+A alone 200 s, the level moved 10 mm: {'zFrzT': 0.0, 'zFrzChg': False, 'zFrzRiseT': 201.0}
+A = Pump01 running at t = 3 s, B = Pump02 started at t = 208 s; {'zFrzT': 3.0, 'zFrzChg': False, 'zFrzRiseT': 201.0}
+B tripped at t = 214 s; running [1]; {'zFrzT': 9.0, 'zFrzChg': True, 'zFrzRiseT': 6.0}
+code 2 latched at t = 805 s: 591 s after the trip; running [1]; {'zFrzT': 600.0, 'zFrzChg': True, 'zFrzRiseT': 597.0}
+300 s later: LtCode 2, State 0, Phase 0, NRun 0
+frzcheck two FAIL: latch 591 s after the trip (pass: none within 1200 s)

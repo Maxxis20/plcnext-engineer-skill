@@ -1,0 +1,52 @@
+1. One wrong reading in the first call after a pause of 5 s, Td 10 s, self-regulating, steady
+LibPid alone, task 0.1 s, +10 %              published IAE     6.7 peak  0.15 kick  50.00 | new IAE    62.1 peak  1.44 kick  50.00 | take-over cut IAE     6.7 peak  0.15 | plain law IAE    85.8 peak  1.23
+LibPid alone, task 0.1 s, -10 %              published IAE     6.7 peak  0.15 kick  50.00 | new IAE    62.1 peak  1.44 kick  50.00 | take-over cut IAE     6.7 peak  0.15 | plain law IAE    85.8 peak  1.23
+LibPid alone, task 1.0 s, +10 %              published IAE    25.8 peak  0.83 kick  50.00 | new IAE    64.8 peak  1.38 kick  50.00 | take-over cut IAE    25.8 peak  0.83 | plain law IAE    78.2 peak  0.83
+LibPid alone, task 1.0 s, -10 %              published IAE    25.8 peak  0.83 kick  50.00 | new IAE    64.8 peak  1.38 kick  50.00 | take-over cut IAE    25.8 peak  0.83 | plain law IAE    78.2 peak  0.83
+behind LibAnalog, task 0.1 s, +10 %          published IAE     1.0 peak  0.09 kick   9.84 | new IAE     4.2 peak  0.08 kick   0.98 | take-over cut IAE     1.0 peak  0.09 | plain law IAE    85.8 peak  1.23
+behind LibAnalog, task 0.1 s, -10 %          published IAE     1.0 peak  0.09 kick   9.84 | new IAE     4.2 peak  0.08 kick   0.98 | take-over cut IAE     1.0 peak  0.09 | plain law IAE    85.8 peak  1.23
+behind LibAnalog, task 0.1 s, +40 %          published IAE     4.1 peak  0.37 kick  39.38 | new IAE    16.9 peak  0.33 kick   3.91 | take-over cut IAE     4.1 peak  0.37 | plain law IAE   249.6 peak  2.15
+behind LibAnalog, task 0.1 s, -40 %          published IAE     4.1 peak  0.37 kick  39.38 | new IAE    16.9 peak  0.33 kick   3.91 | take-over cut IAE     4.1 peak  0.37 | plain law IAE   249.6 peak  2.15
+behind LibAnalog, task 1.0 s, +10 %          published IAE    10.1 peak  0.86 kick  47.35 | new IAE    33.2 peak  0.62 kick  13.84 | take-over cut IAE    10.1 peak  0.86 | plain law IAE    78.2 peak  0.83
+behind LibAnalog, task 1.0 s, -10 %          published IAE    10.1 peak  0.86 kick  47.35 | new IAE    33.2 peak  0.62 kick  13.84 | take-over cut IAE    10.1 peak  0.86 | plain law IAE    78.2 peak  0.83
+behind LibAnalog, task 1.0 s, +40 %          published IAE    51.4 peak  1.35 kick  50.00 | new IAE   130.2 peak  2.41 kick  50.00 | take-over cut IAE    51.4 peak  1.35 | plain law IAE   276.5 peak  2.03
+behind LibAnalog, task 1.0 s, -40 %          published IAE    51.4 peak  1.35 kick  50.00 | new IAE   130.2 peak  2.41 kick  50.00 | take-over cut IAE    51.4 peak  1.35 | plain law IAE   276.5 peak  2.03
+1b. What the take-over buys: a clean pause of 5 s while the process moves (load +20 % at 97 s), Td 10 s; here measured against the PLAIN LAW with the true time, not against the published blocks
+LibPid alone, task 0.1 s, clean              published IAE    10.3 peak  0.17 kick  14.37 | new IAE     4.9 peak  0.05 kick   3.36 | take-over cut IAE    10.3 peak  0.17
+LibPid alone, task 1.0 s, clean              published IAE     9.4 peak  0.15 kick   6.80 | new IAE     4.9 peak  0.07 kick   2.95 | take-over cut IAE     9.4 peak  0.15
+behind LibAnalog, task 0.1 s, clean          published IAE    10.9 peak  0.11 kick   4.35 | new IAE    11.2 peak  0.11 kick   5.22 | take-over cut IAE    10.9 peak  0.11
+behind LibAnalog, task 1.0 s, clean          published IAE     9.0 peak  0.10 kick   0.38 | new IAE    10.8 peak  0.11 kick   4.15 | take-over cut IAE     9.0 peak  0.10
+2. The held output (BadAct 0) while the loop moves: load +20 % 10 s before a fault of 30 s, clean
+LibPid alone, task 2.0 s, integrating, Td 0  published IAE     0.0 peak  0.00 kick   0.00 | new IAE    96.7 peak  1.15 kick   1.41
+behind LibAnalog, task 1.0 s, integrating, Td 10 published IAE     0.0 peak  0.00 kick   0.00 | new IAE   121.9 peak  1.28 kick   1.95
+behind LibAnalog, task 2.0 s, integrating, Td 10 published IAE     0.0 peak  0.00 kick   0.00 | new IAE   157.6 peak  1.60 kick   2.33
+behind LibAnalog, task 0.1 s, integrating, Td 10 published IAE     0.0 peak  0.00 kick   0.00 | new IAE     2.3 peak  0.05 kick   0.07
+LibPid alone, task 0.1 s, integrating, Td 0  published IAE     0.0 peak  0.00 kick   0.00 | new IAE     4.3 peak  0.05 kick   0.06
+3. A wrong value in the release call (Manual to Auto), behind LibAnalog, Td 10 s, self-regulating
+task 0.1 s, +40 %                            published IAE   113.4 peak  0.95 kick   6.23 | new IAE     3.9 peak  0.35 kick  37.46
+task 0.1 s, -40 %                            published IAE   113.4 peak  0.95 kick   6.23 | new IAE     3.9 peak  0.35 kick  37.46
+task 0.1 s, +10 %                            published IAE    28.4 peak  0.24 kick   1.56 | new IAE     1.0 peak  0.09 kick   9.36
+task 0.1 s, -10 %                            published IAE    28.4 peak  0.24 kick   1.56 | new IAE     1.0 peak  0.09 kick   9.36
+task 1.0 s, +10 %                            published IAE   230.3 peak  1.92 kick  20.53 | new IAE     6.1 peak  0.52 kick  28.72
+task 1.0 s, -10 %                            published IAE   230.3 peak  1.92 kick  20.53 | new IAE     6.1 peak  0.52 kick  28.72
+4. A release while the PV moves (load +20 % 10 s before), clean, behind LibAnalog, Td 0
+task 1.0 s, self, man                        published IAE     0.0 peak  0.00 kick   0.00 | new IAE    17.4 peak  0.15 kick   0.58
+task 2.0 s, int, man                         published IAE     0.0 peak  0.00 kick   0.00 | new IAE    49.3 peak  0.55 kick   1.59
+task 2.0 s, int, restart                     published IAE     0.0 peak  0.00 kick   0.00 | new IAE    51.4 peak  0.58 kick   2.97
+5. A call one or two task cycles late (no pause), open loop, against the plain law with the true time
+task 1.0 s, 1 missing, Td 10.0, PV +0.7 %/s: published  -13.25 new  -13.25 points
+task 1.0 s, 1 missing, Td 10.0, PV -0.7 %/s: published  +13.25 new  +13.25 points
+task 1.0 s, 1 missing, Td  0.0, PV +0.7 %/s: published   +0.75 new   +0.75 points
+task 1.0 s, 1 missing, Td  0.0, PV -0.7 %/s: published   -0.75 new   -0.75 points
+task 1.0 s, 2 missing, Td 10.0, PV +0.7 %/s: published  -26.46 new  -26.46 points
+task 1.0 s, 2 missing, Td 10.0, PV -0.7 %/s: published  +26.46 new  +26.46 points
+task 1.0 s, 2 missing, Td  0.0, PV +0.7 %/s: published   +1.54 new   +1.54 points
+task 1.0 s, 2 missing, Td  0.0, PV -0.7 %/s: published   -1.54 new   -1.54 points
+task 0.5 s, 1 missing, Td 10.0, PV +0.7 %/s: published   -8.97 new   -8.97 points
+task 0.5 s, 1 missing, Td 10.0, PV -0.7 %/s: published   +8.97 new   +8.97 points
+task 0.5 s, 1 missing, Td  0.0, PV +0.7 %/s: published   +0.36 new   +0.36 points
+task 0.5 s, 1 missing, Td  0.0, PV -0.7 %/s: published   -0.36 new   -0.36 points
+task 0.5 s, 2 missing, Td 10.0, PV +0.7 %/s: published  -17.93 new  -17.93 points
+task 0.5 s, 2 missing, Td 10.0, PV -0.7 %/s: published  +17.93 new  +17.93 points
+task 0.5 s, 2 missing, Td  0.0, PV +0.7 %/s: published   +0.74 new   +0.74 points
+task 0.5 s, 2 missing, Td  0.0, PV -0.7 %/s: published   -0.74 new   -0.74 points

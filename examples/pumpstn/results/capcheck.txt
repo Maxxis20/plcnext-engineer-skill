@@ -1,0 +1,17 @@
+ok   learned  zrCapBase  := 0.0       now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 40 | 5a46fc4 (published): 1 0 0 base 0.0 n 40
+ok   learned  zrCapBase  := -1.0      now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 40 | 5a46fc4 (published): 1 0 0 base -1.0 n 40
+ok   learned  zrCapBase  := nan       now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 40 | 5a46fc4 (published): 1 0 0 base nan n 40
+ok   learned  zrCapBase  := inf       now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 40 | 5a46fc4 (published): 1 0 0 base inf n 40
+ok   learned  zrCapBase  := 1e+30     now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 40 | 5a46fc4 (published): 0 1 1 base 1e+30 n 40
+ok   learned  zrCapBase  := 25.0      now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 40 | 5a46fc4 (published): 1 0 0 base 25.0 n 40
+ok   learned  zrCapBase  := 100.0     now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 40 | 5a46fc4 (published): 0 1 1 base 100.0 n 40
+ok   learned  zrCapN     := 0         now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 30 | 5a46fc4 (published): 1 0 1 base 40.0 n 20
+ok   learned  zrCapN     := 5         now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 30 | 5a46fc4 (published): 1 0 1 base 45.0 n 25
+ok   learned  zrCapN     := -1        now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 30 | 5a46fc4 (published): 1 0 1 base 40.0 n 19
+ok   learned  zrCapN     := -32768    now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 30 | 5a46fc4 (published): 1 0 0 base 50.0 n -32748
+ok   learned  zrCR[3]    := nan       now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 15 | 5a46fc4 (published): 1 0 1 base 50.0 n 15
+ok   learned  zrCR[3]    := inf       now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 15 | 5a46fc4 (published): 1 0 1 base 50.0 n 15
+ok   learning zrCapN     := 11        now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 40 | 5a46fc4 (published): 1 0 0 base 0.0 n 51
+ok   learning zrCapN     := 10000     now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 40 | 5a46fc4 (published): 1 0 0 base 0.0 n 10000
+ok   learning zrCapN     := -32768    now: healthy quiet 1, worn warn 1 alarm 1, base 50.0 n 40 | 5a46fc4 (published): 1 0 0 base 0.0 n -32728
+capcheck: 16 of 16

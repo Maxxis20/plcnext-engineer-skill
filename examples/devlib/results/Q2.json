@@ -14,7 +14,7 @@
      "TQ1_FlowAct": 0.0,
      "TQ1_Adding": false,
      "TQ1_Status": 256,
-     "t": 1738.7
+     "t": 1753.5
     }
    ]
   },
@@ -28,7 +28,7 @@
      "TQ1_FlowAct": 2.0,
      "TQ1_Adding": true,
      "TQ1_Status": 1,
-     "t": 1743.1
+     "t": 1757.9
     }
    ]
   },
@@ -42,7 +42,7 @@
      "TQ1_FlowAct": 0.0,
      "TQ1_Adding": false,
      "TQ1_Status": 256,
-     "t": 1746.5
+     "t": 1761.3
     }
    ]
   },
@@ -56,7 +56,7 @@
      "TQ1_FlowAct": 0.0,
      "TQ1_Adding": false,
      "TQ1_Status": 256,
-     "t": 1749.9
+     "t": 1764.6
     }
    ]
   },
@@ -82,7 +82,7 @@
  ],
  "stimulus": [
   {
-   "t": 1734.5,
+   "t": 1749.2,
    "set": {
     "TQ1_Flow": 0.0,
     "TQ1_FlowBad": false,
@@ -100,32 +100,32 @@
    }
   },
   {
-   "t": 1734.8,
+   "t": 1749.6,
    "set": {
     "TQ1_OpReset": true
    }
   },
   {
-   "t": 1735.4,
+   "t": 1750.1,
    "set": {
     "TQ1_Cutoff": 1.0,
     "TQ1_Flow": 0.5
    }
   },
   {
-   "t": 1738.8,
+   "t": 1753.5,
    "set": {
     "TQ1_Flow": 2.0
    }
   },
   {
-   "t": 1743.1,
+   "t": 1757.9,
    "set": {
     "TQ1_Flow": -5.0
    }
   },
   {
-   "t": 1746.5,
+   "t": 1761.3,
    "set": {
     "TQ1_Flow": 2.0,
     "TQ1_Run": false
@@ -136,66 +136,66 @@
   {
    "TQ1_Total": 51.0,
    "TQ1_TotalDay": 0.0,
-   "t": 1735.7
+   "t": 1750.4
   },
   {
    "TQ1_Total": 51.0,
    "TQ1_TotalDay": 0.0,
-   "t": 1738.7
+   "t": 1753.5
   },
   {
    "TQ1_FlowAct": 0.0,
    "TQ1_Adding": false,
    "TQ1_Status": 256,
-   "t": 1738.7
+   "t": 1753.5
   },
   {
    "TQ1_Total": 51.599998,
    "TQ1_TotalDay": 0.6,
-   "t": 1739.1
+   "t": 1753.8
   },
   {
    "TQ1_Total": 59.599998,
    "TQ1_TotalDay": 8.6,
-   "t": 1743.1
+   "t": 1757.8
   },
   {
    "TQ1_FlowAct": 2.0,
    "TQ1_Adding": true,
    "TQ1_Status": 1,
-   "t": 1743.1
+   "t": 1757.9
   },
   {
    "TQ1_Total": 59.799999,
    "TQ1_TotalDay": 8.8,
-   "t": 1743.5
+   "t": 1758.2
   },
   {
    "TQ1_Total": 59.799999,
    "TQ1_TotalDay": 8.8,
-   "t": 1746.5
+   "t": 1761.2
   },
   {
    "TQ1_FlowAct": 0.0,
    "TQ1_Adding": false,
    "TQ1_Status": 256,
-   "t": 1746.5
+   "t": 1761.3
   },
   {
    "TQ1_Total": 59.799999,
    "TQ1_TotalDay": 8.8,
-   "t": 1746.9
+   "t": 1761.6
   },
   {
    "TQ1_Total": 59.799999,
    "TQ1_TotalDay": 8.8,
-   "t": 1749.9
+   "t": 1764.6
   },
   {
    "TQ1_FlowAct": 0.0,
    "TQ1_Adding": false,
    "TQ1_Status": 256,
-   "t": 1749.9
+   "t": 1764.6
   }
  ],
  "restored": {
@@ -213,8 +213,8 @@
   "TQ1_RollOver": 1000000,
   "TQ1_PulseQty": 10.0
  },
- "when": "2026-12-27 04:36:10",
- "build": "DEVLIB_040229",
- "sources": "84c4feea697c",
- "library": "devlib 1.0, blocks c8dc832a3f80"
+ "when": "2026-12-31 03:08:59",
+ "build": "DEVLIB_023621",
+ "sources": "b2ca89d0739d",
+ "library": "devlib 1.0, blocks adcbc16bef49"
 }
