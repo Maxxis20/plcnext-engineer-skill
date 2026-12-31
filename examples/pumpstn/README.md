@@ -239,7 +239,8 @@ the task asks per pump:
 - **Counters**: run hours and starts (drive), starts today and in the last hour, pumped m3 and kWh (two `LibTotal`,
   total and today; the fixed pump's power is computed as sqrt(3) x 400 V x I x 0.85, the VSD's comes from the
   drive), anti-ragging cycles (30 min and total), thermal trips in 24 h, waits (rest, thermal reset, dry-run
-  retry, next start).
+  retry, next start). The run hours are right here: every drive block gets this example's step, at most 1 s, so the
+  known fault of the library's run hours with `TS` above 1 s (`../devlib/README.md`) does not reach it.
 - **Capacity**: each measurement from the station goes into a ring of 10; baseline = median of the first 10
   (and the median of the currents at the same moments becomes the baseline current); 10-start mean 15 % below
   the baseline = warning, 25 % = alarm. Until the baseline exists, the nominal values of `stations.json` stand in.

@@ -113,6 +113,15 @@ list shows every alarm that is active OR not acknowledged; the row is named "sta
 cannot work shows `ParLim`, the negative ones too (M6: `StartWin`, `MaintHrs`, `SpRate`, `DevLim`, `Hyst`, `BadLo`
 above `BadHi`; the positioner had them). Result files carry the date, `library` (devlib version and a fingerprint of the `Lib*` sources) and `sources`.
 
+**Known fault in this version: with `TS` above 1 s the run hours of `LibMotor` and `LibMotorVsd` run slow.** A call
+adds `TS` to a remainder and pays out at most one second of run time from it, and the number guard sets a remainder
+of 2 back to 0. So with `TS` up to 1 s the run hours are right, and with a given `TS` above 1 s (the block takes it up
+to 60 s) they run slow by the factor `TS`: 100 calls with the motor running add 100 s of run hours at `TS` 1, 2 and
+5 s, where the true run time is 100, 200 and 500 s (`runhours.py`, offline on the blocks of `src/` in the runner of
+the pump station, record `results/runhours.txt`; not shown on a controller). The demo plant (task 0.1 s) is not hit.
+Until the repair: call the motor blocks from a task of 1 s or faster, or take the run hours from the seconds of a
+counter of your own. The next version pays out whole seconds.
+
 **Known fault in this version: the level controller tracks on the outlet valve's OPENED limit switch alone.** The
 program sets `LIC01_TrkOn := NOT XV01_Opened`, so a switch that is wrong for one sample puts LIC01 to tracking at 0 %
 and its output starts again from 0. Offline, the whole program beside the same program without the wrong sample
