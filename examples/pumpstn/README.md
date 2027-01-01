@@ -86,6 +86,21 @@ repair (a later version, with a test that fails before it): compare with the flo
 that reference follow the flow until it has settled. Taking the rise time from the latest rise alone cures the
 first case, not the second.
 
+**Known fault in this version, a third case of the frozen-level check: a flow meter stuck at 0 that comes back.**
+Found on the controller (2027-01-01), shown offline (`offline/frozenmeter.py`, record `results/frozenmeter.txt`, on
+these sources). Test F16 holds the meter at 0 with a good status while 30 l/s flow in; the station finds it from
+the pressure and distrusts the meter. Then the meter comes back. The check takes the lowest meter flow of its window,
+and that is the stuck 0, so the meter's return counts as a rise of the pumped flow. The speed controller holds the
+level still: from the meter's return (trusted again at t 2531 s) the level reading moves 1.2 mm. Code 2 latches at
+t 2781 s, 250 s later. The level control then wants no pump, the well rises to 2.32 m and the float backup runs the
+station until an operator reset (`S1_OpReset`). The level transmitter was right the whole time: its reading within
+10.2 mm of the well's true level (its filter), its signal never bad. F16 does not look for this code, so it passes.
+On the controller it comes or not by whether the level happens to move 5 mm in that window: the records of build
+`PUMPSTN_040944` (`results/F16.json`) and the offline record (`results/F16.offline.json`) end F16 with `lt`, the run
+on the sources of this version (`results/2.0.0/F16.json`) does not. A test after F16 that does not reset starts with
+the station on its floats. The repair belongs to the repair of the case above, with its own rows: a truly frozen
+transmitter still found in the same time, also during a meter fault and right when the meter returns.
+
 ## Status
 
 On a Virtual PLCnext Control 2000 (x86, firmware 2026.6.1), PLCnext Engineer 2026.6, 2026-12-11. The first build
