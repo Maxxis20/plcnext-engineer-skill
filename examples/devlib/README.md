@@ -236,6 +236,11 @@ fault goes into the output as it is (it begins at once).
 before the fault counting as one of the three for the middle one; after a restart into a fault, in the third good
 call. 2.0.0 lets `Bad` go one call later after a fault in the run (the third good call at 0.5, 1 and 2 s, the
 seventh at 0.1 s); the rule comes in the next version.
+**Known fault of 2.0.0: after a restart into a sensor fault with `BadDly` 0, `Bad` goes in the SECOND good call, on
+two readings, and one wrong reading in that call comes through.** With `FiltT` 0 and the reading 30 % too high, `Pv`
+shows 80.0 instead of 50 for that call, 30 % too low 20.0, in calls of 0.1 s and of 1 s; a wrong first or third good
+reading does not show, and with `BadDly` 0.5 s none does (offline, `restartwrong.py`, record
+`results/restartwrong.txt`, these sources). The cover until the next version: `BadDly` above 0.
 
 **Per example:**
 - `devlib` (this folder): `gen.py` wires `TS := 0.1`, its task, into every instance. Unchanged by 2.0.0 while called
