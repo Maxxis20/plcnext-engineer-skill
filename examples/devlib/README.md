@@ -1316,8 +1316,16 @@ virtual controller the server is off and the firewall drops 4840 by default.
   the true time, up to 30 s. `LibPid` does not integrate it: the second call enters the controller bumpless (the
   integral is taken from the output), so its step never reaches the integral, and the output is the same as with
   that call counted 1 s (`gaploss.py` G2, bench tuning Kp 2, Ti 60, PV 48 standing, second call 5 s or 30 s late:
-  50.000, 10 s later 50.660, 300 s later 69.993 either way). The 30 s still reach `LibAnalog`'s filter, the delays
-  (never early) and the totals (the true time).
+  50.000, 10 s later 50.660, 300 s later 69.993 either way). `LibAnalog`'s filter does not take them either: the
+  first calls after a start show the signal as it is, so with `FiltT` 2 s and the signal going from 20 to 80 % at a
+  second call 30 s (or 5 s) late, `Pv` is 80.0 from the second call on, the same as with that call counted 1 s. The
+  delays and the totals do take the whole time: in that call `LibTotal` at 10 units per s adds 50 units (5 s late)
+  or 300 (30 s late), the run hours of `LibMotor` and `LibMotorVsd` add 5 or 30 s, and `H` of `LibAnalog`
+  (`DlyHL` 5 s, the value above `LimH` from the first call on) comes 0.1 s after the second call in both (never
+  early: the true time had passed). Record `secondlate.py`, `results/secondlate.txt` (offline, these sources).
+  Until 2027-01-01 this paragraph said the 30 s reach the filter; the print line of `gaploss.py` and with it line
+  G2 of `results/gaploss.txt` still say "filter" and are wrong in that word (script and record unchanged, corrected
+  with the next version).
 - **Not covered: a task whose calls come late again and again, and two wrong readings behind one gap.** Every late
   call is a pause, and D stands still for two calls behind it with its old value frozen in the output; the third
   call starts D from the middle one of three, and with two of the three wrong that is a wrong value. Its kick then
