@@ -263,6 +263,14 @@ What some tests prove less than they look:
   (10.1 / 37.6 s) and what a relay with hysteresis reads (lower `Ku`, longer `Tu`: 6.70 / 47.8 s).
 - T12 "restart keeps ...": offline the simulator copies the `VAR RETAIN` variables over the restart itself; only
   the controller run is a real test of retention.
+- The restart of T12 and G8 on the controller (found 2027-01-01, by reading the records): `bench.py` `restart()`
+  checks only the return code of `pxe.sh warmstart`, and the records `results/rest/T12.json` (`PIDTUNE_034309`) and
+  `results/rest/G8.json` (`PIDTUNE_205841`) carry no controller clock. Whether the program was restarted cannot be
+  told from them: not shown void, not shown either. The same command did not take twice in the device library's
+  runs (the program ran on and the command returned 0; `examples/devlib`, "Known fault of the records: A4D's warm
+  start"). In T12 the 15 checks "restart keeps ..." need the restart, and so does the claim "Undo after a restart"
+  of the three Undo checks after it (they pass without one as well); the other 18 checks come before the restart and
+  do not need it. In G8 both checks (Kp and Ti after the restart) need it.
 - T12 "`a` < 2 `h`" and T13a: `AMP` in their result data is the last valid result's (TuneCore writes `Amp` only
   with a result); the rejected swing is not exposed, so T13a shows reason 10 and no number for the swing.
 

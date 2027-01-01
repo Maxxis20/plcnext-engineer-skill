@@ -29,13 +29,14 @@ block refuses a parameter or a signal that is NaN, +-infinity or beyond 1.1E12, 
 signal that is bad in the first call after a start is bad at once. Tests A4B, A4C, A4N and A4D pass on it; each of
 them fails on the blocks as they were before the guards (`DEVLIB_120552`: those blocks with this program and its
 test hooks, `results/old-blocks/`). The whole suite was run again on it (table); `guardcheck.py` passes offline
-and fails on the blocks of the build before this one (`DEVLIB_105048`).
+and fails on the blocks of the build before this one (`DEVLIB_105048`). (A4D's last check, the retained copy over
+a warm start, was void in that run: see "Known fault of the records: A4D's warm start" below the result table.)
 
 **Builds of 2026-12-27.** `DEVLIB_040229`, the sources of this folder (sources `84c4feea697c`, blocks
 `c8dc832a3f80`): the whole suite, 71 of 71 pass (table; `results/P12/tests.log`). `DEVLIB_051052`, the same sources
 built as the test build, with OPC UA visibility "all" and the plain law `LibPidRef` beside `TP1`
 (`OPCUA_VISIBILITY=all DEVLIB_REF=1 python3 gen.py`; sources `5b61dca6db6a`): A4D (`memtest.py`) and A6M
-(`midtest.py`) pass. After these runs the sources changed in comments only (numbers of internal findings taken
+(`midtest.py`) pass (A4D's warm-start check is void: "Known fault of the records: A4D's warm start"). After these runs the sources changed in comments only (numbers of internal findings taken
 out; without comments the code is the same): sources now `ba37fa649447`, blocks `340bc288b80c`. The test build
 of these sources (sources `d964d6065eb4`, blocks `729cf2ed90a9`; the records carry no build name):
 SBS, JMP, WRI, WRN and WR2 (`sidebyside.py`) pass (`results/P12/sbs.log`). `DEVLIB_161923`, the control build: that
@@ -47,7 +48,8 @@ build), not those of the folder at the time of the test. All records of these bu
 **Build `DEVLIB_023621` (2026-12-31): the start of three values, with the final pause rule and no wait after a fault** (sources `b2ca89d0739d`, blocks `adcbc16bef49`;
 section "The start of three values"). `tests.py all`: 71 of 71 pass (table). A4D (`memtest.py`, the memory writes
 from outside) is not part of `all`: it needs the test build with OPC UA visibility "all" and was not run on these
-blocks; its row stays from `DEVLIB_051052` (2026-12-27, the blocks before). The new memories are checked offline
+blocks; its row stays from `DEVLIB_051052` (2026-12-27, the blocks before). Its last check, the retained copy
+over a warm start, is void: see "Known fault of the records: A4D's warm start" below the result table. The new memories are checked offline
 instead (`startcheck.py`, `guardcheck.py`). The blocks were changed three times before this build (section "The start
 of three values"): earlier builds of the same day had the first pause rule (`DEVLIB_114312`: more than 1 s of real
 time was a pause, so every call of a task slower than 1 s) and the wait after a fault (`DEVLIB_191547`), and
@@ -698,6 +700,23 @@ All rows are of `DEVLIB_023621` (2026-12-31, this version's blocks) except A4D: 
 and ran on `DEVLIB_051052` (2026-12-27, the blocks before the start of three values), as its build column says; it
 was not run again on this version.
 
+**Known fault of the records: A4D's warm start (found 2027-01-01, by reading the records).** The check "Kp no
+number over a warm start: the block's retained copy zgKp 2.7, Out a number, ParLim" of the shipped A4D record
+(`results/A4D.json`, the same file as `results/P12/A4D.json`, `DEVLIB_051052`) is VOID. Every sample carries the
+controller time `t` (`M.UPMS`, counted from the start of the program and not retained): the last stimulus before
+the warm start is at 2368.9 s, the check reads 2451.8 s. The program was not restarted; the cockpit's Stop did
+not take, and `pxe.sh warmstart` still returned 0, which is all `memtest.py` checked. So what the check claims, that
+the block takes its retained copy after a warm start while `Kp` is no number in every call, is NOT shown on a
+controller for this version. The same check was void in the A4D run on `DEVLIB_125101` named above (t 215.4 s
+before, 299.2 s after). The other checks of A4D need no restart and stand: the 976 writes into the memory of the
+blocks, the memories and page values afterwards, the references, the motor that stays off and the two measurements;
+they all come before the warm start in the record. The counts "71 of 71" in this README are those of `tests.py all`,
+which A4D is not part of. The other restart tests here show their restart in the record: RST and RST5 check that a
+plain test input is back at its initial value, and `t` drops in every warm start of A4B and A4C (A4B: from 24.6 to
+23.0 s, then from at least 23.0 to 23.1 s; a program that ran on would read at least 13 s more, the 8 s `pxe.sh` waits
+after Start and the 5 s the test waits; A4C: from above 434 to 20.6 s). The published `examples/pumpstn` F15 stops
+when its marker `RSTMARK` is still set after the restart.
+
 ## History: failures, findings and changed checks
 
 In the order they happened; each earlier result was on an earlier build.
@@ -1027,7 +1046,8 @@ running and the totaliser counting, the drive again with `SpdDevLim` 0). `A4D` (
 blocks, with the plant running, a test drive running at 80 %, a fail-open test valve at 60 %, a test motor
 stopped in Auto and a test measurement at 75 % with a 60 s filter: the references stay, the motor stays off, the
 test measurement stays at 75 % without LL and the tank level `LT01` at its measurement; then `LIC01`'s `Kp` 2.7, its pin no number over a warm
-start: the block's retained `zgKp` read back over OPC UA is 2.7).
+start: the block's retained `zgKp` read back over OPC UA is 2.7; this last part is void in the shipped record, see
+"Known fault of the records: A4D's warm start").
 `guardcheck.py` (offline, the pump station's ST runner): every copy starts at its pin's default, also with the pin
 no number in the first call; analog limits and `DevLim` parked at +-1E30 kept, no alarm, no `ParLim`; the
 totaliser at its largest legal gain (just below 1E8 units a call) through both roll-overs, 300 calls: the totals
@@ -1056,7 +1076,8 @@ virtual controller the server is off and the firewall drops 4840 by default.
 - A NaN written into a block's input pin over OPC UA: `MAIN` writes the pin again in every call; A4C part 2 puts
   the NaN there in the call itself instead.
 - Retention of the analog and PID blocks themselves: inside they keep only the last good parameter numbers
-  (`zg<pin>`, read back after a warm start for `LIC01`'s `Kp` in A4D); their operator values are the caller's
+  (`zg<pin>`; A4D's read-back after a warm start for `LIC01`'s `Kp` is void, the program was not restarted: see
+"Known fault of the records: A4D's warm start"); their operator values are the caller's
   (tested through `MAIN` in `RST`).
 - A block called in a task of another interval with the wrong `TS`.
 - Two browsers on the page at once (the shared selection); the page on a small screen.
