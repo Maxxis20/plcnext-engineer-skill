@@ -241,6 +241,23 @@ two readings, and one wrong reading in that call comes through.** With `FiltT` 0
 shows 80.0 instead of 50 for that call, 30 % too low 20.0, in calls of 0.1 s and of 1 s; a wrong first or third good
 reading does not show, and with `BadDly` 0.5 s none does (offline, `restartwrong.py`, record
 `results/restartwrong.txt`, these sources). The cover until the next version: `BadDly` above 0.
+**Known fault of 2.0.0: behind a sensor fault in the run with `FiltT` above 0, `Pv` goes on from the value held
+through the fault, so when the process moved during the fault a part of the OLD value is still in `Pv` when `Bad`
+goes, with every reading right and with the defaults.** The filter is held through the fault and is fed again from
+the first good call on (the middle one of three in that call is one of the two raw values kept from before the
+fault). An integrating level, `LibPid` in Auto with a safe value of 30 %, a load of +15 or -15 % from 10 s before a
+fault of 30 s, two tunings, `Td` 0 and 10 s, calls of 0.1 and 1 s: with the defaults (`FiltT` 2, `BadDly` 0.5) and
+every reading right, `Pv` in the call in which `Bad` goes is up to 16.1 % of the span off the true level at 0.1 s and
+8.9 % at 1 s, and the output steps by up to 29.9 % (0.1 s) and 55.6 % (1 s, `Td` 10) in one call, where the plain law
+on clean readings steps by 4.3 % at most. Over `BadDly` 0 and 0.5: every reading right up to 20.5 % off (`FiltT` 2)
+and 22.7 % (`FiltT` 10); one reading 30 % wrong in good call 1, 2 or 3, both signs: 22.3 % and 23.7 %, the output
+step up to 56.3 %. `FiltT` 0 covers right readings in `Pv` (0.7 % off at most), but the output
+still steps by up to 17.6 % in one call there where the plain law steps 4.3 % (an integrating level, load -15,
+`Kp` 4 `Ti` 120 s, `Td` 10, `BadDly` 0.5, calls of 1 s); the cause is the D part: the same row with `Td` 0 steps
+3.6 %, as the plain law (how within the D part: not looked at). It does not cover one wrong reading in the first good
+call with `BadDly` 0 (21.9 % off, step 70.0 %) (offline, `filterfault.py`, record `results/filterfault.txt`, these
+sources, every row and the worst row of each group named there). The next version begins the filter anew behind a
+fault, at the first middle one of three good readings since it.
 
 **Per example:**
 - `devlib` (this folder): `gen.py` wires `TS := 0.1`, its task, into every instance. Unchanged by 2.0.0 while called
