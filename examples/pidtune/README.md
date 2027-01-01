@@ -206,6 +206,14 @@ tests keep the builds above. (Earlier builds had the first pause rule, `PIDTUNE_
 variable was not set, and a controller run now refuses to start without it. Their records are replaced.) Numbers in the result files are kept to 7
 significant digits.
 
+DevLib 2.0.0 (the common form of 2026-12-31, as repaired): `LibPid` as in `../devlib` 2.0.0, build `PIDTUNE_005608`
+(2027-01-01 00:59 to 01:21, sources `7ff5aca19661`, blocks `9ff787d45e2d` as the controller reports them, the same as
+the tree). Every `LibPid` call of this example gets `TS := DTS`, so the block counts that step as given. T1..T12 pass
+in one run, 12 of 12, on the virtual controller named in each record; records in `results/2.0.0/`
+(`PIDTUNE_RES=results/2.0.0`) with the run log `tests.log`. The `commit` field of a record names a commit of the author's working repository, not of this one;
+the build is named by its `sources` and `library` fingerprints. The 2.0.0 records carry three values there, as
+that head moved during the run; their fingerprints are one build. The records in `results/rest` stay those of the builds above.
+
 Two faults of the test scripts, found on the controller and repaired; their failed records are kept beside the
 new ones:
 
@@ -264,13 +272,14 @@ What some tests prove less than they look:
 - T12 "restart keeps ...": offline the simulator copies the `VAR RETAIN` variables over the restart itself; only
   the controller run is a real test of retention.
 - The restart of T12 and G8 on the controller (found 2027-01-01, by reading the records): `bench.py` `restart()`
-  checks only the return code of `pxe.sh warmstart`, and the records `results/rest/T12.json` (`PIDTUNE_034309`) and
-  `results/rest/G8.json` (`PIDTUNE_205841`) carry no controller clock. Whether the program was restarted cannot be
-  told from them: not shown void, not shown either. The same command did not take twice in the device library's
-  runs (the program ran on and the command returned 0; `examples/devlib`, "Known fault of the records: A4D's warm
-  start"). In T12 the 15 checks "restart keeps ..." need the restart, and so does the claim "Undo after a restart"
-  of the three Undo checks after it (they pass without one as well); the other 18 checks come before the restart and
-  do not need it. In G8 both checks (Kp and Ti after the restart) need it.
+  checks only the return code of `pxe.sh warmstart`, and the records `results/2.0.0/T12.json` (`PIDTUNE_005608`),
+  `results/rest/T12.json` (`PIDTUNE_034309`) and `results/rest/G8.json` (`PIDTUNE_205841`) carry no controller
+  clock. Whether the program was restarted cannot be told from them: not shown void, not shown either. The same
+  command did not take in runs of the device library (the program ran on and the command returned 0; `../devlib`,
+  "Known fault of the records: A4D's warm start"). In T12 the 15 checks "restart keeps ..." need the restart, and so
+  does the claim "Undo after a restart" of the three Undo checks after it (they pass without one as well); the
+  other 18 checks come before the restart and do not need it. In G8 both checks (Kp and Ti after the restart) need
+  it. This example was not run again for 2.0.0 after the device library's restart proof was added.
 - T12 "`a` < 2 `h`" and T13a: `AMP` in their result data is the last valid result's (TuneCore writes `Amp` only
   with a result); the rejected swing is not exposed, so T13a shows reason 10 and no number for the swing.
 

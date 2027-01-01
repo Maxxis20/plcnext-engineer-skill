@@ -1,0 +1,420 @@
+{
+ "test": "P2",
+ "what": "Man 40 % with Pv 10 off Sp -> Auto; Auto -> Man: output step < 0.5 % at both",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Man -> Auto step < 0.5",
+   "ok": true,
+   "value": 0.01667
+  },
+  {
+   "check": "Auto -> Man step < 0.5",
+   "ok": true,
+   "value": 0.016666
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 894.7,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 895.0,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 60.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 895.6,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 897.2,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 899.2,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TP1_Out": 40.0,
+   "t": 896.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 896.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 896.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 896.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 896.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 896.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 896.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 896.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 896.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 896.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 896.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 896.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 897.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 897.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Mode": 1,
+   "t": 897.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 897.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 897.3
+  },
+  {
+   "TP1_Out": 40.016666,
+   "TP1_Mode": 2,
+   "t": 897.4
+  },
+  {
+   "TP1_Out": 40.033333,
+   "TP1_Mode": 2,
+   "t": 897.5
+  },
+  {
+   "TP1_Out": 40.049999,
+   "TP1_Mode": 2,
+   "t": 897.6
+  },
+  {
+   "TP1_Out": 40.066666,
+   "TP1_Mode": 2,
+   "t": 897.7
+  },
+  {
+   "TP1_Out": 40.066666,
+   "TP1_Mode": 2,
+   "t": 897.7
+  },
+  {
+   "TP1_Out": 40.083332,
+   "TP1_Mode": 2,
+   "t": 897.8
+  },
+  {
+   "TP1_Out": 40.099998,
+   "TP1_Mode": 2,
+   "t": 897.9
+  },
+  {
+   "TP1_Out": 40.116665,
+   "TP1_Mode": 2,
+   "t": 898.0
+  },
+  {
+   "TP1_Out": 40.116665,
+   "TP1_Mode": 2,
+   "t": 898.0
+  },
+  {
+   "TP1_Out": 40.133335,
+   "TP1_Mode": 2,
+   "t": 898.1
+  },
+  {
+   "TP1_Out": 40.150002,
+   "TP1_Mode": 2,
+   "t": 898.2
+  },
+  {
+   "TP1_Out": 40.166668,
+   "TP1_Mode": 2,
+   "t": 898.3
+  },
+  {
+   "TP1_Out": 40.166668,
+   "TP1_Mode": 2,
+   "t": 898.3
+  },
+  {
+   "TP1_Out": 40.183334,
+   "TP1_Mode": 2,
+   "t": 898.4
+  },
+  {
+   "TP1_Out": 40.200001,
+   "TP1_Mode": 2,
+   "t": 898.5
+  },
+  {
+   "TP1_Out": 40.216667,
+   "TP1_Mode": 2,
+   "t": 898.6
+  },
+  {
+   "TP1_Out": 40.233334,
+   "TP1_Mode": 2,
+   "t": 898.7
+  },
+  {
+   "TP1_Out": 40.233334,
+   "TP1_Mode": 2,
+   "t": 898.7
+  },
+  {
+   "TP1_Out": 40.25,
+   "TP1_Mode": 2,
+   "t": 898.8
+  },
+  {
+   "TP1_Out": 40.266666,
+   "TP1_Mode": 2,
+   "t": 898.9
+  },
+  {
+   "TP1_Out": 40.266666,
+   "TP1_Mode": 2,
+   "t": 898.9
+  },
+  {
+   "TP1_Out": 40.283333,
+   "TP1_Mode": 2,
+   "t": 899.0
+  },
+  {
+   "TP1_Out": 40.299999,
+   "TP1_Mode": 2,
+   "t": 899.1
+  },
+  {
+   "TP1_Out": 40.316666,
+   "TP1_Mode": 2,
+   "t": 899.2
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 2,
+   "t": 899.3
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 899.4
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 899.4
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 899.5
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 899.6
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 899.7
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 899.8
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 899.8
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 899.9
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 900.0
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 900.1
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 900.1
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 900.2
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 900.3
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 900.4
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 900.4
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 900.5
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 900.6
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 900.7
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 900.8
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 900.8
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 900.9
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 901.0
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 901.1
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 901.1
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 901.2
+  }
+ ],
+ "restored": {
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2027-01-01 02:04:34",
+ "build": "DEVLIB_014552",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "6120fd6b175c",
+ "library": "devlib 2.0.0, blocks 1ffa35068b0a"
+}

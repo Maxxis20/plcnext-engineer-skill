@@ -1,0 +1,9 @@
+made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+task 0.10 s, every 4th call 1 s late, Td 10, two wrong readings +30 behind one gap: process off the clean run 10.23 % (hold) / 1.26 % (hold cut)
+task 0.10 s, every 4th call 1 s late, Td 10, two wrong readings -30 behind one gap: process off the clean run 10.23 % (hold) / 1.26 % (hold cut)
+task 0.10 s, every 4th call 1 s late, Td 30, two wrong readings +30 behind one gap: process off the clean run 20.30 % (hold) / 2.11 % (hold cut)
+task 0.10 s, every 4th call 1 s late, Td 30, two wrong readings -30 behind one gap: process off the clean run 20.30 % (hold) / 2.11 % (hold cut)
+task 0.02 s, every 4th call 1 s late, Td 10, two wrong readings +30 behind one gap: process off the clean run 25.41 % (hold) / 1.31 % (hold cut)
+task 0.02 s, every 4th call 1 s late, Td 10, two wrong readings -30 behind one gap: process off the clean run 25.41 % (hold) / 1.31 % (hold cut)
+task 0.02 s, every 4th call 1 s late, Td 30, two wrong readings +30 behind one gap: process off the clean run 38.03 % (hold) / 2.06 % (hold cut)
+task 0.02 s, every 4th call 1 s late, Td 30, two wrong readings -30 behind one gap: process off the clean run 38.03 % (hold) / 2.06 % (hold cut)

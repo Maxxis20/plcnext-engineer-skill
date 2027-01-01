@@ -1,0 +1,1221 @@
+{
+ "test": "M5",
+ "what": "since-service hours 3999.95, run 4 min: MaintDue; OpSvcDone resets since-service only",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "MaintDue within 4 min",
+   "ok": true,
+   "value": 4000.0
+  },
+  {
+   "check": "since-service reset",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "totals kept",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TM1_AutoCmd",
+    "TM1_FbLoss",
+    "TM1_FbTime",
+    "TM1_LocRem",
+    "TM1_LocStart",
+    "TM1_LocStop",
+    "TM1_MaintHrs",
+    "TM1_MaxStarts",
+    "TM1_OpMode",
+    "TM1_OvlOk",
+    "TM1_Perm1",
+    "TM1_PrcIlk1",
+    "TM1_PrcIlk2",
+    "TM1_RunFb",
+    "TM1_SafIlk1",
+    "TM1_SetHrs",
+    "TM1_SetHrsSvc",
+    "TM1_SetStartSvc",
+    "TM1_SetStarts",
+    "TM1_Sim",
+    "TM1_StartWin"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 302.0,
+   "set": {
+    "TM1_AutoCmd": false,
+    "TM1_RunFb": false,
+    "TM1_OvlOk": true,
+    "TM1_LocRem": true,
+    "TM1_LocStart": false,
+    "TM1_LocStop": true,
+    "TM1_SafIlk1": true,
+    "TM1_PrcIlk1": true,
+    "TM1_PrcIlk2": true,
+    "TM1_Perm1": true,
+    "TM1_Sim": false,
+    "TM1_OpMode": 0,
+    "TM1_FbTime": 5.0,
+    "TM1_FbLoss": 1.0,
+    "TM1_MaxStarts": 0,
+    "TM1_StartWin": 3600.0
+   }
+  },
+  {
+   "t": 302.0,
+   "set": {
+    "TM1_OpReset": true
+   }
+  },
+  {
+   "t": 302.6,
+   "set": {
+    "TM1_SetHrs": 12000.0,
+    "TM1_SetHrsSvc": 3999.95,
+    "TM1_SetStarts": 500,
+    "TM1_SetStartSvc": 40,
+    "TM1_MaintHrs": 4000.0
+   }
+  },
+  {
+   "t": 302.6,
+   "set": {
+    "TM1_CntSet": true
+   }
+  },
+  {
+   "t": 302.6,
+   "set": {
+    "TM1_OpMode": 1,
+    "TM1_RunFb": true
+   }
+  },
+  {
+   "t": 302.7,
+   "set": {
+    "TM1_OpStart": true
+   }
+  },
+  {
+   "t": 483.3,
+   "set": {
+    "TM1_OpStop": true,
+    "TM1_RunFb": false
+   }
+  },
+  {
+   "t": 483.4,
+   "set": {
+    "TM1_OpSvcDone": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TM1_RunHrs": 12000.0,
+   "TM1_RunHrsSvc": 3999.949951,
+   "TM1_MaintDue": false,
+   "t": 302.7
+  },
+  {
+   "TM1_RunHrs": 12000.0,
+   "TM1_RunHrsSvc": 3999.950195,
+   "TM1_MaintDue": false,
+   "t": 303.7
+  },
+  {
+   "TM1_RunHrs": 12000.0,
+   "TM1_RunHrsSvc": 3999.950439,
+   "TM1_MaintDue": false,
+   "t": 304.7
+  },
+  {
+   "TM1_RunHrs": 12000.000977,
+   "TM1_RunHrsSvc": 3999.950928,
+   "TM1_MaintDue": false,
+   "t": 305.8
+  },
+  {
+   "TM1_RunHrs": 12000.000977,
+   "TM1_RunHrsSvc": 3999.951172,
+   "TM1_MaintDue": false,
+   "t": 306.8
+  },
+  {
+   "TM1_RunHrs": 12000.000977,
+   "TM1_RunHrsSvc": 3999.951416,
+   "TM1_MaintDue": false,
+   "t": 307.8
+  },
+  {
+   "TM1_RunHrs": 12000.001953,
+   "TM1_RunHrsSvc": 3999.95166,
+   "TM1_MaintDue": false,
+   "t": 308.8
+  },
+  {
+   "TM1_RunHrs": 12000.001953,
+   "TM1_RunHrsSvc": 3999.951904,
+   "TM1_MaintDue": false,
+   "t": 309.9
+  },
+  {
+   "TM1_RunHrs": 12000.001953,
+   "TM1_RunHrsSvc": 3999.952148,
+   "TM1_MaintDue": false,
+   "t": 310.9
+  },
+  {
+   "TM1_RunHrs": 12000.001953,
+   "TM1_RunHrsSvc": 3999.952393,
+   "TM1_MaintDue": false,
+   "t": 311.9
+  },
+  {
+   "TM1_RunHrs": 12000.001953,
+   "TM1_RunHrsSvc": 3999.952881,
+   "TM1_MaintDue": false,
+   "t": 312.9
+  },
+  {
+   "TM1_RunHrs": 12000.00293,
+   "TM1_RunHrsSvc": 3999.953125,
+   "TM1_MaintDue": false,
+   "t": 314.0
+  },
+  {
+   "TM1_RunHrs": 12000.00293,
+   "TM1_RunHrsSvc": 3999.953369,
+   "TM1_MaintDue": false,
+   "t": 315.0
+  },
+  {
+   "TM1_RunHrs": 12000.00293,
+   "TM1_RunHrsSvc": 3999.953613,
+   "TM1_MaintDue": false,
+   "t": 316.0
+  },
+  {
+   "TM1_RunHrs": 12000.004883,
+   "TM1_RunHrsSvc": 3999.953857,
+   "TM1_MaintDue": false,
+   "t": 317.0
+  },
+  {
+   "TM1_RunHrs": 12000.004883,
+   "TM1_RunHrsSvc": 3999.954102,
+   "TM1_MaintDue": false,
+   "t": 318.1
+  },
+  {
+   "TM1_RunHrs": 12000.004883,
+   "TM1_RunHrsSvc": 3999.954346,
+   "TM1_MaintDue": false,
+   "t": 319.1
+  },
+  {
+   "TM1_RunHrs": 12000.004883,
+   "TM1_RunHrsSvc": 3999.954834,
+   "TM1_MaintDue": false,
+   "t": 320.1
+  },
+  {
+   "TM1_RunHrs": 12000.004883,
+   "TM1_RunHrsSvc": 3999.955078,
+   "TM1_MaintDue": false,
+   "t": 321.1
+  },
+  {
+   "TM1_RunHrs": 12000.005859,
+   "TM1_RunHrsSvc": 3999.955322,
+   "TM1_MaintDue": false,
+   "t": 322.2
+  },
+  {
+   "TM1_RunHrs": 12000.005859,
+   "TM1_RunHrsSvc": 3999.955566,
+   "TM1_MaintDue": false,
+   "t": 323.2
+  },
+  {
+   "TM1_RunHrs": 12000.005859,
+   "TM1_RunHrsSvc": 3999.955811,
+   "TM1_MaintDue": false,
+   "t": 324.2
+  },
+  {
+   "TM1_RunHrs": 12000.006836,
+   "TM1_RunHrsSvc": 3999.956055,
+   "TM1_MaintDue": false,
+   "t": 325.2
+  },
+  {
+   "TM1_RunHrs": 12000.006836,
+   "TM1_RunHrsSvc": 3999.956299,
+   "TM1_MaintDue": false,
+   "t": 326.3
+  },
+  {
+   "TM1_RunHrs": 12000.006836,
+   "TM1_RunHrsSvc": 3999.956787,
+   "TM1_MaintDue": false,
+   "t": 327.3
+  },
+  {
+   "TM1_RunHrs": 12000.006836,
+   "TM1_RunHrsSvc": 3999.957031,
+   "TM1_MaintDue": false,
+   "t": 328.3
+  },
+  {
+   "TM1_RunHrs": 12000.006836,
+   "TM1_RunHrsSvc": 3999.957275,
+   "TM1_MaintDue": false,
+   "t": 329.3
+  },
+  {
+   "TM1_RunHrs": 12000.007812,
+   "TM1_RunHrsSvc": 3999.95752,
+   "TM1_MaintDue": false,
+   "t": 330.4
+  },
+  {
+   "TM1_RunHrs": 12000.007812,
+   "TM1_RunHrsSvc": 3999.957764,
+   "TM1_MaintDue": false,
+   "t": 331.4
+  },
+  {
+   "TM1_RunHrs": 12000.007812,
+   "TM1_RunHrsSvc": 3999.958008,
+   "TM1_MaintDue": false,
+   "t": 332.4
+  },
+  {
+   "TM1_RunHrs": 12000.008789,
+   "TM1_RunHrsSvc": 3999.958252,
+   "TM1_MaintDue": false,
+   "t": 333.4
+  },
+  {
+   "TM1_RunHrs": 12000.008789,
+   "TM1_RunHrsSvc": 3999.958496,
+   "TM1_MaintDue": false,
+   "t": 334.4
+  },
+  {
+   "TM1_RunHrs": 12000.008789,
+   "TM1_RunHrsSvc": 3999.958984,
+   "TM1_MaintDue": false,
+   "t": 335.5
+  },
+  {
+   "TM1_RunHrs": 12000.008789,
+   "TM1_RunHrsSvc": 3999.959229,
+   "TM1_MaintDue": false,
+   "t": 336.5
+  },
+  {
+   "TM1_RunHrs": 12000.008789,
+   "TM1_RunHrsSvc": 3999.959473,
+   "TM1_MaintDue": false,
+   "t": 337.5
+  },
+  {
+   "TM1_RunHrs": 12000.009766,
+   "TM1_RunHrsSvc": 3999.959717,
+   "TM1_MaintDue": false,
+   "t": 338.5
+  },
+  {
+   "TM1_RunHrs": 12000.009766,
+   "TM1_RunHrsSvc": 3999.960205,
+   "TM1_MaintDue": false,
+   "t": 339.6
+  },
+  {
+   "TM1_RunHrs": 12000.010742,
+   "TM1_RunHrsSvc": 3999.960449,
+   "TM1_MaintDue": false,
+   "t": 340.6
+  },
+  {
+   "TM1_RunHrs": 12000.010742,
+   "TM1_RunHrsSvc": 3999.960938,
+   "TM1_MaintDue": false,
+   "t": 341.6
+  },
+  {
+   "TM1_RunHrs": 12000.010742,
+   "TM1_RunHrsSvc": 3999.961182,
+   "TM1_MaintDue": false,
+   "t": 342.6
+  },
+  {
+   "TM1_RunHrs": 12000.010742,
+   "TM1_RunHrsSvc": 3999.961426,
+   "TM1_MaintDue": false,
+   "t": 343.7
+  },
+  {
+   "TM1_RunHrs": 12000.010742,
+   "TM1_RunHrsSvc": 3999.96167,
+   "TM1_MaintDue": false,
+   "t": 344.7
+  },
+  {
+   "TM1_RunHrs": 12000.012695,
+   "TM1_RunHrsSvc": 3999.961914,
+   "TM1_MaintDue": false,
+   "t": 345.7
+  },
+  {
+   "TM1_RunHrs": 12000.012695,
+   "TM1_RunHrsSvc": 3999.962158,
+   "TM1_MaintDue": false,
+   "t": 346.7
+  },
+  {
+   "TM1_RunHrs": 12000.012695,
+   "TM1_RunHrsSvc": 3999.962402,
+   "TM1_MaintDue": false,
+   "t": 347.8
+  },
+  {
+   "TM1_RunHrs": 12000.013672,
+   "TM1_RunHrsSvc": 3999.962891,
+   "TM1_MaintDue": false,
+   "t": 348.8
+  },
+  {
+   "TM1_RunHrs": 12000.013672,
+   "TM1_RunHrsSvc": 3999.963135,
+   "TM1_MaintDue": false,
+   "t": 349.8
+  },
+  {
+   "TM1_RunHrs": 12000.013672,
+   "TM1_RunHrsSvc": 3999.963379,
+   "TM1_MaintDue": false,
+   "t": 350.8
+  },
+  {
+   "TM1_RunHrs": 12000.013672,
+   "TM1_RunHrsSvc": 3999.963623,
+   "TM1_MaintDue": false,
+   "t": 351.9
+  },
+  {
+   "TM1_RunHrs": 12000.013672,
+   "TM1_RunHrsSvc": 3999.963867,
+   "TM1_MaintDue": false,
+   "t": 352.9
+  },
+  {
+   "TM1_RunHrs": 12000.014648,
+   "TM1_RunHrsSvc": 3999.964111,
+   "TM1_MaintDue": false,
+   "t": 353.9
+  },
+  {
+   "TM1_RunHrs": 12000.014648,
+   "TM1_RunHrsSvc": 3999.964355,
+   "TM1_MaintDue": false,
+   "t": 354.9
+  },
+  {
+   "TM1_RunHrs": 12000.014648,
+   "TM1_RunHrsSvc": 3999.964844,
+   "TM1_MaintDue": false,
+   "t": 355.9
+  },
+  {
+   "TM1_RunHrs": 12000.015625,
+   "TM1_RunHrsSvc": 3999.965088,
+   "TM1_MaintDue": false,
+   "t": 357.0
+  },
+  {
+   "TM1_RunHrs": 12000.015625,
+   "TM1_RunHrsSvc": 3999.965332,
+   "TM1_MaintDue": false,
+   "t": 358.0
+  },
+  {
+   "TM1_RunHrs": 12000.015625,
+   "TM1_RunHrsSvc": 3999.965576,
+   "TM1_MaintDue": false,
+   "t": 359.0
+  },
+  {
+   "TM1_RunHrs": 12000.015625,
+   "TM1_RunHrsSvc": 3999.96582,
+   "TM1_MaintDue": false,
+   "t": 360.0
+  },
+  {
+   "TM1_RunHrs": 12000.015625,
+   "TM1_RunHrsSvc": 3999.966064,
+   "TM1_MaintDue": false,
+   "t": 361.1
+  },
+  {
+   "TM1_RunHrs": 12000.016602,
+   "TM1_RunHrsSvc": 3999.966309,
+   "TM1_MaintDue": false,
+   "t": 362.1
+  },
+  {
+   "TM1_RunHrs": 12000.016602,
+   "TM1_RunHrsSvc": 3999.966553,
+   "TM1_MaintDue": false,
+   "t": 363.1
+  },
+  {
+   "TM1_RunHrs": 12000.016602,
+   "TM1_RunHrsSvc": 3999.967041,
+   "TM1_MaintDue": false,
+   "t": 364.1
+  },
+  {
+   "TM1_RunHrs": 12000.017578,
+   "TM1_RunHrsSvc": 3999.967285,
+   "TM1_MaintDue": false,
+   "t": 365.2
+  },
+  {
+   "TM1_RunHrs": 12000.017578,
+   "TM1_RunHrsSvc": 3999.967529,
+   "TM1_MaintDue": false,
+   "t": 366.2
+  },
+  {
+   "TM1_RunHrs": 12000.017578,
+   "TM1_RunHrsSvc": 3999.967773,
+   "TM1_MaintDue": false,
+   "t": 367.2
+  },
+  {
+   "TM1_RunHrs": 12000.017578,
+   "TM1_RunHrsSvc": 3999.968018,
+   "TM1_MaintDue": false,
+   "t": 368.2
+  },
+  {
+   "TM1_RunHrs": 12000.017578,
+   "TM1_RunHrsSvc": 3999.968262,
+   "TM1_MaintDue": false,
+   "t": 369.3
+  },
+  {
+   "TM1_RunHrs": 12000.018555,
+   "TM1_RunHrsSvc": 3999.968506,
+   "TM1_MaintDue": false,
+   "t": 370.3
+  },
+  {
+   "TM1_RunHrs": 12000.018555,
+   "TM1_RunHrsSvc": 3999.968994,
+   "TM1_MaintDue": false,
+   "t": 371.3
+  },
+  {
+   "TM1_RunHrs": 12000.018555,
+   "TM1_RunHrsSvc": 3999.969238,
+   "TM1_MaintDue": false,
+   "t": 372.3
+  },
+  {
+   "TM1_RunHrs": 12000.019531,
+   "TM1_RunHrsSvc": 3999.969482,
+   "TM1_MaintDue": false,
+   "t": 373.4
+  },
+  {
+   "TM1_RunHrs": 12000.019531,
+   "TM1_RunHrsSvc": 3999.969727,
+   "TM1_MaintDue": false,
+   "t": 374.4
+  },
+  {
+   "TM1_RunHrs": 12000.019531,
+   "TM1_RunHrsSvc": 3999.969971,
+   "TM1_MaintDue": false,
+   "t": 375.4
+  },
+  {
+   "TM1_RunHrs": 12000.019531,
+   "TM1_RunHrsSvc": 3999.970215,
+   "TM1_MaintDue": false,
+   "t": 376.4
+  },
+  {
+   "TM1_RunHrs": 12000.019531,
+   "TM1_RunHrsSvc": 3999.970459,
+   "TM1_MaintDue": false,
+   "t": 377.5
+  },
+  {
+   "TM1_RunHrs": 12000.021484,
+   "TM1_RunHrsSvc": 3999.970947,
+   "TM1_MaintDue": false,
+   "t": 378.5
+  },
+  {
+   "TM1_RunHrs": 12000.021484,
+   "TM1_RunHrsSvc": 3999.971191,
+   "TM1_MaintDue": false,
+   "t": 379.5
+  },
+  {
+   "TM1_RunHrs": 12000.021484,
+   "TM1_RunHrsSvc": 3999.971436,
+   "TM1_MaintDue": false,
+   "t": 380.5
+  },
+  {
+   "TM1_RunHrs": 12000.022461,
+   "TM1_RunHrsSvc": 3999.971924,
+   "TM1_MaintDue": false,
+   "t": 381.6
+  },
+  {
+   "TM1_RunHrs": 12000.022461,
+   "TM1_RunHrsSvc": 3999.972168,
+   "TM1_MaintDue": false,
+   "t": 382.6
+  },
+  {
+   "TM1_RunHrs": 12000.022461,
+   "TM1_RunHrsSvc": 3999.972412,
+   "TM1_MaintDue": false,
+   "t": 383.6
+  },
+  {
+   "TM1_RunHrs": 12000.022461,
+   "TM1_RunHrsSvc": 3999.972656,
+   "TM1_MaintDue": false,
+   "t": 384.6
+  },
+  {
+   "TM1_RunHrs": 12000.023438,
+   "TM1_RunHrsSvc": 3999.973145,
+   "TM1_MaintDue": false,
+   "t": 385.6
+  },
+  {
+   "TM1_RunHrs": 12000.023438,
+   "TM1_RunHrsSvc": 3999.973389,
+   "TM1_MaintDue": false,
+   "t": 386.7
+  },
+  {
+   "TM1_RunHrs": 12000.023438,
+   "TM1_RunHrsSvc": 3999.973633,
+   "TM1_MaintDue": false,
+   "t": 387.7
+  },
+  {
+   "TM1_RunHrs": 12000.024414,
+   "TM1_RunHrsSvc": 3999.973877,
+   "TM1_MaintDue": false,
+   "t": 388.7
+  },
+  {
+   "TM1_RunHrs": 12000.024414,
+   "TM1_RunHrsSvc": 3999.974121,
+   "TM1_MaintDue": false,
+   "t": 389.7
+  },
+  {
+   "TM1_RunHrs": 12000.024414,
+   "TM1_RunHrsSvc": 3999.974365,
+   "TM1_MaintDue": false,
+   "t": 390.8
+  },
+  {
+   "TM1_RunHrs": 12000.024414,
+   "TM1_RunHrsSvc": 3999.974609,
+   "TM1_MaintDue": false,
+   "t": 391.8
+  },
+  {
+   "TM1_RunHrs": 12000.024414,
+   "TM1_RunHrsSvc": 3999.975098,
+   "TM1_MaintDue": false,
+   "t": 392.8
+  },
+  {
+   "TM1_RunHrs": 12000.025391,
+   "TM1_RunHrsSvc": 3999.975342,
+   "TM1_MaintDue": false,
+   "t": 393.8
+  },
+  {
+   "TM1_RunHrs": 12000.025391,
+   "TM1_RunHrsSvc": 3999.975586,
+   "TM1_MaintDue": false,
+   "t": 394.9
+  },
+  {
+   "TM1_RunHrs": 12000.025391,
+   "TM1_RunHrsSvc": 3999.97583,
+   "TM1_MaintDue": false,
+   "t": 395.9
+  },
+  {
+   "TM1_RunHrs": 12000.026367,
+   "TM1_RunHrsSvc": 3999.976074,
+   "TM1_MaintDue": false,
+   "t": 396.9
+  },
+  {
+   "TM1_RunHrs": 12000.026367,
+   "TM1_RunHrsSvc": 3999.976318,
+   "TM1_MaintDue": false,
+   "t": 397.9
+  },
+  {
+   "TM1_RunHrs": 12000.026367,
+   "TM1_RunHrsSvc": 3999.976562,
+   "TM1_MaintDue": false,
+   "t": 399.0
+  },
+  {
+   "TM1_RunHrs": 12000.026367,
+   "TM1_RunHrsSvc": 3999.977051,
+   "TM1_MaintDue": false,
+   "t": 400.0
+  },
+  {
+   "TM1_RunHrs": 12000.026367,
+   "TM1_RunHrsSvc": 3999.977295,
+   "TM1_MaintDue": false,
+   "t": 401.0
+  },
+  {
+   "TM1_RunHrs": 12000.027344,
+   "TM1_RunHrsSvc": 3999.977539,
+   "TM1_MaintDue": false,
+   "t": 402.0
+  },
+  {
+   "TM1_RunHrs": 12000.027344,
+   "TM1_RunHrsSvc": 3999.977783,
+   "TM1_MaintDue": false,
+   "t": 403.1
+  },
+  {
+   "TM1_RunHrs": 12000.027344,
+   "TM1_RunHrsSvc": 3999.978027,
+   "TM1_MaintDue": false,
+   "t": 404.1
+  },
+  {
+   "TM1_RunHrs": 12000.029297,
+   "TM1_RunHrsSvc": 3999.978271,
+   "TM1_MaintDue": false,
+   "t": 405.1
+  },
+  {
+   "TM1_RunHrs": 12000.029297,
+   "TM1_RunHrsSvc": 3999.978516,
+   "TM1_MaintDue": false,
+   "t": 406.1
+  },
+  {
+   "TM1_RunHrs": 12000.029297,
+   "TM1_RunHrsSvc": 3999.979004,
+   "TM1_MaintDue": false,
+   "t": 407.2
+  },
+  {
+   "TM1_RunHrs": 12000.029297,
+   "TM1_RunHrsSvc": 3999.979248,
+   "TM1_MaintDue": false,
+   "t": 408.2
+  },
+  {
+   "TM1_RunHrs": 12000.029297,
+   "TM1_RunHrsSvc": 3999.979492,
+   "TM1_MaintDue": false,
+   "t": 409.2
+  },
+  {
+   "TM1_RunHrs": 12000.030273,
+   "TM1_RunHrsSvc": 3999.979736,
+   "TM1_MaintDue": false,
+   "t": 410.2
+  },
+  {
+   "TM1_RunHrs": 12000.030273,
+   "TM1_RunHrsSvc": 3999.97998,
+   "TM1_MaintDue": false,
+   "t": 411.3
+  },
+  {
+   "TM1_RunHrs": 12000.030273,
+   "TM1_RunHrsSvc": 3999.980225,
+   "TM1_MaintDue": false,
+   "t": 412.3
+  },
+  {
+   "TM1_RunHrs": 12000.03125,
+   "TM1_RunHrsSvc": 3999.980469,
+   "TM1_MaintDue": false,
+   "t": 413.3
+  },
+  {
+   "TM1_RunHrs": 12000.03125,
+   "TM1_RunHrsSvc": 3999.980713,
+   "TM1_MaintDue": false,
+   "t": 414.3
+  },
+  {
+   "TM1_RunHrs": 12000.03125,
+   "TM1_RunHrsSvc": 3999.981201,
+   "TM1_MaintDue": false,
+   "t": 415.4
+  },
+  {
+   "TM1_RunHrs": 12000.03125,
+   "TM1_RunHrsSvc": 3999.981445,
+   "TM1_MaintDue": false,
+   "t": 416.4
+  },
+  {
+   "TM1_RunHrs": 12000.03125,
+   "TM1_RunHrsSvc": 3999.981689,
+   "TM1_MaintDue": false,
+   "t": 417.4
+  },
+  {
+   "TM1_RunHrs": 12000.032227,
+   "TM1_RunHrsSvc": 3999.981934,
+   "TM1_MaintDue": false,
+   "t": 418.5
+  },
+  {
+   "TM1_RunHrs": 12000.032227,
+   "TM1_RunHrsSvc": 3999.982178,
+   "TM1_MaintDue": false,
+   "t": 419.5
+  },
+  {
+   "TM1_RunHrs": 12000.032227,
+   "TM1_RunHrsSvc": 3999.982422,
+   "TM1_MaintDue": false,
+   "t": 420.5
+  },
+  {
+   "TM1_RunHrs": 12000.033203,
+   "TM1_RunHrsSvc": 3999.982666,
+   "TM1_MaintDue": false,
+   "t": 421.5
+  },
+  {
+   "TM1_RunHrs": 12000.033203,
+   "TM1_RunHrsSvc": 3999.983154,
+   "TM1_MaintDue": false,
+   "t": 422.5
+  },
+  {
+   "TM1_RunHrs": 12000.033203,
+   "TM1_RunHrsSvc": 3999.983643,
+   "TM1_MaintDue": false,
+   "t": 423.6
+  },
+  {
+   "TM1_RunHrs": 12000.033203,
+   "TM1_RunHrsSvc": 3999.983887,
+   "TM1_MaintDue": false,
+   "t": 424.6
+  },
+  {
+   "TM1_RunHrs": 12000.03418,
+   "TM1_RunHrsSvc": 3999.984131,
+   "TM1_MaintDue": false,
+   "t": 425.6
+  },
+  {
+   "TM1_RunHrs": 12000.03418,
+   "TM1_RunHrsSvc": 3999.984375,
+   "TM1_MaintDue": false,
+   "t": 426.6
+  },
+  {
+   "TM1_RunHrs": 12000.03418,
+   "TM1_RunHrsSvc": 3999.984619,
+   "TM1_MaintDue": false,
+   "t": 427.7
+  },
+  {
+   "TM1_RunHrs": 12000.035156,
+   "TM1_RunHrsSvc": 3999.985107,
+   "TM1_MaintDue": false,
+   "t": 428.7
+  },
+  {
+   "TM1_RunHrs": 12000.035156,
+   "TM1_RunHrsSvc": 3999.985352,
+   "TM1_MaintDue": false,
+   "t": 429.7
+  },
+  {
+   "TM1_RunHrs": 12000.035156,
+   "TM1_RunHrsSvc": 3999.985596,
+   "TM1_MaintDue": false,
+   "t": 430.7
+  },
+  {
+   "TM1_RunHrs": 12000.035156,
+   "TM1_RunHrsSvc": 3999.98584,
+   "TM1_MaintDue": false,
+   "t": 431.8
+  },
+  {
+   "TM1_RunHrs": 12000.035156,
+   "TM1_RunHrsSvc": 3999.986084,
+   "TM1_MaintDue": false,
+   "t": 432.8
+  },
+  {
+   "TM1_RunHrs": 12000.037109,
+   "TM1_RunHrsSvc": 3999.986328,
+   "TM1_MaintDue": false,
+   "t": 433.8
+  },
+  {
+   "TM1_RunHrs": 12000.037109,
+   "TM1_RunHrsSvc": 3999.986572,
+   "TM1_MaintDue": false,
+   "t": 434.8
+  },
+  {
+   "TM1_RunHrs": 12000.037109,
+   "TM1_RunHrsSvc": 3999.987061,
+   "TM1_MaintDue": false,
+   "t": 435.9
+  },
+  {
+   "TM1_RunHrs": 12000.038086,
+   "TM1_RunHrsSvc": 3999.987305,
+   "TM1_MaintDue": false,
+   "t": 436.9
+  },
+  {
+   "TM1_RunHrs": 12000.038086,
+   "TM1_RunHrsSvc": 3999.987549,
+   "TM1_MaintDue": false,
+   "t": 437.9
+  },
+  {
+   "TM1_RunHrs": 12000.038086,
+   "TM1_RunHrsSvc": 3999.987793,
+   "TM1_MaintDue": false,
+   "t": 439.0
+  },
+  {
+   "TM1_RunHrs": 12000.038086,
+   "TM1_RunHrsSvc": 3999.988037,
+   "TM1_MaintDue": false,
+   "t": 440.0
+  },
+  {
+   "TM1_RunHrs": 12000.038086,
+   "TM1_RunHrsSvc": 3999.988281,
+   "TM1_MaintDue": false,
+   "t": 441.0
+  },
+  {
+   "TM1_RunHrs": 12000.039062,
+   "TM1_RunHrsSvc": 3999.988525,
+   "TM1_MaintDue": false,
+   "t": 442.0
+  },
+  {
+   "TM1_RunHrs": 12000.039062,
+   "TM1_RunHrsSvc": 3999.98877,
+   "TM1_MaintDue": false,
+   "t": 443.0
+  },
+  {
+   "TM1_RunHrs": 12000.039062,
+   "TM1_RunHrsSvc": 3999.989258,
+   "TM1_MaintDue": false,
+   "t": 444.1
+  },
+  {
+   "TM1_RunHrs": 12000.040039,
+   "TM1_RunHrsSvc": 3999.989502,
+   "TM1_MaintDue": false,
+   "t": 445.1
+  },
+  {
+   "TM1_RunHrs": 12000.040039,
+   "TM1_RunHrsSvc": 3999.989746,
+   "TM1_MaintDue": false,
+   "t": 446.1
+  },
+  {
+   "TM1_RunHrs": 12000.040039,
+   "TM1_RunHrsSvc": 3999.98999,
+   "TM1_MaintDue": false,
+   "t": 447.1
+  },
+  {
+   "TM1_RunHrs": 12000.040039,
+   "TM1_RunHrsSvc": 3999.990234,
+   "TM1_MaintDue": false,
+   "t": 448.2
+  },
+  {
+   "TM1_RunHrs": 12000.040039,
+   "TM1_RunHrsSvc": 3999.990479,
+   "TM1_MaintDue": false,
+   "t": 449.2
+  },
+  {
+   "TM1_RunHrs": 12000.041016,
+   "TM1_RunHrsSvc": 3999.990723,
+   "TM1_MaintDue": false,
+   "t": 450.2
+  },
+  {
+   "TM1_RunHrs": 12000.041016,
+   "TM1_RunHrsSvc": 3999.991211,
+   "TM1_MaintDue": false,
+   "t": 451.2
+  },
+  {
+   "TM1_RunHrs": 12000.041016,
+   "TM1_RunHrsSvc": 3999.991455,
+   "TM1_MaintDue": false,
+   "t": 452.3
+  },
+  {
+   "TM1_RunHrs": 12000.041992,
+   "TM1_RunHrsSvc": 3999.991699,
+   "TM1_MaintDue": false,
+   "t": 453.3
+  },
+  {
+   "TM1_RunHrs": 12000.041992,
+   "TM1_RunHrsSvc": 3999.991943,
+   "TM1_MaintDue": false,
+   "t": 454.3
+  },
+  {
+   "TM1_RunHrs": 12000.041992,
+   "TM1_RunHrsSvc": 3999.992188,
+   "TM1_MaintDue": false,
+   "t": 455.4
+  },
+  {
+   "TM1_RunHrs": 12000.041992,
+   "TM1_RunHrsSvc": 3999.992432,
+   "TM1_MaintDue": false,
+   "t": 456.4
+  },
+  {
+   "TM1_RunHrs": 12000.041992,
+   "TM1_RunHrsSvc": 3999.992676,
+   "TM1_MaintDue": false,
+   "t": 457.4
+  },
+  {
+   "TM1_RunHrs": 12000.042969,
+   "TM1_RunHrsSvc": 3999.993164,
+   "TM1_MaintDue": false,
+   "t": 458.4
+  },
+  {
+   "TM1_RunHrs": 12000.042969,
+   "TM1_RunHrsSvc": 3999.993408,
+   "TM1_MaintDue": false,
+   "t": 459.5
+  },
+  {
+   "TM1_RunHrs": 12000.042969,
+   "TM1_RunHrsSvc": 3999.993652,
+   "TM1_MaintDue": false,
+   "t": 460.5
+  },
+  {
+   "TM1_RunHrs": 12000.044922,
+   "TM1_RunHrsSvc": 3999.993896,
+   "TM1_MaintDue": false,
+   "t": 461.5
+  },
+  {
+   "TM1_RunHrs": 12000.044922,
+   "TM1_RunHrsSvc": 3999.994141,
+   "TM1_MaintDue": false,
+   "t": 462.5
+  },
+  {
+   "TM1_RunHrs": 12000.044922,
+   "TM1_RunHrsSvc": 3999.994629,
+   "TM1_MaintDue": false,
+   "t": 463.6
+  },
+  {
+   "TM1_RunHrs": 12000.044922,
+   "TM1_RunHrsSvc": 3999.995117,
+   "TM1_MaintDue": false,
+   "t": 464.6
+  },
+  {
+   "TM1_RunHrs": 12000.045898,
+   "TM1_RunHrsSvc": 3999.995361,
+   "TM1_MaintDue": false,
+   "t": 465.6
+  },
+  {
+   "TM1_RunHrs": 12000.045898,
+   "TM1_RunHrsSvc": 3999.995605,
+   "TM1_MaintDue": false,
+   "t": 466.6
+  },
+  {
+   "TM1_RunHrs": 12000.045898,
+   "TM1_RunHrsSvc": 3999.99585,
+   "TM1_MaintDue": false,
+   "t": 467.7
+  },
+  {
+   "TM1_RunHrs": 12000.046875,
+   "TM1_RunHrsSvc": 3999.996094,
+   "TM1_MaintDue": false,
+   "t": 468.7
+  },
+  {
+   "TM1_RunHrs": 12000.046875,
+   "TM1_RunHrsSvc": 3999.996338,
+   "TM1_MaintDue": false,
+   "t": 469.7
+  },
+  {
+   "TM1_RunHrs": 12000.046875,
+   "TM1_RunHrsSvc": 3999.996582,
+   "TM1_MaintDue": false,
+   "t": 471.0
+  },
+  {
+   "TM1_RunHrs": 12000.046875,
+   "TM1_RunHrsSvc": 3999.996826,
+   "TM1_MaintDue": false,
+   "t": 472.0
+  },
+  {
+   "TM1_RunHrs": 12000.046875,
+   "TM1_RunHrsSvc": 3999.997314,
+   "TM1_MaintDue": false,
+   "t": 473.0
+  },
+  {
+   "TM1_RunHrs": 12000.047852,
+   "TM1_RunHrsSvc": 3999.997559,
+   "TM1_MaintDue": false,
+   "t": 474.1
+  },
+  {
+   "TM1_RunHrs": 12000.047852,
+   "TM1_RunHrsSvc": 3999.997803,
+   "TM1_MaintDue": false,
+   "t": 475.1
+  },
+  {
+   "TM1_RunHrs": 12000.047852,
+   "TM1_RunHrsSvc": 3999.998047,
+   "TM1_MaintDue": false,
+   "t": 476.1
+  },
+  {
+   "TM1_RunHrs": 12000.048828,
+   "TM1_RunHrsSvc": 3999.998291,
+   "TM1_MaintDue": false,
+   "t": 477.2
+  },
+  {
+   "TM1_RunHrs": 12000.048828,
+   "TM1_RunHrsSvc": 3999.998535,
+   "TM1_MaintDue": false,
+   "t": 478.2
+  },
+  {
+   "TM1_RunHrs": 12000.048828,
+   "TM1_RunHrsSvc": 3999.998779,
+   "TM1_MaintDue": false,
+   "t": 479.2
+  },
+  {
+   "TM1_RunHrs": 12000.048828,
+   "TM1_RunHrsSvc": 3999.999268,
+   "TM1_MaintDue": false,
+   "t": 480.2
+  },
+  {
+   "TM1_RunHrs": 12000.048828,
+   "TM1_RunHrsSvc": 3999.999512,
+   "TM1_MaintDue": false,
+   "t": 481.2
+  },
+  {
+   "TM1_RunHrs": 12000.049805,
+   "TM1_RunHrsSvc": 3999.999756,
+   "TM1_MaintDue": false,
+   "t": 482.3
+  },
+  {
+   "TM1_RunHrs": 12000.049805,
+   "TM1_RunHrsSvc": 4000.0,
+   "TM1_MaintDue": true,
+   "t": 483.3
+  },
+  {
+   "TM1_RunHrs": 12000.049805,
+   "TM1_RunHrsSvc": 0.0,
+   "TM1_Starts": 501,
+   "TM1_StartsSvc": 0,
+   "TM1_MaintDue": false,
+   "t": 483.9
+  }
+ ],
+ "restored": {
+  "TM1_AutoCmd": false,
+  "TM1_RunFb": false,
+  "TM1_OvlOk": true,
+  "TM1_LocRem": true,
+  "TM1_LocStart": false,
+  "TM1_LocStop": true,
+  "TM1_SafIlk1": true,
+  "TM1_PrcIlk1": true,
+  "TM1_PrcIlk2": true,
+  "TM1_Perm1": true,
+  "TM1_Sim": false,
+  "TM1_OpMode": 0,
+  "TM1_FbTime": 5.0,
+  "TM1_FbLoss": 1.0,
+  "TM1_MaxStarts": 6,
+  "TM1_StartWin": 3600.0,
+  "TM1_SetHrs": 0.0,
+  "TM1_SetHrsSvc": 0.0,
+  "TM1_SetStarts": 0,
+  "TM1_SetStartSvc": 0,
+  "TM1_MaintHrs": 4000.0
+ },
+ "when": "2027-01-01 01:57:36",
+ "build": "DEVLIB_014552",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "6120fd6b175c",
+ "library": "devlib 2.0.0, blocks 1ffa35068b0a"
+}

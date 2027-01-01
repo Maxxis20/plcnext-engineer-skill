@@ -13,6 +13,7 @@ PLCnext/EsmConfiguration.esmc. This script takes an empty project made by the to
     {"name": "MYPROJ", "base": "AXCF2152-2025.6",          (name of a base in the work folder, or a file path)
      "pous": [{"name": "FB_FILTER", "kind": "FunctionBlock"}, ..., {"name": "MAIN", "kind": "Program"}],
      "tasks": [{"name": "Cyclic100", "interval_ms": 100, "instances": [{"name": "M", "program": "MAIN"}]}],
+                                                 (a task may add "priority": 0 highest .. 15, "watchdog_ms": default the interval)
      "target": {"simulation": true}}            (or {"ip": "192.168.1.10"}; left out = as in the base project)
 <program dir>/src/<POU>/Variables.var, Code.st
 
@@ -267,9 +268,10 @@ class Project:
         out = ["<Tasks>"]
         for t in tasks:
             ns = int(t["interval_ms"] * 1_000_000)
+            wd = int(t.get("watchdog_ms", t["interval_ms"]) * 1_000_000)   # watchdog, default the interval
             out.append('\t\t<Task id="%s" name="%s" taskType="CyclicTask" priority="%d" intervalTime="%d" watchdogTime="%d" '
                        'executionTimeThreshold="0" coreAffinity="0" stackSize="0" taskBuffer="None" comment="" esmId="%s" readonly="False">'
-                       % (gid("task", t["name"]), t["name"], t.get("priority", 0), ns, ns, esm1))
+                       % (gid("task", t["name"]), t["name"], t.get("priority", 0), ns, wd, esm1))
             out.append("\t\t\t<ProgramInstances>")
             for i in t["instances"]:
                 out.append('\t\t\t\t<ProgramInstance id="%s" name="%s" programType="%s" componentId="00000000-0000-0000-0000-000000000000" '
@@ -288,8 +290,9 @@ class Project:
         lines = []
         for t in tasks:
             ms = "T#%gms" % t["interval_ms"]
+            wd = "T#%gms" % t.get("watchdog_ms", t["interval_ms"])
             lines.append("TASK %s (INTERVAL := %s, PRIORITY := %d) { Watchdog(%s), Id('%s') };"
-                         % (t["name"], ms, t.get("priority", 0), ms, gid("task", t["name"])))
+                         % (t["name"], ms, t.get("priority", 0), wd, gid("task", t["name"])))
         lines.append("")
         for t in tasks:
             for i in t["instances"]:

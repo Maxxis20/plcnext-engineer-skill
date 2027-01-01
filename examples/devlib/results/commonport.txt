@@ -1,0 +1,864 @@
+made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+commonport.py record, 2027-01-01 01:38, the shipped form (new:1s:raw) unless a section says otherwise
+
+== check: the port (published) beside the ST runner on the published blocks
+L0 port (pub) beside the ST runner on devlib-pub-6180be2: 200 runs, 0 over 1E-4, largest 0.00e+00 points
+(exit 0)
+
+== S0: the shipped form beside the ST runner on src/
+S0 port (new:1s:raw) beside the ST runner on src/: 400 runs, 0 over 1E-4, largest 0.00e+00 points
+(exit 0)
+
+== proof
+L1 TS unwired (published 0.1, new 0), task 0.1 s, on time, no fault or pause: largest difference 0.00e+00 points (limit 1E-4)
+L2 TS given = the task, 0.1 to 20 s, on time, no fault or pause: largest difference 0.00e+00 points (limit 1E-6)
+L3 / L4 TS unwired (published 0.1 = default, new 0) in slower tasks, LibPid alone and behind LibAnalog (FiltT 2), set value 50, load +15 % at 20 s; level added up against the plain law, %*s, and largest, %:
+    alone        self A task  0.1 s: published      0.0 %*s,   0.00 % | new    0.000 %*s,  0.000 %
+    alone        self A task  0.5 s: published   1216.8 %*s,   2.94 % | new    0.000 %*s,  0.000 %
+    alone        self A task  1.0 s: published   1725.3 %*s,   3.71 % | new    0.000 %*s,  0.000 %
+    alone        self A task  2.0 s: published   5244.5 %*s,   4.22 % | new    0.000 %*s,  0.000 %
+    alone        self A task  5.0 s: published   6955.7 %*s,   4.61 % | new    0.000 %*s,  0.000 %
+    alone        self A task 20.0 s: published  13104.0 %*s,   7.65 % | new  486.137 %*s,  6.194 %
+    alone        self B task  0.1 s: published      0.0 %*s,   0.00 % | new    0.000 %*s,  0.000 %
+    alone        self B task  0.5 s: published    792.8 %*s,   1.66 % | new    0.000 %*s,  0.000 %
+    alone        self B task  1.0 s: published   1028.5 %*s,   2.13 % | new    0.000 %*s,  0.000 %
+    alone        self B task  2.0 s: published   3608.2 %*s,   2.46 % | new    0.000 %*s,  0.000 %
+    alone        self B task  5.0 s: published   4350.6 %*s,   2.73 % | new    0.000 %*s,  0.000 %
+    alone        self B task 20.0 s: published  10886.9 %*s,   7.05 % | new  741.256 %*s,  7.048 %
+    alone        int  A task  0.1 s: published      0.0 %*s,   0.00 % | new    0.000 %*s,  0.000 %
+    alone        int  A task  0.5 s: published   1523.7 %*s,   4.70 % | new    0.000 %*s,  0.000 %
+    alone        int  A task  1.0 s: published   2397.2 %*s,   5.88 % | new    0.000 %*s,  0.000 %
+    alone        int  A task  2.0 s: published   6567.3 %*s,   6.62 % | new    0.000 %*s,  0.000 %
+    alone        int  A task  5.0 s: published   9694.9 %*s,   7.13 % | new    0.000 %*s,  0.000 %
+    alone        int  A task 20.0 s: published  22365.8 %*s,  13.97 % | new  720.000 %*s, 13.973 %
+    alone        int  B task  0.1 s: published      0.0 %*s,   0.00 % | new    0.000 %*s,  0.000 %
+    alone        int  B task  0.5 s: published    974.9 %*s,   2.09 % | new    0.000 %*s,  0.000 %
+    alone        int  B task  1.0 s: published   1311.8 %*s,   2.68 % | new    0.000 %*s,  0.000 %
+    alone        int  B task  2.0 s: published   4298.8 %*s,   3.09 % | new    0.000 %*s,  0.000 %
+    alone        int  B task  5.0 s: published   5382.9 %*s,   3.42 % | new    0.000 %*s,  0.000 %
+    alone        int  B task 20.0 s: published  16734.5 %*s,  14.29 % | new 1160.000 %*s, 14.293 %
+    behind LibAnalog self A task  0.1 s: published      0.0 %*s,   0.00 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog self A task  0.5 s: published   1232.0 %*s,   2.92 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog self A task  1.0 s: published   1772.4 %*s,   3.69 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog self A task  2.0 s: published   5318.0 %*s,   4.21 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog self A task  5.0 s: published   7222.2 %*s,   5.67 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog self A task 20.0 s: published   9723.8 %*s,   9.93 % | new  486.119 %*s,  6.194 %
+    behind LibAnalog self B task  0.1 s: published      0.0 %*s,   0.00 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog self B task  0.5 s: published    805.8 %*s,   1.64 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog self B task  1.0 s: published   1063.8 %*s,   2.12 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog self B task  2.0 s: published   3668.0 %*s,   2.53 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog self B task  5.0 s: published   4547.3 %*s,   4.38 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog self B task 20.0 s: published   6111.2 %*s,   8.50 % | new  741.226 %*s,  7.049 %
+    behind LibAnalog int  A task  0.1 s: published      0.0 %*s,   0.00 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog int  A task  0.5 s: published   1533.6 %*s,   4.57 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog int  A task  1.0 s: published   2455.9 %*s,   5.63 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog int  A task  2.0 s: published   6633.8 %*s,   7.62 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog int  A task  5.0 s: published  10104.6 %*s,  14.52 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog int  A task 20.0 s: published  18420.8 %*s,  32.83 % | new  719.973 %*s, 13.973 %
+    behind LibAnalog int  B task  0.1 s: published      0.0 %*s,   0.00 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog int  B task  0.5 s: published    989.0 %*s,   2.06 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog int  B task  1.0 s: published   1357.5 %*s,   2.64 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog int  B task  2.0 s: published   4368.8 %*s,   4.62 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog int  B task  5.0 s: published   5814.7 %*s,   8.97 % | new    0.000 %*s,  0.000 %
+    behind LibAnalog int  B task 20.0 s: published  12170.9 %*s,  23.54 % | new 1159.969 %*s, 14.294 %
+    largest output difference of the new to the plain law, tasks 0.5 to 20 s: 2.82e+01 points (L3/L4 1E-3)
+(exit 1)
+
+== slow
+L10 calls missing behind a load step of +15 %, nothing wrong; published TS = task, new TS 0, against the plain law (output %*s, output %, level %*s, level %):
+          alone            Td  0 task 0.1 1 missing int  A: pub    0.01   0.00    0.01  0.00 | new    0.00   0.00    0.00  0.00
+          alone            Td  0 task 0.1 2 missing int  A: pub    0.03   0.00    0.02  0.00 | new    0.00   0.00    0.00  0.00
+          alone            Td  0 task 0.1 3 missing int  A: pub    0.05   0.00    0.05  0.00 | new    0.00   0.00    0.00  0.00
+          alone            Td  0 task 0.1 5 missing int  A: pub    0.12   0.00    0.11  0.00 | new    0.00   0.00    0.00  0.00
+          alone            Td  0 task 0.5 1 missing int  A: pub    0.25   0.01    0.23  0.00 | new    0.00   0.00    0.00  0.00
+          alone            Td  0 task 0.5 2 missing int  A: pub    0.67   0.02    0.62  0.01 | new    0.00   0.00    0.00  0.00
+          alone            Td  0 task 0.5 3 missing int  A: pub    1.26   0.04    1.15  0.01 | new    0.84   0.02    0.77  0.01
+          alone            Td  0 task 0.5 5 missing int  A: pub    2.94   0.09    2.69  0.03 | new    2.36   0.07    2.15  0.02
+          alone            Td  0 task 1.0 1 missing int  A: pub    1.00   0.03    0.91  0.01 | new    0.00   0.00    0.00  0.00
+          alone            Td  0 task 1.0 2 missing int  A: pub    2.66   0.08    2.42  0.03 | new    0.00   0.00    0.00  0.00
+          alone            Td  0 task 1.0 3 missing int  A: pub    4.97   0.15    4.52  0.05 | new    4.97   0.15    4.52  0.05
+          alone            Td  0 task 1.0 5 missing int  A: pub   11.58   0.34   10.53  0.11 | new   11.58   0.34   10.53  0.11
+          alone            Td 10 task 0.1 1 missing int  A: pub    0.24   0.13    0.10  0.00 | new    0.00   0.00    0.00  0.00
+          alone            Td 10 task 0.1 2 missing int  A: pub    0.59   0.32    0.24  0.00 | new    0.00   0.00    0.00  0.00
+    WORSE alone            Td 10 task 0.1 3 missing self A: pub    0.75   0.46    0.26  0.01 | new    2.51   1.48    0.85  0.02
+    WORSE alone            Td 10 task 0.1 3 missing self B: pub    1.10   0.90    0.33  0.01 | new    3.72   2.75    1.06  0.03
+    WORSE alone            Td 10 task 0.1 3 missing int  A: pub    1.03   0.55    0.42  0.01 | new    3.54   1.76    1.42  0.03
+    WORSE alone            Td 10 task 0.1 3 missing int  B: pub    1.33   1.07    0.47  0.01 | new    4.54   3.22    1.54  0.04
+    WORSE alone            Td 10 task 0.1 5 missing self A: pub    1.53   0.94    0.53  0.01 | new    3.10   1.81    1.05  0.02
+    WORSE alone            Td 10 task 0.1 5 missing self B: pub    2.26   1.83    0.67  0.02 | new    4.59   3.36    1.31  0.04
+    WORSE alone            Td 10 task 0.1 5 missing int  A: pub    2.11   1.13    0.86  0.02 | new    4.37   2.16    1.76  0.03
+    WORSE alone            Td 10 task 0.1 5 missing int  B: pub    2.72   2.19    0.96  0.02 | new    5.61   3.94    1.90  0.05
+          alone            Td 10 task 0.5 1 missing int  A: pub    3.02   1.17    1.25  0.02 | new    0.00   0.00    0.00  0.00
+          alone            Td 10 task 0.5 2 missing int  A: pub    6.62   2.55    2.76  0.05 | new    0.00   0.00    0.00  0.00
+    WORSE alone            Td 10 task 0.5 3 missing self A: pub    4.09   2.31    1.45  0.04 | new    4.70   1.75    1.59  0.04
+    WORSE alone            Td 10 task 0.5 3 missing self B: pub    5.43   3.75    1.39  0.05 | new    5.35   2.64    1.41  0.05
+    WORSE alone            Td 10 task 0.5 3 missing int  A: pub    6.29   2.75    2.60  0.05 | new    6.94   2.07    2.80  0.06
+    WORSE alone            Td 10 task 0.5 5 missing self A: pub    3.63   2.53    1.98  0.04 | new    4.17   1.97    1.78  0.05
+    WORSE alone            Td 10 task 0.5 5 missing int  A: pub    6.74   3.05    3.35  0.06 | new    7.12   2.37    3.21  0.06
+          alone            Td 10 task 1.0 1 missing int  A: pub    7.07   1.99    2.99  0.05 | new    0.00   0.00    0.00  0.00
+          alone            Td 10 task 1.0 2 missing int  A: pub   14.86   4.10    6.39  0.11 | new    0.00   0.00    0.00  0.00
+          alone            Td 10 task 1.0 3 missing int  A: pub    8.40   2.87    4.76  0.08 | new    5.48   1.37    4.29  0.05
+    WORSE alone            Td 10 task 1.0 3 missing int  B: pub    6.77   3.28    2.76  0.07 | new    3.45   0.84    2.83  0.02
+    WORSE alone            Td 10 task 1.0 5 missing self B: pub    5.43   3.19    5.21  0.06 | new    6.89   0.80    5.12  0.03
+          alone            Td 10 task 1.0 5 missing int  A: pub   10.82   3.11    9.63  0.10 | new    9.63   1.61    9.48  0.09
+    WORSE alone            Td 10 task 1.0 5 missing int  B: pub    7.10   3.40    6.10  0.07 | new    6.47   1.29    6.19  0.04
+          behind LibAnalog Td  0 task 0.1 1 missing int  A: pub    0.03   0.01    0.01  0.00 | new    0.00   0.00    0.00  0.00
+          behind LibAnalog Td  0 task 0.1 2 missing int  A: pub    0.09   0.02    0.03  0.00 | new    0.00   0.00    0.00  0.00
+          behind LibAnalog Td  0 task 0.1 3 missing int  A: pub    0.16   0.04    0.06  0.00 | new    0.00   0.00    0.00  0.00
+          behind LibAnalog Td  0 task 0.1 5 missing int  A: pub    0.36   0.09    0.14  0.00 | new    0.00   0.00    0.00  0.00
+          behind LibAnalog Td  0 task 0.5 1 missing int  A: pub    0.66   0.15    0.29  0.01 | new    0.00   0.00    0.00  0.00
+          behind LibAnalog Td  0 task 0.5 2 missing int  A: pub    1.63   0.36    0.79  0.02 | new    0.00   0.00    0.00  0.00
+          behind LibAnalog Td  0 task 0.5 3 missing int  A: pub    1.27   0.26    0.79  0.01 | new    0.37   0.01    0.33  0.00
+          behind LibAnalog Td  0 task 0.5 5 missing int  A: pub    2.10   0.39    1.54  0.02 | new    1.02   0.03    0.90  0.01
+          behind LibAnalog Td  0 task 1.0 1 missing int  A: pub    2.05   0.40    1.15  0.02 | new    0.00   0.00    0.00  0.00
+          behind LibAnalog Td  0 task 1.0 2 missing int  A: pub    4.86   0.90    3.09  0.05 | new    0.00   0.00    0.00  0.00
+          behind LibAnalog Td  0 task 1.0 3 missing int  A: pub    2.31   0.07    2.03  0.02 | new    2.31   0.07    2.03  0.02
+          behind LibAnalog Td  0 task 1.0 5 missing int  A: pub    5.22   0.15    4.60  0.05 | new    5.22   0.15    4.60  0.05
+          behind LibAnalog Td 10 task 0.1 1 missing int  A: pub    0.08   0.07    0.01  0.00 | new    0.00   0.00    0.00  0.00
+          behind LibAnalog Td 10 task 0.1 2 missing int  A: pub    0.21   0.17    0.03  0.00 | new    0.00   0.00    0.00  0.00
+    WORSE behind LibAnalog Td 10 task 0.1 3 missing self A: pub    0.33   0.24    0.05  0.00 | new    0.75   0.39    0.22  0.01
+    WORSE behind LibAnalog Td 10 task 0.1 3 missing self B: pub    0.60   0.48    0.06  0.00 | new    1.31   0.78    0.29  0.01
+    WORSE behind LibAnalog Td 10 task 0.1 3 missing int  A: pub    0.40   0.29    0.07  0.00 | new    1.07   0.47    0.38  0.01
+    WORSE behind LibAnalog Td 10 task 0.1 3 missing int  B: pub    0.71   0.57    0.08  0.01 | new    1.66   0.94    0.43  0.02
+    WORSE behind LibAnalog Td 10 task 0.1 5 missing self A: pub    0.73   0.47    0.14  0.00 | new    1.21   0.63    0.36  0.01
+    WORSE behind LibAnalog Td 10 task 0.1 5 missing self B: pub    1.31   0.94    0.17  0.01 | new    2.13   1.26    0.47  0.02
+    WORSE behind LibAnalog Td 10 task 0.1 5 missing int  A: pub    0.91   0.57    0.20  0.01 | new    1.73   0.76    0.62  0.01
+    WORSE behind LibAnalog Td 10 task 0.1 5 missing int  B: pub    1.56   1.14    0.23  0.01 | new    2.70   1.52    0.69  0.02
+          behind LibAnalog Td 10 task 0.5 1 missing int  A: pub    1.72   0.47    0.54  0.01 | new    0.00   0.00    0.00  0.00
+          behind LibAnalog Td 10 task 0.5 2 missing int  A: pub    4.36   0.94    1.55  0.02 | new    0.00   0.00    0.00  0.00
+    WORSE behind LibAnalog Td 10 task 0.5 3 missing self A: pub    2.38   1.59    0.60  0.02 | new    5.68   2.04    1.70  0.05
+    WORSE behind LibAnalog Td 10 task 0.5 3 missing self B: pub    4.49   3.07    0.57  0.04 | new    9.72   3.86    2.11  0.08
+    WORSE behind LibAnalog Td 10 task 0.5 3 missing int  A: pub    3.20   1.94    0.84  0.03 | new    8.41   2.49    3.01  0.07
+    WORSE behind LibAnalog Td 10 task 0.5 3 missing int  B: pub    5.68   3.73    0.71  0.06 | new   12.60   4.67    3.20  0.12
+    WORSE behind LibAnalog Td 10 task 0.5 5 missing self A: pub    3.53   1.73    1.17  0.02 | new    6.40   2.49    1.92  0.06
+    WORSE behind LibAnalog Td 10 task 0.5 5 missing self B: pub    6.02   3.34    1.10  0.04 | new   11.15   4.70    2.31  0.10
+    WORSE behind LibAnalog Td 10 task 0.5 5 missing int  A: pub    4.44   2.13    1.62  0.03 | new    9.83   3.07    3.53  0.08
+    WORSE behind LibAnalog Td 10 task 0.5 5 missing int  B: pub    6.92   4.09    1.40  0.06 | new   14.86   5.74    3.60  0.14
+          behind LibAnalog Td 10 task 1.0 1 missing int  A: pub    5.50   0.59    2.23  0.03 | new    0.00   0.00    0.00  0.00
+          behind LibAnalog Td 10 task 1.0 2 missing int  A: pub   12.85   1.33    5.70  0.07 | new    0.00   0.00    0.00  0.00
+    WORSE behind LibAnalog Td 10 task 1.0 3 missing self A: pub    2.92   1.37    1.54  0.04 | new    9.91   3.13    3.08  0.09
+    WORSE behind LibAnalog Td 10 task 1.0 3 missing self B: pub    5.45   2.45    1.40  0.05 | new   15.76   5.41    3.26  0.14
+    WORSE behind LibAnalog Td 10 task 1.0 3 missing int  A: pub    5.67   1.70    2.62  0.05 | new   15.88   3.91    5.82  0.14
+    WORSE behind LibAnalog Td 10 task 1.0 3 missing int  B: pub    7.92   2.98    1.84  0.08 | new   21.44   6.55    5.13  0.20
+    WORSE behind LibAnalog Td 10 task 1.0 5 missing self A: pub    3.54   1.38    3.33  0.04 | new   11.29   4.11    4.09  0.12
+    WORSE behind LibAnalog Td 10 task 1.0 5 missing self B: pub    5.07   2.40    3.00  0.05 | new   18.62   7.10    3.73  0.18
+    WORSE behind LibAnalog Td 10 task 1.0 5 missing int  A: pub    6.13   1.75    4.85  0.06 | new   19.98   5.23    7.86  0.18
+    WORSE behind LibAnalog Td 10 task 1.0 5 missing int  B: pub    7.91   2.97    3.78  0.08 | new   27.00   8.78    6.13  0.26
+L10: 192 rows, 40 worse than published in any of the four numbers (limit 0)
+(exit 1)
+
+== sim
+Sim: loop-back of LibPid, set value 50 -> 60, Td 0, the largest step of a call:
+    Kp   2 Ti  60, step   59 s (published, TS 59): PV off the set value in calls 40..60 at most 2483.733 %
+    Kp   2 Ti  60, step   30 s (new, 30 s at most): PV off the set value in calls 40..60 at most 40.000 %
+    Kp   2 Ti  60, step    1 s (1 s): PV off the set value in calls 40..60 at most 2.041 %
+    Kp   1 Ti  30, step   59 s (published, TS 59): PV off the set value in calls 40..60 at most 2480.472 %
+    Kp   1 Ti  30, step   30 s (new, 30 s at most): PV off the set value in calls 40..60 at most 40.000 %
+    Kp   1 Ti  30, step    1 s (1 s): PV off the set value in calls 40..60 at most 3.003 %
+    Kp 0.5 Ti  60, step   59 s (published, TS 59): PV off the set value in calls 40..60 at most 2454.371 %
+    Kp 0.5 Ti  60, step   30 s (new, 30 s at most): PV off the set value in calls 40..60 at most 0.015 %
+    Kp 0.5 Ti  60, step    1 s (1 s): PV off the set value in calls 40..60 at most 6.334 %
+    Kp   4 Ti 120, step   59 s (published, TS 59): PV off the set value in calls 40..60 at most 2487.103 %
+    Kp   4 Ti 120, step   30 s (new, 30 s at most): PV off the set value in calls 40..60 at most 40.000 %
+    Kp   4 Ti 120, step    1 s (1 s): PV off the set value in calls 40..60 at most 1.365 %
+(exit 0)
+
+== filt
+L12 FiltT above 60 s in the new LibAnalog: step 4 -> 12 mA at 10 s, task 1 s, the value after 60 s of it:
+    FiltT 60: 32.209054 %
+    FiltT 61: 32.209054 %
+    FiltT 120: 32.209054 %
+    FiltT 1e+09: 32.209054 %
+L12: held
+(exit 0)
+
+== states on the shipped form (NEWFORM=new:1s:raw)
+states: 75600 rows (3024 groups); numbers against the plain law on clean readings: output %*s, output %, level %*s, level %
+L5 nothing wrong, level over published: 3024 rows, 347 broken
+    first         FiltT 2      Td  0 task 0.5 A int  load -15 moving, wrong none | pub 6.1 0.29 5.4 0.06 | new 20.8 0.59 12.5 0.19 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td  0 task 0.5 A int  load +15, wrong none | pub 2.6 0.19 2.3 0.03 | new 18.3 0.51 11.1 0.16 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td  0 task 0.5 A self load +15, wrong none | pub 1.8 0.16 1.8 0.02 | new 9.7 0.42 7.3 0.10 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td  0 task 0.5 B int  load -15 moving, wrong none | pub 5.1 0.47 7.0 0.05 | new 19.2 0.99 18.9 0.19 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td  0 task 0.5 B int  load +15, wrong none | pub 3.0 0.37 4.1 0.03 | new 17.8 0.92 17.4 0.18 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td  0 task 0.5 B self load -15 moving, wrong none | pub 5.1 0.34 4.9 0.03 | new 13.2 0.70 12.9 0.11 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td  0 task 0.5 B self load +15, wrong none | pub 3.3 0.31 3.3 0.02 | new 14.3 0.76 14.0 0.12 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td  0 task 1.0 A int  load -15 moving, wrong none | pub 16.6 0.84 14.6 0.16 | new 42.4 1.22 25.2 0.39 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td  0 task 1.0 A int  load +15, wrong none | pub 9.6 0.65 8.4 0.09 | new 37.4 1.05 22.5 0.34 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td  0 task 1.0 A self load +15, wrong none | pub 6.6 0.52 6.6 0.06 | new 19.6 0.85 14.7 0.19 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td  0 task 1.0 B int  load -15 moving, wrong none | pub 15.0 1.45 20.6 0.15 | new 39.4 2.04 38.1 0.40 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td  0 task 1.0 B int  load +15, wrong none | pub 10.8 1.25 14.8 0.11 | new 36.5 1.88 35.2 0.37 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td  0 task 1.0 B self load -15 moving, wrong none | pub 14.6 1.01 14.2 0.09 | new 26.4 1.43 25.8 0.22 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td  0 task 1.0 B self load +15, wrong none | pub 11.9 1.01 11.6 0.07 | new 28.5 1.54 27.9 0.24 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 0.5 A int  load -15 moving, wrong none | pub 5.9 1.35 5.9 0.06 | new 18.5 1.65 14.3 0.16 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 0.5 A int  load +15, wrong none | pub 2.8 1.26 2.5 0.02 | new 16.4 1.56 12.7 0.14 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 0.5 A self load +15, wrong none | pub 2.0 1.03 1.8 0.01 | new 9.9 1.29 7.8 0.09 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 0.5 B int  load -15 moving, wrong none | pub 5.5 2.57 7.1 0.05 | new 16.6 3.05 19.1 0.16 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 0.5 B int  load +15, wrong none | pub 4.1 2.47 4.1 0.03 | new 15.7 2.96 17.6 0.15 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 0.5 B self load -15 moving, wrong none | pub 5.5 1.80 5.0 0.03 | new 13.5 2.15 13.1 0.09 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 0.5 B self load +15, wrong none | pub 4.2 2.04 3.3 0.02 | new 14.7 2.45 14.1 0.11 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 1.0 A int  load -15 moving, wrong none | pub 18.0 3.19 16.0 0.15 | new 37.4 3.19 28.8 0.32 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 1.0 A int  load +15, wrong none | pub 12.4 3.00 9.2 0.09 | new 33.2 3.00 25.7 0.28 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 1.0 A self load -15 moving, wrong none | pub 11.7 2.21 10.2 0.08 | new 19.9 2.21 15.6 0.17 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 1.0 A self load +15, wrong none | pub 9.0 2.44 6.6 0.06 | new 19.9 2.44 15.6 0.17 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 1.0 B int  load -15 moving, wrong none | pub 22.5 5.88 20.8 0.18 | new 36.4 5.88 38.5 0.34 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 1.0 B int  load +15, wrong none | pub 19.6 5.70 15.0 0.17 | new 34.6 5.70 35.6 0.32 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 1.0 B self load -15 moving, wrong none | pub 19.7 4.10 14.3 0.10 | new 28.0 4.10 26.1 0.20 | plain 0.0 0.00 0.0 0.00
+    first         FiltT 2      Td 10 task 1.0 B self load +15, wrong none | pub 18.8 4.67 11.8 0.11 | new 30.7 4.67 28.2 0.23 | plain 0.0 0.00 0.0 0.00
+    restart_fault FiltT 0      Td  0 task 0.5 A int  load -15 moving, wrong none | pub 0.0 0.00 0.0 0.00 | new 16.0 0.51 9.1 0.10 | plain 0.0 0.00 0.0 0.00
+    restart_fault FiltT 0      Td  0 task 0.5 A int  load +15, wrong none | pub 0.0 0.00 0.0 0.00 | new 12.2 0.38 7.1 0.08 | plain 0.0 0.00 0.0 0.00
+    restart_fault FiltT 0      Td  0 task 1.0 A int  load -15 moving, wrong none | pub 0.0 0.00 0.0 0.00 | new 33.1 1.03 18.5 0.20 | plain 0.0 0.00 0.0 0.00
+    restart_fault FiltT 0      Td  0 task 1.0 A int  load +15, wrong none | pub 0.0 0.00 0.0 0.00 | new 25.4 0.78 14.5 0.16 | plain 0.0 0.00 0.0 0.00
+    restart_fault FiltT 0      Td  0 task 1.0 A self load -15 moving, wrong none | pub 0.0 0.00 0.0 0.00 | new 11.4 0.50 6.1 0.07 | plain 0.0 0.00 0.0 0.00
+    restart_fault FiltT 0      Td  0 task 1.0 A self load +15, wrong none | pub 0.0 0.00 0.0 0.00 | new 11.4 0.50 6.1 0.07 | plain 0.0 0.00 0.0 0.00
+    restart_fault FiltT 0      Td  0 task 1.0 B int  load -15 moving, wrong none | pub 0.0 0.00 0.0 0.00 | new 20.1 1.63 8.2 0.17 | plain 0.0 0.00 0.0 0.00
+    restart_fault FiltT 0      Td  0 task 1.0 B int  load +15, wrong none | pub 0.0 0.00 0.0 0.00 | new 16.9 1.38 7.1 0.14 | plain 0.0 0.00 0.0 0.00
+    restart_fault FiltT 0      Td 10 task 0.5 A int  load -15 moving, wrong none | pub 0.0 0.00 0.0 0.00 | new 15.4 3.46 10.3 0.09 | plain 0.0 0.00 0.0 0.00
+    restart_fault FiltT 0      Td 10 task 0.5 A int  load +15, wrong none | pub 0.0 0.00 0.0 0.00 | new 13.0 3.35 8.4 0.08 | plain 0.0 0.00 0.0 0.00
+    restart_fault FiltT 0      Td 10 task 0.5 B int  load -15 moving, wrong none | pub 0.0 0.00 0.0 0.00 | new 15.0 6.00 5.8 0.13 | plain 0.0 0.00 0.0 0.00
+    ... 307 more
+L6 nothing wrong, alone, over both plain and published: 1008 rows, 0 broken
+L7 one wrong behind LibAnalog, level over published: 24192 rows, 1893 broken
+    first         FiltT 0      Td  0 task 0.5 A int  load +15, wrong 1 x -30 from call 1 | pub 0.9 0.61 0.4 0.01 | new 10.2 0.61 6.1 0.07 | plain 52.3 50.31 18.6 0.50
+    first         FiltT 0      Td  0 task 0.5 A int  load +15, wrong 1 x -30 from call 2 | pub 0.9 0.61 0.4 0.01 | new 10.4 0.61 6.2 0.07 | plain 52.7 50.61 18.7 0.51
+    first         FiltT 0      Td  0 task 0.5 B int  load +15, wrong 1 x +30 from call 3 | pub 53.6 48.25 11.9 0.46 | new 16.3 1.19 17.6 0.16 | plain 48.1 48.25 14.7 0.48
+    first         FiltT 0      Td  0 task 0.5 B int  load +15, wrong 1 x +30 from call 4 | pub 53.0 47.71 11.7 0.45 | new 16.3 1.19 17.6 0.16 | plain 47.6 47.71 14.6 0.48
+    first         FiltT 0      Td  0 task 0.5 B self load +15, wrong 1 x +30 from call 3 | pub 48.6 48.56 7.9 0.39 | new 14.4 0.98 14.1 0.11 | plain 41.0 48.56 14.3 0.40
+    first         FiltT 0      Td  0 task 0.5 B self load +15, wrong 1 x +30 from call 4 | pub 48.2 48.12 7.8 0.38 | new 14.4 0.98 14.1 0.11 | plain 40.6 48.12 14.3 0.40
+    first         FiltT 0      Td  0 task 1.0 A int  load -15 moving, wrong 1 x +30 from call 1 | pub 8.8 1.42 7.8 0.09 | new 26.3 1.42 14.8 0.19 | plain 105.5 50.72 37.2 1.01
+    first         FiltT 0      Td  0 task 1.0 A int  load -15 moving, wrong 1 x +30 from call 2 | pub 8.8 1.42 7.8 0.09 | new 27.1 1.42 15.2 0.19 | plain 107.0 51.42 37.5 1.03
+    first         FiltT 0      Td  0 task 1.0 A int  load +15, wrong 1 x -30 from call 1 | pub 3.8 1.22 1.7 0.04 | new 21.6 1.22 12.6 0.14 | plain 105.2 50.62 37.2 1.01
+    first         FiltT 0      Td  0 task 1.0 A int  load +15, wrong 1 x -30 from call 2 | pub 3.8 1.22 1.7 0.04 | new 22.4 1.22 13.0 0.15 | plain 106.6 51.22 37.4 1.02
+    first         FiltT 0      Td  0 task 1.0 A self load +15, wrong 1 x -30 from call 1 | pub 1.8 0.99 1.2 0.02 | new 11.9 0.99 6.4 0.08 | plain 71.0 50.50 30.0 0.83
+    first         FiltT 0      Td  0 task 1.0 A self load +15, wrong 1 x -30 from call 2 | pub 1.8 0.99 1.2 0.02 | new 12.4 0.99 6.6 0.08 | plain 72.0 50.99 30.0 0.84
+    first         FiltT 0      Td  0 task 1.0 B int  load -15 moving, wrong 1 x -30 from call 3 | pub 108.8 46.32 30.0 0.85 | new 35.4 2.54 38.1 0.36 | plain 92.5 46.32 26.2 0.93
+    first         FiltT 0      Td  0 task 1.0 B int  load -15 moving, wrong 1 x -30 from call 4 | pub 106.5 45.27 29.3 0.81 | new 35.4 2.54 38.1 0.36 | plain 90.4 45.27 26.0 0.91
+    first         FiltT 0      Td  0 task 1.0 B int  load +15, wrong 1 x -30 from call 1 | pub 7.1 2.35 1.5 0.07 | new 16.2 2.35 6.6 0.14 | plain 102.2 51.22 29.6 1.02
+    first         FiltT 0      Td  0 task 1.0 B int  load +15, wrong 1 x -30 from call 2 | pub 7.1 2.35 1.5 0.07 | new 17.7 2.35 6.9 0.15 | plain 104.5 52.35 29.6 1.05
+    first         FiltT 0      Td  0 task 1.0 B int  load +15, wrong 1 x +30 from call 3 | pub 103.9 46.60 23.2 0.86 | new 32.7 2.35 35.2 0.33 | plain 93.0 46.60 29.1 0.93
+    first         FiltT 0      Td  0 task 1.0 B int  load +15, wrong 1 x +30 from call 4 | pub 101.8 45.63 22.7 0.82 | new 32.7 2.35 35.2 0.33 | plain 91.0 45.63 28.9 0.91
+    first         FiltT 0      Td  0 task 1.0 B self load -15 moving, wrong 1 x -30 from call 3 | pub 97.4 47.45 16.8 0.74 | new 26.4 1.76 25.8 0.20 | plain 80.4 47.45 26.5 0.78
+    first         FiltT 0      Td  0 task 1.0 B self load -15 moving, wrong 1 x -30 from call 4 | pub 96.1 46.72 16.4 0.72 | new 26.4 1.76 25.8 0.20 | plain 79.2 46.72 26.3 0.77
+    first         FiltT 0      Td  0 task 1.0 B self load +15, wrong 1 x +30 from call 3 | pub 95.0 47.24 15.2 0.73 | new 28.5 1.91 27.8 0.22 | plain 79.8 47.24 28.5 0.78
+    first         FiltT 0      Td  0 task 1.0 B self load +15, wrong 1 x +30 from call 4 | pub 93.6 46.46 14.9 0.71 | new 28.5 1.91 27.9 0.22 | plain 78.4 46.46 28.3 0.77
+    first         FiltT 0      Td 10 task 0.5 A int  load +15, wrong 1 x -30 from call 1 | pub 5.9 3.59 0.4 0.06 | new 9.5 3.59 5.6 0.06 | plain 230.2 52.31 74.8 1.32
+    first         FiltT 0      Td 10 task 0.5 A int  load +15, wrong 1 x -30 from call 2 | pub 5.9 3.59 0.4 0.06 | new 11.5 3.59 5.7 0.08 | plain 228.7 53.59 73.7 1.30
+    first         FiltT 0      Td 10 task 1.0 A int  load -15 moving, wrong 1 x +30 from call 1 | pub 22.0 5.24 8.5 0.18 | new 27.6 5.05 13.9 0.18 | plain 300.4 53.72 88.8 1.29
+    first         FiltT 0      Td 10 task 1.0 A int  load -15 moving, wrong 1 x +30 from call 2 | pub 22.0 5.24 8.5 0.18 | new 31.6 5.05 14.3 0.22 | plain 298.5 55.05 87.3 1.25
+    first         FiltT 0      Td 10 task 1.0 A int  load +15, wrong 1 x -30 from call 1 | pub 17.1 5.39 1.7 0.17 | new 24.8 4.88 11.6 0.17 | plain 296.7 53.62 85.1 1.31
+    first         FiltT 0      Td 10 task 1.0 A int  load +15, wrong 1 x -30 from call 2 | pub 17.1 5.39 1.7 0.17 | new 28.7 4.88 12.0 0.21 | plain 295.0 54.88 83.7 1.27
+    first         FiltT 2      Td  0 task 1.0 B int  load -15 moving, wrong 1 x -30 from call 2 | pub 125.8 28.25 31.5 1.09 | new 37.8 1.72 37.6 0.38 | plain 197.4 47.61 34.5 1.96
+    first         FiltT 2      Td  0 task 1.0 B int  load +15, wrong 1 x +30 from call 2 | pub 124.0 28.44 27.8 1.12 | new 34.9 1.59 34.7 0.35 | plain 197.4 47.61 34.5 1.96
+    first         FiltT 2      Td  0 task 1.0 B self load +15, wrong 1 x +30 from call 2 | pub 112.9 28.51 20.2 0.91 | new 28.1 1.32 27.4 0.23 | plain 173.7 47.61 29.8 1.58
+    first         FiltT 2      Td 10 task 0.5 A int  load -15 moving, wrong 1 x -30 from call 2 | pub 96.9 47.79 3.6 0.94 | new 18.3 1.35 14.1 0.16 | plain 120.4 48.65 8.6 1.11
+    first         FiltT 2      Td 10 task 0.5 A int  load -15 moving, wrong 1 x -30 from call 3 | pub 119.5 47.79 7.0 1.08 | new 18.3 1.64 14.1 0.16 | plain 119.9 47.79 8.8 1.10
+    first         FiltT 2      Td 10 task 0.5 A int  load -15 moving, wrong 1 x -30 from call 4 | pub 119.2 46.98 7.4 1.06 | new 18.3 1.65 14.1 0.16 | plain 119.4 46.98 9.0 1.08
+    first         FiltT 2      Td 10 task 1.0 A int  load -15 moving, wrong 1 x -30 from call 2 | pub 142.5 45.46 15.0 1.06 | new 36.6 3.19 28.1 0.32 | plain 218.0 46.81 39.3 1.39
+    first         FiltT 2      Td 10 task 1.0 A int  load +15, wrong 1 x +30 from call 2 | pub 143.3 45.73 13.9 1.08 | new 32.4 3.00 25.0 0.28 | plain 219.7 47.00 41.1 1.40
+    first         FiltT 2      Td 10 task 1.0 A self load -15 moving, wrong 1 x -30 from call 2 | pub 137.1 46.85 9.5 0.92 | new 19.5 2.21 15.3 0.17 | plain 212.5 47.79 33.1 1.16
+    first         FiltT 2      Td 10 task 1.0 B int  load -15 moving, wrong 1 x -30 from call 2 | pub 228.9 42.10 27.2 1.20 | new 30.8 5.88 38.0 0.31 | plain 340.4 55.59 59.7 1.72
+    first         FiltT 2      Td 10 task 1.0 B int  load +15, wrong 1 x +30 from call 2 | pub 230.7 42.35 29.7 1.21 | new 28.7 5.70 35.1 0.29 | plain 342.4 55.50 62.9 1.73
+    restart_fault FiltT 0      Td  0 task 0.5 A int  load -15 moving, wrong 1 x -30 from call 0 | pub 0.0 0.00 0.0 0.00 | new 21.7 0.80 12.3 0.18 | plain 0.0 0.00 0.0 0.00
+    ... 1853 more
+L8 alone, one or two wrong, over both published and plain: 24192 rows, 404 broken
+    restart_fault alone        Td 10 task 0.1 A int  load -15 moving, wrong 2 x -30 from call 1 | pub 153.4 53.23 53.9 1.06 | new 362.7 55.69 138.9 2.72 | plain 153.4 53.23 53.9 1.06
+    restart_fault alone        Td 10 task 0.1 A int  load -15 moving, wrong 2 x +30 from call 1 | pub 154.5 51.22 56.0 1.00 | new 343.2 51.22 136.6 2.37 | plain 154.5 51.22 56.0 1.00
+    restart_fault alone        Td 10 task 0.1 A int  load  +0, wrong 2 x -30 from call 1 | pub 152.1 50.00 53.5 1.03 | new 345.3 50.00 132.0 2.56 | plain 152.1 50.00 53.5 1.03
+    restart_fault alone        Td 10 task 0.1 A int  load  +0, wrong 2 x +30 from call 1 | pub 152.1 50.00 53.5 1.03 | new 345.3 50.00 132.0 2.56 | plain 152.1 50.00 53.5 1.03
+    restart_fault alone        Td 10 task 0.1 A int  load +15, wrong 2 x -30 from call 1 | pub 151.3 51.17 53.6 1.00 | new 332.4 51.17 128.2 2.40 | plain 151.3 51.17 53.6 1.00
+    restart_fault alone        Td 10 task 0.1 A int  load +15, wrong 2 x +30 from call 1 | pub 154.1 53.07 54.3 1.06 | new 362.5 55.24 138.9 2.71 | plain 154.1 53.07 54.3 1.06
+    restart_fault alone        Td 10 task 0.1 A self load -15 moving, wrong 2 x -30 from call 1 | pub 133.5 51.58 38.8 0.89 | new 298.9 52.67 95.3 2.20 | plain 133.5 51.58 38.8 0.89
+    restart_fault alone        Td 10 task 0.1 A self load -15 moving, wrong 2 x +30 from call 1 | pub 137.2 50.53 41.1 0.87 | new 299.9 50.53 98.8 2.06 | plain 137.2 50.53 41.1 0.87
+    restart_fault alone        Td 10 task 0.1 A self load  +0, wrong 2 x -30 from call 1 | pub 133.8 50.00 39.0 0.88 | new 292.9 50.00 93.4 2.14 | plain 133.8 50.00 39.0 0.88
+    restart_fault alone        Td 10 task 0.1 A self load  +0, wrong 2 x +30 from call 1 | pub 133.8 50.00 39.0 0.88 | new 292.9 50.00 93.4 2.14 | plain 133.8 50.00 39.0 0.88
+    restart_fault alone        Td 10 task 0.1 A self load +15, wrong 2 x -30 from call 1 | pub 134.4 50.76 39.6 0.87 | new 288.5 50.76 93.0 2.04 | plain 134.4 50.76 39.6 0.87
+    restart_fault alone        Td 10 task 0.1 A self load +15, wrong 2 x +30 from call 1 | pub 134.6 52.20 39.3 0.90 | new 302.4 53.56 96.6 2.22 | plain 134.6 52.20 39.3 0.90
+    restart_fault alone        Td 10 task 0.1 B int  load -15 moving, wrong 2 x -30 from call 1 | pub 170.8 56.80 51.4 1.35 | new 364.3 58.54 118.6 3.08 | plain 170.8 56.80 51.4 1.35
+    restart_fault alone        Td 10 task 0.1 B int  load -15 moving, wrong 2 x +30 from call 1 | pub 162.0 52.30 55.3 1.19 | new 316.3 52.30 117.3 2.48 | plain 162.0 52.30 55.3 1.19
+    restart_fault alone        Td 10 task 0.1 B int  load  +0, wrong 2 x -30 from call 1 | pub 164.5 50.00 50.0 1.28 | new 334.8 50.00 109.3 2.80 | plain 164.5 50.00 50.0 1.28
+    restart_fault alone        Td 10 task 0.1 B int  load  +0, wrong 2 x +30 from call 1 | pub 164.5 50.00 50.0 1.28 | new 334.8 50.00 109.3 2.80 | plain 164.5 50.00 50.0 1.28
+    restart_fault alone        Td 10 task 0.1 B int  load +15, wrong 2 x -30 from call 1 | pub 158.3 52.25 49.9 1.19 | new 307.7 52.25 104.5 2.50 | plain 158.3 52.25 49.9 1.19
+    restart_fault alone        Td 10 task 0.1 B int  load +15, wrong 2 x +30 from call 1 | pub 171.3 56.59 52.1 1.35 | new 363.9 58.13 119.0 3.07 | plain 171.3 56.59 52.1 1.35
+    restart_fault alone        Td 10 task 0.1 B self load -15 moving, wrong 2 x -30 from call 1 | pub 162.2 53.21 40.9 1.15 | new 327.7 54.04 88.9 2.48 | plain 162.2 53.21 40.9 1.15
+    restart_fault alone        Td 10 task 0.1 B self load -15 moving, wrong 2 x +30 from call 1 | pub 163.9 51.00 44.6 1.08 | new 318.1 51.00 92.9 2.24 | plain 163.9 51.00 44.6 1.08
+    restart_fault alone        Td 10 task 0.1 B self load  +0, wrong 2 x -30 from call 1 | pub 160.1 50.00 40.6 1.12 | new 315.4 50.00 85.7 2.36 | plain 160.1 50.00 40.6 1.12
+    restart_fault alone        Td 10 task 0.1 B self load  +0, wrong 2 x +30 from call 1 | pub 160.1 50.00 40.6 1.12 | new 315.4 50.00 85.7 2.36 | plain 160.1 50.00 40.6 1.12
+    restart_fault alone        Td 10 task 0.1 B self load +15, wrong 2 x -30 from call 1 | pub 158.2 51.47 41.4 1.07 | new 301.8 51.47 84.3 2.19 | plain 158.2 51.47 41.4 1.07
+    restart_fault alone        Td 10 task 0.1 B self load +15, wrong 2 x +30 from call 1 | pub 164.4 54.63 41.8 1.16 | new 334.1 55.66 91.0 2.53 | plain 164.4 54.63 41.8 1.16
+    restart_fault alone        Td 10 task 0.5 A int  load -15 moving, wrong 2 x -30 from call 1 | pub 309.0 55.92 87.9 1.70 | new 394.3 56.61 122.6 2.37 | plain 309.0 55.92 87.9 1.70
+    restart_fault alone        Td 10 task 0.5 A int  load -15 moving, wrong 2 x +30 from call 1 | pub 298.5 53.96 92.6 1.22 | new 367.1 53.96 120.7 1.73 | plain 298.5 53.96 92.6 1.22
+    restart_fault alone        Td 10 task 0.5 A int  load  +0, wrong 2 x -30 from call 1 | pub 297.8 50.00 83.1 1.48 | new 371.0 50.00 112.6 2.07 | plain 297.8 50.00 83.1 1.48
+    restart_fault alone        Td 10 task 0.5 A int  load  +0, wrong 2 x +30 from call 1 | pub 297.8 50.00 83.1 1.48 | new 371.0 50.00 112.6 2.07 | plain 297.8 50.00 83.1 1.48
+    restart_fault alone        Td 10 task 0.5 A int  load +15, wrong 2 x -30 from call 1 | pub 285.8 53.73 80.0 1.26 | new 352.9 53.73 106.9 1.78 | plain 285.8 53.73 80.0 1.26
+    restart_fault alone        Td 10 task 0.5 A int  load +15, wrong 2 x +30 from call 1 | pub 312.2 55.42 90.2 1.68 | new 396.3 55.95 124.3 2.34 | plain 312.2 55.42 90.2 1.68
+    restart_fault alone        Td 10 task 0.5 A self load -15 moving, wrong 2 x -30 from call 1 | pub 276.2 52.91 63.1 1.37 | new 340.1 53.08 85.0 1.87 | plain 276.2 52.91 63.1 1.37
+    restart_fault alone        Td 10 task 0.5 A self load -15 moving, wrong 2 x +30 from call 1 | pub 283.3 51.76 71.3 1.17 | new 344.2 51.76 92.3 1.63 | plain 283.3 51.76 71.3 1.17
+    restart_fault alone        Td 10 task 0.5 A self load  +0, wrong 2 x -30 from call 1 | pub 274.7 50.00 63.3 1.27 | new 335.6 50.00 84.0 1.76 | plain 274.7 50.00 63.3 1.27
+    restart_fault alone        Td 10 task 0.5 A self load  +0, wrong 2 x +30 from call 1 | pub 274.7 50.00 63.3 1.27 | new 335.6 50.00 84.0 1.76 | plain 274.7 50.00 63.3 1.27
+    restart_fault alone        Td 10 task 0.5 A self load +15, wrong 2 x -30 from call 1 | pub 272.2 52.43 63.9 1.15 | new 330.5 52.43 83.7 1.60 | plain 272.2 52.43 63.9 1.15
+    restart_fault alone        Td 10 task 0.5 A self load +15, wrong 2 x +30 from call 1 | pub 282.3 53.79 66.3 1.39 | new 347.1 53.95 88.4 1.90 | plain 282.3 53.79 66.3 1.39
+    restart_fault alone        Td 10 task 0.5 B int  load -15 moving, wrong 2 x -30 from call 1 | pub 326.0 58.88 82.0 2.11 | new 406.7 59.15 109.9 2.83 | plain 326.0 58.88 82.0 2.11
+    restart_fault alone        Td 10 task 0.5 B int  load -15 moving, wrong 2 x +30 from call 1 | pub 286.6 56.80 86.3 1.32 | new 343.6 56.80 108.0 1.81 | plain 286.6 56.80 86.3 1.32
+    restart_fault alone        Td 10 task 0.5 B int  load  +0, wrong 2 x -30 from call 1 | pub 303.2 50.00 75.5 1.75 | new 367.9 50.00 98.0 2.33 | plain 303.2 50.00 75.5 1.75
+    restart_fault alone        Td 10 task 0.5 B int  load  +0, wrong 2 x +30 from call 1 | pub 303.2 50.00 75.5 1.75 | new 367.9 50.00 98.0 2.33 | plain 303.2 50.00 75.5 1.75
+    ... 364 more
+L9 after a fault, alone, one wrong first value, Td 10: new worse than published: 360 rows, 55 broken
+    restart_fault alone        Td 10 task 0.1 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 1932.8 49.35 1991.6 18.17 | new 1966.3 49.35 2028.1 18.48 | plain 1932.8 49.35 1991.6 18.17
+    restart_fault alone        Td 10 task 0.1 A int  load +15, wrong 1 x -30 from call 0 | pub 1968.2 49.38 2028.2 18.50 | new 1975.3 49.38 2037.5 18.57 | plain 1968.2 49.38 2028.2 18.50
+    restart_fault alone        Td 10 task 0.1 A self load -15 moving, wrong 1 x +30 from call 0 | pub 1855.3 49.72 1775.8 14.05 | new 1873.9 49.72 1793.6 14.18 | plain 1855.3 49.72 1775.8 14.05
+    restart_fault alone        Td 10 task 0.1 A self load +15, wrong 1 x -30 from call 0 | pub 1872.8 49.60 1792.5 14.18 | new 1877.9 49.60 1797.4 14.21 | plain 1872.8 49.60 1792.5 14.18
+    restart_fault alone        Td 10 task 0.5 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 1923.1 47.50 1980.5 18.09 | new 1952.4 47.50 2013.0 18.37 | plain 1923.1 47.50 1980.5 18.09
+    restart_fault alone        Td 10 task 0.5 A int  load +15, wrong 1 x -30 from call 0 | pub 1964.2 47.62 2022.9 18.48 | new 1968.8 47.62 2030.0 18.52 | plain 1964.2 47.62 2022.9 18.48
+    restart_fault alone        Td 10 task 0.5 A self load -15 moving, wrong 1 x +30 from call 0 | pub 1851.0 48.90 1773.4 14.03 | new 1866.1 48.90 1787.9 14.13 | plain 1851.0 48.90 1773.4 14.03
+    restart_fault alone        Td 10 task 0.5 A self load +15, wrong 1 x -30 from call 0 | pub 1870.5 48.47 1792.1 14.17 | new 1874.1 48.47 1795.6 14.19 | plain 1870.5 48.47 1792.1 14.17
+    restart_fault alone        Td 10 task 1.0 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 1919.5 45.98 1975.2 18.08 | new 1937.1 45.98 1996.2 18.25 | plain 1919.5 45.98 1975.2 18.08
+    restart_fault alone        Td 10 task 1.0 A int  load +15, wrong 1 x -30 from call 0 | pub 1960.6 46.23 2017.6 18.47 | new 1961.7 46.23 2021.6 18.48 | plain 1960.6 46.23 2017.6 18.47
+    restart_fault alone        Td 10 task 1.0 A self load -15 moving, wrong 1 x +30 from call 0 | pub 1845.2 48.25 1769.9 14.00 | new 1858.0 48.25 1782.4 14.08 | plain 1845.2 48.25 1769.9 14.00
+    restart_fault alone        Td 10 task 1.0 A self load +15, wrong 1 x -30 from call 0 | pub 1867.9 47.60 1791.7 14.17 | new 1869.7 47.60 1793.6 14.17 | plain 1867.9 47.60 1791.7 14.17
+    fault_held    alone        Td 10 task 0.1 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 2055.3 42.64 2118.1 19.30 | new 2062.9 42.64 2126.6 19.38 | plain 2574.9 42.64 2664.1 24.21
+    fault_held    alone        Td 10 task 0.1 A int  load +15, wrong 1 x -30 from call 0 | pub 2064.2 49.64 2127.3 19.40 | new 2071.4 49.64 2136.6 19.47 | plain 2598.3 49.64 2682.5 24.43
+    fault_held    alone        Td 10 task 0.1 A self load -15 moving, wrong 1 x +30 from call 0 | pub 1927.6 44.00 1844.1 14.58 | new 1931.7 44.00 1848.1 14.61 | plain 2469.5 44.00 2364.5 18.58
+    fault_held    alone        Td 10 task 0.1 A self load +15, wrong 1 x -30 from call 0 | pub 1940.1 49.79 1856.9 14.69 | new 1945.2 49.79 1861.8 14.72 | plain 2477.2 49.79 2371.4 18.70
+    fault_held    alone        Td 10 task 0.5 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 2047.9 42.35 2103.8 19.19 | new 2055.6 42.35 2112.8 19.27 | plain 2563.1 42.35 2651.2 24.12
+    fault_held    alone        Td 10 task 0.5 A int  load +15, wrong 1 x -30 from call 0 | pub 2061.4 48.60 2123.2 19.39 | new 2066.1 48.60 2130.3 19.44 | plain 2585.5 48.60 2668.4 24.33
+    fault_held    alone        Td 10 task 0.5 A self load -15 moving, wrong 1 x +30 from call 0 | pub 1924.6 43.93 1839.6 14.54 | new 1927.2 43.93 1842.1 14.55 | plain 2459.8 43.93 2357.5 18.52
+    fault_held    alone        Td 10 task 0.5 A self load +15, wrong 1 x -30 from call 0 | pub 1938.4 49.19 1857.2 14.69 | new 1942.0 49.19 1860.7 14.70 | plain 2466.8 49.19 2363.7 18.64
+    fault_held    alone        Td 10 task 1.0 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 2039.6 41.99 2086.8 19.06 | new 2047.1 41.99 2095.8 19.13 | plain 2548.7 41.99 2635.5 24.02
+    fault_held    alone        Td 10 task 1.0 A int  load +15, wrong 1 x -30 from call 0 | pub 2059.2 47.73 2119.3 19.40 | new 2060.4 47.73 2123.3 19.41 | plain 2569.7 47.73 2651.2 24.21
+    fault_held    alone        Td 10 task 1.0 A self load -15 moving, wrong 1 x +30 from call 0 | pub 1921.2 43.79 1834.2 14.48 | new 1922.4 43.79 1835.4 14.48 | plain 2448.0 43.79 2349.1 18.44
+    fault_held    alone        Td 10 task 1.0 A self load +15, wrong 1 x -30 from call 0 | pub 1936.5 48.70 1857.6 14.69 | new 1938.3 48.70 1859.4 14.69 | plain 2454.1 48.70 2354.5 18.55
+    fault_safe    alone        Td 10 task 0.1 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 2358.2 69.75 2427.7 22.16 | new 2429.6 59.97 2506.2 22.84 | plain 2540.0 69.75 2616.1 23.87
+    fault_safe    alone        Td 10 task 0.1 A int  load  +0, wrong 1 x +30 from call 0 | pub 2206.8 69.85 2270.5 20.74 | new 2235.0 59.97 2305.4 21.01 | plain 2583.9 69.85 2661.3 24.28
+    fault_safe    alone        Td 10 task 0.1 A int  load +15, wrong 1 x +30 from call 0 | pub 2129.1 71.13 2189.4 20.01 | new 2138.9 60.25 2206.2 20.10 | plain 2603.5 71.13 2681.1 24.47
+    fault_safe    alone        Td 10 task 0.1 A self load -15 moving, wrong 1 x +30 from call 0 | pub 2106.5 70.10 2016.0 15.97 | new 2149.8 60.16 2057.7 16.27 | plain 2438.4 70.10 2333.8 18.47
+    fault_safe    alone        Td 10 task 0.1 A self load  +0, wrong 1 x +30 from call 0 | pub 2020.7 70.06 1933.9 15.33 | new 2040.5 60.09 1953.1 15.44 | plain 2464.5 70.06 2358.7 18.67
+    fault_safe    alone        Td 10 task 0.1 A self load +15, wrong 1 x +30 from call 0 | pub 1965.0 71.58 1880.5 14.91 | new 1973.2 60.27 1888.7 14.93 | plain 2478.1 71.58 2371.7 18.77
+    fault_safe    alone        Td 10 task 0.1 B int  load -15 moving, wrong 1 x +30 from call 0 | pub 2653.5 69.57 4148.9 27.12 | new 2655.6 69.57 4152.1 27.14 | plain 2826.8 69.57 4424.2 28.90
+    fault_safe    alone        Td 10 task 0.1 B int  load  +0, wrong 1 x +30 from call 0 | pub 2506.6 69.75 3916.5 25.62 | new 2514.6 69.75 3930.1 25.70 | plain 2925.2 69.75 4574.8 29.90
+    fault_safe    alone        Td 10 task 0.1 B int  load +15, wrong 1 x +30 from call 0 | pub 2416.3 72.06 3773.8 24.69 | new 2419.5 72.06 3781.3 24.73 | plain 2955.0 72.06 4618.9 30.20
+    fault_safe    alone        Td 10 task 0.1 B self load -15 moving, wrong 1 x +30 from call 0 | pub 3894.9 70.39 3768.0 21.59 | new 3899.3 70.39 3772.3 21.62 | plain 4460.8 70.39 4313.9 24.68
+    fault_safe    alone        Td 10 task 0.1 B self load  +0, wrong 1 x +30 from call 0 | pub 3740.5 70.22 3619.0 20.74 | new 3745.8 70.22 3624.0 20.77 | plain 4558.5 70.22 4408.4 25.23
+    fault_safe    alone        Td 10 task 0.1 B self load +15, wrong 1 x +30 from call 0 | pub 3636.0 72.74 3518.1 20.17 | new 3637.2 72.74 3519.1 20.17 | plain 4582.9 72.74 4432.7 25.39
+    fault_safe    alone        Td 10 task 0.5 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 2343.7 68.74 2410.9 22.05 | new 2421.6 59.83 2497.0 22.78 | plain 2514.7 68.74 2588.2 23.66
+    fault_safe    alone        Td 10 task 0.5 A int  load  +0, wrong 1 x +30 from call 0 | pub 2197.1 69.27 2258.3 20.67 | new 2228.6 59.87 2297.8 20.97 | plain 2571.3 69.27 2646.4 24.19
+    fault_safe    alone        Td 10 task 0.5 A int  load +15, wrong 1 x +30 from call 0 | pub 2123.5 70.99 2181.2 19.97 | new 2131.5 60.89 2197.5 20.05 | plain 2592.7 70.99 2667.9 24.39
+    fault_safe    alone        Td 10 task 0.5 A self load -15 moving, wrong 1 x +30 from call 0 | pub 2096.3 69.99 2008.2 15.91 | new 2144.6 60.58 2054.8 16.24 | plain 2422.0 69.99 2320.4 18.36
+    ... 15 more
+TwinCAT's case: behind LibAnalog FiltT 0, two wrong from the FIRST call after a pause in Auto, Td 10, load 0 (output %*s / level largest %): published / new / plain
+    pause_auto    FiltT 0      Td 10 task 0.1 A int  load  +0, wrong 2 x -30 from call 0: 346 / 344 / 447 ; 2.57 / 2.55 / 2.28
+    pause_auto    FiltT 0      Td 10 task 0.1 A int  load  +0, wrong 2 x +30 from call 0: 346 / 344 / 447 ; 2.57 / 2.55 / 2.28
+    pause_auto    FiltT 0      Td 10 task 0.1 A self load  +0, wrong 2 x -30 from call 0: 293 / 292 / 418 ; 2.14 / 2.13 / 1.90
+    pause_auto    FiltT 0      Td 10 task 0.1 A self load  +0, wrong 2 x +30 from call 0: 293 / 292 / 418 ; 2.14 / 2.13 / 1.90
+    pause_auto    FiltT 0      Td 10 task 0.1 B int  load  +0, wrong 2 x -30 from call 0: 335 / 333 / 392 ; 2.80 / 2.78 / 2.57
+    pause_auto    FiltT 0      Td 10 task 0.1 B int  load  +0, wrong 2 x +30 from call 0: 335 / 333 / 392 ; 2.80 / 2.78 / 2.57
+    pause_auto    FiltT 0      Td 10 task 0.1 B self load  +0, wrong 2 x -30 from call 0: 316 / 314 / 437 ; 2.37 / 2.35 / 2.17
+    pause_auto    FiltT 0      Td 10 task 0.1 B self load  +0, wrong 2 x +30 from call 0: 316 / 314 / 437 ; 2.37 / 2.35 / 2.17
+    pause_auto    FiltT 0      Td 10 task 0.5 A int  load  +0, wrong 2 x -30 from call 0: 373 / 371 / 485 ; 2.08 / 2.07 / 1.90
+    pause_auto    FiltT 0      Td 10 task 0.5 A int  load  +0, wrong 2 x +30 from call 0: 373 / 371 / 485 ; 2.08 / 2.07 / 1.90
+    pause_auto    FiltT 0      Td 10 task 0.5 A self load  +0, wrong 2 x -30 from call 0: 337 / 335 / 465 ; 1.76 / 1.76 / 1.56
+    pause_auto    FiltT 0      Td 10 task 0.5 A self load  +0, wrong 2 x +30 from call 0: 337 / 335 / 465 ; 1.76 / 1.76 / 1.56
+    pause_auto    FiltT 0      Td 10 task 0.5 B int  load  +0, wrong 2 x -30 from call 0: 369 / 371 / 433 ; 2.34 / 2.37 / 2.16
+    pause_auto    FiltT 0      Td 10 task 0.5 B int  load  +0, wrong 2 x +30 from call 0: 369 / 371 / 433 ; 2.34 / 2.37 / 2.16
+    pause_auto    FiltT 0      Td 10 task 0.5 B self load  +0, wrong 2 x -30 from call 0: 363 / 365 / 488 ; 2.02 / 2.05 / 1.86
+    pause_auto    FiltT 0      Td 10 task 0.5 B self load  +0, wrong 2 x +30 from call 0: 363 / 365 / 488 ; 2.02 / 2.05 / 1.86
+    pause_auto    FiltT 0      Td 10 task 1.0 A int  load  +0, wrong 2 x -30 from call 0: 405 / 418 / 529 ; 1.98 / 2.00 / 2.00
+    pause_auto    FiltT 0      Td 10 task 1.0 A int  load  +0, wrong 2 x +30 from call 0: 405 / 418 / 529 ; 1.98 / 2.00 / 2.00
+    pause_auto    FiltT 0      Td 10 task 1.0 A self load  +0, wrong 2 x -30 from call 0: 388 / 400 / 519 ; 1.64 / 1.64 / 1.64
+    pause_auto    FiltT 0      Td 10 task 1.0 A self load  +0, wrong 2 x +30 from call 0: 388 / 400 / 519 ; 1.64 / 1.64 / 1.64
+    pause_auto    FiltT 0      Td 10 task 1.0 B int  load  +0, wrong 2 x -30 from call 0: 412 / 447 / 476 ; 2.00 / 2.08 / 2.00
+    pause_auto    FiltT 0      Td 10 task 1.0 B int  load  +0, wrong 2 x +30 from call 0: 412 / 447 / 476 ; 2.00 / 2.08 / 2.00
+    pause_auto    FiltT 0      Td 10 task 1.0 B self load  +0, wrong 2 x -30 from call 0: 424 / 448 / 543 ; 1.64 / 1.81 / 1.64
+    pause_auto    FiltT 0      Td 10 task 1.0 B self load  +0, wrong 2 x +30 from call 0: 424 / 448 / 543 ; 1.64 / 1.81 / 1.64
+Worse / better than published by the level (over() either way), per state and wrong count:
+    first         0 wrong:  216 rows, worse   29, better    0; mean new-published output    +2.6 %*s, level    +1.7 %*s; largest level peak over published +0.26
+    first         1 wrong: 2592 rows, worse   39, better  904; mean new-published output  -158.1 %*s, level  -140.7 %*s; largest level peak over published +0.11
+    first         2 wrong: 2592 rows, worse  307, better   67; mean new-published output  +109.6 %*s, level  +111.0 %*s; largest level peak over published +24.05
+    restart_fault 0 wrong:  216 rows, worse   48, better    0; mean new-published output    +5.7 %*s, level    +3.2 %*s; largest level peak over published +0.34
+    restart_fault 1 wrong: 2592 rows, worse   51, better 1331; mean new-published output  -306.2 %*s, level  -297.4 %*s; largest level peak over published +0.38
+    restart_fault 2 wrong: 2592 rows, worse  432, better   57; mean new-published output  +102.7 %*s, level  +104.7 %*s; largest level peak over published +20.00
+    fault_held    0 wrong:  216 rows, worse   24, better    0; mean new-published output    +6.6 %*s, level    +2.4 %*s; largest level peak over published +0.62
+    fault_held    1 wrong: 2592 rows, worse  127, better 1181; mean new-published output  -215.2 %*s, level  -201.5 %*s; largest level peak over published +0.65
+    fault_held    2 wrong: 2592 rows, worse  284, better   45; mean new-published output   +10.0 %*s, level    +2.3 %*s; largest level peak over published +1.81
+    fault_safe    0 wrong:  216 rows, worse   29, better    0; mean new-published output   +17.5 %*s, level    +3.1 %*s; largest level peak over published +0.85
+    fault_safe    1 wrong: 2592 rows, worse  262, better  919; mean new-published output  -167.3 %*s, level  -166.7 %*s; largest level peak over published +3.54
+    fault_safe    2 wrong: 2592 rows, worse  318, better   50; mean new-published output   +14.4 %*s, level    +4.2 %*s; largest level peak over published +3.37
+    fault1        0 wrong:  216 rows, worse   30, better    0; mean new-published output    +3.4 %*s, level    +1.6 %*s; largest level peak over published +0.29
+    fault1        1 wrong: 2592 rows, worse    4, better 1291; mean new-published output   -74.9 %*s, level   -16.8 %*s; largest level peak over published +0.11
+    fault1        2 wrong: 2592 rows, worse  143, better  102; mean new-published output    +7.5 %*s, level    +0.5 %*s; largest level peak over published +1.81
+    fault2        0 wrong:  216 rows, worse   24, better    0; mean new-published output    +2.4 %*s, level    +1.4 %*s; largest level peak over published +0.36
+    fault2        1 wrong: 2592 rows, worse   87, better 1091; mean new-published output  -174.5 %*s, level  -148.9 %*s; largest level peak over published +0.43
+    fault2        2 wrong: 2592 rows, worse  188, better   37; mean new-published output    +6.3 %*s, level    +0.7 %*s; largest level peak over published +1.81
+    faultman1     0 wrong:  216 rows, worse   16, better    0; mean new-published output    +7.5 %*s, level    +1.3 %*s; largest level peak over published +0.34
+    faultman1     1 wrong: 2592 rows, worse  142, better 1220; mean new-published output  -212.8 %*s, level  -202.4 %*s; largest level peak over published +0.40
+    faultman1     2 wrong: 2592 rows, worse  249, better   56; mean new-published output   +10.0 %*s, level    +2.1 %*s; largest level peak over published +1.65
+    faultman2     0 wrong:  216 rows, worse   16, better   21; mean new-published output    +5.3 %*s, level    -1.1 %*s; largest level peak over published +0.34
+    faultman2     1 wrong: 2592 rows, worse  302, better 1381; mean new-published output  -210.1 %*s, level  -203.1 %*s; largest level peak over published +24.77
+    faultman2     2 wrong: 2592 rows, worse  352, better  101; mean new-published output  +131.1 %*s, level  +141.6 %*s; largest level peak over published +24.68
+    faultman3     0 wrong:  216 rows, worse   10, better    0; mean new-published output    +1.9 %*s, level    +1.5 %*s; largest level peak over published +0.12
+    faultman3     1 wrong: 2592 rows, worse  156, better  913; mean new-published output  -192.1 %*s, level  -187.0 %*s; largest level peak over published +5.31
+    faultman3     2 wrong: 2592 rows, worse  213, better   11; mean new-published output    +9.9 %*s, level    +0.8 %*s; largest level peak over published +1.63
+    man           0 wrong:  216 rows, worse   21, better    0; mean new-published output    +2.7 %*s, level    +3.2 %*s; largest level peak over published +0.25
+    man           1 wrong: 2592 rows, worse  203, better  832; mean new-published output   -51.6 %*s, level    -5.4 %*s; largest level peak over published +0.33
+    man           2 wrong: 2592 rows, worse  248, better   38; mean new-published output    +9.8 %*s, level    +2.3 %*s; largest level peak over published +1.05
+    trk           0 wrong:  216 rows, worse   21, better    0; mean new-published output    +2.7 %*s, level    +3.2 %*s; largest level peak over published +0.25
+    trk           1 wrong: 2592 rows, worse  203, better  832; mean new-published output   -51.6 %*s, level    -5.4 %*s; largest level peak over published +0.33
+    trk           2 wrong: 2592 rows, worse  248, better   38; mean new-published output    +9.8 %*s, level    +2.3 %*s; largest level peak over published +1.05
+    pause_auto    0 wrong:  216 rows, worse    7, better    0; mean new-published output    +2.2 %*s, level    +0.3 %*s; largest level peak over published +0.24
+    pause_auto    1 wrong: 2592 rows, worse   47, better 1344; mean new-published output   -88.3 %*s, level   -21.2 %*s; largest level peak over published +0.27
+    pause_auto    2 wrong: 2592 rows, worse  224, better   84; mean new-published output    +7.6 %*s, level    +0.9 %*s; largest level peak over published +1.81
+    pause_man     0 wrong:  216 rows, worse   36, better   24; mean new-published output    +2.2 %*s, level    +1.7 %*s; largest level peak over published +0.50
+    pause_man     1 wrong: 2592 rows, worse  257, better  860; mean new-published output   -62.6 %*s, level   -39.8 %*s; largest level peak over published +1.61
+    pause_man     2 wrong: 2592 rows, worse  220, better  499; mean new-published output  -140.2 %*s, level  -175.8 %*s; largest level peak over published +1.09
+    pause_trk     0 wrong:  216 rows, worse   36, better   24; mean new-published output    +2.2 %*s, level    +1.7 %*s; largest level peak over published +0.50
+    pause_trk     1 wrong: 2592 rows, worse  257, better  860; mean new-published output   -62.6 %*s, level   -39.8 %*s; largest level peak over published +1.61
+    pause_trk     2 wrong: 2592 rows, worse  220, better  499; mean new-published output  -140.2 %*s, level  -175.8 %*s; largest level peak over published +1.09
+(exit 1)
+
+== four forms of the pause call
+four forms of the pause call, behind LibAnalog: 1440 rows (288 groups x 5 readings); against the clean plain law with the true time (true-time filter, no middle): output %*s, output %, level %*s, level %
+share of a 30 % wrong first reading in the filter, pause 5 s, 0.1 s, FiltT 2: 1 s no middle 39.3 %, usual step no middle 4.9 %, 1 s raw middle 0.0 %, usual step raw middle 0.0 %
+0 wrong, process standing, 96 rows:
+    published                  level mean     0.0 %*s, largest peak  0.00
+    1 s, no raw middle         level mean     0.0 %*s, largest peak  0.00; over published    0 (better    0), worst peak +0.00; over plain law    0, worst +0.00
+    usual step, no raw middle  level mean     0.0 %*s, largest peak  0.00; over published    0 (better    0), worst peak +0.00; over plain law    0, worst +0.00
+    1 s, raw middle            level mean     0.0 %*s, largest peak  0.00; over published    0 (better    0), worst peak +0.00; over plain law    0, worst +0.00
+    usual step, raw middle     level mean     0.0 %*s, largest peak  0.00; over published    0 (better    0), worst peak +0.00; over plain law    0, worst +0.00
+    plain law                  level mean     0.0 %*s (zero: it is the reference)
+0 wrong, process moving, 192 rows:
+    published                  level mean    86.3 %*s, largest peak  4.07
+    1 s, no raw middle         level mean    80.0 %*s, largest peak  3.54; over published    0 (better   26), worst peak +0.02; over plain law  182, worst +3.54
+    usual step, no raw middle  level mean    86.3 %*s, largest peak  4.07; over published    0 (better    0), worst peak +0.02; over plain law  184, worst +4.07
+    1 s, raw middle            level mean    92.1 %*s, largest peak  4.00; over published   48 (better    8), worst peak +0.56; over plain law  182, worst +4.00
+    usual step, raw middle     level mean    94.2 %*s, largest peak  4.14; over published   48 (better    8), worst peak +0.56; over plain law  182, worst +4.14
+    plain law                  level mean     0.0 %*s (zero: it is the reference)
+1 wrong, process standing, 192 rows:
+    published                  level mean   102.9 %*s, largest peak  6.11
+    1 s, no raw middle         level mean   192.2 %*s, largest peak  9.53; over published   72 (better   24), worst peak +8.35; over plain law    0, worst -0.24
+    usual step, no raw middle  level mean    93.2 %*s, largest peak  6.11; over published    0 (better   24), worst peak +0.17; over plain law    0, worst -0.24
+    1 s, raw middle            level mean     0.0 %*s, largest peak  0.00; over published    0 (better  130), worst peak +0.00; over plain law    0, worst -0.87
+    usual step, raw middle     level mean     0.0 %*s, largest peak  0.00; over published    0 (better  130), worst peak +0.00; over plain law    0, worst -0.87
+1 wrong, process moving, 384 rows:
+    published                  level mean   148.3 %*s, largest peak  8.53
+    1 s, no raw middle         level mean   212.7 %*s, largest peak 12.20; over published  136 (better   56), worst peak +8.39; over plain law    0, worst -0.12
+    usual step, no raw middle  level mean   138.7 %*s, largest peak  8.53; over published    0 (better   48), worst peak +0.20; over plain law    0, worst -0.12
+    1 s, raw middle            level mean   105.8 %*s, largest peak  4.14; over published   88 (better  204), worst peak +2.31; over plain law    0, worst -0.82
+    usual step, raw middle     level mean   107.9 %*s, largest peak  4.20; over published   98 (better  198), worst peak +2.31; over plain law    0, worst -0.82
+2 wrong, process standing, 192 rows:
+    published                  level mean   611.4 %*s, largest peak 24.75
+    1 s, no raw middle         level mean   705.1 %*s, largest peak 24.75; over published   78 (better   16), worst peak +7.93; over plain law    0, worst +0.33
+    usual step, no raw middle  level mean   610.9 %*s, largest peak 24.75; over published    8 (better   16), worst peak +0.36; over plain law    0, worst +0.33
+    1 s, raw middle            level mean   583.8 %*s, largest peak 25.11; over published    0 (better   48), worst peak +0.38; over plain law    4, worst +0.72
+    usual step, raw middle     level mean   583.8 %*s, largest peak 25.11; over published    0 (better   48), worst peak +0.38; over plain law    4, worst +0.72
+2 wrong, process moving, 384 rows:
+    published                  level mean   629.5 %*s, largest peak 25.10
+    1 s, no raw middle         level mean   706.5 %*s, largest peak 25.10; over published  152 (better   36), worst peak +8.48; over plain law    0, worst +0.42
+    usual step, no raw middle  level mean   629.0 %*s, largest peak 25.10; over published   18 (better   28), worst peak +0.44; over plain law    0, worst +0.42
+    1 s, raw middle            level mean   606.8 %*s, largest peak 25.33; over published   32 (better   94), worst peak +0.97; over plain law    8, worst +0.85
+    usual step, raw middle     level mean   608.5 %*s, largest peak 25.33; over published   34 (better   90), worst peak +1.11; over plain law    8, worst +0.85
+E3 nothing wrong, moving, FiltT 2 and 10: rows in which 1 s is nearer the plain law than one usual step (level %*s; equal within 0.01 not counted):
+    no raw middle: 1 s nearer in 64, usual step nearer in 0, of 128
+    raw middle: 1 s nearer in 64, usual step nearer in 0, of 128
+Rows of the raw middle over published (one wrong), all:
+    1 s, raw middle          pause_auto  FiltT 2 Td 10 0.1 s A int load +15 wrong +30 | pub 11.3 0.12 | form 17.2 0.16
+    1 s, raw middle          pause_auto  FiltT 2 Td 10 0.1 s A int load -15 wrong -30 | pub 11.3 0.12 | form 17.2 0.16
+    1 s, raw middle          pause_auto  FiltT 2 Td 10 0.1 s B int load +15 wrong +30 | pub 7.1 0.24 | form 13.3 0.20
+    1 s, raw middle          pause_auto  FiltT 2 Td 10 0.1 s B int load -15 wrong -30 | pub 7.1 0.24 | form 13.3 0.20
+    1 s, raw middle          pause_auto  FiltT 10 Td 0 1.0 s A int load +15 wrong +30 | pub 28.9 0.55 | form 39.3 0.63
+    1 s, raw middle          pause_auto  FiltT 10 Td 0 1.0 s A int load -15 wrong -30 | pub 28.9 0.55 | form 39.3 0.63
+    1 s, raw middle          pause_auto  FiltT 10 Td 10 1.0 s A int load +15 wrong +30 | pub 15.1 0.15 | form 25.3 0.34
+    1 s, raw middle          pause_auto  FiltT 10 Td 10 1.0 s A int load -15 wrong -30 | pub 15.1 0.15 | form 25.3 0.34
+    1 s, raw middle          pause_man  FiltT 0 Td 0 0.1 s A self load +15 wrong -30 | pub 1.7 0.01 | form 67.1 0.56
+    1 s, raw middle          pause_man  FiltT 0 Td 0 0.1 s A self load -15 wrong +30 | pub 1.7 0.01 | form 67.1 0.56
+    1 s, raw middle          pause_man  FiltT 0 Td 0 0.1 s A int load +15 wrong -30 | pub 2.5 0.03 | form 95.5 1.01
+    1 s, raw middle          pause_man  FiltT 0 Td 0 0.1 s A int load -15 wrong +30 | pub 2.5 0.03 | form 95.5 1.01
+    1 s, raw middle          pause_man  FiltT 0 Td 0 0.1 s B self load +15 wrong -30 | pub 2.8 0.02 | form 126.7 0.77
+    1 s, raw middle          pause_man  FiltT 0 Td 0 0.1 s B self load -15 wrong +30 | pub 2.8 0.02 | form 126.7 0.77
+    1 s, raw middle          pause_man  FiltT 0 Td 0 0.1 s B int load +15 wrong -30 | pub 4.1 0.03 | form 178.4 1.27
+    1 s, raw middle          pause_man  FiltT 0 Td 0 0.1 s B int load -15 wrong +30 | pub 4.1 0.03 | form 178.4 1.27
+    1 s, raw middle          pause_man  FiltT 0 Td 0 1.0 s A self load +15 wrong -30 | pub 18.0 0.15 | form 75.9 0.60
+    1 s, raw middle          pause_man  FiltT 0 Td 0 1.0 s A self load -15 wrong +30 | pub 18.0 0.15 | form 75.9 0.60
+    1 s, raw middle          pause_man  FiltT 0 Td 0 1.0 s A int load +15 wrong -30 | pub 26.5 0.29 | form 110.0 1.11
+    1 s, raw middle          pause_man  FiltT 0 Td 0 1.0 s A int load -15 wrong +30 | pub 26.5 0.29 | form 110.0 1.11
+    1 s, raw middle          pause_man  FiltT 0 Td 0 1.0 s B self load +15 wrong -30 | pub 28.6 0.17 | form 145.3 0.87
+    1 s, raw middle          pause_man  FiltT 0 Td 0 1.0 s B self load -15 wrong +30 | pub 28.6 0.17 | form 145.3 0.87
+    1 s, raw middle          pause_man  FiltT 0 Td 0 1.0 s B int load +15 wrong -30 | pub 42.3 0.30 | form 206.8 1.46
+    1 s, raw middle          pause_man  FiltT 0 Td 0 1.0 s B int load -15 wrong +30 | pub 42.3 0.30 | form 206.8 1.46
+    1 s, raw middle          pause_man  FiltT 0 Td 10 0.1 s A self load +15 wrong -30 | pub 131.8 1.04 | form 200.8 1.59
+    1 s, raw middle          pause_man  FiltT 0 Td 10 0.1 s A self load -15 wrong +30 | pub 131.8 1.04 | form 200.8 1.59
+    1 s, raw middle          pause_man  FiltT 0 Td 10 0.1 s A int load +15 wrong -30 | pub 201.3 1.83 | form 308.1 2.81
+    1 s, raw middle          pause_man  FiltT 0 Td 10 0.1 s A int load -15 wrong +30 | pub 201.3 1.83 | form 308.1 2.81
+    1 s, raw middle          pause_man  FiltT 0 Td 10 0.1 s B self load +15 wrong -30 | pub 250.1 1.41 | form 381.2 2.15
+    1 s, raw middle          pause_man  FiltT 0 Td 10 0.1 s B self load -15 wrong +30 | pub 250.1 1.41 | form 381.2 2.15
+    1 s, raw middle          pause_man  FiltT 0 Td 10 0.1 s B int load +15 wrong -30 | pub 349.0 2.27 | form 532.6 3.46
+    1 s, raw middle          pause_man  FiltT 0 Td 10 0.1 s B int load -15 wrong +30 | pub 349.0 2.27 | form 532.6 3.46
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s A self load +15 wrong +30 | pub 102.0 0.81 | form 117.1 0.90
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s A self load +15 wrong -30 | pub 114.2 0.90 | form 208.2 1.63
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s A self load -15 wrong +30 | pub 114.2 0.90 | form 208.2 1.63
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s A self load -15 wrong -30 | pub 102.0 0.81 | form 117.1 0.90
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s A int load +15 wrong +30 | pub 153.5 1.40 | form 179.2 1.58
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s A int load +15 wrong -30 | pub 173.9 1.59 | form 321.1 2.90
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s A int load -15 wrong +30 | pub 173.9 1.59 | form 321.1 2.90
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s A int load -15 wrong -30 | pub 153.5 1.40 | form 179.2 1.58
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s B self load +15 wrong +30 | pub 198.2 1.12 | form 223.9 1.25
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s B self load +15 wrong -30 | pub 221.4 1.25 | form 397.3 2.24
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s B self load -15 wrong +30 | pub 221.4 1.25 | form 397.3 2.24
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s B self load -15 wrong -30 | pub 198.2 1.12 | form 223.9 1.25
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s B int load +15 wrong +30 | pub 273.8 1.78 | form 313.1 2.01
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s B int load +15 wrong -30 | pub 309.2 2.00 | form 556.8 3.61
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s B int load -15 wrong +30 | pub 309.2 2.00 | form 556.8 3.61
+    1 s, raw middle          pause_man  FiltT 0 Td 10 1.0 s B int load -15 wrong -30 | pub 273.8 1.78 | form 313.1 2.01
+    1 s, raw middle          pause_man  FiltT 2 Td 0 0.1 s A self load +15 wrong +30 | pub 7.0 0.06 | form 69.6 0.59
+    1 s, raw middle          pause_man  FiltT 2 Td 0 0.1 s A self load -15 wrong -30 | pub 7.0 0.06 | form 69.6 0.59
+    1 s, raw middle          pause_man  FiltT 2 Td 0 0.1 s A int load +15 wrong +30 | pub 18.5 0.21 | form 97.7 1.08
+    1 s, raw middle          pause_man  FiltT 2 Td 0 0.1 s A int load -15 wrong -30 | pub 18.5 0.21 | form 97.7 1.08
+    1 s, raw middle          pause_man  FiltT 2 Td 0 0.1 s B self load +15 wrong +30 | pub 13.1 0.08 | form 133.6 0.83
+    1 s, raw middle          pause_man  FiltT 2 Td 0 0.1 s B self load -15 wrong -30 | pub 13.1 0.08 | form 133.6 0.83
+    1 s, raw middle          pause_man  FiltT 2 Td 0 0.1 s B int load +15 wrong +30 | pub 35.7 0.26 | form 185.8 1.37
+    1 s, raw middle          pause_man  FiltT 2 Td 0 0.1 s B int load -15 wrong -30 | pub 35.7 0.26 | form 185.8 1.37
+    1 s, raw middle          pause_man  FiltT 2 Td 10 0.1 s A self load +15 wrong +30 | pub 153.1 1.23 | form 230.0 1.85
+    1 s, raw middle          pause_man  FiltT 2 Td 10 0.1 s A self load -15 wrong -30 | pub 153.1 1.23 | form 230.0 1.85
+    1 s, raw middle          pause_man  FiltT 2 Td 10 0.1 s A int load +15 wrong +30 | pub 261.8 2.44 | form 348.6 3.25
+    1 s, raw middle          pause_man  FiltT 2 Td 10 0.1 s A int load -15 wrong -30 | pub 261.8 2.44 | form 348.6 3.25
+    1 s, raw middle          pause_man  FiltT 2 Td 10 0.1 s B self load +15 wrong +30 | pub 290.5 1.66 | form 439.0 2.51
+    1 s, raw middle          pause_man  FiltT 2 Td 10 0.1 s B self load -15 wrong -30 | pub 290.5 1.66 | form 439.0 2.51
+    1 s, raw middle          pause_man  FiltT 2 Td 10 0.1 s B int load +15 wrong +30 | pub 453.2 2.99 | form 604.9 4.00
+    1 s, raw middle          pause_man  FiltT 2 Td 10 0.1 s B int load -15 wrong -30 | pub 453.2 2.99 | form 604.9 4.00
+    1 s, raw middle          pause_man  FiltT 2 Td 10 1.0 s A int load +15 wrong +30 | pub 222.6 2.34 | form 301.2 2.75
+    1 s, raw middle          pause_man  FiltT 2 Td 10 1.0 s A int load -15 wrong -30 | pub 222.6 2.34 | form 301.2 2.75
+    1 s, raw middle          pause_man  FiltT 2 Td 10 1.0 s B int load +15 wrong +30 | pub 379.0 2.79 | form 525.3 3.44
+    1 s, raw middle          pause_man  FiltT 2 Td 10 1.0 s B int load -15 wrong -30 | pub 379.0 2.79 | form 525.3 3.44
+    1 s, raw middle          pause_man  FiltT 10 Td 0 0.1 s A self load +15 wrong +30 | pub 24.0 0.23 | form 36.1 0.34
+    1 s, raw middle          pause_man  FiltT 10 Td 0 0.1 s A self load -15 wrong -30 | pub 24.0 0.23 | form 36.1 0.34
+    1 s, raw middle          pause_man  FiltT 10 Td 0 0.1 s A int load +15 wrong +30 | pub 37.3 0.49 | form 49.4 0.63
+    1 s, raw middle          pause_man  FiltT 10 Td 0 0.1 s A int load -15 wrong -30 | pub 37.3 0.49 | form 49.4 0.63
+    1 s, raw middle          pause_man  FiltT 10 Td 0 0.1 s B self load +15 wrong +30 | pub 50.2 0.35 | form 74.9 0.53
+    1 s, raw middle          pause_man  FiltT 10 Td 0 0.1 s B self load -15 wrong -30 | pub 50.2 0.35 | form 74.9 0.53
+    1 s, raw middle          pause_man  FiltT 10 Td 0 0.1 s B int load +15 wrong +30 | pub 77.9 0.69 | form 102.0 0.90
+    1 s, raw middle          pause_man  FiltT 10 Td 0 0.1 s B int load -15 wrong -30 | pub 77.9 0.69 | form 102.0 0.90
+    1 s, raw middle          pause_man  FiltT 10 Td 10 0.1 s A self load +15 wrong +30 | pub 112.9 1.00 | form 125.0 1.11
+    1 s, raw middle          pause_man  FiltT 10 Td 10 0.1 s A self load -15 wrong -30 | pub 112.9 1.00 | form 125.0 1.11
+    1 s, raw middle          pause_man  FiltT 10 Td 10 0.1 s B self load +15 wrong +30 | pub 220.0 1.37 | form 245.0 1.52
+    1 s, raw middle          pause_man  FiltT 10 Td 10 0.1 s B self load -15 wrong -30 | pub 220.0 1.37 | form 245.0 1.52
+    1 s, raw middle          pause_man  FiltT 10 Td 10 1.0 s A self load +15 wrong +30 | pub 15.3 0.19 | form 130.4 1.12
+    1 s, raw middle          pause_man  FiltT 10 Td 10 1.0 s A self load -15 wrong -30 | pub 15.3 0.19 | form 130.4 1.12
+    1 s, raw middle          pause_man  FiltT 10 Td 10 1.0 s A int load +15 wrong +30 | pub 25.8 0.26 | form 200.1 2.01
+    1 s, raw middle          pause_man  FiltT 10 Td 10 1.0 s A int load -15 wrong -30 | pub 25.8 0.26 | form 200.1 2.01
+    1 s, raw middle          pause_man  FiltT 10 Td 10 1.0 s B self load +15 wrong +30 | pub 41.7 0.32 | form 255.5 1.58
+    1 s, raw middle          pause_man  FiltT 10 Td 10 1.0 s B self load -15 wrong -30 | pub 41.7 0.32 | form 255.5 1.58
+    1 s, raw middle          pause_man  FiltT 10 Td 10 1.0 s B int load +15 wrong +30 | pub 33.8 0.24 | form 348.0 2.55
+    1 s, raw middle          pause_man  FiltT 10 Td 10 1.0 s B int load -15 wrong -30 | pub 33.8 0.24 | form 348.0 2.55
+    usual step, raw middle   pause_auto  FiltT 2 Td 10 0.1 s A self load +15 wrong +30 | pub 7.4 0.12 | form 13.3 0.13
+    usual step, raw middle   pause_auto  FiltT 2 Td 10 0.1 s A self load -15 wrong -30 | pub 7.4 0.12 | form 13.3 0.13
+    usual step, raw middle   pause_auto  FiltT 2 Td 10 0.1 s A int load +15 wrong +30 | pub 11.3 0.12 | form 19.3 0.19
+    usual step, raw middle   pause_auto  FiltT 2 Td 10 0.1 s A int load -15 wrong -30 | pub 11.3 0.12 | form 19.3 0.19
+    usual step, raw middle   pause_auto  FiltT 2 Td 10 0.1 s B self load +15 wrong +30 | pub 6.2 0.24 | form 11.7 0.17
+    usual step, raw middle   pause_auto  FiltT 2 Td 10 0.1 s B self load -15 wrong -30 | pub 6.2 0.24 | form 11.7 0.17
+    usual step, raw middle   pause_auto  FiltT 2 Td 10 0.1 s B int load +15 wrong +30 | pub 7.1 0.24 | form 15.0 0.23
+    usual step, raw middle   pause_auto  FiltT 2 Td 10 0.1 s B int load -15 wrong -30 | pub 7.1 0.24 | form 15.0 0.23
+    usual step, raw middle   pause_auto  FiltT 10 Td 0 0.1 s A int load +15 wrong +30 | pub 17.0 0.32 | form 23.2 0.43
+    usual step, raw middle   pause_auto  FiltT 10 Td 0 0.1 s A int load -15 wrong -30 | pub 17.0 0.32 | form 23.2 0.43
+    usual step, raw middle   pause_auto  FiltT 10 Td 0 1.0 s A int load +15 wrong +30 | pub 28.9 0.55 | form 39.3 0.63
+    usual step, raw middle   pause_auto  FiltT 10 Td 0 1.0 s A int load -15 wrong -30 | pub 28.9 0.55 | form 39.3 0.63
+    usual step, raw middle   pause_auto  FiltT 10 Td 10 1.0 s A int load +15 wrong +30 | pub 15.1 0.15 | form 25.3 0.34
+    usual step, raw middle   pause_auto  FiltT 10 Td 10 1.0 s A int load -15 wrong -30 | pub 15.1 0.15 | form 25.3 0.34
+    usual step, raw middle   pause_man  FiltT 0 Td 0 0.1 s A self load +15 wrong -30 | pub 1.7 0.01 | form 67.1 0.56
+    usual step, raw middle   pause_man  FiltT 0 Td 0 0.1 s A self load -15 wrong +30 | pub 1.7 0.01 | form 67.1 0.56
+    usual step, raw middle   pause_man  FiltT 0 Td 0 0.1 s A int load +15 wrong -30 | pub 2.5 0.03 | form 95.5 1.01
+    usual step, raw middle   pause_man  FiltT 0 Td 0 0.1 s A int load -15 wrong +30 | pub 2.5 0.03 | form 95.5 1.01
+    usual step, raw middle   pause_man  FiltT 0 Td 0 0.1 s B self load +15 wrong -30 | pub 2.8 0.02 | form 126.7 0.77
+    usual step, raw middle   pause_man  FiltT 0 Td 0 0.1 s B self load -15 wrong +30 | pub 2.8 0.02 | form 126.7 0.77
+    usual step, raw middle   pause_man  FiltT 0 Td 0 0.1 s B int load +15 wrong -30 | pub 4.1 0.03 | form 178.4 1.27
+    usual step, raw middle   pause_man  FiltT 0 Td 0 0.1 s B int load -15 wrong +30 | pub 4.1 0.03 | form 178.4 1.27
+    usual step, raw middle   pause_man  FiltT 0 Td 0 1.0 s A self load +15 wrong -30 | pub 18.0 0.15 | form 75.9 0.60
+    usual step, raw middle   pause_man  FiltT 0 Td 0 1.0 s A self load -15 wrong +30 | pub 18.0 0.15 | form 75.9 0.60
+    usual step, raw middle   pause_man  FiltT 0 Td 0 1.0 s A int load +15 wrong -30 | pub 26.5 0.29 | form 110.0 1.11
+    usual step, raw middle   pause_man  FiltT 0 Td 0 1.0 s A int load -15 wrong +30 | pub 26.5 0.29 | form 110.0 1.11
+    usual step, raw middle   pause_man  FiltT 0 Td 0 1.0 s B self load +15 wrong -30 | pub 28.6 0.17 | form 145.3 0.87
+    usual step, raw middle   pause_man  FiltT 0 Td 0 1.0 s B self load -15 wrong +30 | pub 28.6 0.17 | form 145.3 0.87
+    usual step, raw middle   pause_man  FiltT 0 Td 0 1.0 s B int load +15 wrong -30 | pub 42.3 0.30 | form 206.8 1.46
+    usual step, raw middle   pause_man  FiltT 0 Td 0 1.0 s B int load -15 wrong +30 | pub 42.3 0.30 | form 206.8 1.46
+    usual step, raw middle   pause_man  FiltT 0 Td 10 0.1 s A self load +15 wrong -30 | pub 131.8 1.04 | form 200.8 1.59
+    usual step, raw middle   pause_man  FiltT 0 Td 10 0.1 s A self load -15 wrong +30 | pub 131.8 1.04 | form 200.8 1.59
+    usual step, raw middle   pause_man  FiltT 0 Td 10 0.1 s A int load +15 wrong -30 | pub 201.3 1.83 | form 308.1 2.81
+    usual step, raw middle   pause_man  FiltT 0 Td 10 0.1 s A int load -15 wrong +30 | pub 201.3 1.83 | form 308.1 2.81
+    usual step, raw middle   pause_man  FiltT 0 Td 10 0.1 s B self load +15 wrong -30 | pub 250.1 1.41 | form 381.2 2.15
+    usual step, raw middle   pause_man  FiltT 0 Td 10 0.1 s B self load -15 wrong +30 | pub 250.1 1.41 | form 381.2 2.15
+    usual step, raw middle   pause_man  FiltT 0 Td 10 0.1 s B int load +15 wrong -30 | pub 349.0 2.27 | form 532.6 3.46
+    usual step, raw middle   pause_man  FiltT 0 Td 10 0.1 s B int load -15 wrong +30 | pub 349.0 2.27 | form 532.6 3.46
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s A self load +15 wrong +30 | pub 102.0 0.81 | form 117.1 0.90
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s A self load +15 wrong -30 | pub 114.2 0.90 | form 208.2 1.63
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s A self load -15 wrong +30 | pub 114.2 0.90 | form 208.2 1.63
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s A self load -15 wrong -30 | pub 102.0 0.81 | form 117.1 0.90
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s A int load +15 wrong +30 | pub 153.5 1.40 | form 179.2 1.58
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s A int load +15 wrong -30 | pub 173.9 1.59 | form 321.1 2.90
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s A int load -15 wrong +30 | pub 173.9 1.59 | form 321.1 2.90
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s A int load -15 wrong -30 | pub 153.5 1.40 | form 179.2 1.58
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s B self load +15 wrong +30 | pub 198.2 1.12 | form 223.9 1.25
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s B self load +15 wrong -30 | pub 221.4 1.25 | form 397.3 2.24
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s B self load -15 wrong +30 | pub 221.4 1.25 | form 397.3 2.24
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s B self load -15 wrong -30 | pub 198.2 1.12 | form 223.9 1.25
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s B int load +15 wrong +30 | pub 273.8 1.78 | form 313.1 2.01
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s B int load +15 wrong -30 | pub 309.2 2.00 | form 556.8 3.61
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s B int load -15 wrong +30 | pub 309.2 2.00 | form 556.8 3.61
+    usual step, raw middle   pause_man  FiltT 0 Td 10 1.0 s B int load -15 wrong -30 | pub 273.8 1.78 | form 313.1 2.01
+    usual step, raw middle   pause_man  FiltT 2 Td 0 0.1 s A self load +15 wrong +30 | pub 7.0 0.06 | form 78.1 0.67
+    usual step, raw middle   pause_man  FiltT 2 Td 0 0.1 s A self load -15 wrong -30 | pub 7.0 0.06 | form 78.1 0.67
+    usual step, raw middle   pause_man  FiltT 2 Td 0 0.1 s A int load +15 wrong +30 | pub 18.5 0.21 | form 108.9 1.20
+    usual step, raw middle   pause_man  FiltT 2 Td 0 0.1 s A int load -15 wrong -30 | pub 18.5 0.21 | form 108.9 1.20
+    usual step, raw middle   pause_man  FiltT 2 Td 0 0.1 s B self load +15 wrong +30 | pub 13.1 0.08 | form 149.8 0.93
+    usual step, raw middle   pause_man  FiltT 2 Td 0 0.1 s B self load -15 wrong -30 | pub 13.1 0.08 | form 149.8 0.93
+    usual step, raw middle   pause_man  FiltT 2 Td 0 0.1 s B int load +15 wrong +30 | pub 35.7 0.26 | form 207.1 1.53
+    usual step, raw middle   pause_man  FiltT 2 Td 0 0.1 s B int load -15 wrong -30 | pub 35.7 0.26 | form 207.1 1.53
+    usual step, raw middle   pause_man  FiltT 2 Td 10 0.1 s A self load +15 wrong +30 | pub 153.1 1.23 | form 238.5 1.92
+    usual step, raw middle   pause_man  FiltT 2 Td 10 0.1 s A self load -15 wrong -30 | pub 153.1 1.23 | form 238.5 1.92
+    usual step, raw middle   pause_man  FiltT 2 Td 10 0.1 s A int load +15 wrong +30 | pub 261.8 2.44 | form 360.9 3.37
+    usual step, raw middle   pause_man  FiltT 2 Td 10 0.1 s A int load -15 wrong -30 | pub 261.8 2.44 | form 360.9 3.37
+    usual step, raw middle   pause_man  FiltT 2 Td 10 0.1 s B self load +15 wrong +30 | pub 290.5 1.66 | form 455.4 2.61
+    usual step, raw middle   pause_man  FiltT 2 Td 10 0.1 s B self load -15 wrong -30 | pub 290.5 1.66 | form 455.4 2.61
+    usual step, raw middle   pause_man  FiltT 2 Td 10 0.1 s B int load +15 wrong +30 | pub 453.2 2.99 | form 626.5 4.14
+    usual step, raw middle   pause_man  FiltT 2 Td 10 0.1 s B int load -15 wrong -30 | pub 453.2 2.99 | form 626.5 4.14
+    usual step, raw middle   pause_man  FiltT 2 Td 10 1.0 s A int load +15 wrong +30 | pub 222.6 2.34 | form 301.2 2.75
+    usual step, raw middle   pause_man  FiltT 2 Td 10 1.0 s A int load -15 wrong -30 | pub 222.6 2.34 | form 301.2 2.75
+    usual step, raw middle   pause_man  FiltT 2 Td 10 1.0 s B int load +15 wrong +30 | pub 379.0 2.79 | form 525.3 3.44
+    usual step, raw middle   pause_man  FiltT 2 Td 10 1.0 s B int load -15 wrong -30 | pub 379.0 2.79 | form 525.3 3.44
+    usual step, raw middle   pause_man  FiltT 10 Td 0 0.1 s A self load +15 wrong +30 | pub 24.0 0.23 | form 40.0 0.37
+    usual step, raw middle   pause_man  FiltT 10 Td 0 0.1 s A self load -15 wrong -30 | pub 24.0 0.23 | form 40.0 0.37
+    usual step, raw middle   pause_man  FiltT 10 Td 0 0.1 s A int load +15 wrong +30 | pub 37.3 0.49 | form 54.6 0.70
+    usual step, raw middle   pause_man  FiltT 10 Td 0 0.1 s A int load -15 wrong -30 | pub 37.3 0.49 | form 54.6 0.70
+    usual step, raw middle   pause_man  FiltT 10 Td 0 0.1 s B self load +15 wrong +30 | pub 50.2 0.35 | form 83.1 0.59
+    usual step, raw middle   pause_man  FiltT 10 Td 0 0.1 s B self load -15 wrong -30 | pub 50.2 0.35 | form 83.1 0.59
+    usual step, raw middle   pause_man  FiltT 10 Td 0 0.1 s B int load +15 wrong +30 | pub 77.9 0.69 | form 112.7 1.00
+    usual step, raw middle   pause_man  FiltT 10 Td 0 0.1 s B int load -15 wrong -30 | pub 77.9 0.69 | form 112.7 1.00
+    usual step, raw middle   pause_man  FiltT 10 Td 10 0.1 s A self load +15 wrong +30 | pub 112.9 1.00 | form 129.0 1.14
+    usual step, raw middle   pause_man  FiltT 10 Td 10 0.1 s A self load -15 wrong -30 | pub 112.9 1.00 | form 129.0 1.14
+    usual step, raw middle   pause_man  FiltT 10 Td 10 0.1 s A int load +15 wrong +30 | pub 177.6 1.84 | form 196.9 2.04
+    usual step, raw middle   pause_man  FiltT 10 Td 10 0.1 s A int load -15 wrong -30 | pub 177.6 1.84 | form 196.9 2.04
+    usual step, raw middle   pause_man  FiltT 10 Td 10 0.1 s B self load +15 wrong +30 | pub 220.0 1.37 | form 253.4 1.58
+    usual step, raw middle   pause_man  FiltT 10 Td 10 0.1 s B self load -15 wrong -30 | pub 220.0 1.37 | form 253.4 1.58
+    usual step, raw middle   pause_man  FiltT 10 Td 10 0.1 s B int load +15 wrong +30 | pub 306.8 2.26 | form 342.0 2.52
+    usual step, raw middle   pause_man  FiltT 10 Td 10 0.1 s B int load -15 wrong -30 | pub 306.8 2.26 | form 342.0 2.52
+    usual step, raw middle   pause_man  FiltT 10 Td 10 1.0 s A self load +15 wrong +30 | pub 15.3 0.19 | form 130.4 1.12
+    usual step, raw middle   pause_man  FiltT 10 Td 10 1.0 s A self load -15 wrong -30 | pub 15.3 0.19 | form 130.4 1.12
+    usual step, raw middle   pause_man  FiltT 10 Td 10 1.0 s A int load +15 wrong +30 | pub 25.8 0.26 | form 200.1 2.01
+    usual step, raw middle   pause_man  FiltT 10 Td 10 1.0 s A int load -15 wrong -30 | pub 25.8 0.26 | form 200.1 2.01
+    usual step, raw middle   pause_man  FiltT 10 Td 10 1.0 s B self load +15 wrong +30 | pub 41.7 0.32 | form 255.5 1.58
+    usual step, raw middle   pause_man  FiltT 10 Td 10 1.0 s B self load -15 wrong -30 | pub 41.7 0.32 | form 255.5 1.58
+    usual step, raw middle   pause_man  FiltT 10 Td 10 1.0 s B int load +15 wrong +30 | pub 33.8 0.24 | form 348.0 2.55
+    usual step, raw middle   pause_man  FiltT 10 Td 10 1.0 s B int load -15 wrong -30 | pub 33.8 0.24 | form 348.0 2.55
+(exit 0)
+
+== states on the form without the raw middle (NEWFORM=new; the first table of balance.py)
+states: 75600 rows (3024 groups); numbers against the plain law on clean readings: output %*s, output %, level %*s, level %
+L5 nothing wrong, level over published: 3024 rows, 18 broken
+    fault_safe    FiltT 2      Td 10 task 0.5 A int  load -15 moving, wrong none | pub 181.5 4.49 183.4 1.70 | new 278.4 37.98 212.1 1.94 | plain 0.0 0.00 0.0 0.00
+    fault_safe    FiltT 2      Td 10 task 0.5 B int  load  +0, wrong none | pub 112.8 4.94 174.1 1.15 | new 192.5 42.33 192.2 1.26 | plain 0.0 0.00 0.0 0.00
+    pause_man     FiltT 2      Td  0 task 0.5 A int  load -15 moving, wrong none | pub 6.0 1.28 4.9 0.06 | new 25.4 1.28 22.3 0.25 | plain 0.0 0.00 0.0 0.00
+    pause_man     FiltT 2      Td  0 task 0.5 A int  load +15, wrong none | pub 3.4 0.63 2.9 0.03 | new 11.6 0.63 10.2 0.11 | plain 0.0 0.00 0.0 0.00
+    pause_man     FiltT 2      Td  0 task 0.5 A self load -15 moving, wrong none | pub 3.5 0.94 3.5 0.03 | new 16.0 0.94 15.9 0.14 | plain 0.0 0.00 0.0 0.00
+    pause_man     FiltT 2      Td  0 task 0.5 A self load +15, wrong none | pub 2.2 0.51 2.2 0.02 | new 7.9 0.51 7.9 0.07 | plain 0.0 0.00 0.0 0.00
+    pause_man     FiltT 2      Td  0 task 0.5 B int  load -15 moving, wrong none | pub 7.2 2.47 6.5 0.07 | new 28.7 2.47 39.6 0.29 | plain 0.0 0.00 0.0 0.00
+    pause_man     FiltT 2      Td  0 task 0.5 B int  load +15, wrong none | pub 3.9 1.24 4.6 0.04 | new 13.5 1.24 18.6 0.14 | plain 0.0 0.00 0.0 0.00
+    pause_man     FiltT 2      Td  0 task 0.5 B self load -15 moving, wrong none | pub 4.9 1.83 4.6 0.04 | new 29.2 1.83 28.4 0.18 | plain 0.0 0.00 0.0 0.00
+    pause_man     FiltT 2      Td  0 task 0.5 B self load +15, wrong none | pub 3.6 1.00 3.5 0.03 | new 14.9 1.00 14.5 0.09 | plain 0.0 0.00 0.0 0.00
+    pause_trk     FiltT 2      Td  0 task 0.5 A int  load -15 moving, wrong none | pub 6.0 1.28 4.9 0.06 | new 25.4 1.28 22.3 0.25 | plain 0.0 0.00 0.0 0.00
+    pause_trk     FiltT 2      Td  0 task 0.5 A int  load +15, wrong none | pub 3.4 0.63 2.9 0.03 | new 11.6 0.63 10.2 0.11 | plain 0.0 0.00 0.0 0.00
+    pause_trk     FiltT 2      Td  0 task 0.5 A self load -15 moving, wrong none | pub 3.5 0.94 3.5 0.03 | new 16.0 0.94 15.9 0.14 | plain 0.0 0.00 0.0 0.00
+    pause_trk     FiltT 2      Td  0 task 0.5 A self load +15, wrong none | pub 2.2 0.51 2.2 0.02 | new 7.9 0.51 7.9 0.07 | plain 0.0 0.00 0.0 0.00
+    pause_trk     FiltT 2      Td  0 task 0.5 B int  load -15 moving, wrong none | pub 7.2 2.47 6.5 0.07 | new 28.7 2.47 39.6 0.29 | plain 0.0 0.00 0.0 0.00
+    pause_trk     FiltT 2      Td  0 task 0.5 B int  load +15, wrong none | pub 3.9 1.24 4.6 0.04 | new 13.5 1.24 18.6 0.14 | plain 0.0 0.00 0.0 0.00
+    pause_trk     FiltT 2      Td  0 task 0.5 B self load -15 moving, wrong none | pub 4.9 1.83 4.6 0.04 | new 29.2 1.83 28.4 0.18 | plain 0.0 0.00 0.0 0.00
+    pause_trk     FiltT 2      Td  0 task 0.5 B self load +15, wrong none | pub 3.6 1.00 3.5 0.03 | new 14.9 1.00 14.5 0.09 | plain 0.0 0.00 0.0 0.00
+L6 nothing wrong, alone, over both plain and published: 1008 rows, 0 broken
+L7 one wrong behind LibAnalog, level over published: 24192 rows, 1016 broken
+    restart_fault FiltT 2      Td 10 task 0.1 A int  load -15 moving, wrong 1 x -30 from call 6 | pub 33.8 29.53 4.1 0.33 | new 39.6 5.26 16.2 0.28 | plain 33.8 29.53 4.1 0.33
+    restart_fault FiltT 2      Td 10 task 0.1 A int  load -15 moving, wrong 1 x +30 from call 6 | pub 33.8 29.53 4.1 0.33 | new 38.9 5.17 15.7 0.27 | plain 33.8 29.53 4.1 0.33
+    restart_fault FiltT 2      Td 10 task 0.1 A int  load  +0, wrong 1 x -30 from call 6 | pub 33.8 29.53 4.1 0.33 | new 39.2 5.22 15.9 0.28 | plain 33.8 29.53 4.1 0.33
+    restart_fault FiltT 2      Td 10 task 0.1 A int  load  +0, wrong 1 x +30 from call 6 | pub 33.8 29.53 4.1 0.33 | new 39.2 5.22 15.9 0.28 | plain 33.8 29.53 4.1 0.33
+    restart_fault FiltT 2      Td 10 task 0.1 A int  load +15, wrong 1 x -30 from call 6 | pub 33.8 29.53 4.1 0.33 | new 38.9 5.17 15.7 0.27 | plain 33.8 29.53 4.1 0.33
+    restart_fault FiltT 2      Td 10 task 0.1 A int  load +15, wrong 1 x +30 from call 6 | pub 33.8 29.53 4.1 0.33 | new 39.6 5.26 16.2 0.28 | plain 33.8 29.53 4.1 0.33
+    restart_fault FiltT 2      Td 10 task 0.1 A self load -15 moving, wrong 1 x -30 from call 6 | pub 30.6 29.53 3.0 0.28 | new 34.5 5.28 12.0 0.23 | plain 30.6 29.53 3.0 0.28
+    restart_fault FiltT 2      Td 10 task 0.1 A self load -15 moving, wrong 1 x +30 from call 6 | pub 30.6 29.53 3.0 0.28 | new 34.2 5.23 11.9 0.23 | plain 30.6 29.53 3.0 0.28
+    restart_fault FiltT 2      Td 10 task 0.1 A self load  +0, wrong 1 x -30 from call 6 | pub 30.6 29.53 3.0 0.28 | new 34.4 5.26 12.0 0.23 | plain 30.6 29.53 3.0 0.28
+    restart_fault FiltT 2      Td 10 task 0.1 A self load  +0, wrong 1 x +30 from call 6 | pub 30.6 29.53 3.0 0.28 | new 34.4 5.26 12.0 0.23 | plain 30.6 29.53 3.0 0.28
+    restart_fault FiltT 2      Td 10 task 0.1 A self load +15, wrong 1 x -30 from call 6 | pub 30.6 29.53 3.0 0.28 | new 34.2 5.22 11.9 0.23 | plain 30.6 29.53 3.0 0.28
+    restart_fault FiltT 2      Td 10 task 0.1 A self load +15, wrong 1 x +30 from call 6 | pub 30.6 29.53 3.0 0.28 | new 34.5 5.29 12.1 0.23 | plain 30.6 29.53 3.0 0.28
+    restart_fault FiltT 2      Td 10 task 0.1 B int  load -15 moving, wrong 1 x -30 from call 6 | pub 61.9 49.65 4.0 0.60 | new 54.5 10.17 18.4 0.45 | plain 61.9 49.65 4.0 0.60
+    restart_fault FiltT 2      Td 10 task 0.1 B int  load -15 moving, wrong 1 x +30 from call 6 | pub 61.5 50.72 3.1 0.61 | new 53.7 10.03 17.9 0.44 | plain 61.5 50.72 3.1 0.61
+    restart_fault FiltT 2      Td 10 task 0.1 B int  load  +0, wrong 1 x -30 from call 6 | pub 61.3 50.00 3.1 0.61 | new 54.1 10.09 18.2 0.44 | plain 61.3 50.00 3.1 0.61
+    restart_fault FiltT 2      Td 10 task 0.1 B int  load  +0, wrong 1 x +30 from call 6 | pub 61.3 50.00 3.1 0.61 | new 54.1 10.09 18.2 0.44 | plain 61.3 50.00 3.1 0.61
+    restart_fault FiltT 2      Td 10 task 0.1 B int  load +15, wrong 1 x -30 from call 6 | pub 61.4 50.67 3.1 0.61 | new 53.7 10.03 17.9 0.44 | plain 61.4 50.67 3.1 0.61
+    restart_fault FiltT 2      Td 10 task 0.1 B int  load +15, wrong 1 x +30 from call 6 | pub 61.4 49.67 3.2 0.60 | new 54.5 10.17 18.4 0.45 | plain 61.4 49.67 3.2 0.60
+    restart_fault FiltT 2      Td 10 task 0.1 B self load -15 moving, wrong 1 x -30 from call 6 | pub 60.7 49.84 2.7 0.51 | new 53.7 10.25 15.3 0.39 | plain 60.7 49.84 2.7 0.51
+    restart_fault FiltT 2      Td 10 task 0.1 B self load -15 moving, wrong 1 x +30 from call 6 | pub 59.7 50.32 3.0 0.51 | new 53.4 10.19 15.1 0.38 | plain 59.7 50.32 3.0 0.51
+    restart_fault FiltT 2      Td 10 task 0.1 B self load  +0, wrong 1 x -30 from call 6 | pub 59.7 50.00 2.7 0.51 | new 53.6 10.22 15.2 0.38 | plain 59.7 50.00 2.7 0.51
+    restart_fault FiltT 2      Td 10 task 0.1 B self load  +0, wrong 1 x +30 from call 6 | pub 59.7 50.00 2.7 0.51 | new 53.6 10.22 15.2 0.38 | plain 59.7 50.00 2.7 0.51
+    restart_fault FiltT 2      Td 10 task 0.1 B self load +15, wrong 1 x -30 from call 6 | pub 59.7 50.44 3.0 0.51 | new 53.4 10.17 15.1 0.38 | plain 59.7 50.44 3.0 0.51
+    restart_fault FiltT 2      Td 10 task 0.1 B self load +15, wrong 1 x +30 from call 6 | pub 60.0 49.79 2.4 0.51 | new 53.8 10.27 15.3 0.39 | plain 60.0 49.79 2.4 0.51
+    restart_fault FiltT 2      Td 10 task 0.5 A int  load -15 moving, wrong 1 x -30 from call 2 | pub 119.8 48.89 9.7 1.11 | new 154.5 19.27 57.3 0.95 | plain 119.8 48.89 9.7 1.11
+    restart_fault FiltT 2      Td 10 task 0.5 A int  load -15 moving, wrong 1 x +30 from call 2 | pub 126.8 51.11 16.5 1.14 | new 150.4 18.74 53.8 0.89 | plain 126.8 51.11 16.5 1.14
+    restart_fault FiltT 2      Td 10 task 0.5 A int  load  +0, wrong 1 x -30 from call 2 | pub 124.5 50.00 13.7 1.13 | new 152.4 19.00 55.6 0.92 | plain 124.5 50.00 13.7 1.13
+    restart_fault FiltT 2      Td 10 task 0.5 A int  load  +0, wrong 1 x +30 from call 2 | pub 124.5 50.00 13.7 1.13 | new 152.4 19.00 55.6 0.92 | plain 124.5 50.00 13.7 1.13
+    restart_fault FiltT 2      Td 10 task 0.5 A int  load +15, wrong 1 x -30 from call 2 | pub 126.6 50.98 16.4 1.14 | new 150.4 18.74 53.8 0.89 | plain 126.6 50.98 16.4 1.14
+    restart_fault FiltT 2      Td 10 task 0.5 A int  load +15, wrong 1 x +30 from call 2 | pub 119.6 49.02 7.2 1.12 | new 154.5 19.27 57.3 0.95 | plain 119.6 49.02 7.2 1.12
+    restart_fault FiltT 2      Td 10 task 0.5 A self load -15 moving, wrong 1 x -30 from call 2 | pub 121.9 49.50 9.4 0.93 | new 137.9 19.07 43.3 0.78 | plain 121.9 49.50 9.4 0.93
+    restart_fault FiltT 2      Td 10 task 0.5 A self load -15 moving, wrong 1 x +30 from call 2 | pub 126.3 50.50 15.1 0.94 | new 136.7 18.82 42.3 0.75 | plain 126.3 50.50 15.1 0.94
+    restart_fault FiltT 2      Td 10 task 0.5 A self load  +0, wrong 1 x -30 from call 2 | pub 124.5 50.00 12.7 0.94 | new 137.3 18.94 42.8 0.77 | plain 124.5 50.00 12.7 0.94
+    restart_fault FiltT 2      Td 10 task 0.5 A self load  +0, wrong 1 x +30 from call 2 | pub 124.5 50.00 12.7 0.94 | new 137.3 18.94 42.8 0.77 | plain 124.5 50.00 12.7 0.94
+    restart_fault FiltT 2      Td 10 task 0.5 A self load +15, wrong 1 x -30 from call 2 | pub 125.8 50.64 14.4 0.94 | new 136.4 18.75 42.0 0.75 | plain 125.8 50.64 14.4 0.94
+    restart_fault FiltT 2      Td 10 task 0.5 A self load +15, wrong 1 x +30 from call 2 | pub 123.1 49.36 11.2 0.93 | new 138.2 19.14 43.6 0.78 | plain 123.1 49.36 11.2 0.93
+    restart_fault FiltT 2      Td 10 task 0.5 B int  load -15 moving, wrong 1 x -30 from call 2 | pub 189.7 47.99 21.3 1.24 | new 222.8 38.80 65.6 1.55 | plain 189.7 47.99 21.3 1.24
+    restart_fault FiltT 2      Td 10 task 0.5 B int  load -15 moving, wrong 1 x +30 from call 2 | pub 200.1 53.99 28.4 1.36 | new 220.5 38.45 61.7 1.45 | plain 200.1 53.99 28.4 1.36
+    restart_fault FiltT 2      Td 10 task 0.5 B int  load  +0, wrong 1 x -30 from call 2 | pub 195.9 50.00 26.5 1.30 | new 221.7 38.62 63.6 1.50 | plain 195.9 50.00 26.5 1.30
+    restart_fault FiltT 2      Td 10 task 0.5 B int  load  +0, wrong 1 x +30 from call 2 | pub 195.9 50.00 26.5 1.30 | new 221.7 38.62 63.6 1.50 | plain 195.9 50.00 26.5 1.30
+    ... 976 more
+L8 alone, one or two wrong, over both published and plain: 24192 rows, 404 broken
+    restart_fault alone        Td 10 task 0.1 A int  load -15 moving, wrong 2 x -30 from call 1 | pub 153.4 53.23 53.9 1.06 | new 362.7 55.69 138.9 2.72 | plain 153.4 53.23 53.9 1.06
+    restart_fault alone        Td 10 task 0.1 A int  load -15 moving, wrong 2 x +30 from call 1 | pub 154.5 51.22 56.0 1.00 | new 343.2 51.22 136.6 2.37 | plain 154.5 51.22 56.0 1.00
+    restart_fault alone        Td 10 task 0.1 A int  load  +0, wrong 2 x -30 from call 1 | pub 152.1 50.00 53.5 1.03 | new 345.3 50.00 132.0 2.56 | plain 152.1 50.00 53.5 1.03
+    restart_fault alone        Td 10 task 0.1 A int  load  +0, wrong 2 x +30 from call 1 | pub 152.1 50.00 53.5 1.03 | new 345.3 50.00 132.0 2.56 | plain 152.1 50.00 53.5 1.03
+    restart_fault alone        Td 10 task 0.1 A int  load +15, wrong 2 x -30 from call 1 | pub 151.3 51.17 53.6 1.00 | new 332.4 51.17 128.2 2.40 | plain 151.3 51.17 53.6 1.00
+    restart_fault alone        Td 10 task 0.1 A int  load +15, wrong 2 x +30 from call 1 | pub 154.1 53.07 54.3 1.06 | new 362.5 55.24 138.9 2.71 | plain 154.1 53.07 54.3 1.06
+    restart_fault alone        Td 10 task 0.1 A self load -15 moving, wrong 2 x -30 from call 1 | pub 133.5 51.58 38.8 0.89 | new 298.9 52.67 95.3 2.20 | plain 133.5 51.58 38.8 0.89
+    restart_fault alone        Td 10 task 0.1 A self load -15 moving, wrong 2 x +30 from call 1 | pub 137.2 50.53 41.1 0.87 | new 299.9 50.53 98.8 2.06 | plain 137.2 50.53 41.1 0.87
+    restart_fault alone        Td 10 task 0.1 A self load  +0, wrong 2 x -30 from call 1 | pub 133.8 50.00 39.0 0.88 | new 292.9 50.00 93.4 2.14 | plain 133.8 50.00 39.0 0.88
+    restart_fault alone        Td 10 task 0.1 A self load  +0, wrong 2 x +30 from call 1 | pub 133.8 50.00 39.0 0.88 | new 292.9 50.00 93.4 2.14 | plain 133.8 50.00 39.0 0.88
+    restart_fault alone        Td 10 task 0.1 A self load +15, wrong 2 x -30 from call 1 | pub 134.4 50.76 39.6 0.87 | new 288.5 50.76 93.0 2.04 | plain 134.4 50.76 39.6 0.87
+    restart_fault alone        Td 10 task 0.1 A self load +15, wrong 2 x +30 from call 1 | pub 134.6 52.20 39.3 0.90 | new 302.4 53.56 96.6 2.22 | plain 134.6 52.20 39.3 0.90
+    restart_fault alone        Td 10 task 0.1 B int  load -15 moving, wrong 2 x -30 from call 1 | pub 170.8 56.80 51.4 1.35 | new 364.3 58.54 118.6 3.08 | plain 170.8 56.80 51.4 1.35
+    restart_fault alone        Td 10 task 0.1 B int  load -15 moving, wrong 2 x +30 from call 1 | pub 162.0 52.30 55.3 1.19 | new 316.3 52.30 117.3 2.48 | plain 162.0 52.30 55.3 1.19
+    restart_fault alone        Td 10 task 0.1 B int  load  +0, wrong 2 x -30 from call 1 | pub 164.5 50.00 50.0 1.28 | new 334.8 50.00 109.3 2.80 | plain 164.5 50.00 50.0 1.28
+    restart_fault alone        Td 10 task 0.1 B int  load  +0, wrong 2 x +30 from call 1 | pub 164.5 50.00 50.0 1.28 | new 334.8 50.00 109.3 2.80 | plain 164.5 50.00 50.0 1.28
+    restart_fault alone        Td 10 task 0.1 B int  load +15, wrong 2 x -30 from call 1 | pub 158.3 52.25 49.9 1.19 | new 307.7 52.25 104.5 2.50 | plain 158.3 52.25 49.9 1.19
+    restart_fault alone        Td 10 task 0.1 B int  load +15, wrong 2 x +30 from call 1 | pub 171.3 56.59 52.1 1.35 | new 363.9 58.13 119.0 3.07 | plain 171.3 56.59 52.1 1.35
+    restart_fault alone        Td 10 task 0.1 B self load -15 moving, wrong 2 x -30 from call 1 | pub 162.2 53.21 40.9 1.15 | new 327.7 54.04 88.9 2.48 | plain 162.2 53.21 40.9 1.15
+    restart_fault alone        Td 10 task 0.1 B self load -15 moving, wrong 2 x +30 from call 1 | pub 163.9 51.00 44.6 1.08 | new 318.1 51.00 92.9 2.24 | plain 163.9 51.00 44.6 1.08
+    restart_fault alone        Td 10 task 0.1 B self load  +0, wrong 2 x -30 from call 1 | pub 160.1 50.00 40.6 1.12 | new 315.4 50.00 85.7 2.36 | plain 160.1 50.00 40.6 1.12
+    restart_fault alone        Td 10 task 0.1 B self load  +0, wrong 2 x +30 from call 1 | pub 160.1 50.00 40.6 1.12 | new 315.4 50.00 85.7 2.36 | plain 160.1 50.00 40.6 1.12
+    restart_fault alone        Td 10 task 0.1 B self load +15, wrong 2 x -30 from call 1 | pub 158.2 51.47 41.4 1.07 | new 301.8 51.47 84.3 2.19 | plain 158.2 51.47 41.4 1.07
+    restart_fault alone        Td 10 task 0.1 B self load +15, wrong 2 x +30 from call 1 | pub 164.4 54.63 41.8 1.16 | new 334.1 55.66 91.0 2.53 | plain 164.4 54.63 41.8 1.16
+    restart_fault alone        Td 10 task 0.5 A int  load -15 moving, wrong 2 x -30 from call 1 | pub 309.0 55.92 87.9 1.70 | new 394.3 56.61 122.6 2.37 | plain 309.0 55.92 87.9 1.70
+    restart_fault alone        Td 10 task 0.5 A int  load -15 moving, wrong 2 x +30 from call 1 | pub 298.5 53.96 92.6 1.22 | new 367.1 53.96 120.7 1.73 | plain 298.5 53.96 92.6 1.22
+    restart_fault alone        Td 10 task 0.5 A int  load  +0, wrong 2 x -30 from call 1 | pub 297.8 50.00 83.1 1.48 | new 371.0 50.00 112.6 2.07 | plain 297.8 50.00 83.1 1.48
+    restart_fault alone        Td 10 task 0.5 A int  load  +0, wrong 2 x +30 from call 1 | pub 297.8 50.00 83.1 1.48 | new 371.0 50.00 112.6 2.07 | plain 297.8 50.00 83.1 1.48
+    restart_fault alone        Td 10 task 0.5 A int  load +15, wrong 2 x -30 from call 1 | pub 285.8 53.73 80.0 1.26 | new 352.9 53.73 106.9 1.78 | plain 285.8 53.73 80.0 1.26
+    restart_fault alone        Td 10 task 0.5 A int  load +15, wrong 2 x +30 from call 1 | pub 312.2 55.42 90.2 1.68 | new 396.3 55.95 124.3 2.34 | plain 312.2 55.42 90.2 1.68
+    restart_fault alone        Td 10 task 0.5 A self load -15 moving, wrong 2 x -30 from call 1 | pub 276.2 52.91 63.1 1.37 | new 340.1 53.08 85.0 1.87 | plain 276.2 52.91 63.1 1.37
+    restart_fault alone        Td 10 task 0.5 A self load -15 moving, wrong 2 x +30 from call 1 | pub 283.3 51.76 71.3 1.17 | new 344.2 51.76 92.3 1.63 | plain 283.3 51.76 71.3 1.17
+    restart_fault alone        Td 10 task 0.5 A self load  +0, wrong 2 x -30 from call 1 | pub 274.7 50.00 63.3 1.27 | new 335.6 50.00 84.0 1.76 | plain 274.7 50.00 63.3 1.27
+    restart_fault alone        Td 10 task 0.5 A self load  +0, wrong 2 x +30 from call 1 | pub 274.7 50.00 63.3 1.27 | new 335.6 50.00 84.0 1.76 | plain 274.7 50.00 63.3 1.27
+    restart_fault alone        Td 10 task 0.5 A self load +15, wrong 2 x -30 from call 1 | pub 272.2 52.43 63.9 1.15 | new 330.5 52.43 83.7 1.60 | plain 272.2 52.43 63.9 1.15
+    restart_fault alone        Td 10 task 0.5 A self load +15, wrong 2 x +30 from call 1 | pub 282.3 53.79 66.3 1.39 | new 347.1 53.95 88.4 1.90 | plain 282.3 53.79 66.3 1.39
+    restart_fault alone        Td 10 task 0.5 B int  load -15 moving, wrong 2 x -30 from call 1 | pub 326.0 58.88 82.0 2.11 | new 406.7 59.15 109.9 2.83 | plain 326.0 58.88 82.0 2.11
+    restart_fault alone        Td 10 task 0.5 B int  load -15 moving, wrong 2 x +30 from call 1 | pub 286.6 56.80 86.3 1.32 | new 343.6 56.80 108.0 1.81 | plain 286.6 56.80 86.3 1.32
+    restart_fault alone        Td 10 task 0.5 B int  load  +0, wrong 2 x -30 from call 1 | pub 303.2 50.00 75.5 1.75 | new 367.9 50.00 98.0 2.33 | plain 303.2 50.00 75.5 1.75
+    restart_fault alone        Td 10 task 0.5 B int  load  +0, wrong 2 x +30 from call 1 | pub 303.2 50.00 75.5 1.75 | new 367.9 50.00 98.0 2.33 | plain 303.2 50.00 75.5 1.75
+    ... 364 more
+L9 after a fault, alone, one wrong first value, Td 10: new worse than published: 360 rows, 55 broken
+    restart_fault alone        Td 10 task 0.1 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 1932.8 49.35 1991.6 18.17 | new 1966.3 49.35 2028.1 18.48 | plain 1932.8 49.35 1991.6 18.17
+    restart_fault alone        Td 10 task 0.1 A int  load +15, wrong 1 x -30 from call 0 | pub 1968.2 49.38 2028.2 18.50 | new 1975.3 49.38 2037.5 18.57 | plain 1968.2 49.38 2028.2 18.50
+    restart_fault alone        Td 10 task 0.1 A self load -15 moving, wrong 1 x +30 from call 0 | pub 1855.3 49.72 1775.8 14.05 | new 1873.9 49.72 1793.6 14.18 | plain 1855.3 49.72 1775.8 14.05
+    restart_fault alone        Td 10 task 0.1 A self load +15, wrong 1 x -30 from call 0 | pub 1872.8 49.60 1792.5 14.18 | new 1877.9 49.60 1797.4 14.21 | plain 1872.8 49.60 1792.5 14.18
+    restart_fault alone        Td 10 task 0.5 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 1923.1 47.50 1980.5 18.09 | new 1952.4 47.50 2013.0 18.37 | plain 1923.1 47.50 1980.5 18.09
+    restart_fault alone        Td 10 task 0.5 A int  load +15, wrong 1 x -30 from call 0 | pub 1964.2 47.62 2022.9 18.48 | new 1968.8 47.62 2030.0 18.52 | plain 1964.2 47.62 2022.9 18.48
+    restart_fault alone        Td 10 task 0.5 A self load -15 moving, wrong 1 x +30 from call 0 | pub 1851.0 48.90 1773.4 14.03 | new 1866.1 48.90 1787.9 14.13 | plain 1851.0 48.90 1773.4 14.03
+    restart_fault alone        Td 10 task 0.5 A self load +15, wrong 1 x -30 from call 0 | pub 1870.5 48.47 1792.1 14.17 | new 1874.1 48.47 1795.6 14.19 | plain 1870.5 48.47 1792.1 14.17
+    restart_fault alone        Td 10 task 1.0 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 1919.5 45.98 1975.2 18.08 | new 1937.1 45.98 1996.2 18.25 | plain 1919.5 45.98 1975.2 18.08
+    restart_fault alone        Td 10 task 1.0 A int  load +15, wrong 1 x -30 from call 0 | pub 1960.6 46.23 2017.6 18.47 | new 1961.7 46.23 2021.6 18.48 | plain 1960.6 46.23 2017.6 18.47
+    restart_fault alone        Td 10 task 1.0 A self load -15 moving, wrong 1 x +30 from call 0 | pub 1845.2 48.25 1769.9 14.00 | new 1858.0 48.25 1782.4 14.08 | plain 1845.2 48.25 1769.9 14.00
+    restart_fault alone        Td 10 task 1.0 A self load +15, wrong 1 x -30 from call 0 | pub 1867.9 47.60 1791.7 14.17 | new 1869.7 47.60 1793.6 14.17 | plain 1867.9 47.60 1791.7 14.17
+    fault_held    alone        Td 10 task 0.1 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 2055.3 42.64 2118.1 19.30 | new 2062.9 42.64 2126.6 19.38 | plain 2574.9 42.64 2664.1 24.21
+    fault_held    alone        Td 10 task 0.1 A int  load +15, wrong 1 x -30 from call 0 | pub 2064.2 49.64 2127.3 19.40 | new 2071.4 49.64 2136.6 19.47 | plain 2598.3 49.64 2682.5 24.43
+    fault_held    alone        Td 10 task 0.1 A self load -15 moving, wrong 1 x +30 from call 0 | pub 1927.6 44.00 1844.1 14.58 | new 1931.7 44.00 1848.1 14.61 | plain 2469.5 44.00 2364.5 18.58
+    fault_held    alone        Td 10 task 0.1 A self load +15, wrong 1 x -30 from call 0 | pub 1940.1 49.79 1856.9 14.69 | new 1945.2 49.79 1861.8 14.72 | plain 2477.2 49.79 2371.4 18.70
+    fault_held    alone        Td 10 task 0.5 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 2047.9 42.35 2103.8 19.19 | new 2055.6 42.35 2112.8 19.27 | plain 2563.1 42.35 2651.2 24.12
+    fault_held    alone        Td 10 task 0.5 A int  load +15, wrong 1 x -30 from call 0 | pub 2061.4 48.60 2123.2 19.39 | new 2066.1 48.60 2130.3 19.44 | plain 2585.5 48.60 2668.4 24.33
+    fault_held    alone        Td 10 task 0.5 A self load -15 moving, wrong 1 x +30 from call 0 | pub 1924.6 43.93 1839.6 14.54 | new 1927.2 43.93 1842.1 14.55 | plain 2459.8 43.93 2357.5 18.52
+    fault_held    alone        Td 10 task 0.5 A self load +15, wrong 1 x -30 from call 0 | pub 1938.4 49.19 1857.2 14.69 | new 1942.0 49.19 1860.7 14.70 | plain 2466.8 49.19 2363.7 18.64
+    fault_held    alone        Td 10 task 1.0 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 2039.6 41.99 2086.8 19.06 | new 2047.1 41.99 2095.8 19.13 | plain 2548.7 41.99 2635.5 24.02
+    fault_held    alone        Td 10 task 1.0 A int  load +15, wrong 1 x -30 from call 0 | pub 2059.2 47.73 2119.3 19.40 | new 2060.4 47.73 2123.3 19.41 | plain 2569.7 47.73 2651.2 24.21
+    fault_held    alone        Td 10 task 1.0 A self load -15 moving, wrong 1 x +30 from call 0 | pub 1921.2 43.79 1834.2 14.48 | new 1922.4 43.79 1835.4 14.48 | plain 2448.0 43.79 2349.1 18.44
+    fault_held    alone        Td 10 task 1.0 A self load +15, wrong 1 x -30 from call 0 | pub 1936.5 48.70 1857.6 14.69 | new 1938.3 48.70 1859.4 14.69 | plain 2454.1 48.70 2354.5 18.55
+    fault_safe    alone        Td 10 task 0.1 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 2358.2 69.75 2427.7 22.16 | new 2429.6 59.97 2506.2 22.84 | plain 2540.0 69.75 2616.1 23.87
+    fault_safe    alone        Td 10 task 0.1 A int  load  +0, wrong 1 x +30 from call 0 | pub 2206.8 69.85 2270.5 20.74 | new 2235.0 59.97 2305.4 21.01 | plain 2583.9 69.85 2661.3 24.28
+    fault_safe    alone        Td 10 task 0.1 A int  load +15, wrong 1 x +30 from call 0 | pub 2129.1 71.13 2189.4 20.01 | new 2138.9 60.25 2206.2 20.10 | plain 2603.5 71.13 2681.1 24.47
+    fault_safe    alone        Td 10 task 0.1 A self load -15 moving, wrong 1 x +30 from call 0 | pub 2106.5 70.10 2016.0 15.97 | new 2149.8 60.16 2057.7 16.27 | plain 2438.4 70.10 2333.8 18.47
+    fault_safe    alone        Td 10 task 0.1 A self load  +0, wrong 1 x +30 from call 0 | pub 2020.7 70.06 1933.9 15.33 | new 2040.5 60.09 1953.1 15.44 | plain 2464.5 70.06 2358.7 18.67
+    fault_safe    alone        Td 10 task 0.1 A self load +15, wrong 1 x +30 from call 0 | pub 1965.0 71.58 1880.5 14.91 | new 1973.2 60.27 1888.7 14.93 | plain 2478.1 71.58 2371.7 18.77
+    fault_safe    alone        Td 10 task 0.1 B int  load -15 moving, wrong 1 x +30 from call 0 | pub 2653.5 69.57 4148.9 27.12 | new 2655.6 69.57 4152.1 27.14 | plain 2826.8 69.57 4424.2 28.90
+    fault_safe    alone        Td 10 task 0.1 B int  load  +0, wrong 1 x +30 from call 0 | pub 2506.6 69.75 3916.5 25.62 | new 2514.6 69.75 3930.1 25.70 | plain 2925.2 69.75 4574.8 29.90
+    fault_safe    alone        Td 10 task 0.1 B int  load +15, wrong 1 x +30 from call 0 | pub 2416.3 72.06 3773.8 24.69 | new 2419.5 72.06 3781.3 24.73 | plain 2955.0 72.06 4618.9 30.20
+    fault_safe    alone        Td 10 task 0.1 B self load -15 moving, wrong 1 x +30 from call 0 | pub 3894.9 70.39 3768.0 21.59 | new 3899.3 70.39 3772.3 21.62 | plain 4460.8 70.39 4313.9 24.68
+    fault_safe    alone        Td 10 task 0.1 B self load  +0, wrong 1 x +30 from call 0 | pub 3740.5 70.22 3619.0 20.74 | new 3745.8 70.22 3624.0 20.77 | plain 4558.5 70.22 4408.4 25.23
+    fault_safe    alone        Td 10 task 0.1 B self load +15, wrong 1 x +30 from call 0 | pub 3636.0 72.74 3518.1 20.17 | new 3637.2 72.74 3519.1 20.17 | plain 4582.9 72.74 4432.7 25.39
+    fault_safe    alone        Td 10 task 0.5 A int  load -15 moving, wrong 1 x +30 from call 0 | pub 2343.7 68.74 2410.9 22.05 | new 2421.6 59.83 2497.0 22.78 | plain 2514.7 68.74 2588.2 23.66
+    fault_safe    alone        Td 10 task 0.5 A int  load  +0, wrong 1 x +30 from call 0 | pub 2197.1 69.27 2258.3 20.67 | new 2228.6 59.87 2297.8 20.97 | plain 2571.3 69.27 2646.4 24.19
+    fault_safe    alone        Td 10 task 0.5 A int  load +15, wrong 1 x +30 from call 0 | pub 2123.5 70.99 2181.2 19.97 | new 2131.5 60.89 2197.5 20.05 | plain 2592.7 70.99 2667.9 24.39
+    fault_safe    alone        Td 10 task 0.5 A self load -15 moving, wrong 1 x +30 from call 0 | pub 2096.3 69.99 2008.2 15.91 | new 2144.6 60.58 2054.8 16.24 | plain 2422.0 69.99 2320.4 18.36
+    ... 15 more
+TwinCAT's case: behind LibAnalog FiltT 0, two wrong from the FIRST call after a pause in Auto, Td 10, load 0 (output %*s / level largest %): published / new / plain
+    pause_auto    FiltT 0      Td 10 task 0.1 A int  load  +0, wrong 2 x -30 from call 0: 346 / 363 / 447 ; 2.57 / 2.54 / 2.28
+    pause_auto    FiltT 0      Td 10 task 0.1 A int  load  +0, wrong 2 x +30 from call 0: 346 / 363 / 447 ; 2.57 / 2.54 / 2.28
+    pause_auto    FiltT 0      Td 10 task 0.1 A self load  +0, wrong 2 x -30 from call 0: 293 / 318 / 418 ; 2.14 / 2.11 / 1.90
+    pause_auto    FiltT 0      Td 10 task 0.1 A self load  +0, wrong 2 x +30 from call 0: 293 / 318 / 418 ; 2.14 / 2.11 / 1.90
+    pause_auto    FiltT 0      Td 10 task 0.1 B int  load  +0, wrong 2 x -30 from call 0: 335 / 347 / 392 ; 2.80 / 2.78 / 2.57
+    pause_auto    FiltT 0      Td 10 task 0.1 B int  load  +0, wrong 2 x +30 from call 0: 335 / 347 / 392 ; 2.80 / 2.78 / 2.57
+    pause_auto    FiltT 0      Td 10 task 0.1 B self load  +0, wrong 2 x -30 from call 0: 316 / 340 / 437 ; 2.37 / 2.35 / 2.17
+    pause_auto    FiltT 0      Td 10 task 0.1 B self load  +0, wrong 2 x +30 from call 0: 316 / 340 / 437 ; 2.37 / 2.35 / 2.17
+    pause_auto    FiltT 0      Td 10 task 0.5 A int  load  +0, wrong 2 x -30 from call 0: 373 / 382 / 485 ; 2.08 / 2.05 / 1.90
+    pause_auto    FiltT 0      Td 10 task 0.5 A int  load  +0, wrong 2 x +30 from call 0: 373 / 382 / 485 ; 2.08 / 2.05 / 1.90
+    pause_auto    FiltT 0      Td 10 task 0.5 A self load  +0, wrong 2 x -30 from call 0: 337 / 349 / 465 ; 1.76 / 1.74 / 1.56
+    pause_auto    FiltT 0      Td 10 task 0.5 A self load  +0, wrong 2 x +30 from call 0: 337 / 349 / 465 ; 1.76 / 1.74 / 1.56
+    pause_auto    FiltT 0      Td 10 task 0.5 B int  load  +0, wrong 2 x -30 from call 0: 369 / 375 / 433 ; 2.34 / 2.32 / 2.16
+    pause_auto    FiltT 0      Td 10 task 0.5 B int  load  +0, wrong 2 x +30 from call 0: 369 / 375 / 433 ; 2.34 / 2.32 / 2.16
+    pause_auto    FiltT 0      Td 10 task 0.5 B self load  +0, wrong 2 x -30 from call 0: 363 / 376 / 488 ; 2.02 / 2.00 / 1.86
+    pause_auto    FiltT 0      Td 10 task 0.5 B self load  +0, wrong 2 x +30 from call 0: 363 / 376 / 488 ; 2.02 / 2.00 / 1.86
+    pause_auto    FiltT 0      Td 10 task 1.0 A int  load  +0, wrong 2 x -30 from call 0: 405 / 402 / 529 ; 1.98 / 2.00 / 2.00
+    pause_auto    FiltT 0      Td 10 task 1.0 A int  load  +0, wrong 2 x +30 from call 0: 405 / 402 / 529 ; 1.98 / 2.00 / 2.00
+    pause_auto    FiltT 0      Td 10 task 1.0 A self load  +0, wrong 2 x -30 from call 0: 388 / 387 / 519 ; 1.64 / 1.64 / 1.64
+    pause_auto    FiltT 0      Td 10 task 1.0 A self load  +0, wrong 2 x +30 from call 0: 388 / 387 / 519 ; 1.64 / 1.64 / 1.64
+    pause_auto    FiltT 0      Td 10 task 1.0 B int  load  +0, wrong 2 x -30 from call 0: 412 / 410 / 476 ; 2.00 / 2.00 / 2.00
+    pause_auto    FiltT 0      Td 10 task 1.0 B int  load  +0, wrong 2 x +30 from call 0: 412 / 410 / 476 ; 2.00 / 2.00 / 2.00
+    pause_auto    FiltT 0      Td 10 task 1.0 B self load  +0, wrong 2 x -30 from call 0: 424 / 421 / 543 ; 1.64 / 1.64 / 1.64
+    pause_auto    FiltT 0      Td 10 task 1.0 B self load  +0, wrong 2 x +30 from call 0: 424 / 421 / 543 ; 1.64 / 1.64 / 1.64
+Worse / better than published by the level (over() either way), per state and wrong count:
+    first         0 wrong:  216 rows, worse    0, better    0; mean new-published output    +0.0 %*s, level    +0.0 %*s; largest level peak over published +0.00
+    first         1 wrong: 2592 rows, worse    0, better    0; mean new-published output    +0.0 %*s, level    +0.0 %*s; largest level peak over published +0.00
+    first         2 wrong: 2592 rows, worse    0, better    0; mean new-published output    +0.0 %*s, level    +0.0 %*s; largest level peak over published +0.00
+    restart_fault 0 wrong:  216 rows, worse    0, better    0; mean new-published output    +1.4 %*s, level    +0.4 %*s; largest level peak over published +0.12
+    restart_fault 1 wrong: 2592 rows, worse   71, better  146; mean new-published output    -8.9 %*s, level    -1.7 %*s; largest level peak over published +0.32
+    restart_fault 2 wrong: 2592 rows, worse  212, better    2; mean new-published output    +5.0 %*s, level    +2.5 %*s; largest level peak over published +1.72
+    fault_held    0 wrong:  216 rows, worse    0, better    0; mean new-published output    +1.8 %*s, level    +0.1 %*s; largest level peak over published +0.01
+    fault_held    1 wrong: 2592 rows, worse   52, better  101; mean new-published output    -7.0 %*s, level    -0.6 %*s; largest level peak over published +1.14
+    fault_held    2 wrong: 2592 rows, worse  162, better    9; mean new-published output    +4.3 %*s, level    +1.6 %*s; largest level peak over published +1.81
+    fault_safe    0 wrong:  216 rows, worse    2, better    0; mean new-published output    +6.4 %*s, level    +0.8 %*s; largest level peak over published +0.28
+    fault_safe    1 wrong: 2592 rows, worse   52, better   29; mean new-published output    -0.6 %*s, level    +1.5 %*s; largest level peak over published +1.11
+    fault_safe    2 wrong: 2592 rows, worse  147, better   18; mean new-published output    +4.6 %*s, level    +1.4 %*s; largest level peak over published +2.07
+    fault1        0 wrong:  216 rows, worse    0, better    0; mean new-published output    +0.1 %*s, level    -0.0 %*s; largest level peak over published +0.00
+    fault1        1 wrong: 2592 rows, worse    4, better   60; mean new-published output    -3.7 %*s, level    -0.6 %*s; largest level peak over published +0.11
+    fault1        2 wrong: 2592 rows, worse   55, better    0; mean new-published output    +2.4 %*s, level    +0.7 %*s; largest level peak over published +1.81
+    fault2        0 wrong:  216 rows, worse    0, better    0; mean new-published output    +0.2 %*s, level    -0.0 %*s; largest level peak over published +0.00
+    fault2        1 wrong: 2592 rows, worse   31, better   77; mean new-published output    -6.7 %*s, level    -0.8 %*s; largest level peak over published +0.61
+    fault2        2 wrong: 2592 rows, worse  113, better    7; mean new-published output    +2.6 %*s, level    +1.1 %*s; largest level peak over published +1.81
+    faultman1     0 wrong:  216 rows, worse    0, better    0; mean new-published output    +2.7 %*s, level    +0.2 %*s; largest level peak over published +0.04
+    faultman1     1 wrong: 2592 rows, worse   67, better   99; mean new-published output    -6.1 %*s, level    -0.3 %*s; largest level peak over published +1.14
+    faultman1     2 wrong: 2592 rows, worse  159, better   16; mean new-published output    +4.4 %*s, level    +1.6 %*s; largest level peak over published +1.65
+    faultman2     0 wrong:  216 rows, worse    0, better   21; mean new-published output    +0.5 %*s, level    -2.2 %*s; largest level peak over published +0.04
+    faultman2     1 wrong: 2592 rows, worse  227, better  260; mean new-published output    -3.5 %*s, level    -0.9 %*s; largest level peak over published +24.77
+    faultman2     2 wrong: 2592 rows, worse  262, better   61; mean new-published output  +125.5 %*s, level  +141.1 %*s; largest level peak over published +24.68
+    faultman3     0 wrong:  216 rows, worse    0, better   51; mean new-published output   -12.6 %*s, level   -14.3 %*s; largest level peak over published +0.01
+    faultman3     1 wrong: 2592 rows, worse  222, better  497; mean new-published output    -0.1 %*s, level    +1.2 %*s; largest level peak over published +24.75
+    faultman3     2 wrong: 2592 rows, worse  325, better  352; mean new-published output   +11.2 %*s, level   +18.1 %*s; largest level peak over published +24.25
+    man           0 wrong:  216 rows, worse    0, better    0; mean new-published output    +0.0 %*s, level    +0.0 %*s; largest level peak over published +0.00
+    man           1 wrong: 2592 rows, worse    0, better    0; mean new-published output    +0.0 %*s, level    +0.0 %*s; largest level peak over published +0.00
+    man           2 wrong: 2592 rows, worse    0, better    0; mean new-published output    +0.0 %*s, level    +0.0 %*s; largest level peak over published +0.00
+    trk           0 wrong:  216 rows, worse    0, better    0; mean new-published output    +0.0 %*s, level    +0.0 %*s; largest level peak over published +0.00
+    trk           1 wrong: 2592 rows, worse    0, better    0; mean new-published output    +0.0 %*s, level    +0.0 %*s; largest level peak over published +0.00
+    trk           2 wrong: 2592 rows, worse    0, better    0; mean new-published output    +0.0 %*s, level    +0.0 %*s; largest level peak over published +0.00
+    pause_auto    0 wrong:  216 rows, worse    0, better    0; mean new-published output    +0.2 %*s, level    -0.4 %*s; largest level peak over published +0.17
+    pause_auto    1 wrong: 2592 rows, worse  260, better  323; mean new-published output   -22.1 %*s, level    -4.7 %*s; largest level peak over published +3.01
+    pause_auto    2 wrong: 2592 rows, worse  451, better   34; mean new-published output   +10.7 %*s, level    +4.9 %*s; largest level peak over published +3.00
+    pause_man     0 wrong:  216 rows, worse    8, better   24; mean new-published output    -2.2 %*s, level    -2.4 %*s; largest level peak over published +0.22
+    pause_man     1 wrong: 2592 rows, worse  137, better  259; mean new-published output   +18.6 %*s, level   +19.6 %*s; largest level peak over published +8.92
+    pause_man     2 wrong: 2592 rows, worse  132, better  243; mean new-published output   +16.9 %*s, level   +17.6 %*s; largest level peak over published +8.48
+    pause_trk     0 wrong:  216 rows, worse    8, better   24; mean new-published output    -2.2 %*s, level    -2.4 %*s; largest level peak over published +0.22
+    pause_trk     1 wrong: 2592 rows, worse  137, better  259; mean new-published output   +18.6 %*s, level   +19.6 %*s; largest level peak over published +8.92
+    pause_trk     2 wrong: 2592 rows, worse  132, better  243; mean new-published output   +16.9 %*s, level   +17.6 %*s; largest level peak over published +8.48

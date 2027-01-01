@@ -1,4 +1,4 @@
-(* LibPid 1.0: positional PID, error in % of the PV span, output 0..100 %.
+(* LibPid 2.0.0 (common form of 2026-12-31; TS 0 = the true time, see steps.py): positional PID, error in % of the PV span, output 0..100 %.
    Out = Kp x e + I - D, per sample I += Kp x TS / Ti x e, D on the PV filtered with Td / 10.
    Priority: TrkOn (TrkVal) > Forced (bad PV in Auto / Cas, per BadAct) > Man (OpOut) > Cas (SpExt) > Auto (OpSp).
    Bumpless: the first cycle in control sets I = Out - Kp x e (+ D); entering Man starts from the output (OpOut
@@ -6,10 +6,11 @@
    leaving Cas copies Sp to OpSp. Anti-windup by conditional integration.
    Start from three good values: a call that starts the PID part (first call after a start,
    Man to Auto, end of tracking) takes its error from the middle one of the PV of this call and of the two calls
-   before, all three good and in a row, and waits (output stands, Status bit 4) until there are three; a bad PV
-   good again begins at once from that PV (no wait: LibAnalog in front covers it; LibPid alone has no cover against
-   one wrong first reading after a fault, as published); an output held on a bad PV (BadAct 0) is the middle one of the last three outputs. After a pause in the
-   calls (real time, not TS) the kept values are forgotten. *)
+   before, all three good and in a row, and waits (output stands, Status bit 4) until there are three; after a
+   sensor fault it begins at once from the first good PV (a; LibAnalog's raw middle in front covers one wrong
+   reading, LibPid alone has no cover). An output held on a bad PV (BadAct 0) is the middle one of the last three
+   outputs. After a pause in the calls (steps.py: zCGap) the kept values are forgotten. After a pause and after a
+   fault D stands still for two good calls; the third starts from the middle one of the three (e). *)
 
 (* ---- number guards: written by guards.py, do not edit by hand ---- *)
 (* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)
@@ -134,12 +135,12 @@ ELSE
         zgDevDly := 60.0;
     END_IF;
 END_IF;
-IF (TS > 0.0005) AND (TS < 60.0) THEN
+IF (TS > -0.000001) AND (TS < 1.1E12) THEN
     zgTS := TS;
 ELSE
     zGd := TRUE;
-    IF NOT ((zgTS > 0.0005) AND (zgTS < 60.0)) THEN
-        zgTS := 0.1;
+    IF NOT ((zgTS > -0.000001) AND (zgTS < 1.1E12)) THEN
+        zgTS := 0.0;
     END_IF;
 END_IF;
 IF (OpSp > -1.1E12) AND (OpSp < 1.1E12) THEN
@@ -313,22 +314,97 @@ END_IF;
 IF NOT ((zLast > -1.1E12) AND (zLast < 1.1E12)) THEN
     zLast := 0.0;
 END_IF;
-IF NOT ((zDtS > -1.1E12) AND (zDtS < 1.1E12)) THEN
-    zDtS := 0.0;
+IF NOT ((zN1 > -1.1E12) AND (zN1 < 1.1E12)) THEN
+    zN1 := 0.0;
+    zNw := 0;
 END_IF;
-IF NOT ((zIv1 > -1.1E12) AND (zIv1 < 1.1E12)) THEN
-    zIv1 := 0.0;
+IF NOT ((zN2 > -1.1E12) AND (zN2 < 1.1E12)) THEN
+    zN2 := 0.0;
+    zNw := 0;
 END_IF;
-IF NOT ((zIv2 > -1.1E12) AND (zIv2 < 1.1E12)) THEN
-    zIv2 := 0.0;
+IF NOT ((zCDt > -1.1E12) AND (zCDt < 1.1E12)) THEN
+    zCDt := 0.0;
 END_IF;
-IF NOT ((zIv3 > -1.1E12) AND (zIv3 < 1.1E12)) THEN
-    zIv3 := 0.0;
+IF NOT ((zCIv1 > -1.1E12) AND (zCIv1 < 1.1E12)) THEN
+    zCIv1 := 0.0;
 END_IF;
-IF NOT ((zUsu > -1.1E12) AND (zUsu < 1.1E12)) THEN
-    zUsu := 0.0;
+IF NOT ((zCIv2 > -1.1E12) AND (zCIv2 < 1.1E12)) THEN
+    zCIv2 := 0.0;
+END_IF;
+IF NOT ((zCIv3 > -1.1E12) AND (zCIv3 < 1.1E12)) THEN
+    zCIv3 := 0.0;
+END_IF;
+IF NOT ((zCUsu > -1.1E12) AND (zCUsu < 1.1E12)) THEN
+    zCUsu := 0.0;
+END_IF;
+IF NOT ((zCPin > -1.1E12) AND (zCPin < 1.1E12)) THEN
+    zCPin := 0.0;
+END_IF;
+IF NOT ((zCyc > -1.1E12) AND (zCyc < 1.1E12)) THEN
+    zCyc := 0.0;
+END_IF;
+IF NOT ((zCycOld > -1.1E12) AND (zCycOld < 1.1E12)) THEN
+    zCycOld := 0.0;
+END_IF;
+IF NOT ((zCLeast > -1.1E12) AND (zCLeast < 1.1E12)) THEN
+    zCLeast := 0.0;
 END_IF;
 (* ---- end of the number guards ---- *)
+(* ---- the step of this call: written by steps.py, do not edit by hand ---- *)
+(* TS 0: the true time since the last call, from the block's own timer; after a pause (more than three and a half usual
+   steps, the longest of the last three, in whole ms; never at 50 ms or less; never before a step is measured) the
+   usual step, at least 1 s, never more than the true time; 0 in the first call; never negative; at most 30 s.
+   TS given: the pin, at most 30 s *)
+zCTon(IN := TRUE, PT := T#20D);
+zCEt := zCTon.ET;
+zCDtMs := MAX(MIN(TO_DINT(MAX(zCEt - zCEtOld, zCEt - zCEtOl2)), 100000000), 0);   (* the longer of the two copies, whole ms; both written ahead: 0 *)
+zCDt := TO_REAL(zCDtMs) * 0.001;
+zCGiven := zgTS > 0.0005;
+zCTsLim := (zgTS > 30.0) OR ((zgTS > 0.0) AND NOT zCGiven);
+zCPin := MIN(zgTS, 30.0);
+zCUsu := MAX(zCIv1, MAX(zCIv2, zCIv3));
+zCUsMs := MIN(MAX(zCMs1, MAX(zCMs2, zCMs3)), 100000000);   (* 27 h at most: GAP_D x it stays a DINT *)
+IF zCGiven AND NOT ((zCIv1 > 0.0) AND (zCIv2 > 0.0) AND (zCIv3 > 0.0)) THEN
+    zCUsu := zCPin;                  (* three steps not measured yet (after a start): a given TS stands in *)
+    zCUsMs := TO_DINT(zCPin * 1000.0);
+END_IF;
+(* the pause test in whole ms (in REAL 3000 * 0.001 = 3.0000002): more than 7/2 usual steps, never at 50 ms or less,
+   never while no step is measured (no usual step to compare with) *)
+zCGap := zCRan AND (zCUsMs > 0) AND (zCDtMs > 50) AND (2 * zCDtMs > 7 * zCUsMs);
+IF zCRan THEN
+    zCIv3 := zCIv2;                  (* every step goes in, a pause too: a task that really got slower is no pause for good *)
+    zCIv2 := zCIv1;
+    zCIv1 := zCDt;
+    zCMs3 := zCMs2;
+    zCMs2 := zCMs1;
+    zCMs1 := zCDtMs;
+END_IF;
+IF zCEt > T#10D THEN                 (* the timer starts again long before its end *)
+    zCTon(IN := FALSE, PT := T#20D);
+    zCTon(IN := TRUE, PT := T#20D);
+    zCEt := zCTon.ET;
+END_IF;
+zCEtOld := zCEt;
+zCEtOl2 := zCEt;
+IF zCGiven THEN
+    zCyc := zCPin;
+ELSIF NOT zCRan THEN
+    zCyc := 0.0;
+ELSIF zCGap THEN
+    zCyc := MIN(MIN(MAX(zCUsu, 1.0), zCDt), 30.0);   (* never more than the true time: a delay is never early *)
+ELSE
+    zCyc := MIN(zCDt, 30.0);
+END_IF;
+zCLeast := zCyc;
+IF NOT zCGiven THEN
+    IF zCycOld > 0.0 THEN
+        zCLeast := MIN(zCyc, zCycOld);
+    END_IF;
+    zCLeast := zCLeast * 0.95;
+END_IF;
+zCycOld := zCyc;
+zCRan := TRUE;
+(* ---- end of the step of this call ---- *)
 (* the counts of the kept values: outside 0..2 (written) nothing is kept *)
 IF (zPN < 0) OR (zPN > 2) THEN
     zPN := 0;
@@ -337,31 +413,10 @@ IF (zON < 0) OR (zON > 2) THEN
     zON := 0;
 END_IF;
 
-(* ---- a pause in the calls, from the real time (a TON, not TS): more than 1 s AND more than three times the usual
-   step, the LONGEST of the last three intervals (TS until three are measured). Uneven calls are no pause (1.9 s /
-   0.1 s in turn; a late call of up to 1 s); a task of any length is no pause in every call. A pause shortly after a
-   pause (within three calls) is not seen: stated. Not while the block waits for three good values ---- *)
-zTon(IN := TRUE, PT := T#20D);
-zEt := zTon.ET;
-zDtS := TO_REAL(TO_DINT(MAX(zEt - zEtOld, zEt - zEtOl2))) * 0.001;   (* the longer of the two copies *)
-zUsu := MAX(zIv1, MAX(zIv2, zIv3));
-IF NOT ((zIv1 > 0.0) AND (zIv2 > 0.0) AND (zIv3 > 0.0)) THEN
-    zUsu := zgTS;                    (* three intervals not measured yet (after a start): TS stands in *)
-END_IF;
-zGap := zInit AND (zDtS > 1.0) AND (zDtS > 3.0 * zUsu);
-IF zInit THEN
-    zIv3 := zIv2;                    (* every interval goes in, a pause too: a task that really got slower is no pause for good *)
-    zIv2 := zIv1;
-    zIv1 := zDtS;
-END_IF;
-IF zEt > T#10D THEN                  (* the timer starts again long before its end *)
-    zTon(IN := FALSE, PT := T#20D);
-    zTon(IN := TRUE, PT := T#20D);
-    zEt := zTon.ET;
-END_IF;
-zEtOld := zEt;
-zEtOl2 := zEt;
-IF zGap AND NOT (zWaitOld AND zWaitOl2) THEN
+(* ---- a pause in the calls (steps.py: zCGap): the values kept from before it are forgotten. Not while the block
+   waits for three good values: a block that is always called late would never begin. A pause shortly after a pause
+   (within three calls) is not seen: stated ---- *)
+IF zCGap AND NOT (zWaitOld AND zWaitOl2) THEN
     zPN := 0;                        (* the values kept from before the pause *)
     zON := 0;
 END_IF;
@@ -378,6 +433,7 @@ END_IF;
 (* ---- parameters the block can work with: limited and shown (ParLim) ---- *)
 ParLim := FALSE;
 IF zGd THEN ParLim := TRUE; END_IF;   (* guards.py: a parameter that was no number shows *)
+IF zCTsLim THEN ParLim := TRUE; END_IF;   (* steps.py: TS above 30 s, or between 0 and 0.0005 s *)
 zSpan := zgPvHi - zgPvLo;
 IF zSpan < 0.001 THEN                (* no span, or upside down: 100 *)
     zSpan := 100.0;
@@ -415,7 +471,7 @@ Mode := zgOpMode;
 
 (* ---- PV: measured, or in Sim a first-order loop-back of the output (30 s, gain 1, sign so the loop is stable) ---- *)
 IF Sim THEN
-    zSimX := zSimX + (Out - zSimX) * zgTS / 30.0;
+    zSimX := zSimX + (Out - zSimX) * zCyc / 30.0;
     IF Dir THEN
         zX := zgPvLo + (100.0 - zSimX) * zSpan / 100.0;
     ELSE
@@ -437,9 +493,6 @@ IF Sim <> zSimOld THEN
     zPN := 0;                        (* the kept values are of the other source (Sim on or off) *)
 END_IF;
 zSimOld := Sim;
-IF zGap THEN
-    zXOld := zX;                     (* after a pause the D part does not see the whole way of the PV as one step *)
-END_IF;
 
 (* ---- set value: target, limits, ramp ---- *)
 IF zgOpSp > zSpHi THEN
@@ -487,7 +540,7 @@ IF (Sp > zSpRHi) OR (Sp < zSpRLo) THEN
     zPidOld := FALSE;
 END_IF;
 IF zgSpRate > 0.0 THEN
-    zStep := zgSpRate / 60.0 * zgTS;
+    zStep := zgSpRate / 60.0 * zCyc;
     IF Sp < zTgt - zStep THEN
         Sp := Sp + zStep;
     ELSIF Sp > zTgt + zStep THEN
@@ -500,19 +553,25 @@ ELSE
 END_IF;
 
 (* ---- the start of the PID part: from the middle one of three good PVs in a row, or wait for them ---- *)
-IF NOT zBad AND (zBadR AND zBadR2) THEN
-    zP1 := zX;                       (* the first good PV after a fault: begin at once, no wait (LibAnalog already
-                                        gave the middle value and the late Bad); waiting cost up to 10 % more
-                                        deviation and up to 1 of peak after a fault in a 1 s task (startcheck.py V6) *)
-    zP2 := zX;
-    zPN := 2;
+(* after a fault of the PV it begins at once, with the PV of that call, or the middle one when three good values are
+   there. What came last counts: a bad PV sets the flag, a pause clears it, control clears it (zSoon, twice) *)
+zSoonN := zSoon AND zSoon2;
+IF zCGap THEN
+    zSoonN := FALSE;
 END_IF;
+IF zBad OR (zBadR AND zBadR2) THEN
+    zSoonN := TRUE;
+END_IF;
+(* the first call behind a pause or behind a healed PV: the way since the last good value is no movement for D *)
+zBehind := (zCGap AND NOT (zGapOld AND zGapOl2)) OR (NOT zBad AND zBadR AND zBadR2);
+zGapOld := zCGap;
+zGapOl2 := zCGap;
 zBadR := zBad;
 zBadR2 := zBad;
 zBegin := (zgOpMode >= 2) AND NOT TrkOn AND NOT zBad AND NOT zPidOld;
-zWait := zBegin AND (zPN < 2);
+zWait := zBegin AND (zPN < 2) AND NOT zSoonN;
 zXe := zX;
-IF zBegin AND NOT zWait THEN
+IF zBegin AND NOT zWait AND (zPN >= 2) THEN
     zXe := MAX(MIN(zX, zP1), MIN(MAX(zX, zP1), zP2));
 END_IF;
 zWaitOld := zWait;
@@ -527,6 +586,26 @@ ELSE
     END_IF;
 END_IF;
 
+(* ---- D behind a pause or a healed PV: it stands still for two good calls, and the third starts from the middle one
+   of the three (one wrong value must not become the start of the derivative) ---- *)
+zDer := TRUE;
+IF (zNw < 0) OR (zNw > 3) THEN
+    zNw := 0;
+END_IF;
+IF zBehind THEN
+    zNw := 3;
+END_IF;
+IF (zNw > 0) AND NOT zBad THEN
+    zNw := zNw - 1;
+    IF zNw > 0 THEN
+        zDer := FALSE;
+    ELSE
+        zXOld := MAX(MIN(zX, zN1), MIN(MAX(zX, zN1), zN2));
+    END_IF;
+    zN2 := zN1;
+    zN1 := zX;
+END_IF;
+
 (* ---- error and derivative on the PV ---- *)
 IF Dir THEN
     zE := (zXe - Sp) / zSpan * 100.0;
@@ -537,9 +616,11 @@ ELSE
 END_IF;
 zXOld := zXe;
 Err := zE;
-IF (zgTd > 0.0) AND (zgTS > 0.0) AND NOT zBad THEN
-    zDr := zgKp * zgTd * zDx / zgTS;
-    zD := zD + (zDr - zD) * zgTS / (zgTd / 10.0 + zgTS);
+IF (zgTd > 0.0) AND NOT zBad THEN
+    IF (zCyc > 0.0) AND zDer THEN    (* the first call knows no step, D stands *)
+        zDr := zgKp * zgTd * zDx / zCyc;
+        zD := zD + (zDr - zD) * zCyc / (zgTd / 10.0 + zCyc);
+    END_IF;
 ELSE
     zD := 0.0;
 END_IF;
@@ -607,7 +688,7 @@ ELSE
         IF NOT (((Out >= zOutHi - 0.0001) AND (zgKp * zE > 0.0)) OR ((Out <= zOutLo + 0.0001) AND (zgKp * zE < 0.0))) THEN
             (* the integral is an LREAL: in a REAL a small step falls below half a unit of its last place and the
                integral stops short (Kp 1, Ti 900 s, 1 ms cycle, integral near 60: for errors below about 1.7 %) *)
-            zI := zI + TO_LREAL(zgKp) * TO_LREAL(zgTS) / TO_LREAL(zgTi) * TO_LREAL(zE);
+            zI := zI + TO_LREAL(zgKp) * TO_LREAL(zCyc) / TO_LREAL(zgTi) * TO_LREAL(zE);
         END_IF;
     END_IF;
     zU := TO_REAL(TO_LREAL(zgKp * zE) + zI + TO_LREAL(zD));
@@ -617,6 +698,11 @@ END_IF;
 zI2 := zI;                           (* the second and third copy, written last: the vote at the head of the next call *)
 zI3 := zI;
 zPidOld := zPid;
+IF zPid THEN
+    zSoonN := FALSE;                 (* control clears it *)
+END_IF;
+zSoon := zSoonN;
+zSoon2 := zSoonN;
 IF NOT ((zU > -1.1E12) AND (zU < 1.1E12)) THEN
     zU := Out;                       (* an overflow on the way (extreme but valid parameters): the output holds *)
     zPidOld := FALSE;                (* and the integral starts again from it *)
@@ -636,8 +722,8 @@ END_IF;
 
 (* ---- deviation alarm (in control only) ---- *)
 IF zPid AND (ABS(zE) > zgDevLim) THEN
-    zDevT := zDevT + zgTS;
-    IF zDevT >= zgDevDly + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+    zDevT := zDevT + zCyc;
+    IF zDevT >= zgDevDly + zCyc - 0.001 THEN   (* counted from the cycle after the edge: never early *)
         AlmDev := TRUE;
         zDevT := zgDevDly;
     END_IF;

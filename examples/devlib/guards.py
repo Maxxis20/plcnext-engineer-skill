@@ -28,7 +28,7 @@ BEGIN, END = "(* ---- number guards: written by guards.py, do not edit by hand -
 VBEGIN, VEND = "(* number guards: written by guards.py *)", "(* end of the number guards *)"
 
 # pins with a range of their own (strict bounds), in every block
-RANGE = {"TS": ("0.0005", "60.0")}           # a task is at least 1 ms; a TS near 0 stops every timer too
+RANGE = {"TS": ("-0.000001", "1.1E12")}      # 0: the true time; given: steps.py takes it up to 30 s (ParLim above)
 # alarm limits a user may park far away to switch an alarm off (1E30): every finite number is a right value there;
 # only NaN, +-infinity and the last 10 % below the REAL maximum are not (MAIN's guard in gen.py uses the same)
 WIDE = {"LibAnalog": {"LimHH", "LimH", "LimL", "LimLL"}, "LibPid": {"DevLim"}}
@@ -58,7 +58,7 @@ SPEC = {
                                   "(* the filter and a held value go on from the last output *)\n    ELSE\n"
                                   "        zInit := FALSE;\n    END_IF;",
                             # the filter values kept for a held value: one that is no number empties the row
-                            "zF1": "zFN := 0;", "zF2": "zFN := 0;"}},
+                            "zF1": "zFN := 0;", "zF2": "zFN := 0;", "zR1": "zRN := 0;", "zR2": "zRN := 0;"}},
     "LibPid": {"signals": {"Pv"},
                # the integral's three copies: a copy that is no number takes a copy
                # that is a number, so the vote at the head of the PID part still finds the two good ones; only when
@@ -87,7 +87,7 @@ SPEC = {
                          "Out": "Out := OpOut;                (* the last output (OpOut follows it outside Man) *)",
                          # the values kept for a start from three good PVs and for a held output: one that
                          # is no number empties the row, the block waits for three new ones
-                         "zP1": "zPN := 0;", "zP2": "zPN := 0;", "zO1": "zON := 0;", "zO2": "zON := 0;"}},
+                         "zP1": "zPN := 0;", "zP2": "zPN := 0;", "zO1": "zON := 0;", "zO2": "zON := 0;", "zN1": "zNw := 0;", "zN2": "zNw := 0;"}},
     "LibMotor": {"ages": "zA", "limit": {"zFrac": FRAC}},
     "LibMotorVsd": {"ages": "zA", "signals": {"SpdFb"},
                     # running: from the speed, never raised (not up to SpdMin: a ramp stop or a soft start below it
@@ -179,7 +179,7 @@ def build(block):
     code.append("(* memory that is not a number (written from outside, or an overflow): thrown away (A4d); a delay sum "
                 "below 0 too: it would hold its alarm or trip back for years (guardcheck G23) *)")
     body = open(os.path.join(HERE, "src", block, "Code.st")).read()
-    timers = set(re.findall(r"^\s*(\w+) := \1 \+ zgTS;", body, re.M))
+    timers = set(re.findall(r"^\s*(\w+) := \1 \+ (?:zgTS|zCyc);", body, re.M))
     for _, n, _, _ in outs + mem:
         lim = sp.get("limit", {}).get(n) or (TIMER if n in timers else None)
         extra = sp.get("extra", {}).get(n, "")

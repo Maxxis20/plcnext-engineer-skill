@@ -1,0 +1,80 @@
+{
+ "test": "T2",
+ "what": "model B: Ku 1.9..3.8, Tu 17..27 s",
+ "bench": "controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "be079b58",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2027-01-01 01:01",
+ "sources": "7ff5aca19661",
+ "library": "blocks 9ff787d45e2d",
+ "checks": [
+  {
+   "check": "steps 1 -> 2 -> 3 -> 4 in order",
+   "value": 1234,
+   "limit": "= 1234",
+   "pass": true
+  },
+  {
+   "check": "Ku",
+   "value": 2.638,
+   "limit": "1.9..3.8",
+   "pass": true
+  },
+  {
+   "check": "Tu, s",
+   "value": 19.8,
+   "limit": "17.0..27.0",
+   "pass": true
+  },
+  {
+   "check": "PV inside Sp +- 5 % of span: highest, %",
+   "value": 54.85,
+   "limit": "..55.0",
+   "pass": true
+  },
+  {
+   "check": "PV inside Sp +- 5 % of span: lowest, %",
+   "value": 45.116,
+   "limit": "45.0..",
+   "pass": true
+  },
+  {
+   "check": "finished within 10 min (Start to Result), s",
+   "value": 114.8,
+   "limit": "..600.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "STEP": 4,
+  "SEQ": 1234,
+  "KU": 2.637894,
+  "TU": 19.8,
+  "AMP": 4.852556,
+  "HZ": 0.5,
+  "DZ": 10.0,
+  "OUT0": 24.99982,
+  "CYC": 4,
+  "HMIN": 9.900001,
+  "J0": -10.00002,
+  "JB": 0.0,
+  "REASON": 0,
+  "REFUSED": 0,
+  "PKP": 0.8243418,
+  "PTI": 43.56001,
+  "PTD": 0.0,
+  "RUNT": 114.8,
+  "RMAX": 54.85,
+  "RMIN": 45.11561,
+  "KP": 2.0,
+  "TI": 120.0,
+  "TD": 0.0,
+  "NOISE": 3.928166e-06,
+  "CLAMP": false,
+  "DEAD": 5.2,
+  "NOTD": false
+ },
+ "verdict": "PASS"
+}

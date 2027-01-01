@@ -133,6 +133,14 @@ compiled with 0 errors. The time-warp holds its pace at x600: 18060 model second
   through and F21 passed. Its records were replaced by those of later builds (the newest bullet names the build of
   the records in `results/`).
 - Build `PUMPSTN_204826`: the same sources with OPC UA visibility "all", for the pin test in the PLC: L30 passes.
+- Build `PUMPSTN_222217` (2026-12-31 22:26 to 2027-01-01 00:55, sources `7c1b7de85b99`, blocks `41c1f4b70659` as
+  the controller reports them): the same station code with `LibPid` and `LibAnalog` of DevLib 2.0.0 (the common form
+  of 2026-12-31, as repaired). `LibMotor`, `LibMotorVsd` and `LibTotal` stay the 1.x ports. Every library call of
+  this example gets `TS := DTS` (MAIN), the simulated step, so the 2.0.0 blocks count that step as given and never
+  the measured one. F1..F21 and the 17 tests of the task pass in one run, 38 of 38, on the virtual controller named
+  in each record; records in `results/2.0.0/` with the run log `suite.log`. The pin test L30 was not run again: it
+  needs the OPC UA server of the controller, which is off. The table below still shows the records of
+  `PUMPSTN_040944` in `results/`.
 - Build `PUMPSTN_040944` (2026-12-31, sources `b585c849388a`, blocks `8895dfed6a0f` as the controller reports
   them): the same code as `PUMPSTN_225537` below, with internal references taken out of comments. F1..F21 (F21 with
   its check as changed below) and the 17 tests of the task pass in one run. The records in `results/` are of this
@@ -239,8 +247,9 @@ the task asks per pump:
 - **Counters**: run hours and starts (drive), starts today and in the last hour, pumped m3 and kWh (two `LibTotal`,
   total and today; the fixed pump's power is computed as sqrt(3) x 400 V x I x 0.85, the VSD's comes from the
   drive), anti-ragging cycles (30 min and total), thermal trips in 24 h, waits (rest, thermal reset, dry-run
-  retry, next start). The run hours are right here: every drive block gets this example's step, at most 1 s, so the
-  known fault of the library's run hours with `TS` above 1 s (`../devlib/README.md`) does not reach it.
+  retry, next start). The run hours are right here: the drive blocks are ports of the library's 1.x blocks and carry
+  its known fault (a call pays at most one second of run time, `../devlib/README.md`), but every call gets this
+  example's step, at most 1 s, so the fault does not reach it. The ports are repaired in a later round.
 - **Capacity**: each measurement from the station goes into a ring of 10; baseline = median of the first 10
   (and the median of the currents at the same moments becomes the baseline current); 10-start mean 15 % below
   the baseline = warning, 25 % = alarm. Until the baseline exists, the nominal values of `stations.json` stand in.

@@ -1,0 +1,103 @@
+{
+ "test": "T5",
+ "what": "model A, fast PI applied: overshoot <= 25 %, inside +- 0.5 % within 3 Tu",
+ "bench": "controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "e746c1db",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2027-01-01 01:05",
+ "sources": "7ff5aca19661",
+ "library": "blocks 9ff787d45e2d",
+ "checks": [
+  {
+   "check": "result reached",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "Apply: Kp = proposal",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  },
+  {
+   "check": "Apply: Ti = proposal",
+   "value": 0.0,
+   "limit": "= 0.0",
+   "pass": true
+  },
+  {
+   "check": "Apply: old values kept (Undo possible)",
+   "value": true,
+   "limit": "= True",
+   "pass": true
+  },
+  {
+   "check": "overshoot on a 10 % set value step, % of the step",
+   "value": 16.773,
+   "limit": "..25.0",
+   "pass": true
+  },
+  {
+   "check": "inside +- 0.5 % of span within 3 Tu (143 s), s",
+   "value": 80.499,
+   "limit": "..143.3",
+   "pass": true
+  },
+  {
+   "check": "no lasting oscillation: inside the band for the rest of 576 s",
+   "value": 495.507,
+   "limit": "286.599..",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "tune": {
+   "STEP": 4,
+   "SEQ": 1234,
+   "KU": 6.704702,
+   "TU": 47.76667,
+   "AMP": 1.963745,
+   "HZ": 0.5,
+   "DZ": 10.0,
+   "OUT0": 50.15418,
+   "CYC": 4,
+   "HMIN": 23.5,
+   "J0": -9.98568,
+   "JB": 0.0,
+   "REASON": 0,
+   "REFUSED": 0,
+   "PKP": 3.017116,
+   "PTI": 39.80555,
+   "PTD": 0.0,
+   "RUNT": 235.7,
+   "RMAX": 59.97387,
+   "RMIN": 48.05263,
+   "KP": 2.0,
+   "TI": 120.0,
+   "TD": 0.0,
+   "NOISE": 0.001314521,
+   "CLAMP": false,
+   "DEAD": 11.75,
+   "NOTD": false
+  },
+  "applied": {
+   "A_KP": 3.017116,
+   "A_TI": 39.80555,
+   "A_TD": 0.0,
+   "A_PKP": 3.017116,
+   "A_PTI": 39.80555,
+   "A_PTD": 0.0,
+   "A_HASOLD": true,
+   "A_OKP": 2.0,
+   "A_STEP": 0
+  },
+  "overshoot_pct": 16.77,
+  "settle_s": 80.5,
+  "Tu": 47.76667,
+  "rt_at_step_s": 1.0
+ },
+ "verdict": "PASS"
+}

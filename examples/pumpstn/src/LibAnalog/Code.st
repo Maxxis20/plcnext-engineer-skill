@@ -1,7 +1,9 @@
-(* LibAnalog 1.0: one measurement. Value source in priority Sim > bad (hold or substitute) > measured. Limits with
+(* LibAnalog 2.0.0 (common form of 2026-12-31; TS 0 = the true time, see steps.py): one measurement. Value source in priority Sim > bad (hold or substitute) > measured. Limits with
    on-delay and hysteresis (no off-delay); while bad the limits hold and their delays stop.
    A held value (SubstMode 0) is the middle one of the filter values of the last three good calls,
-   taken in the first call out of the band; after a pause in the calls (real time) the kept ones are forgotten. *)
+   taken in the first call out of the band; after a pause in the calls (steps.py: zCGap) the kept ones are
+   forgotten. In front of the filter: the middle one of three RAW values, kept over a pause and over a fault; Bad
+   clears one call after the signal. FiltT is 60 s at most (above: 60 s and ParLim). *)
 
 (* ---- number guards: written by guards.py, do not edit by hand ---- *)
 (* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)
@@ -142,12 +144,12 @@ ELSE
         zgSubstVal := 0.0;
     END_IF;
 END_IF;
-IF (TS > 0.0005) AND (TS < 60.0) THEN
+IF (TS > -0.000001) AND (TS < 1.1E12) THEN
     zgTS := TS;
 ELSE
     zGd := TRUE;
-    IF NOT ((zgTS > 0.0005) AND (zgTS < 60.0)) THEN
-        zgTS := 0.1;
+    IF NOT ((zgTS > -0.000001) AND (zgTS < 1.1E12)) THEN
+        zgTS := 0.0;
     END_IF;
 END_IF;
 (* buttons and the mode (in-outs): read ONCE; the block works on zg<pin>, and a button is cleared at the end only if it was seen: a press written inside the call stays for the next one *)
@@ -216,48 +218,110 @@ IF NOT ((zF2 > -1.1E12) AND (zF2 < 1.1E12)) THEN
     zF2 := 0.0;
     zFN := 0;
 END_IF;
-IF NOT ((zDtS > -1.1E12) AND (zDtS < 1.1E12)) THEN
-    zDtS := 0.0;
+IF NOT ((zR1 > -1.1E12) AND (zR1 < 1.1E12)) THEN
+    zR1 := 0.0;
+    zRN := 0;
 END_IF;
-IF NOT ((zIv1 > -1.1E12) AND (zIv1 < 1.1E12)) THEN
-    zIv1 := 0.0;
+IF NOT ((zR2 > -1.1E12) AND (zR2 < 1.1E12)) THEN
+    zR2 := 0.0;
+    zRN := 0;
 END_IF;
-IF NOT ((zIv2 > -1.1E12) AND (zIv2 < 1.1E12)) THEN
-    zIv2 := 0.0;
+IF NOT ((zRm > -1.1E12) AND (zRm < 1.1E12)) THEN
+    zRm := 0.0;
 END_IF;
-IF NOT ((zIv3 > -1.1E12) AND (zIv3 < 1.1E12)) THEN
-    zIv3 := 0.0;
+IF NOT ((zEuM > -1.1E12) AND (zEuM < 1.1E12)) THEN
+    zEuM := 0.0;
 END_IF;
-IF NOT ((zUsu > -1.1E12) AND (zUsu < 1.1E12)) THEN
-    zUsu := 0.0;
+IF NOT ((zFilt > -1.1E12) AND (zFilt < 1.1E12)) THEN
+    zFilt := 0.0;
+END_IF;
+IF NOT ((zCDt > -1.1E12) AND (zCDt < 1.1E12)) THEN
+    zCDt := 0.0;
+END_IF;
+IF NOT ((zCIv1 > -1.1E12) AND (zCIv1 < 1.1E12)) THEN
+    zCIv1 := 0.0;
+END_IF;
+IF NOT ((zCIv2 > -1.1E12) AND (zCIv2 < 1.1E12)) THEN
+    zCIv2 := 0.0;
+END_IF;
+IF NOT ((zCIv3 > -1.1E12) AND (zCIv3 < 1.1E12)) THEN
+    zCIv3 := 0.0;
+END_IF;
+IF NOT ((zCUsu > -1.1E12) AND (zCUsu < 1.1E12)) THEN
+    zCUsu := 0.0;
+END_IF;
+IF NOT ((zCPin > -1.1E12) AND (zCPin < 1.1E12)) THEN
+    zCPin := 0.0;
+END_IF;
+IF NOT ((zCyc > -1.1E12) AND (zCyc < 1.1E12)) THEN
+    zCyc := 0.0;
+END_IF;
+IF NOT ((zCycOld > -1.1E12) AND (zCycOld < 1.1E12)) THEN
+    zCycOld := 0.0;
+END_IF;
+IF NOT ((zCLeast > -1.1E12) AND (zCLeast < 1.1E12)) THEN
+    zCLeast := 0.0;
 END_IF;
 (* ---- end of the number guards ---- *)
+(* ---- the step of this call: written by steps.py, do not edit by hand ---- *)
+(* TS 0: the true time since the last call, from the block's own timer; after a pause (more than three and a half usual
+   steps, the longest of the last three, in whole ms; never at 50 ms or less; never before a step is measured) the
+   usual step, at least 1 s, never more than the true time; 0 in the first call; never negative; at most 30 s.
+   TS given: the pin, at most 30 s *)
+zCTon(IN := TRUE, PT := T#20D);
+zCEt := zCTon.ET;
+zCDtMs := MAX(MIN(TO_DINT(MAX(zCEt - zCEtOld, zCEt - zCEtOl2)), 100000000), 0);   (* the longer of the two copies, whole ms; both written ahead: 0 *)
+zCDt := TO_REAL(zCDtMs) * 0.001;
+zCGiven := zgTS > 0.0005;
+zCTsLim := (zgTS > 30.0) OR ((zgTS > 0.0) AND NOT zCGiven);
+zCPin := MIN(zgTS, 30.0);
+zCUsu := MAX(zCIv1, MAX(zCIv2, zCIv3));
+zCUsMs := MIN(MAX(zCMs1, MAX(zCMs2, zCMs3)), 100000000);   (* 27 h at most: GAP_D x it stays a DINT *)
+IF zCGiven AND NOT ((zCIv1 > 0.0) AND (zCIv2 > 0.0) AND (zCIv3 > 0.0)) THEN
+    zCUsu := zCPin;                  (* three steps not measured yet (after a start): a given TS stands in *)
+    zCUsMs := TO_DINT(zCPin * 1000.0);
+END_IF;
+(* the pause test in whole ms (in REAL 3000 * 0.001 = 3.0000002): more than 7/2 usual steps, never at 50 ms or less,
+   never while no step is measured (no usual step to compare with) *)
+zCGap := zCRan AND (zCUsMs > 0) AND (zCDtMs > 50) AND (2 * zCDtMs > 7 * zCUsMs);
+IF zCRan THEN
+    zCIv3 := zCIv2;                  (* every step goes in, a pause too: a task that really got slower is no pause for good *)
+    zCIv2 := zCIv1;
+    zCIv1 := zCDt;
+    zCMs3 := zCMs2;
+    zCMs2 := zCMs1;
+    zCMs1 := zCDtMs;
+END_IF;
+IF zCEt > T#10D THEN                 (* the timer starts again long before its end *)
+    zCTon(IN := FALSE, PT := T#20D);
+    zCTon(IN := TRUE, PT := T#20D);
+    zCEt := zCTon.ET;
+END_IF;
+zCEtOld := zCEt;
+zCEtOl2 := zCEt;
+IF zCGiven THEN
+    zCyc := zCPin;
+ELSIF NOT zCRan THEN
+    zCyc := 0.0;
+ELSIF zCGap THEN
+    zCyc := MIN(MIN(MAX(zCUsu, 1.0), zCDt), 30.0);   (* never more than the true time: a delay is never early *)
+ELSE
+    zCyc := MIN(zCDt, 30.0);
+END_IF;
+zCLeast := zCyc;
+IF NOT zCGiven THEN
+    IF zCycOld > 0.0 THEN
+        zCLeast := MIN(zCyc, zCycOld);
+    END_IF;
+    zCLeast := zCLeast * 0.95;
+END_IF;
+zCycOld := zCyc;
+zCRan := TRUE;
+(* ---- end of the step of this call ---- *)
 IF (zFN < 0) OR (zFN > 2) THEN       (* the count of the kept values: outside 0..2 (written) nothing is kept *)
     zFN := 0;
 END_IF;
 
-(* ---- a pause in the calls, from the real time (a TON, not TS): more than 1 s AND more than three times the usual
-   step, the LONGEST of the last three intervals (TS until three are measured) ---- *)
-zTon(IN := TRUE, PT := T#20D);
-zEt := zTon.ET;
-zDtS := TO_REAL(TO_DINT(MAX(zEt - zEtOld, zEt - zEtOl2))) * 0.001;   (* the longer of the two copies *)
-zUsu := MAX(zIv1, MAX(zIv2, zIv3));
-IF NOT ((zIv1 > 0.0) AND (zIv2 > 0.0) AND (zIv3 > 0.0)) THEN
-    zUsu := zgTS;                    (* three intervals not measured yet (after a start): TS stands in *)
-END_IF;
-zGap := zRan AND (zDtS > 1.0) AND (zDtS > 3.0 * zUsu);
-IF zRan THEN
-    zIv3 := zIv2;                    (* every interval goes in, a pause too: a task that really got slower is no pause for good *)
-    zIv2 := zIv1;
-    zIv1 := zDtS;
-END_IF;
-IF zEt > T#10D THEN                  (* the timer starts again long before its end *)
-    zTon(IN := FALSE, PT := T#20D);
-    zTon(IN := TRUE, PT := T#20D);
-    zEt := zTon.ET;
-END_IF;
-zEtOld := zEt;
-zEtOl2 := zEt;
 
 
 IF zgOpAck OR zgOpReset THEN             (* a reset only acknowledges here: nothing is latched *)
@@ -271,6 +335,13 @@ IF (zgHyst < 0.0) OR (zgBadLo > zgBadHi) THEN   (* a negative hysteresis (alarms
     ParLim := TRUE;
 END_IF;
 IF zGd THEN ParLim := TRUE; END_IF;   (* guards.py: a parameter that was no number shows *)
+IF zCTsLim THEN ParLim := TRUE; END_IF;   (* steps.py: TS above 30 s, or between 0 and 0.0005 s *)
+zFilt := zgFiltT;
+IF zFilt > 60.0 THEN                 (* a filter above 60 s is cut to 60 s, and shown: a slower one hides an alarm (a step
+                                        of 50 to 100 % passes 90 % after 97 s at 60 s) *)
+    zFilt := 60.0;
+    ParLim := TRUE;
+END_IF;   (* guards.py: a parameter that was no number shows *)
 
 (* ---- quality: out of the failure band, debounced both ways; a Raw that is no number is out of it (a NaN fails
    every strict comparison: NOT inside, not "below or above"). In the first call after a start a bad signal is bad
@@ -282,23 +353,51 @@ IF zOor AND NOT zRan AND NOT Sim THEN
     zBadT := zgBadDly;
 END_IF;
 zRan := TRUE;
+zGoodQN := FALSE;
 IF Sim THEN
     zBadT := 0.0;
     zGoodT := 0.0;
     Bad := FALSE;
 ELSIF zOor THEN
     zGoodT := 0.0;
-    zBadT := zBadT + zgTS;
-    IF zBadT >= zgBadDly + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+    zBadT := zBadT + zCyc;
+    IF zBadT >= zgBadDly + zCyc - 0.001 THEN   (* counted from the cycle after the edge: never early *)
         Bad := TRUE;
         zBadT := zgBadDly;
     END_IF;
 ELSE
     zBadT := 0.0;
-    zGoodT := zGoodT + zgTS;
-    IF zGoodT >= zgBadDly + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
-        Bad := FALSE;
+    zGoodT := zGoodT + zCyc;
+    IF zGoodT >= zgBadDly + zCyc - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+        IF zGoodQ AND zGoodQ2 THEN   (* and one call later: as late as the middle one of three raw values *)
+            Bad := FALSE;
+        END_IF;
+        zGoodQN := TRUE;
         zGoodT := zgBadDly;
+    END_IF;
+END_IF;
+zGoodQ := zGoodQN;                   (* the good time was over in this call: two copies *)
+zGoodQ2 := zGoodQN;
+
+(* ---- the middle one of the last three good raw values goes into the filter, also with FiltT 0: one wrong reading never
+   comes out. The two kept values stay over a fault and over a pause in the calls, so the first call after a pause
+   passes an old good value. Price: one call later. The first two calls after a start show the signal as it is; the
+   filter starts again with the third ---- *)
+IF (zRN < 0) OR (zRN > 2) THEN
+    zRN := 0;
+END_IF;
+zFirst := NOT (zMid AND zMid2);
+zRm := Raw;
+IF NOT zOor THEN
+    IF zRN >= 2 THEN
+        zRm := MAX(MIN(Raw, zR1), MIN(MAX(Raw, zR1), zR2));
+        zMid := TRUE;
+        zMid2 := TRUE;
+    END_IF;
+    zR2 := zR1;
+    zR1 := Raw;
+    IF zRN < 2 THEN
+        zRN := zRN + 1;
     END_IF;
 END_IF;
 
@@ -308,7 +407,7 @@ END_IF;
 IF NOT zOor THEN
     zF2 := zF1;
     zF1 := zF;
-    IF zInit AND NOT (zGap AND NOT zGapOld) THEN
+    IF zInit AND NOT (zCGap AND NOT zGapOld) AND NOT zFirst THEN
         IF zFN < 2 THEN
             zFN := zFN + 1;
         END_IF;
@@ -320,7 +419,7 @@ ELSIF zFN = 2 THEN
     zF1 := zF;                       (* the same value in every call of the fault *)
     zF2 := zF;
 END_IF;
-zGapOld := zGap;
+zGapOld := zCGap;
 
 (* ---- scaling and filter; the filter takes only in-band values, so a bad signal never pulls the value ---- *)
 zSpan := zgRawHi - zgRawLo;
@@ -335,6 +434,17 @@ IF (zEu < 0.0) AND (zEu > -0.0001 * ABS(zgEuHi - zgEuLo)) THEN
     zEu := 0.0;                      (* a rounding residue below zero is zero (shown as -0.0 otherwise) *)
 END_IF;
 PvMeas := zEu;
+(* the value for the filter: the middle one of three, scaled the same way *)
+IF ABS(zSpan) < 0.000001 THEN
+    zEuM := zgEuLo;
+ELSIF NOT zNum THEN
+    zEuM := zEu;
+ELSE
+    zEuM := zgEuLo + (zRm - zgRawLo) * (zgEuHi - zgEuLo) / zSpan;
+END_IF;
+IF (zEuM < 0.0) AND (zEuM > -0.0001 * ABS(zgEuHi - zgEuLo)) THEN
+    zEuM := 0.0;
+END_IF;
 (* the filter's range: it works towards the measurement, so it lies where a GOOD signal scales to,
    Eu(BadLo)..Eu(BadHi). Outside it, it was written: 1E11 took 25 min to decay at FiltT 60 s, showing a value far
    off. It starts again from the measurement; on a bad signal it holds the nearest value of that range *)
@@ -346,22 +456,24 @@ IF ABS(zSpan) >= 0.000001 THEN
         IF zOor THEN
             zF := TO_LREAL(LIMIT(MIN(zFA, zFB), TO_REAL(zF), MAX(zFA, zFB)));
         ELSE
-            zF := TO_LREAL(zEu);
+            zF := TO_LREAL(zEuM);
         END_IF;
     END_IF;
 END_IF;
 IF NOT zInit THEN
     IF NOT zOor THEN                 (* the filter starts from the first GOOD value, never from a broken signal *)
-        zF := TO_LREAL(zEu);
+        zF := TO_LREAL(zEuM);
         zInit := TRUE;
     END_IF;
 ELSIF NOT zOor THEN
-    IF zgFiltT > 0.001 THEN
+    IF zFirst THEN
+        zF := TO_LREAL(zEuM);        (* no middle one yet: the signal as it is *)
+    ELSIF zFilt > 0.001 THEN
         (* exact first order: 63.2 % after FiltT. The memory is an LREAL: in a REAL the step falls below half a unit of
            its last place before it reaches the input (FiltT 900 s at a 1 ms cycle: 0.84 units short for good) *)
-        zF := zF + (TO_LREAL(zEu) - zF) * (1.0 - EXP(-TO_LREAL(zgTS) / TO_LREAL(zgFiltT)));
+        zF := zF + (TO_LREAL(zEuM) - zF) * (1.0 - EXP(-TO_LREAL(zCyc) / TO_LREAL(zFilt)));
     ELSE
-        zF := TO_LREAL(zEu);
+        zF := TO_LREAL(zEuM);
     END_IF;
 END_IF;
 IF Sim THEN
@@ -384,8 +496,8 @@ IF NOT Bad THEN
             HH := FALSE;
         END_IF;
     ELSIF Pv > zgLimHH THEN
-        zTHH := zTHH + zgTS;
-        IF zTHH >= zgDlyHHLL + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+        zTHH := zTHH + zCyc;
+        IF zTHH >= zgDlyHHLL + zCyc - 0.001 THEN   (* counted from the cycle after the edge: never early *)
             HH := TRUE;
         END_IF;
     ELSE
@@ -397,8 +509,8 @@ IF NOT Bad THEN
             H := FALSE;
         END_IF;
     ELSIF Pv > zgLimH THEN
-        zTH := zTH + zgTS;
-        IF zTH >= zgDlyHL + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+        zTH := zTH + zCyc;
+        IF zTH >= zgDlyHL + zCyc - 0.001 THEN   (* counted from the cycle after the edge: never early *)
             H := TRUE;
         END_IF;
     ELSE
@@ -410,8 +522,8 @@ IF NOT Bad THEN
             L := FALSE;
         END_IF;
     ELSIF Pv < zgLimL THEN
-        zTL := zTL + zgTS;
-        IF zTL >= zgDlyHL + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+        zTL := zTL + zCyc;
+        IF zTL >= zgDlyHL + zCyc - 0.001 THEN   (* counted from the cycle after the edge: never early *)
             L := TRUE;
         END_IF;
     ELSE
@@ -423,8 +535,8 @@ IF NOT Bad THEN
             LL := FALSE;
         END_IF;
     ELSIF Pv < zgLimLL THEN
-        zTLL := zTLL + zgTS;
-        IF zTLL >= zgDlyHHLL + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+        zTLL := zTLL + zCyc;
+        IF zTLL >= zgDlyHHLL + zCyc - 0.001 THEN   (* counted from the cycle after the edge: never early *)
             LL := TRUE;
         END_IF;
     ELSE

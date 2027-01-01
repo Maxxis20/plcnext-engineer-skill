@@ -1,0 +1,255 @@
+{
+ "test": "M13",
+ "what": "Local -> Man keeps the run state (running stays running, stopped stays stopped)",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "running in Local -> Man: runs on without a gap",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "stopped in Local -> Man: stays stopped",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TM1_AutoCmd",
+    "TM1_FbLoss",
+    "TM1_FbTime",
+    "TM1_LocRem",
+    "TM1_LocStart",
+    "TM1_LocStop",
+    "TM1_MaxStarts",
+    "TM1_OpMode",
+    "TM1_OvlOk",
+    "TM1_Perm1",
+    "TM1_PrcIlk1",
+    "TM1_PrcIlk2",
+    "TM1_RunFb",
+    "TM1_SafIlk1",
+    "TM1_Sim",
+    "TM1_StartWin"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 683.5,
+   "set": {
+    "TM1_AutoCmd": false,
+    "TM1_RunFb": false,
+    "TM1_OvlOk": true,
+    "TM1_LocRem": true,
+    "TM1_LocStart": false,
+    "TM1_LocStop": true,
+    "TM1_SafIlk1": true,
+    "TM1_PrcIlk1": true,
+    "TM1_PrcIlk2": true,
+    "TM1_Perm1": true,
+    "TM1_Sim": false,
+    "TM1_OpMode": 0,
+    "TM1_FbTime": 5.0,
+    "TM1_FbLoss": 1.0,
+    "TM1_MaxStarts": 0,
+    "TM1_StartWin": 3600.0
+   }
+  },
+  {
+   "t": 683.5,
+   "set": {
+    "TM1_OpReset": true
+   }
+  },
+  {
+   "t": 684.0,
+   "set": {
+    "TM1_Sim": true,
+    "TM1_OpMode": 1
+   }
+  },
+  {
+   "t": 684.1,
+   "set": {
+    "TM1_LocRem": false
+   }
+  },
+  {
+   "t": 684.6,
+   "set": {
+    "TM1_LocStart": true
+   }
+  },
+  {
+   "t": 684.7,
+   "set": {
+    "TM1_LocStart": false
+   }
+  },
+  {
+   "t": 684.8,
+   "set": {
+    "TM1_LocRem": true
+   }
+  },
+  {
+   "t": 686.9,
+   "set": {
+    "TM1_OpStop": true
+   }
+  },
+  {
+   "t": 687.0,
+   "set": {
+    "TM1_LocRem": false
+   }
+  },
+  {
+   "t": 687.5,
+   "set": {
+    "TM1_LocRem": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TM1_RunCmd": false,
+   "t": 687.5
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 687.6
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 687.7
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 687.8
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 687.8
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 687.9
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.0
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.1
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.1
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.2
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.3
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.4
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.4
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.5
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.6
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.6
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.7
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.8
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.9
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 688.9
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 689.0
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 689.1
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 689.1
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 689.2
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 689.3
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 689.4
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 689.4
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 689.5
+  }
+ ],
+ "restored": {
+  "TM1_AutoCmd": false,
+  "TM1_RunFb": false,
+  "TM1_OvlOk": true,
+  "TM1_LocRem": true,
+  "TM1_LocStart": false,
+  "TM1_LocStop": true,
+  "TM1_SafIlk1": true,
+  "TM1_PrcIlk1": true,
+  "TM1_PrcIlk2": true,
+  "TM1_Perm1": true,
+  "TM1_Sim": false,
+  "TM1_OpMode": 0,
+  "TM1_FbTime": 5.0,
+  "TM1_FbLoss": 1.0,
+  "TM1_MaxStarts": 6,
+  "TM1_StartWin": 3600.0
+ },
+ "when": "2027-01-01 02:01:02",
+ "build": "DEVLIB_014552",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "6120fd6b175c",
+ "library": "devlib 2.0.0, blocks 1ffa35068b0a"
+}

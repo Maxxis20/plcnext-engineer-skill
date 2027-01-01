@@ -20,7 +20,7 @@ VAR_INPUT
     SafeOut : REAL;                 (* % *)
     DevLim : REAL := 10.0;          (* deviation alarm, % of span *)
     DevDly : REAL := 60.0;          (* s *)
-    TS : REAL := 0.1;               (* cycle time of the calling task, s: exactly it (larger: timers run fast; smaller: every delay runs slow) *)
+    TS : REAL;                      (* s per call: 0 (default) the true time, measured by the block; given: that number, at most 30 s *)
 END_VAR
 
 VAR_IN_OUT
@@ -93,21 +93,46 @@ VAR
     zWait : BOOL;                   (* and waits for three good values: the output stands *)
     zWaitOld : BOOL;                (* the last call waited, two copies: one written from outside changes nothing *)
     zWaitOl2 : BOOL;
-    (* a pause in the calls (an instance called in an IF, a step that is not active): the values kept from before it
-       are forgotten. Taken from the real time between two calls (a standard timer), not from TS *)
-    zTon : TON;
-    zEt : TIME;
-    zEtOld : TIME;
-    zEtOl2 : TIME;                  (* its second copy: one written from outside cannot hide a pause *)
-    zDtS : REAL;                    (* s of real time since the last call *)
     zBadR : BOOL;                   (* the PV was bad in the call before: kept twice *)
     zBadR2 : BOOL;
-    zIv1 : REAL;                    (* s: the real time between the last calls, newest first *)
-    zIv2 : REAL;
-    zIv3 : REAL;
-    zUsu : REAL;                    (* the usual step: the longest of the three *)
-    zGap : BOOL;
+    (* after a fault of the PV a start begins at once; what came last counts: a bad PV sets it, a pause and control
+       clear it. Kept twice: one written from outside only makes it wait *)
+    zSoon : BOOL;
+    zSoon2 : BOOL;
+    zSoonN : BOOL;                  (* its value in this call *)
+    (* D behind a pause or a healed PV: it stands still for two good calls, the third starts from the middle one *)
+    zNw : INT;                      (* good calls still to come: 0..3 *)
+    zN1 : REAL;                     (* the good PV of those calls, newest first *)
+    zN2 : REAL;
+    zDer : BOOL;                    (* D moves in this call *)
+    zBehind : BOOL;                 (* the first call behind a pause or a healed PV *)
+    zGapOld : BOOL;                 (* the last call came after a pause too, two copies *)
+    zGapOl2 : BOOL;
     zSimOld : BOOL;                 (* Sim of the last call: a change of the PV's source empties the row *)
+    (* the step of this call: written by steps.py *)
+    zCTon : TON;                    (* the real time between calls *)
+    zCEt : TIME;
+    zCEtOld : TIME;
+    zCEtOl2 : TIME;                 (* its second copy: one written from outside cannot hide a pause *)
+    zCDt : REAL;                    (* s of real time since the last call *)
+    zCIv1 : REAL;                   (* s: the real time between the last calls, newest first *)
+    zCIv2 : REAL;
+    zCIv3 : REAL;
+    zCUsu : REAL;                   (* the usual step: the longest of the three *)
+    zCDtMs : DINT;                  (* the same in whole ms, for the pause test *)
+    zCMs1 : DINT;
+    zCMs2 : DINT;
+    zCMs3 : DINT;
+    zCUsMs : DINT;
+    zCGap : BOOL;                   (* this call comes after a pause in the calls *)
+    zCGiven : BOOL;                 (* TS is given: it counts as the pin *)
+    zCTsLim : BOOL;                 (* TS above 30 s, or between 0 and 0.0005 s: ParLim *)
+    zCPin : REAL;
+    zCyc : REAL;                    (* s: the step this call counts, for every time of the block *)
+    zCycOld : REAL;                 (* the step of the call before *)
+    zCLeast : REAL;                 (* ParLim only: the shorter of this step and the one before, less 5 % *)
+    zCRan : BOOL;                   (* the block was called before *)
+    (* end of the step of this call *)
 END_VAR
 
 VAR RETAIN
@@ -128,7 +153,7 @@ VAR RETAIN
     zgSafeOut : REAL := 0.0;
     zgDevLim : REAL := 10.0;
     zgDevDly : REAL := 60.0;
-    zgTS : REAL := 0.1;
+    zgTS : REAL := 0.0;
     zgOpSp : REAL := 0.0;
     zgOpOut : REAL := 0.0;
     ziOpSp : REAL;

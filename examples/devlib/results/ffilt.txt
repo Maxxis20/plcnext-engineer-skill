@@ -1,0 +1,1803 @@
+made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+Second port: the filter after a fault (offline, commonport.py, forms in Ana; ffilt.py). Every number is the level from 20 s (the fault's first call) on. 'FROM THE SET VALUE': |level - 50 %|, added up %*s and largest %; 'FROM THE PLAIN LAW': |level - level of the plain law on clean readings|. Lines 'X against Y': rows where X is worse / better than Y by over(), the mean of X minus Y (added up, %*s) and the worst / best difference of the largest (%), each from the reference named.
+ALL                          none ( 288 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1736.5 / 50.00 | F3  1737.8 / 50.00 | F1  2416.6 / 50.00 | F2  2410.1 / 50.00 | plain  1736.5 / 50.00 | plain anew  1577.3 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     9.4 /  1.42 | F1   694.9 / 35.02 | F2   688.3 / 35.02
+    F1 against pub, from the set value: worse  145 better    0 mean   +680.2 worst  +8.86 best  +0.00
+    F1 against pub, from the plain law: worse  169 better    0 mean   +694.9 worst +35.02 best  +0.00
+    F2 against pub, from the set value: worse  145 better    0 mean   +673.7 worst  +8.82 best  +0.00
+    F2 against pub, from the plain law: worse  169 better    0 mean   +688.3 worst +35.02 best  +0.00
+    F3 against pub, from the set value: worse    7 better    0 mean     +1.3 worst  +0.98 best  +0.00
+    F3 against pub, from the plain law: worse  124 better    0 mean     +9.4 worst  +1.42 best  +0.00
+    F1 against F3 , from the set value: worse  144 better    0 mean   +678.8 worst  +8.77 best  +0.00
+    F1 against F3 , from the plain law: worse  144 better    0 mean   +685.5 worst +34.92 best  +0.00
+    F2 against F3 , from the set value: worse  144 better    0 mean   +672.3 worst  +8.73 best  +0.00
+    F2 against F3 , from the plain law: worse  144 better    0 mean   +678.9 worst +34.92 best  +0.00
+    F1 against F2 , from the set value: worse    2 better    0 mean     +6.5 worst  +0.55 best  +0.00
+    F1 against F2 , from the plain law: worse    5 better    0 mean     +6.5 worst  +0.89 best  +0.00
+ALL                          one  (1728 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1814.1 / 50.00 | F3  1737.5 / 50.00 | F1  2426.9 / 50.00 | F2  2192.7 / 50.00 | plain  1736.5 / 50.00 | plain anew  1577.3 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   245.1 / 24.75 | F3    56.1 /  7.31 | F1   705.9 / 35.14 | F2   508.0 / 35.14
+    F1 against pub, from the set value: worse  892 better  531 mean   +612.8 worst  +9.94 best -24.75
+    F1 against pub, from the plain law: worse  886 better  605 mean   +460.8 worst +34.96 best -24.75
+    F2 against pub, from the set value: worse  731 better  531 mean   +378.6 worst  +9.94 best -24.75
+    F2 against pub, from the plain law: worse  667 better  804 mean   +262.9 worst +34.96 best -24.75
+    F3 against pub, from the set value: worse  233 better  622 mean    -76.6 worst  +9.94 best -24.75
+    F3 against pub, from the plain law: worse  267 better 1080 mean   -189.0 worst  +6.32 best -24.75
+    F1 against F3 , from the set value: worse  864 better    0 mean   +689.4 worst  +8.92 best  +0.00
+    F1 against F3 , from the plain law: worse  864 better    0 mean   +649.8 worst +34.92 best  +0.00
+    F2 against F3 , from the set value: worse  610 better    0 mean   +455.3 worst  +8.72 best  +0.00
+    F2 against F3 , from the plain law: worse  616 better   28 mean   +451.9 worst +34.92 best  -5.06
+    F1 against F2 , from the set value: worse  294 better    0 mean   +234.1 worst  +8.92 best  +0.00
+    F1 against F2 , from the plain law: worse  310 better    0 mean   +197.9 worst +26.00 best  +0.00
+ALL                          two  (1728 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1892.6 / 50.00 | F3  1936.2 / 50.00 | F1  3068.0 / 50.00 | F2  2529.6 / 50.00 | plain  1736.5 / 50.00 | plain anew  1577.3 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   473.3 / 24.75 | F3   640.3 / 25.11 | F1  1861.9 / 38.90 | F2  1249.1 / 38.85
+    F1 against pub, from the set value: worse 1121 better  154 mean  +1175.5 worst +29.72 best  -9.58
+    F1 against pub, from the plain law: worse 1317 better   40 mean  +1388.6 worst +37.56 best  -7.62
+    F2 against pub, from the set value: worse  841 better  193 mean   +637.0 worst +28.64 best  -9.58
+    F2 against pub, from the plain law: worse 1093 better  115 mean   +775.8 worst +37.28 best  -7.62
+    F3 against pub, from the set value: worse  261 better  174 mean    +43.7 worst +24.37 best  -9.58
+    F3 against pub, from the plain law: worse  652 better  118 mean   +167.0 worst +24.37 best  -1.02
+    F1 against F3 , from the set value: worse 1060 better   88 mean  +1131.8 worst +29.30 best  -1.21
+    F1 against F3 , from the plain law: worse 1190 better   75 mean  +1221.6 worst +37.71 best  -7.69
+    F2 against F3 , from the set value: worse  675 better   27 mean   +593.3 worst +28.46 best  -1.14
+    F2 against F3 , from the plain law: worse  712 better   52 mean   +608.9 worst +37.30 best  -7.69
+    F1 against F2 , from the set value: worse  535 better   61 mean   +538.5 worst +27.23 best  -1.21
+    F1 against F2 , from the plain law: worse  638 better   18 mean   +612.8 worst +27.43 best  -0.66
+fault_held                   none (  96 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held                   one  ( 576 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   289.6 / 24.75 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   289.6 / 24.75 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better  496 mean   -289.6 worst  +0.00 best -24.75
+    F1 against pub, from the plain law: worse    0 better  496 mean   -289.6 worst  +0.00 best -24.75
+    F2 against pub, from the set value: worse    0 better  496 mean   -289.6 worst  +0.00 best -24.75
+    F2 against pub, from the plain law: worse    0 better  496 mean   -289.6 worst  +0.00 best -24.75
+    F3 against pub, from the set value: worse    0 better  496 mean   -289.6 worst  +0.00 best -24.75
+    F3 against pub, from the plain law: worse    0 better  496 mean   -289.6 worst  +0.00 best -24.75
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held                   two  ( 576 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   561.9 / 24.75 | F3   720.7 / 25.11 | F1  2199.4 / 29.13 | F2  1175.1 / 29.13 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   561.9 / 24.75 | F3   720.7 / 25.11 | F1  2199.4 / 29.13 | F2  1175.1 / 29.13
+    F1 against pub, from the set value: worse  464 better    0 mean  +1637.5 worst +27.36 best  +0.00
+    F1 against pub, from the plain law: worse  464 better    0 mean  +1637.5 worst +27.36 best  +0.00
+    F2 against pub, from the set value: worse  272 better   48 mean   +613.2 worst +26.70 best  -1.02
+    F2 against pub, from the plain law: worse  272 better   48 mean   +613.2 worst +26.70 best  -1.02
+    F3 against pub, from the set value: worse  128 better   48 mean   +158.9 worst +24.37 best  -1.02
+    F3 against pub, from the plain law: worse  128 better   48 mean   +158.9 worst +24.37 best  -1.02
+    F1 against F3 , from the set value: worse  432 better    0 mean  +1478.6 worst +27.23 best  +0.00
+    F1 against F3 , from the plain law: worse  432 better    0 mean  +1478.6 worst +27.23 best  +0.00
+    F2 against F3 , from the set value: worse  144 better    0 mean   +454.3 worst +26.70 best  +0.00
+    F2 against F3 , from the plain law: worse  144 better    0 mean   +454.3 worst +26.70 best  +0.00
+    F1 against F2 , from the set value: worse  288 better    0 mean  +1024.3 worst +27.23 best  +0.00
+    F1 against F2 , from the plain law: worse  288 better    0 mean  +1024.3 worst +27.23 best  +0.00
+safe 0                       none (  96 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  3701.3 / 50.00 | F3  3704.9 / 50.00 | F1  5113.3 / 50.00 | F2  5101.3 / 50.00 | plain  3701.3 / 50.00 | plain anew  3377.9 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    18.9 /  1.42 | F1  1438.5 / 35.02 | F2  1426.4 / 35.02
+    F1 against pub, from the set value: worse   73 better    0 mean  +1412.0 worst  +8.86 best  +0.00
+    F1 against pub, from the plain law: worse   87 better    0 mean  +1438.5 worst +35.02 best  +0.01
+    F2 against pub, from the set value: worse   73 better    0 mean  +1400.0 worst  +8.82 best  +0.00
+    F2 against pub, from the plain law: worse   87 better    0 mean  +1426.4 worst +35.02 best  +0.01
+    F3 against pub, from the set value: worse    7 better    0 mean     +3.6 worst  +0.98 best  +0.00
+    F3 against pub, from the plain law: worse   70 better    0 mean    +18.9 worst  +1.42 best  +0.01
+    F1 against F3 , from the set value: worse   72 better    0 mean  +1408.4 worst  +8.77 best  +0.00
+    F1 against F3 , from the plain law: worse   72 better    0 mean  +1419.6 worst +34.92 best  +0.00
+    F2 against F3 , from the set value: worse   72 better    0 mean  +1396.4 worst  +8.73 best  +0.00
+    F2 against F3 , from the plain law: worse   72 better    0 mean  +1407.6 worst +34.92 best  +0.00
+    F1 against F2 , from the set value: worse    2 better    0 mean    +12.0 worst  +0.55 best  +0.00
+    F1 against F2 , from the plain law: worse    5 better    0 mean    +12.1 worst  +0.89 best  +0.00
+safe 0                       one  ( 576 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  3620.7 / 50.00 | F3  3715.6 / 50.00 | F1  5137.8 / 50.00 | F2  4673.4 / 50.00 | plain  3701.3 / 50.00 | plain anew  3377.9 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   190.8 / 23.84 | F3   119.6 /  7.31 | F1  1464.3 / 35.14 | F2  1060.8 / 35.14
+    F1 against pub, from the set value: worse  458 better    6 mean  +1517.1 worst  +9.94 best -14.39
+    F1 against pub, from the plain law: worse  465 better   32 mean  +1273.6 worst +34.96 best -23.44
+    F2 against pub, from the set value: worse  377 better    6 mean  +1052.7 worst  +9.94 best -14.39
+    F2 against pub, from the plain law: worse  369 better  108 mean   +870.1 worst +34.96 best -23.44
+    F3 against pub, from the set value: worse  111 better   22 mean    +94.9 worst  +9.94 best -14.39
+    F3 against pub, from the plain law: worse  196 better  172 mean    -71.1 worst  +6.32 best -23.44
+    F1 against F3 , from the set value: worse  432 better    0 mean  +1422.2 worst  +8.92 best  +0.00
+    F1 against F3 , from the plain law: worse  432 better    0 mean  +1344.7 worst +34.92 best  +0.00
+    F2 against F3 , from the set value: worse  322 better    0 mean   +957.8 worst  +8.72 best  +0.00
+    F2 against F3 , from the plain law: worse  328 better   28 mean   +941.2 worst +34.92 best  -5.06
+    F1 against F2 , from the set value: worse  150 better    0 mean   +464.4 worst  +8.92 best  +0.00
+    F1 against F2 , from the plain law: worse  161 better    0 mean   +403.5 worst +26.00 best  +0.00
+safe 0                       two  ( 576 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  3540.1 / 50.00 | F3  3484.4 / 50.00 | F1  4366.6 / 50.00 | F2  4276.1 / 50.00 | plain  3701.3 / 50.00 | plain anew  3377.9 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   365.5 / 23.84 | F3   540.0 / 23.72 | F1  1482.7 / 35.14 | F2  1313.2 / 35.14
+    F1 against pub, from the set value: worse  285 better   88 mean   +826.5 worst +17.91 best  -9.58
+    F1 against pub, from the plain law: worse  393 better   40 mean  +1117.2 worst +34.90 best  -7.62
+    F2 against pub, from the set value: worse  284 better   68 mean   +736.0 worst +17.16 best  -9.58
+    F2 against pub, from the plain law: worse  386 better   45 mean   +947.7 worst +34.90 best  -7.62
+    F3 against pub, from the set value: worse   75 better   55 mean    -55.7 worst +14.96 best  -9.58
+    F3 against pub, from the plain law: worse  296 better   27 mean   +174.5 worst +23.29 best  -0.90
+    F1 against F3 , from the set value: worse  266 better   54 mean   +882.2 worst +17.57 best  -0.64
+    F1 against F3 , from the plain law: worse  326 better   75 mean   +942.7 worst +34.80 best  -7.69
+    F2 against F3 , from the set value: worse  266 better   18 mean   +791.7 worst +16.94 best  -0.64
+    F2 against F3 , from the plain law: worse  280 better   52 mean   +773.3 worst +34.80 best  -7.69
+    F1 against F2 , from the set value: worse   42 better   36 mean    +90.4 worst +13.59 best  -0.64
+    F1 against F2 , from the plain law: worse   98 better   18 mean   +169.5 worst +17.93 best  -0.66
+safe 30                      none (  96 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1508.1 / 27.08 | F3  1508.5 / 27.37 | F1  2136.6 / 28.22 | F2  2129.1 / 28.11 | plain  1508.1 / 27.08 | plain anew  1354.0 / 27.72
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     9.4 /  0.98 | F1   646.1 / 21.31 | F2   638.6 / 21.27
+    F1 against pub, from the set value: worse   72 better    0 mean   +628.5 worst  +3.54 best  +0.01
+    F1 against pub, from the plain law: worse   82 better    0 mean   +646.1 worst +21.31 best  +0.01
+    F2 against pub, from the set value: worse   72 better    0 mean   +621.0 worst  +3.53 best  +0.01
+    F2 against pub, from the plain law: worse   82 better    0 mean   +638.6 worst +21.27 best  +0.01
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.5 worst  +0.40 best  +0.01
+    F3 against pub, from the plain law: worse   54 better    0 mean     +9.4 worst  +0.98 best  +0.01
+    F1 against F3 , from the set value: worse   72 better    0 mean   +628.1 worst  +3.51 best  +0.00
+    F1 against F3 , from the plain law: worse   72 better    0 mean   +636.7 worst +21.20 best  +0.00
+    F2 against F3 , from the set value: worse   72 better    0 mean   +620.6 worst  +3.49 best  +0.00
+    F2 against F3 , from the plain law: worse   72 better    0 mean   +629.2 worst +21.17 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +7.5 worst  +0.22 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +7.5 worst  +0.36 best  +0.00
+safe 30                      one  ( 576 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1532.0 / 38.22 | F3  1496.9 / 28.49 | F1  2142.8 / 29.31 | F2  1904.8 / 29.21 | plain  1508.1 / 27.08 | plain anew  1354.0 / 27.72
+    level FROM THE PLAIN LAW (its filter goes on):  pub   255.0 / 24.69 | F3    48.7 /  5.11 | F1   653.4 / 21.59 | F2   463.3 / 21.45
+    F1 against pub, from the set value: worse  434 better   29 mean   +610.8 worst  +4.26 best -23.05
+    F1 against pub, from the plain law: worse  421 better   77 mean   +398.4 worst +21.25 best -24.40
+    F2 against pub, from the set value: worse  354 better   29 mean   +372.9 worst  +4.10 best -23.05
+    F2 against pub, from the plain law: worse  298 better  200 mean   +208.3 worst +21.22 best -24.40
+    F3 against pub, from the set value: worse  122 better  104 mean    -35.1 worst  +3.98 best -23.05
+    F3 against pub, from the plain law: worse   71 better  412 mean   -206.3 worst  +3.06 best -24.40
+    F1 against F3 , from the set value: worse  432 better    0 mean   +645.9 worst  +3.57 best  +0.00
+    F1 against F3 , from the plain law: worse  432 better    0 mean   +604.7 worst +21.17 best  +0.00
+    F2 against F3 , from the set value: worse  288 better    0 mean   +408.0 worst  +3.51 best  +0.00
+    F2 against F3 , from the plain law: worse  288 better    0 mean   +414.6 worst +21.17 best  +0.00
+    F1 against F2 , from the set value: worse  144 better    0 mean   +238.0 worst  +3.57 best  +0.00
+    F1 against F2 , from the plain law: worse  149 better    0 mean   +190.1 worst +21.02 best  +0.00
+safe 30                      two  ( 576 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1575.7 / 38.22 | F3  1603.6 / 38.41 | F1  2638.1 / 42.34 | F2  2137.4 / 42.34 | plain  1508.1 / 27.08 | plain anew  1354.0 / 27.72
+    level FROM THE PLAIN LAW (its filter goes on):  pub   492.5 / 24.69 | F3   660.1 / 24.90 | F1  1903.6 / 38.90 | F2  1259.1 / 38.85
+    F1 against pub, from the set value: worse  372 better   66 mean  +1062.4 worst +29.72 best  -4.01
+    F1 against pub, from the plain law: worse  460 better    0 mean  +1411.1 worst +37.56 best  -0.25
+    F2 against pub, from the set value: worse  285 better   77 mean   +561.7 worst +28.64 best  -4.01
+    F2 against pub, from the plain law: worse  435 better   22 mean   +766.5 worst +37.28 best  -0.63
+    F3 against pub, from the set value: worse   58 better   71 mean    +27.9 worst +23.78 best  -4.01
+    F3 against pub, from the plain law: worse  228 better   43 mean   +167.5 worst +23.98 best  -1.02
+    F1 against F3 , from the set value: worse  362 better   34 mean  +1034.5 worst +29.30 best  -1.21
+    F1 against F3 , from the plain law: worse  432 better    0 mean  +1243.6 worst +37.71 best  +0.00
+    F2 against F3 , from the set value: worse  265 better    9 mean   +533.9 worst +28.46 best  -1.14
+    F2 against F3 , from the plain law: worse  288 better    0 mean   +599.0 worst +37.30 best  +0.00
+    F1 against F2 , from the set value: worse  205 better   25 mean   +500.7 worst +25.52 best  -1.21
+    F1 against F2 , from the plain law: worse  252 better    0 mean   +644.5 worst +27.43 best  +0.00
+fault_held 0.1 s FiltT 0     none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.1 s FiltT 0     one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.1 s FiltT 0     two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.1 s FiltT 2     none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.1 s FiltT 2     one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   101.8 /  1.07 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   101.8 /  1.07 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better   48 mean   -101.8 worst  -0.57 best  -1.07
+    F1 against pub, from the plain law: worse    0 better   48 mean   -101.8 worst  -0.57 best  -1.07
+    F2 against pub, from the set value: worse    0 better   48 mean   -101.8 worst  -0.57 best  -1.07
+    F2 against pub, from the plain law: worse    0 better   48 mean   -101.8 worst  -0.57 best  -1.07
+    F3 against pub, from the set value: worse    0 better   48 mean   -101.8 worst  -0.57 best  -1.07
+    F3 against pub, from the plain law: worse    0 better   48 mean   -101.8 worst  -0.57 best  -1.07
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.1 s FiltT 2     two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   203.5 /  2.08 | F3   169.5 /  2.09 | F1  2118.1 / 21.74 | F2   797.6 / 20.71 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   203.5 /  2.08 | F3   169.5 /  2.09 | F1  2118.1 / 21.74 | F2   797.6 / 20.71
+    F1 against pub, from the set value: worse   48 better    0 mean  +1914.5 worst +19.66 best +11.03
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1914.5 worst +19.66 best +11.03
+    F2 against pub, from the set value: worse   16 better   16 mean   +594.1 worst +18.73 best  -1.02
+    F2 against pub, from the plain law: worse   16 better   16 mean   +594.1 worst +18.73 best  -1.02
+    F3 against pub, from the set value: worse    0 better   16 mean    -34.0 worst  +0.00 best  -1.02
+    F3 against pub, from the plain law: worse    0 better   16 mean    -34.0 worst  +0.00 best  -1.02
+    F1 against F3 , from the set value: worse   48 better    0 mean  +1948.5 worst +19.70 best +11.06
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1948.5 worst +19.70 best +11.06
+    F2 against F3 , from the set value: worse   16 better    0 mean   +628.1 worst +18.73 best  +0.00
+    F2 against F3 , from the plain law: worse   16 better    0 mean   +628.1 worst +18.73 best  +0.00
+    F1 against F2 , from the set value: worse   32 better    0 mean  +1320.4 worst +19.70 best  +0.00
+    F1 against F2 , from the plain law: worse   32 better    0 mean  +1320.4 worst +19.70 best  +0.00
+fault_held 0.1 s FiltT 5     none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.1 s FiltT 5     one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub    44.9 /  0.50 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub    44.9 /  0.50 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better   48 mean    -44.9 worst  -0.26 best  -0.50
+    F1 against pub, from the plain law: worse    0 better   48 mean    -44.9 worst  -0.26 best  -0.50
+    F2 against pub, from the set value: worse    0 better   48 mean    -44.9 worst  -0.26 best  -0.50
+    F2 against pub, from the plain law: worse    0 better   48 mean    -44.9 worst  -0.26 best  -0.50
+    F3 against pub, from the set value: worse    0 better   48 mean    -44.9 worst  -0.26 best  -0.50
+    F3 against pub, from the plain law: worse    0 better   48 mean    -44.9 worst  -0.26 best  -0.50
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.1 s FiltT 5     two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub    89.8 /  0.99 | F3    74.9 /  0.99 | F1  2280.5 / 24.98 | F2   800.3 / 24.52 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub    89.8 /  0.99 | F3    74.9 /  0.99 | F1  2280.5 / 24.98 | F2   800.3 / 24.52
+    F1 against pub, from the set value: worse   48 better    0 mean  +2190.7 worst +23.99 best +13.10
+    F1 against pub, from the plain law: worse   48 better    0 mean  +2190.7 worst +23.99 best +13.10
+    F2 against pub, from the set value: worse   16 better   16 mean   +710.5 worst +23.55 best  -0.49
+    F2 against pub, from the plain law: worse   16 better   16 mean   +710.5 worst +23.55 best  -0.49
+    F3 against pub, from the set value: worse    0 better   16 mean    -15.0 worst  +0.00 best  -0.49
+    F3 against pub, from the plain law: worse    0 better   16 mean    -15.0 worst  +0.00 best  -0.49
+    F1 against F3 , from the set value: worse   48 better    0 mean  +2205.7 worst +24.02 best +13.10
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +2205.7 worst +24.02 best +13.10
+    F2 against F3 , from the set value: worse   16 better    0 mean   +725.5 worst +23.54 best  +0.00
+    F2 against F3 , from the plain law: worse   16 better    0 mean   +725.5 worst +23.54 best  +0.00
+    F1 against F2 , from the set value: worse   32 better    0 mean  +1480.2 worst +24.02 best  +0.00
+    F1 against F2 , from the plain law: worse   32 better    0 mean  +1480.2 worst +24.02 best  +0.00
+fault_held 0.1 s FiltT 10    none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.1 s FiltT 10    one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub    22.1 /  0.27 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub    22.1 /  0.27 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better   48 mean    -22.1 worst  -0.13 best  -0.27
+    F1 against pub, from the plain law: worse    0 better   48 mean    -22.1 worst  -0.13 best  -0.27
+    F2 against pub, from the set value: worse    0 better   48 mean    -22.1 worst  -0.13 best  -0.27
+    F2 against pub, from the plain law: worse    0 better   48 mean    -22.1 worst  -0.13 best  -0.27
+    F3 against pub, from the set value: worse    0 better   48 mean    -22.1 worst  -0.13 best  -0.27
+    F3 against pub, from the plain law: worse    0 better   48 mean    -22.1 worst  -0.13 best  -0.27
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.1 s FiltT 10    two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub    44.2 /  0.55 | F3    36.8 /  0.55 | F1  2224.7 / 27.50 | F2   761.2 / 27.24 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub    44.2 /  0.55 | F3    36.8 /  0.55 | F1  2224.7 / 27.50 | F2   761.2 / 27.24
+    F1 against pub, from the set value: worse   48 better    0 mean  +2180.5 worst +26.95 best +13.36
+    F1 against pub, from the plain law: worse   48 better    0 mean  +2180.5 worst +26.95 best +13.36
+    F2 against pub, from the set value: worse   16 better   16 mean   +717.1 worst +26.70 best  -0.27
+    F2 against pub, from the plain law: worse   16 better   16 mean   +717.1 worst +26.70 best  -0.27
+    F3 against pub, from the set value: worse    0 better   16 mean     -7.4 worst  +0.00 best  -0.27
+    F3 against pub, from the plain law: worse    0 better   16 mean     -7.4 worst  +0.00 best  -0.27
+    F1 against F3 , from the set value: worse   48 better    0 mean  +2187.9 worst +26.97 best +13.36
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +2187.9 worst +26.97 best +13.36
+    F2 against F3 , from the set value: worse   16 better    0 mean   +724.4 worst +26.70 best  +0.00
+    F2 against F3 , from the plain law: worse   16 better    0 mean   +724.4 worst +26.70 best  +0.00
+    F1 against F2 , from the set value: worse   32 better    0 mean  +1463.4 worst +26.97 best  +0.00
+    F1 against F2 , from the plain law: worse   32 better    0 mean  +1463.4 worst +26.97 best  +0.00
+fault_held 0.5 s FiltT 0     none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.5 s FiltT 0     one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   871.0 / 24.70 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   871.0 / 24.70 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better   32 mean   -871.0 worst  +0.00 best -24.70
+    F1 against pub, from the plain law: worse    0 better   32 mean   -871.0 worst  +0.00 best -24.70
+    F2 against pub, from the set value: worse    0 better   32 mean   -871.0 worst  +0.00 best -24.70
+    F2 against pub, from the plain law: worse    0 better   32 mean   -871.0 worst  +0.00 best -24.70
+    F3 against pub, from the set value: worse    0 better   32 mean   -871.0 worst  +0.00 best -24.70
+    F3 against pub, from the plain law: worse    0 better   32 mean   -871.0 worst  +0.00 best -24.70
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.5 s FiltT 0     two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1731.8 / 24.70 | F3  2591.8 / 24.88 | F1  2591.8 / 24.88 | F2  2591.8 / 24.88 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub  1731.8 / 24.70 | F3  2591.8 / 24.88 | F1  2591.8 / 24.88 | F2  2591.8 / 24.88
+    F1 against pub, from the set value: worse   16 better    0 mean   +860.0 worst +24.37 best  +0.10
+    F1 against pub, from the plain law: worse   16 better    0 mean   +860.0 worst +24.37 best  +0.10
+    F2 against pub, from the set value: worse   16 better    0 mean   +860.0 worst +24.37 best  +0.10
+    F2 against pub, from the plain law: worse   16 better    0 mean   +860.0 worst +24.37 best  +0.10
+    F3 against pub, from the set value: worse   16 better    0 mean   +860.0 worst +24.37 best  +0.10
+    F3 against pub, from the plain law: worse   16 better    0 mean   +860.0 worst +24.37 best  +0.10
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.5 s FiltT 2     none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.5 s FiltT 2     one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   340.2 /  5.63 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   340.2 /  5.63 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better   48 mean   -340.2 worst  -0.44 best  -5.63
+    F1 against pub, from the plain law: worse    0 better   48 mean   -340.2 worst  -0.44 best  -5.63
+    F2 against pub, from the set value: worse    0 better   48 mean   -340.2 worst  -0.44 best  -5.63
+    F2 against pub, from the plain law: worse    0 better   48 mean   -340.2 worst  -0.44 best  -5.63
+    F3 against pub, from the set value: worse    0 better   48 mean   -340.2 worst  -0.44 best  -5.63
+    F3 against pub, from the plain law: worse    0 better   48 mean   -340.2 worst  -0.44 best  -5.63
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.5 s FiltT 2     two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   659.8 / 10.01 | F3   705.9 / 10.12 | F1  2540.1 / 25.30 | F2  1219.8 / 25.30 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   659.8 / 10.01 | F3   705.9 / 10.12 | F1  2540.1 / 25.30 | F2  1219.8 / 25.30
+    F1 against pub, from the set value: worse   48 better    0 mean  +1880.3 worst +21.01 best  +9.16
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1880.3 worst +21.01 best  +9.16
+    F2 against pub, from the set value: worse   32 better    0 mean   +560.0 worst +15.28 best  +0.02
+    F2 against pub, from the plain law: worse   32 better    0 mean   +560.0 worst +15.28 best  +0.02
+    F3 against pub, from the set value: worse   16 better    0 mean    +46.1 worst  +1.40 best  +0.02
+    F3 against pub, from the plain law: worse   16 better    0 mean    +46.1 worst  +1.40 best  +0.02
+    F1 against F3 , from the set value: worse   48 better    0 mean  +1834.2 worst +19.60 best  +9.12
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1834.2 worst +19.60 best  +9.12
+    F2 against F3 , from the set value: worse   16 better    0 mean   +513.9 worst +15.17 best  +0.00
+    F2 against F3 , from the plain law: worse   16 better    0 mean   +513.9 worst +15.17 best  +0.00
+    F1 against F2 , from the set value: worse   32 better    0 mean  +1320.4 worst +19.60 best  +0.00
+    F1 against F2 , from the plain law: worse   32 better    0 mean  +1320.4 worst +19.60 best  +0.00
+fault_held 0.5 s FiltT 5     none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.5 s FiltT 5     one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   154.6 /  2.55 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   154.6 /  2.55 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better   48 mean   -154.6 worst  -0.39 best  -2.55
+    F1 against pub, from the plain law: worse    0 better   48 mean   -154.6 worst  -0.39 best  -2.55
+    F2 against pub, from the set value: worse    0 better   48 mean   -154.6 worst  -0.39 best  -2.55
+    F2 against pub, from the plain law: worse    0 better   48 mean   -154.6 worst  -0.39 best  -2.55
+    F3 against pub, from the set value: worse    0 better   48 mean   -154.6 worst  -0.39 best  -2.55
+    F3 against pub, from the plain law: worse    0 better   48 mean   -154.6 worst  -0.39 best  -2.55
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.5 s FiltT 5     two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   289.3 /  4.86 | F3   300.7 /  4.95 | F1  2451.9 / 26.70 | F2   971.0 / 26.70 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   289.3 /  4.86 | F3   300.7 /  4.95 | F1  2451.9 / 26.70 | F2   971.0 / 26.70
+    F1 against pub, from the set value: worse   48 better    0 mean  +2162.6 worst +24.47 best +12.23
+    F1 against pub, from the plain law: worse   48 better    0 mean  +2162.6 worst +24.47 best +12.23
+    F2 against pub, from the set value: worse   32 better    0 mean   +681.7 worst +21.84 best  +0.01
+    F2 against pub, from the plain law: worse   32 better    0 mean   +681.7 worst +21.84 best  +0.01
+    F3 against pub, from the set value: worse   16 better    0 mean    +11.4 worst  +0.37 best  +0.01
+    F3 against pub, from the plain law: worse   16 better    0 mean    +11.4 worst  +0.37 best  +0.01
+    F1 against F3 , from the set value: worse   48 better    0 mean  +2151.2 worst +24.10 best +12.20
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +2151.2 worst +24.10 best +12.20
+    F2 against F3 , from the set value: worse   16 better    0 mean   +670.3 worst +21.75 best  +0.00
+    F2 against F3 , from the plain law: worse   16 better    0 mean   +670.3 worst +21.75 best  +0.00
+    F1 against F2 , from the set value: worse   32 better    0 mean  +1480.9 worst +24.10 best  +0.00
+    F1 against F2 , from the plain law: worse   32 better    0 mean  +1480.9 worst +24.10 best  +0.00
+fault_held 0.5 s FiltT 10    none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.5 s FiltT 10    one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub    80.0 /  1.39 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub    80.0 /  1.39 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better   48 mean    -80.0 worst  -0.35 best  -1.39
+    F1 against pub, from the plain law: worse    0 better   48 mean    -80.0 worst  -0.35 best  -1.39
+    F2 against pub, from the set value: worse    0 better   48 mean    -80.0 worst  -0.35 best  -1.39
+    F2 against pub, from the plain law: worse    0 better   48 mean    -80.0 worst  -0.35 best  -1.39
+    F3 against pub, from the set value: worse    0 better   48 mean    -80.0 worst  -0.35 best  -1.39
+    F3 against pub, from the plain law: worse    0 better   48 mean    -80.0 worst  -0.35 best  -1.39
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 0.5 s FiltT 10    two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   140.7 /  2.71 | F3   145.5 /  2.76 | F1  2306.3 / 28.65 | F2   842.6 / 28.65 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   140.7 /  2.71 | F3   145.5 /  2.76 | F1  2306.3 / 28.65 | F2   842.6 / 28.65
+    F1 against pub, from the set value: worse   48 better    0 mean  +2165.6 worst +27.36 best +12.98
+    F1 against pub, from the plain law: worse   48 better    0 mean  +2165.6 worst +27.36 best +12.98
+    F2 against pub, from the set value: worse   32 better    0 mean   +701.9 worst +25.94 best  +0.01
+    F2 against pub, from the plain law: worse   32 better    0 mean   +701.9 worst +25.94 best  +0.01
+    F3 against pub, from the set value: worse   16 better    0 mean     +4.8 worst  +0.20 best  +0.01
+    F3 against pub, from the plain law: worse   16 better    0 mean     +4.8 worst  +0.20 best  +0.01
+    F1 against F3 , from the set value: worse   48 better    0 mean  +2160.8 worst +27.23 best +12.96
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +2160.8 worst +27.23 best +12.96
+    F2 against F3 , from the set value: worse   16 better    0 mean   +697.1 worst +25.89 best  +0.00
+    F2 against F3 , from the plain law: worse   16 better    0 mean   +697.1 worst +25.89 best  +0.00
+    F1 against F2 , from the set value: worse   32 better    0 mean  +1463.7 worst +27.23 best  +0.00
+    F1 against F2 , from the plain law: worse   32 better    0 mean  +1463.7 worst +27.23 best  +0.00
+fault_held 1.0 s FiltT 0     none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 1.0 s FiltT 0     one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   875.4 / 24.75 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   875.4 / 24.75 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better   32 mean   -875.4 worst  +0.00 best -24.75
+    F1 against pub, from the plain law: worse    0 better   32 mean   -875.4 worst  +0.00 best -24.75
+    F2 against pub, from the set value: worse    0 better   32 mean   -875.4 worst  +0.00 best -24.75
+    F2 against pub, from the plain law: worse    0 better   32 mean   -875.4 worst  +0.00 best -24.75
+    F3 against pub, from the set value: worse    0 better   32 mean   -875.4 worst  +0.00 best -24.75
+    F3 against pub, from the plain law: worse    0 better   32 mean   -875.4 worst  +0.00 best -24.75
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 1.0 s FiltT 0     two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1730.4 / 24.75 | F3  2583.7 / 25.11 | F1  2583.7 / 25.11 | F2  2583.7 / 25.11 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub  1730.4 / 24.75 | F3  2583.7 / 25.11 | F1  2583.7 / 25.11 | F2  2583.7 / 25.11
+    F1 against pub, from the set value: worse   16 better    0 mean   +853.2 worst +24.10 best  +0.20
+    F1 against pub, from the plain law: worse   16 better    0 mean   +853.2 worst +24.10 best  +0.20
+    F2 against pub, from the set value: worse   16 better    0 mean   +853.2 worst +24.10 best  +0.20
+    F2 against pub, from the plain law: worse   16 better    0 mean   +853.2 worst +24.10 best  +0.20
+    F3 against pub, from the set value: worse   16 better    0 mean   +853.2 worst +24.10 best  +0.20
+    F3 against pub, from the plain law: worse   16 better    0 mean   +853.2 worst +24.10 best  +0.20
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 1.0 s FiltT 2     none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 1.0 s FiltT 2     one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   549.7 / 10.02 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   549.7 / 10.02 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better   48 mean   -549.7 worst  -0.88 best -10.02
+    F1 against pub, from the plain law: worse    0 better   48 mean   -549.7 worst  -0.88 best -10.02
+    F2 against pub, from the set value: worse    0 better   48 mean   -549.7 worst  -0.88 best -10.02
+    F2 against pub, from the plain law: worse    0 better   48 mean   -549.7 worst  -0.88 best -10.02
+    F3 against pub, from the set value: worse    0 better   48 mean   -549.7 worst  -0.88 best -10.02
+    F3 against pub, from the plain law: worse    0 better   48 mean   -549.7 worst  -0.88 best -10.02
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 1.0 s FiltT 2     two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1058.5 / 16.07 | F3  1198.6 / 16.43 | F1  2538.6 / 25.56 | F2  1510.2 / 25.56 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub  1058.5 / 16.07 | F3  1198.6 / 16.43 | F1  2538.6 / 25.56 | F2  1510.2 / 25.56
+    F1 against pub, from the set value: worse   48 better    0 mean  +1480.1 worst +19.66 best  +5.73
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1480.1 worst +19.66 best  +5.73
+    F2 against pub, from the set value: worse   32 better    0 mean   +451.6 worst  +9.48 best  +0.08
+    F2 against pub, from the plain law: worse   32 better    0 mean   +451.6 worst  +9.48 best  +0.08
+    F3 against pub, from the set value: worse   16 better    0 mean   +140.1 worst  +4.36 best  +0.08
+    F3 against pub, from the plain law: worse   16 better    0 mean   +140.1 worst  +4.36 best  +0.08
+    F1 against F3 , from the set value: worse   48 better    0 mean  +1340.0 worst +15.30 best  +5.58
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1340.0 worst +15.30 best  +5.58
+    F2 against F3 , from the set value: worse   16 better    0 mean   +311.6 worst  +9.13 best  +0.00
+    F2 against F3 , from the plain law: worse   16 better    0 mean   +311.6 worst  +9.13 best  +0.00
+    F1 against F2 , from the set value: worse   32 better    0 mean  +1028.5 worst +15.30 best  +0.00
+    F1 against F2 , from the plain law: worse   32 better    0 mean  +1028.5 worst +15.30 best  +0.00
+fault_held 1.0 s FiltT 5     none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 1.0 s FiltT 5     one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   282.7 /  4.87 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   282.7 /  4.87 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better   48 mean   -282.7 worst  -0.79 best  -4.87
+    F1 against pub, from the plain law: worse    0 better   48 mean   -282.7 worst  -0.79 best  -4.87
+    F2 against pub, from the set value: worse    0 better   48 mean   -282.7 worst  -0.79 best  -4.87
+    F2 against pub, from the plain law: worse    0 better   48 mean   -282.7 worst  -0.79 best  -4.87
+    F3 against pub, from the set value: worse    0 better   48 mean   -282.7 worst  -0.79 best  -4.87
+    F3 against pub, from the plain law: worse    0 better   48 mean   -282.7 worst  -0.79 best  -4.87
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 1.0 s FiltT 5     two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   526.0 /  8.86 | F3   560.6 /  9.18 | F1  2451.0 / 27.08 | F2  1110.0 / 27.08 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   526.0 /  8.86 | F3   560.6 /  9.18 | F1  2451.0 / 27.08 | F2  1110.0 / 27.08
+    F1 against pub, from the set value: worse   48 better    0 mean  +1925.0 worst +23.24 best +10.19
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1925.0 worst +23.24 best +10.19
+    F2 against pub, from the set value: worse   32 better    0 mean   +584.0 worst +18.23 best  +0.04
+    F2 against pub, from the plain law: worse   32 better    0 mean   +584.0 worst +18.23 best  +0.04
+    F3 against pub, from the set value: worse   16 better    0 mean    +34.6 worst  +1.21 best  +0.04
+    F3 against pub, from the plain law: worse   16 better    0 mean    +34.6 worst  +1.21 best  +0.04
+    F1 against F3 , from the set value: worse   48 better    0 mean  +1890.4 worst +22.04 best +10.11
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1890.4 worst +22.04 best +10.11
+    F2 against F3 , from the set value: worse   16 better    0 mean   +549.4 worst +17.91 best  +0.00
+    F2 against F3 , from the plain law: worse   16 better    0 mean   +549.4 worst +17.91 best  +0.00
+    F1 against F2 , from the set value: worse   32 better    0 mean  +1341.0 worst +22.04 best  +0.00
+    F1 against F2 , from the plain law: worse   32 better    0 mean  +1341.0 worst +22.04 best  +0.00
+fault_held 1.0 s FiltT 10    none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 1.0 s FiltT 10    one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   153.2 /  2.71 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   153.2 /  2.71 | F3     0.0 /  0.00 | F1     0.0 /  0.00 | F2     0.0 /  0.00
+    F1 against pub, from the set value: worse    0 better   48 mean   -153.2 worst  -0.70 best  -2.71
+    F1 against pub, from the plain law: worse    0 better   48 mean   -153.2 worst  -0.70 best  -2.71
+    F2 against pub, from the set value: worse    0 better   48 mean   -153.2 worst  -0.70 best  -2.71
+    F2 against pub, from the plain law: worse    0 better   48 mean   -153.2 worst  -0.70 best  -2.71
+    F3 against pub, from the set value: worse    0 better   48 mean   -153.2 worst  -0.70 best  -2.71
+    F3 against pub, from the plain law: worse    0 better   48 mean   -153.2 worst  -0.70 best  -2.71
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+fault_held 1.0 s FiltT 10    two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub   268.3 /  5.17 | F3   281.0 /  5.37 | F1  2305.7 / 29.13 | F2   912.9 / 29.13 | plain     0.0 /  0.00 | plain anew     0.0 /  0.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   268.3 /  5.17 | F3   281.0 /  5.37 | F1  2305.7 / 29.13 | F2   912.9 / 29.13
+    F1 against pub, from the set value: worse   48 better    0 mean  +2037.4 worst +26.72 best +11.93
+    F1 against pub, from the plain law: worse   48 better    0 mean  +2037.4 worst +26.72 best +11.93
+    F2 against pub, from the set value: worse   32 better    0 mean   +644.6 worst +23.96 best  +0.02
+    F2 against pub, from the plain law: worse   32 better    0 mean   +644.6 worst +23.96 best  +0.02
+    F3 against pub, from the set value: worse   16 better    0 mean    +12.8 worst  +0.50 best  +0.02
+    F3 against pub, from the plain law: worse   16 better    0 mean    +12.8 worst  +0.50 best  +0.02
+    F1 against F3 , from the set value: worse   48 better    0 mean  +2024.7 worst +26.31 best +11.88
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +2024.7 worst +26.31 best +11.88
+    F2 against F3 , from the set value: worse   16 better    0 mean   +631.8 worst +23.76 best  +0.00
+    F2 against F3 , from the plain law: worse   16 better    0 mean   +631.8 worst +23.76 best  +0.00
+    F1 against F2 , from the set value: worse   32 better    0 mean  +1392.8 worst +26.31 best  +0.00
+    F1 against F2 , from the plain law: worse   32 better    0 mean  +1392.8 worst +26.31 best  +0.00
+safe 0 0.1 s FiltT 0         none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  5249.4 / 50.00 | F3  5249.2 / 50.00 | F1  5249.2 / 50.00 | F2  5249.2 / 50.00 | plain  5249.4 / 50.00 | plain anew  5249.4 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     2.2 /  0.06 | F1     2.2 /  0.06 | F2     2.2 /  0.06
+    F1 against pub, from the set value: worse    0 better    0 mean     -0.2 worst  +0.06 best  +0.00
+    F1 against pub, from the plain law: worse    1 better    0 mean     +2.2 worst  +0.06 best  +0.01
+    F2 against pub, from the set value: worse    0 better    0 mean     -0.2 worst  +0.06 best  +0.00
+    F2 against pub, from the plain law: worse    1 better    0 mean     +2.2 worst  +0.06 best  +0.01
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.2 worst  +0.06 best  +0.00
+    F3 against pub, from the plain law: worse    1 better    0 mean     +2.2 worst  +0.06 best  +0.01
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 0 0.1 s FiltT 0         one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  5255.0 / 50.00 | F3  5254.8 / 50.00 | F1  5254.8 / 50.00 | F2  5254.8 / 50.00 | plain  5249.4 / 50.00 | plain anew  5249.4 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     5.6 /  0.31 | F3     6.9 /  0.34 | F1     6.9 /  0.34 | F2     6.9 /  0.34
+    F1 against pub, from the set value: worse    0 better    0 mean     -0.2 worst  +0.06 best  +0.00
+    F1 against pub, from the plain law: worse    3 better    0 mean     +1.3 worst  +0.06 best  +0.01
+    F2 against pub, from the set value: worse    0 better    0 mean     -0.2 worst  +0.06 best  +0.00
+    F2 against pub, from the plain law: worse    3 better    0 mean     +1.3 worst  +0.06 best  +0.01
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.2 worst  +0.06 best  +0.00
+    F3 against pub, from the plain law: worse    3 better    0 mean     +1.3 worst  +0.06 best  +0.01
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 0 0.1 s FiltT 0         two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  5256.8 / 50.00 | F3  5256.7 / 50.00 | F1  5256.7 / 50.00 | F2  5256.7 / 50.00 | plain  5249.4 / 50.00 | plain anew  5249.4 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     7.5 /  0.31 | F3     8.7 /  0.34 | F1     8.7 /  0.34 | F2     8.7 /  0.34
+    F1 against pub, from the set value: worse    0 better    0 mean     -0.2 worst  +0.06 best  +0.00
+    F1 against pub, from the plain law: worse    3 better    0 mean     +1.2 worst  +0.06 best  +0.01
+    F2 against pub, from the set value: worse    0 better    0 mean     -0.2 worst  +0.06 best  +0.00
+    F2 against pub, from the plain law: worse    3 better    0 mean     +1.2 worst  +0.06 best  +0.01
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.2 worst  +0.06 best  +0.00
+    F3 against pub, from the plain law: worse    3 better    0 mean     +1.2 worst  +0.06 best  +0.01
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 0 0.1 s FiltT 2         none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  3199.3 / 50.00 | F3  3199.7 / 50.00 | F1  5170.4 / 50.00 | F2  5167.3 / 50.00 | plain  3199.3 / 50.00 | plain anew  5173.7 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     3.2 /  0.15 | F1  1988.2 / 26.37 | F2  1985.1 / 26.37
+    F1 against pub, from the set value: worse    8 better    0 mean  +1971.1 worst  +8.86 best  +0.00
+    F1 against pub, from the plain law: worse    8 better    0 mean  +1988.2 worst +26.37 best  +7.18
+    F2 against pub, from the set value: worse    8 better    0 mean  +1968.1 worst  +8.82 best  +0.00
+    F2 against pub, from the plain law: worse    8 better    0 mean  +1985.1 worst +26.37 best  +7.16
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.5 worst  +0.10 best  +0.00
+    F3 against pub, from the plain law: worse    1 better    0 mean     +3.2 worst  +0.15 best  +0.05
+    F1 against F3 , from the set value: worse    8 better    0 mean  +1970.6 worst  +8.77 best  +0.00
+    F1 against F3 , from the plain law: worse    8 better    0 mean  +1985.0 worst +26.27 best  +7.14
+    F2 against F3 , from the set value: worse    8 better    0 mean  +1967.6 worst  +8.73 best  +0.00
+    F2 against F3 , from the plain law: worse    8 better    0 mean  +1982.0 worst +26.27 best  +7.12
+    F1 against F2 , from the set value: worse    0 better    0 mean     +3.0 worst  +0.06 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +3.0 worst  +0.07 best  +0.00
+safe 0 0.1 s FiltT 2         one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  3180.5 / 50.00 | F3  3201.4 / 50.00 | F1  5175.1 / 50.00 | F2  4576.0 / 50.00 | plain  3199.3 / 50.00 | plain anew  5173.7 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub    77.2 /  1.39 | F3    58.1 /  1.40 | F1  1992.9 / 26.46 | F2  1418.1 / 26.46
+    F1 against pub, from the set value: worse   48 better    0 mean  +1994.6 worst  +9.01 best  +0.00
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1915.7 worst +26.30 best  +6.54
+    F2 against pub, from the set value: worse   36 better    0 mean  +1395.5 worst  +8.98 best  +0.00
+    F2 against pub, from the plain law: worse   36 better    8 mean  +1340.9 worst +26.30 best  -0.72
+    F3 against pub, from the set value: worse    0 better    0 mean    +20.9 worst  +0.26 best  -0.07
+    F3 against pub, from the plain law: worse    6 better   19 mean    -19.2 worst  +1.20 best  -0.92
+    F1 against F3 , from the set value: worse   48 better    0 mean  +1973.7 worst  +8.92 best  +0.00
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1934.8 worst +26.27 best  +6.80
+    F2 against F3 , from the set value: worse   36 better    0 mean  +1374.6 worst  +8.72 best  +0.00
+    F2 against F3 , from the plain law: worse   36 better    4 mean  +1360.0 worst +26.27 best  -0.70
+    F1 against F2 , from the set value: worse   16 better    0 mean   +599.2 worst  +8.92 best  +0.00
+    F1 against F2 , from the plain law: worse   16 better    0 mean   +574.8 worst +19.10 best  +0.00
+safe 0 0.1 s FiltT 2         two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  3134.1 / 50.00 | F3  3144.4 / 50.00 | F1  4383.3 / 50.00 | F2  4279.2 / 50.00 | plain  3199.3 / 50.00 | plain anew  5173.7 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   126.4 /  2.08 | F3   159.7 /  3.05 | F1  1514.9 / 26.46 | F2  1294.4 / 26.46
+    F1 against pub, from the set value: worse   30 better    6 mean  +1249.2 worst +16.10 best  -0.22
+    F1 against pub, from the plain law: worse   40 better    4 mean  +1388.5 worst +26.23 best  -0.80
+    F2 against pub, from the set value: worse   30 better    2 mean  +1145.1 worst +15.58 best  -0.20
+    F2 against pub, from the plain law: worse   38 better    6 mean  +1168.0 worst +26.23 best  -0.77
+    F3 against pub, from the set value: worse    0 better    0 mean    +10.3 worst  +0.25 best  -0.10
+    F3 against pub, from the plain law: worse   20 better    4 mean    +33.3 worst  +1.19 best  -0.83
+    F1 against F3 , from the set value: worse   30 better    6 mean  +1238.9 worst +16.05 best  -0.27
+    F1 against F3 , from the plain law: worse   40 better    6 mean  +1355.2 worst +26.13 best  -0.78
+    F2 against F3 , from the set value: worse   30 better    2 mean  +1134.8 worst +15.53 best  -0.25
+    F2 against F3 , from the plain law: worse   34 better    6 mean  +1134.7 worst +26.13 best  -0.76
+    F1 against F2 , from the set value: worse    4 better    4 mean   +104.1 worst +11.67 best  -0.27
+    F1 against F2 , from the plain law: worse   10 better    0 mean   +220.5 worst +14.61 best  -0.03
+safe 0 0.1 s FiltT 5         none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2831.1 / 50.00 | F3  2831.6 / 50.00 | F1  5069.1 / 50.00 | F2  5065.7 / 50.00 | plain  2831.1 / 50.00 | plain anew  5072.8 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     3.9 /  0.15 | F1  2273.0 / 31.76 | F2  2269.6 / 31.76
+    F1 against pub, from the set value: worse    8 better    0 mean  +2238.0 worst  +8.65 best  +0.00
+    F1 against pub, from the plain law: worse    8 better    0 mean  +2273.0 worst +31.76 best  +8.51
+    F2 against pub, from the set value: worse    8 better    0 mean  +2234.6 worst  +8.60 best  +0.00
+    F2 against pub, from the plain law: worse    8 better    0 mean  +2269.6 worst +31.76 best  +8.48
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.5 worst  +0.10 best  +0.00
+    F3 against pub, from the plain law: worse    2 better    0 mean     +3.9 worst  +0.15 best  +0.05
+    F1 against F3 , from the set value: worse    8 better    0 mean  +2237.5 worst  +8.56 best  +0.00
+    F1 against F3 , from the plain law: worse    8 better    0 mean  +2269.1 worst +31.66 best  +8.46
+    F2 against F3 , from the set value: worse    8 better    0 mean  +2234.1 worst  +8.51 best  +0.00
+    F2 against F3 , from the plain law: worse    8 better    0 mean  +2265.7 worst +31.66 best  +8.43
+    F1 against F2 , from the set value: worse    0 better    0 mean     +3.4 worst  +0.06 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +3.4 worst  +0.08 best  +0.00
+safe 0 0.1 s FiltT 5         one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2825.1 / 50.00 | F3  2834.8 / 50.00 | F1  5073.7 / 50.00 | F2  4407.4 / 50.00 | plain  2831.1 / 50.00 | plain anew  5072.8 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub    36.3 /  0.81 | F3    29.1 /  0.83 | F1  2277.6 / 31.85 | F2  1617.7 / 31.85
+    F1 against pub, from the set value: worse   48 better    0 mean  +2248.6 worst  +8.72 best  +0.00
+    F1 against pub, from the plain law: worse   48 better    0 mean  +2241.3 worst +31.69 best  +8.21
+    F2 against pub, from the set value: worse   36 better    0 mean  +1582.3 worst  +8.67 best  +0.00
+    F2 against pub, from the plain law: worse   40 better    6 mean  +1581.4 worst +31.69 best  -0.12
+    F3 against pub, from the set value: worse    0 better    0 mean     +9.8 worst  +0.16 best  -0.00
+    F3 against pub, from the plain law: worse    7 better   20 mean     -7.2 worst  +0.55 best  -0.33
+    F1 against F3 , from the set value: worse   48 better    0 mean  +2238.9 worst  +8.62 best  +0.00
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +2248.5 worst +31.66 best  +8.31
+    F2 against F3 , from the set value: worse   36 better    0 mean  +1572.6 worst  +8.51 best  +0.00
+    F2 against F3 , from the plain law: worse   40 better    0 mean  +1588.5 worst +31.66 best  +0.00
+    F1 against F2 , from the set value: worse   16 better    0 mean   +666.3 worst  +8.62 best  +0.00
+    F1 against F2 , from the plain law: worse   16 better    0 mean   +660.0 worst +23.10 best  +0.00
+safe 0 0.1 s FiltT 5         two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2807.6 / 50.00 | F3  2814.3 / 50.00 | F1  4236.9 / 50.00 | F2  4119.3 / 50.00 | plain  2831.1 / 50.00 | plain anew  5072.8 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub    55.9 /  0.79 | F3    70.6 /  1.21 | F1  1671.4 / 31.85 | F2  1424.0 / 31.85
+    F1 against pub, from the set value: worse   30 better    6 mean  +1429.3 worst +16.91 best  -0.41
+    F1 against pub, from the plain law: worse   40 better    6 mean  +1615.5 worst +31.62 best  -0.60
+    F2 against pub, from the set value: worse   30 better    2 mean  +1311.7 worst +16.69 best  -0.40
+    F2 against pub, from the plain law: worse   37 better    9 mean  +1368.1 worst +31.62 best  -0.61
+    F3 against pub, from the set value: worse    0 better    0 mean     +6.7 worst  +0.16 best  -0.00
+    F3 against pub, from the plain law: worse   20 better    6 mean    +14.6 worst  +0.54 best  -0.41
+    F1 against F3 , from the set value: worse   30 better    6 mean  +1422.6 worst +16.86 best  -0.45
+    F1 against F3 , from the plain law: worse   42 better    6 mean  +1600.8 worst +31.52 best  -0.96
+    F2 against F3 , from the set value: worse   30 better    2 mean  +1305.0 worst +16.64 best  -0.44
+    F2 against F3 , from the plain law: worse   34 better    6 mean  +1353.5 worst +31.52 best  -0.94
+    F1 against F2 , from the set value: worse    4 better    4 mean   +117.6 worst +13.02 best  -0.45
+    F1 against F2 , from the plain law: worse   13 better    0 mean   +247.4 worst +16.51 best  -0.02
+safe 0 0.1 s FiltT 10        none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2735.5 / 50.00 | F3  2738.5 / 50.00 | F1  4903.5 / 50.00 | F2  4900.2 / 50.00 | plain  2735.5 / 50.00 | plain anew  4907.1 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     6.0 /  0.15 | F1  2233.9 / 35.02 | F2  2230.6 / 35.02
+    F1 against pub, from the set value: worse    8 better    0 mean  +2168.0 worst  +8.09 best  +0.00
+    F1 against pub, from the plain law: worse    8 better    0 mean  +2233.9 worst +35.02 best  +8.67
+    F2 against pub, from the set value: worse    8 better    0 mean  +2164.7 worst  +8.05 best  +0.00
+    F2 against pub, from the plain law: worse    8 better    0 mean  +2230.6 worst +35.02 best  +8.65
+    F3 against pub, from the set value: worse    0 better    0 mean     +2.9 worst  +0.10 best  +0.00
+    F3 against pub, from the plain law: worse    4 better    0 mean     +6.0 worst  +0.15 best  +0.05
+    F1 against F3 , from the set value: worse    8 better    0 mean  +2165.1 worst  +8.00 best  +0.00
+    F1 against F3 , from the plain law: worse    8 better    0 mean  +2227.9 worst +34.92 best  +8.62
+    F2 against F3 , from the set value: worse    8 better    0 mean  +2161.7 worst  +7.95 best  +0.00
+    F2 against F3 , from the plain law: worse    8 better    0 mean  +2224.6 worst +34.92 best  +8.60
+    F1 against F2 , from the set value: worse    0 better    0 mean     +3.3 worst  +0.06 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +3.3 worst  +0.09 best  +0.00
+safe 0 0.1 s FiltT 10        one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2735.9 / 50.00 | F3  2742.0 / 50.00 | F1  4908.0 / 50.00 | F2  4261.9 / 50.00 | plain  2735.5 / 50.00 | plain anew  4907.1 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub    18.4 /  0.57 | F3    17.2 /  0.71 | F1  2238.4 / 35.14 | F2  1585.3 / 35.14
+    F1 against pub, from the set value: worse   48 better    0 mean  +2172.1 worst  +8.13 best  +0.00
+    F1 against pub, from the plain law: worse   48 better    0 mean  +2220.0 worst +34.96 best  +8.51
+    F2 against pub, from the set value: worse   36 better    0 mean  +1526.0 worst  +8.09 best  +0.00
+    F2 against pub, from the plain law: worse   40 better    4 mean  +1566.9 worst +34.96 best  -0.07
+    F3 against pub, from the set value: worse    0 better    0 mean     +6.2 worst  +0.14 best  +0.00
+    F3 against pub, from the plain law: worse   10 better   16 mean     -1.2 worst  +0.27 best  -0.14
+    F1 against F3 , from the set value: worse   48 better    0 mean  +2166.0 worst  +8.04 best  +0.00
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +2221.2 worst +34.92 best  +8.56
+    F2 against F3 , from the set value: worse   36 better    0 mean  +1519.9 worst  +7.96 best  +0.00
+    F2 against F3 , from the plain law: worse   40 better    0 mean  +1568.1 worst +34.92 best  +0.00
+    F1 against F2 , from the set value: worse   16 better    0 mean   +646.1 worst  +8.04 best  +0.00
+    F1 against F2 , from the plain law: worse   16 better    0 mean   +653.1 worst +26.00 best  +0.00
+safe 0 0.1 s FiltT 10        two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2728.8 / 50.00 | F3  2733.4 / 50.00 | F1  4110.2 / 50.00 | F2  3992.0 / 50.00 | plain  2735.5 / 50.00 | plain anew  4907.1 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub    29.2 /  0.46 | F3    36.1 /  0.71 | F1  1632.6 / 35.14 | F2  1387.4 / 35.14
+    F1 against pub, from the set value: worse   30 better    6 mean  +1381.4 worst +16.96 best  -0.61
+    F1 against pub, from the plain law: worse   45 better    0 mean  +1603.4 worst +34.90 best  -0.04
+    F2 against pub, from the set value: worse   30 better    2 mean  +1263.2 worst +16.85 best  -0.60
+    F2 against pub, from the plain law: worse   41 better    2 mean  +1358.1 worst +34.90 best  -0.14
+    F3 against pub, from the set value: worse    0 better    0 mean     +4.6 worst  +0.13 best  +0.00
+    F3 against pub, from the plain law: worse   21 better    5 mean     +6.9 worst  +0.27 best  -0.21
+    F1 against F3 , from the set value: worse   30 better    6 mean  +1376.7 worst +16.91 best  -0.64
+    F1 against F3 , from the plain law: worse   46 better    2 mean  +1596.5 worst +34.80 best  -0.30
+    F2 against F3 , from the set value: worse   30 better    2 mean  +1258.6 worst +16.80 best  -0.64
+    F2 against F3 , from the plain law: worse   38 better    2 mean  +1351.2 worst +34.80 best  -0.32
+    F1 against F2 , from the set value: worse    4 better    4 mean   +118.1 worst +13.24 best  -0.64
+    F1 against F2 , from the plain law: worse   12 better    0 mean   +245.2 worst +17.93 best  +0.00
+safe 0 0.5 s FiltT 0         none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  5253.5 / 50.00 | F3  5252.7 / 50.00 | F1  5252.7 / 50.00 | F2  5252.7 / 50.00 | plain  5253.5 / 50.00 | plain anew  2591.9 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    11.1 /  0.29 | F1    11.1 /  0.29 | F2    11.1 /  0.29
+    F1 against pub, from the set value: worse    0 better    0 mean     -0.8 worst  +0.29 best  +0.00
+    F1 against pub, from the plain law: worse    6 better    0 mean    +11.1 worst  +0.29 best  +0.08
+    F2 against pub, from the set value: worse    0 better    0 mean     -0.8 worst  +0.29 best  +0.00
+    F2 against pub, from the plain law: worse    6 better    0 mean    +11.1 worst  +0.29 best  +0.08
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.8 worst  +0.29 best  +0.00
+    F3 against pub, from the plain law: worse    6 better    0 mean    +11.1 worst  +0.29 best  +0.08
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 0 0.5 s FiltT 0         one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  4956.3 / 50.00 | F3  5275.9 / 50.00 | F1  5275.9 / 50.00 | F2  5275.9 / 50.00 | plain  5253.5 / 50.00 | plain anew  2591.9 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   543.5 / 23.84 | F3    39.9 /  1.75 | F1    39.9 /  1.75 | F2    39.9 /  1.75
+    F1 against pub, from the set value: worse   10 better    2 mean   +319.6 worst  +9.94 best -14.39
+    F1 against pub, from the plain law: worse   18 better   13 mean   -503.7 worst  +1.73 best -23.44
+    F2 against pub, from the set value: worse   10 better    2 mean   +319.6 worst  +9.94 best -14.39
+    F2 against pub, from the plain law: worse   18 better   13 mean   -503.7 worst  +1.73 best -23.44
+    F3 against pub, from the set value: worse   10 better    2 mean   +319.6 worst  +9.94 best -14.39
+    F3 against pub, from the plain law: worse   18 better   13 mean   -503.7 worst  +1.73 best -23.44
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 0 0.5 s FiltT 0         two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  4668.7 / 50.00 | F3  4362.4 / 50.00 | F1  4362.4 / 50.00 | F2  4362.4 / 50.00 | plain  5253.5 / 50.00 | plain anew  2591.9 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub  1090.4 / 23.84 | F3  1601.5 / 23.72 | F1  1601.5 / 23.72 | F2  1601.5 / 23.72
+    F1 against pub, from the set value: worse    4 better    8 mean   -306.3 worst +14.81 best  -9.58
+    F1 against pub, from the plain law: worse   10 better    0 mean   +511.1 worst +23.29 best  -0.45
+    F2 against pub, from the set value: worse    4 better    8 mean   -306.3 worst +14.81 best  -9.58
+    F2 against pub, from the plain law: worse   10 better    0 mean   +511.1 worst +23.29 best  -0.45
+    F3 against pub, from the set value: worse    4 better    8 mean   -306.3 worst +14.81 best  -9.58
+    F3 against pub, from the plain law: worse   10 better    0 mean   +511.1 worst +23.29 best  -0.45
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 0 0.5 s FiltT 2         none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  3543.0 / 50.00 | F3  3545.1 / 50.00 | F1  5193.7 / 50.00 | F2  5178.6 / 50.00 | plain  3543.0 / 50.00 | plain anew  2559.6 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    15.2 /  0.65 | F1  1661.5 / 22.74 | F2  1646.4 / 22.74
+    F1 against pub, from the set value: worse    8 better    0 mean  +1650.7 worst  +8.44 best  +0.00
+    F1 against pub, from the plain law: worse    8 better    0 mean  +1661.5 worst +22.74 best  +6.05
+    F2 against pub, from the set value: worse    8 better    0 mean  +1635.6 worst  +8.22 best  +0.00
+    F2 against pub, from the plain law: worse    8 better    0 mean  +1646.4 worst +22.74 best  +5.95
+    F3 against pub, from the set value: worse    0 better    0 mean     +2.1 worst  +0.49 best  +0.00
+    F3 against pub, from the plain law: worse    8 better    0 mean    +15.2 worst  +0.65 best  +0.20
+    F1 against F3 , from the set value: worse    8 better    0 mean  +1648.6 worst  +8.02 best  +0.00
+    F1 against F3 , from the plain law: worse    8 better    0 mean  +1646.3 worst +22.25 best  +5.84
+    F2 against F3 , from the set value: worse    8 better    0 mean  +1633.5 worst  +7.80 best  +0.00
+    F2 against F3 , from the plain law: worse    8 better    0 mean  +1631.2 worst +22.25 best  +5.74
+    F1 against F2 , from the set value: worse    0 better    0 mean    +15.1 worst  +0.28 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean    +15.1 worst  +0.33 best  +0.00
+safe 0 0.5 s FiltT 2         one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  3443.6 / 50.00 | F3  3532.9 / 50.00 | F1  5216.7 / 50.00 | F2  4608.3 / 50.00 | plain  3543.0 / 50.00 | plain anew  2559.6 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   215.0 /  5.63 | F3   242.7 /  5.47 | F1  1684.7 / 23.15 | F2  1253.7 / 23.15
+    F1 against pub, from the set value: worse   48 better    0 mean  +1773.1 worst  +9.34 best  +0.00
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1469.7 worst +22.37 best  +2.62
+    F2 against pub, from the set value: worse   40 better    0 mean  +1164.7 worst  +8.84 best  +0.00
+    F2 against pub, from the plain law: worse   34 better   10 mean  +1038.7 worst +22.37 best  -2.20
+    F3 against pub, from the set value: worse   12 better    4 mean    +89.3 worst  +2.05 best  -1.45
+    F3 against pub, from the plain law: worse   19 better   15 mean    +27.7 worst  +5.02 best  -4.25
+    F1 against F3 , from the set value: worse   48 better    0 mean  +1683.8 worst  +8.86 best  +0.00
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1442.0 worst +22.25 best  +4.25
+    F2 against F3 , from the set value: worse   36 better    0 mean  +1075.4 worst  +7.82 best  +0.00
+    F2 against F3 , from the plain law: worse   36 better    4 mean  +1011.0 worst +22.25 best  -0.68
+    F1 against F2 , from the set value: worse   16 better    0 mean   +608.4 worst  +8.86 best  +0.00
+    F1 against F2 , from the plain law: worse   16 better    0 mean   +431.0 worst +19.20 best  +0.00
+safe 0 0.5 s FiltT 2         two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  3350.1 / 50.00 | F3  3321.2 / 50.00 | F1  4323.8 / 50.00 | F2  4205.3 / 50.00 | plain  3543.0 / 50.00 | plain anew  2559.6 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   412.4 /  8.69 | F3   642.7 /  8.54 | F1  1577.0 / 26.73 | F2  1362.9 / 26.66
+    F1 against pub, from the set value: worse   26 better   13 mean   +973.7 worst +17.91 best  -0.52
+    F1 against pub, from the plain law: worse   38 better    7 mean  +1164.6 worst +23.17 best  -7.62
+    F2 against pub, from the set value: worse   26 better   13 mean   +855.2 worst +14.55 best  -0.54
+    F2 against pub, from the plain law: worse   38 better    6 mean   +950.6 worst +22.01 best  -7.62
+    F3 against pub, from the set value: worse    8 better   13 mean    -28.9 worst  +1.48 best  -0.54
+    F3 against pub, from the plain law: worse   34 better    0 mean   +230.4 worst  +4.72 best  -0.15
+    F1 against F3 , from the set value: worse   30 better    6 mean  +1002.6 worst +17.55 best  -0.19
+    F1 against F3 , from the plain law: worse   30 better   12 mean   +934.2 worst +22.20 best  -7.69
+    F2 against F3 , from the set value: worse   30 better    2 mean   +884.1 worst +14.46 best  -0.09
+    F2 against F3 , from the plain law: worse   26 better    7 mean   +720.2 worst +21.52 best  -7.69
+    F1 against F2 , from the set value: worse    4 better    4 mean   +118.5 worst +10.80 best  -0.19
+    F1 against F2 , from the plain law: worse    8 better    0 mean   +214.0 worst +14.02 best  -0.33
+safe 0 0.5 s FiltT 5         none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2999.6 / 50.00 | F3  3003.9 / 50.00 | F1  5092.9 / 50.00 | F2  5076.0 / 50.00 | plain  2999.6 / 50.00 | plain anew  2496.0 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    21.0 /  0.75 | F1  2118.9 / 29.79 | F2  2102.0 / 29.79
+    F1 against pub, from the set value: worse    8 better    0 mean  +2093.3 worst  +8.75 best  +0.00
+    F1 against pub, from the plain law: worse    8 better    0 mean  +2118.9 worst +29.79 best  +8.04
+    F2 against pub, from the set value: worse    8 better    0 mean  +2076.4 worst  +8.51 best  +0.00
+    F2 against pub, from the plain law: worse    8 better    0 mean  +2102.0 worst +29.79 best  +7.92
+    F3 against pub, from the set value: worse    0 better    0 mean     +4.3 worst  +0.49 best  +0.00
+    F3 against pub, from the plain law: worse    8 better    0 mean    +21.0 worst  +0.75 best  +0.24
+    F1 against F3 , from the set value: worse    8 better    0 mean  +2089.0 worst  +8.28 best  +0.00
+    F1 against F3 , from the plain law: worse    8 better    0 mean  +2097.9 worst +29.29 best  +7.79
+    F2 against F3 , from the set value: worse    8 better    0 mean  +2072.1 worst  +8.05 best  +0.00
+    F2 against F3 , from the plain law: worse    8 better    0 mean  +2081.0 worst +29.29 best  +7.68
+    F1 against F2 , from the set value: worse    0 better    0 mean    +16.9 worst  +0.31 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean    +16.9 worst  +0.41 best  +0.00
+safe 0 0.5 s FiltT 5         one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2965.5 / 50.00 | F3  3016.4 / 50.00 | F1  5115.6 / 50.00 | F2  4444.1 / 50.00 | plain  2999.6 / 50.00 | plain anew  2496.0 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   104.5 /  2.15 | F3   136.4 /  3.96 | F1  2141.7 / 30.22 | F2  1534.5 / 30.22
+    F1 against pub, from the set value: worse   48 better    0 mean  +2150.1 worst  +9.23 best  +0.00
+    F1 against pub, from the plain law: worse   48 better    0 mean  +2037.2 worst +29.43 best  +6.50
+    F2 against pub, from the set value: worse   38 better    0 mean  +1478.5 worst  +9.00 best  +0.00
+    F2 against pub, from the plain law: worse   36 better   10 mean  +1430.0 worst +29.43 best  -0.94
+    F3 against pub, from the set value: worse    8 better    2 mean    +50.9 worst  +1.29 best  -0.15
+    F3 against pub, from the plain law: worse   21 better   11 mean    +32.0 worst  +2.96 best  -1.66
+    F1 against F3 , from the set value: worse   48 better    0 mean  +2099.2 worst  +8.62 best  +0.00
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +2005.2 worst +29.29 best  +7.07
+    F2 against F3 , from the set value: worse   36 better    0 mean  +1427.7 worst  +8.05 best  +0.00
+    F2 against F3 , from the plain law: worse   36 better    4 mean  +1398.0 worst +29.29 best  -0.95
+    F1 against F2 , from the set value: worse   16 better    0 mean   +671.5 worst  +8.62 best  +0.00
+    F1 against F2 , from the plain law: worse   16 better    0 mean   +607.2 worst +22.83 best  +0.00
+safe 0 0.5 s FiltT 5         two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2932.4 / 50.00 | F3  2937.0 / 50.00 | F1  4248.1 / 50.00 | F2  4118.6 / 50.00 | plain  2999.6 / 50.00 | plain anew  2496.0 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   189.2 /  3.88 | F3   299.8 /  4.00 | F1  1700.5 / 30.22 | F2  1455.8 / 30.22
+    F1 against pub, from the set value: worse   30 better    6 mean  +1315.6 worst +17.81 best  -0.56
+    F1 against pub, from the plain law: worse   44 better    3 mean  +1511.3 worst +29.08 best  -0.73
+    F2 against pub, from the set value: worse   30 better    4 mean  +1186.2 worst +17.16 best  -0.28
+    F2 against pub, from the plain law: worse   44 better    3 mean  +1266.6 worst +29.08 best  -0.63
+    F3 against pub, from the set value: worse    6 better    2 mean     +4.6 worst  +0.80 best  -0.28
+    F3 against pub, from the plain law: worse   34 better    2 mean   +110.6 worst  +2.45 best  -0.19
+    F1 against F3 , from the set value: worse   30 better    6 mean  +1311.0 worst +17.57 best  -0.42
+    F1 against F3 , from the plain law: worse   36 better    7 mean  +1400.7 worst +28.59 best  -0.73
+    F2 against F3 , from the set value: worse   30 better    2 mean  +1181.6 worst +16.94 best  -0.31
+    F2 against F3 , from the plain law: worse   32 better    6 mean  +1156.0 worst +28.59 best  -0.65
+    F1 against F2 , from the set value: worse    4 better    4 mean   +129.5 worst +12.93 best  -0.42
+    F1 against F2 , from the plain law: worse    8 better    1 mean   +244.6 worst +16.24 best  -0.32
+safe 0 0.5 s FiltT 10        none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2813.8 / 50.00 | F3  2827.1 / 50.00 | F1  4926.3 / 50.00 | F2  4909.6 / 50.00 | plain  2813.8 / 50.00 | plain anew  2386.9 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    28.8 /  0.73 | F1  2170.7 / 34.14 | F2  2154.0 / 34.14
+    F1 against pub, from the set value: worse    8 better    0 mean  +2112.5 worst  +8.32 best  +0.00
+    F1 against pub, from the plain law: worse    8 better    0 mean  +2170.7 worst +34.14 best  +8.52
+    F2 against pub, from the set value: worse    8 better    0 mean  +2095.8 worst  +8.12 best  +0.00
+    F2 against pub, from the plain law: worse    8 better    0 mean  +2154.0 worst +34.14 best  +8.41
+    F3 against pub, from the set value: worse    0 better    0 mean    +13.3 worst  +0.48 best  +0.00
+    F3 against pub, from the plain law: worse    8 better    0 mean    +28.8 worst  +0.73 best  +0.24
+    F1 against F3 , from the set value: worse    8 better    0 mean  +2099.2 worst  +7.86 best  +0.00
+    F1 against F3 , from the plain law: worse    8 better    0 mean  +2141.9 worst +33.66 best  +8.28
+    F2 against F3 , from the set value: worse    8 better    0 mean  +2082.5 worst  +7.65 best  +0.00
+    F2 against F3 , from the plain law: worse    8 better    0 mean  +2125.2 worst +33.66 best  +8.17
+    F1 against F2 , from the set value: worse    0 better    0 mean    +16.7 worst  +0.29 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean    +16.7 worst  +0.46 best  +0.00
+safe 0 0.5 s FiltT 10        one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2812.6 / 50.00 | F3  2844.9 / 50.00 | F1  4948.4 / 50.00 | F2  4297.2 / 50.00 | plain  2813.8 / 50.00 | plain anew  2386.9 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub    59.9 /  1.44 | F3    83.4 /  3.51 | F1  2192.9 / 34.77 | F2  1552.5 / 34.77
+    F1 against pub, from the set value: worse   48 better    0 mean  +2135.9 worst  +8.79 best  +0.00
+    F1 against pub, from the plain law: worse   48 better    0 mean  +2133.1 worst +33.86 best  +7.71
+    F2 against pub, from the set value: worse   36 better    0 mean  +1484.7 worst  +8.58 best  +0.00
+    F2 against pub, from the plain law: worse   38 better   10 mean  +1492.6 worst +33.86 best  -0.55
+    F3 against pub, from the set value: worse    5 better    0 mean    +32.3 worst  +1.11 best  -0.12
+    F3 against pub, from the plain law: worse   23 better   12 mean    +23.6 worst  +2.15 best  -0.72
+    F1 against F3 , from the set value: worse   48 better    0 mean  +2103.5 worst  +8.07 best  +0.00
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +2109.5 worst +33.66 best  +7.93
+    F2 against F3 , from the set value: worse   36 better    0 mean  +1452.3 worst  +7.66 best  +0.00
+    F2 against F3 , from the plain law: worse   36 better    4 mean  +1469.1 worst +33.66 best  -0.81
+    F1 against F2 , from the set value: worse   16 better    0 mean   +651.2 worst  +8.07 best  +0.00
+    F1 against F2 , from the plain law: worse   16 better    0 mean   +640.4 worst +25.41 best  +0.00
+safe 0 0.5 s FiltT 10        two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2805.3 / 50.00 | F3  2813.7 / 50.00 | F1  4151.1 / 50.00 | F2  4019.8 / 50.00 | plain  2813.8 / 50.00 | plain anew  2386.9 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   101.1 /  2.22 | F3   159.0 /  3.51 | F1  1650.4 / 34.77 | F2  1407.6 / 34.77
+    F1 against pub, from the set value: worse   30 better    6 mean  +1345.8 worst +17.53 best  -0.73
+    F1 against pub, from the plain law: worse   41 better    3 mean  +1549.4 worst +33.56 best  -0.80
+    F2 against pub, from the set value: worse   30 better    2 mean  +1214.6 worst +17.05 best  -0.33
+    F2 against pub, from the plain law: worse   43 better    3 mean  +1306.5 worst +33.56 best  -0.69
+    F3 against pub, from the set value: worse    6 better    0 mean     +8.4 worst  +0.66 best  -0.15
+    F3 against pub, from the plain law: worse   36 better    3 mean    +58.0 worst  +1.39 best  -0.36
+    F1 against F3 , from the set value: worse   30 better    6 mean  +1337.4 worst +17.30 best  -0.64
+    F1 against F3 , from the plain law: worse   36 better   10 mean  +1491.4 worst +33.07 best  -1.19
+    F2 against F3 , from the set value: worse   30 better    2 mean  +1206.1 worst +16.83 best  -0.54
+    F2 against F3 , from the plain law: worse   32 better    6 mean  +1248.5 worst +33.07 best  -1.06
+    F1 against F2 , from the set value: worse    4 better    4 mean   +131.3 worst +13.59 best  -0.64
+    F1 against F2 , from the plain law: worse    8 better    6 mean   +242.9 worst +17.80 best  -0.31
+safe 0 1.0 s FiltT 0         none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  5258.0 / 50.00 | F3  5256.3 / 50.00 | F1  5256.3 / 50.00 | F2  5256.3 / 50.00 | plain  5258.0 / 50.00 | plain anew  2605.3 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    22.5 /  0.59 | F1    22.5 /  0.59 | F2    22.5 /  0.59
+    F1 against pub, from the set value: worse    1 better    0 mean     -1.7 worst  +0.59 best  +0.00
+    F1 against pub, from the plain law: worse    8 better    0 mean    +22.5 worst  +0.59 best  +0.16
+    F2 against pub, from the set value: worse    1 better    0 mean     -1.7 worst  +0.59 best  +0.00
+    F2 against pub, from the plain law: worse    8 better    0 mean    +22.5 worst  +0.59 best  +0.16
+    F3 against pub, from the set value: worse    1 better    0 mean     -1.7 worst  +0.59 best  +0.00
+    F3 against pub, from the plain law: worse    8 better    0 mean    +22.5 worst  +0.59 best  +0.16
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 0 1.0 s FiltT 0         one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  4978.4 / 50.00 | F3  5302.9 / 50.00 | F1  5302.9 / 50.00 | F2  5302.9 / 50.00 | plain  5258.0 / 50.00 | plain anew  2605.3 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   558.8 / 23.71 | F3    80.0 /  3.57 | F1    80.0 /  3.57 | F2    80.0 /  3.57
+    F1 against pub, from the set value: worse   18 better    2 mean   +324.5 worst  +9.58 best -14.12
+    F1 against pub, from the plain law: worse   22 better   13 mean   -478.8 worst  +3.51 best -22.90
+    F2 against pub, from the set value: worse   18 better    2 mean   +324.5 worst  +9.58 best -14.12
+    F2 against pub, from the plain law: worse   22 better   13 mean   -478.8 worst  +3.51 best -22.90
+    F3 against pub, from the set value: worse   18 better    2 mean   +324.5 worst  +9.58 best -14.12
+    F3 against pub, from the plain law: worse   22 better   13 mean   -478.8 worst  +3.51 best -22.90
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 0 1.0 s FiltT 0         two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  4717.9 / 50.00 | F3  4420.3 / 50.00 | F1  4420.3 / 50.00 | F2  4420.3 / 50.00 | plain  5258.0 / 50.00 | plain anew  2605.3 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub  1124.1 / 23.71 | F3  1617.6 / 23.49 | F1  1617.6 / 23.49 | F2  1617.6 / 23.49
+    F1 against pub, from the set value: worse   11 better    8 mean   -297.7 worst +14.96 best  -8.86
+    F1 against pub, from the plain law: worse   10 better    2 mean   +493.5 worst +22.60 best  -0.90
+    F2 against pub, from the set value: worse   11 better    8 mean   -297.7 worst +14.96 best  -8.86
+    F2 against pub, from the plain law: worse   10 better    2 mean   +493.5 worst +22.60 best  -0.90
+    F3 against pub, from the set value: worse   11 better    8 mean   -297.7 worst +14.96 best  -8.86
+    F3 against pub, from the plain law: worse   10 better    2 mean   +493.5 worst +22.60 best  -0.90
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 0 1.0 s FiltT 2         none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  4172.2 / 50.00 | F3  4170.4 / 50.00 | F1  5204.6 / 50.00 | F2  5181.0 / 50.00 | plain  4172.2 / 50.00 | plain anew  2574.4 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    24.5 /  0.98 | F1  1037.6 / 15.30 | F2  1014.0 / 15.30
+    F1 against pub, from the set value: worse    8 better    0 mean  +1032.3 worst  +6.28 best  +0.00
+    F1 against pub, from the plain law: worse    8 better    0 mean  +1037.6 worst +15.30 best  +3.85
+    F2 against pub, from the set value: worse    8 better    0 mean  +1008.8 worst  +5.95 best  +0.00
+    F2 against pub, from the plain law: worse    8 better    0 mean  +1014.0 worst +15.30 best  +3.69
+    F3 against pub, from the set value: worse    2 better    0 mean     -1.8 worst  +0.94 best  +0.00
+    F3 against pub, from the plain law: worse    8 better    0 mean    +24.5 worst  +0.98 best  +0.31
+    F1 against F3 , from the set value: worse    8 better    0 mean  +1034.1 worst  +5.58 best  +0.00
+    F1 against F3 , from the plain law: worse    8 better    0 mean  +1013.1 worst +14.78 best  +3.53
+    F2 against F3 , from the set value: worse    8 better    0 mean  +1010.5 worst  +5.25 best  +0.00
+    F2 against F3 , from the plain law: worse    8 better    0 mean   +989.5 worst +14.78 best  +3.37
+    F1 against F2 , from the set value: worse    0 better    0 mean    +23.6 worst  +0.44 best  +0.00
+    F1 against F2 , from the plain law: worse    1 better    0 mean    +23.6 worst  +0.53 best  +0.00
+safe 0 1.0 s FiltT 2         one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  4008.3 / 50.00 | F3  4148.4 / 50.00 | F1  5250.7 / 50.00 | F2  4771.2 / 50.00 | plain  4172.2 / 50.00 | plain anew  2574.4 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   363.2 / 10.02 | F3   351.8 /  7.31 | F1  1084.1 / 16.22 | F2   865.0 / 16.22
+    F1 against pub, from the set value: worse   46 better    2 mean  +1242.4 worst  +8.91 best  -2.06
+    F1 against pub, from the plain law: worse   38 better    6 mean   +720.8 worst +15.23 best  -3.33
+    F2 against pub, from the set value: worse   40 better    2 mean   +762.9 worst  +7.78 best  -2.42
+    F2 against pub, from the plain law: worse   28 better   14 mean   +501.8 worst +15.23 best  -7.55
+    F3 against pub, from the set value: worse   22 better    6 mean   +140.1 worst  +4.08 best  -4.92
+    F3 against pub, from the plain law: worse   18 better   21 mean    -11.5 worst  +6.32 best  -7.67
+    F1 against F3 , from the set value: worse   48 better    0 mean  +1102.4 worst  +7.76 best  +0.00
+    F1 against F3 , from the plain law: worse   48 better    0 mean   +732.3 worst +14.78 best  +1.27
+    F2 against F3 , from the set value: worse   34 better    0 mean   +622.8 worst  +5.33 best  +0.00
+    F2 against F3 , from the plain law: worse   32 better    4 mean   +513.2 worst +14.78 best  -5.06
+    F1 against F2 , from the set value: worse   16 better    0 mean   +479.5 worst  +7.76 best  +0.00
+    F1 against F2 , from the plain law: worse   19 better    0 mean   +219.1 worst +14.73 best  +0.00
+safe 0 1.0 s FiltT 2         two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  3862.9 / 50.00 | F3  3787.2 / 50.00 | F1  4385.2 / 50.00 | F2  4284.1 / 50.00 | plain  4172.2 / 50.00 | plain anew  2574.4 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   696.4 / 14.76 | F3  1035.4 / 14.23 | F1  1589.5 / 24.01 | F2  1423.1 / 23.87
+    F1 against pub, from the set value: worse   28 better   14 mean   +522.3 worst +15.20 best  -1.23
+    F1 against pub, from the plain law: worse   40 better    3 mean   +893.1 worst +19.07 best  -4.96
+    F2 against pub, from the set value: worse   28 better   14 mean   +421.3 worst  +8.00 best  -1.25
+    F2 against pub, from the plain law: worse   40 better    3 mean   +726.7 worst +14.76 best  -4.96
+    F3 against pub, from the set value: worse   15 better   14 mean    -75.7 worst  +3.54 best  -1.25
+    F3 against pub, from the plain law: worse   34 better    1 mean   +338.9 worst  +8.41 best  -0.53
+    F1 against F3 , from the set value: worse   26 better    6 mean   +598.0 worst +12.09 best  -0.12
+    F1 against F3 , from the plain law: worse   30 better    7 mean   +554.2 worst +15.86 best  -5.06
+    F2 against F3 , from the set value: worse   26 better    2 mean   +497.0 worst  +7.87 best  -0.05
+    F2 against F3 , from the plain law: worse   26 better    6 mean   +387.8 worst +14.25 best  -5.06
+    F1 against F2 , from the set value: worse    4 better    4 mean   +101.0 worst  +8.15 best  -0.12
+    F1 against F2 , from the plain law: worse   11 better    1 mean   +166.4 worst +11.06 best  -0.52
+safe 0 1.0 s FiltT 5         none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  3361.1 / 50.00 | F3  3364.9 / 50.00 | F1  5104.1 / 50.00 | F2  5073.4 / 50.00 | plain  3361.1 / 50.00 | plain anew  2514.0 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    36.2 /  1.36 | F1  1756.6 / 25.55 | F2  1725.8 / 25.55
+    F1 against pub, from the set value: worse    8 better    0 mean  +1743.0 worst  +8.25 best  +0.00
+    F1 against pub, from the plain law: worse    8 better    0 mean  +1756.6 worst +25.55 best  +6.74
+    F2 against pub, from the set value: worse    8 better    0 mean  +1712.3 worst  +7.83 best  +0.00
+    F2 against pub, from the plain law: worse    8 better    0 mean  +1725.8 worst +25.55 best  +6.53
+    F3 against pub, from the set value: worse    2 better    0 mean     +3.8 worst  +0.98 best  +0.00
+    F3 against pub, from the plain law: worse    8 better    0 mean    +36.2 worst  +1.36 best  +0.44
+    F1 against F3 , from the set value: worse    8 better    0 mean  +1739.2 worst  +7.34 best  +0.00
+    F1 against F3 , from the plain law: worse    8 better    0 mean  +1720.4 worst +24.58 best  +6.30
+    F2 against F3 , from the set value: worse    8 better    0 mean  +1708.5 worst  +6.92 best  +0.00
+    F2 against F3 , from the plain law: worse    8 better    0 mean  +1689.6 worst +24.58 best  +6.09
+    F1 against F2 , from the set value: worse    1 better    0 mean    +30.7 worst  +0.55 best  +0.00
+    F1 against F2 , from the plain law: worse    2 better    0 mean    +30.7 worst  +0.76 best  +0.00
+safe 0 1.0 s FiltT 5         one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  3298.7 / 50.00 | F3  3380.2 / 50.00 | F1  5149.6 / 50.00 | F2  4527.1 / 50.00 | plain  3361.1 / 50.00 | plain anew  2514.0 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   194.0 /  4.87 | F3   232.8 /  7.04 | F1  1802.3 / 26.33 | F2  1321.9 / 26.33
+    F1 against pub, from the set value: worse   48 better    0 mean  +1850.9 worst  +9.41 best  +0.00
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1608.3 worst +24.82 best  +3.80
+    F2 against pub, from the set value: worse   44 better    0 mean  +1228.4 worst  +9.00 best  +0.00
+    F2 against pub, from the plain law: worse   36 better   10 mean  +1127.9 worst +24.82 best  -1.60
+    F3 against pub, from the set value: worse   19 better    4 mean    +81.5 worst  +2.71 best  -0.52
+    F3 against pub, from the plain law: worse   22 better   18 mean    +38.8 worst  +5.12 best  -3.21
+    F1 against F3 , from the set value: worse   48 better    0 mean  +1769.4 worst  +8.04 best  +0.00
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1569.5 worst +24.58 best  +5.04
+    F2 against F3 , from the set value: worse   36 better    0 mean  +1146.9 worst  +6.94 best  +0.00
+    F2 against F3 , from the plain law: worse   36 better    4 mean  +1089.1 worst +24.58 best  -0.79
+    F1 against F2 , from the set value: worse   19 better    0 mean   +622.5 worst  +8.04 best  +0.00
+    F1 against F2 , from the plain law: worse   23 better    0 mean   +480.4 worst +21.85 best  +0.00
+safe 0 1.0 s FiltT 5         two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  3239.6 / 50.00 | F3  3230.5 / 50.00 | F1  4310.9 / 50.00 | F2  4182.0 / 50.00 | plain  3361.1 / 50.00 | plain anew  2514.0 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   358.2 /  7.26 | F3   543.1 /  7.32 | F1  1604.7 / 27.96 | F2  1383.9 / 27.85
+    F1 against pub, from the set value: worse   33 better    9 mean  +1071.3 worst +17.86 best  -0.67
+    F1 against pub, from the plain law: worse   38 better    9 mean  +1246.5 worst +24.80 best  -4.37
+    F2 against pub, from the set value: worse   32 better   10 mean   +942.4 worst +15.65 best  -0.55
+    F2 against pub, from the plain law: worse   38 better    8 mean  +1025.7 worst +24.08 best  -4.37
+    F3 against pub, from the set value: worse   13 better    8 mean     -9.1 worst  +1.58 best  -0.55
+    F3 against pub, from the plain law: worse   36 better    2 mean   +184.9 worst  +4.34 best  -0.25
+    F1 against F3 , from the set value: worse   30 better    6 mean  +1080.4 worst +17.37 best  -0.39
+    F1 against F3 , from the plain law: worse   30 better   15 mean  +1061.6 worst +24.27 best  -4.46
+    F2 against F3 , from the set value: worse   30 better    2 mean   +951.5 worst +15.36 best  -0.23
+    F2 against F3 , from the plain law: worse   26 better    7 mean   +840.8 worst +23.12 best  -4.46
+    F1 against F2 , from the set value: worse    7 better    4 mean   +128.9 worst +11.63 best  -0.39
+    F1 against F2 , from the plain law: worse   14 better    4 mean   +220.8 worst +14.88 best  -0.57
+safe 0 1.0 s FiltT 10        none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2999.1 / 50.00 | F3  3019.2 / 50.00 | F1  4937.1 / 50.00 | F2  4905.3 / 50.00 | plain  2999.1 / 50.00 | plain anew  2404.1 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    51.6 /  1.42 | F1  1985.8 / 31.88 | F2  1953.9 / 31.88
+    F1 against pub, from the set value: worse    8 better    0 mean  +1937.9 worst  +8.21 best  +0.00
+    F1 against pub, from the plain law: worse    8 better    0 mean  +1985.8 worst +31.88 best  +7.86
+    F2 against pub, from the set value: worse    8 better    0 mean  +1906.1 worst  +7.82 best  +0.00
+    F2 against pub, from the plain law: worse    8 better    0 mean  +1953.9 worst +31.88 best  +7.64
+    F3 against pub, from the set value: worse    2 better    0 mean    +20.1 worst  +0.97 best  +0.00
+    F3 against pub, from the plain law: worse    8 better    0 mean    +51.6 worst  +1.42 best  +0.47
+    F1 against F3 , from the set value: worse    8 better    0 mean  +1917.8 worst  +7.29 best  +0.00
+    F1 against F3 , from the plain law: worse    8 better    0 mean  +1934.2 worst +30.90 best  +7.40
+    F2 against F3 , from the set value: worse    8 better    0 mean  +1886.0 worst  +6.90 best  +0.00
+    F2 against F3 , from the plain law: worse    8 better    0 mean  +1902.3 worst +30.90 best  +7.17
+    F1 against F2 , from the set value: worse    1 better    0 mean    +31.8 worst  +0.53 best  +0.00
+    F1 against F2 , from the plain law: worse    2 better    0 mean    +31.9 worst  +0.89 best  +0.00
+safe 0 1.0 s FiltT 10        one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2988.3 / 50.00 | F3  3052.1 / 50.00 | F1  4981.5 / 50.00 | F2  4353.6 / 50.00 | plain  2999.1 / 50.00 | plain anew  2404.1 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   112.9 /  2.82 | F3   157.2 /  6.79 | F1  2030.5 / 33.01 | F2  1454.8 / 33.01
+    F1 against pub, from the set value: worse   48 better    0 mean  +1993.2 worst  +9.24 best  +0.00
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1917.7 worst +31.27 best  +6.26
+    F2 against pub, from the set value: worse   43 better    0 mean  +1365.3 worst  +8.87 best  +0.00
+    F2 against pub, from the plain law: worse   38 better   10 mean  +1342.0 worst +31.27 best  -0.68
+    F3 against pub, from the set value: worse   17 better    2 mean    +63.8 worst  +2.29 best  -0.25
+    F3 against pub, from the plain law: worse   27 better   14 mean    +44.3 worst  +4.27 best  -1.42
+    F1 against F3 , from the set value: worse   48 better    0 mean  +1929.5 worst  +7.68 best  +0.00
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1873.3 worst +30.90 best  +6.74
+    F2 against F3 , from the set value: worse   36 better    0 mean  +1301.5 worst  +6.92 best  +0.00
+    F2 against F3 , from the plain law: worse   36 better    4 mean  +1297.7 worst +30.90 best  -0.98
+    F1 against F2 , from the set value: worse   19 better    0 mean   +628.0 worst  +7.68 best  +0.00
+    F1 against F2 , from the plain law: worse   23 better    0 mean   +575.7 worst +25.54 best  +0.00
+safe 0 1.0 s FiltT 10        two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2977.2 / 50.00 | F3  2991.7 / 50.00 | F1  4210.0 / 50.00 | F2  4073.8 / 50.00 | plain  2999.1 / 50.00 | plain anew  2404.1 / 50.00
+    level FROM THE PLAIN LAW (its filter goes on):  pub   195.5 /  4.29 | F3   305.4 /  6.79 | F1  1623.6 / 33.01 | F2  1391.8 / 33.01
+    F1 against pub, from the set value: worse   33 better    6 mean  +1232.8 worst +17.63 best  -0.80
+    F1 against pub, from the plain law: worse   44 better    3 mean  +1428.2 worst +30.65 best  -0.52
+    F2 against pub, from the set value: worse   33 better    3 mean  +1096.7 worst +16.57 best  -0.28
+    F2 against pub, from the plain law: worse   44 better    3 mean  +1196.3 worst +30.65 best  -0.52
+    F3 against pub, from the set value: worse   12 better    2 mean    +14.5 worst  +1.28 best  -0.28
+    F3 against pub, from the plain law: worse   38 better    2 mean   +110.0 worst  +2.79 best  -0.88
+    F1 against F3 , from the set value: worse   30 better    6 mean  +1218.3 worst +17.17 best  -0.62
+    F1 against F3 , from the plain law: worse   36 better   10 mean  +1318.2 worst +29.67 best  -1.21
+    F2 against F3 , from the set value: worse   30 better    2 mean  +1082.1 worst +16.17 best  -0.47
+    F2 against F3 , from the plain law: worse   32 better    6 mean  +1086.3 worst +29.67 best  -0.97
+    F1 against F2 , from the set value: worse    7 better    4 mean   +136.2 worst +13.38 best  -0.62
+    F1 against F2 , from the plain law: worse   14 better    6 mean   +231.9 worst +17.22 best  -0.66
+safe 30 0.1 s FiltT 0        none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2196.2 / 26.96 | F3  2196.2 / 26.99 | F1  2196.2 / 26.99 | F2  2196.2 / 26.99 | plain  2196.2 / 26.96 | plain anew  2196.2 / 26.96
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     1.2 /  0.03 | F1     1.2 /  0.03 | F2     1.2 /  0.03
+    F1 against pub, from the set value: worse    0 better    0 mean     -0.1 worst  +0.03 best  +0.01
+    F1 against pub, from the plain law: worse    0 better    0 mean     +1.2 worst  +0.03 best  +0.01
+    F2 against pub, from the set value: worse    0 better    0 mean     -0.1 worst  +0.03 best  +0.01
+    F2 against pub, from the plain law: worse    0 better    0 mean     +1.2 worst  +0.03 best  +0.01
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.1 worst  +0.03 best  +0.01
+    F3 against pub, from the plain law: worse    0 better    0 mean     +1.2 worst  +0.03 best  +0.01
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 30 0.1 s FiltT 0        one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2197.7 / 27.07 | F3  2197.7 / 27.10 | F1  2197.7 / 27.10 | F2  2197.7 / 27.10 | plain  2196.2 / 26.96 | plain anew  2196.2 / 26.96
+    level FROM THE PLAIN LAW (its filter goes on):  pub     1.5 /  0.16 | F3     2.4 /  0.18 | F1     2.4 /  0.18 | F2     2.4 /  0.18
+    F1 against pub, from the set value: worse    0 better    0 mean     -0.1 worst  +0.03 best  +0.01
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.9 worst  +0.03 best  +0.01
+    F2 against pub, from the set value: worse    0 better    0 mean     -0.1 worst  +0.03 best  +0.01
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.9 worst  +0.03 best  +0.01
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.1 worst  +0.03 best  +0.01
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.9 worst  +0.03 best  +0.01
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 30 0.1 s FiltT 0        two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2198.2 / 27.07 | F3  2198.1 / 27.10 | F1  2198.1 / 27.10 | F2  2198.1 / 27.10 | plain  2196.2 / 26.96 | plain anew  2196.2 / 26.96
+    level FROM THE PLAIN LAW (its filter goes on):  pub     2.0 /  0.16 | F3     2.9 /  0.18 | F1     2.9 /  0.18 | F2     2.9 /  0.18
+    F1 against pub, from the set value: worse    0 better    0 mean     -0.1 worst  +0.03 best  +0.01
+    F1 against pub, from the plain law: worse    0 better    0 mean     +0.9 worst  +0.03 best  +0.01
+    F2 against pub, from the set value: worse    0 better    0 mean     -0.1 worst  +0.03 best  +0.01
+    F2 against pub, from the plain law: worse    0 better    0 mean     +0.9 worst  +0.03 best  +0.01
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.1 worst  +0.03 best  +0.01
+    F3 against pub, from the plain law: worse    0 better    0 mean     +0.9 worst  +0.03 best  +0.01
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 30 0.1 s FiltT 2        none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1283.1 / 24.29 | F3  1283.1 / 24.33 | F1  2159.4 / 27.12 | F2  2157.5 / 27.10 | plain  1283.1 / 24.29 | plain anew  2161.4 / 27.10
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     1.5 /  0.11 | F1   885.4 / 14.98 | F2   883.5 / 14.96
+    F1 against pub, from the set value: worse    8 better    0 mean   +876.3 worst  +3.54 best  +0.57
+    F1 against pub, from the plain law: worse    8 better    0 mean   +885.4 worst +14.98 best  +2.87
+    F2 against pub, from the set value: worse    8 better    0 mean   +874.4 worst  +3.53 best  +0.56
+    F2 against pub, from the plain law: worse    8 better    0 mean   +883.5 worst +14.96 best  +2.87
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.0 worst  +0.04 best  +0.01
+    F3 against pub, from the plain law: worse    0 better    0 mean     +1.5 worst  +0.11 best  +0.02
+    F1 against F3 , from the set value: worse    8 better    0 mean   +876.3 worst  +3.51 best  +0.55
+    F1 against F3 , from the plain law: worse    8 better    0 mean   +883.9 worst +14.87 best  +2.85
+    F2 against F3 , from the set value: worse    8 better    0 mean   +874.4 worst  +3.49 best  +0.55
+    F2 against F3 , from the plain law: worse    8 better    0 mean   +882.0 worst +14.85 best  +2.85
+    F1 against F2 , from the set value: worse    0 better    0 mean     +1.9 worst  +0.02 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +1.9 worst  +0.03 best  +0.00
+safe 30 0.1 s FiltT 2        one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1275.0 / 24.43 | F3  1275.2 / 24.47 | F1  2160.6 / 27.23 | F2  1853.1 / 27.22 | plain  1283.1 / 24.29 | plain anew  2161.4 / 27.10
+    level FROM THE PLAIN LAW (its filter goes on):  pub    92.8 /  1.07 | F3    22.9 /  0.81 | F1   886.6 / 15.14 | F2   605.8 / 15.11
+    F1 against pub, from the set value: worse   48 better    0 mean   +885.7 worst  +3.68 best  +0.56
+    F1 against pub, from the plain law: worse   48 better    0 mean   +793.8 worst +14.91 best  +2.24
+    F2 against pub, from the set value: worse   34 better    0 mean   +578.2 worst  +3.67 best  +0.01
+    F2 against pub, from the plain law: worse   32 better   16 mean   +513.1 worst +14.89 best  -0.63
+    F3 against pub, from the set value: worse    5 better    6 mean     +0.2 worst  +0.18 best  -0.20
+    F3 against pub, from the plain law: worse    2 better   42 mean    -69.9 worst  +0.53 best  -1.01
+    F1 against F3 , from the set value: worse   48 better    0 mean   +885.4 worst  +3.57 best  +0.55
+    F1 against F3 , from the plain law: worse   48 better    0 mean   +863.7 worst +14.84 best  +2.72
+    F2 against F3 , from the set value: worse   32 better    0 mean   +578.0 worst  +3.51 best  +0.00
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +583.0 worst +14.84 best  +0.00
+    F1 against F2 , from the set value: worse   16 better    0 mean   +307.5 worst  +3.57 best  +0.00
+    F1 against F2 , from the plain law: worse   16 better    0 mean   +280.8 worst +14.19 best  +0.00
+safe 30 0.1 s FiltT 2        two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1262.6 / 24.41 | F3  1258.8 / 24.47 | F1  2449.7 / 35.45 | F2  1933.4 / 34.48 | plain  1283.1 / 24.29 | plain anew  2161.4 / 27.10
+    level FROM THE PLAIN LAW (its filter goes on):  pub   177.1 /  2.08 | F3   167.9 /  2.47 | F1  1830.9 / 29.03 | F2   999.7 / 28.00
+    F1 against pub, from the set value: worse   33 better    9 mean  +1187.1 worst +23.02 best  -0.29
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1653.8 worst +26.95 best  +2.87
+    F2 against pub, from the set value: worse   29 better    3 mean   +670.8 worst +22.06 best  -0.29
+    F2 against pub, from the plain law: worse   40 better    7 mean   +822.6 worst +26.02 best  -0.63
+    F3 against pub, from the set value: worse    2 better    2 mean     -3.8 worst  +0.09 best  -0.29
+    F3 against pub, from the plain law: worse   12 better   13 mean     -9.2 worst  +0.62 best  -1.02
+    F1 against F3 , from the set value: worse   33 better   10 mean  +1190.9 worst +22.98 best  -0.38
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1663.0 worst +26.99 best  +2.94
+    F2 against F3 , from the set value: worse   27 better    3 mean   +674.6 worst +22.02 best  -0.33
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +831.8 worst +26.02 best  +0.00
+    F1 against F2 , from the set value: worse   18 better    7 mean   +516.3 worst +18.60 best  -0.38
+    F1 against F2 , from the plain law: worse   28 better    0 mean   +831.2 worst +19.54 best  +0.00
+safe 30 0.1 s FiltT 5        none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1115.4 / 24.56 | F3  1115.5 / 24.60 | F1  2115.4 / 27.41 | F2  2113.3 / 27.39 | plain  1115.4 / 24.56 | plain anew  2117.6 / 27.39
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     1.9 /  0.11 | F1  1022.3 / 18.92 | F2  1020.2 / 18.88
+    F1 against pub, from the set value: worse    8 better    0 mean  +1000.0 worst  +3.46 best  +0.61
+    F1 against pub, from the plain law: worse    8 better    0 mean  +1022.3 worst +18.92 best  +3.40
+    F2 against pub, from the set value: worse    8 better    0 mean   +997.9 worst  +3.44 best  +0.60
+    F2 against pub, from the plain law: worse    8 better    0 mean  +1020.2 worst +18.88 best  +3.39
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.1 worst  +0.04 best  +0.01
+    F3 against pub, from the plain law: worse    0 better    0 mean     +1.9 worst  +0.11 best  +0.02
+    F1 against F3 , from the set value: worse    8 better    0 mean   +999.9 worst  +3.42 best  +0.60
+    F1 against F3 , from the plain law: worse    8 better    0 mean  +1020.4 worst +18.80 best  +3.38
+    F2 against F3 , from the set value: worse    8 better    0 mean   +997.8 worst  +3.40 best  +0.59
+    F2 against F3 , from the plain law: worse    8 better    0 mean  +1018.3 worst +18.77 best  +3.37
+    F1 against F2 , from the set value: worse    0 better    0 mean     +2.1 worst  +0.02 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +2.1 worst  +0.03 best  +0.01
+safe 30 0.1 s FiltT 5        one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1113.5 / 24.69 | F3  1113.0 / 24.72 | F1  2116.6 / 27.52 | F2  1776.7 / 27.50 | plain  1115.4 / 24.56 | plain anew  2117.6 / 27.39
+    level FROM THE PLAIN LAW (its filter goes on):  pub    40.7 /  0.57 | F3    10.9 /  0.64 | F1  1023.5 / 19.08 | F2   688.2 / 19.05
+    F1 against pub, from the set value: worse   48 better    0 mean  +1003.0 worst  +3.53 best  +0.61
+    F1 against pub, from the plain law: worse   48 better    0 mean   +982.8 worst +18.85 best  +3.12
+    F2 against pub, from the set value: worse   32 better    0 mean   +663.1 worst  +3.51 best  +0.01
+    F2 against pub, from the plain law: worse   32 better   16 mean   +647.5 worst +18.81 best  -0.28
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.5 worst  +0.11 best  -0.04
+    F3 against pub, from the plain law: worse    2 better   42 mean    -29.7 worst  +0.28 best  -0.44
+    F1 against F3 , from the set value: worse   48 better    0 mean  +1003.5 worst  +3.45 best  +0.59
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1012.6 worst +18.77 best  +3.32
+    F2 against F3 , from the set value: worse   32 better    0 mean   +663.6 worst  +3.42 best  +0.00
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +677.3 worst +18.77 best  +0.00
+    F1 against F2 , from the set value: worse   16 better    0 mean   +339.9 worst  +3.45 best  +0.00
+    F1 against F2 , from the plain law: worse   16 better    0 mean   +335.3 worst +18.60 best  +0.00
+safe 30 0.1 s FiltT 5        two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1110.4 / 24.67 | F3  1109.0 / 24.72 | F1  2565.3 / 38.64 | F2  1920.9 / 38.19 | plain  1115.4 / 24.56 | plain anew  2117.6 / 27.39
+    level FROM THE PLAIN LAW (its filter goes on):  pub    76.4 /  0.99 | F3    72.4 /  1.20 | F1  1973.0 / 34.20 | F2  1038.7 / 33.71
+    F1 against pub, from the set value: worse   36 better    6 mean  +1454.8 worst +26.02 best  -0.66
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1896.5 worst +33.21 best  +3.68
+    F2 against pub, from the set value: worse   28 better    2 mean   +810.5 worst +25.57 best  -0.65
+    F2 against pub, from the plain law: worse   40 better    8 mean   +962.2 worst +32.74 best  -0.28
+    F3 against pub, from the set value: worse    0 better    0 mean     -1.4 worst  +0.07 best  -0.05
+    F3 against pub, from the plain law: worse   12 better   15 mean     -4.0 worst  +0.31 best  -0.51
+    F1 against F3 , from the set value: worse   36 better    6 mean  +1456.3 worst +25.98 best  -0.73
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1900.5 worst +33.24 best  +3.72
+    F2 against F3 , from the set value: worse   28 better    2 mean   +811.9 worst +25.53 best  -0.69
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +966.2 worst +32.76 best  +0.00
+    F1 against F2 , from the set value: worse   20 better    4 mean   +644.4 worst +22.41 best  -0.73
+    F1 against F2 , from the plain law: worse   28 better    0 mean   +934.3 worst +23.84 best  +0.00
+safe 30 0.1 s FiltT 10       none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1075.5 / 24.99 | F3  1076.2 / 25.03 | F1  2044.0 / 27.75 | F2  2042.0 / 27.74 | plain  1075.5 / 24.99 | plain anew  2046.2 / 27.72
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     2.7 /  0.10 | F1  1019.9 / 21.31 | F2  1017.8 / 21.27
+    F1 against pub, from the set value: worse    8 better    0 mean   +968.5 worst  +3.24 best  +0.60
+    F1 against pub, from the plain law: worse    8 better    0 mean  +1019.9 worst +21.31 best  +3.47
+    F2 against pub, from the set value: worse    8 better    0 mean   +966.5 worst  +3.22 best  +0.60
+    F2 against pub, from the plain law: worse    8 better    0 mean  +1017.8 worst +21.27 best  +3.46
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.7 worst  +0.04 best  +0.01
+    F3 against pub, from the plain law: worse    1 better    0 mean     +2.7 worst  +0.10 best  +0.02
+    F1 against F3 , from the set value: worse    8 better    0 mean   +967.8 worst  +3.20 best  +0.59
+    F1 against F3 , from the plain law: worse    8 better    0 mean  +1017.2 worst +21.20 best  +3.45
+    F2 against F3 , from the set value: worse    8 better    0 mean   +965.8 worst  +3.18 best  +0.59
+    F2 against F3 , from the plain law: worse    8 better    0 mean  +1015.1 worst +21.17 best  +3.44
+    F1 against F2 , from the set value: worse    0 better    0 mean     +2.1 worst  +0.02 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +2.1 worst  +0.04 best  +0.01
+safe 30 0.1 s FiltT 10       one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1075.2 / 25.12 | F3  1075.2 / 25.16 | F1  2045.2 / 27.86 | F2  1719.0 / 27.85 | plain  1075.5 / 24.99 | plain anew  2046.2 / 27.72
+    level FROM THE PLAIN LAW (its filter goes on):  pub    20.8 /  0.46 | F3     7.1 /  0.54 | F1  1021.0 / 21.48 | F2   683.8 / 21.45
+    F1 against pub, from the set value: worse   48 better    0 mean   +970.0 worst  +3.28 best  +0.60
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1000.2 worst +21.25 best  +3.32
+    F2 against pub, from the set value: worse   32 better    0 mean   +643.7 worst  +3.26 best  +0.01
+    F2 against pub, from the plain law: worse   32 better   14 mean   +663.0 worst +21.22 best  -0.14
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.0 worst  +0.08 best  -0.01
+    F3 against pub, from the plain law: worse    2 better   40 mean    -13.7 worst  +0.20 best  -0.22
+    F1 against F3 , from the set value: worse   48 better    0 mean   +969.9 worst  +3.22 best  +0.59
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1013.9 worst +21.17 best  +3.42
+    F2 against F3 , from the set value: worse   32 better    0 mean   +643.7 worst  +3.20 best  +0.00
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +676.7 worst +21.17 best  +0.00
+    F1 against F2 , from the set value: worse   16 better    0 mean   +326.2 worst  +3.22 best  +0.00
+    F1 against F2 , from the plain law: worse   16 better    0 mean   +337.2 worst +21.02 best  +0.00
+safe 30 0.1 s FiltT 10       two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1073.6 / 25.11 | F3  1073.2 / 25.16 | F1  2567.6 / 41.04 | F2  1891.0 / 40.78 | plain  1075.5 / 24.99 | plain anew  2046.2 / 27.72
+    level FROM THE PLAIN LAW (its filter goes on):  pub    39.8 /  0.55 | F3    38.2 /  0.83 | F1  1929.2 / 38.11 | F2  1004.6 / 37.82
+    F1 against pub, from the set value: worse   39 better    6 mean  +1494.0 worst +28.00 best  -1.11
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1889.5 worst +37.56 best  +3.76
+    F2 against pub, from the set value: worse   29 better    2 mean   +817.4 worst +27.74 best  -1.10
+    F2 against pub, from the plain law: worse   39 better    7 mean   +964.8 worst +37.28 best  -0.15
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.4 worst  +0.06 best  -0.01
+    F3 against pub, from the plain law: worse   11 better   13 mean     -1.5 worst  +0.29 best  -0.29
+    F1 against F3 , from the set value: worse   40 better    6 mean  +1494.4 worst +27.96 best  -1.16
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1891.0 worst +37.58 best  +3.69
+    F2 against F3 , from the set value: worse   29 better    2 mean   +817.8 worst +27.70 best  -1.14
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +966.3 worst +37.30 best  +0.00
+    F1 against F2 , from the set value: worse   23 better    4 mean   +676.6 worst +24.60 best  -1.16
+    F1 against F2 , from the plain law: worse   28 better    0 mean   +924.7 worst +27.01 best  +0.00
+safe 30 0.5 s FiltT 0        none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2198.0 / 27.01 | F3  2197.6 / 27.15 | F1  2197.6 / 27.15 | F2  2197.6 / 27.15 | plain  2198.0 / 27.01 | plain anew  1009.1 / 24.20
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     6.0 /  0.15 | F1     6.0 /  0.15 | F2     6.0 /  0.15
+    F1 against pub, from the set value: worse    0 better    0 mean     -0.3 worst  +0.14 best  +0.04
+    F1 against pub, from the plain law: worse    4 better    0 mean     +6.0 worst  +0.15 best  +0.04
+    F2 against pub, from the set value: worse    0 better    0 mean     -0.3 worst  +0.14 best  +0.04
+    F2 against pub, from the plain law: worse    4 better    0 mean     +6.0 worst  +0.15 best  +0.04
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.3 worst  +0.14 best  +0.04
+    F3 against pub, from the plain law: worse    4 better    0 mean     +6.0 worst  +0.15 best  +0.04
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 30 0.5 s FiltT 0        one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2396.6 / 38.18 | F3  2203.6 / 27.71 | F1  2203.6 / 27.71 | F2  2203.6 / 27.71 | plain  2198.0 / 27.01 | plain anew  1009.1 / 24.20
+    level FROM THE PLAIN LAW (its filter goes on):  pub   755.2 / 24.64 | F3    16.3 /  0.92 | F1    16.3 /  0.92 | F2    16.3 /  0.92
+    F1 against pub, from the set value: worse    9 better    7 mean   -193.0 worst  +3.98 best -23.05
+    F1 against pub, from the plain law: worse   13 better   23 mean   -738.8 worst  +0.91 best -24.40
+    F2 against pub, from the set value: worse    9 better    7 mean   -193.0 worst  +3.98 best -23.05
+    F2 against pub, from the plain law: worse   13 better   23 mean   -738.8 worst  +0.91 best -24.40
+    F3 against pub, from the set value: worse    9 better    7 mean   -193.0 worst  +3.98 best -23.05
+    F3 against pub, from the plain law: worse   13 better   23 mean   -738.8 worst  +0.91 best -24.40
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 30 0.5 s FiltT 0        two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2595.4 / 38.18 | F3  2786.9 / 38.26 | F1  2786.9 / 38.26 | F2  2786.9 / 38.26 | plain  2198.0 / 27.01 | plain anew  1009.1 / 24.20
+    level FROM THE PLAIN LAW (its filter goes on):  pub  1504.1 / 24.64 | F3  2237.9 / 24.73 | F1  2237.9 / 24.73 | F2  2237.9 / 24.73
+    F1 against pub, from the set value: worse    7 better    7 mean   +191.5 worst +23.52 best  -4.01
+    F1 against pub, from the plain law: worse   14 better    0 mean   +733.8 worst +23.98 best  -0.13
+    F2 against pub, from the set value: worse    7 better    7 mean   +191.5 worst +23.52 best  -4.01
+    F2 against pub, from the plain law: worse   14 better    0 mean   +733.8 worst +23.98 best  -0.13
+    F3 against pub, from the set value: worse    7 better    7 mean   +191.5 worst +23.52 best  -4.01
+    F3 against pub, from the plain law: worse   14 better    0 mean   +733.8 worst +23.98 best  -0.13
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 30 0.5 s FiltT 2        none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1443.5 / 24.45 | F3  1443.3 / 24.64 | F1  2172.0 / 27.34 | F2  2162.7 / 27.27 | plain  1443.5 / 24.45 | plain anew   989.0 / 24.20
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     7.1 /  0.48 | F1   733.5 / 12.42 | F2   724.1 / 12.29
+    F1 against pub, from the set value: worse    8 better    0 mean   +728.6 worst  +3.37 best  +0.60
+    F1 against pub, from the plain law: worse    8 better    0 mean   +733.5 worst +12.42 best  +2.42
+    F2 against pub, from the set value: worse    8 better    0 mean   +719.2 worst  +3.29 best  +0.58
+    F2 against pub, from the plain law: worse    8 better    0 mean   +724.1 worst +12.29 best  +2.38
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.2 worst  +0.20 best  +0.06
+    F3 against pub, from the plain law: worse    4 better    0 mean     +7.1 worst  +0.48 best  +0.08
+    F1 against F3 , from the set value: worse    8 better    0 mean   +728.8 worst  +3.21 best  +0.54
+    F1 against F3 , from the plain law: worse    8 better    0 mean   +726.3 worst +11.94 best  +2.34
+    F2 against F3 , from the set value: worse    8 better    0 mean   +719.4 worst  +3.12 best  +0.52
+    F2 against F3 , from the plain law: worse    8 better    0 mean   +716.9 worst +11.81 best  +2.30
+    F1 against F2 , from the set value: worse    0 better    0 mean     +9.4 worst  +0.11 best  +0.01
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +9.4 worst  +0.13 best  +0.02
+safe 30 0.5 s FiltT 2        one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1410.3 / 24.90 | F3  1403.8 / 25.35 | F1  2177.9 / 27.90 | F2  1864.2 / 27.83 | plain  1443.5 / 24.45 | plain anew   989.0 / 24.20
+    level FROM THE PLAIN LAW (its filter goes on):  pub   298.5 /  5.63 | F3   100.8 /  3.64 | F1   739.4 / 13.20 | F2   560.5 / 13.07
+    F1 against pub, from the set value: worse   42 better    2 mean   +767.6 worst  +3.97 best  -1.03
+    F1 against pub, from the plain law: worse   38 better    4 mean   +440.8 worst +12.17 best  -1.33
+    F2 against pub, from the set value: worse   38 better    2 mean   +453.9 worst  +3.82 best  -1.12
+    F2 against pub, from the plain law: worse   27 better   18 mean   +262.0 worst +12.04 best  -3.82
+    F3 against pub, from the set value: worse   17 better   14 mean     -6.5 worst  +0.70 best  -2.70
+    F3 against pub, from the plain law: worse    5 better   40 mean   -197.8 worst  +2.23 best  -5.36
+    F1 against F3 , from the set value: worse   48 better    0 mean   +774.1 worst  +3.54 best  +0.51
+    F1 against F3 , from the plain law: worse   48 better    0 mean   +638.6 worst +11.77 best  +1.70
+    F2 against F3 , from the set value: worse   32 better    0 mean   +460.4 worst  +3.21 best  +0.00
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +459.7 worst +11.77 best  +0.00
+    F1 against F2 , from the set value: worse   16 better    0 mean   +313.7 worst  +3.54 best  +0.00
+    F1 against F2 , from the plain law: worse   16 better    0 mean   +178.9 worst  +8.82 best  +0.00
+safe 30 0.5 s FiltT 2        two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1437.3 / 25.04 | F3  1410.2 / 25.35 | F1  2758.3 / 38.78 | F2  2044.2 / 38.75 | plain  1443.5 / 24.45 | plain anew   989.0 / 24.20
+    level FROM THE PLAIN LAW (its filter goes on):  pub   576.2 / 10.01 | F3   701.0 / 10.12 | F1  2195.0 / 31.24 | F2  1366.5 / 31.18
+    F1 against pub, from the set value: worse   41 better    4 mean  +1321.0 worst +25.63 best  -0.54
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1618.8 worst +26.90 best  +2.55
+    F2 against pub, from the set value: worse   30 better   14 mean   +606.9 worst +20.16 best  -0.39
+    F2 against pub, from the plain law: worse   48 better    0 mean   +790.2 worst +21.17 best  +0.67
+    F3 against pub, from the set value: worse    6 better   14 mean    -27.1 worst  +1.60 best  -0.39
+    F3 against pub, from the plain law: worse   26 better    0 mean   +124.8 worst  +3.97 best  -0.02
+    F1 against F3 , from the set value: worse   42 better    0 mean  +1348.2 worst +24.49 best  -0.34
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1493.9 worst +25.68 best  +2.48
+    F2 against F3 , from the set value: worse   30 better    0 mean   +634.0 worst +20.06 best  -0.09
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +665.4 worst +21.13 best  +0.00
+    F1 against F2 , from the set value: worse   24 better    0 mean   +714.1 worst +18.66 best  -0.34
+    F1 against F2 , from the plain law: worse   28 better    0 mean   +828.5 worst +19.55 best  +0.00
+safe 30 0.5 s FiltT 5        none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1191.1 / 24.68 | F3  1191.4 / 24.88 | F1  2128.3 / 27.64 | F2  2117.8 / 27.57 | plain  1191.1 / 24.68 | plain anew   953.5 / 24.20
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3     9.4 /  0.54 | F1   953.5 / 17.65 | F2   942.9 / 17.49
+    F1 against pub, from the set value: worse    8 better    0 mean   +937.2 worst  +3.50 best  +0.64
+    F1 against pub, from the plain law: worse    8 better    0 mean   +953.5 worst +17.65 best  +3.21
+    F2 against pub, from the set value: worse    8 better    0 mean   +926.7 worst  +3.41 best  +0.62
+    F2 against pub, from the plain law: worse    8 better    0 mean   +942.9 worst +17.49 best  +3.17
+    F3 against pub, from the set value: worse    0 better    0 mean     +0.3 worst  +0.20 best  +0.06
+    F3 against pub, from the plain law: worse    7 better    0 mean     +9.4 worst  +0.54 best  +0.10
+    F1 against F3 , from the set value: worse    8 better    0 mean   +936.9 worst  +3.31 best  +0.58
+    F1 against F3 , from the plain law: worse    8 better    0 mean   +944.1 worst +17.11 best  +3.12
+    F2 against F3 , from the set value: worse    8 better    0 mean   +926.4 worst  +3.22 best  +0.56
+    F2 against F3 , from the plain law: worse    8 better    0 mean   +933.5 worst +16.95 best  +3.07
+    F1 against F2 , from the set value: worse    0 better    0 mean    +10.5 worst  +0.12 best  +0.01
+    F1 against F2 , from the plain law: worse    0 better    0 mean    +10.5 worst  +0.16 best  +0.03
+safe 30 0.5 s FiltT 5        one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1182.2 / 25.10 | F3  1179.1 / 25.52 | F1  2134.1 / 28.19 | F2  1789.4 / 28.12 | plain  1191.1 / 24.68 | plain anew   953.5 / 24.20
+    level FROM THE PLAIN LAW (its filter goes on):  pub   135.7 /  2.55 | F3    52.5 /  2.99 | F1   959.2 / 18.49 | F2   668.2 / 18.33
+    F1 against pub, from the set value: worse   48 better    0 mean   +951.8 worst  +3.96 best  +0.39
+    F1 against pub, from the plain law: worse   48 better    0 mean   +823.5 worst +17.34 best  +1.76
+    F2 against pub, from the set value: worse   41 better    0 mean   +607.1 worst  +3.87 best  +0.06
+    F2 against pub, from the plain law: worse   32 better   16 mean   +532.5 worst +17.18 best  -1.51
+    F3 against pub, from the set value: worse   13 better   12 mean     -3.2 worst  +0.65 best  -0.40
+    F3 against pub, from the plain law: worse    6 better   40 mean    -83.2 worst  +1.81 best  -2.26
+    F1 against F3 , from the set value: worse   48 better    0 mean   +955.0 worst  +3.45 best  +0.56
+    F1 against F3 , from the plain law: worse   48 better    0 mean   +906.8 worst +16.93 best  +2.83
+    F2 against F3 , from the set value: worse   32 better    0 mean   +610.3 worst  +3.32 best  +0.00
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +615.7 worst +16.93 best  +0.00
+    F1 against F2 , from the set value: worse   16 better    0 mean   +344.7 worst  +3.45 best  +0.00
+    F1 against F2 , from the plain law: worse   16 better    0 mean   +291.0 worst +16.08 best  +0.00
+safe 30 0.5 s FiltT 5        two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1175.4 / 25.26 | F3  1161.4 / 25.52 | F1  2714.6 / 40.24 | F2  1979.1 / 40.22 | plain  1191.1 / 24.68 | plain anew   953.5 / 24.20
+    level FROM THE PLAIN LAW (its filter goes on):  pub   252.2 /  4.86 | F3   303.6 /  5.03 | F1  2122.3 / 35.22 | F2  1190.0 / 35.17
+    F1 against pub, from the set value: worse   42 better    5 mean  +1539.2 worst +27.90 best  -0.88
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1870.0 worst +32.94 best  +3.49
+    F2 against pub, from the set value: worse   30 better    9 mean   +803.7 worst +26.82 best  -0.35
+    F2 against pub, from the plain law: worse   48 better    0 mean   +937.8 worst +30.31 best  +0.34
+    F3 against pub, from the set value: worse    6 better    9 mean    -14.0 worst  +0.78 best  -0.35
+    F3 against pub, from the plain law: worse   28 better    0 mean    +51.4 worst  +1.84 best  -0.06
+    F1 against F3 , from the set value: worse   42 better    2 mean  +1553.2 worst +27.71 best  -0.73
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1818.6 worst +32.81 best  +3.38
+    F2 against F3 , from the set value: worse   30 better    0 mean   +817.7 worst +26.65 best  -0.43
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +886.4 worst +30.34 best  +0.00
+    F1 against F2 , from the set value: worse   24 better    2 mean   +735.5 worst +22.96 best  -0.73
+    F1 against F2 , from the plain law: worse   28 better    0 mean   +932.3 worst +24.04 best  +0.00
+safe 30 0.5 s FiltT 10       none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1112.1 / 25.10 | F3  1114.6 / 25.30 | F1  2056.4 / 27.98 | F2  2046.0 / 27.92 | plain  1112.1 / 25.10 | plain anew   899.2 / 24.20
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    13.4 /  0.51 | F1   989.1 / 20.68 | F2   978.7 / 20.50
+    F1 against pub, from the set value: worse    8 better    0 mean   +944.3 worst  +3.33 best  +0.63
+    F1 against pub, from the plain law: worse    8 better    0 mean   +989.1 worst +20.68 best  +3.41
+    F2 against pub, from the set value: worse    8 better    0 mean   +933.9 worst  +3.25 best  +0.62
+    F2 against pub, from the plain law: worse    8 better    0 mean   +978.7 worst +20.50 best  +3.36
+    F3 against pub, from the set value: worse    0 better    0 mean     +2.5 worst  +0.20 best  +0.06
+    F3 against pub, from the plain law: worse    8 better    0 mean    +13.4 worst  +0.51 best  +0.10
+    F1 against F3 , from the set value: worse    8 better    0 mean   +941.8 worst  +3.14 best  +0.58
+    F1 against F3 , from the plain law: worse    8 better    0 mean   +975.7 worst +20.17 best  +3.31
+    F2 against F3 , from the set value: worse    8 better    0 mean   +931.5 worst  +3.06 best  +0.57
+    F2 against F3 , from the plain law: worse    8 better    0 mean   +965.3 worst +19.98 best  +3.27
+    F1 against F2 , from the set value: worse    0 better    0 mean    +10.4 worst  +0.12 best  +0.01
+    F1 against F2 , from the plain law: worse    0 better    0 mean    +10.4 worst  +0.18 best  +0.03
+safe 30 0.5 s FiltT 10       one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1110.6 / 25.50 | F3  1110.2 / 25.92 | F1  2062.0 / 28.52 | F2  1730.0 / 28.47 | plain  1112.1 / 25.10 | plain anew   899.2 / 24.20
+    level FROM THE PLAIN LAW (its filter goes on):  pub    73.4 /  1.39 | F3    35.3 /  2.64 | F1   994.7 / 21.59 | F2   678.8 / 21.40
+    F1 against pub, from the set value: worse   48 better    0 mean   +951.3 worst  +3.74 best  +0.47
+    F1 against pub, from the plain law: worse   48 better    0 mean   +921.3 worst +20.48 best  +2.67
+    F2 against pub, from the set value: worse   36 better    0 mean   +619.4 worst  +3.65 best  +0.07
+    F2 against pub, from the plain law: worse   32 better   14 mean   +605.3 worst +20.29 best  -0.74
+    F3 against pub, from the set value: worse    6 better    6 mean     -0.4 worst  +0.62 best  -0.31
+    F3 against pub, from the plain law: worse    6 better   38 mean    -38.1 worst  +1.53 best  -1.10
+    F1 against F3 , from the set value: worse   48 better    0 mean   +951.7 worst  +3.23 best  +0.57
+    F1 against F3 , from the plain law: worse   48 better    0 mean   +959.4 worst +19.97 best  +3.17
+    F2 against F3 , from the set value: worse   32 better    0 mean   +619.8 worst  +3.15 best  +0.00
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +643.5 worst +19.97 best  +0.00
+    F1 against F2 , from the set value: worse   16 better    0 mean   +331.9 worst  +3.23 best  +0.00
+    F1 against F2 , from the plain law: worse   16 better    0 mean   +316.0 worst +19.23 best  +0.00
+safe 30 0.5 s FiltT 10       two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1110.2 / 25.68 | F3  1108.3 / 25.92 | F1  2646.9 / 42.06 | F2  1930.1 / 42.06 | plain  1112.1 / 25.10 | plain anew   899.2 / 24.20
+    level FROM THE PLAIN LAW (its filter goes on):  pub   127.8 /  2.71 | F3   151.6 /  2.90 | F1  2000.9 / 38.90 | F2  1078.5 / 38.85
+    F1 against pub, from the set value: worse   42 better    5 mean  +1536.7 worst +29.31 best  -1.30
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1873.1 worst +37.56 best  +3.85
+    F2 against pub, from the set value: worse   30 better    2 mean   +819.9 worst +28.64 best  -0.72
+    F2 against pub, from the plain law: worse   48 better    0 mean   +950.7 worst +36.14 best  +0.19
+    F3 against pub, from the set value: worse    2 better    1 mean     -1.9 worst  +0.67 best  -0.31
+    F3 against pub, from the plain law: worse   28 better    1 mean    +23.8 worst  +1.09 best  -0.17
+    F1 against F3 , from the set value: worse   42 better    4 mean  +1538.6 worst +29.10 best  -1.19
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1849.4 worst +37.71 best  +3.68
+    F2 against F3 , from the set value: worse   30 better    1 mean   +821.8 worst +28.46 best  -0.91
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +926.9 worst +36.21 best  +0.00
+    F1 against F2 , from the set value: worse   24 better    3 mean   +716.8 worst +25.52 best  -1.19
+    F1 against F2 , from the plain law: worse   28 better    0 mean   +922.4 worst +27.43 best  +0.00
+safe 30 1.0 s FiltT 0        none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2199.9 / 27.08 | F3  2199.1 / 27.37 | F1  2199.1 / 27.37 | F2  2199.1 / 27.37 | plain  2199.9 / 27.08 | plain anew  1014.4 / 24.40
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    12.2 /  0.30 | F1    12.2 /  0.30 | F2    12.2 /  0.30
+    F1 against pub, from the set value: worse    0 better    0 mean     -0.7 worst  +0.29 best  +0.08
+    F1 against pub, from the plain law: worse    6 better    0 mean    +12.2 worst  +0.30 best  +0.08
+    F2 against pub, from the set value: worse    0 better    0 mean     -0.7 worst  +0.29 best  +0.08
+    F2 against pub, from the plain law: worse    6 better    0 mean    +12.2 worst  +0.30 best  +0.08
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.7 worst  +0.29 best  +0.08
+    F3 against pub, from the plain law: worse    6 better    0 mean    +12.2 worst  +0.30 best  +0.08
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 30 1.0 s FiltT 0        one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2404.3 / 38.22 | F3  2211.0 / 28.49 | F1  2211.0 / 28.49 | F2  2211.0 / 28.49 | plain  2199.9 / 27.08 | plain anew  1014.4 / 24.40
+    level FROM THE PLAIN LAW (its filter goes on):  pub   762.4 / 24.69 | F3    32.8 /  1.87 | F1    32.8 /  1.87 | F2    32.8 /  1.87
+    F1 against pub, from the set value: worse   14 better    7 mean   -193.3 worst  +3.83 best -22.82
+    F1 against pub, from the plain law: worse   16 better   24 mean   -729.6 worst  +1.84 best -24.21
+    F2 against pub, from the set value: worse   14 better    7 mean   -193.3 worst  +3.83 best -22.82
+    F2 against pub, from the plain law: worse   16 better   24 mean   -729.6 worst  +1.84 best -24.21
+    F3 against pub, from the set value: worse   14 better    7 mean   -193.3 worst  +3.83 best -22.82
+    F3 against pub, from the plain law: worse   16 better   24 mean   -729.6 worst  +1.84 best -24.21
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 30 1.0 s FiltT 0        two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  2609.4 / 38.22 | F3  2800.0 / 38.41 | F1  2800.0 / 38.41 | F2  2800.0 / 38.41 | plain  2199.9 / 27.08 | plain anew  1014.4 / 24.40
+    level FROM THE PLAIN LAW (its filter goes on):  pub  1512.4 / 24.69 | F3  2231.9 / 24.90 | F1  2231.9 / 24.90 | F2  2231.9 / 24.90
+    F1 against pub, from the set value: worse    7 better    7 mean   +190.5 worst +23.78 best  -3.91
+    F1 against pub, from the plain law: worse   14 better    0 mean   +719.6 worst +23.60 best  -0.25
+    F2 against pub, from the set value: worse    7 better    7 mean   +190.5 worst +23.78 best  -3.91
+    F2 against pub, from the plain law: worse   14 better    0 mean   +719.6 worst +23.60 best  -0.25
+    F3 against pub, from the set value: worse    7 better    7 mean   +190.5 worst +23.78 best  -3.91
+    F3 against pub, from the plain law: worse   14 better    0 mean   +719.6 worst +23.60 best  -0.25
+    F1 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F2 against F3 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the set value: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+    F1 against F2 , from the plain law: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00
+safe 30 1.0 s FiltT 2        none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1728.8 / 24.84 | F3  1728.2 / 25.23 | F1  2176.7 / 27.54 | F2  2162.0 / 27.44 | plain  1728.8 / 24.84 | plain anew   995.2 / 24.40
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    13.2 /  0.68 | F1   449.4 /  7.67 | F2   434.7 /  7.46
+    F1 against pub, from the set value: worse    8 better    0 mean   +447.8 worst  +2.70 best  +0.60
+    F1 against pub, from the plain law: worse    8 better    0 mean   +449.4 worst  +7.67 best  +1.54
+    F2 against pub, from the set value: worse    8 better    0 mean   +433.2 worst  +2.60 best  +0.57
+    F2 against pub, from the plain law: worse    8 better    0 mean   +434.7 worst  +7.46 best  +1.48
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.6 worst  +0.40 best  +0.11
+    F3 against pub, from the plain law: worse    8 better    0 mean    +13.2 worst  +0.68 best  +0.13
+    F1 against F3 , from the set value: worse    8 better    0 mean   +448.4 worst  +2.32 best  +0.48
+    F1 against F3 , from the plain law: worse    8 better    0 mean   +436.2 worst  +7.00 best  +1.41
+    F2 against F3 , from the set value: worse    8 better    0 mean   +433.8 worst  +2.21 best  +0.45
+    F2 against F3 , from the plain law: worse    8 better    0 mean   +421.5 worst  +6.78 best  +1.35
+    F1 against F2 , from the set value: worse    0 better    0 mean    +14.7 worst  +0.17 best  +0.02
+    F1 against F2 , from the plain law: worse    0 better    0 mean    +14.7 worst  +0.21 best  +0.04
+safe 30 1.0 s FiltT 2        one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1689.7 / 25.93 | F3  1670.8 / 26.82 | F1  2188.4 / 28.66 | F2  1939.4 / 28.57 | plain  1728.8 / 24.84 | plain anew   995.2 / 24.40
+    level FROM THE PLAIN LAW (its filter goes on):  pub   485.1 / 10.02 | F3   140.7 /  5.11 | F1   461.2 /  9.26 | F2   402.9 /  9.05
+    F1 against pub, from the set value: worse   36 better   13 mean   +498.7 worst  +3.98 best  -5.59
+    F1 against pub, from the plain law: worse   22 better   26 mean    -23.9 worst  +7.69 best  -6.45
+    F2 against pub, from the set value: worse   34 better   13 mean   +249.7 worst  +3.24 best  -5.73
+    F2 against pub, from the plain law: worse   20 better   28 mean    -82.2 worst  +7.48 best  -7.47
+    F3 against pub, from the set value: worse   21 better   20 mean    -18.9 worst  +1.14 best  -7.67
+    F3 against pub, from the plain law: worse    6 better   42 mean   -344.4 worst  +3.06 best  -9.61
+    F1 against F3 , from the set value: worse   48 better    0 mean   +517.6 worst  +3.11 best  +0.43
+    F1 against F3 , from the plain law: worse   48 better    0 mean   +320.5 worst  +6.80 best  +0.51
+    F2 against F3 , from the set value: worse   32 better    0 mean   +268.6 worst  +2.22 best  +0.00
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +262.2 worst  +6.66 best  +0.00
+    F1 against F2 , from the set value: worse   16 better    0 mean   +249.0 worst  +3.11 best  +0.00
+    F1 against F2 , from the plain law: worse   18 better    0 mean    +58.3 worst  +2.70 best  +0.00
+safe 30 1.0 s FiltT 2        two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1783.9 / 26.74 | F3  1808.9 / 27.04 | F1  2773.6 / 38.95 | F2  2192.4 / 38.89 | plain  1728.8 / 24.84 | plain anew   995.2 / 24.40
+    level FROM THE PLAIN LAW (its filter goes on):  pub   930.9 / 16.08 | F3  1157.3 / 16.31 | F1  2194.0 / 29.10 | F2  1551.9 / 28.98
+    F1 against pub, from the set value: worse   41 better    7 mean   +989.7 worst +22.30 best  -0.90
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1263.2 worst +23.09 best  +1.66
+    F2 against pub, from the set value: worse   35 better    9 mean   +408.5 worst +12.15 best  -0.90
+    F2 against pub, from the plain law: worse   48 better    0 mean   +621.0 worst +12.90 best  +0.93
+    F3 against pub, from the set value: worse   14 better    9 mean    +25.0 worst  +4.55 best  -0.90
+    F3 against pub, from the plain law: worse   27 better    0 mean   +226.4 worst  +7.54 best  -0.02
+    F1 against F3 , from the set value: worse   43 better    0 mean   +964.7 worst +18.19 best  -0.36
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1036.8 worst +19.06 best  +1.52
+    F2 against F3 , from the set value: worse   31 better    0 mean   +383.5 worst +11.85 best  -0.03
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +394.6 worst +12.68 best  +0.00
+    F1 against F2 , from the set value: worse   24 better    0 mean   +581.2 worst +14.53 best  -0.36
+    F1 against F2 , from the plain law: worse   28 better    0 mean   +642.2 worst +15.36 best  +0.00
+safe 30 1.0 s FiltT 5        none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1357.0 / 24.91 | F3  1356.7 / 25.30 | F1  2133.0 / 27.86 | F2  2114.0 / 27.74 | plain  1357.0 / 24.91 | plain anew   960.5 / 24.40
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    17.7 /  0.96 | F1   784.0 / 14.58 | F2   764.9 / 14.28
+    F1 against pub, from the set value: worse    8 better    0 mean   +776.0 worst  +3.30 best  +0.65
+    F1 against pub, from the plain law: worse    8 better    0 mean   +784.0 worst +14.58 best  +2.70
+    F2 against pub, from the set value: worse    8 better    0 mean   +756.9 worst  +3.13 best  +0.62
+    F2 against pub, from the plain law: worse    8 better    0 mean   +764.9 worst +14.28 best  +2.61
+    F3 against pub, from the set value: worse    0 better    0 mean     -0.3 worst  +0.40 best  +0.12
+    F3 against pub, from the plain law: worse    8 better    0 mean    +17.7 worst  +0.96 best  +0.18
+    F1 against F3 , from the set value: worse    8 better    0 mean   +776.3 worst  +2.94 best  +0.54
+    F1 against F3 , from the plain law: worse    8 better    0 mean   +766.3 worst +13.63 best  +2.52
+    F2 against F3 , from the set value: worse    8 better    0 mean   +757.2 worst  +2.77 best  +0.50
+    F2 against F3 , from the plain law: worse    8 better    0 mean   +747.2 worst +13.32 best  +2.44
+    F1 against F2 , from the set value: worse    0 better    0 mean    +19.1 worst  +0.22 best  +0.02
+    F1 against F2 , from the plain law: worse    0 better    0 mean    +19.1 worst  +0.30 best  +0.05
+safe 30 1.0 s FiltT 5        one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1335.8 / 25.76 | F3  1331.2 / 26.60 | F1  2144.6 / 28.97 | F2  1823.9 / 28.85 | plain  1357.0 / 24.91 | plain anew   960.5 / 24.40
+    level FROM THE PLAIN LAW (its filter goes on):  pub   252.9 /  4.87 | F3    96.0 /  5.09 | F1   795.6 / 16.30 | F2   585.0 / 16.00
+    F1 against pub, from the set value: worse   45 better    0 mean   +808.8 worst  +4.26 best  -0.03
+    F1 against pub, from the plain law: worse   44 better    0 mean   +542.7 worst +14.24 best  -0.19
+    F2 against pub, from the set value: worse   42 better    0 mean   +488.1 worst  +4.10 best  -0.03
+    F2 against pub, from the plain law: worse   30 better   16 mean   +332.1 worst +13.94 best  -3.04
+    F3 against pub, from the set value: worse   20 better   17 mean     -4.7 worst  +1.33 best  -1.37
+    F3 against pub, from the plain law: worse    6 better   41 mean   -156.9 worst  +3.03 best  -4.33
+    F1 against F3 , from the set value: worse   48 better    0 mean   +813.4 worst  +3.22 best  +0.50
+    F1 against F3 , from the plain law: worse   48 better    0 mean   +699.6 worst +13.26 best  +2.01
+    F2 against F3 , from the set value: worse   32 better    0 mean   +492.7 worst  +2.95 best  +0.00
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +489.0 worst +13.26 best  +0.00
+    F1 against F2 , from the set value: worse   16 better    0 mean   +320.7 worst  +3.22 best  +0.00
+    F1 against F2 , from the plain law: worse   17 better    0 mean   +210.6 worst +10.92 best  +0.00
+safe 30 1.0 s FiltT 5        two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1357.1 / 26.07 | F3  1334.9 / 26.60 | F1  2731.2 / 40.50 | F2  2014.6 / 40.46 | plain  1357.0 / 24.91 | plain anew   960.5 / 24.40
+    level FROM THE PLAIN LAW (its filter goes on):  pub   467.0 /  8.86 | F3   563.7 /  9.28 | F1  2122.8 / 34.02 | F2  1280.6 / 33.92
+    F1 against pub, from the set value: worse   42 better    6 mean  +1374.1 worst +28.05 best  -1.08
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1655.8 worst +30.08 best  +3.04
+    F2 against pub, from the set value: worse   30 better   13 mean   +657.5 worst +23.58 best  -0.71
+    F2 against pub, from the plain law: worse   48 better    0 mean   +813.5 worst +25.07 best  +0.59
+    F3 against pub, from the set value: worse    8 better   13 mean    -22.2 worst  +1.94 best  -0.71
+    F3 against pub, from the plain law: worse   28 better    0 mean    +96.7 worst  +3.58 best  -0.01
+    F1 against F3 , from the set value: worse   42 better    2 mean  +1396.3 worst +27.70 best  -0.76
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1559.1 worst +29.31 best  +2.80
+    F2 against F3 , from the set value: worse   30 better    0 mean   +679.7 worst +23.36 best  -0.29
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +716.8 worst +24.96 best  +0.00
+    F1 against F2 , from the set value: worse   24 better    2 mean   +716.7 worst +21.29 best  -0.76
+    F1 against F2 , from the plain law: worse   28 better    0 mean   +842.2 worst +22.14 best  +0.00
+safe 30 1.0 s FiltT 10       none (   8 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1196.2 / 25.29 | F3  1200.4 / 25.68 | F1  2060.9 / 28.22 | F2  2041.2 / 28.11 | plain  1196.2 / 25.29 | plain anew   905.8 / 24.40
+    level FROM THE PLAIN LAW (its filter goes on):  pub     0.0 /  0.00 | F3    26.3 /  0.98 | F1   897.0 / 18.83 | F2   877.1 / 18.47
+    F1 against pub, from the set value: worse    8 better    0 mean   +864.7 worst  +3.28 best  +0.65
+    F1 against pub, from the plain law: worse    8 better    0 mean   +897.0 worst +18.83 best  +3.15
+    F2 against pub, from the set value: worse    8 better    0 mean   +844.9 worst  +3.13 best  +0.64
+    F2 against pub, from the plain law: worse    8 better    0 mean   +877.1 worst +18.47 best  +3.06
+    F3 against pub, from the set value: worse    0 better    0 mean     +4.2 worst  +0.40 best  +0.11
+    F3 against pub, from the plain law: worse    8 better    0 mean    +26.3 worst  +0.98 best  +0.19
+    F1 against F3 , from the set value: worse    8 better    0 mean   +860.5 worst  +2.92 best  +0.54
+    F1 against F3 , from the plain law: worse    8 better    0 mean   +870.7 worst +17.85 best  +2.96
+    F2 against F3 , from the set value: worse    8 better    0 mean   +840.7 worst  +2.76 best  +0.52
+    F2 against F3 , from the plain law: worse    8 better    0 mean   +850.8 worst +17.49 best  +2.87
+    F1 against F2 , from the set value: worse    0 better    0 mean    +19.8 worst  +0.21 best  +0.02
+    F1 against F2 , from the plain law: worse    0 better    0 mean    +19.9 worst  +0.36 best  +0.05
+safe 30 1.0 s FiltT 10       one  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1192.5 / 26.08 | F3  1192.0 / 26.91 | F1  2072.1 / 29.31 | F2  1750.3 / 29.21 | plain  1196.2 / 25.29 | plain anew   905.8 / 24.40
+    level FROM THE PLAIN LAW (its filter goes on):  pub   140.8 /  2.71 | F3    66.8 /  4.97 | F1   908.2 / 20.70 | F2   634.8 / 20.35
+    F1 against pub, from the set value: worse   48 better    0 mean   +879.6 worst  +4.09 best  +0.22
+    F1 against pub, from the plain law: worse   48 better    0 mean   +767.4 worst +18.62 best  +1.69
+    F2 against pub, from the set value: worse   42 better    0 mean   +557.7 worst  +3.94 best  +0.13
+    F2 against pub, from the plain law: worse   32 better   15 mean   +494.0 worst +18.27 best  -1.48
+    F3 against pub, from the set value: worse   17 better   15 mean     -0.6 worst  +1.18 best  -0.70
+    F3 against pub, from the plain law: worse    7 better   40 mean    -74.0 worst  +2.89 best  -2.15
+    F1 against F3 , from the set value: worse   48 better    0 mean   +880.1 worst  +3.09 best  +0.52
+    F1 against F3 , from the plain law: worse   48 better    0 mean   +841.4 worst +17.45 best  +2.70
+    F2 against F3 , from the set value: worse   32 better    0 mean   +558.3 worst  +2.92 best  +0.00
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +568.0 worst +17.45 best  +0.00
+    F1 against F2 , from the set value: worse   16 better    0 mean   +321.9 worst  +3.07 best  +0.00
+    F1 against F2 , from the plain law: worse   18 better    0 mean   +273.4 worst +16.10 best  +0.00
+safe 30 1.0 s FiltT 10       two  (  48 rows)
+    level FROM THE SET VALUE (mean %*s / largest %): pub  1194.8 / 26.43 | F3  1193.1 / 26.91 | F1  2665.1 / 42.34 | F2  1958.6 / 42.34 | plain  1196.2 / 25.29 | plain anew   905.8 / 24.40
+    level FROM THE PLAIN LAW (its filter goes on):  pub   244.5 /  5.17 | F3   292.1 /  5.61 | F1  2002.4 / 38.35 | F2  1125.6 / 38.26
+    F1 against pub, from the set value: worse   42 better    4 mean  +1470.3 worst +29.72 best  -1.45
+    F1 against pub, from the plain law: worse   48 better    0 mean  +1757.9 worst +35.85 best  +3.72
+    F2 against pub, from the set value: worse   30 better    9 mean   +763.8 worst +28.11 best  -0.62
+    F2 against pub, from the plain law: worse   48 better    0 mean   +881.2 worst +33.09 best  +0.36
+    F3 against pub, from the set value: worse    6 better    9 mean     -1.7 worst  +1.39 best  -0.62
+    F3 against pub, from the plain law: worse   28 better    1 mean    +47.6 worst  +2.15 best  -0.26
+    F1 against F3 , from the set value: worse   42 better    4 mean  +1472.0 worst +29.30 best  -1.21
+    F1 against F3 , from the plain law: worse   48 better    0 mean  +1710.3 worst +35.97 best  +3.37
+    F2 against F3 , from the set value: worse   30 better    1 mean   +765.5 worst +27.78 best  -0.74
+    F2 against F3 , from the plain law: worse   32 better    0 mean   +833.5 worst +33.14 best  +0.00
+    F1 against F2 , from the set value: worse   24 better    3 mean   +706.5 worst +25.30 best  -1.21
+    F1 against F2 , from the plain law: worse   28 better    0 mean   +876.8 worst +26.68 best  +0.00
+

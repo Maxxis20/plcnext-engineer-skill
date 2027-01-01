@@ -1,0 +1,18 @@
+made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+5. A call one or two task cycles late (no pause), open loop, against the plain law with the true time; TS given = the task; published = the blocks of devlib-pub-5a46fc4, new = src/
+task 1.0 s, 1 missing, Td 10.0, PV +0.7 %/s: published  -13.25 new  -13.25 points
+task 1.0 s, 1 missing, Td 10.0, PV -0.7 %/s: published  +13.25 new  +13.25 points
+task 1.0 s, 1 missing, Td  0.0, PV +0.7 %/s: published   +0.75 new   +0.75 points
+task 1.0 s, 1 missing, Td  0.0, PV -0.7 %/s: published   -0.75 new   -0.75 points
+task 1.0 s, 2 missing, Td 10.0, PV +0.7 %/s: published  -26.46 new  -26.46 points
+task 1.0 s, 2 missing, Td 10.0, PV -0.7 %/s: published  +26.46 new  +26.46 points
+task 1.0 s, 2 missing, Td  0.0, PV +0.7 %/s: published   +1.54 new   +1.54 points
+task 1.0 s, 2 missing, Td  0.0, PV -0.7 %/s: published   -1.54 new   -1.54 points
+task 0.5 s, 1 missing, Td 10.0, PV +0.7 %/s: published   -8.97 new   -8.97 points
+task 0.5 s, 1 missing, Td 10.0, PV -0.7 %/s: published   +8.97 new   +8.97 points
+task 0.5 s, 1 missing, Td  0.0, PV +0.7 %/s: published   +0.36 new   +0.36 points
+task 0.5 s, 1 missing, Td  0.0, PV -0.7 %/s: published   -0.36 new   -0.36 points
+task 0.5 s, 2 missing, Td 10.0, PV +0.7 %/s: published  -17.93 new  -17.93 points
+task 0.5 s, 2 missing, Td 10.0, PV -0.7 %/s: published  +17.93 new  +17.93 points
+task 0.5 s, 2 missing, Td  0.0, PV +0.7 %/s: published   +0.74 new   +0.74 points
+task 0.5 s, 2 missing, Td  0.0, PV -0.7 %/s: published   -0.74 new   -0.74 points

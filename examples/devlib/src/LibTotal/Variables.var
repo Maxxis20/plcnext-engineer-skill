@@ -13,7 +13,7 @@ VAR_INPUT
     Preset : REAL;                  (* > 0: Done while TotalDay is at or above it (a batch quantity); 0 = none *)
     RollOver : DINT := 1000000;     (* whole units: Total starts again at 0 here and Rolls counts it *)
     PulseQty : REAL := 10.0;        (* units per pulse of the output Pulse; 0 = no pulses *)
-    TS : REAL := 0.1;               (* cycle time of the calling task, s: exactly it (larger: timers run fast; smaller: every delay runs slow) *)
+    TS : REAL;                      (* s per call: 0 (default) the true time, measured by the block; given: that number, at most 30 s *)
 END_VAR
 
 VAR_IN_OUT
@@ -55,6 +55,30 @@ VAR
     zSub : BOOL;
     zLow : BOOL;
     zBadOld : BOOL;
+    (* the step of this call: written by steps.py *)
+    zCTon : TON;                    (* the real time between calls *)
+    zCEt : TIME;
+    zCEtOld : TIME;
+    zCEtOl2 : TIME;                 (* its second copy: one written from outside cannot hide a pause *)
+    zCDt : REAL;                    (* s of real time since the last call *)
+    zCIv1 : REAL;                   (* s: the real time between the last calls, newest first *)
+    zCIv2 : REAL;
+    zCIv3 : REAL;
+    zCUsu : REAL;                   (* the usual step: the longest of the three *)
+    zCDtMs : DINT;                  (* the same in whole ms, for the pause test *)
+    zCMs1 : DINT;
+    zCMs2 : DINT;
+    zCMs3 : DINT;
+    zCUsMs : DINT;
+    zCGap : BOOL;                   (* this call comes after a pause in the calls *)
+    zCGiven : BOOL;                 (* TS is given: it counts as the pin *)
+    zCTsLim : BOOL;                 (* TS above 30 s, or between 0 and 0.0005 s: ParLim *)
+    zCPin : REAL;
+    zCyc : REAL;                    (* s: the step this call counts, for every time of the block *)
+    zCycOld : REAL;                 (* the step of the call before *)
+    zCLeast : REAL;                 (* ParLim only: the shorter of this step and the one before, less 5 % *)
+    zCRan : BOOL;                   (* the block was called before *)
+    (* end of the step of this call *)
 END_VAR
 
 VAR RETAIN
@@ -81,7 +105,7 @@ VAR RETAIN
     zgSubstVal : REAL := 0.0;
     zgPreset : REAL := 0.0;
     zgPulseQty : REAL := 10.0;
-    zgTS : REAL := 0.1;
+    zgTS : REAL := 0.0;
     zgOpReset : BOOL;
     ziOpReset : BOOL;
     zgOpAck : BOOL;

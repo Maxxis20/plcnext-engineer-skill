@@ -1,0 +1,142 @@
+00:59:36
+== T1 (controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10))
+  ok   steps 1 -> 2 -> 3 -> 4 in order                              1234  [= 1234]
+  ok   Ku                                                           6.698  [5.5..11.0]
+  ok   Tu, s                                                        47.8  [36.0..56.0]
+  ok   PV inside Sp +- 5 % of span: highest, %                      51.97  [..55.0]
+  ok   PV inside Sp +- 5 % of span: lowest, %                       48.036  [45.0..]
+  ok   finished within 10 min (Start to Result), s                  234.3  [..600.0]
+T1 PASS
+== T2 (controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10))
+  ok   steps 1 -> 2 -> 3 -> 4 in order                              1234  [= 1234]
+  ok   Ku                                                           2.638  [1.9..3.8]
+  ok   Tu, s                                                        19.8  [17.0..27.0]
+  ok   PV inside Sp +- 5 % of span: highest, %                      54.85  [..55.0]
+  ok   PV inside Sp +- 5 % of span: lowest, %                       45.116  [45.0..]
+  ok   finished within 10 min (Start to Result), s                  114.8  [..600.0]
+T2 PASS
+== T3 (controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10))
+  ok   output change at the relay start = d, |J0| - d, %            0.0  [..0.1]
+  ok   first PID output after the hand-back - Out0, %               0.0  [..1.0]
+  ok   Kp untouched                                                 2.0  [= 2.0]
+  ok   Ti untouched                                                 120.0  [= 120.0]
+  ok   Td untouched                                                 0.0  [= 0.0]
+  ok   PID in Auto again                                            2  [= 2]
+  ok   PID no longer tracks                                         False  [= False]
+T3 PASS
+== T4 (controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10))
+  ok   result reached                                               4  [= 4]
+  ok   Apply: Kp = proposal                                         0.0  [= 0.0]
+  ok   Apply: Ti = proposal                                         0.0  [= 0.0]
+  ok   Apply: old values kept (Undo possible)                       True  [= True]
+  ok   overshoot on a 10 % set value step, % of the step            0.0  [..5.0]
+  ok   inside +- 0.5 % of span within 6 Tu (287 s), s               201.803  [..286.5999984741211]
+  ok   no lasting oscillation: inside the band for the rest of 576 s 374.203  [286.5989984741211..]
+T4 PASS
+== T5 (controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10))
+  ok   result reached                                               4  [= 4]
+  ok   Apply: Kp = proposal                                         0.0  [= 0.0]
+  ok   Apply: Ti = proposal                                         0.0  [= 0.0]
+  ok   Apply: old values kept (Undo possible)                       True  [= True]
+  ok   overshoot on a 10 % set value step, % of the step            16.773  [..25.0]
+  ok   inside +- 0.5 % of span within 3 Tu (143 s), s               80.499  [..143.29999923706055]
+  ok   no lasting oscillation: inside the band for the rest of 576 s 495.507  [286.5989984741211..]
+T5 PASS
+== T6 (controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10))
+  ok   before: overshoot with 2.0 / 120 s, % of the step (about 23 expected) 22.842  [15.0..35.0]
+  ok   result reached                                               4  [= 4]
+  ok   Apply: Kp = proposal                                         0.0  [= 0.0]
+  ok   Apply: Ti = proposal                                         0.0  [= 0.0]
+  ok   Apply: old values kept (Undo possible)                       True  [= True]
+  ok   overshoot on a 10 % set value step, % of the step            0.0  [..5.0]
+  ok   inside +- 0.5 % of span within 6 Tu (119 s), s               112.899  [..118.80000686645508]
+  ok   no lasting oscillation: inside the band for the rest of 402 s 289.116  [118.79900686645507..]
+  note: recorder clock when the step is first seen, model s (includes at most one read): two writes as before [5.0, 5.0, 5.0], one write now [1.0, 1.0]
+  note: picture: img/T6-before-after-rest.png (bench controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10))
+T6 PASS
+== T7 (controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10))
+  note: gain x 5 around the working point does not reach the guard: the relay oscillation settles at about a = 1.96 x 5 x 0.83 = 8.1 % < 10 % and the test ends in a valid Result (Ku about Ku(A) / 5). Recorded as part a; the guard itself is proven with gain x 8 (part b)
+  ok   x 5: no guard crossing while the tuner drove, largest error % (guard 10) 8.148  [..10.0]
+  ok   x 5: Result (the tuner measured the changed plant)           4  [= 4]
+  ok   x 5: Ku about Ku(A) / 5 = 1.34 (relay reads low on the safe side) 1.59  [1.0..1.8]
+  ok   x 5: tuning untouched (nothing applied)                      2.0  [= 2.0]
+  ok   x 8: Aborted                                                 9  [= 9]
+  ok   x 8: reason 3 PV guard                                       3  [= 3]
+  ok   x 8: crossing seen, s since REC                              116.799  [0.001..]
+  ok   x 8: abort after the crossing, s                             0.0  [0.0..1.0]
+  ok   x 8: first PID output after the hand-back - Out0, %          0.0  [..1.0]
+  ok   x 8: Kp untouched                                            2.0  [= 2.0]
+  ok   x 8: Ti untouched                                            120.0  [= 120.0]
+T7 PASS
+== T8 (controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10))
+  ok   Aborted                                                      9  [= 9]
+  ok   reason 4 no oscillation (time-out)                           4  [= 4]
+  ok   at TMax 240 s (+- 1 cycle), RunT                             240.0  [239.85..240.25]
+  ok   first PID output after the hand-back - Out0, %               0.0  [..1.0]
+  ok   Kp untouched                                                 2.0  [= 2.0]
+T8 PASS
+== T9 (controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10))
+  ok   Abort button: Aborted                                        9  [= 9]
+  ok   reason 1 operator                                            1  [= 1]
+  ok   first PID output after the hand-back - Out0, %               0.0  [..1.0]
+  ok   Man in mid-test: Aborted                                     9  [= 9]
+  ok   reason 5 mode changed                                        5  [= 5]
+  ok   the tuner no longer drives (no tracking)                     False  [= False]
+  ok   the operator's manual output 40 % stands after 30 s          40.0  [39.99..40.01]
+  ok   still in Man                                                 1  [= 1]
+T9 PASS
+== T10 (controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10))
+  ok   Aborted                                                      9  [= 9]
+  ok   reason 2 PV bad                                              2  [= 2]
+  ok   the tuner no longer drives                                   False  [= False]
+  ok   the PID holds its output (BadAct 0) for 20 s, change %       0.0  [..0.001]
+T10 PASS
+== T11 (controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10))
+  ok   Result                                                       4  [= 4]
+  ok   noise measured, % of span (0.3 injected)                     0.307  [0.2..0.35]
+  ok   h = 3 x the measured noise, %                                0.921  [0.6..1.05]
+  ok   no half cycle shorter than L = 10 s, shortest                25.8  [10.0..]
+  ok   Ku                                                           5.779  [4.4..13.75]
+  ok   Tu, s                                                        52.733  [28.8..70.0]
+T11 PASS
+== T12 (controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10))
+  ok   Out0 95 %: Out0                                              94.931  [94.5..95.5]
+  ok   Out0 95 %: d cut to 5 %                                      5.069  [4.4..5.6]
+  ok   Out0 95 %: test runs to Result                               4  [= 4]
+  ok   Out0 99 %: start refused, reason 14 output too near its limit 14  [= 14]
+  ok   Out0 99 %: stays Idle, nothing driven                        (0, False)  [= (0, False)]
+  ok   Out0 99 %: event 'refused' logged                            4  [= 4]
+  ok   d 3 %: Aborted with reason 10 (swing under twice the hysteresis), no proposal (9, 10)  [= (9, 10)]
+  ok   d 3 %: the last result stays as it was (Ku)                  0.0  [= 0.0]
+  ok   Apply after an abort: refused, Kp / Ti / Undo values unchanged (0.0, 0.0, False, 0.0, 9)  [= (0.0, 0.0, False, 0.0, 9)]
+  ok   reverse copy: steps 1 -> 2 -> 3 -> 4 in order                1234  [= 1234]
+  ok   reverse copy: Ku                                             6.697  [5.5..11.0]
+  ok   reverse copy: Tu, s                                          47.8  [36.0..56.0]
+  ok   reverse copy: PV inside Sp +- 5 % of span: highest, %        51.969  [..55.0]
+  ok   reverse copy: PV inside Sp +- 5 % of span: lowest, %         48.036  [45.0..]
+  ok   reverse copy: finished within 10 min (Start to Result), s    258.2  [..600.0]
+  ok   Apply: Kp = proposal                                         0.0  [= 0.0]
+  ok   Apply: Undo holds the original Kp 2.0 / Ti 120 s             (2.0, 120.0)  [= (2.0, 120.0)]
+  ok   second Apply (Idle): refused, Undo still holds Kp 2.0 / Ti 120 s (0, 0.0, 2.0, 120.0)  [= (0, 0.0, 2.0, 120.0)]
+  ok   restart keeps KU                                             0.0  [= 0.0]
+  ok   restart keeps TU                                             0.0  [= 0.0]
+  ok   restart keeps AMP                                            0.0  [= 0.0]
+  ok   restart keeps PKP                                            0.0  [= 0.0]
+  ok   restart keeps PTI                                            0.0  [= 0.0]
+  ok   restart keeps PTD                                            0.0  [= 0.0]
+  ok   restart keeps VALID                                          True  [= True]
+  ok   restart keeps KP                                             0.0  [= 0.0]
+  ok   restart keeps TI                                             0.0  [= 0.0]
+  ok   restart keeps OKP                                            0.0  [= 0.0]
+  ok   restart keeps OTI                                            0.0  [= 0.0]
+  ok   restart keeps HASOLD                                         True  [= True]
+  ok   restart keeps TDATE                                          20261231  [= 20261231]
+  ok   restart keeps TTIME                                          2319  [= 2319]
+  ok   restart keeps RULE                                           1  [= 1]
+  ok   Undo: Kp back to 2.0                                         2.0  [= 2.0]
+  ok   Undo: Ti back to 120 s                                       120.0  [= 120.0]
+  ok   Undo: one level only (no second Undo)                        False  [= False]
+T12 PASS
+T1 PASS T2 PASS T3 PASS T4 PASS T5 PASS T6 PASS T7 PASS T8 PASS T9 PASS T10 PASS T11 PASS T12 PASS
+exit 0
+01:21:03

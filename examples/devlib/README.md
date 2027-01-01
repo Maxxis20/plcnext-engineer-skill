@@ -1,10 +1,248 @@
-# Device library 1.0 for PLCnext: MOTOR / VALVE / ANALOG / PID, VSD MOTOR / POSITIONING VALVE / TOTALISER, with faceplates
+# Device library 2.0.0 for PLCnext: MOTOR / VALVE / ANALOG / PID, VSD MOTOR / POSITIONING VALVE / TOTALISER, with faceplates
 
 Seven function block types for process devices with one shared faceplate per type, a small demo plant that uses
 them (15 devices: 8 of the plant, 7 free test instances), and the tests that prove them. Built from a written
 specification (pin tables, state logic, tests, page styles) and refined in several passes; "the task" below is
 that specification (its content is the full prompt in `PROMPT.md`). Example prompt:
 [PROMPT.md](PROMPT.md).
+
+
+## 2.0.0: the common form of 2026-12-31 — BREAKING CHANGE
+
+**Breaking change: the default of `TS` goes from 0.1 to 0. `TS` 0 means the true time**: every block measures the
+time since its last call and counts that (`steps.py` writes the same section, "the step of this call", into all seven
+blocks). A block whose `TS` was left unwired counted 0.1 s per call in 1.x, whatever its task; in 2.0.0 it counts the
+task. In a 0.1 s task nothing changes but the first call of a block, which counts 0 where 1.x counted 0.1 s; from the
+second call on the step is the task's (`secondcall.py` K1..K4: a motor's feedback fault, `FbTime` 1.0 s from the
+first call, comes 1.1 s after the command in a 0.1 s task and 1.5 s in a 0.5 s task, as in 1.x with `TS` = the task); in a slower task every time of the block (I, D, filter, delays, run hours,
+totals) runs at its true speed now, where it ran 5 or 10 times too slow before; but a pause counts at most the
+usual step, at least 1 s, and a total or the run hours lose the rest of the gap ("Not tested, not proven").
+Since the first call counts 0, a motor parameter that is limited against the step (`FbLoss` 1.0 s in a 2 s task)
+shows `ParLim` from the second call, one call later than 1.x with `TS` given.
+**Run hours repaired:** `LibMotor` and `LibMotorVsd` paid out at most one second of run time per call, so in a task
+slower than 1 s their run hours ran slow by the factor of the task (100 calls of 2 s: 100 s of run hours); they now
+pay whole seconds, as `LibTotal` pays whole units (`secondcall.py` K7: 1, 2 and 5 s tasks and a pause, 6 of its 8
+rows fail on the blocks before, `results/secondcall-before-runhours.txt`; the two rows of the 1 s task pass there
+too and are guards). 1.x has the same fault with a given `TS`
+above 1 s: a known fault of that version (`runhours.py`, record `results/runhours-1.x.txt`, offline on the blocks
+published as 1.x; the same script on these blocks: `results/runhours.txt`). **The controller:** 2.0.0 runs on a
+Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records, which were
+made on a Virtual PLCnext Control 2000 with firmware 2026.6.1: the same type, another host and another firmware patch.
+The side by side rows (published 1.x beside 2.0.0 beside the plain law, in one task of one controller) carry the
+comparison across. Records of 2.0.0: `results/2.0.0/`; every other controller record in this README belongs to a 1.x
+build. Every 2.0.0 controller record is of the sources as published here, run on 2027-01-01 on the virtual
+controller, each naming the build and the sources and blocks fingerprints the controller itself reports. The repair
+of the run hours (below) changed `LibMotor` and `LibMotorVsd` after the runs of 2026-12-31, so every controller record
+of 2.0.0 was made again on the repaired blocks (the ones before are not shipped):
+
+- the suite, 70 of 71 at the first run (build `DEVLIB_014552`, sources `6120fd6b175c`, blocks `1ffa35068b0a`, 01:50
+  to 02:53; `results/2.0.0/tests.log`). A4B failed (`A4B.json`, kept as it is): the cockpit's warm start did not
+  take. Every sample carries the controller time `t` (`M.UPMS`, counted from the start of the program, not
+  retained); it read 22.4 s before the first warm start and 41.9 s after it, going on, so the program never
+  restarted and its first-call capture still held the start of the build. A4B alone, run again at 02:56 on the same
+  build, passed (`A4B-rerun.json`; `t` 583.7 s before, 23.5 s after). A4C of the same run passed without a restart
+  as well (`t` 524.5 s after its warm start, more than 438.7 s before it): its warm-start part proves nothing there.
+  Since then `warmstart()` in `tests.py` proves each start: it sets the plain test variable `T_BIG` (not retained,
+  initial value 10.0, read only by the infinity hooks) to 11.0 before the start and needs 10.0 after it; a start
+  that did not happen ends the test in error under that name, never as a block row (expectation
+  `results/2.0.0/warmstart-expect.txt`, committed before the run). A drop of `t`
+  proves a start (`t` is not retained and only counts up), but a missing drop does not prove a missing start: after
+  a slow start the time before the next one can be shorter than the time after it (the failing run read 4.9 s after
+  one start). `T_BIG` proves a start either way. A4B and A4C with the proof, build `DEVLIB_043207` (the same sources), 04:35 to 04:46: both pass, `T_BIG`
+  10.0 after each of the three warm starts (`results/2.0.0/rerun-warmstart/`);
+- the bench, 64 of 64 (test build `DEVLIB_COMMON=1`, `DEVLIB_025729`, sources `ec35aa138b32`, blocks
+  `27dadd0cc2ff`: not the shipped `1ffa35068b0a`, because this build adds the published 1.x blocks beside them as
+  `Lib*Pub`; `results/commonbench-ec35aa138b32.txt`), against the expectation committed before the run. That file is stored
+  with 9 significant digits, and the run read it as shipped: the rounding is at most half a unit of the ninth digit,
+  the limits are 0.05 and more;
+- the edge rows, 30 of 30 (test build `DEVLIB_EDGE=1`, `DEVLIB_042727`, sources `dfbc2bf25563`,
+  `results/edgebench-dfbc2bf25563.txt`);
+- over OPC UA, with the controller's OPC UA server switched on for them from 04:48 to 05:22, records until 05:21:
+  `SBS`, `JMP`, `WRI`, `WRN`, `WR2`, `WRT` (`sidebyside.py`), `A4D` (`memtest.py`) and `A6M` (`midtest.py`) pass
+  (test build `OPCUA_VISIBILITY=all DEVLIB_REF=1`, `DEVLIB_044801`, sources `1d1e02474385`, blocks
+  `76d700032f08`). A4D's warm start is proven (`T_BIG` 10.0 after it; `t` 1544.9 s before, 19.5 s after): the
+  retained copy `zgKp` 2.7 over a warm start with `Kp` no number in every call is shown on the controller for 2.0.0,
+  which the 1.x record did not show ("Known fault of the records: A4D's warm start", below the result table);
+- `WRTC` (`wrtc.log`, 2026-12-31 21:46) stays from its own control build `DEVLIB_214029` (sources `aa39083c0512`,
+  blocks `3de8e5d0b9ad`, never published): that build carries the blocks from before the repair of the step and is
+  not touched by the run-hours repair.
+
+The first bench run of 2.0.0 (an earlier build, records not published) failed 11 of 64 rows: its pause test
+counted a gap of exactly three steps as a pause, since 3000 ms x 0.001 is 3.0000002 in a REAL, while the
+expectation, made in double, did not. Since then the block compares the step in whole ms.
+
+The logs of `results/2.0.0/`: `tests.log` (the suite), `ua.log` (`SBS` to `WRT`), `ua2.log` (`A4D`, `A6M`) and
+`wrtc.log` (`WRTC`, below). `tests.log` holds A4B's failed first run (above), `wrtc.log` must fail; the others
+hold no refused or failed run.
+
+**Rows that prove the repair** (they fail on a named build of 2.0.0 before it, never published):
+
+- `secondcall.py` (offline): 14 of its 25 rows fail on the sources before the repair
+  (`results/secondcall-before-repair.txt`; the rows were written and committed before the repair) and pass now
+  (`results/secondcall.txt`);
+- `WRT`: both copies of the time of the last call written 10 days ahead in one OPC UA request, on `TS` 0 instances
+  of the test build. On the control build (the same test build with the blocks before the repair, `WRTC`, record
+  `WRTC.json`) it fails: the controller gives the difference of the two times signed, -863999900 ms (no wrap),
+  the call counted -863999.9 s, `LibPid`'s output fell to 0, 50.7 points off its twin, and stayed there for the 5 s watched; `LibTotal`'s total
+  read -8639897 for one call. On the repaired blocks that call measures 0 ms and counts 0: the output stays with
+  its twin (0.007 points, the one call it did not count), the total never goes down, right after the write too,
+  and goes on counting the flow (48 units in the 4.9 s watched, at 10 per s). The first form
+  of this test watched instances whose `TS` is given (every plant instance gets the task) and could not fail on any
+  build; it was replaced;
+- the edge rows: 4 of the 30 count otherwise on the blocks before the repair (a pause in a task under 1 s: 1000
+  units where the true time is 51, 71, 351 or 400 ms): on the controller, the edge test build of sources
+  `22a854723c9d` / blocks `475b9acdb7fa` (build sources `3f1dd102e6f3`; record not published), and offline
+  `edgebench.py offline` on those sources gives the same four rows.
+
+**Rows that guard against a change** (no build fails them; they show the repair changed nothing there): the bench
+(64 rows; the blocks before the repair gave the same numbers within its limits), `startcheck.py`'s bounds of V5,
+and in `secondcall.py` the rows "ParLim never", the 1 s task, the 0.5 s motor rows, K7's rows of the 1 s task
+(`LibMotor` and `LibMotorVsd`: 100 s of run hours from 100 calls, right on the blocks before the repair too), the 5 s pause, the 9 s pause in
+a 2 s task and "after it". `latecorner.py`, `unwired.py`, `wrong2s.py`, `balance.py` and `prices.py` are records,
+without a verdict. The first line of an offline record names what it was made from: the sources and blocks
+fingerprints of `src/`, the port's, and `published blocks devlib-pub-6180be2`: the blocks published as 1.x, commit
+6180be2 of this repository (`devlib-pub-6180be2` is the author's name for that commit in the working repository
+the records were made in; `prices.py` row 5 names `devlib-pub-5a46fc4` the same way).
+
+Unwired `TS`, published 1.x (0.1 per call) beside 2.0.0 (`TS` 0), LibPid alone and behind LibAnalog (`FiltT` 2 s),
+set value 50, load +15 % at 20 s, level off the plain law with the true time (added up %*s / largest %), two
+plants, the worst of the two tunings (offline, port `commonport.py`, record `results/unwired-2.0.0.txt`):
+
+| task | alone, published | alone, 2.0.0 | behind LibAnalog, published | behind LibAnalog, 2.0.0 |
+|---|---|---|---|---|
+| 0.1 s | 0.0 / 0.00 | 0.0 / 0.00 | 0.0 / 0.00 | 1.25 / 0.014 |
+| 0.5 s | 1225.0 / 4.70 | 0.0 / 0.00 | 1247.1 / 4.57 | 6.28 / 0.070 |
+| 1 s | 1708.9 / 5.88 | 0.0 / 0.00 | 1793.4 / 5.63 | 12.61 / 0.145 |
+
+At 0.1 s LibPid alone is the published block to rounding (largest output difference 0.00, port beside the runner on
+the published sources). Behind LibAnalog it is not: the middle one of three raw values (below) costs one call of dead
+time, 0.014 % of level at most in this row. **Converting a block that relied on the default, in a task of T s:**
+either wire `TS := 0.1` (1.x as it was), or keep `TS` 0 and multiply `Ti`, `Td` and `FiltT` by T / 0.1 to keep the
+loop as it was tuned. For LibPid alone that gives the published output exactly (0.5 and 1 s, `Td` 0 and 10: largest
+difference 7E-15 points). **Behind LibAnalog it is not exact: up to 0.61 points of output at 0.5 s and 1.03 at 1 s**
+(offline, the same rows). The reason: 2.0.0 puts the middle one of three raw values in front of the filter, which
+1.x did not have. That middle delays the signal by one call, a call is the task's true time, and no tuning
+parameter scales it. The rows carry no further: delays, run hours and totals are times, not tunings, and count the true time between
+calls with `TS` 0, but for a pause: a pause call counts at most the usual step, at least 1 s, and the rest of the
+gap is lost to a total ("Not tested, not proven", below).
+
+**A given `TS`** (above 0.0005 s) is counted per call as in 1.x, limited to 30 s (above that: 30 s and `ParLim`).
+With a given `TS` a missed call still kicks D: Td 10 s, task 1 s, one call missing 13.3 points of output, two missing
+26.5 (`prices.py` row 5, offline; the same as 1.x). **`TS` 0 is the form to use**; give `TS` only where the block must
+count model time (the examples with a time warp).
+
+The step rules with `TS` 0: true time up to three and a half usual steps (the usual step: the longest of the last
+three); a later call is a pause and counts the usual step, at least 1 s, but never more than the true time: a delay
+may be late after a pause, never early (`secondcall.py` K6: in a 0.1 s task a pause of 0.4 s counts 0.4 s, one of
+5 s counts 1 s; in a 2 s task a pause of 9 s counts 2 s). Before any step is measured (the second call after a
+start) no call is a pause. A step is never negative. Compared in whole
+milliseconds: a pause when 2 x the gap > 7 x the usual step; a gap of up to 50 ms is never a pause; with a `TS` given
+the same comparison in whole ms. No call counts more than 30 s. The edge lies between two and three missed calls,
+where no real gap falls: at three steps, as in the first sources of 2.0.0, two missed calls were a pause or not by
+1 ms of the clock. Its price (`edgeprice.py`, `results/edgeprice.txt`, port, offline, 1620 rows; level peak from the
+set value, a gap of 3.01 to 3.49 steps against a pause there): `LibPid` WITHOUT `LibAnalog`, a task that hangs for 3
+to 3.5 steps and one wrong reading in the very next call: the block takes it with the true time, up to +3.06 % of
+the span at `Td` 10 (2 s task), +5.98 % at `Td` 30 (5 s task) and +4.54 % at `Td` 0 (5 s task); behind `LibAnalog`
+at most +0.04; with nothing wrong at most +0.04, except `LibPid` alone with `Td` 30 in a task of 5 s (+0.86). The
+same price is paid for every gap up to three steps. A long gap: the block holds the gap at 1E8 ms (27.8 h) before it
+multiplies, so the comparison stays inside 32 bits, and its timer stops at 20 days and starts again after 10, so
+the clock of the block never runs over: a gap longer than 10 days counts at least 10 days, a pause (offline rows of
+20 days, 24 d 20 h 31 min 24 s and 30 days: a pause, `results/edgebench-expect.txt`). `ParLim` compares a time with the
+shorter of this step and the step before, less 5 %. **The second call after a start counts the true time** (at most
+30 s): the block knows no usual step yet, so the call is no pause.
+
+**The price of the pause rule for calls that come late now and then: the output moves further off the plain law
+than in 1.x** (`startcheck.py` V5, offline, closed loop Kp 2, Ti 60, Td 20, plant 60 s, against the plain law with
+the true time). A 0.1 s task with every 4th call 1 s late: the output 7.3 off the plain law, published 1.x 6.1
+(further off); the PV 2.3, published 3.3 (better). A 0.1 s task held up 3 s at every 10th call: the output 19.1
+off, published 8.7 (more than twice as far off); the PV 2.56, published 3.64 (better). Why: a gap of 1 s or 3 s is
+ten or thirty usual steps, so it is a pause, and D stands still for two calls after each one. The checks hold these
+numbers as guards (output at most 1.25 x the published distance in the first pattern, 1.05 x 19.13 in the second,
+the PV not worse than published); the guards were set after the numbers were seen, so they keep the price from
+growing, they do not prove it small. The first pattern first failed an expectation of the plain law ("`TS` 0: the
+plain law within 0.01", output 7.84 off) on the sources before the repair (`22a854723c9d`, record
+`results/startcheck-2.0.0-before-repair-fail.txt`); the check was then written to say which patterns have pauses
+and to hold the price. Calls that alternate 1.1 / 0.9 s or
+1.9 / 0.1 s and a 1 s task with +-2 ms of jitter have no pause: there `TS` 0 is the plain law itself (within 0.01 of
+output).
+
+**Calls missing behind a load step: with three or more missing calls and a D part, 2.0.0 is further off than 1.x**
+(`commonport.py`, section "slow", record `results/commonport.txt`, offline; a load step of +15 % at 20 s, nothing
+wrong, 1, 2, 3 or 5 calls left out after it; 1.x with `TS` = the task, 2.0.0 with `TS` 0, both against the plain law
+on the same calls; numbers: output added up %*s / output largest % / level added up %*s / level largest %). 40 of
+192 rows are worse than 1.x. All 40 have `Td` 10 and 3 or 5 calls missing. A gap of 4 or 6 usual steps is a pause
+by the edge above, so D stands still for two calls after it, while I and P count the true time. Example, a 0.1 s
+task, three calls missing, `Td` 10, `LibPid` alone, integrating plant: 3.54 / 1.76 / 1.42 / 0.03 against
+1.03 / 0.55 / 0.42 / 0.01 published; behind `LibAnalog`: 1.07 / 0.47 / 0.38 / 0.01 against 0.40 / 0.29 / 0.07 / 0.00.
+The worst row: behind `LibAnalog`, a 1 s task, five calls missing, integrating: 27.0 %*s of output against 7.9.
+With one or two calls missing no row is worse: no pause, 2.0.0 is the plain law itself, 1.x is off it by its `TS`
+count. With `Td` 0 no row is worse either; with three or five missing in a 0.5 s or 1 s task 2.0.0 is off the plain
+law too (a pause counts 1 s, less than the gap; 1 s task, five missing: 11.58 %*s of output, the same as 1.x).
+
+What else is new in 2.0.0:
+- LibPid begins at once after a sensor fault (a): the first good call after the fault starts it. In 1.x it waited for
+  three good values.
+- After a pause and after a fault, D stands still for two good calls; the third starts from the middle one of the
+  three (e).
+- LibAnalog: the middle one of three RAW values in front of the filter. It keeps its values over a pause and over a
+  fault; `Bad` clears one call later than the signal. `FiltT` is 60 s at most (above: 60 s and `ParLim`).
+- The held output is the middle one of the last three, as in 1.x.
+- Sim (LibPid's loop-back) runs with the step of the call too, 30 s at most: at 30 s the closed Sim loop still swings
+  to the output limits at Kp 1 and above (PV +-40 %) and settles at Kp 0.5; 1.x at its 59 s limit swung +-2480 %
+  at every Kp tried (offline).
+
+**The price of the raw middle, and its gain** (offline, `balance.py`, record `results/balance.txt`; behind
+LibAnalog, against the published blocks, every state at 0.1 / 0.5 / 1 s; level added up as the mean difference per
+row in %*s, worst peak in %):
+
+| state | nothing wrong: cost, mean | worst peak | one wrong reading: gain, mean |
+|---|---|---|---|
+| first call after a start | +0.7 / +2.9 / +4.1 | +0.26 | -168 / -257 / -233 |
+| fault, output held | +0.4 / +2.7 / +7.7 | +0.62 | -200 / -355 / -409 |
+| fault, safe value | +0.9 / +5.1 / +8.0 | **+0.85** | -169 / -294 / -338 |
+| Man to Auto | +0.9 / +4.5 / +8.9 | +0.25 | -4.2 / -9.5 / -13.2 |
+| tracking to Auto | +0.9 / +4.5 / +8.9 | +0.25 | -4.2 / -9.5 / -13.2 |
+| pause in Auto | -0.4 / +0.3 / +2.1 | +0.24 | -11 / -31 / -48 |
+| pause in Man | -0.5 / +6.1 / +2.2 | +0.50 | -9.5 / -78 / -121 |
+
+**All states: nothing wrong, mean +3.0 %*s, 347 of 2016 rows worse and 48 better, worst peak +0.85 (fault with a
+safe value, 1 s task). One wrong reading: mean -178.8 %*s, 14307 of 24192 rows better and 1893 worse. Two wrong:
+mean -13.2.** The worst rows with one wrong reading: **+5.31** (Auto in the third good call after a fault in Man: the
+hole of beginning at once has moved there), **+3.54** (fault with a safe value: the two kept raw values are stale
+after the process moved), **+1.61** (pause in Man, 1 s). **At Man to Auto and tracking to Auto, LibPid's own start
+from three values already does most of the work: there the raw middle is about even, -4 to -13 %*s gained with one
+wrong reading against +0.9 to +8.9 with nothing wrong.**
+
+**A stated step back against 1.x (E4):** after a pause in Man, mostly at 1 s with the process moving, the raw middle
+kept over the pause passes an old value in the first call after it. Nothing wrong: level peak up to +0.56 over 1.x
+(48 rows); one wrong in the direction of the move: up to +2.31 over 1.x (88 rows; over the plain law 0). Offline,
+`commonport.py`, section "four forms".
+
+**A fault straight after a pause** (`BadAct` 0, in the first two calls after the pause): the pause empties the middle
+of the held output (the last three outputs), so the held output is the output of the last call before the fault, not
+a middle one of three; a wild last reading before the fault stands for the whole fault then.
+
+**A signal that comes back wrong after a fault is not covered in this version** (there is no start time). The raw
+middle covers ONE wrong call. A reading that stays wrong for seconds is covered by nothing, `FiltT` included: 30 %
+of the span too high for 2 s from the first good call after a 30 s fault, behind LibAnalog, level largest off the
+plain law on clean readings, two plants and two tunings: `FiltT` 0: 14.7..24.4 % at 0.1 s, 15.0..24.8 at 1 s
+(2.0.0: 14.7..24.5 and 15.2..25.1); `FiltT` 2: 3.5..6.3 at 0.1 s, 9.5..16.1 at 1 s (2.0.0: 3.5..6.4 and 9.6..16.4).
+1.x began at once too and equals the plain law there; 2.0.0 is at most 0.3 worse (offline, record
+`results/wrong2s-2.0.0.txt`). LibPid alone has nothing in front of it: one wrong reading in its first call after a
+fault goes into the output as it is (it begins at once).
+
+**A rule decided after 2.0.0, not yet in it:** after a sensor fault in the run, `Bad` is to go in the call in which
+`BadDly` is over (with `BadDly` 0.5: the second good call at 0.5 and 1 s, the sixth at 0.1 s), the value held from
+before the fault counting as one of the three for the middle one; after a restart into a fault, in the third good
+call. 2.0.0 lets `Bad` go one call later after a fault in the run (the third good call at 0.5, 1 and 2 s, the
+seventh at 0.1 s); the rule comes in the next version.
+
+**Per example:**
+- `devlib` (this folder): `gen.py` wires `TS := 0.1`, its task, into every instance. Unchanged by 2.0.0 while called
+  on time; a missed call kicks as in 1.x. Built and run on 2.0.0 (records `results/2.0.0/`).
+- `pumpstn`, `pidtune`: their copies of `LibPid` / `LibAnalog` are 2.0.0; they wire `TS := DTS`, the model time of the
+  time warp, which must stay given.
+- `compair`: stays on its own copy of 1.x; its README names that version.
 
 ## Status
 
@@ -64,9 +302,11 @@ seven digits. A first-order filter or an integral whose step per call falls belo
 its memory stops short of its target for good, and the shorter the cycle, the sooner. `LibAnalog` now keeps its
 filter memory `zF` and `LibPid` its integral `zI` in an LREAL; every pin and output stays REAL. `f32check.py` runs
 each block alone at a **1 ms cycle** (TS 0.001) with every REAL operation rounded to 32 bit (the runner's
-`STSIM_F32=1`): F1, `FiltT` 900 s, 75 -> 72 %: the filter moves 0.19 % in 60 s (a REAL memory: not at all); F2,
-`Kp` 1, `Ti` 900 s, a steady error of 1 % at 50 % output: the output rises 0.067 % in 60 s (a REAL integral: not
-at all). Both fail on the blocks before (`results/old-blocks/f32check.txt`). How far a REAL filter stops short
+`STSIM_F32=1`): F1, in 1.x `FiltT` 900 s, 75 -> 72 %: the filter moved 0.19 % in 60 s (a REAL memory: not at
+all); F2, `Kp` 1, `Ti` 900 s, a steady error of 1 % at 50 % output: the output rises 0.067 % in 60 s (a REAL
+integral: not at all). Both fail on the blocks before (`results/old-blocks/f32check.txt`). In 2.0.0 `FiltT` is
+bounded at 60 s, so F1 runs at 60 s (75 -> 74.9 %: 0.0632 % in 60 s, the first-order value) and F1b shows that
+900 s acts as 60 s with `ParLim`; F1, F1b, F2 and F3 pass on 2.0.0 (`results/f32check.txt`). How far a REAL filter stops short
 (`FiltT` 900 s, a step of 9.5 units at a value of 15.5, after 20 time constants, a numpy.float32 transcription of
 the block): 0.004 units at a 100 ms cycle (this example's task), 0.04 at 10 ms, 0.84 at 1 ms. A REAL integral at
 `Kp` 1, `Ti` 900 s, near 60 %: stops for errors below 0.017 % at 100 ms, 1.7 % at 1 ms. The number guards are
@@ -114,15 +354,6 @@ with `Kp` -2 before the error turns: it leaves the limit within 10 s (the behavi
 list shows every alarm that is active OR not acknowledged; the row is named "start limit". (4) Every parameter that
 cannot work shows `ParLim`, the negative ones too (M6: `StartWin`, `MaintHrs`, `SpRate`, `DevLim`, `Hyst`, `BadLo`
 above `BadHi`; the positioner had them). Result files carry the date, `library` (devlib version and a fingerprint of the `Lib*` sources) and `sources`.
-
-**Known fault in this version: with `TS` above 1 s the run hours of `LibMotor` and `LibMotorVsd` run slow.** A call
-adds `TS` to a remainder and pays out at most one second of run time from it, and the number guard sets a remainder
-of 2 back to 0. So with `TS` up to 1 s the run hours are right, and with a given `TS` above 1 s (the block takes it up
-to 60 s) they run slow by the factor `TS`: 100 calls with the motor running add 100 s of run hours at `TS` 1, 2 and
-5 s, where the true run time is 100, 200 and 500 s (`runhours.py`, offline on the blocks of `src/` in the runner of
-the pump station, record `results/runhours.txt`; not shown on a controller). The demo plant (task 0.1 s) is not hit.
-Until the repair: call the motor blocks from a task of 1 s or faster, or take the run hours from the seconds of a
-counter of your own. The next version pays out whole seconds.
 
 **Known fault in this version: the level controller tracks on the outlet valve's OPENED limit switch alone.** The
 program sets `LIC01_TrkOn := NOT XV01_Opened`, so a switch that is wrong for one sample puts LIC01 to tracking at 0 %
@@ -374,7 +605,8 @@ turns: a `RollOver` set below the total counts every turn it holds, once, and ke
   whole units into the `DINT` each cycle. `Unack`: a new bad input (the total is uncertain from there). No fault,
   no mode.
 - **Timers** count from the cycle after the condition's edge: an on-delay is never early (test `TIM` counts the
-  cycles inside the controller).
+  cycles inside the controller), also over a pause, which counts never more than the true time (`secondcall.py` K6:
+  `FbTime` 1.0 s, a pause of 0.4 s 0.3 s after the command, the fault 1.1 s after the command).
 - **Order of execution** (`gen.py`, `TYPES`): the plant model first, then measurements and totalisers, valves and
   positioning valves, motors and VSD motors, controllers. The plant model's healthy signals are there in the very
   first cycle; called last, it left P01 tripped after every download (found on the page, see History). So FCV01 is
@@ -707,7 +939,7 @@ controller time `t` (`M.UPMS`, counted from the start of the program and not ret
 the warm start is at 2368.9 s, the check reads 2451.8 s. The program was not restarted; the cockpit's Stop did
 not take, and `pxe.sh warmstart` still returned 0, which is all `memtest.py` checked. So what the check claims, that
 the block takes its retained copy after a warm start while `Kp` is no number in every call, is NOT shown on a
-controller for this version. The same check was void in the A4D run on `DEVLIB_125101` named above (t 215.4 s
+controller for 1.x (for 2.0.0 it is: A4D with its restart proven, section on the records of 2.0.0 at the head). The same check was void in the A4D run on `DEVLIB_125101` named above (t 215.4 s
 before, 299.2 s after). The other checks of A4D need no restart and stand: the 976 writes into the memory of the
 blocks, the memories and page values afterwards, the references, the motor that stays off and the two measurements;
 they all come before the warm start in the record. The counts "71 of 71" in this README are those of `tests.py all`,
@@ -775,7 +1007,18 @@ In the order they happened; each earlier result was on an earlier build.
   and writing the pin last would close nothing: the guards throw away a non-number in memory and outputs at the
   start of the next call (`memtest.py`, A4D), and `midtest.py` part (3) writes NaN thousands of times into
   `fbTP1.Out`, `fbTP1.Sp` and `fbTA1.Pv` with the call made long: every reference is a number again within 0.3 s
-  (`DEVLIB_051052`).
+  (`DEVLIB_051052`). The guards refuse only what is no number or beyond +-1.1E12. With visibility "all" and a
+  client that may write, a finite wrong number near the span written into `LibPid`'s last measured value for the
+  D part (`zXOld`) or into the two memories of the D start (`zN1`, `zN2`) gets through, and the D part answers it
+  with a kick (Kp x Td x the jump per step, filtered over Td / 10) that can hold the output at a limit for seconds.
+  This is by reading the source, not measured. The delivered setting "marked" does not open that memory.
+- **The memories of the step of the call** (all seven blocks, `steps.py`): the block's timer `zCTon` / `zCEt`, the
+  time of the last call in two copies `zCEtOld` and `zCEtOl2`, the last three steps (`zCIv1..3`, `zCMs1..3`), the
+  step counted (`zCyc`, `zCycOld`), and the flags `zCRan`, `zCGap`. One copy of the time written from outside does
+  not hide a pause (the longer of the two counts, `startcheck.py` V2). Both copies written ahead in one call, which
+  would make the step negative, count 0 for that call (`secondcall.py` K5, offline: LibPid's output and LibTotal's
+  totals unchanged; test `WRT` over OPC UA). Written behind, they make one call count more, at most 30 s. A written
+  `zCRan` FALSE makes the next call count 0, as a first call.
 - **The plant setting is visibility "marked".** "All" is for tests like `memtest.py` and `midtest.py`.
 
 ## Repairs after the second CODESYS reader (2026-12-26)
@@ -1063,6 +1306,27 @@ virtual controller the server is off and the firewall drops 4840 by default.
 
 ## Not tested, not proven
 
+- **Not covered: a pause loses time from a total and from the run hours.** A pause call counts at most the usual
+  step, at least 1 s, and never more than the true time; for a delay that only means late, for a sum of time the rest
+  of the gap is lost. Offline (`gaploss.py` G1, record `results/gaploss.txt`): `LibTotal` at 10 units per s, a
+  0.1 s task, one call 5 s late: adds 10, true 50; 30 s late: adds 10, true 300; a 1 s task, 10 s late: adds 10,
+  true 100; a 2 s task, 9 s late: adds 20, true 90. The run hours of `LibMotor` and `LibMotorVsd` lose the same
+  way (a 0.1 s task, 5 s late: 1 s of 5). 1.x counted one `TS` per call whatever the gap and lost more.
+- **Not covered: the second call after a start, late.** No step is measured before it, so it is no pause and counts
+  the true time, up to 30 s. `LibPid` does not integrate it: the second call enters the controller bumpless (the
+  integral is taken from the output), so its step never reaches the integral, and the output is the same as with
+  that call counted 1 s (`gaploss.py` G2, bench tuning Kp 2, Ti 60, PV 48 standing, second call 5 s or 30 s late:
+  50.000, 10 s later 50.660, 300 s later 69.993 either way). The 30 s still reach `LibAnalog`'s filter, the delays
+  (never early) and the totals (the true time).
+- **Not covered: a task whose calls come late again and again, and two wrong readings behind one gap.** Every late
+  call is a pause, and D stands still for two calls behind it with its old value frozen in the output; the third
+  call starts D from the middle one of three, and with two of the three wrong that is a wrong value. Its kick then
+  fades only in the calls that are not held. Offline (`latecorner.py`, record `results/latecorner.txt`, `LibPid`
+  alone, Kp 2, Ti 60, a plant of 60 s, every 4th call 1 s late, the first two readings behind one gap +-30 % of the
+  span): the process up to 10.2 % off the clean run at `Td` 10 and 20.3 % at `Td` 30 in a 0.1 s task, 25.4 % and
+  38.0 % in a 0.02 s task; with the hold cut out 1.3 % to 2.1 %. The
+  A `LibAnalog` in front takes one wrong call, not two in a row; the cover is a task that is not late again and
+  again.
 - `LibPid` on a loop with a long dead time: D (with its Td/10 filter) is the textbook law, and on such a loop it
   can raise the loop gain at the second and third phase crossing above the first (a reader's calculation: lag 5 s,
   dead time 30 s, Kp 0.4, Ti 25, Td 10: 0.46 at the first crossing, 0.72 and 0.73 at the next two; Td 0: 0.42, then
@@ -1097,8 +1361,9 @@ virtual controller the server is off and the firewall drops 4840 by default.
 
 ## Deviations from the task
 
-1. **Cycle time is passed, not measured**: `TS` comes from the task's interval through the generated program; a
-   block cannot read its task's interval or a clock of enough resolution here. Not writable from a page or REST.
+1. **Cycle time is passed in the plant**: `TS` comes from the task's interval through the generated program; a
+   block cannot read its task's interval. Not writable from a page or REST. With `TS` 0 (2.0.0) a block measures the
+   time since its last call with its own timer instead.
 2. **Shared faceplate** is one drawing bound to copies of the selected device, not bound relative to an instance
    (the page binds only to program variables). One selection per controller, not per viewer.
 3. **Restart**: proven over Stop and warm start only (section "Restart" and "Not tested").

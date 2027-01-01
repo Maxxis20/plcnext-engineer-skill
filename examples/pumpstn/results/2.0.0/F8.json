@@ -1,0 +1,36 @@
+{
+ "test": "F8",
+ "doc": "on the generator with gen_max_pumps 1: pumps in Man count; a second pump is not started by hand",
+ "build": "PUMPSTN_222217",
+ "backend": "controller",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "date": "2027-01-01 00:00",
+ "sources": "7c1b7de85b99",
+ "library": "blocks 41c1f4b70659",
+ "wall_s": 42.0,
+ "model_s": 252,
+ "pass": true,
+ "checks": [
+  {
+   "name": "pumps running on the generator after two starts by hand",
+   "expected": "1",
+   "got": [
+    false,
+    false,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "name": "two hand starts in one call on the generator for one pump",
+   "expected": "1 running",
+   "got": [
+    false,
+    true,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

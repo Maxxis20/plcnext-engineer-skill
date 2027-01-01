@@ -1,0 +1,14 @@
+made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+A reading 30 % of the span too high for 2 s from the first good call after a 30 s fault (Auto, load +5 % at 20 s), behind LibAnalog; level largest % off the plain law with the true time on CLEAN readings; offline, commonport.py; published TS = task, 2.0.0 TS 0 (form new:1s:raw)
+  fault_held FiltT 0 task 0.1 s: level largest off, published 14.7..24.4 | 2.0.0 14.7..24.5 | plain law with the wrong readings 14.7..24.4
+  fault_held FiltT 0 task 0.5 s: level largest off, published 14.8..24.6 | 2.0.0 14.9..24.7 | plain law with the wrong readings 14.8..24.6
+  fault_held FiltT 0 task 1.0 s: level largest off, published 15.0..24.8 | 2.0.0 15.2..25.1 | plain law with the wrong readings 15.0..24.8
+  fault_held FiltT 2 task 0.1 s: level largest off, published 3.5..6.3 | 2.0.0 3.5..6.4 | plain law with the wrong readings 3.5..6.3
+  fault_held FiltT 2 task 0.5 s: level largest off, published 5.6..9.8 | 2.0.0 5.7..9.9 | plain law with the wrong readings 5.6..9.8
+  fault_held FiltT 2 task 1.0 s: level largest off, published 9.5..16.1 | 2.0.0 9.6..16.4 | plain law with the wrong readings 9.5..16.1
+  fault_safe FiltT 0 task 0.1 s: level largest off, published 14.7..24.3 | 2.0.0 14.7..24.3 | plain law with the wrong readings 14.7..24.3
+  fault_safe FiltT 0 task 0.5 s: level largest off, published 14.8..24.4 | 2.0.0 14.8..24.5 | plain law with the wrong readings 14.8..24.4
+  fault_safe FiltT 0 task 1.0 s: level largest off, published 15.0..24.7 | 2.0.0 15.2..24.9 | plain law with the wrong readings 15.0..24.7
+  fault_safe FiltT 2 task 0.1 s: level largest off, published 3.5..6.3 | 2.0.0 3.5..6.4 | plain law with the wrong readings 3.5..6.3
+  fault_safe FiltT 2 task 0.5 s: level largest off, published 5.6..9.8 | 2.0.0 5.7..9.9 | plain law with the wrong readings 5.6..9.8
+  fault_safe FiltT 2 task 1.0 s: level largest off, published 9.5..16.0 | 2.0.0 9.5..16.2 | plain law with the wrong readings 9.5..16.0

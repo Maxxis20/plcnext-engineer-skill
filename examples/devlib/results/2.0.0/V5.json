@@ -1,0 +1,330 @@
+{
+ "test": "V5",
+ "what": "fault 2: commanded closed, ZSO stays: not closed after TravTime (3 s for the test)",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "open, no fault",
+   "ok": true,
+   "value": {
+    "TV1_Opened": true,
+    "TV1_Fault": false,
+    "t": 722.6
+   }
+  },
+  {
+   "check": "code 2",
+   "ok": true,
+   "value": 2
+  },
+  {
+   "check": "at 3 s +-0.3",
+   "ok": true,
+   "value": 3.1
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TV1_AutoCmd",
+    "TV1_Ilk1",
+    "TV1_Ilk2",
+    "TV1_OpMode",
+    "TV1_Sim",
+    "TV1_TravTime",
+    "TV1_ZSC",
+    "TV1_ZSO"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 721.0,
+   "set": {
+    "TV1_AutoCmd": false,
+    "TV1_ZSO": false,
+    "TV1_ZSC": true,
+    "TV1_Ilk1": true,
+    "TV1_Ilk2": true,
+    "TV1_Sim": false,
+    "TV1_OpMode": 2,
+    "TV1_TravTime": 15.0
+   }
+  },
+  {
+   "t": 721.0,
+   "set": {
+    "TV1_OpReset": true
+   }
+  },
+  {
+   "t": 721.5,
+   "set": {
+    "TV1_TravTime": 3.0,
+    "TV1_AutoCmd": true
+   }
+  },
+  {
+   "t": 721.5,
+   "set": {
+    "TV1_ZSC": false,
+    "TV1_ZSO": true
+   }
+  },
+  {
+   "t": 722.6,
+   "set": {
+    "TV1_AutoCmd": false
+   }
+  },
+  {
+   "t": 725.8,
+   "set": {
+    "TV1_ZSO": false,
+    "TV1_ZSC": true
+   }
+  },
+  {
+   "t": 725.9,
+   "set": {
+    "TV1_OpReset": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TV1_OpenCmd": true,
+   "t": 722.6
+  },
+  {
+   "TV1_OpenCmd": false,
+   "t": 722.7
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 722.7
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 722.8
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 722.9
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.0
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.0
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.1
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.2
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.3
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.3
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.4
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.5
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.5
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.6
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.7
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.8
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.8
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 723.9
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 724.0
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 724.1
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 724.1
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 724.2
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 724.3
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 724.4
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 724.4
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 724.5
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 724.6
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 724.7
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 724.7
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 724.8
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 724.9
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 725.0
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 725.0
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 725.1
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 725.2
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 725.3
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 725.3
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 725.4
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 725.5
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 725.6
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 725.7
+  },
+  {
+   "TV1_Fault": false,
+   "TV1_FaultCode": 0,
+   "t": 725.7
+  },
+  {
+   "TV1_Fault": true,
+   "TV1_FaultCode": 2,
+   "t": 725.8
+  }
+ ],
+ "restored": {
+  "TV1_AutoCmd": false,
+  "TV1_ZSO": false,
+  "TV1_ZSC": true,
+  "TV1_Ilk1": true,
+  "TV1_Ilk2": true,
+  "TV1_Sim": false,
+  "TV1_OpMode": 2,
+  "TV1_TravTime": 15.0
+ },
+ "when": "2027-01-01 02:01:38",
+ "build": "DEVLIB_014552",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "6120fd6b175c",
+ "library": "devlib 2.0.0, blocks 1ffa35068b0a"
+}

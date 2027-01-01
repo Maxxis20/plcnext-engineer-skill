@@ -38,6 +38,11 @@ controller of the master (trim speed); not measured on this plant. The device li
 one of three good values, a held output the middle one of the last three, `devlib/README.md`); this example takes it
 with its next version.
 
+**Library version: this example stands on the device library 1.x (before 2.0.0), in its own older copy.** Its blocks
+count the cycle time they are given (`TS := DTS`, the model time), and they have neither the common form of
+2026-12-31 (device library 2.0.0: the true time with `TS` 0, the middle one of three raw values in front of the
+filter, the start at once after a fault) nor its breaking change. It takes 2.0.0 with its next version.
+
 **Known fault in this version: the trim compressor's "loaded" feedback switches the pressure controller to
 tracking on its own.** `FB_MASTER` sets `TrkOn := NOT Loaded` of the trim machine, so a Loaded signal that is wrong
 for one sample takes the controller's integral to the minimum speed. Offline, beside the same station without the

@@ -1,0 +1,370 @@
+{
+ "test": "Q5",
+ "what": "totaliser roll-over: RollOver set 3 units above the grand total, Flow 2: Rolls up by one, Total starts again below 3, TotalUnits its whole units; PulseQty 2, Flow 4 for 5 s: Pulses grows by TotalDay added / 2 (+-1.5); ParLim (Status bit 10): TimeBase 0, RollOver 0, BadMode 5, Cutoff -1",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Rolls up by one",
+   "ok": true,
+   "value": {
+    "TQ1_Total": 0.100001,
+    "TQ1_TotalUnits": 0,
+    "TQ1_Rolls": 1,
+    "t": 1793.5
+   }
+  },
+  {
+   "check": "Total started again below 3, TotalUnits = its whole units",
+   "ok": true,
+   "value": {
+    "TQ1_Total": 0.100001,
+    "TQ1_TotalUnits": 0,
+    "TQ1_Rolls": 1,
+    "t": 1793.5
+   }
+  },
+  {
+   "check": "Pulses grow by TotalDay added / PulseQty 2 (10.0), +-1.5",
+   "ok": true,
+   "value": [
+    10,
+    10.0
+   ]
+  },
+  {
+   "check": "in range: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "TimeBase 0.0: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "RollOver 0: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "BadMode 5: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "Cutoff -1.0: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "all back in range: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TQ1_BadMode",
+    "TQ1_Cutoff",
+    "TQ1_Flow",
+    "TQ1_FlowBad",
+    "TQ1_Preset",
+    "TQ1_PulseQty",
+    "TQ1_ResetIn",
+    "TQ1_RollOver",
+    "TQ1_Run",
+    "TQ1_Sim",
+    "TQ1_SimFlow",
+    "TQ1_SubstVal",
+    "TQ1_TimeBase"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1791.1,
+   "set": {
+    "TQ1_Flow": 0.0,
+    "TQ1_FlowBad": false,
+    "TQ1_Run": true,
+    "TQ1_ResetIn": false,
+    "TQ1_Sim": false,
+    "TQ1_SimFlow": 0.0,
+    "TQ1_TimeBase": 1.0,
+    "TQ1_Cutoff": 0.0,
+    "TQ1_BadMode": 0,
+    "TQ1_SubstVal": 0.0,
+    "TQ1_Preset": 0.0,
+    "TQ1_RollOver": 1000000,
+    "TQ1_PulseQty": 10.0
+   }
+  },
+  {
+   "t": 1791.5,
+   "set": {
+    "TQ1_OpReset": true
+   }
+  },
+  {
+   "t": 1792.0,
+   "set": {
+    "TQ1_RollOver": 120
+   }
+  },
+  {
+   "t": 1792.3,
+   "set": {
+    "TQ1_Flow": 2.0
+   }
+  },
+  {
+   "t": 1793.5,
+   "set": {
+    "TQ1_Flow": 0.0
+   }
+  },
+  {
+   "t": 1793.6,
+   "set": {
+    "TQ1_RollOver": 1000000
+   }
+  },
+  {
+   "t": 1793.6,
+   "set": {
+    "TQ1_PulseQty": 2.0
+   }
+  },
+  {
+   "t": 1794.6,
+   "set": {
+    "TQ1_Flow": 4.0
+   }
+  },
+  {
+   "t": 1799.7,
+   "set": {
+    "TQ1_Flow": 0.0
+   }
+  },
+  {
+   "t": 1801.3,
+   "set": {
+    "TQ1_TimeBase": 0.0
+   }
+  },
+  {
+   "t": 1801.8,
+   "set": {
+    "TQ1_TimeBase": 1.0
+   }
+  },
+  {
+   "t": 1801.8,
+   "set": {
+    "TQ1_RollOver": 0
+   }
+  },
+  {
+   "t": 1802.4,
+   "set": {
+    "TQ1_RollOver": 1000000
+   }
+  },
+  {
+   "t": 1802.4,
+   "set": {
+    "TQ1_BadMode": 5
+   }
+  },
+  {
+   "t": 1803.0,
+   "set": {
+    "TQ1_BadMode": 0
+   }
+  },
+  {
+   "t": 1803.0,
+   "set": {
+    "TQ1_Cutoff": -1.0
+   }
+  },
+  {
+   "t": 1803.5,
+   "set": {
+    "TQ1_Cutoff": 0.0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TQ1_TotalUnits": 117,
+   "TQ1_Rolls": 0,
+   "t": 1792.0
+  },
+  {
+   "TQ1_Total": 117.900002,
+   "TQ1_TotalUnits": 117,
+   "TQ1_Rolls": 0,
+   "t": 1792.4
+  },
+  {
+   "TQ1_Total": 117.900002,
+   "TQ1_TotalUnits": 117,
+   "TQ1_Rolls": 0,
+   "t": 1792.4
+  },
+  {
+   "TQ1_Total": 118.099998,
+   "TQ1_TotalUnits": 118,
+   "TQ1_Rolls": 0,
+   "t": 1792.5
+  },
+  {
+   "TQ1_Total": 118.300003,
+   "TQ1_TotalUnits": 118,
+   "TQ1_Rolls": 0,
+   "t": 1792.6
+  },
+  {
+   "TQ1_Total": 118.5,
+   "TQ1_TotalUnits": 118,
+   "TQ1_Rolls": 0,
+   "t": 1792.7
+  },
+  {
+   "TQ1_Total": 118.5,
+   "TQ1_TotalUnits": 118,
+   "TQ1_Rolls": 0,
+   "t": 1792.7
+  },
+  {
+   "TQ1_Total": 118.700005,
+   "TQ1_TotalUnits": 118,
+   "TQ1_Rolls": 0,
+   "t": 1792.8
+  },
+  {
+   "TQ1_Total": 118.900002,
+   "TQ1_TotalUnits": 118,
+   "TQ1_Rolls": 0,
+   "t": 1792.9
+  },
+  {
+   "TQ1_Total": 118.900002,
+   "TQ1_TotalUnits": 118,
+   "TQ1_Rolls": 0,
+   "t": 1792.9
+  },
+  {
+   "TQ1_Total": 119.099998,
+   "TQ1_TotalUnits": 119,
+   "TQ1_Rolls": 0,
+   "t": 1793.0
+  },
+  {
+   "TQ1_Total": 119.300003,
+   "TQ1_TotalUnits": 119,
+   "TQ1_Rolls": 0,
+   "t": 1793.1
+  },
+  {
+   "TQ1_Total": 119.5,
+   "TQ1_TotalUnits": 119,
+   "TQ1_Rolls": 0,
+   "t": 1793.2
+  },
+  {
+   "TQ1_Total": 119.5,
+   "TQ1_TotalUnits": 119,
+   "TQ1_Rolls": 0,
+   "t": 1793.2
+  },
+  {
+   "TQ1_Total": 119.700005,
+   "TQ1_TotalUnits": 119,
+   "TQ1_Rolls": 0,
+   "t": 1793.3
+  },
+  {
+   "TQ1_Total": 119.900002,
+   "TQ1_TotalUnits": 119,
+   "TQ1_Rolls": 0,
+   "t": 1793.4
+  },
+  {
+   "TQ1_Total": 119.900002,
+   "TQ1_TotalUnits": 119,
+   "TQ1_Rolls": 0,
+   "t": 1793.4
+  },
+  {
+   "TQ1_Total": 0.100001,
+   "TQ1_TotalUnits": 0,
+   "TQ1_Rolls": 1,
+   "t": 1793.5
+  },
+  {
+   "TQ1_Pulses": 12,
+   "TQ1_TotalDay": 2.2,
+   "t": 1794.6
+  },
+  {
+   "TQ1_Pulses": 22,
+   "TQ1_TotalDay": 22.200001,
+   "t": 1800.7
+  },
+  {
+   "TQ1_ParLim": false,
+   "TQ1_Status": 256,
+   "t": 1801.2
+  },
+  {
+   "TQ1_ParLim": true,
+   "TQ1_Status": 1280,
+   "t": 1801.8
+  },
+  {
+   "TQ1_ParLim": true,
+   "TQ1_Status": 1280,
+   "t": 1802.4
+  },
+  {
+   "TQ1_ParLim": true,
+   "TQ1_Status": 1280,
+   "t": 1802.9
+  },
+  {
+   "TQ1_ParLim": true,
+   "TQ1_Status": 1280,
+   "t": 1803.5
+  },
+  {
+   "TQ1_ParLim": false,
+   "TQ1_Status": 256,
+   "t": 1804.1
+  }
+ ],
+ "restored": {
+  "TQ1_Flow": 0.0,
+  "TQ1_FlowBad": false,
+  "TQ1_Run": true,
+  "TQ1_ResetIn": false,
+  "TQ1_Sim": false,
+  "TQ1_SimFlow": 0.0,
+  "TQ1_TimeBase": 1.0,
+  "TQ1_Cutoff": 0.0,
+  "TQ1_BadMode": 0,
+  "TQ1_SubstVal": 0.0,
+  "TQ1_Preset": 0.0,
+  "TQ1_RollOver": 1000000,
+  "TQ1_PulseQty": 10.0
+ },
+ "when": "2027-01-01 02:19:36",
+ "build": "DEVLIB_014552",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "6120fd6b175c",
+ "library": "devlib 2.0.0, blocks 1ffa35068b0a"
+}

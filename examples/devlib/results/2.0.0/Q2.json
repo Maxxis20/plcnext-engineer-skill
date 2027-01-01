@@ -1,0 +1,221 @@
+{
+ "test": "Q2",
+ "what": "totaliser Cutoff 1: Flow 0.5 counts nothing (FlowAct 0, Status bit 8, not 0), Flow 2 counts 2 x dt (5 %); Flow -5 never counts; Run 0 holds (bit 8, not Adding)",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Flow 0.5 below Cutoff 1: nothing added, FlowAct 0, Status bit 8, not 0",
+   "ok": true,
+   "value": [
+    0.0,
+    0.0,
+    {
+     "TQ1_FlowAct": 0.0,
+     "TQ1_Adding": false,
+     "TQ1_Status": 256,
+     "t": 1752.0
+    }
+   ]
+  },
+  {
+   "check": "Flow 2 above it: 2 x dt within 5 %, FlowAct 2, bit 8 clear",
+   "ok": true,
+   "value": [
+    8.0,
+    4.0,
+    {
+     "TQ1_FlowAct": 2.0,
+     "TQ1_Adding": true,
+     "TQ1_Status": 1,
+     "t": 1756.4
+    }
+   ]
+  },
+  {
+   "check": "Flow -5: never counted (nothing added, nothing taken off), FlowAct 0",
+   "ok": true,
+   "value": [
+    0.0,
+    0.0,
+    {
+     "TQ1_FlowAct": 0.0,
+     "TQ1_Adding": false,
+     "TQ1_Status": 256,
+     "t": 1759.8
+    }
+   ]
+  },
+  {
+   "check": "Run 0 with Flow 2: held, not Adding, Status bit 8, not 0",
+   "ok": true,
+   "value": [
+    0.0,
+    0.0,
+    {
+     "TQ1_FlowAct": 0.0,
+     "TQ1_Adding": false,
+     "TQ1_Status": 256,
+     "t": 1763.4
+    }
+   ]
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TQ1_BadMode",
+    "TQ1_Cutoff",
+    "TQ1_Flow",
+    "TQ1_FlowBad",
+    "TQ1_Preset",
+    "TQ1_PulseQty",
+    "TQ1_ResetIn",
+    "TQ1_RollOver",
+    "TQ1_Run",
+    "TQ1_Sim",
+    "TQ1_SimFlow",
+    "TQ1_SubstVal",
+    "TQ1_TimeBase"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1747.8,
+   "set": {
+    "TQ1_Flow": 0.0,
+    "TQ1_FlowBad": false,
+    "TQ1_Run": true,
+    "TQ1_ResetIn": false,
+    "TQ1_Sim": false,
+    "TQ1_SimFlow": 0.0,
+    "TQ1_TimeBase": 1.0,
+    "TQ1_Cutoff": 0.0,
+    "TQ1_BadMode": 0,
+    "TQ1_SubstVal": 0.0,
+    "TQ1_Preset": 0.0,
+    "TQ1_RollOver": 1000000,
+    "TQ1_PulseQty": 10.0
+   }
+  },
+  {
+   "t": 1748.1,
+   "set": {
+    "TQ1_OpReset": true
+   }
+  },
+  {
+   "t": 1748.6,
+   "set": {
+    "TQ1_Cutoff": 1.0,
+    "TQ1_Flow": 0.5
+   }
+  },
+  {
+   "t": 1752.0,
+   "set": {
+    "TQ1_Flow": 2.0
+   }
+  },
+  {
+   "t": 1756.4,
+   "set": {
+    "TQ1_Flow": -5.0
+   }
+  },
+  {
+   "t": 1759.8,
+   "set": {
+    "TQ1_Flow": 2.0,
+    "TQ1_Run": false
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TQ1_Total": 51.0,
+   "TQ1_TotalDay": 0.0,
+   "t": 1749.0
+  },
+  {
+   "TQ1_Total": 51.0,
+   "TQ1_TotalDay": 0.0,
+   "t": 1752.0
+  },
+  {
+   "TQ1_FlowAct": 0.0,
+   "TQ1_Adding": false,
+   "TQ1_Status": 256,
+   "t": 1752.0
+  },
+  {
+   "TQ1_Total": 51.799999,
+   "TQ1_TotalDay": 0.8,
+   "t": 1752.4
+  },
+  {
+   "TQ1_Total": 59.799999,
+   "TQ1_TotalDay": 8.8,
+   "t": 1756.4
+  },
+  {
+   "TQ1_FlowAct": 2.0,
+   "TQ1_Adding": true,
+   "TQ1_Status": 1,
+   "t": 1756.4
+  },
+  {
+   "TQ1_Total": 59.799999,
+   "TQ1_TotalDay": 8.8,
+   "t": 1756.8
+  },
+  {
+   "TQ1_Total": 59.799999,
+   "TQ1_TotalDay": 8.8,
+   "t": 1759.8
+  },
+  {
+   "TQ1_FlowAct": 0.0,
+   "TQ1_Adding": false,
+   "TQ1_Status": 256,
+   "t": 1759.8
+  },
+  {
+   "TQ1_Total": 59.799999,
+   "TQ1_TotalDay": 8.8,
+   "t": 1760.2
+  },
+  {
+   "TQ1_Total": 59.799999,
+   "TQ1_TotalDay": 8.8,
+   "t": 1763.4
+  },
+  {
+   "TQ1_FlowAct": 0.0,
+   "TQ1_Adding": false,
+   "TQ1_Status": 256,
+   "t": 1763.4
+  }
+ ],
+ "restored": {
+  "TQ1_Flow": 0.0,
+  "TQ1_FlowBad": false,
+  "TQ1_Run": true,
+  "TQ1_ResetIn": false,
+  "TQ1_Sim": false,
+  "TQ1_SimFlow": 0.0,
+  "TQ1_TimeBase": 1.0,
+  "TQ1_Cutoff": 0.0,
+  "TQ1_BadMode": 0,
+  "TQ1_SubstVal": 0.0,
+  "TQ1_Preset": 0.0,
+  "TQ1_RollOver": 1000000,
+  "TQ1_PulseQty": 10.0
+ },
+ "when": "2027-01-01 02:18:56",
+ "build": "DEVLIB_014552",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "6120fd6b175c",
+ "library": "devlib 2.0.0, blocks 1ffa35068b0a"
+}

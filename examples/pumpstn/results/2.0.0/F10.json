@@ -1,0 +1,46 @@
+{
+ "test": "F10",
+ "doc": "(a) a pump in Man at 100 % beside a VSD pump on level control, (b) a downstream hold beside the running fixed\n    pump: no dry-run stop",
+ "build": "PUMPSTN_222217",
+ "backend": "controller",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "date": "2027-01-01 00:03",
+ "sources": "7c1b7de85b99",
+ "library": "blocks 41c1f4b70659",
+ "wall_s": 117.6,
+ "model_s": 835,
+ "pass": true,
+ "checks": [
+  {
+   "name": "(a) P1 Man 100 %, P2 level control 240 s: P1, P2 running, P2 dry-run stops",
+   "expected": [
+    true,
+    true,
+    0
+   ],
+   "got": [
+    true,
+    true,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "name": "(b) hold while P2 (VSD) and P3 (fixed) run: both ran, hold, P3 runs, P2 dry-run stops",
+   "expected": [
+    true,
+    true,
+    true,
+    0
+   ],
+   "got": [
+    true,
+    true,
+    true,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

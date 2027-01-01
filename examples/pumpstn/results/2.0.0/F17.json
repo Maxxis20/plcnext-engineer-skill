@@ -1,0 +1,47 @@
+{
+ "test": "F17",
+ "doc": "a valve on the rising main almost shut, then half shut (friction x 4), the meter healthy: the pressure must not\n    blame the meter (the pump curve is the upper limit); with the main half shut a meter at 0 is still found",
+ "build": "PUMPSTN_222217",
+ "backend": "controller",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "date": "2027-01-01 00:16",
+ "sources": "7c1b7de85b99",
+ "library": "blocks 41c1f4b70659",
+ "wall_s": 157.6,
+ "model_s": 7529,
+ "pass": true,
+ "checks": [
+  {
+   "name": "main almost shut 10 min (meter 0.00 l/s, true): meter alarm",
+   "expected": "never",
+   "got": [
+    "dry",
+    "nopump"
+   ],
+   "ok": true
+  },
+  {
+   "name": "main half shut 2 h, meter healthy: meter alarm",
+   "expected": "never",
+   "got": [
+    "dry",
+    "nopump",
+    "pdryf"
+   ],
+   "ok": true
+  },
+  {
+   "name": "meter trusted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "then the meter at 0: not trusted",
+   "expected": "within 20 min",
+   "got": 5,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,26 @@
+made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+README rows: TS unwired (published 0.1 default, 2.0.0 0 = true time), LibPid alone and behind LibAnalog (FiltT 2), set value 50, load +15 % at 20 s; level against the plain law with the true time, added up %*s / largest %; offline, commonport.py, 2.0.0 = the decided form new:1s:raw
+  alone            self A task 0.1 s: published      0.0   0.00 | 2.0.0     0.00  0.000
+  alone            self A task 0.5 s: published    871.7   2.94 | 2.0.0     0.00  0.000
+  alone            self A task 1.0 s: published   1133.2   3.71 | 2.0.0     0.00  0.000
+  alone            self B task 0.1 s: published      0.0   0.00 | 2.0.0     0.00  0.000
+  alone            self B task 0.5 s: published    497.9   1.66 | 2.0.0     0.00  0.000
+  alone            self B task 1.0 s: published    613.4   2.13 | 2.0.0     0.00  0.000
+  alone            int  A task 0.1 s: published      0.0   0.00 | 2.0.0     0.00  0.000
+  alone            int  A task 0.5 s: published   1225.0   4.70 | 2.0.0     0.00  0.000
+  alone            int  A task 1.0 s: published   1708.9   5.88 | 2.0.0     0.00  0.000
+  alone            int  B task 0.1 s: published      0.0   0.00 | 2.0.0     0.00  0.000
+  alone            int  B task 0.5 s: published    649.7   2.09 | 2.0.0     0.00  0.000
+  alone            int  B task 1.0 s: published    819.4   2.68 | 2.0.0     0.00  0.000
+  behind LibAnalog self A task 0.1 s: published      0.0   0.00 | 2.0.0     0.63  0.008
+  behind LibAnalog self A task 0.5 s: published    892.8   2.92 | 2.0.0     3.16  0.038
+  behind LibAnalog self A task 1.0 s: published   1187.4   3.69 | 2.0.0     6.35  0.078
+  behind LibAnalog self B task 0.1 s: published      0.0   0.00 | 2.0.0     0.42  0.009
+  behind LibAnalog self B task 0.5 s: published    513.7   1.64 | 2.0.0     2.13  0.045
+  behind LibAnalog self B task 1.0 s: published    652.4   2.12 | 2.0.0     4.28  0.093
+  behind LibAnalog int  A task 0.1 s: published      0.0   0.00 | 2.0.0     1.25  0.014
+  behind LibAnalog int  A task 0.5 s: published   1247.1   4.57 | 2.0.0     6.28  0.069
+  behind LibAnalog int  A task 1.0 s: published   1793.4   5.63 | 2.0.0    12.61  0.140
+  behind LibAnalog int  B task 0.1 s: published      0.0   0.00 | 2.0.0     0.65  0.014
+  behind LibAnalog int  B task 0.5 s: published    669.4   2.06 | 2.0.0     3.29  0.070
+  behind LibAnalog int  B task 1.0 s: published    873.5   2.64 | 2.0.0     6.63  0.145

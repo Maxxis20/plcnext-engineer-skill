@@ -1,4 +1,4 @@
-(* LibMotor 1.0: direct-on-line motor, one direction. Off / Man / Auto from the operator, Local from the field.
+(* LibMotor 2.0.0 (common form of 2026-12-31; TS 0 = the true time, see steps.py): direct-on-line motor, one direction. Off / Man / Auto from the operator, Local from the field.
    Priority, first match sets the command: (1) safety interlock, Tripped or Fault: off; (2) Local: local buttons,
    process interlocks and permissives ignored; (3) Man: OpStart / OpStop; (4) Auto: on while AutoCmd; (5) Off.
    The start limit blocks every start, never stops a running motor. Not a safety function. *)
@@ -54,12 +54,12 @@ ELSE
         zgSetHrsSvc := 0.0;
     END_IF;
 END_IF;
-IF (TS > 0.0005) AND (TS < 60.0) THEN
+IF (TS > -0.000001) AND (TS < 1.1E12) THEN
     zgTS := TS;
 ELSE
     zGd := TRUE;
-    IF NOT ((zgTS > 0.0005) AND (zgTS < 60.0)) THEN
-        zgTS := 0.1;
+    IF NOT ((zgTS > -0.000001) AND (zgTS < 1.1E12)) THEN
+        zgTS := 0.0;
     END_IF;
 END_IF;
 (* buttons and the mode (in-outs): read ONCE; the block works on zg<pin>, and a button is cleared at the end only if it was seen: a press written inside the call stays for the next one *)
@@ -111,6 +111,33 @@ END_IF;
 IF NOT ((zFrac > -0.000001) AND (zFrac < 2.0)) THEN
     zFrac := 0.0;
 END_IF;
+IF NOT ((zCDt > -1.1E12) AND (zCDt < 1.1E12)) THEN
+    zCDt := 0.0;
+END_IF;
+IF NOT ((zCIv1 > -1.1E12) AND (zCIv1 < 1.1E12)) THEN
+    zCIv1 := 0.0;
+END_IF;
+IF NOT ((zCIv2 > -1.1E12) AND (zCIv2 < 1.1E12)) THEN
+    zCIv2 := 0.0;
+END_IF;
+IF NOT ((zCIv3 > -1.1E12) AND (zCIv3 < 1.1E12)) THEN
+    zCIv3 := 0.0;
+END_IF;
+IF NOT ((zCUsu > -1.1E12) AND (zCUsu < 1.1E12)) THEN
+    zCUsu := 0.0;
+END_IF;
+IF NOT ((zCPin > -1.1E12) AND (zCPin < 1.1E12)) THEN
+    zCPin := 0.0;
+END_IF;
+IF NOT ((zCyc > -1.1E12) AND (zCyc < 1.1E12)) THEN
+    zCyc := 0.0;
+END_IF;
+IF NOT ((zCycOld > -1.1E12) AND (zCycOld < 1.1E12)) THEN
+    zCycOld := 0.0;
+END_IF;
+IF NOT ((zCLeast > -1.1E12) AND (zCLeast < 1.1E12)) THEN
+    zCLeast := 0.0;
+END_IF;
 FOR iA := 1 TO 32 DO          (* a start age that is no number or below 0 counts as a start just now:
                                 rather too few starts than too many *)
     IF NOT ((zA[iA] > -0.001) AND (zA[iA] < 1.1E12)) THEN
@@ -118,6 +145,61 @@ FOR iA := 1 TO 32 DO          (* a start age that is no number or below 0 counts
     END_IF;
 END_FOR;
 (* ---- end of the number guards ---- *)
+(* ---- the step of this call: written by steps.py, do not edit by hand ---- *)
+(* TS 0: the true time since the last call, from the block's own timer; after a pause (more than three and a half usual
+   steps, the longest of the last three, in whole ms; never at 50 ms or less; never before a step is measured) the
+   usual step, at least 1 s, never more than the true time; 0 in the first call; never negative; at most 30 s.
+   TS given: the pin, at most 30 s *)
+zCTon(IN := TRUE, PT := T#20D);
+zCEt := zCTon.ET;
+zCDtMs := MAX(MIN(TO_DINT(MAX(zCEt - zCEtOld, zCEt - zCEtOl2)), 100000000), 0);   (* the longer of the two copies, whole ms; both written ahead: 0 *)
+zCDt := TO_REAL(zCDtMs) * 0.001;
+zCGiven := zgTS > 0.0005;
+zCTsLim := (zgTS > 30.0) OR ((zgTS > 0.0) AND NOT zCGiven);
+zCPin := MIN(zgTS, 30.0);
+zCUsu := MAX(zCIv1, MAX(zCIv2, zCIv3));
+zCUsMs := MIN(MAX(zCMs1, MAX(zCMs2, zCMs3)), 100000000);   (* 27 h at most: GAP_D x it stays a DINT *)
+IF zCGiven AND NOT ((zCIv1 > 0.0) AND (zCIv2 > 0.0) AND (zCIv3 > 0.0)) THEN
+    zCUsu := zCPin;                  (* three steps not measured yet (after a start): a given TS stands in *)
+    zCUsMs := TO_DINT(zCPin * 1000.0);
+END_IF;
+(* the pause test in whole ms (in REAL 3000 * 0.001 = 3.0000002): more than 7/2 usual steps, never at 50 ms or less,
+   never while no step is measured (no usual step to compare with) *)
+zCGap := zCRan AND (zCUsMs > 0) AND (zCDtMs > 50) AND (2 * zCDtMs > 7 * zCUsMs);
+IF zCRan THEN
+    zCIv3 := zCIv2;                  (* every step goes in, a pause too: a task that really got slower is no pause for good *)
+    zCIv2 := zCIv1;
+    zCIv1 := zCDt;
+    zCMs3 := zCMs2;
+    zCMs2 := zCMs1;
+    zCMs1 := zCDtMs;
+END_IF;
+IF zCEt > T#10D THEN                 (* the timer starts again long before its end *)
+    zCTon(IN := FALSE, PT := T#20D);
+    zCTon(IN := TRUE, PT := T#20D);
+    zCEt := zCTon.ET;
+END_IF;
+zCEtOld := zCEt;
+zCEtOl2 := zCEt;
+IF zCGiven THEN
+    zCyc := zCPin;
+ELSIF NOT zCRan THEN
+    zCyc := 0.0;
+ELSIF zCGap THEN
+    zCyc := MIN(MIN(MAX(zCUsu, 1.0), zCDt), 30.0);   (* never more than the true time: a delay is never early *)
+ELSE
+    zCyc := MIN(zCDt, 30.0);
+END_IF;
+zCLeast := zCyc;
+IF NOT zCGiven THEN
+    IF zCycOld > 0.0 THEN
+        zCLeast := MIN(zCyc, zCycOld);
+    END_IF;
+    zCLeast := zCLeast * 0.95;
+END_IF;
+zCycOld := zCyc;
+zCRan := TRUE;
+(* ---- end of the step of this call ---- *)
 
 
 (* ---- restart: a trip or fault latched before the program stopped still needs its reset; the start history and
@@ -154,13 +236,18 @@ zFbLs := zgFbLoss;
 ParLim := (MaxStarts > 32) OR (MaxStarts < 0) OR (zgStartWin > 1000000.0) OR (zgStartWin < 0.0)   (* a negative window: no start limit *)
     OR (zgMaintHrs < 0.0);
 IF zGd THEN ParLim := TRUE; END_IF;   (* guards.py: a parameter that was no number shows *)
-IF zFbTm < zgTS THEN
-    zFbTm := zgTS;                     (* a supervision time below one cycle: one cycle *)
+IF zCTsLim THEN ParLim := TRUE; END_IF;   (* steps.py: TS above 30 s, or between 0 and 0.0005 s *)
+IF zFbTm < zCLeast THEN               (* shorter than the task *)
     ParLim := TRUE;
 END_IF;
-IF zFbLs < zgTS THEN
-    zFbLs := zgTS;
+IF zFbTm < zCyc THEN
+    zFbTm := zCyc;                     (* a supervision time below one cycle: one cycle *)
+END_IF;
+IF zFbLs < zCLeast THEN               (* shorter than the task *)
     ParLim := TRUE;
+END_IF;
+IF zFbLs < zCyc THEN
+    zFbLs := zCyc;
 END_IF;
 zStartCmd := zgOpStart;
 zStopCmd := zgOpStop;
@@ -182,7 +269,7 @@ IF Sim THEN
         zSimT := 0.0;
     END_IF;
     IF zSimT < 0.999 THEN
-        zSimT := zSimT + zgTS;
+        zSimT := zSimT + zCyc;
     END_IF;
     IF zSimT >= 0.999 THEN
         zSimFb := zSimCmd;
@@ -238,16 +325,16 @@ END_IF;
 IF zCmd AND NOT zFb THEN
     zOffT := 0.0;
     IF zSeen THEN
-        zLossT := zLossT + zgTS;
-        IF zLossT >= zFbLs + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+        zLossT := zLossT + zCyc;
+        IF zLossT >= zFbLs + zCyc - 0.001 THEN   (* counted from the cycle after the edge: never early *)
             IF NOT Fault THEN
                 FaultCode := 3;
             END_IF;
             Fault := TRUE;
         END_IF;
     ELSE
-        zFbT := zFbT + zgTS;
-        IF zFbT >= zFbTm + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+        zFbT := zFbT + zCyc;
+        IF zFbT >= zFbTm + zCyc - 0.001 THEN   (* counted from the cycle after the edge: never early *)
             IF NOT Fault THEN
                 FaultCode := 1;
             END_IF;
@@ -257,8 +344,8 @@ IF zCmd AND NOT zFb THEN
 ELSIF zFb AND NOT zCmd THEN
     zFbT := 0.0;
     zLossT := 0.0;
-    zOffT := zOffT + zgTS;
-    IF zOffT >= zFbTm + zgTS - 0.001 THEN   (* counted from the cycle after the edge: never early *)
+    zOffT := zOffT + zCyc;
+    IF zOffT >= zFbTm + zCyc - 0.001 THEN   (* counted from the cycle after the edge: never early *)
         IF NOT Fault THEN
             FaultCode := 2;
         END_IF;
@@ -303,7 +390,7 @@ IF zMax < 0 THEN
 END_IF;
 FOR iA := 1 TO 32 DO
     IF zA[iA] < 1000000.0 THEN
-        zA[iA] := zA[iA] + TO_LREAL(zgTS);   (* LREAL: a REAL age stands still (1 ms: from 16 384 s on) *)
+        zA[iA] := zA[iA] + TO_LREAL(zCyc);   (* LREAL: a REAL age stands still (1 ms: from 16 384 s on) *)
     END_IF;
 END_FOR;
 IF zMax >= 1 THEN
@@ -427,11 +514,16 @@ IF NOT Sim THEN
         StartsSvc := StartsSvc + 1;
     END_IF;
     IF zFb THEN
-        zFrac := zFrac + zgTS;
-        IF zFrac >= 1.0 THEN
-            zFrac := zFrac - 1.0;
-            zSec := zSec + 1;
-            zSecSvc := zSecSvc + 1;
+        zFrac := zFrac + zCyc;
+        IF zFrac >= 1.0 THEN         (* whole seconds paid, as many as there are (a step may be up to 30 s): the
+                                        remainder stays below 1 s, inside the guard band 0..2 *)
+            zSecK := TO_DINT(zFrac); (* rounds or truncates, whichever this tool does: made the floor below *)
+            IF TO_REAL(zSecK) > zFrac THEN
+                zSecK := zSecK - 1;
+            END_IF;
+            zFrac := zFrac - TO_REAL(zSecK);
+            zSec := zSec + zSecK;
+            zSecSvc := zSecSvc + zSecK;
         END_IF;
     END_IF;
 END_IF;

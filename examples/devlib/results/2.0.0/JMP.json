@@ -1,0 +1,10801 @@
+{
+ "test": "JMP",
+ "what": "Test JMP: a jump of the measurement 0.3 s before Auto, made in the PLC (SBS_GO: TP1 sees SBS_JUMP, for one call if SBS_ONE, and goes to Auto 3 calls later, both counted), against TP1's twin fbTPN (this LibPid) that had the new measurement all along (a step) or never saw it (one sample): the outputs agree from Auto on. An integral set from Out - P - D kept the kick: up to 100 % off (libcheck M14 offline).",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Td 10, Dir False, step +20 0.3 s before Auto: jump and Auto made once each in the PLC (1, 1), the output as the twin's from Auto on (worst 0.000; 10 s after: 36.70 / 36.70)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Td 10, Dir False, step -20 0.3 s before Auto: jump and Auto made once each in the PLC (1, 1), the output as the twin's from Auto on (worst 0.000; 10 s after: 50.00 / 50.00)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Td 10, Dir False, one sample +60 0.3 s before Auto: jump and Auto made once each in the PLC (1, 1), the output as the twin's from Auto on (worst 0.000; 10 s after: 43.33 / 43.33)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Td 10, Dir False, one sample -60 0.3 s before Auto: jump and Auto made once each in the PLC (1, 1), the output as the twin's from Auto on (worst 0.000; 10 s after: 43.33 / 43.33)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Td 10, Dir True, step +20 0.3 s before Auto: jump and Auto made once each in the PLC (1, 1), the output as the twin's from Auto on (worst 0.000; 10 s after: 43.33 / 43.33)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Td 10, Dir True, step -20 0.3 s before Auto: jump and Auto made once each in the PLC (1, 1), the output as the twin's from Auto on (worst 0.000; 10 s after: 30.10 / 30.10)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Td 10, Dir True, one sample +60 0.3 s before Auto: jump and Auto made once each in the PLC (1, 1), the output as the twin's from Auto on (worst 0.000; 10 s after: 36.67 / 36.67)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Td 10, Dir True, one sample -60 0.3 s before Auto: jump and Auto made once each in the PLC (1, 1), the output as the twin's from Auto on (worst 0.000; 10 s after: 36.67 / 36.67)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Td 0, Dir False, step +20 0.3 s before Auto: jump and Auto made once each in the PLC (1, 1), the output as the twin's from Auto on (worst 0.000; 10 s after: 36.67 / 36.67)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Td 0, Dir False, step -20 0.3 s before Auto: jump and Auto made once each in the PLC (1, 1), the output as the twin's from Auto on (worst 0.000; 10 s after: 49.90 / 49.90)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Td 0, Dir False, one sample +60 0.3 s before Auto: jump and Auto made once each in the PLC (1, 1), the output as the twin's from Auto on (worst 0.000; 10 s after: 43.33 / 43.33)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Td 0, Dir False, one sample -60 0.3 s before Auto: jump and Auto made once each in the PLC (1, 1), the output as the twin's from Auto on (worst 0.000; 10 s after: 43.30 / 43.30)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "SBS_JUMP",
+    "SBS_ONE",
+    "SBS_TW",
+    "TP1_Dir",
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_OutHi",
+    "TP1_OutLo",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_PvHi",
+    "TP1_PvLo",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpHi",
+    "TP1_SpLo",
+    "TP1_SpRate",
+    "TP1_Td",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 165.0,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 165.3,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 165.9,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 166.4,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 10.0,
+    "TP1_Dir": false,
+    "SBS_TW": 20.0,
+    "SBS_JUMP": 20.0,
+    "SBS_ONE": false
+   }
+  },
+  {
+   "t": 168.5,
+   "set": {
+    "SBS_GO": true
+   }
+  },
+  {
+   "t": 178.9,
+   "set": {
+    "SBS_GO": false,
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 179.3,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 179.7,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 180.2,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 180.8,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 10.0,
+    "TP1_Dir": false,
+    "SBS_TW": -20.0,
+    "SBS_JUMP": -20.0,
+    "SBS_ONE": false
+   }
+  },
+  {
+   "t": 182.9,
+   "set": {
+    "SBS_GO": true
+   }
+  },
+  {
+   "t": 193.4,
+   "set": {
+    "SBS_GO": false,
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 193.7,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 194.1,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 194.6,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 195.2,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 10.0,
+    "TP1_Dir": false,
+    "SBS_TW": 0.0,
+    "SBS_JUMP": 60.0,
+    "SBS_ONE": true
+   }
+  },
+  {
+   "t": 197.2,
+   "set": {
+    "SBS_GO": true
+   }
+  },
+  {
+   "t": 207.8,
+   "set": {
+    "SBS_GO": false,
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 208.2,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 208.5,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 209.1,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 209.6,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 10.0,
+    "TP1_Dir": false,
+    "SBS_TW": 0.0,
+    "SBS_JUMP": -60.0,
+    "SBS_ONE": true
+   }
+  },
+  {
+   "t": 211.7,
+   "set": {
+    "SBS_GO": true
+   }
+  },
+  {
+   "t": 222.2,
+   "set": {
+    "SBS_GO": false,
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 222.5,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 222.9,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 223.5,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 224.0,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 10.0,
+    "TP1_Dir": true,
+    "SBS_TW": 20.0,
+    "SBS_JUMP": 20.0,
+    "SBS_ONE": false
+   }
+  },
+  {
+   "t": 226.1,
+   "set": {
+    "SBS_GO": true
+   }
+  },
+  {
+   "t": 236.5,
+   "set": {
+    "SBS_GO": false,
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 236.9,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 237.2,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 237.8,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 238.4,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 10.0,
+    "TP1_Dir": true,
+    "SBS_TW": -20.0,
+    "SBS_JUMP": -20.0,
+    "SBS_ONE": false
+   }
+  },
+  {
+   "t": 240.4,
+   "set": {
+    "SBS_GO": true
+   }
+  },
+  {
+   "t": 250.8,
+   "set": {
+    "SBS_GO": false,
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 251.2,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 251.5,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 252.1,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 252.6,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 10.0,
+    "TP1_Dir": true,
+    "SBS_TW": 0.0,
+    "SBS_JUMP": 60.0,
+    "SBS_ONE": true
+   }
+  },
+  {
+   "t": 254.7,
+   "set": {
+    "SBS_GO": true
+   }
+  },
+  {
+   "t": 265.2,
+   "set": {
+    "SBS_GO": false,
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 265.5,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 265.9,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 266.4,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 267.0,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 10.0,
+    "TP1_Dir": true,
+    "SBS_TW": 0.0,
+    "SBS_JUMP": -60.0,
+    "SBS_ONE": true
+   }
+  },
+  {
+   "t": 269.0,
+   "set": {
+    "SBS_GO": true
+   }
+  },
+  {
+   "t": 279.6,
+   "set": {
+    "SBS_GO": false,
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 279.9,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 280.2,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 280.8,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 281.3,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 0.0,
+    "TP1_Dir": false,
+    "SBS_TW": 20.0,
+    "SBS_JUMP": 20.0,
+    "SBS_ONE": false
+   }
+  },
+  {
+   "t": 283.4,
+   "set": {
+    "SBS_GO": true
+   }
+  },
+  {
+   "t": 293.9,
+   "set": {
+    "SBS_GO": false,
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 294.2,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 294.6,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 295.1,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 295.7,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 0.0,
+    "TP1_Dir": false,
+    "SBS_TW": -20.0,
+    "SBS_JUMP": -20.0,
+    "SBS_ONE": false
+   }
+  },
+  {
+   "t": 297.7,
+   "set": {
+    "SBS_GO": true
+   }
+  },
+  {
+   "t": 308.1,
+   "set": {
+    "SBS_GO": false,
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 308.5,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 308.8,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 309.4,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 310.0,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 0.0,
+    "TP1_Dir": false,
+    "SBS_TW": 0.0,
+    "SBS_JUMP": 60.0,
+    "SBS_ONE": true
+   }
+  },
+  {
+   "t": 312.0,
+   "set": {
+    "SBS_GO": true
+   }
+  },
+  {
+   "t": 322.5,
+   "set": {
+    "SBS_GO": false,
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 322.8,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 323.2,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 323.7,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 324.3,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 0.0,
+    "TP1_Dir": false,
+    "SBS_TW": 0.0,
+    "SBS_JUMP": -60.0,
+    "SBS_ONE": true
+   }
+  },
+  {
+   "t": 326.3,
+   "set": {
+    "SBS_GO": true
+   }
+  },
+  {
+   "t": 336.8,
+   "set": {
+    "SBS_GO": false,
+    "TP1_OpMode": 1
+   }
+  }
+ ],
+ "samples": [
+  {
+   "SBS_AUTO": 0,
+   "t": 168.5
+  },
+  {
+   "SBS_AUTO": 0,
+   "t": 168.6
+  },
+  {
+   "SBS_AUTO": 0,
+   "t": 168.6
+  },
+  {
+   "SBS_AUTO": 0,
+   "t": 168.6
+  },
+  {
+   "SBS_AUTO": 0,
+   "t": 168.7
+  },
+  {
+   "SBS_AUTO": 0,
+   "t": 168.7
+  },
+  {
+   "SBS_AUTO": 0,
+   "t": 168.8
+  },
+  {
+   "SBS_AUTO": 0,
+   "t": 168.8
+  },
+  {
+   "SBS_AUTO": 1,
+   "t": 168.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 168.9
+  },
+  {
+   "TP1_Out": 39.966667,
+   "TPN_Out": 39.966667,
+   "TP1_Mode": 2,
+   "t": 169.0
+  },
+  {
+   "TP1_Out": 39.966667,
+   "TPN_Out": 39.966667,
+   "TP1_Mode": 2,
+   "t": 169.0
+  },
+  {
+   "TP1_Out": 39.933334,
+   "TPN_Out": 39.933334,
+   "TP1_Mode": 2,
+   "t": 169.1
+  },
+  {
+   "TP1_Out": 39.900002,
+   "TPN_Out": 39.900002,
+   "TP1_Mode": 2,
+   "t": 169.2
+  },
+  {
+   "TP1_Out": 39.866665,
+   "TPN_Out": 39.866665,
+   "TP1_Mode": 2,
+   "t": 169.3
+  },
+  {
+   "TP1_Out": 39.866665,
+   "TPN_Out": 39.866665,
+   "TP1_Mode": 2,
+   "t": 169.3
+  },
+  {
+   "TP1_Out": 39.833332,
+   "TPN_Out": 39.833332,
+   "TP1_Mode": 2,
+   "t": 169.4
+  },
+  {
+   "TP1_Out": 39.799999,
+   "TPN_Out": 39.799999,
+   "TP1_Mode": 2,
+   "t": 169.5
+  },
+  {
+   "TP1_Out": 39.766666,
+   "TPN_Out": 39.766666,
+   "TP1_Mode": 2,
+   "t": 169.6
+  },
+  {
+   "TP1_Out": 39.733334,
+   "TPN_Out": 39.733334,
+   "TP1_Mode": 2,
+   "t": 169.7
+  },
+  {
+   "TP1_Out": 39.733334,
+   "TPN_Out": 39.733334,
+   "TP1_Mode": 2,
+   "t": 169.7
+  },
+  {
+   "TP1_Out": 39.700001,
+   "TPN_Out": 39.700001,
+   "TP1_Mode": 2,
+   "t": 169.8
+  },
+  {
+   "TP1_Out": 39.666668,
+   "TPN_Out": 39.666668,
+   "TP1_Mode": 2,
+   "t": 169.9
+  },
+  {
+   "TP1_Out": 39.633335,
+   "TPN_Out": 39.633335,
+   "TP1_Mode": 2,
+   "t": 170.0
+  },
+  {
+   "TP1_Out": 39.633335,
+   "TPN_Out": 39.633335,
+   "TP1_Mode": 2,
+   "t": 170.0
+  },
+  {
+   "TP1_Out": 39.599998,
+   "TPN_Out": 39.599998,
+   "TP1_Mode": 2,
+   "t": 170.1
+  },
+  {
+   "TP1_Out": 39.566666,
+   "TPN_Out": 39.566666,
+   "TP1_Mode": 2,
+   "t": 170.2
+  },
+  {
+   "TP1_Out": 39.566666,
+   "TPN_Out": 39.566666,
+   "TP1_Mode": 2,
+   "t": 170.2
+  },
+  {
+   "TP1_Out": 39.533333,
+   "TPN_Out": 39.533333,
+   "TP1_Mode": 2,
+   "t": 170.3
+  },
+  {
+   "TP1_Out": 39.5,
+   "TPN_Out": 39.5,
+   "TP1_Mode": 2,
+   "t": 170.4
+  },
+  {
+   "TP1_Out": 39.466667,
+   "TPN_Out": 39.466667,
+   "TP1_Mode": 2,
+   "t": 170.5
+  },
+  {
+   "TP1_Out": 39.433334,
+   "TPN_Out": 39.433334,
+   "TP1_Mode": 2,
+   "t": 170.6
+  },
+  {
+   "TP1_Out": 39.433334,
+   "TPN_Out": 39.433334,
+   "TP1_Mode": 2,
+   "t": 170.6
+  },
+  {
+   "TP1_Out": 39.400002,
+   "TPN_Out": 39.400002,
+   "TP1_Mode": 2,
+   "t": 170.7
+  },
+  {
+   "TP1_Out": 39.366665,
+   "TPN_Out": 39.366665,
+   "TP1_Mode": 2,
+   "t": 170.8
+  },
+  {
+   "TP1_Out": 39.333332,
+   "TPN_Out": 39.333332,
+   "TP1_Mode": 2,
+   "t": 170.9
+  },
+  {
+   "TP1_Out": 39.299999,
+   "TPN_Out": 39.299999,
+   "TP1_Mode": 2,
+   "t": 171.0
+  },
+  {
+   "TP1_Out": 39.299999,
+   "TPN_Out": 39.299999,
+   "TP1_Mode": 2,
+   "t": 171.0
+  },
+  {
+   "TP1_Out": 39.266666,
+   "TPN_Out": 39.266666,
+   "TP1_Mode": 2,
+   "t": 171.1
+  },
+  {
+   "TP1_Out": 39.233334,
+   "TPN_Out": 39.233334,
+   "TP1_Mode": 2,
+   "t": 171.2
+  },
+  {
+   "TP1_Out": 39.200001,
+   "TPN_Out": 39.200001,
+   "TP1_Mode": 2,
+   "t": 171.3
+  },
+  {
+   "TP1_Out": 39.200001,
+   "TPN_Out": 39.200001,
+   "TP1_Mode": 2,
+   "t": 171.3
+  },
+  {
+   "TP1_Out": 39.166668,
+   "TPN_Out": 39.166668,
+   "TP1_Mode": 2,
+   "t": 171.4
+  },
+  {
+   "TP1_Out": 39.133335,
+   "TPN_Out": 39.133335,
+   "TP1_Mode": 2,
+   "t": 171.5
+  },
+  {
+   "TP1_Out": 39.099998,
+   "TPN_Out": 39.099998,
+   "TP1_Mode": 2,
+   "t": 171.6
+  },
+  {
+   "TP1_Out": 39.099998,
+   "TPN_Out": 39.099998,
+   "TP1_Mode": 2,
+   "t": 171.6
+  },
+  {
+   "TP1_Out": 39.066666,
+   "TPN_Out": 39.066666,
+   "TP1_Mode": 2,
+   "t": 171.7
+  },
+  {
+   "TP1_Out": 39.033333,
+   "TPN_Out": 39.033333,
+   "TP1_Mode": 2,
+   "t": 171.8
+  },
+  {
+   "TP1_Out": 39.0,
+   "TPN_Out": 39.0,
+   "TP1_Mode": 2,
+   "t": 171.9
+  },
+  {
+   "TP1_Out": 38.966667,
+   "TPN_Out": 38.966667,
+   "TP1_Mode": 2,
+   "t": 172.0
+  },
+  {
+   "TP1_Out": 38.966667,
+   "TPN_Out": 38.966667,
+   "TP1_Mode": 2,
+   "t": 172.0
+  },
+  {
+   "TP1_Out": 38.933334,
+   "TPN_Out": 38.933334,
+   "TP1_Mode": 2,
+   "t": 172.1
+  },
+  {
+   "TP1_Out": 38.900002,
+   "TPN_Out": 38.900002,
+   "TP1_Mode": 2,
+   "t": 172.2
+  },
+  {
+   "TP1_Out": 38.866665,
+   "TPN_Out": 38.866665,
+   "TP1_Mode": 2,
+   "t": 172.3
+  },
+  {
+   "TP1_Out": 38.866665,
+   "TPN_Out": 38.866665,
+   "TP1_Mode": 2,
+   "t": 172.3
+  },
+  {
+   "TP1_Out": 38.833332,
+   "TPN_Out": 38.833332,
+   "TP1_Mode": 2,
+   "t": 172.4
+  },
+  {
+   "TP1_Out": 38.799999,
+   "TPN_Out": 38.799999,
+   "TP1_Mode": 2,
+   "t": 172.5
+  },
+  {
+   "TP1_Out": 38.766666,
+   "TPN_Out": 38.766666,
+   "TP1_Mode": 2,
+   "t": 172.6
+  },
+  {
+   "TP1_Out": 38.766666,
+   "TPN_Out": 38.766666,
+   "TP1_Mode": 2,
+   "t": 172.6
+  },
+  {
+   "TP1_Out": 38.733334,
+   "TPN_Out": 38.733334,
+   "TP1_Mode": 2,
+   "t": 172.7
+  },
+  {
+   "TP1_Out": 38.700001,
+   "TPN_Out": 38.700001,
+   "TP1_Mode": 2,
+   "t": 172.8
+  },
+  {
+   "TP1_Out": 38.666668,
+   "TPN_Out": 38.666668,
+   "TP1_Mode": 2,
+   "t": 172.9
+  },
+  {
+   "TP1_Out": 38.633335,
+   "TPN_Out": 38.633335,
+   "TP1_Mode": 2,
+   "t": 173.0
+  },
+  {
+   "TP1_Out": 38.633335,
+   "TPN_Out": 38.633335,
+   "TP1_Mode": 2,
+   "t": 173.0
+  },
+  {
+   "TP1_Out": 38.599998,
+   "TPN_Out": 38.599998,
+   "TP1_Mode": 2,
+   "t": 173.1
+  },
+  {
+   "TP1_Out": 38.566666,
+   "TPN_Out": 38.566666,
+   "TP1_Mode": 2,
+   "t": 173.2
+  },
+  {
+   "TP1_Out": 38.533333,
+   "TPN_Out": 38.533333,
+   "TP1_Mode": 2,
+   "t": 173.3
+  },
+  {
+   "TP1_Out": 38.533333,
+   "TPN_Out": 38.533333,
+   "TP1_Mode": 2,
+   "t": 173.3
+  },
+  {
+   "TP1_Out": 38.5,
+   "TPN_Out": 38.5,
+   "TP1_Mode": 2,
+   "t": 173.4
+  },
+  {
+   "TP1_Out": 38.466667,
+   "TPN_Out": 38.466667,
+   "TP1_Mode": 2,
+   "t": 173.5
+  },
+  {
+   "TP1_Out": 38.433334,
+   "TPN_Out": 38.433334,
+   "TP1_Mode": 2,
+   "t": 173.6
+  },
+  {
+   "TP1_Out": 38.400002,
+   "TPN_Out": 38.400002,
+   "TP1_Mode": 2,
+   "t": 173.7
+  },
+  {
+   "TP1_Out": 38.400002,
+   "TPN_Out": 38.400002,
+   "TP1_Mode": 2,
+   "t": 173.7
+  },
+  {
+   "TP1_Out": 38.366665,
+   "TPN_Out": 38.366665,
+   "TP1_Mode": 2,
+   "t": 173.8
+  },
+  {
+   "TP1_Out": 38.333332,
+   "TPN_Out": 38.333332,
+   "TP1_Mode": 2,
+   "t": 173.9
+  },
+  {
+   "TP1_Out": 38.299999,
+   "TPN_Out": 38.299999,
+   "TP1_Mode": 2,
+   "t": 174.0
+  },
+  {
+   "TP1_Out": 38.266666,
+   "TPN_Out": 38.266666,
+   "TP1_Mode": 2,
+   "t": 174.1
+  },
+  {
+   "TP1_Out": 38.266666,
+   "TPN_Out": 38.266666,
+   "TP1_Mode": 2,
+   "t": 174.1
+  },
+  {
+   "TP1_Out": 38.233334,
+   "TPN_Out": 38.233334,
+   "TP1_Mode": 2,
+   "t": 174.2
+  },
+  {
+   "TP1_Out": 38.200001,
+   "TPN_Out": 38.200001,
+   "TP1_Mode": 2,
+   "t": 174.3
+  },
+  {
+   "TP1_Out": 38.166668,
+   "TPN_Out": 38.166668,
+   "TP1_Mode": 2,
+   "t": 174.4
+  },
+  {
+   "TP1_Out": 38.166668,
+   "TPN_Out": 38.166668,
+   "TP1_Mode": 2,
+   "t": 174.4
+  },
+  {
+   "TP1_Out": 38.133335,
+   "TPN_Out": 38.133335,
+   "TP1_Mode": 2,
+   "t": 174.5
+  },
+  {
+   "TP1_Out": 38.099998,
+   "TPN_Out": 38.099998,
+   "TP1_Mode": 2,
+   "t": 174.6
+  },
+  {
+   "TP1_Out": 38.099998,
+   "TPN_Out": 38.099998,
+   "TP1_Mode": 2,
+   "t": 174.6
+  },
+  {
+   "TP1_Out": 38.066666,
+   "TPN_Out": 38.066666,
+   "TP1_Mode": 2,
+   "t": 174.7
+  },
+  {
+   "TP1_Out": 38.033333,
+   "TPN_Out": 38.033333,
+   "TP1_Mode": 2,
+   "t": 174.8
+  },
+  {
+   "TP1_Out": 38.0,
+   "TPN_Out": 38.0,
+   "TP1_Mode": 2,
+   "t": 174.9
+  },
+  {
+   "TP1_Out": 38.0,
+   "TPN_Out": 38.0,
+   "TP1_Mode": 2,
+   "t": 174.9
+  },
+  {
+   "TP1_Out": 37.966667,
+   "TPN_Out": 37.966667,
+   "TP1_Mode": 2,
+   "t": 175.0
+  },
+  {
+   "TP1_Out": 37.933334,
+   "TPN_Out": 37.933334,
+   "TP1_Mode": 2,
+   "t": 175.1
+  },
+  {
+   "TP1_Out": 37.900002,
+   "TPN_Out": 37.900002,
+   "TP1_Mode": 2,
+   "t": 175.2
+  },
+  {
+   "TP1_Out": 37.900002,
+   "TPN_Out": 37.900002,
+   "TP1_Mode": 2,
+   "t": 175.2
+  },
+  {
+   "TP1_Out": 37.866665,
+   "TPN_Out": 37.866665,
+   "TP1_Mode": 2,
+   "t": 175.3
+  },
+  {
+   "TP1_Out": 37.833332,
+   "TPN_Out": 37.833332,
+   "TP1_Mode": 2,
+   "t": 175.4
+  },
+  {
+   "TP1_Out": 37.799999,
+   "TPN_Out": 37.799999,
+   "TP1_Mode": 2,
+   "t": 175.5
+  },
+  {
+   "TP1_Out": 37.799999,
+   "TPN_Out": 37.799999,
+   "TP1_Mode": 2,
+   "t": 175.5
+  },
+  {
+   "TP1_Out": 37.766666,
+   "TPN_Out": 37.766666,
+   "TP1_Mode": 2,
+   "t": 175.6
+  },
+  {
+   "TP1_Out": 37.733334,
+   "TPN_Out": 37.733334,
+   "TP1_Mode": 2,
+   "t": 175.7
+  },
+  {
+   "TP1_Out": 37.700001,
+   "TPN_Out": 37.700001,
+   "TP1_Mode": 2,
+   "t": 175.8
+  },
+  {
+   "TP1_Out": 37.700001,
+   "TPN_Out": 37.700001,
+   "TP1_Mode": 2,
+   "t": 175.8
+  },
+  {
+   "TP1_Out": 37.666668,
+   "TPN_Out": 37.666668,
+   "TP1_Mode": 2,
+   "t": 175.9
+  },
+  {
+   "TP1_Out": 37.633335,
+   "TPN_Out": 37.633335,
+   "TP1_Mode": 2,
+   "t": 176.0
+  },
+  {
+   "TP1_Out": 37.599998,
+   "TPN_Out": 37.599998,
+   "TP1_Mode": 2,
+   "t": 176.1
+  },
+  {
+   "TP1_Out": 37.599998,
+   "TPN_Out": 37.599998,
+   "TP1_Mode": 2,
+   "t": 176.1
+  },
+  {
+   "TP1_Out": 37.566666,
+   "TPN_Out": 37.566666,
+   "TP1_Mode": 2,
+   "t": 176.2
+  },
+  {
+   "TP1_Out": 37.533333,
+   "TPN_Out": 37.533333,
+   "TP1_Mode": 2,
+   "t": 176.3
+  },
+  {
+   "TP1_Out": 37.5,
+   "TPN_Out": 37.5,
+   "TP1_Mode": 2,
+   "t": 176.4
+  },
+  {
+   "TP1_Out": 37.5,
+   "TPN_Out": 37.5,
+   "TP1_Mode": 2,
+   "t": 176.4
+  },
+  {
+   "TP1_Out": 37.466667,
+   "TPN_Out": 37.466667,
+   "TP1_Mode": 2,
+   "t": 176.5
+  },
+  {
+   "TP1_Out": 37.433334,
+   "TPN_Out": 37.433334,
+   "TP1_Mode": 2,
+   "t": 176.6
+  },
+  {
+   "TP1_Out": 37.400002,
+   "TPN_Out": 37.400002,
+   "TP1_Mode": 2,
+   "t": 176.7
+  },
+  {
+   "TP1_Out": 37.366665,
+   "TPN_Out": 37.366665,
+   "TP1_Mode": 2,
+   "t": 176.8
+  },
+  {
+   "TP1_Out": 37.366665,
+   "TPN_Out": 37.366665,
+   "TP1_Mode": 2,
+   "t": 176.8
+  },
+  {
+   "TP1_Out": 37.333332,
+   "TPN_Out": 37.333332,
+   "TP1_Mode": 2,
+   "t": 176.9
+  },
+  {
+   "TP1_Out": 37.299999,
+   "TPN_Out": 37.299999,
+   "TP1_Mode": 2,
+   "t": 177.0
+  },
+  {
+   "TP1_Out": 37.266666,
+   "TPN_Out": 37.266666,
+   "TP1_Mode": 2,
+   "t": 177.1
+  },
+  {
+   "TP1_Out": 37.266666,
+   "TPN_Out": 37.266666,
+   "TP1_Mode": 2,
+   "t": 177.1
+  },
+  {
+   "TP1_Out": 37.233334,
+   "TPN_Out": 37.233334,
+   "TP1_Mode": 2,
+   "t": 177.2
+  },
+  {
+   "TP1_Out": 37.200001,
+   "TPN_Out": 37.200001,
+   "TP1_Mode": 2,
+   "t": 177.3
+  },
+  {
+   "TP1_Out": 37.166668,
+   "TPN_Out": 37.166668,
+   "TP1_Mode": 2,
+   "t": 177.4
+  },
+  {
+   "TP1_Out": 37.133335,
+   "TPN_Out": 37.133335,
+   "TP1_Mode": 2,
+   "t": 177.5
+  },
+  {
+   "TP1_Out": 37.133335,
+   "TPN_Out": 37.133335,
+   "TP1_Mode": 2,
+   "t": 177.5
+  },
+  {
+   "TP1_Out": 37.099998,
+   "TPN_Out": 37.099998,
+   "TP1_Mode": 2,
+   "t": 177.6
+  },
+  {
+   "TP1_Out": 37.066666,
+   "TPN_Out": 37.066666,
+   "TP1_Mode": 2,
+   "t": 177.7
+  },
+  {
+   "TP1_Out": 37.033333,
+   "TPN_Out": 37.033333,
+   "TP1_Mode": 2,
+   "t": 177.8
+  },
+  {
+   "TP1_Out": 37.033333,
+   "TPN_Out": 37.033333,
+   "TP1_Mode": 2,
+   "t": 177.8
+  },
+  {
+   "TP1_Out": 37.0,
+   "TPN_Out": 37.0,
+   "TP1_Mode": 2,
+   "t": 177.9
+  },
+  {
+   "TP1_Out": 36.966667,
+   "TPN_Out": 36.966667,
+   "TP1_Mode": 2,
+   "t": 178.0
+  },
+  {
+   "TP1_Out": 36.966667,
+   "TPN_Out": 36.966667,
+   "TP1_Mode": 2,
+   "t": 178.0
+  },
+  {
+   "TP1_Out": 36.933334,
+   "TPN_Out": 36.933334,
+   "TP1_Mode": 2,
+   "t": 178.1
+  },
+  {
+   "TP1_Out": 36.900002,
+   "TPN_Out": 36.900002,
+   "TP1_Mode": 2,
+   "t": 178.2
+  },
+  {
+   "TP1_Out": 36.866665,
+   "TPN_Out": 36.866665,
+   "TP1_Mode": 2,
+   "t": 178.3
+  },
+  {
+   "TP1_Out": 36.833332,
+   "TPN_Out": 36.833332,
+   "TP1_Mode": 2,
+   "t": 178.4
+  },
+  {
+   "TP1_Out": 36.799999,
+   "TPN_Out": 36.799999,
+   "TP1_Mode": 2,
+   "t": 178.5
+  },
+  {
+   "TP1_Out": 36.799999,
+   "TPN_Out": 36.799999,
+   "TP1_Mode": 2,
+   "t": 178.5
+  },
+  {
+   "TP1_Out": 36.766666,
+   "TPN_Out": 36.766666,
+   "TP1_Mode": 2,
+   "t": 178.6
+  },
+  {
+   "TP1_Out": 36.733334,
+   "TPN_Out": 36.733334,
+   "TP1_Mode": 2,
+   "t": 178.7
+  },
+  {
+   "TP1_Out": 36.700001,
+   "TPN_Out": 36.700001,
+   "TP1_Mode": 2,
+   "t": 178.8
+  },
+  {
+   "TP1_Out": 36.700001,
+   "TPN_Out": 36.700001,
+   "TP1_Mode": 2,
+   "t": 178.8
+  },
+  {
+   "SBS_AUTO": 1,
+   "t": 182.9
+  },
+  {
+   "SBS_AUTO": 1,
+   "t": 183.0
+  },
+  {
+   "SBS_AUTO": 1,
+   "t": 183.0
+  },
+  {
+   "SBS_AUTO": 1,
+   "t": 183.1
+  },
+  {
+   "SBS_AUTO": 1,
+   "t": 183.1
+  },
+  {
+   "SBS_AUTO": 1,
+   "t": 183.2
+  },
+  {
+   "SBS_AUTO": 2,
+   "t": 183.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 183.3
+  },
+  {
+   "TP1_Out": 40.099998,
+   "TPN_Out": 40.099998,
+   "TP1_Mode": 2,
+   "t": 183.4
+  },
+  {
+   "TP1_Out": 40.200001,
+   "TPN_Out": 40.200001,
+   "TP1_Mode": 2,
+   "t": 183.5
+  },
+  {
+   "TP1_Out": 40.200001,
+   "TPN_Out": 40.200001,
+   "TP1_Mode": 2,
+   "t": 183.5
+  },
+  {
+   "TP1_Out": 40.299999,
+   "TPN_Out": 40.299999,
+   "TP1_Mode": 2,
+   "t": 183.6
+  },
+  {
+   "TP1_Out": 40.400002,
+   "TPN_Out": 40.400002,
+   "TP1_Mode": 2,
+   "t": 183.7
+  },
+  {
+   "TP1_Out": 40.5,
+   "TPN_Out": 40.5,
+   "TP1_Mode": 2,
+   "t": 183.8
+  },
+  {
+   "TP1_Out": 40.5,
+   "TPN_Out": 40.5,
+   "TP1_Mode": 2,
+   "t": 183.8
+  },
+  {
+   "TP1_Out": 40.599998,
+   "TPN_Out": 40.599998,
+   "TP1_Mode": 2,
+   "t": 183.9
+  },
+  {
+   "TP1_Out": 40.700001,
+   "TPN_Out": 40.700001,
+   "TP1_Mode": 2,
+   "t": 184.0
+  },
+  {
+   "TP1_Out": 40.799999,
+   "TPN_Out": 40.799999,
+   "TP1_Mode": 2,
+   "t": 184.1
+  },
+  {
+   "TP1_Out": 40.900002,
+   "TPN_Out": 40.900002,
+   "TP1_Mode": 2,
+   "t": 184.2
+  },
+  {
+   "TP1_Out": 40.900002,
+   "TPN_Out": 40.900002,
+   "TP1_Mode": 2,
+   "t": 184.2
+  },
+  {
+   "TP1_Out": 41.0,
+   "TPN_Out": 41.0,
+   "TP1_Mode": 2,
+   "t": 184.3
+  },
+  {
+   "TP1_Out": 41.099998,
+   "TPN_Out": 41.099998,
+   "TP1_Mode": 2,
+   "t": 184.4
+  },
+  {
+   "TP1_Out": 41.099998,
+   "TPN_Out": 41.099998,
+   "TP1_Mode": 2,
+   "t": 184.4
+  },
+  {
+   "TP1_Out": 41.200001,
+   "TPN_Out": 41.200001,
+   "TP1_Mode": 2,
+   "t": 184.5
+  },
+  {
+   "TP1_Out": 41.299999,
+   "TPN_Out": 41.299999,
+   "TP1_Mode": 2,
+   "t": 184.6
+  },
+  {
+   "TP1_Out": 41.400002,
+   "TPN_Out": 41.400002,
+   "TP1_Mode": 2,
+   "t": 184.7
+  },
+  {
+   "TP1_Out": 41.400002,
+   "TPN_Out": 41.400002,
+   "TP1_Mode": 2,
+   "t": 184.7
+  },
+  {
+   "TP1_Out": 41.5,
+   "TPN_Out": 41.5,
+   "TP1_Mode": 2,
+   "t": 184.8
+  },
+  {
+   "TP1_Out": 41.599998,
+   "TPN_Out": 41.599998,
+   "TP1_Mode": 2,
+   "t": 184.9
+  },
+  {
+   "TP1_Out": 41.599998,
+   "TPN_Out": 41.599998,
+   "TP1_Mode": 2,
+   "t": 184.9
+  },
+  {
+   "TP1_Out": 41.700001,
+   "TPN_Out": 41.700001,
+   "TP1_Mode": 2,
+   "t": 185.0
+  },
+  {
+   "TP1_Out": 41.799999,
+   "TPN_Out": 41.799999,
+   "TP1_Mode": 2,
+   "t": 185.1
+  },
+  {
+   "TP1_Out": 41.900002,
+   "TPN_Out": 41.900002,
+   "TP1_Mode": 2,
+   "t": 185.2
+  },
+  {
+   "TP1_Out": 41.900002,
+   "TPN_Out": 41.900002,
+   "TP1_Mode": 2,
+   "t": 185.2
+  },
+  {
+   "TP1_Out": 42.0,
+   "TPN_Out": 42.0,
+   "TP1_Mode": 2,
+   "t": 185.3
+  },
+  {
+   "TP1_Out": 42.099998,
+   "TPN_Out": 42.099998,
+   "TP1_Mode": 2,
+   "t": 185.4
+  },
+  {
+   "TP1_Out": 42.200001,
+   "TPN_Out": 42.200001,
+   "TP1_Mode": 2,
+   "t": 185.5
+  },
+  {
+   "TP1_Out": 42.299999,
+   "TPN_Out": 42.299999,
+   "TP1_Mode": 2,
+   "t": 185.6
+  },
+  {
+   "TP1_Out": 42.299999,
+   "TPN_Out": 42.299999,
+   "TP1_Mode": 2,
+   "t": 185.6
+  },
+  {
+   "TP1_Out": 42.400002,
+   "TPN_Out": 42.400002,
+   "TP1_Mode": 2,
+   "t": 185.7
+  },
+  {
+   "TP1_Out": 42.5,
+   "TPN_Out": 42.5,
+   "TP1_Mode": 2,
+   "t": 185.8
+  },
+  {
+   "TP1_Out": 42.599998,
+   "TPN_Out": 42.599998,
+   "TP1_Mode": 2,
+   "t": 185.9
+  },
+  {
+   "TP1_Out": 42.700001,
+   "TPN_Out": 42.700001,
+   "TP1_Mode": 2,
+   "t": 186.0
+  },
+  {
+   "TP1_Out": 42.799999,
+   "TPN_Out": 42.799999,
+   "TP1_Mode": 2,
+   "t": 186.1
+  },
+  {
+   "TP1_Out": 42.799999,
+   "TPN_Out": 42.799999,
+   "TP1_Mode": 2,
+   "t": 186.1
+  },
+  {
+   "TP1_Out": 42.900002,
+   "TPN_Out": 42.900002,
+   "TP1_Mode": 2,
+   "t": 186.2
+  },
+  {
+   "TP1_Out": 43.0,
+   "TPN_Out": 43.0,
+   "TP1_Mode": 2,
+   "t": 186.3
+  },
+  {
+   "TP1_Out": 43.099998,
+   "TPN_Out": 43.099998,
+   "TP1_Mode": 2,
+   "t": 186.4
+  },
+  {
+   "TP1_Out": 43.099998,
+   "TPN_Out": 43.099998,
+   "TP1_Mode": 2,
+   "t": 186.4
+  },
+  {
+   "TP1_Out": 43.200001,
+   "TPN_Out": 43.200001,
+   "TP1_Mode": 2,
+   "t": 186.5
+  },
+  {
+   "TP1_Out": 43.299999,
+   "TPN_Out": 43.299999,
+   "TP1_Mode": 2,
+   "t": 186.6
+  },
+  {
+   "TP1_Out": 43.400002,
+   "TPN_Out": 43.400002,
+   "TP1_Mode": 2,
+   "t": 186.7
+  },
+  {
+   "TP1_Out": 43.5,
+   "TPN_Out": 43.5,
+   "TP1_Mode": 2,
+   "t": 186.8
+  },
+  {
+   "TP1_Out": 43.5,
+   "TPN_Out": 43.5,
+   "TP1_Mode": 2,
+   "t": 186.8
+  },
+  {
+   "TP1_Out": 43.599998,
+   "TPN_Out": 43.599998,
+   "TP1_Mode": 2,
+   "t": 186.9
+  },
+  {
+   "TP1_Out": 43.700001,
+   "TPN_Out": 43.700001,
+   "TP1_Mode": 2,
+   "t": 187.0
+  },
+  {
+   "TP1_Out": 43.799999,
+   "TPN_Out": 43.799999,
+   "TP1_Mode": 2,
+   "t": 187.1
+  },
+  {
+   "TP1_Out": 43.900002,
+   "TPN_Out": 43.900002,
+   "TP1_Mode": 2,
+   "t": 187.2
+  },
+  {
+   "TP1_Out": 44.0,
+   "TPN_Out": 44.0,
+   "TP1_Mode": 2,
+   "t": 187.3
+  },
+  {
+   "TP1_Out": 44.099998,
+   "TPN_Out": 44.099998,
+   "TP1_Mode": 2,
+   "t": 187.4
+  },
+  {
+   "TP1_Out": 44.099998,
+   "TPN_Out": 44.099998,
+   "TP1_Mode": 2,
+   "t": 187.4
+  },
+  {
+   "TP1_Out": 44.200001,
+   "TPN_Out": 44.200001,
+   "TP1_Mode": 2,
+   "t": 187.5
+  },
+  {
+   "TP1_Out": 44.299999,
+   "TPN_Out": 44.299999,
+   "TP1_Mode": 2,
+   "t": 187.6
+  },
+  {
+   "TP1_Out": 44.400002,
+   "TPN_Out": 44.400002,
+   "TP1_Mode": 2,
+   "t": 187.7
+  },
+  {
+   "TP1_Out": 44.400002,
+   "TPN_Out": 44.400002,
+   "TP1_Mode": 2,
+   "t": 187.7
+  },
+  {
+   "TP1_Out": 44.5,
+   "TPN_Out": 44.5,
+   "TP1_Mode": 2,
+   "t": 187.8
+  },
+  {
+   "TP1_Out": 44.599998,
+   "TPN_Out": 44.599998,
+   "TP1_Mode": 2,
+   "t": 187.9
+  },
+  {
+   "TP1_Out": 44.700001,
+   "TPN_Out": 44.700001,
+   "TP1_Mode": 2,
+   "t": 188.0
+  },
+  {
+   "TP1_Out": 44.799999,
+   "TPN_Out": 44.799999,
+   "TP1_Mode": 2,
+   "t": 188.1
+  },
+  {
+   "TP1_Out": 44.900002,
+   "TPN_Out": 44.900002,
+   "TP1_Mode": 2,
+   "t": 188.2
+  },
+  {
+   "TP1_Out": 45.0,
+   "TPN_Out": 45.0,
+   "TP1_Mode": 2,
+   "t": 188.3
+  },
+  {
+   "TP1_Out": 45.0,
+   "TPN_Out": 45.0,
+   "TP1_Mode": 2,
+   "t": 188.3
+  },
+  {
+   "TP1_Out": 45.100002,
+   "TPN_Out": 45.100002,
+   "TP1_Mode": 2,
+   "t": 188.4
+  },
+  {
+   "TP1_Out": 45.200001,
+   "TPN_Out": 45.200001,
+   "TP1_Mode": 2,
+   "t": 188.5
+  },
+  {
+   "TP1_Out": 45.299999,
+   "TPN_Out": 45.299999,
+   "TP1_Mode": 2,
+   "t": 188.6
+  },
+  {
+   "TP1_Out": 45.299999,
+   "TPN_Out": 45.299999,
+   "TP1_Mode": 2,
+   "t": 188.6
+  },
+  {
+   "TP1_Out": 45.400002,
+   "TPN_Out": 45.400002,
+   "TP1_Mode": 2,
+   "t": 188.7
+  },
+  {
+   "TP1_Out": 45.5,
+   "TPN_Out": 45.5,
+   "TP1_Mode": 2,
+   "t": 188.8
+  },
+  {
+   "TP1_Out": 45.600002,
+   "TPN_Out": 45.600002,
+   "TP1_Mode": 2,
+   "t": 188.9
+  },
+  {
+   "TP1_Out": 45.700001,
+   "TPN_Out": 45.700001,
+   "TP1_Mode": 2,
+   "t": 189.0
+  },
+  {
+   "TP1_Out": 45.700001,
+   "TPN_Out": 45.700001,
+   "TP1_Mode": 2,
+   "t": 189.0
+  },
+  {
+   "TP1_Out": 45.799999,
+   "TPN_Out": 45.799999,
+   "TP1_Mode": 2,
+   "t": 189.1
+  },
+  {
+   "TP1_Out": 45.900002,
+   "TPN_Out": 45.900002,
+   "TP1_Mode": 2,
+   "t": 189.2
+  },
+  {
+   "TP1_Out": 46.0,
+   "TPN_Out": 46.0,
+   "TP1_Mode": 2,
+   "t": 189.3
+  },
+  {
+   "TP1_Out": 46.100002,
+   "TPN_Out": 46.100002,
+   "TP1_Mode": 2,
+   "t": 189.4
+  },
+  {
+   "TP1_Out": 46.100002,
+   "TPN_Out": 46.100002,
+   "TP1_Mode": 2,
+   "t": 189.4
+  },
+  {
+   "TP1_Out": 46.200001,
+   "TPN_Out": 46.200001,
+   "TP1_Mode": 2,
+   "t": 189.5
+  },
+  {
+   "TP1_Out": 46.299999,
+   "TPN_Out": 46.299999,
+   "TP1_Mode": 2,
+   "t": 189.6
+  },
+  {
+   "TP1_Out": 46.400002,
+   "TPN_Out": 46.400002,
+   "TP1_Mode": 2,
+   "t": 189.7
+  },
+  {
+   "TP1_Out": 46.5,
+   "TPN_Out": 46.5,
+   "TP1_Mode": 2,
+   "t": 189.8
+  },
+  {
+   "TP1_Out": 46.5,
+   "TPN_Out": 46.5,
+   "TP1_Mode": 2,
+   "t": 189.8
+  },
+  {
+   "TP1_Out": 46.600002,
+   "TPN_Out": 46.600002,
+   "TP1_Mode": 2,
+   "t": 189.9
+  },
+  {
+   "TP1_Out": 46.700001,
+   "TPN_Out": 46.700001,
+   "TP1_Mode": 2,
+   "t": 190.0
+  },
+  {
+   "TP1_Out": 46.799999,
+   "TPN_Out": 46.799999,
+   "TP1_Mode": 2,
+   "t": 190.1
+  },
+  {
+   "TP1_Out": 46.900002,
+   "TPN_Out": 46.900002,
+   "TP1_Mode": 2,
+   "t": 190.2
+  },
+  {
+   "TP1_Out": 46.900002,
+   "TPN_Out": 46.900002,
+   "TP1_Mode": 2,
+   "t": 190.2
+  },
+  {
+   "TP1_Out": 47.0,
+   "TPN_Out": 47.0,
+   "TP1_Mode": 2,
+   "t": 190.3
+  },
+  {
+   "TP1_Out": 47.100002,
+   "TPN_Out": 47.100002,
+   "TP1_Mode": 2,
+   "t": 190.4
+  },
+  {
+   "TP1_Out": 47.200001,
+   "TPN_Out": 47.200001,
+   "TP1_Mode": 2,
+   "t": 190.5
+  },
+  {
+   "TP1_Out": 47.200001,
+   "TPN_Out": 47.200001,
+   "TP1_Mode": 2,
+   "t": 190.5
+  },
+  {
+   "TP1_Out": 47.299999,
+   "TPN_Out": 47.299999,
+   "TP1_Mode": 2,
+   "t": 190.6
+  },
+  {
+   "TP1_Out": 47.400002,
+   "TPN_Out": 47.400002,
+   "TP1_Mode": 2,
+   "t": 190.7
+  },
+  {
+   "TP1_Out": 47.5,
+   "TPN_Out": 47.5,
+   "TP1_Mode": 2,
+   "t": 190.8
+  },
+  {
+   "TP1_Out": 47.600002,
+   "TPN_Out": 47.600002,
+   "TP1_Mode": 2,
+   "t": 190.9
+  },
+  {
+   "TP1_Out": 47.600002,
+   "TPN_Out": 47.600002,
+   "TP1_Mode": 2,
+   "t": 190.9
+  },
+  {
+   "TP1_Out": 47.700001,
+   "TPN_Out": 47.700001,
+   "TP1_Mode": 2,
+   "t": 191.0
+  },
+  {
+   "TP1_Out": 47.799999,
+   "TPN_Out": 47.799999,
+   "TP1_Mode": 2,
+   "t": 191.1
+  },
+  {
+   "TP1_Out": 47.900002,
+   "TPN_Out": 47.900002,
+   "TP1_Mode": 2,
+   "t": 191.2
+  },
+  {
+   "TP1_Out": 48.0,
+   "TPN_Out": 48.0,
+   "TP1_Mode": 2,
+   "t": 191.3
+  },
+  {
+   "TP1_Out": 48.0,
+   "TPN_Out": 48.0,
+   "TP1_Mode": 2,
+   "t": 191.3
+  },
+  {
+   "TP1_Out": 48.100002,
+   "TPN_Out": 48.100002,
+   "TP1_Mode": 2,
+   "t": 191.4
+  },
+  {
+   "TP1_Out": 48.200001,
+   "TPN_Out": 48.200001,
+   "TP1_Mode": 2,
+   "t": 191.5
+  },
+  {
+   "TP1_Out": 48.200001,
+   "TPN_Out": 48.200001,
+   "TP1_Mode": 2,
+   "t": 191.5
+  },
+  {
+   "TP1_Out": 48.400002,
+   "TPN_Out": 48.400002,
+   "TP1_Mode": 2,
+   "t": 191.7
+  },
+  {
+   "TP1_Out": 48.5,
+   "TPN_Out": 48.5,
+   "TP1_Mode": 2,
+   "t": 191.8
+  },
+  {
+   "TP1_Out": 48.600002,
+   "TPN_Out": 48.600002,
+   "TP1_Mode": 2,
+   "t": 191.9
+  },
+  {
+   "TP1_Out": 48.700001,
+   "TPN_Out": 48.700001,
+   "TP1_Mode": 2,
+   "t": 192.0
+  },
+  {
+   "TP1_Out": 48.700001,
+   "TPN_Out": 48.700001,
+   "TP1_Mode": 2,
+   "t": 192.0
+  },
+  {
+   "TP1_Out": 48.799999,
+   "TPN_Out": 48.799999,
+   "TP1_Mode": 2,
+   "t": 192.1
+  },
+  {
+   "TP1_Out": 48.900002,
+   "TPN_Out": 48.900002,
+   "TP1_Mode": 2,
+   "t": 192.2
+  },
+  {
+   "TP1_Out": 49.0,
+   "TPN_Out": 49.0,
+   "TP1_Mode": 2,
+   "t": 192.3
+  },
+  {
+   "TP1_Out": 49.0,
+   "TPN_Out": 49.0,
+   "TP1_Mode": 2,
+   "t": 192.3
+  },
+  {
+   "TP1_Out": 49.100002,
+   "TPN_Out": 49.100002,
+   "TP1_Mode": 2,
+   "t": 192.4
+  },
+  {
+   "TP1_Out": 49.200001,
+   "TPN_Out": 49.200001,
+   "TP1_Mode": 2,
+   "t": 192.5
+  },
+  {
+   "TP1_Out": 49.299999,
+   "TPN_Out": 49.299999,
+   "TP1_Mode": 2,
+   "t": 192.6
+  },
+  {
+   "TP1_Out": 49.299999,
+   "TPN_Out": 49.299999,
+   "TP1_Mode": 2,
+   "t": 192.6
+  },
+  {
+   "TP1_Out": 49.400002,
+   "TPN_Out": 49.400002,
+   "TP1_Mode": 2,
+   "t": 192.7
+  },
+  {
+   "TP1_Out": 49.5,
+   "TPN_Out": 49.5,
+   "TP1_Mode": 2,
+   "t": 192.8
+  },
+  {
+   "TP1_Out": 49.5,
+   "TPN_Out": 49.5,
+   "TP1_Mode": 2,
+   "t": 192.8
+  },
+  {
+   "TP1_Out": 49.600002,
+   "TPN_Out": 49.600002,
+   "TP1_Mode": 2,
+   "t": 192.9
+  },
+  {
+   "TP1_Out": 49.700001,
+   "TPN_Out": 49.700001,
+   "TP1_Mode": 2,
+   "t": 193.0
+  },
+  {
+   "TP1_Out": 49.799999,
+   "TPN_Out": 49.799999,
+   "TP1_Mode": 2,
+   "t": 193.1
+  },
+  {
+   "TP1_Out": 49.799999,
+   "TPN_Out": 49.799999,
+   "TP1_Mode": 2,
+   "t": 193.1
+  },
+  {
+   "TP1_Out": 49.900002,
+   "TPN_Out": 49.900002,
+   "TP1_Mode": 2,
+   "t": 193.2
+  },
+  {
+   "TP1_Out": 50.0,
+   "TPN_Out": 50.0,
+   "TP1_Mode": 2,
+   "t": 193.3
+  },
+  {
+   "SBS_AUTO": 2,
+   "t": 197.3
+  },
+  {
+   "SBS_AUTO": 2,
+   "t": 197.3
+  },
+  {
+   "SBS_AUTO": 2,
+   "t": 197.4
+  },
+  {
+   "SBS_AUTO": 2,
+   "t": 197.4
+  },
+  {
+   "SBS_AUTO": 2,
+   "t": 197.5
+  },
+  {
+   "SBS_AUTO": 2,
+   "t": 197.5
+  },
+  {
+   "SBS_AUTO": 2,
+   "t": 197.6
+  },
+  {
+   "SBS_AUTO": 2,
+   "t": 197.6
+  },
+  {
+   "SBS_AUTO": 3,
+   "t": 197.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 197.7
+  },
+  {
+   "TP1_Out": 40.033333,
+   "TPN_Out": 40.033333,
+   "TP1_Mode": 2,
+   "t": 197.8
+  },
+  {
+   "TP1_Out": 40.066666,
+   "TPN_Out": 40.066666,
+   "TP1_Mode": 2,
+   "t": 197.9
+  },
+  {
+   "TP1_Out": 40.066666,
+   "TPN_Out": 40.066666,
+   "TP1_Mode": 2,
+   "t": 197.9
+  },
+  {
+   "TP1_Out": 40.133335,
+   "TPN_Out": 40.133335,
+   "TP1_Mode": 2,
+   "t": 198.1
+  },
+  {
+   "TP1_Out": 40.133335,
+   "TPN_Out": 40.133335,
+   "TP1_Mode": 2,
+   "t": 198.1
+  },
+  {
+   "TP1_Out": 40.166668,
+   "TPN_Out": 40.166668,
+   "TP1_Mode": 2,
+   "t": 198.2
+  },
+  {
+   "TP1_Out": 40.200001,
+   "TPN_Out": 40.200001,
+   "TP1_Mode": 2,
+   "t": 198.3
+  },
+  {
+   "TP1_Out": 40.233334,
+   "TPN_Out": 40.233334,
+   "TP1_Mode": 2,
+   "t": 198.4
+  },
+  {
+   "TP1_Out": 40.266666,
+   "TPN_Out": 40.266666,
+   "TP1_Mode": 2,
+   "t": 198.5
+  },
+  {
+   "TP1_Out": 40.266666,
+   "TPN_Out": 40.266666,
+   "TP1_Mode": 2,
+   "t": 198.5
+  },
+  {
+   "TP1_Out": 40.299999,
+   "TPN_Out": 40.299999,
+   "TP1_Mode": 2,
+   "t": 198.6
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TPN_Out": 40.333332,
+   "TP1_Mode": 2,
+   "t": 198.7
+  },
+  {
+   "TP1_Out": 40.366665,
+   "TPN_Out": 40.366665,
+   "TP1_Mode": 2,
+   "t": 198.8
+  },
+  {
+   "TP1_Out": 40.400002,
+   "TPN_Out": 40.400002,
+   "TP1_Mode": 2,
+   "t": 198.9
+  },
+  {
+   "TP1_Out": 40.400002,
+   "TPN_Out": 40.400002,
+   "TP1_Mode": 2,
+   "t": 198.9
+  },
+  {
+   "TP1_Out": 40.433334,
+   "TPN_Out": 40.433334,
+   "TP1_Mode": 2,
+   "t": 199.0
+  },
+  {
+   "TP1_Out": 40.466667,
+   "TPN_Out": 40.466667,
+   "TP1_Mode": 2,
+   "t": 199.1
+  },
+  {
+   "TP1_Out": 40.5,
+   "TPN_Out": 40.5,
+   "TP1_Mode": 2,
+   "t": 199.2
+  },
+  {
+   "TP1_Out": 40.533333,
+   "TPN_Out": 40.533333,
+   "TP1_Mode": 2,
+   "t": 199.3
+  },
+  {
+   "TP1_Out": 40.566666,
+   "TPN_Out": 40.566666,
+   "TP1_Mode": 2,
+   "t": 199.4
+  },
+  {
+   "TP1_Out": 40.599998,
+   "TPN_Out": 40.599998,
+   "TP1_Mode": 2,
+   "t": 199.5
+  },
+  {
+   "TP1_Out": 40.633335,
+   "TPN_Out": 40.633335,
+   "TP1_Mode": 2,
+   "t": 199.6
+  },
+  {
+   "TP1_Out": 40.633335,
+   "TPN_Out": 40.633335,
+   "TP1_Mode": 2,
+   "t": 199.6
+  },
+  {
+   "TP1_Out": 40.666668,
+   "TPN_Out": 40.666668,
+   "TP1_Mode": 2,
+   "t": 199.7
+  },
+  {
+   "TP1_Out": 40.700001,
+   "TPN_Out": 40.700001,
+   "TP1_Mode": 2,
+   "t": 199.8
+  },
+  {
+   "TP1_Out": 40.733334,
+   "TPN_Out": 40.733334,
+   "TP1_Mode": 2,
+   "t": 199.9
+  },
+  {
+   "TP1_Out": 40.766666,
+   "TPN_Out": 40.766666,
+   "TP1_Mode": 2,
+   "t": 200.0
+  },
+  {
+   "TP1_Out": 40.799999,
+   "TPN_Out": 40.799999,
+   "TP1_Mode": 2,
+   "t": 200.1
+  },
+  {
+   "TP1_Out": 40.799999,
+   "TPN_Out": 40.799999,
+   "TP1_Mode": 2,
+   "t": 200.1
+  },
+  {
+   "TP1_Out": 40.833332,
+   "TPN_Out": 40.833332,
+   "TP1_Mode": 2,
+   "t": 200.2
+  },
+  {
+   "TP1_Out": 40.866665,
+   "TPN_Out": 40.866665,
+   "TP1_Mode": 2,
+   "t": 200.3
+  },
+  {
+   "TP1_Out": 40.900002,
+   "TPN_Out": 40.900002,
+   "TP1_Mode": 2,
+   "t": 200.4
+  },
+  {
+   "TP1_Out": 40.933334,
+   "TPN_Out": 40.933334,
+   "TP1_Mode": 2,
+   "t": 200.5
+  },
+  {
+   "TP1_Out": 40.966667,
+   "TPN_Out": 40.966667,
+   "TP1_Mode": 2,
+   "t": 200.6
+  },
+  {
+   "TP1_Out": 40.966667,
+   "TPN_Out": 40.966667,
+   "TP1_Mode": 2,
+   "t": 200.6
+  },
+  {
+   "TP1_Out": 41.0,
+   "TPN_Out": 41.0,
+   "TP1_Mode": 2,
+   "t": 200.7
+  },
+  {
+   "TP1_Out": 41.033333,
+   "TPN_Out": 41.033333,
+   "TP1_Mode": 2,
+   "t": 200.8
+  },
+  {
+   "TP1_Out": 41.066666,
+   "TPN_Out": 41.066666,
+   "TP1_Mode": 2,
+   "t": 200.9
+  },
+  {
+   "TP1_Out": 41.066666,
+   "TPN_Out": 41.066666,
+   "TP1_Mode": 2,
+   "t": 200.9
+  },
+  {
+   "TP1_Out": 41.099998,
+   "TPN_Out": 41.099998,
+   "TP1_Mode": 2,
+   "t": 201.0
+  },
+  {
+   "TP1_Out": 41.133335,
+   "TPN_Out": 41.133335,
+   "TP1_Mode": 2,
+   "t": 201.1
+  },
+  {
+   "TP1_Out": 41.166668,
+   "TPN_Out": 41.166668,
+   "TP1_Mode": 2,
+   "t": 201.2
+  },
+  {
+   "TP1_Out": 41.200001,
+   "TPN_Out": 41.200001,
+   "TP1_Mode": 2,
+   "t": 201.3
+  },
+  {
+   "TP1_Out": 41.200001,
+   "TPN_Out": 41.200001,
+   "TP1_Mode": 2,
+   "t": 201.3
+  },
+  {
+   "TP1_Out": 41.233334,
+   "TPN_Out": 41.233334,
+   "TP1_Mode": 2,
+   "t": 201.4
+  },
+  {
+   "TP1_Out": 41.266666,
+   "TPN_Out": 41.266666,
+   "TP1_Mode": 2,
+   "t": 201.5
+  },
+  {
+   "TP1_Out": 41.299999,
+   "TPN_Out": 41.299999,
+   "TP1_Mode": 2,
+   "t": 201.6
+  },
+  {
+   "TP1_Out": 41.333332,
+   "TPN_Out": 41.333332,
+   "TP1_Mode": 2,
+   "t": 201.7
+  },
+  {
+   "TP1_Out": 41.333332,
+   "TPN_Out": 41.333332,
+   "TP1_Mode": 2,
+   "t": 201.7
+  },
+  {
+   "TP1_Out": 41.366665,
+   "TPN_Out": 41.366665,
+   "TP1_Mode": 2,
+   "t": 201.8
+  },
+  {
+   "TP1_Out": 41.400002,
+   "TPN_Out": 41.400002,
+   "TP1_Mode": 2,
+   "t": 201.9
+  },
+  {
+   "TP1_Out": 41.433334,
+   "TPN_Out": 41.433334,
+   "TP1_Mode": 2,
+   "t": 202.0
+  },
+  {
+   "TP1_Out": 41.466667,
+   "TPN_Out": 41.466667,
+   "TP1_Mode": 2,
+   "t": 202.1
+  },
+  {
+   "TP1_Out": 41.466667,
+   "TPN_Out": 41.466667,
+   "TP1_Mode": 2,
+   "t": 202.1
+  },
+  {
+   "TP1_Out": 41.5,
+   "TPN_Out": 41.5,
+   "TP1_Mode": 2,
+   "t": 202.2
+  },
+  {
+   "TP1_Out": 41.533333,
+   "TPN_Out": 41.533333,
+   "TP1_Mode": 2,
+   "t": 202.3
+  },
+  {
+   "TP1_Out": 41.566666,
+   "TPN_Out": 41.566666,
+   "TP1_Mode": 2,
+   "t": 202.4
+  },
+  {
+   "TP1_Out": 41.599998,
+   "TPN_Out": 41.599998,
+   "TP1_Mode": 2,
+   "t": 202.5
+  },
+  {
+   "TP1_Out": 41.633335,
+   "TPN_Out": 41.633335,
+   "TP1_Mode": 2,
+   "t": 202.6
+  },
+  {
+   "TP1_Out": 41.633335,
+   "TPN_Out": 41.633335,
+   "TP1_Mode": 2,
+   "t": 202.6
+  },
+  {
+   "TP1_Out": 41.666668,
+   "TPN_Out": 41.666668,
+   "TP1_Mode": 2,
+   "t": 202.7
+  },
+  {
+   "TP1_Out": 41.700001,
+   "TPN_Out": 41.700001,
+   "TP1_Mode": 2,
+   "t": 202.8
+  },
+  {
+   "TP1_Out": 41.733334,
+   "TPN_Out": 41.733334,
+   "TP1_Mode": 2,
+   "t": 202.9
+  },
+  {
+   "TP1_Out": 41.766666,
+   "TPN_Out": 41.766666,
+   "TP1_Mode": 2,
+   "t": 203.0
+  },
+  {
+   "TP1_Out": 41.766666,
+   "TPN_Out": 41.766666,
+   "TP1_Mode": 2,
+   "t": 203.0
+  },
+  {
+   "TP1_Out": 41.799999,
+   "TPN_Out": 41.799999,
+   "TP1_Mode": 2,
+   "t": 203.1
+  },
+  {
+   "TP1_Out": 41.833332,
+   "TPN_Out": 41.833332,
+   "TP1_Mode": 2,
+   "t": 203.2
+  },
+  {
+   "TP1_Out": 41.866665,
+   "TPN_Out": 41.866665,
+   "TP1_Mode": 2,
+   "t": 203.3
+  },
+  {
+   "TP1_Out": 41.900002,
+   "TPN_Out": 41.900002,
+   "TP1_Mode": 2,
+   "t": 203.4
+  },
+  {
+   "TP1_Out": 41.933334,
+   "TPN_Out": 41.933334,
+   "TP1_Mode": 2,
+   "t": 203.5
+  },
+  {
+   "TP1_Out": 41.933334,
+   "TPN_Out": 41.933334,
+   "TP1_Mode": 2,
+   "t": 203.5
+  },
+  {
+   "TP1_Out": 41.966667,
+   "TPN_Out": 41.966667,
+   "TP1_Mode": 2,
+   "t": 203.6
+  },
+  {
+   "TP1_Out": 42.0,
+   "TPN_Out": 42.0,
+   "TP1_Mode": 2,
+   "t": 203.7
+  },
+  {
+   "TP1_Out": 42.0,
+   "TPN_Out": 42.0,
+   "TP1_Mode": 2,
+   "t": 203.7
+  },
+  {
+   "TP1_Out": 42.033333,
+   "TPN_Out": 42.033333,
+   "TP1_Mode": 2,
+   "t": 203.8
+  },
+  {
+   "TP1_Out": 42.066666,
+   "TPN_Out": 42.066666,
+   "TP1_Mode": 2,
+   "t": 203.9
+  },
+  {
+   "TP1_Out": 42.099998,
+   "TPN_Out": 42.099998,
+   "TP1_Mode": 2,
+   "t": 204.0
+  },
+  {
+   "TP1_Out": 42.133335,
+   "TPN_Out": 42.133335,
+   "TP1_Mode": 2,
+   "t": 204.1
+  },
+  {
+   "TP1_Out": 42.133335,
+   "TPN_Out": 42.133335,
+   "TP1_Mode": 2,
+   "t": 204.1
+  },
+  {
+   "TP1_Out": 42.166668,
+   "TPN_Out": 42.166668,
+   "TP1_Mode": 2,
+   "t": 204.2
+  },
+  {
+   "TP1_Out": 42.200001,
+   "TPN_Out": 42.200001,
+   "TP1_Mode": 2,
+   "t": 204.3
+  },
+  {
+   "TP1_Out": 42.233334,
+   "TPN_Out": 42.233334,
+   "TP1_Mode": 2,
+   "t": 204.4
+  },
+  {
+   "TP1_Out": 42.266666,
+   "TPN_Out": 42.266666,
+   "TP1_Mode": 2,
+   "t": 204.5
+  },
+  {
+   "TP1_Out": 42.299999,
+   "TPN_Out": 42.299999,
+   "TP1_Mode": 2,
+   "t": 204.6
+  },
+  {
+   "TP1_Out": 42.299999,
+   "TPN_Out": 42.299999,
+   "TP1_Mode": 2,
+   "t": 204.6
+  },
+  {
+   "TP1_Out": 42.333332,
+   "TPN_Out": 42.333332,
+   "TP1_Mode": 2,
+   "t": 204.7
+  },
+  {
+   "TP1_Out": 42.366665,
+   "TPN_Out": 42.366665,
+   "TP1_Mode": 2,
+   "t": 204.8
+  },
+  {
+   "TP1_Out": 42.400002,
+   "TPN_Out": 42.400002,
+   "TP1_Mode": 2,
+   "t": 204.9
+  },
+  {
+   "TP1_Out": 42.400002,
+   "TPN_Out": 42.400002,
+   "TP1_Mode": 2,
+   "t": 204.9
+  },
+  {
+   "TP1_Out": 42.433334,
+   "TPN_Out": 42.433334,
+   "TP1_Mode": 2,
+   "t": 205.0
+  },
+  {
+   "TP1_Out": 42.466667,
+   "TPN_Out": 42.466667,
+   "TP1_Mode": 2,
+   "t": 205.1
+  },
+  {
+   "TP1_Out": 42.5,
+   "TPN_Out": 42.5,
+   "TP1_Mode": 2,
+   "t": 205.2
+  },
+  {
+   "TP1_Out": 42.533333,
+   "TPN_Out": 42.533333,
+   "TP1_Mode": 2,
+   "t": 205.3
+  },
+  {
+   "TP1_Out": 42.533333,
+   "TPN_Out": 42.533333,
+   "TP1_Mode": 2,
+   "t": 205.3
+  },
+  {
+   "TP1_Out": 42.566666,
+   "TPN_Out": 42.566666,
+   "TP1_Mode": 2,
+   "t": 205.4
+  },
+  {
+   "TP1_Out": 42.599998,
+   "TPN_Out": 42.599998,
+   "TP1_Mode": 2,
+   "t": 205.5
+  },
+  {
+   "TP1_Out": 42.633335,
+   "TPN_Out": 42.633335,
+   "TP1_Mode": 2,
+   "t": 205.6
+  },
+  {
+   "TP1_Out": 42.666668,
+   "TPN_Out": 42.666668,
+   "TP1_Mode": 2,
+   "t": 205.7
+  },
+  {
+   "TP1_Out": 42.666668,
+   "TPN_Out": 42.666668,
+   "TP1_Mode": 2,
+   "t": 205.7
+  },
+  {
+   "TP1_Out": 42.700001,
+   "TPN_Out": 42.700001,
+   "TP1_Mode": 2,
+   "t": 205.8
+  },
+  {
+   "TP1_Out": 42.733334,
+   "TPN_Out": 42.733334,
+   "TP1_Mode": 2,
+   "t": 205.9
+  },
+  {
+   "TP1_Out": 42.733334,
+   "TPN_Out": 42.733334,
+   "TP1_Mode": 2,
+   "t": 205.9
+  },
+  {
+   "TP1_Out": 42.766666,
+   "TPN_Out": 42.766666,
+   "TP1_Mode": 2,
+   "t": 206.0
+  },
+  {
+   "TP1_Out": 42.799999,
+   "TPN_Out": 42.799999,
+   "TP1_Mode": 2,
+   "t": 206.1
+  },
+  {
+   "TP1_Out": 42.833332,
+   "TPN_Out": 42.833332,
+   "TP1_Mode": 2,
+   "t": 206.2
+  },
+  {
+   "TP1_Out": 42.866665,
+   "TPN_Out": 42.866665,
+   "TP1_Mode": 2,
+   "t": 206.3
+  },
+  {
+   "TP1_Out": 42.866665,
+   "TPN_Out": 42.866665,
+   "TP1_Mode": 2,
+   "t": 206.3
+  },
+  {
+   "TP1_Out": 42.900002,
+   "TPN_Out": 42.900002,
+   "TP1_Mode": 2,
+   "t": 206.4
+  },
+  {
+   "TP1_Out": 42.933334,
+   "TPN_Out": 42.933334,
+   "TP1_Mode": 2,
+   "t": 206.5
+  },
+  {
+   "TP1_Out": 42.966667,
+   "TPN_Out": 42.966667,
+   "TP1_Mode": 2,
+   "t": 206.6
+  },
+  {
+   "TP1_Out": 43.0,
+   "TPN_Out": 43.0,
+   "TP1_Mode": 2,
+   "t": 206.7
+  },
+  {
+   "TP1_Out": 43.0,
+   "TPN_Out": 43.0,
+   "TP1_Mode": 2,
+   "t": 206.7
+  },
+  {
+   "TP1_Out": 43.033333,
+   "TPN_Out": 43.033333,
+   "TP1_Mode": 2,
+   "t": 206.8
+  },
+  {
+   "TP1_Out": 43.066666,
+   "TPN_Out": 43.066666,
+   "TP1_Mode": 2,
+   "t": 206.9
+  },
+  {
+   "TP1_Out": 43.066666,
+   "TPN_Out": 43.066666,
+   "TP1_Mode": 2,
+   "t": 206.9
+  },
+  {
+   "TP1_Out": 43.099998,
+   "TPN_Out": 43.099998,
+   "TP1_Mode": 2,
+   "t": 207.0
+  },
+  {
+   "TP1_Out": 43.133335,
+   "TPN_Out": 43.133335,
+   "TP1_Mode": 2,
+   "t": 207.1
+  },
+  {
+   "TP1_Out": 43.166668,
+   "TPN_Out": 43.166668,
+   "TP1_Mode": 2,
+   "t": 207.2
+  },
+  {
+   "TP1_Out": 43.200001,
+   "TPN_Out": 43.200001,
+   "TP1_Mode": 2,
+   "t": 207.3
+  },
+  {
+   "TP1_Out": 43.200001,
+   "TPN_Out": 43.200001,
+   "TP1_Mode": 2,
+   "t": 207.3
+  },
+  {
+   "TP1_Out": 43.233334,
+   "TPN_Out": 43.233334,
+   "TP1_Mode": 2,
+   "t": 207.4
+  },
+  {
+   "TP1_Out": 43.266666,
+   "TPN_Out": 43.266666,
+   "TP1_Mode": 2,
+   "t": 207.5
+  },
+  {
+   "TP1_Out": 43.299999,
+   "TPN_Out": 43.299999,
+   "TP1_Mode": 2,
+   "t": 207.6
+  },
+  {
+   "TP1_Out": 43.333332,
+   "TPN_Out": 43.333332,
+   "TP1_Mode": 2,
+   "t": 207.7
+  },
+  {
+   "SBS_AUTO": 3,
+   "t": 211.7
+  },
+  {
+   "SBS_AUTO": 3,
+   "t": 211.7
+  },
+  {
+   "SBS_AUTO": 3,
+   "t": 211.8
+  },
+  {
+   "SBS_AUTO": 3,
+   "t": 211.8
+  },
+  {
+   "SBS_AUTO": 3,
+   "t": 211.9
+  },
+  {
+   "SBS_AUTO": 3,
+   "t": 211.9
+  },
+  {
+   "SBS_AUTO": 3,
+   "t": 212.0
+  },
+  {
+   "SBS_AUTO": 3,
+   "t": 212.0
+  },
+  {
+   "SBS_AUTO": 3,
+   "t": 212.0
+  },
+  {
+   "SBS_AUTO": 4,
+   "t": 212.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 212.1
+  },
+  {
+   "TP1_Out": 40.033333,
+   "TPN_Out": 40.033333,
+   "TP1_Mode": 2,
+   "t": 212.2
+  },
+  {
+   "TP1_Out": 40.066666,
+   "TPN_Out": 40.066666,
+   "TP1_Mode": 2,
+   "t": 212.3
+  },
+  {
+   "TP1_Out": 40.066666,
+   "TPN_Out": 40.066666,
+   "TP1_Mode": 2,
+   "t": 212.3
+  },
+  {
+   "TP1_Out": 40.099998,
+   "TPN_Out": 40.099998,
+   "TP1_Mode": 2,
+   "t": 212.4
+  },
+  {
+   "TP1_Out": 40.133335,
+   "TPN_Out": 40.133335,
+   "TP1_Mode": 2,
+   "t": 212.5
+  },
+  {
+   "TP1_Out": 40.166668,
+   "TPN_Out": 40.166668,
+   "TP1_Mode": 2,
+   "t": 212.6
+  },
+  {
+   "TP1_Out": 40.166668,
+   "TPN_Out": 40.166668,
+   "TP1_Mode": 2,
+   "t": 212.6
+  },
+  {
+   "TP1_Out": 40.200001,
+   "TPN_Out": 40.200001,
+   "TP1_Mode": 2,
+   "t": 212.7
+  },
+  {
+   "TP1_Out": 40.233334,
+   "TPN_Out": 40.233334,
+   "TP1_Mode": 2,
+   "t": 212.8
+  },
+  {
+   "TP1_Out": 40.266666,
+   "TPN_Out": 40.266666,
+   "TP1_Mode": 2,
+   "t": 212.9
+  },
+  {
+   "TP1_Out": 40.266666,
+   "TPN_Out": 40.266666,
+   "TP1_Mode": 2,
+   "t": 212.9
+  },
+  {
+   "TP1_Out": 40.299999,
+   "TPN_Out": 40.299999,
+   "TP1_Mode": 2,
+   "t": 213.0
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TPN_Out": 40.333332,
+   "TP1_Mode": 2,
+   "t": 213.1
+  },
+  {
+   "TP1_Out": 40.366665,
+   "TPN_Out": 40.366665,
+   "TP1_Mode": 2,
+   "t": 213.2
+  },
+  {
+   "TP1_Out": 40.366665,
+   "TPN_Out": 40.366665,
+   "TP1_Mode": 2,
+   "t": 213.2
+  },
+  {
+   "TP1_Out": 40.400002,
+   "TPN_Out": 40.400002,
+   "TP1_Mode": 2,
+   "t": 213.3
+  },
+  {
+   "TP1_Out": 40.433334,
+   "TPN_Out": 40.433334,
+   "TP1_Mode": 2,
+   "t": 213.4
+  },
+  {
+   "TP1_Out": 40.433334,
+   "TPN_Out": 40.433334,
+   "TP1_Mode": 2,
+   "t": 213.4
+  },
+  {
+   "TP1_Out": 40.466667,
+   "TPN_Out": 40.466667,
+   "TP1_Mode": 2,
+   "t": 213.5
+  },
+  {
+   "TP1_Out": 40.5,
+   "TPN_Out": 40.5,
+   "TP1_Mode": 2,
+   "t": 213.6
+  },
+  {
+   "TP1_Out": 40.533333,
+   "TPN_Out": 40.533333,
+   "TP1_Mode": 2,
+   "t": 213.7
+  },
+  {
+   "TP1_Out": 40.533333,
+   "TPN_Out": 40.533333,
+   "TP1_Mode": 2,
+   "t": 213.7
+  },
+  {
+   "TP1_Out": 40.566666,
+   "TPN_Out": 40.566666,
+   "TP1_Mode": 2,
+   "t": 213.8
+  },
+  {
+   "TP1_Out": 40.599998,
+   "TPN_Out": 40.599998,
+   "TP1_Mode": 2,
+   "t": 213.9
+  },
+  {
+   "TP1_Out": 40.633335,
+   "TPN_Out": 40.633335,
+   "TP1_Mode": 2,
+   "t": 214.0
+  },
+  {
+   "TP1_Out": 40.633335,
+   "TPN_Out": 40.633335,
+   "TP1_Mode": 2,
+   "t": 214.0
+  },
+  {
+   "TP1_Out": 40.666668,
+   "TPN_Out": 40.666668,
+   "TP1_Mode": 2,
+   "t": 214.1
+  },
+  {
+   "TP1_Out": 40.700001,
+   "TPN_Out": 40.700001,
+   "TP1_Mode": 2,
+   "t": 214.2
+  },
+  {
+   "TP1_Out": 40.733334,
+   "TPN_Out": 40.733334,
+   "TP1_Mode": 2,
+   "t": 214.3
+  },
+  {
+   "TP1_Out": 40.733334,
+   "TPN_Out": 40.733334,
+   "TP1_Mode": 2,
+   "t": 214.3
+  },
+  {
+   "TP1_Out": 40.766666,
+   "TPN_Out": 40.766666,
+   "TP1_Mode": 2,
+   "t": 214.4
+  },
+  {
+   "TP1_Out": 40.799999,
+   "TPN_Out": 40.799999,
+   "TP1_Mode": 2,
+   "t": 214.5
+  },
+  {
+   "TP1_Out": 40.833332,
+   "TPN_Out": 40.833332,
+   "TP1_Mode": 2,
+   "t": 214.6
+  },
+  {
+   "TP1_Out": 40.833332,
+   "TPN_Out": 40.833332,
+   "TP1_Mode": 2,
+   "t": 214.6
+  },
+  {
+   "TP1_Out": 40.866665,
+   "TPN_Out": 40.866665,
+   "TP1_Mode": 2,
+   "t": 214.7
+  },
+  {
+   "TP1_Out": 40.900002,
+   "TPN_Out": 40.900002,
+   "TP1_Mode": 2,
+   "t": 214.8
+  },
+  {
+   "TP1_Out": 40.933334,
+   "TPN_Out": 40.933334,
+   "TP1_Mode": 2,
+   "t": 214.9
+  },
+  {
+   "TP1_Out": 40.933334,
+   "TPN_Out": 40.933334,
+   "TP1_Mode": 2,
+   "t": 214.9
+  },
+  {
+   "TP1_Out": 40.966667,
+   "TPN_Out": 40.966667,
+   "TP1_Mode": 2,
+   "t": 215.0
+  },
+  {
+   "TP1_Out": 41.0,
+   "TPN_Out": 41.0,
+   "TP1_Mode": 2,
+   "t": 215.1
+  },
+  {
+   "TP1_Out": 41.0,
+   "TPN_Out": 41.0,
+   "TP1_Mode": 2,
+   "t": 215.1
+  },
+  {
+   "TP1_Out": 41.033333,
+   "TPN_Out": 41.033333,
+   "TP1_Mode": 2,
+   "t": 215.2
+  },
+  {
+   "TP1_Out": 41.066666,
+   "TPN_Out": 41.066666,
+   "TP1_Mode": 2,
+   "t": 215.3
+  },
+  {
+   "TP1_Out": 41.099998,
+   "TPN_Out": 41.099998,
+   "TP1_Mode": 2,
+   "t": 215.4
+  },
+  {
+   "TP1_Out": 41.099998,
+   "TPN_Out": 41.099998,
+   "TP1_Mode": 2,
+   "t": 215.4
+  },
+  {
+   "TP1_Out": 41.133335,
+   "TPN_Out": 41.133335,
+   "TP1_Mode": 2,
+   "t": 215.5
+  },
+  {
+   "TP1_Out": 41.166668,
+   "TPN_Out": 41.166668,
+   "TP1_Mode": 2,
+   "t": 215.6
+  },
+  {
+   "TP1_Out": 41.200001,
+   "TPN_Out": 41.200001,
+   "TP1_Mode": 2,
+   "t": 215.7
+  },
+  {
+   "TP1_Out": 41.200001,
+   "TPN_Out": 41.200001,
+   "TP1_Mode": 2,
+   "t": 215.7
+  },
+  {
+   "TP1_Out": 41.233334,
+   "TPN_Out": 41.233334,
+   "TP1_Mode": 2,
+   "t": 215.8
+  },
+  {
+   "TP1_Out": 41.266666,
+   "TPN_Out": 41.266666,
+   "TP1_Mode": 2,
+   "t": 215.9
+  },
+  {
+   "TP1_Out": 41.299999,
+   "TPN_Out": 41.299999,
+   "TP1_Mode": 2,
+   "t": 216.0
+  },
+  {
+   "TP1_Out": 41.299999,
+   "TPN_Out": 41.299999,
+   "TP1_Mode": 2,
+   "t": 216.0
+  },
+  {
+   "TP1_Out": 41.333332,
+   "TPN_Out": 41.333332,
+   "TP1_Mode": 2,
+   "t": 216.1
+  },
+  {
+   "TP1_Out": 41.366665,
+   "TPN_Out": 41.366665,
+   "TP1_Mode": 2,
+   "t": 216.2
+  },
+  {
+   "TP1_Out": 41.400002,
+   "TPN_Out": 41.400002,
+   "TP1_Mode": 2,
+   "t": 216.3
+  },
+  {
+   "TP1_Out": 41.400002,
+   "TPN_Out": 41.400002,
+   "TP1_Mode": 2,
+   "t": 216.3
+  },
+  {
+   "TP1_Out": 41.433334,
+   "TPN_Out": 41.433334,
+   "TP1_Mode": 2,
+   "t": 216.4
+  },
+  {
+   "TP1_Out": 41.466667,
+   "TPN_Out": 41.466667,
+   "TP1_Mode": 2,
+   "t": 216.5
+  },
+  {
+   "TP1_Out": 41.5,
+   "TPN_Out": 41.5,
+   "TP1_Mode": 2,
+   "t": 216.6
+  },
+  {
+   "TP1_Out": 41.5,
+   "TPN_Out": 41.5,
+   "TP1_Mode": 2,
+   "t": 216.6
+  },
+  {
+   "TP1_Out": 41.533333,
+   "TPN_Out": 41.533333,
+   "TP1_Mode": 2,
+   "t": 216.7
+  },
+  {
+   "TP1_Out": 41.566666,
+   "TPN_Out": 41.566666,
+   "TP1_Mode": 2,
+   "t": 216.8
+  },
+  {
+   "TP1_Out": 41.566666,
+   "TPN_Out": 41.566666,
+   "TP1_Mode": 2,
+   "t": 216.8
+  },
+  {
+   "TP1_Out": 41.599998,
+   "TPN_Out": 41.599998,
+   "TP1_Mode": 2,
+   "t": 216.9
+  },
+  {
+   "TP1_Out": 41.633335,
+   "TPN_Out": 41.633335,
+   "TP1_Mode": 2,
+   "t": 217.0
+  },
+  {
+   "TP1_Out": 41.666668,
+   "TPN_Out": 41.666668,
+   "TP1_Mode": 2,
+   "t": 217.1
+  },
+  {
+   "TP1_Out": 41.666668,
+   "TPN_Out": 41.666668,
+   "TP1_Mode": 2,
+   "t": 217.1
+  },
+  {
+   "TP1_Out": 41.700001,
+   "TPN_Out": 41.700001,
+   "TP1_Mode": 2,
+   "t": 217.2
+  },
+  {
+   "TP1_Out": 41.733334,
+   "TPN_Out": 41.733334,
+   "TP1_Mode": 2,
+   "t": 217.3
+  },
+  {
+   "TP1_Out": 41.766666,
+   "TPN_Out": 41.766666,
+   "TP1_Mode": 2,
+   "t": 217.4
+  },
+  {
+   "TP1_Out": 41.799999,
+   "TPN_Out": 41.799999,
+   "TP1_Mode": 2,
+   "t": 217.5
+  },
+  {
+   "TP1_Out": 41.799999,
+   "TPN_Out": 41.799999,
+   "TP1_Mode": 2,
+   "t": 217.5
+  },
+  {
+   "TP1_Out": 41.833332,
+   "TPN_Out": 41.833332,
+   "TP1_Mode": 2,
+   "t": 217.6
+  },
+  {
+   "TP1_Out": 41.866665,
+   "TPN_Out": 41.866665,
+   "TP1_Mode": 2,
+   "t": 217.7
+  },
+  {
+   "TP1_Out": 41.900002,
+   "TPN_Out": 41.900002,
+   "TP1_Mode": 2,
+   "t": 217.8
+  },
+  {
+   "TP1_Out": 41.900002,
+   "TPN_Out": 41.900002,
+   "TP1_Mode": 2,
+   "t": 217.8
+  },
+  {
+   "TP1_Out": 41.933334,
+   "TPN_Out": 41.933334,
+   "TP1_Mode": 2,
+   "t": 217.9
+  },
+  {
+   "TP1_Out": 41.966667,
+   "TPN_Out": 41.966667,
+   "TP1_Mode": 2,
+   "t": 218.0
+  },
+  {
+   "TP1_Out": 42.0,
+   "TPN_Out": 42.0,
+   "TP1_Mode": 2,
+   "t": 218.1
+  },
+  {
+   "TP1_Out": 42.0,
+   "TPN_Out": 42.0,
+   "TP1_Mode": 2,
+   "t": 218.1
+  },
+  {
+   "TP1_Out": 42.033333,
+   "TPN_Out": 42.033333,
+   "TP1_Mode": 2,
+   "t": 218.2
+  },
+  {
+   "TP1_Out": 42.066666,
+   "TPN_Out": 42.066666,
+   "TP1_Mode": 2,
+   "t": 218.3
+  },
+  {
+   "TP1_Out": 42.099998,
+   "TPN_Out": 42.099998,
+   "TP1_Mode": 2,
+   "t": 218.4
+  },
+  {
+   "TP1_Out": 42.099998,
+   "TPN_Out": 42.099998,
+   "TP1_Mode": 2,
+   "t": 218.4
+  },
+  {
+   "TP1_Out": 42.133335,
+   "TPN_Out": 42.133335,
+   "TP1_Mode": 2,
+   "t": 218.5
+  },
+  {
+   "TP1_Out": 42.166668,
+   "TPN_Out": 42.166668,
+   "TP1_Mode": 2,
+   "t": 218.6
+  },
+  {
+   "TP1_Out": 42.200001,
+   "TPN_Out": 42.200001,
+   "TP1_Mode": 2,
+   "t": 218.7
+  },
+  {
+   "TP1_Out": 42.200001,
+   "TPN_Out": 42.200001,
+   "TP1_Mode": 2,
+   "t": 218.7
+  },
+  {
+   "TP1_Out": 42.233334,
+   "TPN_Out": 42.233334,
+   "TP1_Mode": 2,
+   "t": 218.8
+  },
+  {
+   "TP1_Out": 42.266666,
+   "TPN_Out": 42.266666,
+   "TP1_Mode": 2,
+   "t": 218.9
+  },
+  {
+   "TP1_Out": 42.299999,
+   "TPN_Out": 42.299999,
+   "TP1_Mode": 2,
+   "t": 219.0
+  },
+  {
+   "TP1_Out": 42.299999,
+   "TPN_Out": 42.299999,
+   "TP1_Mode": 2,
+   "t": 219.0
+  },
+  {
+   "TP1_Out": 42.333332,
+   "TPN_Out": 42.333332,
+   "TP1_Mode": 2,
+   "t": 219.1
+  },
+  {
+   "TP1_Out": 42.366665,
+   "TPN_Out": 42.366665,
+   "TP1_Mode": 2,
+   "t": 219.2
+  },
+  {
+   "TP1_Out": 42.400002,
+   "TPN_Out": 42.400002,
+   "TP1_Mode": 2,
+   "t": 219.3
+  },
+  {
+   "TP1_Out": 42.400002,
+   "TPN_Out": 42.400002,
+   "TP1_Mode": 2,
+   "t": 219.3
+  },
+  {
+   "TP1_Out": 42.433334,
+   "TPN_Out": 42.433334,
+   "TP1_Mode": 2,
+   "t": 219.4
+  },
+  {
+   "TP1_Out": 42.466667,
+   "TPN_Out": 42.466667,
+   "TP1_Mode": 2,
+   "t": 219.5
+  },
+  {
+   "TP1_Out": 42.5,
+   "TPN_Out": 42.5,
+   "TP1_Mode": 2,
+   "t": 219.6
+  },
+  {
+   "TP1_Out": 42.5,
+   "TPN_Out": 42.5,
+   "TP1_Mode": 2,
+   "t": 219.6
+  },
+  {
+   "TP1_Out": 42.533333,
+   "TPN_Out": 42.533333,
+   "TP1_Mode": 2,
+   "t": 219.7
+  },
+  {
+   "TP1_Out": 42.566666,
+   "TPN_Out": 42.566666,
+   "TP1_Mode": 2,
+   "t": 219.8
+  },
+  {
+   "TP1_Out": 42.599998,
+   "TPN_Out": 42.599998,
+   "TP1_Mode": 2,
+   "t": 219.9
+  },
+  {
+   "TP1_Out": 42.599998,
+   "TPN_Out": 42.599998,
+   "TP1_Mode": 2,
+   "t": 219.9
+  },
+  {
+   "TP1_Out": 42.633335,
+   "TPN_Out": 42.633335,
+   "TP1_Mode": 2,
+   "t": 220.0
+  },
+  {
+   "TP1_Out": 42.666668,
+   "TPN_Out": 42.666668,
+   "TP1_Mode": 2,
+   "t": 220.1
+  },
+  {
+   "TP1_Out": 42.666668,
+   "TPN_Out": 42.666668,
+   "TP1_Mode": 2,
+   "t": 220.1
+  },
+  {
+   "TP1_Out": 42.700001,
+   "TPN_Out": 42.700001,
+   "TP1_Mode": 2,
+   "t": 220.2
+  },
+  {
+   "TP1_Out": 42.733334,
+   "TPN_Out": 42.733334,
+   "TP1_Mode": 2,
+   "t": 220.3
+  },
+  {
+   "TP1_Out": 42.766666,
+   "TPN_Out": 42.766666,
+   "TP1_Mode": 2,
+   "t": 220.4
+  },
+  {
+   "TP1_Out": 42.766666,
+   "TPN_Out": 42.766666,
+   "TP1_Mode": 2,
+   "t": 220.4
+  },
+  {
+   "TP1_Out": 42.799999,
+   "TPN_Out": 42.799999,
+   "TP1_Mode": 2,
+   "t": 220.5
+  },
+  {
+   "TP1_Out": 42.833332,
+   "TPN_Out": 42.833332,
+   "TP1_Mode": 2,
+   "t": 220.6
+  },
+  {
+   "TP1_Out": 42.866665,
+   "TPN_Out": 42.866665,
+   "TP1_Mode": 2,
+   "t": 220.7
+  },
+  {
+   "TP1_Out": 42.866665,
+   "TPN_Out": 42.866665,
+   "TP1_Mode": 2,
+   "t": 220.7
+  },
+  {
+   "TP1_Out": 42.900002,
+   "TPN_Out": 42.900002,
+   "TP1_Mode": 2,
+   "t": 220.8
+  },
+  {
+   "TP1_Out": 42.933334,
+   "TPN_Out": 42.933334,
+   "TP1_Mode": 2,
+   "t": 220.9
+  },
+  {
+   "TP1_Out": 42.966667,
+   "TPN_Out": 42.966667,
+   "TP1_Mode": 2,
+   "t": 221.0
+  },
+  {
+   "TP1_Out": 42.966667,
+   "TPN_Out": 42.966667,
+   "TP1_Mode": 2,
+   "t": 221.0
+  },
+  {
+   "TP1_Out": 43.0,
+   "TPN_Out": 43.0,
+   "TP1_Mode": 2,
+   "t": 221.1
+  },
+  {
+   "TP1_Out": 43.033333,
+   "TPN_Out": 43.033333,
+   "TP1_Mode": 2,
+   "t": 221.2
+  },
+  {
+   "TP1_Out": 43.033333,
+   "TPN_Out": 43.033333,
+   "TP1_Mode": 2,
+   "t": 221.2
+  },
+  {
+   "TP1_Out": 43.066666,
+   "TPN_Out": 43.066666,
+   "TP1_Mode": 2,
+   "t": 221.3
+  },
+  {
+   "TP1_Out": 43.099998,
+   "TPN_Out": 43.099998,
+   "TP1_Mode": 2,
+   "t": 221.4
+  },
+  {
+   "TP1_Out": 43.133335,
+   "TPN_Out": 43.133335,
+   "TP1_Mode": 2,
+   "t": 221.5
+  },
+  {
+   "TP1_Out": 43.133335,
+   "TPN_Out": 43.133335,
+   "TP1_Mode": 2,
+   "t": 221.5
+  },
+  {
+   "TP1_Out": 43.166668,
+   "TPN_Out": 43.166668,
+   "TP1_Mode": 2,
+   "t": 221.6
+  },
+  {
+   "TP1_Out": 43.200001,
+   "TPN_Out": 43.200001,
+   "TP1_Mode": 2,
+   "t": 221.7
+  },
+  {
+   "TP1_Out": 43.200001,
+   "TPN_Out": 43.200001,
+   "TP1_Mode": 2,
+   "t": 221.7
+  },
+  {
+   "TP1_Out": 43.233334,
+   "TPN_Out": 43.233334,
+   "TP1_Mode": 2,
+   "t": 221.8
+  },
+  {
+   "TP1_Out": 43.266666,
+   "TPN_Out": 43.266666,
+   "TP1_Mode": 2,
+   "t": 221.9
+  },
+  {
+   "TP1_Out": 43.299999,
+   "TPN_Out": 43.299999,
+   "TP1_Mode": 2,
+   "t": 222.0
+  },
+  {
+   "TP1_Out": 43.299999,
+   "TPN_Out": 43.299999,
+   "TP1_Mode": 2,
+   "t": 222.0
+  },
+  {
+   "TP1_Out": 43.333332,
+   "TPN_Out": 43.333332,
+   "TP1_Mode": 2,
+   "t": 222.1
+  },
+  {
+   "SBS_AUTO": 4,
+   "t": 226.1
+  },
+  {
+   "SBS_AUTO": 4,
+   "t": 226.2
+  },
+  {
+   "SBS_AUTO": 4,
+   "t": 226.2
+  },
+  {
+   "SBS_AUTO": 4,
+   "t": 226.2
+  },
+  {
+   "SBS_AUTO": 4,
+   "t": 226.3
+  },
+  {
+   "SBS_AUTO": 4,
+   "t": 226.3
+  },
+  {
+   "SBS_AUTO": 4,
+   "t": 226.4
+  },
+  {
+   "SBS_AUTO": 4,
+   "t": 226.4
+  },
+  {
+   "SBS_AUTO": 5,
+   "t": 226.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 226.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 226.5
+  },
+  {
+   "TP1_Out": 40.033333,
+   "TPN_Out": 40.033333,
+   "TP1_Mode": 2,
+   "t": 226.6
+  },
+  {
+   "TP1_Out": 40.066666,
+   "TPN_Out": 40.066666,
+   "TP1_Mode": 2,
+   "t": 226.7
+  },
+  {
+   "TP1_Out": 40.099998,
+   "TPN_Out": 40.099998,
+   "TP1_Mode": 2,
+   "t": 226.8
+  },
+  {
+   "TP1_Out": 40.099998,
+   "TPN_Out": 40.099998,
+   "TP1_Mode": 2,
+   "t": 226.8
+  },
+  {
+   "TP1_Out": 40.133335,
+   "TPN_Out": 40.133335,
+   "TP1_Mode": 2,
+   "t": 226.9
+  },
+  {
+   "TP1_Out": 40.166668,
+   "TPN_Out": 40.166668,
+   "TP1_Mode": 2,
+   "t": 227.0
+  },
+  {
+   "TP1_Out": 40.166668,
+   "TPN_Out": 40.166668,
+   "TP1_Mode": 2,
+   "t": 227.0
+  },
+  {
+   "TP1_Out": 40.200001,
+   "TPN_Out": 40.200001,
+   "TP1_Mode": 2,
+   "t": 227.1
+  },
+  {
+   "TP1_Out": 40.233334,
+   "TPN_Out": 40.233334,
+   "TP1_Mode": 2,
+   "t": 227.2
+  },
+  {
+   "TP1_Out": 40.266666,
+   "TPN_Out": 40.266666,
+   "TP1_Mode": 2,
+   "t": 227.3
+  },
+  {
+   "TP1_Out": 40.266666,
+   "TPN_Out": 40.266666,
+   "TP1_Mode": 2,
+   "t": 227.3
+  },
+  {
+   "TP1_Out": 40.299999,
+   "TPN_Out": 40.299999,
+   "TP1_Mode": 2,
+   "t": 227.4
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TPN_Out": 40.333332,
+   "TP1_Mode": 2,
+   "t": 227.5
+  },
+  {
+   "TP1_Out": 40.366665,
+   "TPN_Out": 40.366665,
+   "TP1_Mode": 2,
+   "t": 227.6
+  },
+  {
+   "TP1_Out": 40.366665,
+   "TPN_Out": 40.366665,
+   "TP1_Mode": 2,
+   "t": 227.6
+  },
+  {
+   "TP1_Out": 40.400002,
+   "TPN_Out": 40.400002,
+   "TP1_Mode": 2,
+   "t": 227.7
+  },
+  {
+   "TP1_Out": 40.433334,
+   "TPN_Out": 40.433334,
+   "TP1_Mode": 2,
+   "t": 227.8
+  },
+  {
+   "TP1_Out": 40.433334,
+   "TPN_Out": 40.433334,
+   "TP1_Mode": 2,
+   "t": 227.8
+  },
+  {
+   "TP1_Out": 40.466667,
+   "TPN_Out": 40.466667,
+   "TP1_Mode": 2,
+   "t": 227.9
+  },
+  {
+   "TP1_Out": 40.5,
+   "TPN_Out": 40.5,
+   "TP1_Mode": 2,
+   "t": 228.0
+  },
+  {
+   "TP1_Out": 40.533333,
+   "TPN_Out": 40.533333,
+   "TP1_Mode": 2,
+   "t": 228.1
+  },
+  {
+   "TP1_Out": 40.533333,
+   "TPN_Out": 40.533333,
+   "TP1_Mode": 2,
+   "t": 228.1
+  },
+  {
+   "TP1_Out": 40.566666,
+   "TPN_Out": 40.566666,
+   "TP1_Mode": 2,
+   "t": 228.2
+  },
+  {
+   "TP1_Out": 40.599998,
+   "TPN_Out": 40.599998,
+   "TP1_Mode": 2,
+   "t": 228.3
+  },
+  {
+   "TP1_Out": 40.633335,
+   "TPN_Out": 40.633335,
+   "TP1_Mode": 2,
+   "t": 228.4
+  },
+  {
+   "TP1_Out": 40.633335,
+   "TPN_Out": 40.633335,
+   "TP1_Mode": 2,
+   "t": 228.4
+  },
+  {
+   "TP1_Out": 40.666668,
+   "TPN_Out": 40.666668,
+   "TP1_Mode": 2,
+   "t": 228.5
+  },
+  {
+   "TP1_Out": 40.700001,
+   "TPN_Out": 40.700001,
+   "TP1_Mode": 2,
+   "t": 228.6
+  },
+  {
+   "TP1_Out": 40.700001,
+   "TPN_Out": 40.700001,
+   "TP1_Mode": 2,
+   "t": 228.6
+  },
+  {
+   "TP1_Out": 40.733334,
+   "TPN_Out": 40.733334,
+   "TP1_Mode": 2,
+   "t": 228.7
+  },
+  {
+   "TP1_Out": 40.766666,
+   "TPN_Out": 40.766666,
+   "TP1_Mode": 2,
+   "t": 228.8
+  },
+  {
+   "TP1_Out": 40.799999,
+   "TPN_Out": 40.799999,
+   "TP1_Mode": 2,
+   "t": 228.9
+  },
+  {
+   "TP1_Out": 40.799999,
+   "TPN_Out": 40.799999,
+   "TP1_Mode": 2,
+   "t": 228.9
+  },
+  {
+   "TP1_Out": 40.833332,
+   "TPN_Out": 40.833332,
+   "TP1_Mode": 2,
+   "t": 229.0
+  },
+  {
+   "TP1_Out": 40.866665,
+   "TPN_Out": 40.866665,
+   "TP1_Mode": 2,
+   "t": 229.1
+  },
+  {
+   "TP1_Out": 40.900002,
+   "TPN_Out": 40.900002,
+   "TP1_Mode": 2,
+   "t": 229.2
+  },
+  {
+   "TP1_Out": 40.900002,
+   "TPN_Out": 40.900002,
+   "TP1_Mode": 2,
+   "t": 229.2
+  },
+  {
+   "TP1_Out": 40.933334,
+   "TPN_Out": 40.933334,
+   "TP1_Mode": 2,
+   "t": 229.3
+  },
+  {
+   "TP1_Out": 40.966667,
+   "TPN_Out": 40.966667,
+   "TP1_Mode": 2,
+   "t": 229.4
+  },
+  {
+   "TP1_Out": 40.966667,
+   "TPN_Out": 40.966667,
+   "TP1_Mode": 2,
+   "t": 229.4
+  },
+  {
+   "TP1_Out": 41.0,
+   "TPN_Out": 41.0,
+   "TP1_Mode": 2,
+   "t": 229.5
+  },
+  {
+   "TP1_Out": 41.033333,
+   "TPN_Out": 41.033333,
+   "TP1_Mode": 2,
+   "t": 229.6
+  },
+  {
+   "TP1_Out": 41.066666,
+   "TPN_Out": 41.066666,
+   "TP1_Mode": 2,
+   "t": 229.7
+  },
+  {
+   "TP1_Out": 41.066666,
+   "TPN_Out": 41.066666,
+   "TP1_Mode": 2,
+   "t": 229.7
+  },
+  {
+   "TP1_Out": 41.099998,
+   "TPN_Out": 41.099998,
+   "TP1_Mode": 2,
+   "t": 229.8
+  },
+  {
+   "TP1_Out": 41.133335,
+   "TPN_Out": 41.133335,
+   "TP1_Mode": 2,
+   "t": 229.9
+  },
+  {
+   "TP1_Out": 41.133335,
+   "TPN_Out": 41.133335,
+   "TP1_Mode": 2,
+   "t": 229.9
+  },
+  {
+   "TP1_Out": 41.166668,
+   "TPN_Out": 41.166668,
+   "TP1_Mode": 2,
+   "t": 230.0
+  },
+  {
+   "TP1_Out": 41.200001,
+   "TPN_Out": 41.200001,
+   "TP1_Mode": 2,
+   "t": 230.1
+  },
+  {
+   "TP1_Out": 41.233334,
+   "TPN_Out": 41.233334,
+   "TP1_Mode": 2,
+   "t": 230.2
+  },
+  {
+   "TP1_Out": 41.233334,
+   "TPN_Out": 41.233334,
+   "TP1_Mode": 2,
+   "t": 230.2
+  },
+  {
+   "TP1_Out": 41.266666,
+   "TPN_Out": 41.266666,
+   "TP1_Mode": 2,
+   "t": 230.3
+  },
+  {
+   "TP1_Out": 41.299999,
+   "TPN_Out": 41.299999,
+   "TP1_Mode": 2,
+   "t": 230.4
+  },
+  {
+   "TP1_Out": 41.299999,
+   "TPN_Out": 41.299999,
+   "TP1_Mode": 2,
+   "t": 230.4
+  },
+  {
+   "TP1_Out": 41.333332,
+   "TPN_Out": 41.333332,
+   "TP1_Mode": 2,
+   "t": 230.5
+  },
+  {
+   "TP1_Out": 41.366665,
+   "TPN_Out": 41.366665,
+   "TP1_Mode": 2,
+   "t": 230.6
+  },
+  {
+   "TP1_Out": 41.366665,
+   "TPN_Out": 41.366665,
+   "TP1_Mode": 2,
+   "t": 230.6
+  },
+  {
+   "TP1_Out": 41.400002,
+   "TPN_Out": 41.400002,
+   "TP1_Mode": 2,
+   "t": 230.7
+  },
+  {
+   "TP1_Out": 41.433334,
+   "TPN_Out": 41.433334,
+   "TP1_Mode": 2,
+   "t": 230.8
+  },
+  {
+   "TP1_Out": 41.466667,
+   "TPN_Out": 41.466667,
+   "TP1_Mode": 2,
+   "t": 230.9
+  },
+  {
+   "TP1_Out": 41.466667,
+   "TPN_Out": 41.466667,
+   "TP1_Mode": 2,
+   "t": 230.9
+  },
+  {
+   "TP1_Out": 41.5,
+   "TPN_Out": 41.5,
+   "TP1_Mode": 2,
+   "t": 231.0
+  },
+  {
+   "TP1_Out": 41.533333,
+   "TPN_Out": 41.533333,
+   "TP1_Mode": 2,
+   "t": 231.1
+  },
+  {
+   "TP1_Out": 41.533333,
+   "TPN_Out": 41.533333,
+   "TP1_Mode": 2,
+   "t": 231.1
+  },
+  {
+   "TP1_Out": 41.566666,
+   "TPN_Out": 41.566666,
+   "TP1_Mode": 2,
+   "t": 231.2
+  },
+  {
+   "TP1_Out": 41.599998,
+   "TPN_Out": 41.599998,
+   "TP1_Mode": 2,
+   "t": 231.3
+  },
+  {
+   "TP1_Out": 41.599998,
+   "TPN_Out": 41.599998,
+   "TP1_Mode": 2,
+   "t": 231.3
+  },
+  {
+   "TP1_Out": 41.633335,
+   "TPN_Out": 41.633335,
+   "TP1_Mode": 2,
+   "t": 231.4
+  },
+  {
+   "TP1_Out": 41.666668,
+   "TPN_Out": 41.666668,
+   "TP1_Mode": 2,
+   "t": 231.5
+  },
+  {
+   "TP1_Out": 41.700001,
+   "TPN_Out": 41.700001,
+   "TP1_Mode": 2,
+   "t": 231.6
+  },
+  {
+   "TP1_Out": 41.700001,
+   "TPN_Out": 41.700001,
+   "TP1_Mode": 2,
+   "t": 231.6
+  },
+  {
+   "TP1_Out": 41.733334,
+   "TPN_Out": 41.733334,
+   "TP1_Mode": 2,
+   "t": 231.7
+  },
+  {
+   "TP1_Out": 41.766666,
+   "TPN_Out": 41.766666,
+   "TP1_Mode": 2,
+   "t": 231.8
+  },
+  {
+   "TP1_Out": 41.799999,
+   "TPN_Out": 41.799999,
+   "TP1_Mode": 2,
+   "t": 231.9
+  },
+  {
+   "TP1_Out": 41.799999,
+   "TPN_Out": 41.799999,
+   "TP1_Mode": 2,
+   "t": 231.9
+  },
+  {
+   "TP1_Out": 41.833332,
+   "TPN_Out": 41.833332,
+   "TP1_Mode": 2,
+   "t": 232.0
+  },
+  {
+   "TP1_Out": 41.866665,
+   "TPN_Out": 41.866665,
+   "TP1_Mode": 2,
+   "t": 232.1
+  },
+  {
+   "TP1_Out": 41.866665,
+   "TPN_Out": 41.866665,
+   "TP1_Mode": 2,
+   "t": 232.1
+  },
+  {
+   "TP1_Out": 41.900002,
+   "TPN_Out": 41.900002,
+   "TP1_Mode": 2,
+   "t": 232.2
+  },
+  {
+   "TP1_Out": 41.933334,
+   "TPN_Out": 41.933334,
+   "TP1_Mode": 2,
+   "t": 232.3
+  },
+  {
+   "TP1_Out": 41.933334,
+   "TPN_Out": 41.933334,
+   "TP1_Mode": 2,
+   "t": 232.3
+  },
+  {
+   "TP1_Out": 41.966667,
+   "TPN_Out": 41.966667,
+   "TP1_Mode": 2,
+   "t": 232.4
+  },
+  {
+   "TP1_Out": 42.0,
+   "TPN_Out": 42.0,
+   "TP1_Mode": 2,
+   "t": 232.5
+  },
+  {
+   "TP1_Out": 42.033333,
+   "TPN_Out": 42.033333,
+   "TP1_Mode": 2,
+   "t": 232.6
+  },
+  {
+   "TP1_Out": 42.033333,
+   "TPN_Out": 42.033333,
+   "TP1_Mode": 2,
+   "t": 232.6
+  },
+  {
+   "TP1_Out": 42.066666,
+   "TPN_Out": 42.066666,
+   "TP1_Mode": 2,
+   "t": 232.7
+  },
+  {
+   "TP1_Out": 42.099998,
+   "TPN_Out": 42.099998,
+   "TP1_Mode": 2,
+   "t": 232.8
+  },
+  {
+   "TP1_Out": 42.133335,
+   "TPN_Out": 42.133335,
+   "TP1_Mode": 2,
+   "t": 232.9
+  },
+  {
+   "TP1_Out": 42.133335,
+   "TPN_Out": 42.133335,
+   "TP1_Mode": 2,
+   "t": 232.9
+  },
+  {
+   "TP1_Out": 42.166668,
+   "TPN_Out": 42.166668,
+   "TP1_Mode": 2,
+   "t": 233.0
+  },
+  {
+   "TP1_Out": 42.200001,
+   "TPN_Out": 42.200001,
+   "TP1_Mode": 2,
+   "t": 233.1
+  },
+  {
+   "TP1_Out": 42.200001,
+   "TPN_Out": 42.200001,
+   "TP1_Mode": 2,
+   "t": 233.1
+  },
+  {
+   "TP1_Out": 42.233334,
+   "TPN_Out": 42.233334,
+   "TP1_Mode": 2,
+   "t": 233.2
+  },
+  {
+   "TP1_Out": 42.266666,
+   "TPN_Out": 42.266666,
+   "TP1_Mode": 2,
+   "t": 233.3
+  },
+  {
+   "TP1_Out": 42.299999,
+   "TPN_Out": 42.299999,
+   "TP1_Mode": 2,
+   "t": 233.4
+  },
+  {
+   "TP1_Out": 42.299999,
+   "TPN_Out": 42.299999,
+   "TP1_Mode": 2,
+   "t": 233.4
+  },
+  {
+   "TP1_Out": 42.333332,
+   "TPN_Out": 42.333332,
+   "TP1_Mode": 2,
+   "t": 233.5
+  },
+  {
+   "TP1_Out": 42.366665,
+   "TPN_Out": 42.366665,
+   "TP1_Mode": 2,
+   "t": 233.6
+  },
+  {
+   "TP1_Out": 42.366665,
+   "TPN_Out": 42.366665,
+   "TP1_Mode": 2,
+   "t": 233.6
+  },
+  {
+   "TP1_Out": 42.400002,
+   "TPN_Out": 42.400002,
+   "TP1_Mode": 2,
+   "t": 233.7
+  },
+  {
+   "TP1_Out": 42.433334,
+   "TPN_Out": 42.433334,
+   "TP1_Mode": 2,
+   "t": 233.8
+  },
+  {
+   "TP1_Out": 42.433334,
+   "TPN_Out": 42.433334,
+   "TP1_Mode": 2,
+   "t": 233.8
+  },
+  {
+   "TP1_Out": 42.466667,
+   "TPN_Out": 42.466667,
+   "TP1_Mode": 2,
+   "t": 233.9
+  },
+  {
+   "TP1_Out": 42.5,
+   "TPN_Out": 42.5,
+   "TP1_Mode": 2,
+   "t": 234.0
+  },
+  {
+   "TP1_Out": 42.5,
+   "TPN_Out": 42.5,
+   "TP1_Mode": 2,
+   "t": 234.0
+  },
+  {
+   "TP1_Out": 42.533333,
+   "TPN_Out": 42.533333,
+   "TP1_Mode": 2,
+   "t": 234.1
+  },
+  {
+   "TP1_Out": 42.566666,
+   "TPN_Out": 42.566666,
+   "TP1_Mode": 2,
+   "t": 234.2
+  },
+  {
+   "TP1_Out": 42.599998,
+   "TPN_Out": 42.599998,
+   "TP1_Mode": 2,
+   "t": 234.3
+  },
+  {
+   "TP1_Out": 42.599998,
+   "TPN_Out": 42.599998,
+   "TP1_Mode": 2,
+   "t": 234.3
+  },
+  {
+   "TP1_Out": 42.633335,
+   "TPN_Out": 42.633335,
+   "TP1_Mode": 2,
+   "t": 234.4
+  },
+  {
+   "TP1_Out": 42.666668,
+   "TPN_Out": 42.666668,
+   "TP1_Mode": 2,
+   "t": 234.5
+  },
+  {
+   "TP1_Out": 42.666668,
+   "TPN_Out": 42.666668,
+   "TP1_Mode": 2,
+   "t": 234.5
+  },
+  {
+   "TP1_Out": 42.700001,
+   "TPN_Out": 42.700001,
+   "TP1_Mode": 2,
+   "t": 234.6
+  },
+  {
+   "TP1_Out": 42.733334,
+   "TPN_Out": 42.733334,
+   "TP1_Mode": 2,
+   "t": 234.7
+  },
+  {
+   "TP1_Out": 42.766666,
+   "TPN_Out": 42.766666,
+   "TP1_Mode": 2,
+   "t": 234.8
+  },
+  {
+   "TP1_Out": 42.766666,
+   "TPN_Out": 42.766666,
+   "TP1_Mode": 2,
+   "t": 234.8
+  },
+  {
+   "TP1_Out": 42.799999,
+   "TPN_Out": 42.799999,
+   "TP1_Mode": 2,
+   "t": 234.9
+  },
+  {
+   "TP1_Out": 42.833332,
+   "TPN_Out": 42.833332,
+   "TP1_Mode": 2,
+   "t": 235.0
+  },
+  {
+   "TP1_Out": 42.833332,
+   "TPN_Out": 42.833332,
+   "TP1_Mode": 2,
+   "t": 235.0
+  },
+  {
+   "TP1_Out": 42.866665,
+   "TPN_Out": 42.866665,
+   "TP1_Mode": 2,
+   "t": 235.1
+  },
+  {
+   "TP1_Out": 42.900002,
+   "TPN_Out": 42.900002,
+   "TP1_Mode": 2,
+   "t": 235.2
+  },
+  {
+   "TP1_Out": 42.933334,
+   "TPN_Out": 42.933334,
+   "TP1_Mode": 2,
+   "t": 235.3
+  },
+  {
+   "TP1_Out": 42.933334,
+   "TPN_Out": 42.933334,
+   "TP1_Mode": 2,
+   "t": 235.3
+  },
+  {
+   "TP1_Out": 42.966667,
+   "TPN_Out": 42.966667,
+   "TP1_Mode": 2,
+   "t": 235.4
+  },
+  {
+   "TP1_Out": 43.0,
+   "TPN_Out": 43.0,
+   "TP1_Mode": 2,
+   "t": 235.5
+  },
+  {
+   "TP1_Out": 43.033333,
+   "TPN_Out": 43.033333,
+   "TP1_Mode": 2,
+   "t": 235.6
+  },
+  {
+   "TP1_Out": 43.033333,
+   "TPN_Out": 43.033333,
+   "TP1_Mode": 2,
+   "t": 235.6
+  },
+  {
+   "TP1_Out": 43.066666,
+   "TPN_Out": 43.066666,
+   "TP1_Mode": 2,
+   "t": 235.7
+  },
+  {
+   "TP1_Out": 43.099998,
+   "TPN_Out": 43.099998,
+   "TP1_Mode": 2,
+   "t": 235.8
+  },
+  {
+   "TP1_Out": 43.133335,
+   "TPN_Out": 43.133335,
+   "TP1_Mode": 2,
+   "t": 235.9
+  },
+  {
+   "TP1_Out": 43.133335,
+   "TPN_Out": 43.133335,
+   "TP1_Mode": 2,
+   "t": 235.9
+  },
+  {
+   "TP1_Out": 43.166668,
+   "TPN_Out": 43.166668,
+   "TP1_Mode": 2,
+   "t": 236.0
+  },
+  {
+   "TP1_Out": 43.200001,
+   "TPN_Out": 43.200001,
+   "TP1_Mode": 2,
+   "t": 236.1
+  },
+  {
+   "TP1_Out": 43.233334,
+   "TPN_Out": 43.233334,
+   "TP1_Mode": 2,
+   "t": 236.2
+  },
+  {
+   "TP1_Out": 43.233334,
+   "TPN_Out": 43.233334,
+   "TP1_Mode": 2,
+   "t": 236.2
+  },
+  {
+   "TP1_Out": 43.266666,
+   "TPN_Out": 43.266666,
+   "TP1_Mode": 2,
+   "t": 236.3
+  },
+  {
+   "TP1_Out": 43.299999,
+   "TPN_Out": 43.299999,
+   "TP1_Mode": 2,
+   "t": 236.4
+  },
+  {
+   "TP1_Out": 43.333332,
+   "TPN_Out": 43.333332,
+   "TP1_Mode": 2,
+   "t": 236.5
+  },
+  {
+   "SBS_AUTO": 5,
+   "t": 240.4
+  },
+  {
+   "SBS_AUTO": 5,
+   "t": 240.5
+  },
+  {
+   "SBS_AUTO": 5,
+   "t": 240.5
+  },
+  {
+   "SBS_AUTO": 5,
+   "t": 240.6
+  },
+  {
+   "SBS_AUTO": 5,
+   "t": 240.6
+  },
+  {
+   "SBS_AUTO": 5,
+   "t": 240.6
+  },
+  {
+   "SBS_AUTO": 5,
+   "t": 240.7
+  },
+  {
+   "SBS_AUTO": 5,
+   "t": 240.7
+  },
+  {
+   "SBS_AUTO": 6,
+   "t": 240.8
+  },
+  {
+   "TP1_Out": 39.999996,
+   "TPN_Out": 39.999996,
+   "TP1_Mode": 2,
+   "t": 240.8
+  },
+  {
+   "TP1_Out": 39.999996,
+   "TPN_Out": 39.999996,
+   "TP1_Mode": 2,
+   "t": 240.8
+  },
+  {
+   "TP1_Out": 39.899998,
+   "TPN_Out": 39.899998,
+   "TP1_Mode": 2,
+   "t": 240.9
+  },
+  {
+   "TP1_Out": 39.799995,
+   "TPN_Out": 39.799995,
+   "TP1_Mode": 2,
+   "t": 241.0
+  },
+  {
+   "TP1_Out": 39.699997,
+   "TPN_Out": 39.699997,
+   "TP1_Mode": 2,
+   "t": 241.1
+  },
+  {
+   "TP1_Out": 39.699997,
+   "TPN_Out": 39.699997,
+   "TP1_Mode": 2,
+   "t": 241.1
+  },
+  {
+   "TP1_Out": 39.599995,
+   "TPN_Out": 39.599995,
+   "TP1_Mode": 2,
+   "t": 241.2
+  },
+  {
+   "TP1_Out": 39.499996,
+   "TPN_Out": 39.499996,
+   "TP1_Mode": 2,
+   "t": 241.3
+  },
+  {
+   "TP1_Out": 39.399998,
+   "TPN_Out": 39.399998,
+   "TP1_Mode": 2,
+   "t": 241.4
+  },
+  {
+   "TP1_Out": 39.399998,
+   "TPN_Out": 39.399998,
+   "TP1_Mode": 2,
+   "t": 241.4
+  },
+  {
+   "TP1_Out": 39.299995,
+   "TPN_Out": 39.299995,
+   "TP1_Mode": 2,
+   "t": 241.5
+  },
+  {
+   "TP1_Out": 39.199997,
+   "TPN_Out": 39.199997,
+   "TP1_Mode": 2,
+   "t": 241.6
+  },
+  {
+   "TP1_Out": 39.199997,
+   "TPN_Out": 39.199997,
+   "TP1_Mode": 2,
+   "t": 241.6
+  },
+  {
+   "TP1_Out": 39.099995,
+   "TPN_Out": 39.099995,
+   "TP1_Mode": 2,
+   "t": 241.7
+  },
+  {
+   "TP1_Out": 38.999996,
+   "TPN_Out": 38.999996,
+   "TP1_Mode": 2,
+   "t": 241.8
+  },
+  {
+   "TP1_Out": 38.899998,
+   "TPN_Out": 38.899998,
+   "TP1_Mode": 2,
+   "t": 241.9
+  },
+  {
+   "TP1_Out": 38.899998,
+   "TPN_Out": 38.899998,
+   "TP1_Mode": 2,
+   "t": 241.9
+  },
+  {
+   "TP1_Out": 38.799995,
+   "TPN_Out": 38.799995,
+   "TP1_Mode": 2,
+   "t": 242.0
+  },
+  {
+   "TP1_Out": 38.699997,
+   "TPN_Out": 38.699997,
+   "TP1_Mode": 2,
+   "t": 242.1
+  },
+  {
+   "TP1_Out": 38.599995,
+   "TPN_Out": 38.599995,
+   "TP1_Mode": 2,
+   "t": 242.2
+  },
+  {
+   "TP1_Out": 38.599995,
+   "TPN_Out": 38.599995,
+   "TP1_Mode": 2,
+   "t": 242.2
+  },
+  {
+   "TP1_Out": 38.499996,
+   "TPN_Out": 38.499996,
+   "TP1_Mode": 2,
+   "t": 242.3
+  },
+  {
+   "TP1_Out": 38.399998,
+   "TPN_Out": 38.399998,
+   "TP1_Mode": 2,
+   "t": 242.4
+  },
+  {
+   "TP1_Out": 38.299995,
+   "TPN_Out": 38.299995,
+   "TP1_Mode": 2,
+   "t": 242.5
+  },
+  {
+   "TP1_Out": 38.299995,
+   "TPN_Out": 38.299995,
+   "TP1_Mode": 2,
+   "t": 242.5
+  },
+  {
+   "TP1_Out": 38.199997,
+   "TPN_Out": 38.199997,
+   "TP1_Mode": 2,
+   "t": 242.6
+  },
+  {
+   "TP1_Out": 38.099995,
+   "TPN_Out": 38.099995,
+   "TP1_Mode": 2,
+   "t": 242.7
+  },
+  {
+   "TP1_Out": 38.099995,
+   "TPN_Out": 38.099995,
+   "TP1_Mode": 2,
+   "t": 242.7
+  },
+  {
+   "TP1_Out": 37.999996,
+   "TPN_Out": 37.999996,
+   "TP1_Mode": 2,
+   "t": 242.8
+  },
+  {
+   "TP1_Out": 37.899998,
+   "TPN_Out": 37.899998,
+   "TP1_Mode": 2,
+   "t": 242.9
+  },
+  {
+   "TP1_Out": 37.799995,
+   "TPN_Out": 37.799995,
+   "TP1_Mode": 2,
+   "t": 243.0
+  },
+  {
+   "TP1_Out": 37.799995,
+   "TPN_Out": 37.799995,
+   "TP1_Mode": 2,
+   "t": 243.0
+  },
+  {
+   "TP1_Out": 37.699997,
+   "TPN_Out": 37.699997,
+   "TP1_Mode": 2,
+   "t": 243.1
+  },
+  {
+   "TP1_Out": 37.599995,
+   "TPN_Out": 37.599995,
+   "TP1_Mode": 2,
+   "t": 243.2
+  },
+  {
+   "TP1_Out": 37.499996,
+   "TPN_Out": 37.499996,
+   "TP1_Mode": 2,
+   "t": 243.3
+  },
+  {
+   "TP1_Out": 37.499996,
+   "TPN_Out": 37.499996,
+   "TP1_Mode": 2,
+   "t": 243.3
+  },
+  {
+   "TP1_Out": 37.399998,
+   "TPN_Out": 37.399998,
+   "TP1_Mode": 2,
+   "t": 243.4
+  },
+  {
+   "TP1_Out": 37.299995,
+   "TPN_Out": 37.299995,
+   "TP1_Mode": 2,
+   "t": 243.5
+  },
+  {
+   "TP1_Out": 37.299995,
+   "TPN_Out": 37.299995,
+   "TP1_Mode": 2,
+   "t": 243.5
+  },
+  {
+   "TP1_Out": 37.199997,
+   "TPN_Out": 37.199997,
+   "TP1_Mode": 2,
+   "t": 243.6
+  },
+  {
+   "TP1_Out": 37.099995,
+   "TPN_Out": 37.099995,
+   "TP1_Mode": 2,
+   "t": 243.7
+  },
+  {
+   "TP1_Out": 36.999996,
+   "TPN_Out": 36.999996,
+   "TP1_Mode": 2,
+   "t": 243.8
+  },
+  {
+   "TP1_Out": 36.999996,
+   "TPN_Out": 36.999996,
+   "TP1_Mode": 2,
+   "t": 243.8
+  },
+  {
+   "TP1_Out": 36.899998,
+   "TPN_Out": 36.899998,
+   "TP1_Mode": 2,
+   "t": 243.9
+  },
+  {
+   "TP1_Out": 36.799995,
+   "TPN_Out": 36.799995,
+   "TP1_Mode": 2,
+   "t": 244.0
+  },
+  {
+   "TP1_Out": 36.699997,
+   "TPN_Out": 36.699997,
+   "TP1_Mode": 2,
+   "t": 244.1
+  },
+  {
+   "TP1_Out": 36.699997,
+   "TPN_Out": 36.699997,
+   "TP1_Mode": 2,
+   "t": 244.1
+  },
+  {
+   "TP1_Out": 36.599995,
+   "TPN_Out": 36.599995,
+   "TP1_Mode": 2,
+   "t": 244.2
+  },
+  {
+   "TP1_Out": 36.499996,
+   "TPN_Out": 36.499996,
+   "TP1_Mode": 2,
+   "t": 244.3
+  },
+  {
+   "TP1_Out": 36.399998,
+   "TPN_Out": 36.399998,
+   "TP1_Mode": 2,
+   "t": 244.4
+  },
+  {
+   "TP1_Out": 36.399998,
+   "TPN_Out": 36.399998,
+   "TP1_Mode": 2,
+   "t": 244.4
+  },
+  {
+   "TP1_Out": 36.299995,
+   "TPN_Out": 36.299995,
+   "TP1_Mode": 2,
+   "t": 244.5
+  },
+  {
+   "TP1_Out": 36.199997,
+   "TPN_Out": 36.199997,
+   "TP1_Mode": 2,
+   "t": 244.6
+  },
+  {
+   "TP1_Out": 36.199997,
+   "TPN_Out": 36.199997,
+   "TP1_Mode": 2,
+   "t": 244.6
+  },
+  {
+   "TP1_Out": 36.099995,
+   "TPN_Out": 36.099995,
+   "TP1_Mode": 2,
+   "t": 244.7
+  },
+  {
+   "TP1_Out": 35.999996,
+   "TPN_Out": 35.999996,
+   "TP1_Mode": 2,
+   "t": 244.8
+  },
+  {
+   "TP1_Out": 35.899998,
+   "TPN_Out": 35.899998,
+   "TP1_Mode": 2,
+   "t": 244.9
+  },
+  {
+   "TP1_Out": 35.899998,
+   "TPN_Out": 35.899998,
+   "TP1_Mode": 2,
+   "t": 244.9
+  },
+  {
+   "TP1_Out": 35.799995,
+   "TPN_Out": 35.799995,
+   "TP1_Mode": 2,
+   "t": 245.0
+  },
+  {
+   "TP1_Out": 35.699997,
+   "TPN_Out": 35.699997,
+   "TP1_Mode": 2,
+   "t": 245.1
+  },
+  {
+   "TP1_Out": 35.599995,
+   "TPN_Out": 35.599995,
+   "TP1_Mode": 2,
+   "t": 245.2
+  },
+  {
+   "TP1_Out": 35.599995,
+   "TPN_Out": 35.599995,
+   "TP1_Mode": 2,
+   "t": 245.2
+  },
+  {
+   "TP1_Out": 35.499996,
+   "TPN_Out": 35.499996,
+   "TP1_Mode": 2,
+   "t": 245.3
+  },
+  {
+   "TP1_Out": 35.399998,
+   "TPN_Out": 35.399998,
+   "TP1_Mode": 2,
+   "t": 245.4
+  },
+  {
+   "TP1_Out": 35.299995,
+   "TPN_Out": 35.299995,
+   "TP1_Mode": 2,
+   "t": 245.5
+  },
+  {
+   "TP1_Out": 35.299995,
+   "TPN_Out": 35.299995,
+   "TP1_Mode": 2,
+   "t": 245.5
+  },
+  {
+   "TP1_Out": 35.199997,
+   "TPN_Out": 35.199997,
+   "TP1_Mode": 2,
+   "t": 245.6
+  },
+  {
+   "TP1_Out": 35.099995,
+   "TPN_Out": 35.099995,
+   "TP1_Mode": 2,
+   "t": 245.7
+  },
+  {
+   "TP1_Out": 34.999996,
+   "TPN_Out": 34.999996,
+   "TP1_Mode": 2,
+   "t": 245.8
+  },
+  {
+   "TP1_Out": 34.899994,
+   "TPN_Out": 34.899994,
+   "TP1_Mode": 2,
+   "t": 245.9
+  },
+  {
+   "TP1_Out": 34.899994,
+   "TPN_Out": 34.899994,
+   "TP1_Mode": 2,
+   "t": 245.9
+  },
+  {
+   "TP1_Out": 34.799995,
+   "TPN_Out": 34.799995,
+   "TP1_Mode": 2,
+   "t": 246.0
+  },
+  {
+   "TP1_Out": 34.699997,
+   "TPN_Out": 34.699997,
+   "TP1_Mode": 2,
+   "t": 246.1
+  },
+  {
+   "TP1_Out": 34.699997,
+   "TPN_Out": 34.699997,
+   "TP1_Mode": 2,
+   "t": 246.1
+  },
+  {
+   "TP1_Out": 34.599995,
+   "TPN_Out": 34.599995,
+   "TP1_Mode": 2,
+   "t": 246.2
+  },
+  {
+   "TP1_Out": 34.499996,
+   "TPN_Out": 34.499996,
+   "TP1_Mode": 2,
+   "t": 246.3
+  },
+  {
+   "TP1_Out": 34.399994,
+   "TPN_Out": 34.399994,
+   "TP1_Mode": 2,
+   "t": 246.4
+  },
+  {
+   "TP1_Out": 34.399994,
+   "TPN_Out": 34.399994,
+   "TP1_Mode": 2,
+   "t": 246.4
+  },
+  {
+   "TP1_Out": 34.299995,
+   "TPN_Out": 34.299995,
+   "TP1_Mode": 2,
+   "t": 246.5
+  },
+  {
+   "TP1_Out": 34.199997,
+   "TPN_Out": 34.199997,
+   "TP1_Mode": 2,
+   "t": 246.6
+  },
+  {
+   "TP1_Out": 34.099995,
+   "TPN_Out": 34.099995,
+   "TP1_Mode": 2,
+   "t": 246.7
+  },
+  {
+   "TP1_Out": 34.099995,
+   "TPN_Out": 34.099995,
+   "TP1_Mode": 2,
+   "t": 246.7
+  },
+  {
+   "TP1_Out": 33.999996,
+   "TPN_Out": 33.999996,
+   "TP1_Mode": 2,
+   "t": 246.8
+  },
+  {
+   "TP1_Out": 33.899994,
+   "TPN_Out": 33.899994,
+   "TP1_Mode": 2,
+   "t": 246.9
+  },
+  {
+   "TP1_Out": 33.799995,
+   "TPN_Out": 33.799995,
+   "TP1_Mode": 2,
+   "t": 247.0
+  },
+  {
+   "TP1_Out": 33.699997,
+   "TPN_Out": 33.699997,
+   "TP1_Mode": 2,
+   "t": 247.1
+  },
+  {
+   "TP1_Out": 33.699997,
+   "TPN_Out": 33.699997,
+   "TP1_Mode": 2,
+   "t": 247.1
+  },
+  {
+   "TP1_Out": 33.599995,
+   "TPN_Out": 33.599995,
+   "TP1_Mode": 2,
+   "t": 247.2
+  },
+  {
+   "TP1_Out": 33.499996,
+   "TPN_Out": 33.499996,
+   "TP1_Mode": 2,
+   "t": 247.3
+  },
+  {
+   "TP1_Out": 33.499996,
+   "TPN_Out": 33.499996,
+   "TP1_Mode": 2,
+   "t": 247.3
+  },
+  {
+   "TP1_Out": 33.399994,
+   "TPN_Out": 33.399994,
+   "TP1_Mode": 2,
+   "t": 247.4
+  },
+  {
+   "TP1_Out": 33.299995,
+   "TPN_Out": 33.299995,
+   "TP1_Mode": 2,
+   "t": 247.5
+  },
+  {
+   "TP1_Out": 33.199997,
+   "TPN_Out": 33.199997,
+   "TP1_Mode": 2,
+   "t": 247.6
+  },
+  {
+   "TP1_Out": 33.099995,
+   "TPN_Out": 33.099995,
+   "TP1_Mode": 2,
+   "t": 247.7
+  },
+  {
+   "TP1_Out": 33.099995,
+   "TPN_Out": 33.099995,
+   "TP1_Mode": 2,
+   "t": 247.7
+  },
+  {
+   "TP1_Out": 32.999996,
+   "TPN_Out": 32.999996,
+   "TP1_Mode": 2,
+   "t": 247.8
+  },
+  {
+   "TP1_Out": 32.899994,
+   "TPN_Out": 32.899994,
+   "TP1_Mode": 2,
+   "t": 247.9
+  },
+  {
+   "TP1_Out": 32.899994,
+   "TPN_Out": 32.899994,
+   "TP1_Mode": 2,
+   "t": 247.9
+  },
+  {
+   "TP1_Out": 32.799995,
+   "TPN_Out": 32.799995,
+   "TP1_Mode": 2,
+   "t": 248.0
+  },
+  {
+   "TP1_Out": 32.699997,
+   "TPN_Out": 32.699997,
+   "TP1_Mode": 2,
+   "t": 248.1
+  },
+  {
+   "TP1_Out": 32.599995,
+   "TPN_Out": 32.599995,
+   "TP1_Mode": 2,
+   "t": 248.2
+  },
+  {
+   "TP1_Out": 32.499996,
+   "TPN_Out": 32.499996,
+   "TP1_Mode": 2,
+   "t": 248.3
+  },
+  {
+   "TP1_Out": 32.499996,
+   "TPN_Out": 32.499996,
+   "TP1_Mode": 2,
+   "t": 248.3
+  },
+  {
+   "TP1_Out": 32.399994,
+   "TPN_Out": 32.399994,
+   "TP1_Mode": 2,
+   "t": 248.4
+  },
+  {
+   "TP1_Out": 32.299995,
+   "TPN_Out": 32.299995,
+   "TP1_Mode": 2,
+   "t": 248.5
+  },
+  {
+   "TP1_Out": 32.199997,
+   "TPN_Out": 32.199997,
+   "TP1_Mode": 2,
+   "t": 248.6
+  },
+  {
+   "TP1_Out": 32.199997,
+   "TPN_Out": 32.199997,
+   "TP1_Mode": 2,
+   "t": 248.6
+  },
+  {
+   "TP1_Out": 32.099995,
+   "TPN_Out": 32.099995,
+   "TP1_Mode": 2,
+   "t": 248.7
+  },
+  {
+   "TP1_Out": 31.999996,
+   "TPN_Out": 31.999996,
+   "TP1_Mode": 2,
+   "t": 248.8
+  },
+  {
+   "TP1_Out": 31.899996,
+   "TPN_Out": 31.899996,
+   "TP1_Mode": 2,
+   "t": 248.9
+  },
+  {
+   "TP1_Out": 31.899996,
+   "TPN_Out": 31.899996,
+   "TP1_Mode": 2,
+   "t": 248.9
+  },
+  {
+   "TP1_Out": 31.799995,
+   "TPN_Out": 31.799995,
+   "TP1_Mode": 2,
+   "t": 249.0
+  },
+  {
+   "TP1_Out": 31.699995,
+   "TPN_Out": 31.699995,
+   "TP1_Mode": 2,
+   "t": 249.1
+  },
+  {
+   "TP1_Out": 31.599995,
+   "TPN_Out": 31.599995,
+   "TP1_Mode": 2,
+   "t": 249.2
+  },
+  {
+   "TP1_Out": 31.599995,
+   "TPN_Out": 31.599995,
+   "TP1_Mode": 2,
+   "t": 249.2
+  },
+  {
+   "TP1_Out": 31.499996,
+   "TPN_Out": 31.499996,
+   "TP1_Mode": 2,
+   "t": 249.3
+  },
+  {
+   "TP1_Out": 31.399996,
+   "TPN_Out": 31.399996,
+   "TP1_Mode": 2,
+   "t": 249.4
+  },
+  {
+   "TP1_Out": 31.299995,
+   "TPN_Out": 31.299995,
+   "TP1_Mode": 2,
+   "t": 249.5
+  },
+  {
+   "TP1_Out": 31.299995,
+   "TPN_Out": 31.299995,
+   "TP1_Mode": 2,
+   "t": 249.5
+  },
+  {
+   "TP1_Out": 31.199995,
+   "TPN_Out": 31.199995,
+   "TP1_Mode": 2,
+   "t": 249.6
+  },
+  {
+   "TP1_Out": 31.099995,
+   "TPN_Out": 31.099995,
+   "TP1_Mode": 2,
+   "t": 249.7
+  },
+  {
+   "TP1_Out": 30.999996,
+   "TPN_Out": 30.999996,
+   "TP1_Mode": 2,
+   "t": 249.8
+  },
+  {
+   "TP1_Out": 30.999996,
+   "TPN_Out": 30.999996,
+   "TP1_Mode": 2,
+   "t": 249.8
+  },
+  {
+   "TP1_Out": 30.899996,
+   "TPN_Out": 30.899996,
+   "TP1_Mode": 2,
+   "t": 249.9
+  },
+  {
+   "TP1_Out": 30.799995,
+   "TPN_Out": 30.799995,
+   "TP1_Mode": 2,
+   "t": 250.0
+  },
+  {
+   "TP1_Out": 30.699995,
+   "TPN_Out": 30.699995,
+   "TP1_Mode": 2,
+   "t": 250.1
+  },
+  {
+   "TP1_Out": 30.699995,
+   "TPN_Out": 30.699995,
+   "TP1_Mode": 2,
+   "t": 250.1
+  },
+  {
+   "TP1_Out": 30.599995,
+   "TPN_Out": 30.599995,
+   "TP1_Mode": 2,
+   "t": 250.2
+  },
+  {
+   "TP1_Out": 30.499996,
+   "TPN_Out": 30.499996,
+   "TP1_Mode": 2,
+   "t": 250.3
+  },
+  {
+   "TP1_Out": 30.399996,
+   "TPN_Out": 30.399996,
+   "TP1_Mode": 2,
+   "t": 250.4
+  },
+  {
+   "TP1_Out": 30.399996,
+   "TPN_Out": 30.399996,
+   "TP1_Mode": 2,
+   "t": 250.4
+  },
+  {
+   "TP1_Out": 30.299995,
+   "TPN_Out": 30.299995,
+   "TP1_Mode": 2,
+   "t": 250.5
+  },
+  {
+   "TP1_Out": 30.199995,
+   "TPN_Out": 30.199995,
+   "TP1_Mode": 2,
+   "t": 250.6
+  },
+  {
+   "TP1_Out": 30.099995,
+   "TPN_Out": 30.099995,
+   "TP1_Mode": 2,
+   "t": 250.7
+  },
+  {
+   "TP1_Out": 30.099995,
+   "TPN_Out": 30.099995,
+   "TP1_Mode": 2,
+   "t": 250.7
+  },
+  {
+   "SBS_AUTO": 6,
+   "t": 254.7
+  },
+  {
+   "SBS_AUTO": 6,
+   "t": 254.8
+  },
+  {
+   "SBS_AUTO": 6,
+   "t": 254.8
+  },
+  {
+   "SBS_AUTO": 6,
+   "t": 254.9
+  },
+  {
+   "SBS_AUTO": 6,
+   "t": 254.9
+  },
+  {
+   "SBS_AUTO": 6,
+   "t": 255.0
+  },
+  {
+   "SBS_AUTO": 6,
+   "t": 255.0
+  },
+  {
+   "SBS_AUTO": 7,
+   "t": 255.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 255.1
+  },
+  {
+   "TP1_Out": 39.966667,
+   "TPN_Out": 39.966667,
+   "TP1_Mode": 2,
+   "t": 255.2
+  },
+  {
+   "TP1_Out": 39.966667,
+   "TPN_Out": 39.966667,
+   "TP1_Mode": 2,
+   "t": 255.2
+  },
+  {
+   "TP1_Out": 39.933334,
+   "TPN_Out": 39.933334,
+   "TP1_Mode": 2,
+   "t": 255.3
+  },
+  {
+   "TP1_Out": 39.900002,
+   "TPN_Out": 39.900002,
+   "TP1_Mode": 2,
+   "t": 255.4
+  },
+  {
+   "TP1_Out": 39.866665,
+   "TPN_Out": 39.866665,
+   "TP1_Mode": 2,
+   "t": 255.5
+  },
+  {
+   "TP1_Out": 39.866665,
+   "TPN_Out": 39.866665,
+   "TP1_Mode": 2,
+   "t": 255.5
+  },
+  {
+   "TP1_Out": 39.833332,
+   "TPN_Out": 39.833332,
+   "TP1_Mode": 2,
+   "t": 255.6
+  },
+  {
+   "TP1_Out": 39.799999,
+   "TPN_Out": 39.799999,
+   "TP1_Mode": 2,
+   "t": 255.7
+  },
+  {
+   "TP1_Out": 39.766666,
+   "TPN_Out": 39.766666,
+   "TP1_Mode": 2,
+   "t": 255.8
+  },
+  {
+   "TP1_Out": 39.766666,
+   "TPN_Out": 39.766666,
+   "TP1_Mode": 2,
+   "t": 255.8
+  },
+  {
+   "TP1_Out": 39.733334,
+   "TPN_Out": 39.733334,
+   "TP1_Mode": 2,
+   "t": 255.9
+  },
+  {
+   "TP1_Out": 39.700001,
+   "TPN_Out": 39.700001,
+   "TP1_Mode": 2,
+   "t": 256.0
+  },
+  {
+   "TP1_Out": 39.666668,
+   "TPN_Out": 39.666668,
+   "TP1_Mode": 2,
+   "t": 256.1
+  },
+  {
+   "TP1_Out": 39.666668,
+   "TPN_Out": 39.666668,
+   "TP1_Mode": 2,
+   "t": 256.1
+  },
+  {
+   "TP1_Out": 39.633335,
+   "TPN_Out": 39.633335,
+   "TP1_Mode": 2,
+   "t": 256.2
+  },
+  {
+   "TP1_Out": 39.599998,
+   "TPN_Out": 39.599998,
+   "TP1_Mode": 2,
+   "t": 256.3
+  },
+  {
+   "TP1_Out": 39.566666,
+   "TPN_Out": 39.566666,
+   "TP1_Mode": 2,
+   "t": 256.4
+  },
+  {
+   "TP1_Out": 39.566666,
+   "TPN_Out": 39.566666,
+   "TP1_Mode": 2,
+   "t": 256.4
+  },
+  {
+   "TP1_Out": 39.533333,
+   "TPN_Out": 39.533333,
+   "TP1_Mode": 2,
+   "t": 256.5
+  },
+  {
+   "TP1_Out": 39.5,
+   "TPN_Out": 39.5,
+   "TP1_Mode": 2,
+   "t": 256.6
+  },
+  {
+   "TP1_Out": 39.466667,
+   "TPN_Out": 39.466667,
+   "TP1_Mode": 2,
+   "t": 256.7
+  },
+  {
+   "TP1_Out": 39.466667,
+   "TPN_Out": 39.466667,
+   "TP1_Mode": 2,
+   "t": 256.7
+  },
+  {
+   "TP1_Out": 39.433334,
+   "TPN_Out": 39.433334,
+   "TP1_Mode": 2,
+   "t": 256.8
+  },
+  {
+   "TP1_Out": 39.400002,
+   "TPN_Out": 39.400002,
+   "TP1_Mode": 2,
+   "t": 256.9
+  },
+  {
+   "TP1_Out": 39.366665,
+   "TPN_Out": 39.366665,
+   "TP1_Mode": 2,
+   "t": 257.0
+  },
+  {
+   "TP1_Out": 39.366665,
+   "TPN_Out": 39.366665,
+   "TP1_Mode": 2,
+   "t": 257.0
+  },
+  {
+   "TP1_Out": 39.333332,
+   "TPN_Out": 39.333332,
+   "TP1_Mode": 2,
+   "t": 257.1
+  },
+  {
+   "TP1_Out": 39.299999,
+   "TPN_Out": 39.299999,
+   "TP1_Mode": 2,
+   "t": 257.2
+  },
+  {
+   "TP1_Out": 39.266666,
+   "TPN_Out": 39.266666,
+   "TP1_Mode": 2,
+   "t": 257.3
+  },
+  {
+   "TP1_Out": 39.266666,
+   "TPN_Out": 39.266666,
+   "TP1_Mode": 2,
+   "t": 257.3
+  },
+  {
+   "TP1_Out": 39.233334,
+   "TPN_Out": 39.233334,
+   "TP1_Mode": 2,
+   "t": 257.4
+  },
+  {
+   "TP1_Out": 39.200001,
+   "TPN_Out": 39.200001,
+   "TP1_Mode": 2,
+   "t": 257.5
+  },
+  {
+   "TP1_Out": 39.166668,
+   "TPN_Out": 39.166668,
+   "TP1_Mode": 2,
+   "t": 257.6
+  },
+  {
+   "TP1_Out": 39.166668,
+   "TPN_Out": 39.166668,
+   "TP1_Mode": 2,
+   "t": 257.6
+  },
+  {
+   "TP1_Out": 39.133335,
+   "TPN_Out": 39.133335,
+   "TP1_Mode": 2,
+   "t": 257.7
+  },
+  {
+   "TP1_Out": 39.099998,
+   "TPN_Out": 39.099998,
+   "TP1_Mode": 2,
+   "t": 257.8
+  },
+  {
+   "TP1_Out": 39.066666,
+   "TPN_Out": 39.066666,
+   "TP1_Mode": 2,
+   "t": 257.9
+  },
+  {
+   "TP1_Out": 39.066666,
+   "TPN_Out": 39.066666,
+   "TP1_Mode": 2,
+   "t": 257.9
+  },
+  {
+   "TP1_Out": 39.033333,
+   "TPN_Out": 39.033333,
+   "TP1_Mode": 2,
+   "t": 258.0
+  },
+  {
+   "TP1_Out": 39.0,
+   "TPN_Out": 39.0,
+   "TP1_Mode": 2,
+   "t": 258.1
+  },
+  {
+   "TP1_Out": 38.966667,
+   "TPN_Out": 38.966667,
+   "TP1_Mode": 2,
+   "t": 258.2
+  },
+  {
+   "TP1_Out": 38.966667,
+   "TPN_Out": 38.966667,
+   "TP1_Mode": 2,
+   "t": 258.2
+  },
+  {
+   "TP1_Out": 38.933334,
+   "TPN_Out": 38.933334,
+   "TP1_Mode": 2,
+   "t": 258.3
+  },
+  {
+   "TP1_Out": 38.900002,
+   "TPN_Out": 38.900002,
+   "TP1_Mode": 2,
+   "t": 258.4
+  },
+  {
+   "TP1_Out": 38.866665,
+   "TPN_Out": 38.866665,
+   "TP1_Mode": 2,
+   "t": 258.5
+  },
+  {
+   "TP1_Out": 38.866665,
+   "TPN_Out": 38.866665,
+   "TP1_Mode": 2,
+   "t": 258.5
+  },
+  {
+   "TP1_Out": 38.833332,
+   "TPN_Out": 38.833332,
+   "TP1_Mode": 2,
+   "t": 258.6
+  },
+  {
+   "TP1_Out": 38.799999,
+   "TPN_Out": 38.799999,
+   "TP1_Mode": 2,
+   "t": 258.7
+  },
+  {
+   "TP1_Out": 38.766666,
+   "TPN_Out": 38.766666,
+   "TP1_Mode": 2,
+   "t": 258.8
+  },
+  {
+   "TP1_Out": 38.766666,
+   "TPN_Out": 38.766666,
+   "TP1_Mode": 2,
+   "t": 258.8
+  },
+  {
+   "TP1_Out": 38.733334,
+   "TPN_Out": 38.733334,
+   "TP1_Mode": 2,
+   "t": 258.9
+  },
+  {
+   "TP1_Out": 38.700001,
+   "TPN_Out": 38.700001,
+   "TP1_Mode": 2,
+   "t": 259.0
+  },
+  {
+   "TP1_Out": 38.700001,
+   "TPN_Out": 38.700001,
+   "TP1_Mode": 2,
+   "t": 259.0
+  },
+  {
+   "TP1_Out": 38.666668,
+   "TPN_Out": 38.666668,
+   "TP1_Mode": 2,
+   "t": 259.1
+  },
+  {
+   "TP1_Out": 38.633335,
+   "TPN_Out": 38.633335,
+   "TP1_Mode": 2,
+   "t": 259.2
+  },
+  {
+   "TP1_Out": 38.599998,
+   "TPN_Out": 38.599998,
+   "TP1_Mode": 2,
+   "t": 259.3
+  },
+  {
+   "TP1_Out": 38.566666,
+   "TPN_Out": 38.566666,
+   "TP1_Mode": 2,
+   "t": 259.4
+  },
+  {
+   "TP1_Out": 38.566666,
+   "TPN_Out": 38.566666,
+   "TP1_Mode": 2,
+   "t": 259.4
+  },
+  {
+   "TP1_Out": 38.533333,
+   "TPN_Out": 38.533333,
+   "TP1_Mode": 2,
+   "t": 259.5
+  },
+  {
+   "TP1_Out": 38.5,
+   "TPN_Out": 38.5,
+   "TP1_Mode": 2,
+   "t": 259.6
+  },
+  {
+   "TP1_Out": 38.466667,
+   "TPN_Out": 38.466667,
+   "TP1_Mode": 2,
+   "t": 259.7
+  },
+  {
+   "TP1_Out": 38.466667,
+   "TPN_Out": 38.466667,
+   "TP1_Mode": 2,
+   "t": 259.7
+  },
+  {
+   "TP1_Out": 38.433334,
+   "TPN_Out": 38.433334,
+   "TP1_Mode": 2,
+   "t": 259.8
+  },
+  {
+   "TP1_Out": 38.400002,
+   "TPN_Out": 38.400002,
+   "TP1_Mode": 2,
+   "t": 259.9
+  },
+  {
+   "TP1_Out": 38.366665,
+   "TPN_Out": 38.366665,
+   "TP1_Mode": 2,
+   "t": 260.0
+  },
+  {
+   "TP1_Out": 38.366665,
+   "TPN_Out": 38.366665,
+   "TP1_Mode": 2,
+   "t": 260.0
+  },
+  {
+   "TP1_Out": 38.333332,
+   "TPN_Out": 38.333332,
+   "TP1_Mode": 2,
+   "t": 260.1
+  },
+  {
+   "TP1_Out": 38.299999,
+   "TPN_Out": 38.299999,
+   "TP1_Mode": 2,
+   "t": 260.2
+  },
+  {
+   "TP1_Out": 38.266666,
+   "TPN_Out": 38.266666,
+   "TP1_Mode": 2,
+   "t": 260.3
+  },
+  {
+   "TP1_Out": 38.266666,
+   "TPN_Out": 38.266666,
+   "TP1_Mode": 2,
+   "t": 260.3
+  },
+  {
+   "TP1_Out": 38.233334,
+   "TPN_Out": 38.233334,
+   "TP1_Mode": 2,
+   "t": 260.4
+  },
+  {
+   "TP1_Out": 38.200001,
+   "TPN_Out": 38.200001,
+   "TP1_Mode": 2,
+   "t": 260.5
+  },
+  {
+   "TP1_Out": 38.166668,
+   "TPN_Out": 38.166668,
+   "TP1_Mode": 2,
+   "t": 260.6
+  },
+  {
+   "TP1_Out": 38.133335,
+   "TPN_Out": 38.133335,
+   "TP1_Mode": 2,
+   "t": 260.7
+  },
+  {
+   "TP1_Out": 38.133335,
+   "TPN_Out": 38.133335,
+   "TP1_Mode": 2,
+   "t": 260.7
+  },
+  {
+   "TP1_Out": 38.099998,
+   "TPN_Out": 38.099998,
+   "TP1_Mode": 2,
+   "t": 260.8
+  },
+  {
+   "TP1_Out": 38.066666,
+   "TPN_Out": 38.066666,
+   "TP1_Mode": 2,
+   "t": 260.9
+  },
+  {
+   "TP1_Out": 38.033333,
+   "TPN_Out": 38.033333,
+   "TP1_Mode": 2,
+   "t": 261.0
+  },
+  {
+   "TP1_Out": 38.033333,
+   "TPN_Out": 38.033333,
+   "TP1_Mode": 2,
+   "t": 261.0
+  },
+  {
+   "TP1_Out": 38.0,
+   "TPN_Out": 38.0,
+   "TP1_Mode": 2,
+   "t": 261.1
+  },
+  {
+   "TP1_Out": 37.966667,
+   "TPN_Out": 37.966667,
+   "TP1_Mode": 2,
+   "t": 261.2
+  },
+  {
+   "TP1_Out": 37.933334,
+   "TPN_Out": 37.933334,
+   "TP1_Mode": 2,
+   "t": 261.3
+  },
+  {
+   "TP1_Out": 37.933334,
+   "TPN_Out": 37.933334,
+   "TP1_Mode": 2,
+   "t": 261.3
+  },
+  {
+   "TP1_Out": 37.900002,
+   "TPN_Out": 37.900002,
+   "TP1_Mode": 2,
+   "t": 261.4
+  },
+  {
+   "TP1_Out": 37.866665,
+   "TPN_Out": 37.866665,
+   "TP1_Mode": 2,
+   "t": 261.5
+  },
+  {
+   "TP1_Out": 37.833332,
+   "TPN_Out": 37.833332,
+   "TP1_Mode": 2,
+   "t": 261.6
+  },
+  {
+   "TP1_Out": 37.833332,
+   "TPN_Out": 37.833332,
+   "TP1_Mode": 2,
+   "t": 261.6
+  },
+  {
+   "TP1_Out": 37.799999,
+   "TPN_Out": 37.799999,
+   "TP1_Mode": 2,
+   "t": 261.7
+  },
+  {
+   "TP1_Out": 37.766666,
+   "TPN_Out": 37.766666,
+   "TP1_Mode": 2,
+   "t": 261.8
+  },
+  {
+   "TP1_Out": 37.733334,
+   "TPN_Out": 37.733334,
+   "TP1_Mode": 2,
+   "t": 261.9
+  },
+  {
+   "TP1_Out": 37.700001,
+   "TPN_Out": 37.700001,
+   "TP1_Mode": 2,
+   "t": 262.0
+  },
+  {
+   "TP1_Out": 37.700001,
+   "TPN_Out": 37.700001,
+   "TP1_Mode": 2,
+   "t": 262.0
+  },
+  {
+   "TP1_Out": 37.666668,
+   "TPN_Out": 37.666668,
+   "TP1_Mode": 2,
+   "t": 262.1
+  },
+  {
+   "TP1_Out": 37.633335,
+   "TPN_Out": 37.633335,
+   "TP1_Mode": 2,
+   "t": 262.2
+  },
+  {
+   "TP1_Out": 37.599998,
+   "TPN_Out": 37.599998,
+   "TP1_Mode": 2,
+   "t": 262.3
+  },
+  {
+   "TP1_Out": 37.566666,
+   "TPN_Out": 37.566666,
+   "TP1_Mode": 2,
+   "t": 262.4
+  },
+  {
+   "TP1_Out": 37.566666,
+   "TPN_Out": 37.566666,
+   "TP1_Mode": 2,
+   "t": 262.4
+  },
+  {
+   "TP1_Out": 37.533333,
+   "TPN_Out": 37.533333,
+   "TP1_Mode": 2,
+   "t": 262.5
+  },
+  {
+   "TP1_Out": 37.5,
+   "TPN_Out": 37.5,
+   "TP1_Mode": 2,
+   "t": 262.6
+  },
+  {
+   "TP1_Out": 37.466667,
+   "TPN_Out": 37.466667,
+   "TP1_Mode": 2,
+   "t": 262.7
+  },
+  {
+   "TP1_Out": 37.466667,
+   "TPN_Out": 37.466667,
+   "TP1_Mode": 2,
+   "t": 262.7
+  },
+  {
+   "TP1_Out": 37.433334,
+   "TPN_Out": 37.433334,
+   "TP1_Mode": 2,
+   "t": 262.8
+  },
+  {
+   "TP1_Out": 37.400002,
+   "TPN_Out": 37.400002,
+   "TP1_Mode": 2,
+   "t": 262.9
+  },
+  {
+   "TP1_Out": 37.366665,
+   "TPN_Out": 37.366665,
+   "TP1_Mode": 2,
+   "t": 263.0
+  },
+  {
+   "TP1_Out": 37.366665,
+   "TPN_Out": 37.366665,
+   "TP1_Mode": 2,
+   "t": 263.0
+  },
+  {
+   "TP1_Out": 37.333332,
+   "TPN_Out": 37.333332,
+   "TP1_Mode": 2,
+   "t": 263.1
+  },
+  {
+   "TP1_Out": 37.299999,
+   "TPN_Out": 37.299999,
+   "TP1_Mode": 2,
+   "t": 263.2
+  },
+  {
+   "TP1_Out": 37.266666,
+   "TPN_Out": 37.266666,
+   "TP1_Mode": 2,
+   "t": 263.3
+  },
+  {
+   "TP1_Out": 37.266666,
+   "TPN_Out": 37.266666,
+   "TP1_Mode": 2,
+   "t": 263.3
+  },
+  {
+   "TP1_Out": 37.233334,
+   "TPN_Out": 37.233334,
+   "TP1_Mode": 2,
+   "t": 263.4
+  },
+  {
+   "TP1_Out": 37.200001,
+   "TPN_Out": 37.200001,
+   "TP1_Mode": 2,
+   "t": 263.5
+  },
+  {
+   "TP1_Out": 37.166668,
+   "TPN_Out": 37.166668,
+   "TP1_Mode": 2,
+   "t": 263.6
+  },
+  {
+   "TP1_Out": 37.166668,
+   "TPN_Out": 37.166668,
+   "TP1_Mode": 2,
+   "t": 263.6
+  },
+  {
+   "TP1_Out": 37.133335,
+   "TPN_Out": 37.133335,
+   "TP1_Mode": 2,
+   "t": 263.7
+  },
+  {
+   "TP1_Out": 37.099998,
+   "TPN_Out": 37.099998,
+   "TP1_Mode": 2,
+   "t": 263.8
+  },
+  {
+   "TP1_Out": 37.099998,
+   "TPN_Out": 37.099998,
+   "TP1_Mode": 2,
+   "t": 263.8
+  },
+  {
+   "TP1_Out": 37.066666,
+   "TPN_Out": 37.066666,
+   "TP1_Mode": 2,
+   "t": 263.9
+  },
+  {
+   "TP1_Out": 37.033333,
+   "TPN_Out": 37.033333,
+   "TP1_Mode": 2,
+   "t": 264.0
+  },
+  {
+   "TP1_Out": 37.0,
+   "TPN_Out": 37.0,
+   "TP1_Mode": 2,
+   "t": 264.1
+  },
+  {
+   "TP1_Out": 37.0,
+   "TPN_Out": 37.0,
+   "TP1_Mode": 2,
+   "t": 264.1
+  },
+  {
+   "TP1_Out": 36.966667,
+   "TPN_Out": 36.966667,
+   "TP1_Mode": 2,
+   "t": 264.2
+  },
+  {
+   "TP1_Out": 36.933334,
+   "TPN_Out": 36.933334,
+   "TP1_Mode": 2,
+   "t": 264.3
+  },
+  {
+   "TP1_Out": 36.900002,
+   "TPN_Out": 36.900002,
+   "TP1_Mode": 2,
+   "t": 264.4
+  },
+  {
+   "TP1_Out": 36.866665,
+   "TPN_Out": 36.866665,
+   "TP1_Mode": 2,
+   "t": 264.5
+  },
+  {
+   "TP1_Out": 36.866665,
+   "TPN_Out": 36.866665,
+   "TP1_Mode": 2,
+   "t": 264.5
+  },
+  {
+   "TP1_Out": 36.833332,
+   "TPN_Out": 36.833332,
+   "TP1_Mode": 2,
+   "t": 264.6
+  },
+  {
+   "TP1_Out": 36.799999,
+   "TPN_Out": 36.799999,
+   "TP1_Mode": 2,
+   "t": 264.7
+  },
+  {
+   "TP1_Out": 36.766666,
+   "TPN_Out": 36.766666,
+   "TP1_Mode": 2,
+   "t": 264.8
+  },
+  {
+   "TP1_Out": 36.766666,
+   "TPN_Out": 36.766666,
+   "TP1_Mode": 2,
+   "t": 264.8
+  },
+  {
+   "TP1_Out": 36.733334,
+   "TPN_Out": 36.733334,
+   "TP1_Mode": 2,
+   "t": 264.9
+  },
+  {
+   "TP1_Out": 36.700001,
+   "TPN_Out": 36.700001,
+   "TP1_Mode": 2,
+   "t": 265.0
+  },
+  {
+   "TP1_Out": 36.666668,
+   "TPN_Out": 36.666668,
+   "TP1_Mode": 2,
+   "t": 265.1
+  },
+  {
+   "SBS_AUTO": 7,
+   "t": 269.1
+  },
+  {
+   "SBS_AUTO": 7,
+   "t": 269.1
+  },
+  {
+   "SBS_AUTO": 7,
+   "t": 269.2
+  },
+  {
+   "SBS_AUTO": 7,
+   "t": 269.2
+  },
+  {
+   "SBS_AUTO": 7,
+   "t": 269.3
+  },
+  {
+   "SBS_AUTO": 7,
+   "t": 269.3
+  },
+  {
+   "SBS_AUTO": 7,
+   "t": 269.4
+  },
+  {
+   "SBS_AUTO": 7,
+   "t": 269.4
+  },
+  {
+   "SBS_AUTO": 8,
+   "t": 269.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 269.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 269.5
+  },
+  {
+   "TP1_Out": 39.966667,
+   "TPN_Out": 39.966667,
+   "TP1_Mode": 2,
+   "t": 269.6
+  },
+  {
+   "TP1_Out": 39.933334,
+   "TPN_Out": 39.933334,
+   "TP1_Mode": 2,
+   "t": 269.7
+  },
+  {
+   "TP1_Out": 39.900002,
+   "TPN_Out": 39.900002,
+   "TP1_Mode": 2,
+   "t": 269.8
+  },
+  {
+   "TP1_Out": 39.900002,
+   "TPN_Out": 39.900002,
+   "TP1_Mode": 2,
+   "t": 269.8
+  },
+  {
+   "TP1_Out": 39.866665,
+   "TPN_Out": 39.866665,
+   "TP1_Mode": 2,
+   "t": 269.9
+  },
+  {
+   "TP1_Out": 39.833332,
+   "TPN_Out": 39.833332,
+   "TP1_Mode": 2,
+   "t": 270.0
+  },
+  {
+   "TP1_Out": 39.799999,
+   "TPN_Out": 39.799999,
+   "TP1_Mode": 2,
+   "t": 270.1
+  },
+  {
+   "TP1_Out": 39.766666,
+   "TPN_Out": 39.766666,
+   "TP1_Mode": 2,
+   "t": 270.2
+  },
+  {
+   "TP1_Out": 39.733334,
+   "TPN_Out": 39.733334,
+   "TP1_Mode": 2,
+   "t": 270.3
+  },
+  {
+   "TP1_Out": 39.733334,
+   "TPN_Out": 39.733334,
+   "TP1_Mode": 2,
+   "t": 270.3
+  },
+  {
+   "TP1_Out": 39.700001,
+   "TPN_Out": 39.700001,
+   "TP1_Mode": 2,
+   "t": 270.4
+  },
+  {
+   "TP1_Out": 39.666668,
+   "TPN_Out": 39.666668,
+   "TP1_Mode": 2,
+   "t": 270.5
+  },
+  {
+   "TP1_Out": 39.633335,
+   "TPN_Out": 39.633335,
+   "TP1_Mode": 2,
+   "t": 270.6
+  },
+  {
+   "TP1_Out": 39.633335,
+   "TPN_Out": 39.633335,
+   "TP1_Mode": 2,
+   "t": 270.6
+  },
+  {
+   "TP1_Out": 39.599998,
+   "TPN_Out": 39.599998,
+   "TP1_Mode": 2,
+   "t": 270.7
+  },
+  {
+   "TP1_Out": 39.566666,
+   "TPN_Out": 39.566666,
+   "TP1_Mode": 2,
+   "t": 270.8
+  },
+  {
+   "TP1_Out": 39.533333,
+   "TPN_Out": 39.533333,
+   "TP1_Mode": 2,
+   "t": 270.9
+  },
+  {
+   "TP1_Out": 39.533333,
+   "TPN_Out": 39.533333,
+   "TP1_Mode": 2,
+   "t": 270.9
+  },
+  {
+   "TP1_Out": 39.5,
+   "TPN_Out": 39.5,
+   "TP1_Mode": 2,
+   "t": 271.0
+  },
+  {
+   "TP1_Out": 39.466667,
+   "TPN_Out": 39.466667,
+   "TP1_Mode": 2,
+   "t": 271.1
+  },
+  {
+   "TP1_Out": 39.433334,
+   "TPN_Out": 39.433334,
+   "TP1_Mode": 2,
+   "t": 271.2
+  },
+  {
+   "TP1_Out": 39.433334,
+   "TPN_Out": 39.433334,
+   "TP1_Mode": 2,
+   "t": 271.2
+  },
+  {
+   "TP1_Out": 39.400002,
+   "TPN_Out": 39.400002,
+   "TP1_Mode": 2,
+   "t": 271.3
+  },
+  {
+   "TP1_Out": 39.366665,
+   "TPN_Out": 39.366665,
+   "TP1_Mode": 2,
+   "t": 271.4
+  },
+  {
+   "TP1_Out": 39.333332,
+   "TPN_Out": 39.333332,
+   "TP1_Mode": 2,
+   "t": 271.5
+  },
+  {
+   "TP1_Out": 39.299999,
+   "TPN_Out": 39.299999,
+   "TP1_Mode": 2,
+   "t": 271.6
+  },
+  {
+   "TP1_Out": 39.299999,
+   "TPN_Out": 39.299999,
+   "TP1_Mode": 2,
+   "t": 271.6
+  },
+  {
+   "TP1_Out": 39.266666,
+   "TPN_Out": 39.266666,
+   "TP1_Mode": 2,
+   "t": 271.7
+  },
+  {
+   "TP1_Out": 39.233334,
+   "TPN_Out": 39.233334,
+   "TP1_Mode": 2,
+   "t": 271.8
+  },
+  {
+   "TP1_Out": 39.200001,
+   "TPN_Out": 39.200001,
+   "TP1_Mode": 2,
+   "t": 271.9
+  },
+  {
+   "TP1_Out": 39.200001,
+   "TPN_Out": 39.200001,
+   "TP1_Mode": 2,
+   "t": 271.9
+  },
+  {
+   "TP1_Out": 39.166668,
+   "TPN_Out": 39.166668,
+   "TP1_Mode": 2,
+   "t": 272.0
+  },
+  {
+   "TP1_Out": 39.133335,
+   "TPN_Out": 39.133335,
+   "TP1_Mode": 2,
+   "t": 272.1
+  },
+  {
+   "TP1_Out": 39.099998,
+   "TPN_Out": 39.099998,
+   "TP1_Mode": 2,
+   "t": 272.2
+  },
+  {
+   "TP1_Out": 39.099998,
+   "TPN_Out": 39.099998,
+   "TP1_Mode": 2,
+   "t": 272.2
+  },
+  {
+   "TP1_Out": 39.066666,
+   "TPN_Out": 39.066666,
+   "TP1_Mode": 2,
+   "t": 272.3
+  },
+  {
+   "TP1_Out": 39.033333,
+   "TPN_Out": 39.033333,
+   "TP1_Mode": 2,
+   "t": 272.4
+  },
+  {
+   "TP1_Out": 39.0,
+   "TPN_Out": 39.0,
+   "TP1_Mode": 2,
+   "t": 272.5
+  },
+  {
+   "TP1_Out": 39.0,
+   "TPN_Out": 39.0,
+   "TP1_Mode": 2,
+   "t": 272.5
+  },
+  {
+   "TP1_Out": 38.966667,
+   "TPN_Out": 38.966667,
+   "TP1_Mode": 2,
+   "t": 272.6
+  },
+  {
+   "TP1_Out": 38.933334,
+   "TPN_Out": 38.933334,
+   "TP1_Mode": 2,
+   "t": 272.7
+  },
+  {
+   "TP1_Out": 38.900002,
+   "TPN_Out": 38.900002,
+   "TP1_Mode": 2,
+   "t": 272.8
+  },
+  {
+   "TP1_Out": 38.900002,
+   "TPN_Out": 38.900002,
+   "TP1_Mode": 2,
+   "t": 272.8
+  },
+  {
+   "TP1_Out": 38.866665,
+   "TPN_Out": 38.866665,
+   "TP1_Mode": 2,
+   "t": 272.9
+  },
+  {
+   "TP1_Out": 38.833332,
+   "TPN_Out": 38.833332,
+   "TP1_Mode": 2,
+   "t": 273.0
+  },
+  {
+   "TP1_Out": 38.799999,
+   "TPN_Out": 38.799999,
+   "TP1_Mode": 2,
+   "t": 273.1
+  },
+  {
+   "TP1_Out": 38.799999,
+   "TPN_Out": 38.799999,
+   "TP1_Mode": 2,
+   "t": 273.1
+  },
+  {
+   "TP1_Out": 38.766666,
+   "TPN_Out": 38.766666,
+   "TP1_Mode": 2,
+   "t": 273.2
+  },
+  {
+   "TP1_Out": 38.733334,
+   "TPN_Out": 38.733334,
+   "TP1_Mode": 2,
+   "t": 273.3
+  },
+  {
+   "TP1_Out": 38.700001,
+   "TPN_Out": 38.700001,
+   "TP1_Mode": 2,
+   "t": 273.4
+  },
+  {
+   "TP1_Out": 38.700001,
+   "TPN_Out": 38.700001,
+   "TP1_Mode": 2,
+   "t": 273.4
+  },
+  {
+   "TP1_Out": 38.666668,
+   "TPN_Out": 38.666668,
+   "TP1_Mode": 2,
+   "t": 273.5
+  },
+  {
+   "TP1_Out": 38.633335,
+   "TPN_Out": 38.633335,
+   "TP1_Mode": 2,
+   "t": 273.6
+  },
+  {
+   "TP1_Out": 38.599998,
+   "TPN_Out": 38.599998,
+   "TP1_Mode": 2,
+   "t": 273.7
+  },
+  {
+   "TP1_Out": 38.566666,
+   "TPN_Out": 38.566666,
+   "TP1_Mode": 2,
+   "t": 273.8
+  },
+  {
+   "TP1_Out": 38.566666,
+   "TPN_Out": 38.566666,
+   "TP1_Mode": 2,
+   "t": 273.8
+  },
+  {
+   "TP1_Out": 38.533333,
+   "TPN_Out": 38.533333,
+   "TP1_Mode": 2,
+   "t": 273.9
+  },
+  {
+   "TP1_Out": 38.5,
+   "TPN_Out": 38.5,
+   "TP1_Mode": 2,
+   "t": 274.0
+  },
+  {
+   "TP1_Out": 38.466667,
+   "TPN_Out": 38.466667,
+   "TP1_Mode": 2,
+   "t": 274.1
+  },
+  {
+   "TP1_Out": 38.466667,
+   "TPN_Out": 38.466667,
+   "TP1_Mode": 2,
+   "t": 274.1
+  },
+  {
+   "TP1_Out": 38.433334,
+   "TPN_Out": 38.433334,
+   "TP1_Mode": 2,
+   "t": 274.2
+  },
+  {
+   "TP1_Out": 38.400002,
+   "TPN_Out": 38.400002,
+   "TP1_Mode": 2,
+   "t": 274.3
+  },
+  {
+   "TP1_Out": 38.366665,
+   "TPN_Out": 38.366665,
+   "TP1_Mode": 2,
+   "t": 274.4
+  },
+  {
+   "TP1_Out": 38.333332,
+   "TPN_Out": 38.333332,
+   "TP1_Mode": 2,
+   "t": 274.5
+  },
+  {
+   "TP1_Out": 38.333332,
+   "TPN_Out": 38.333332,
+   "TP1_Mode": 2,
+   "t": 274.5
+  },
+  {
+   "TP1_Out": 38.299999,
+   "TPN_Out": 38.299999,
+   "TP1_Mode": 2,
+   "t": 274.6
+  },
+  {
+   "TP1_Out": 38.266666,
+   "TPN_Out": 38.266666,
+   "TP1_Mode": 2,
+   "t": 274.7
+  },
+  {
+   "TP1_Out": 38.233334,
+   "TPN_Out": 38.233334,
+   "TP1_Mode": 2,
+   "t": 274.8
+  },
+  {
+   "TP1_Out": 38.200001,
+   "TPN_Out": 38.200001,
+   "TP1_Mode": 2,
+   "t": 274.9
+  },
+  {
+   "TP1_Out": 38.200001,
+   "TPN_Out": 38.200001,
+   "TP1_Mode": 2,
+   "t": 274.9
+  },
+  {
+   "TP1_Out": 38.166668,
+   "TPN_Out": 38.166668,
+   "TP1_Mode": 2,
+   "t": 275.0
+  },
+  {
+   "TP1_Out": 38.133335,
+   "TPN_Out": 38.133335,
+   "TP1_Mode": 2,
+   "t": 275.1
+  },
+  {
+   "TP1_Out": 38.099998,
+   "TPN_Out": 38.099998,
+   "TP1_Mode": 2,
+   "t": 275.2
+  },
+  {
+   "TP1_Out": 38.099998,
+   "TPN_Out": 38.099998,
+   "TP1_Mode": 2,
+   "t": 275.2
+  },
+  {
+   "TP1_Out": 38.066666,
+   "TPN_Out": 38.066666,
+   "TP1_Mode": 2,
+   "t": 275.3
+  },
+  {
+   "TP1_Out": 38.033333,
+   "TPN_Out": 38.033333,
+   "TP1_Mode": 2,
+   "t": 275.4
+  },
+  {
+   "TP1_Out": 38.0,
+   "TPN_Out": 38.0,
+   "TP1_Mode": 2,
+   "t": 275.5
+  },
+  {
+   "TP1_Out": 38.0,
+   "TPN_Out": 38.0,
+   "TP1_Mode": 2,
+   "t": 275.5
+  },
+  {
+   "TP1_Out": 37.966667,
+   "TPN_Out": 37.966667,
+   "TP1_Mode": 2,
+   "t": 275.6
+  },
+  {
+   "TP1_Out": 37.933334,
+   "TPN_Out": 37.933334,
+   "TP1_Mode": 2,
+   "t": 275.7
+  },
+  {
+   "TP1_Out": 37.900002,
+   "TPN_Out": 37.900002,
+   "TP1_Mode": 2,
+   "t": 275.8
+  },
+  {
+   "TP1_Out": 37.900002,
+   "TPN_Out": 37.900002,
+   "TP1_Mode": 2,
+   "t": 275.8
+  },
+  {
+   "TP1_Out": 37.866665,
+   "TPN_Out": 37.866665,
+   "TP1_Mode": 2,
+   "t": 275.9
+  },
+  {
+   "TP1_Out": 37.833332,
+   "TPN_Out": 37.833332,
+   "TP1_Mode": 2,
+   "t": 276.0
+  },
+  {
+   "TP1_Out": 37.799999,
+   "TPN_Out": 37.799999,
+   "TP1_Mode": 2,
+   "t": 276.1
+  },
+  {
+   "TP1_Out": 37.799999,
+   "TPN_Out": 37.799999,
+   "TP1_Mode": 2,
+   "t": 276.1
+  },
+  {
+   "TP1_Out": 37.766666,
+   "TPN_Out": 37.766666,
+   "TP1_Mode": 2,
+   "t": 276.2
+  },
+  {
+   "TP1_Out": 37.733334,
+   "TPN_Out": 37.733334,
+   "TP1_Mode": 2,
+   "t": 276.3
+  },
+  {
+   "TP1_Out": 37.700001,
+   "TPN_Out": 37.700001,
+   "TP1_Mode": 2,
+   "t": 276.4
+  },
+  {
+   "TP1_Out": 37.700001,
+   "TPN_Out": 37.700001,
+   "TP1_Mode": 2,
+   "t": 276.4
+  },
+  {
+   "TP1_Out": 37.666668,
+   "TPN_Out": 37.666668,
+   "TP1_Mode": 2,
+   "t": 276.5
+  },
+  {
+   "TP1_Out": 37.633335,
+   "TPN_Out": 37.633335,
+   "TP1_Mode": 2,
+   "t": 276.6
+  },
+  {
+   "TP1_Out": 37.599998,
+   "TPN_Out": 37.599998,
+   "TP1_Mode": 2,
+   "t": 276.7
+  },
+  {
+   "TP1_Out": 37.599998,
+   "TPN_Out": 37.599998,
+   "TP1_Mode": 2,
+   "t": 276.7
+  },
+  {
+   "TP1_Out": 37.566666,
+   "TPN_Out": 37.566666,
+   "TP1_Mode": 2,
+   "t": 276.8
+  },
+  {
+   "TP1_Out": 37.533333,
+   "TPN_Out": 37.533333,
+   "TP1_Mode": 2,
+   "t": 276.9
+  },
+  {
+   "TP1_Out": 37.5,
+   "TPN_Out": 37.5,
+   "TP1_Mode": 2,
+   "t": 277.0
+  },
+  {
+   "TP1_Out": 37.5,
+   "TPN_Out": 37.5,
+   "TP1_Mode": 2,
+   "t": 277.0
+  },
+  {
+   "TP1_Out": 37.466667,
+   "TPN_Out": 37.466667,
+   "TP1_Mode": 2,
+   "t": 277.1
+  },
+  {
+   "TP1_Out": 37.433334,
+   "TPN_Out": 37.433334,
+   "TP1_Mode": 2,
+   "t": 277.2
+  },
+  {
+   "TP1_Out": 37.400002,
+   "TPN_Out": 37.400002,
+   "TP1_Mode": 2,
+   "t": 277.3
+  },
+  {
+   "TP1_Out": 37.366665,
+   "TPN_Out": 37.366665,
+   "TP1_Mode": 2,
+   "t": 277.4
+  },
+  {
+   "TP1_Out": 37.366665,
+   "TPN_Out": 37.366665,
+   "TP1_Mode": 2,
+   "t": 277.4
+  },
+  {
+   "TP1_Out": 37.333332,
+   "TPN_Out": 37.333332,
+   "TP1_Mode": 2,
+   "t": 277.5
+  },
+  {
+   "TP1_Out": 37.299999,
+   "TPN_Out": 37.299999,
+   "TP1_Mode": 2,
+   "t": 277.6
+  },
+  {
+   "TP1_Out": 37.299999,
+   "TPN_Out": 37.299999,
+   "TP1_Mode": 2,
+   "t": 277.6
+  },
+  {
+   "TP1_Out": 37.266666,
+   "TPN_Out": 37.266666,
+   "TP1_Mode": 2,
+   "t": 277.7
+  },
+  {
+   "TP1_Out": 37.233334,
+   "TPN_Out": 37.233334,
+   "TP1_Mode": 2,
+   "t": 277.8
+  },
+  {
+   "TP1_Out": 37.200001,
+   "TPN_Out": 37.200001,
+   "TP1_Mode": 2,
+   "t": 277.9
+  },
+  {
+   "TP1_Out": 37.200001,
+   "TPN_Out": 37.200001,
+   "TP1_Mode": 2,
+   "t": 277.9
+  },
+  {
+   "TP1_Out": 37.166668,
+   "TPN_Out": 37.166668,
+   "TP1_Mode": 2,
+   "t": 278.0
+  },
+  {
+   "TP1_Out": 37.133335,
+   "TPN_Out": 37.133335,
+   "TP1_Mode": 2,
+   "t": 278.1
+  },
+  {
+   "TP1_Out": 37.099998,
+   "TPN_Out": 37.099998,
+   "TP1_Mode": 2,
+   "t": 278.2
+  },
+  {
+   "TP1_Out": 37.099998,
+   "TPN_Out": 37.099998,
+   "TP1_Mode": 2,
+   "t": 278.2
+  },
+  {
+   "TP1_Out": 37.066666,
+   "TPN_Out": 37.066666,
+   "TP1_Mode": 2,
+   "t": 278.3
+  },
+  {
+   "TP1_Out": 37.033333,
+   "TPN_Out": 37.033333,
+   "TP1_Mode": 2,
+   "t": 278.4
+  },
+  {
+   "TP1_Out": 37.0,
+   "TPN_Out": 37.0,
+   "TP1_Mode": 2,
+   "t": 278.5
+  },
+  {
+   "TP1_Out": 37.0,
+   "TPN_Out": 37.0,
+   "TP1_Mode": 2,
+   "t": 278.5
+  },
+  {
+   "TP1_Out": 36.966667,
+   "TPN_Out": 36.966667,
+   "TP1_Mode": 2,
+   "t": 278.6
+  },
+  {
+   "TP1_Out": 36.933334,
+   "TPN_Out": 36.933334,
+   "TP1_Mode": 2,
+   "t": 278.7
+  },
+  {
+   "TP1_Out": 36.900002,
+   "TPN_Out": 36.900002,
+   "TP1_Mode": 2,
+   "t": 278.8
+  },
+  {
+   "TP1_Out": 36.866665,
+   "TPN_Out": 36.866665,
+   "TP1_Mode": 2,
+   "t": 278.9
+  },
+  {
+   "TP1_Out": 36.866665,
+   "TPN_Out": 36.866665,
+   "TP1_Mode": 2,
+   "t": 278.9
+  },
+  {
+   "TP1_Out": 36.833332,
+   "TPN_Out": 36.833332,
+   "TP1_Mode": 2,
+   "t": 279.0
+  },
+  {
+   "TP1_Out": 36.799999,
+   "TPN_Out": 36.799999,
+   "TP1_Mode": 2,
+   "t": 279.1
+  },
+  {
+   "TP1_Out": 36.766666,
+   "TPN_Out": 36.766666,
+   "TP1_Mode": 2,
+   "t": 279.2
+  },
+  {
+   "TP1_Out": 36.766666,
+   "TPN_Out": 36.766666,
+   "TP1_Mode": 2,
+   "t": 279.2
+  },
+  {
+   "TP1_Out": 36.733334,
+   "TPN_Out": 36.733334,
+   "TP1_Mode": 2,
+   "t": 279.3
+  },
+  {
+   "TP1_Out": 36.700001,
+   "TPN_Out": 36.700001,
+   "TP1_Mode": 2,
+   "t": 279.4
+  },
+  {
+   "TP1_Out": 36.666668,
+   "TPN_Out": 36.666668,
+   "TP1_Mode": 2,
+   "t": 279.5
+  },
+  {
+   "SBS_AUTO": 8,
+   "t": 283.5
+  },
+  {
+   "SBS_AUTO": 8,
+   "t": 283.5
+  },
+  {
+   "SBS_AUTO": 8,
+   "t": 283.5
+  },
+  {
+   "SBS_AUTO": 8,
+   "t": 283.6
+  },
+  {
+   "SBS_AUTO": 8,
+   "t": 283.6
+  },
+  {
+   "SBS_AUTO": 8,
+   "t": 283.7
+  },
+  {
+   "SBS_AUTO": 8,
+   "t": 283.7
+  },
+  {
+   "SBS_AUTO": 9,
+   "t": 283.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 283.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 283.8
+  },
+  {
+   "TP1_Out": 39.966667,
+   "TPN_Out": 39.966667,
+   "TP1_Mode": 2,
+   "t": 283.9
+  },
+  {
+   "TP1_Out": 39.933334,
+   "TPN_Out": 39.933334,
+   "TP1_Mode": 2,
+   "t": 284.0
+  },
+  {
+   "TP1_Out": 39.900002,
+   "TPN_Out": 39.900002,
+   "TP1_Mode": 2,
+   "t": 284.1
+  },
+  {
+   "TP1_Out": 39.900002,
+   "TPN_Out": 39.900002,
+   "TP1_Mode": 2,
+   "t": 284.1
+  },
+  {
+   "TP1_Out": 39.866665,
+   "TPN_Out": 39.866665,
+   "TP1_Mode": 2,
+   "t": 284.2
+  },
+  {
+   "TP1_Out": 39.833332,
+   "TPN_Out": 39.833332,
+   "TP1_Mode": 2,
+   "t": 284.3
+  },
+  {
+   "TP1_Out": 39.799999,
+   "TPN_Out": 39.799999,
+   "TP1_Mode": 2,
+   "t": 284.4
+  },
+  {
+   "TP1_Out": 39.799999,
+   "TPN_Out": 39.799999,
+   "TP1_Mode": 2,
+   "t": 284.4
+  },
+  {
+   "TP1_Out": 39.766666,
+   "TPN_Out": 39.766666,
+   "TP1_Mode": 2,
+   "t": 284.5
+  },
+  {
+   "TP1_Out": 39.733334,
+   "TPN_Out": 39.733334,
+   "TP1_Mode": 2,
+   "t": 284.6
+  },
+  {
+   "TP1_Out": 39.700001,
+   "TPN_Out": 39.700001,
+   "TP1_Mode": 2,
+   "t": 284.7
+  },
+  {
+   "TP1_Out": 39.700001,
+   "TPN_Out": 39.700001,
+   "TP1_Mode": 2,
+   "t": 284.7
+  },
+  {
+   "TP1_Out": 39.666668,
+   "TPN_Out": 39.666668,
+   "TP1_Mode": 2,
+   "t": 284.8
+  },
+  {
+   "TP1_Out": 39.633335,
+   "TPN_Out": 39.633335,
+   "TP1_Mode": 2,
+   "t": 284.9
+  },
+  {
+   "TP1_Out": 39.633335,
+   "TPN_Out": 39.633335,
+   "TP1_Mode": 2,
+   "t": 284.9
+  },
+  {
+   "TP1_Out": 39.599998,
+   "TPN_Out": 39.599998,
+   "TP1_Mode": 2,
+   "t": 285.0
+  },
+  {
+   "TP1_Out": 39.566666,
+   "TPN_Out": 39.566666,
+   "TP1_Mode": 2,
+   "t": 285.1
+  },
+  {
+   "TP1_Out": 39.533333,
+   "TPN_Out": 39.533333,
+   "TP1_Mode": 2,
+   "t": 285.2
+  },
+  {
+   "TP1_Out": 39.533333,
+   "TPN_Out": 39.533333,
+   "TP1_Mode": 2,
+   "t": 285.2
+  },
+  {
+   "TP1_Out": 39.5,
+   "TPN_Out": 39.5,
+   "TP1_Mode": 2,
+   "t": 285.3
+  },
+  {
+   "TP1_Out": 39.466667,
+   "TPN_Out": 39.466667,
+   "TP1_Mode": 2,
+   "t": 285.4
+  },
+  {
+   "TP1_Out": 39.466667,
+   "TPN_Out": 39.466667,
+   "TP1_Mode": 2,
+   "t": 285.4
+  },
+  {
+   "TP1_Out": 39.433334,
+   "TPN_Out": 39.433334,
+   "TP1_Mode": 2,
+   "t": 285.5
+  },
+  {
+   "TP1_Out": 39.400002,
+   "TPN_Out": 39.400002,
+   "TP1_Mode": 2,
+   "t": 285.6
+  },
+  {
+   "TP1_Out": 39.400002,
+   "TPN_Out": 39.400002,
+   "TP1_Mode": 2,
+   "t": 285.6
+  },
+  {
+   "TP1_Out": 39.366665,
+   "TPN_Out": 39.366665,
+   "TP1_Mode": 2,
+   "t": 285.7
+  },
+  {
+   "TP1_Out": 39.333332,
+   "TPN_Out": 39.333332,
+   "TP1_Mode": 2,
+   "t": 285.8
+  },
+  {
+   "TP1_Out": 39.299999,
+   "TPN_Out": 39.299999,
+   "TP1_Mode": 2,
+   "t": 285.9
+  },
+  {
+   "TP1_Out": 39.299999,
+   "TPN_Out": 39.299999,
+   "TP1_Mode": 2,
+   "t": 285.9
+  },
+  {
+   "TP1_Out": 39.266666,
+   "TPN_Out": 39.266666,
+   "TP1_Mode": 2,
+   "t": 286.0
+  },
+  {
+   "TP1_Out": 39.233334,
+   "TPN_Out": 39.233334,
+   "TP1_Mode": 2,
+   "t": 286.1
+  },
+  {
+   "TP1_Out": 39.200001,
+   "TPN_Out": 39.200001,
+   "TP1_Mode": 2,
+   "t": 286.2
+  },
+  {
+   "TP1_Out": 39.200001,
+   "TPN_Out": 39.200001,
+   "TP1_Mode": 2,
+   "t": 286.2
+  },
+  {
+   "TP1_Out": 39.166668,
+   "TPN_Out": 39.166668,
+   "TP1_Mode": 2,
+   "t": 286.3
+  },
+  {
+   "TP1_Out": 39.133335,
+   "TPN_Out": 39.133335,
+   "TP1_Mode": 2,
+   "t": 286.4
+  },
+  {
+   "TP1_Out": 39.099998,
+   "TPN_Out": 39.099998,
+   "TP1_Mode": 2,
+   "t": 286.5
+  },
+  {
+   "TP1_Out": 39.099998,
+   "TPN_Out": 39.099998,
+   "TP1_Mode": 2,
+   "t": 286.5
+  },
+  {
+   "TP1_Out": 39.066666,
+   "TPN_Out": 39.066666,
+   "TP1_Mode": 2,
+   "t": 286.6
+  },
+  {
+   "TP1_Out": 39.033333,
+   "TPN_Out": 39.033333,
+   "TP1_Mode": 2,
+   "t": 286.7
+  },
+  {
+   "TP1_Out": 39.0,
+   "TPN_Out": 39.0,
+   "TP1_Mode": 2,
+   "t": 286.8
+  },
+  {
+   "TP1_Out": 39.0,
+   "TPN_Out": 39.0,
+   "TP1_Mode": 2,
+   "t": 286.8
+  },
+  {
+   "TP1_Out": 38.966667,
+   "TPN_Out": 38.966667,
+   "TP1_Mode": 2,
+   "t": 286.9
+  },
+  {
+   "TP1_Out": 38.933334,
+   "TPN_Out": 38.933334,
+   "TP1_Mode": 2,
+   "t": 287.0
+  },
+  {
+   "TP1_Out": 38.900002,
+   "TPN_Out": 38.900002,
+   "TP1_Mode": 2,
+   "t": 287.1
+  },
+  {
+   "TP1_Out": 38.900002,
+   "TPN_Out": 38.900002,
+   "TP1_Mode": 2,
+   "t": 287.1
+  },
+  {
+   "TP1_Out": 38.866665,
+   "TPN_Out": 38.866665,
+   "TP1_Mode": 2,
+   "t": 287.2
+  },
+  {
+   "TP1_Out": 38.833332,
+   "TPN_Out": 38.833332,
+   "TP1_Mode": 2,
+   "t": 287.3
+  },
+  {
+   "TP1_Out": 38.799999,
+   "TPN_Out": 38.799999,
+   "TP1_Mode": 2,
+   "t": 287.4
+  },
+  {
+   "TP1_Out": 38.799999,
+   "TPN_Out": 38.799999,
+   "TP1_Mode": 2,
+   "t": 287.4
+  },
+  {
+   "TP1_Out": 38.766666,
+   "TPN_Out": 38.766666,
+   "TP1_Mode": 2,
+   "t": 287.5
+  },
+  {
+   "TP1_Out": 38.733334,
+   "TPN_Out": 38.733334,
+   "TP1_Mode": 2,
+   "t": 287.6
+  },
+  {
+   "TP1_Out": 38.700001,
+   "TPN_Out": 38.700001,
+   "TP1_Mode": 2,
+   "t": 287.7
+  },
+  {
+   "TP1_Out": 38.700001,
+   "TPN_Out": 38.700001,
+   "TP1_Mode": 2,
+   "t": 287.7
+  },
+  {
+   "TP1_Out": 38.666668,
+   "TPN_Out": 38.666668,
+   "TP1_Mode": 2,
+   "t": 287.8
+  },
+  {
+   "TP1_Out": 38.633335,
+   "TPN_Out": 38.633335,
+   "TP1_Mode": 2,
+   "t": 287.9
+  },
+  {
+   "TP1_Out": 38.599998,
+   "TPN_Out": 38.599998,
+   "TP1_Mode": 2,
+   "t": 288.0
+  },
+  {
+   "TP1_Out": 38.599998,
+   "TPN_Out": 38.599998,
+   "TP1_Mode": 2,
+   "t": 288.0
+  },
+  {
+   "TP1_Out": 38.566666,
+   "TPN_Out": 38.566666,
+   "TP1_Mode": 2,
+   "t": 288.1
+  },
+  {
+   "TP1_Out": 38.533333,
+   "TPN_Out": 38.533333,
+   "TP1_Mode": 2,
+   "t": 288.2
+  },
+  {
+   "TP1_Out": 38.5,
+   "TPN_Out": 38.5,
+   "TP1_Mode": 2,
+   "t": 288.3
+  },
+  {
+   "TP1_Out": 38.5,
+   "TPN_Out": 38.5,
+   "TP1_Mode": 2,
+   "t": 288.3
+  },
+  {
+   "TP1_Out": 38.466667,
+   "TPN_Out": 38.466667,
+   "TP1_Mode": 2,
+   "t": 288.4
+  },
+  {
+   "TP1_Out": 38.433334,
+   "TPN_Out": 38.433334,
+   "TP1_Mode": 2,
+   "t": 288.5
+  },
+  {
+   "TP1_Out": 38.400002,
+   "TPN_Out": 38.400002,
+   "TP1_Mode": 2,
+   "t": 288.6
+  },
+  {
+   "TP1_Out": 38.400002,
+   "TPN_Out": 38.400002,
+   "TP1_Mode": 2,
+   "t": 288.6
+  },
+  {
+   "TP1_Out": 38.366665,
+   "TPN_Out": 38.366665,
+   "TP1_Mode": 2,
+   "t": 288.7
+  },
+  {
+   "TP1_Out": 38.333332,
+   "TPN_Out": 38.333332,
+   "TP1_Mode": 2,
+   "t": 288.8
+  },
+  {
+   "TP1_Out": 38.333332,
+   "TPN_Out": 38.333332,
+   "TP1_Mode": 2,
+   "t": 288.8
+  },
+  {
+   "TP1_Out": 38.299999,
+   "TPN_Out": 38.299999,
+   "TP1_Mode": 2,
+   "t": 288.9
+  },
+  {
+   "TP1_Out": 38.266666,
+   "TPN_Out": 38.266666,
+   "TP1_Mode": 2,
+   "t": 289.0
+  },
+  {
+   "TP1_Out": 38.233334,
+   "TPN_Out": 38.233334,
+   "TP1_Mode": 2,
+   "t": 289.1
+  },
+  {
+   "TP1_Out": 38.233334,
+   "TPN_Out": 38.233334,
+   "TP1_Mode": 2,
+   "t": 289.1
+  },
+  {
+   "TP1_Out": 38.200001,
+   "TPN_Out": 38.200001,
+   "TP1_Mode": 2,
+   "t": 289.2
+  },
+  {
+   "TP1_Out": 38.166668,
+   "TPN_Out": 38.166668,
+   "TP1_Mode": 2,
+   "t": 289.3
+  },
+  {
+   "TP1_Out": 38.133335,
+   "TPN_Out": 38.133335,
+   "TP1_Mode": 2,
+   "t": 289.4
+  },
+  {
+   "TP1_Out": 38.133335,
+   "TPN_Out": 38.133335,
+   "TP1_Mode": 2,
+   "t": 289.4
+  },
+  {
+   "TP1_Out": 38.099998,
+   "TPN_Out": 38.099998,
+   "TP1_Mode": 2,
+   "t": 289.5
+  },
+  {
+   "TP1_Out": 38.066666,
+   "TPN_Out": 38.066666,
+   "TP1_Mode": 2,
+   "t": 289.6
+  },
+  {
+   "TP1_Out": 38.033333,
+   "TPN_Out": 38.033333,
+   "TP1_Mode": 2,
+   "t": 289.7
+  },
+  {
+   "TP1_Out": 38.033333,
+   "TPN_Out": 38.033333,
+   "TP1_Mode": 2,
+   "t": 289.7
+  },
+  {
+   "TP1_Out": 38.0,
+   "TPN_Out": 38.0,
+   "TP1_Mode": 2,
+   "t": 289.8
+  },
+  {
+   "TP1_Out": 37.966667,
+   "TPN_Out": 37.966667,
+   "TP1_Mode": 2,
+   "t": 289.9
+  },
+  {
+   "TP1_Out": 37.933334,
+   "TPN_Out": 37.933334,
+   "TP1_Mode": 2,
+   "t": 290.0
+  },
+  {
+   "TP1_Out": 37.933334,
+   "TPN_Out": 37.933334,
+   "TP1_Mode": 2,
+   "t": 290.0
+  },
+  {
+   "TP1_Out": 37.900002,
+   "TPN_Out": 37.900002,
+   "TP1_Mode": 2,
+   "t": 290.1
+  },
+  {
+   "TP1_Out": 37.866665,
+   "TPN_Out": 37.866665,
+   "TP1_Mode": 2,
+   "t": 290.2
+  },
+  {
+   "TP1_Out": 37.866665,
+   "TPN_Out": 37.866665,
+   "TP1_Mode": 2,
+   "t": 290.2
+  },
+  {
+   "TP1_Out": 37.833332,
+   "TPN_Out": 37.833332,
+   "TP1_Mode": 2,
+   "t": 290.3
+  },
+  {
+   "TP1_Out": 37.799999,
+   "TPN_Out": 37.799999,
+   "TP1_Mode": 2,
+   "t": 290.4
+  },
+  {
+   "TP1_Out": 37.766666,
+   "TPN_Out": 37.766666,
+   "TP1_Mode": 2,
+   "t": 290.5
+  },
+  {
+   "TP1_Out": 37.766666,
+   "TPN_Out": 37.766666,
+   "TP1_Mode": 2,
+   "t": 290.5
+  },
+  {
+   "TP1_Out": 37.733334,
+   "TPN_Out": 37.733334,
+   "TP1_Mode": 2,
+   "t": 290.6
+  },
+  {
+   "TP1_Out": 37.700001,
+   "TPN_Out": 37.700001,
+   "TP1_Mode": 2,
+   "t": 290.7
+  },
+  {
+   "TP1_Out": 37.700001,
+   "TPN_Out": 37.700001,
+   "TP1_Mode": 2,
+   "t": 290.7
+  },
+  {
+   "TP1_Out": 37.666668,
+   "TPN_Out": 37.666668,
+   "TP1_Mode": 2,
+   "t": 290.8
+  },
+  {
+   "TP1_Out": 37.633335,
+   "TPN_Out": 37.633335,
+   "TP1_Mode": 2,
+   "t": 290.9
+  },
+  {
+   "TP1_Out": 37.633335,
+   "TPN_Out": 37.633335,
+   "TP1_Mode": 2,
+   "t": 290.9
+  },
+  {
+   "TP1_Out": 37.599998,
+   "TPN_Out": 37.599998,
+   "TP1_Mode": 2,
+   "t": 291.0
+  },
+  {
+   "TP1_Out": 37.566666,
+   "TPN_Out": 37.566666,
+   "TP1_Mode": 2,
+   "t": 291.1
+  },
+  {
+   "TP1_Out": 37.533333,
+   "TPN_Out": 37.533333,
+   "TP1_Mode": 2,
+   "t": 291.2
+  },
+  {
+   "TP1_Out": 37.533333,
+   "TPN_Out": 37.533333,
+   "TP1_Mode": 2,
+   "t": 291.2
+  },
+  {
+   "TP1_Out": 37.5,
+   "TPN_Out": 37.5,
+   "TP1_Mode": 2,
+   "t": 291.3
+  },
+  {
+   "TP1_Out": 37.466667,
+   "TPN_Out": 37.466667,
+   "TP1_Mode": 2,
+   "t": 291.4
+  },
+  {
+   "TP1_Out": 37.433334,
+   "TPN_Out": 37.433334,
+   "TP1_Mode": 2,
+   "t": 291.5
+  },
+  {
+   "TP1_Out": 37.433334,
+   "TPN_Out": 37.433334,
+   "TP1_Mode": 2,
+   "t": 291.5
+  },
+  {
+   "TP1_Out": 37.400002,
+   "TPN_Out": 37.400002,
+   "TP1_Mode": 2,
+   "t": 291.6
+  },
+  {
+   "TP1_Out": 37.366665,
+   "TPN_Out": 37.366665,
+   "TP1_Mode": 2,
+   "t": 291.7
+  },
+  {
+   "TP1_Out": 37.333332,
+   "TPN_Out": 37.333332,
+   "TP1_Mode": 2,
+   "t": 291.8
+  },
+  {
+   "TP1_Out": 37.333332,
+   "TPN_Out": 37.333332,
+   "TP1_Mode": 2,
+   "t": 291.8
+  },
+  {
+   "TP1_Out": 37.299999,
+   "TPN_Out": 37.299999,
+   "TP1_Mode": 2,
+   "t": 291.9
+  },
+  {
+   "TP1_Out": 37.266666,
+   "TPN_Out": 37.266666,
+   "TP1_Mode": 2,
+   "t": 292.0
+  },
+  {
+   "TP1_Out": 37.266666,
+   "TPN_Out": 37.266666,
+   "TP1_Mode": 2,
+   "t": 292.0
+  },
+  {
+   "TP1_Out": 37.233334,
+   "TPN_Out": 37.233334,
+   "TP1_Mode": 2,
+   "t": 292.1
+  },
+  {
+   "TP1_Out": 37.200001,
+   "TPN_Out": 37.200001,
+   "TP1_Mode": 2,
+   "t": 292.2
+  },
+  {
+   "TP1_Out": 37.200001,
+   "TPN_Out": 37.200001,
+   "TP1_Mode": 2,
+   "t": 292.2
+  },
+  {
+   "TP1_Out": 37.166668,
+   "TPN_Out": 37.166668,
+   "TP1_Mode": 2,
+   "t": 292.3
+  },
+  {
+   "TP1_Out": 37.133335,
+   "TPN_Out": 37.133335,
+   "TP1_Mode": 2,
+   "t": 292.4
+  },
+  {
+   "TP1_Out": 37.099998,
+   "TPN_Out": 37.099998,
+   "TP1_Mode": 2,
+   "t": 292.5
+  },
+  {
+   "TP1_Out": 37.099998,
+   "TPN_Out": 37.099998,
+   "TP1_Mode": 2,
+   "t": 292.5
+  },
+  {
+   "TP1_Out": 37.066666,
+   "TPN_Out": 37.066666,
+   "TP1_Mode": 2,
+   "t": 292.6
+  },
+  {
+   "TP1_Out": 37.033333,
+   "TPN_Out": 37.033333,
+   "TP1_Mode": 2,
+   "t": 292.7
+  },
+  {
+   "TP1_Out": 37.0,
+   "TPN_Out": 37.0,
+   "TP1_Mode": 2,
+   "t": 292.8
+  },
+  {
+   "TP1_Out": 37.0,
+   "TPN_Out": 37.0,
+   "TP1_Mode": 2,
+   "t": 292.8
+  },
+  {
+   "TP1_Out": 36.966667,
+   "TPN_Out": 36.966667,
+   "TP1_Mode": 2,
+   "t": 292.9
+  },
+  {
+   "TP1_Out": 36.933334,
+   "TPN_Out": 36.933334,
+   "TP1_Mode": 2,
+   "t": 293.0
+  },
+  {
+   "TP1_Out": 36.933334,
+   "TPN_Out": 36.933334,
+   "TP1_Mode": 2,
+   "t": 293.0
+  },
+  {
+   "TP1_Out": 36.900002,
+   "TPN_Out": 36.900002,
+   "TP1_Mode": 2,
+   "t": 293.1
+  },
+  {
+   "TP1_Out": 36.866665,
+   "TPN_Out": 36.866665,
+   "TP1_Mode": 2,
+   "t": 293.2
+  },
+  {
+   "TP1_Out": 36.866665,
+   "TPN_Out": 36.866665,
+   "TP1_Mode": 2,
+   "t": 293.2
+  },
+  {
+   "TP1_Out": 36.833332,
+   "TPN_Out": 36.833332,
+   "TP1_Mode": 2,
+   "t": 293.3
+  },
+  {
+   "TP1_Out": 36.799999,
+   "TPN_Out": 36.799999,
+   "TP1_Mode": 2,
+   "t": 293.4
+  },
+  {
+   "TP1_Out": 36.766666,
+   "TPN_Out": 36.766666,
+   "TP1_Mode": 2,
+   "t": 293.5
+  },
+  {
+   "TP1_Out": 36.766666,
+   "TPN_Out": 36.766666,
+   "TP1_Mode": 2,
+   "t": 293.5
+  },
+  {
+   "TP1_Out": 36.733334,
+   "TPN_Out": 36.733334,
+   "TP1_Mode": 2,
+   "t": 293.6
+  },
+  {
+   "TP1_Out": 36.700001,
+   "TPN_Out": 36.700001,
+   "TP1_Mode": 2,
+   "t": 293.7
+  },
+  {
+   "TP1_Out": 36.666668,
+   "TPN_Out": 36.666668,
+   "TP1_Mode": 2,
+   "t": 293.8
+  },
+  {
+   "SBS_AUTO": 9,
+   "t": 297.7
+  },
+  {
+   "SBS_AUTO": 9,
+   "t": 297.8
+  },
+  {
+   "SBS_AUTO": 9,
+   "t": 297.8
+  },
+  {
+   "SBS_AUTO": 9,
+   "t": 297.9
+  },
+  {
+   "SBS_AUTO": 9,
+   "t": 297.9
+  },
+  {
+   "SBS_AUTO": 9,
+   "t": 298.0
+  },
+  {
+   "SBS_AUTO": 9,
+   "t": 298.0
+  },
+  {
+   "SBS_AUTO": 9,
+   "t": 298.0
+  },
+  {
+   "SBS_AUTO": 10,
+   "t": 298.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 298.1
+  },
+  {
+   "TP1_Out": 40.099998,
+   "TPN_Out": 40.099998,
+   "TP1_Mode": 2,
+   "t": 298.2
+  },
+  {
+   "TP1_Out": 40.200001,
+   "TPN_Out": 40.200001,
+   "TP1_Mode": 2,
+   "t": 298.3
+  },
+  {
+   "TP1_Out": 40.200001,
+   "TPN_Out": 40.200001,
+   "TP1_Mode": 2,
+   "t": 298.3
+  },
+  {
+   "TP1_Out": 40.299999,
+   "TPN_Out": 40.299999,
+   "TP1_Mode": 2,
+   "t": 298.4
+  },
+  {
+   "TP1_Out": 40.400002,
+   "TPN_Out": 40.400002,
+   "TP1_Mode": 2,
+   "t": 298.5
+  },
+  {
+   "TP1_Out": 40.400002,
+   "TPN_Out": 40.400002,
+   "TP1_Mode": 2,
+   "t": 298.5
+  },
+  {
+   "TP1_Out": 40.5,
+   "TPN_Out": 40.5,
+   "TP1_Mode": 2,
+   "t": 298.6
+  },
+  {
+   "TP1_Out": 40.599998,
+   "TPN_Out": 40.599998,
+   "TP1_Mode": 2,
+   "t": 298.7
+  },
+  {
+   "TP1_Out": 40.599998,
+   "TPN_Out": 40.599998,
+   "TP1_Mode": 2,
+   "t": 298.7
+  },
+  {
+   "TP1_Out": 40.700001,
+   "TPN_Out": 40.700001,
+   "TP1_Mode": 2,
+   "t": 298.8
+  },
+  {
+   "TP1_Out": 40.799999,
+   "TPN_Out": 40.799999,
+   "TP1_Mode": 2,
+   "t": 298.9
+  },
+  {
+   "TP1_Out": 40.900002,
+   "TPN_Out": 40.900002,
+   "TP1_Mode": 2,
+   "t": 299.0
+  },
+  {
+   "TP1_Out": 40.900002,
+   "TPN_Out": 40.900002,
+   "TP1_Mode": 2,
+   "t": 299.0
+  },
+  {
+   "TP1_Out": 41.0,
+   "TPN_Out": 41.0,
+   "TP1_Mode": 2,
+   "t": 299.1
+  },
+  {
+   "TP1_Out": 41.099998,
+   "TPN_Out": 41.099998,
+   "TP1_Mode": 2,
+   "t": 299.2
+  },
+  {
+   "TP1_Out": 41.099998,
+   "TPN_Out": 41.099998,
+   "TP1_Mode": 2,
+   "t": 299.2
+  },
+  {
+   "TP1_Out": 41.200001,
+   "TPN_Out": 41.200001,
+   "TP1_Mode": 2,
+   "t": 299.3
+  },
+  {
+   "TP1_Out": 41.299999,
+   "TPN_Out": 41.299999,
+   "TP1_Mode": 2,
+   "t": 299.4
+  },
+  {
+   "TP1_Out": 41.400002,
+   "TPN_Out": 41.400002,
+   "TP1_Mode": 2,
+   "t": 299.5
+  },
+  {
+   "TP1_Out": 41.5,
+   "TPN_Out": 41.5,
+   "TP1_Mode": 2,
+   "t": 299.6
+  },
+  {
+   "TP1_Out": 41.5,
+   "TPN_Out": 41.5,
+   "TP1_Mode": 2,
+   "t": 299.6
+  },
+  {
+   "TP1_Out": 41.599998,
+   "TPN_Out": 41.599998,
+   "TP1_Mode": 2,
+   "t": 299.7
+  },
+  {
+   "TP1_Out": 41.700001,
+   "TPN_Out": 41.700001,
+   "TP1_Mode": 2,
+   "t": 299.8
+  },
+  {
+   "TP1_Out": 41.799999,
+   "TPN_Out": 41.799999,
+   "TP1_Mode": 2,
+   "t": 299.9
+  },
+  {
+   "TP1_Out": 41.799999,
+   "TPN_Out": 41.799999,
+   "TP1_Mode": 2,
+   "t": 299.9
+  },
+  {
+   "TP1_Out": 41.900002,
+   "TPN_Out": 41.900002,
+   "TP1_Mode": 2,
+   "t": 300.0
+  },
+  {
+   "TP1_Out": 42.0,
+   "TPN_Out": 42.0,
+   "TP1_Mode": 2,
+   "t": 300.1
+  },
+  {
+   "TP1_Out": 42.099998,
+   "TPN_Out": 42.099998,
+   "TP1_Mode": 2,
+   "t": 300.2
+  },
+  {
+   "TP1_Out": 42.099998,
+   "TPN_Out": 42.099998,
+   "TP1_Mode": 2,
+   "t": 300.2
+  },
+  {
+   "TP1_Out": 42.200001,
+   "TPN_Out": 42.200001,
+   "TP1_Mode": 2,
+   "t": 300.3
+  },
+  {
+   "TP1_Out": 42.299999,
+   "TPN_Out": 42.299999,
+   "TP1_Mode": 2,
+   "t": 300.4
+  },
+  {
+   "TP1_Out": 42.400002,
+   "TPN_Out": 42.400002,
+   "TP1_Mode": 2,
+   "t": 300.5
+  },
+  {
+   "TP1_Out": 42.400002,
+   "TPN_Out": 42.400002,
+   "TP1_Mode": 2,
+   "t": 300.5
+  },
+  {
+   "TP1_Out": 42.5,
+   "TPN_Out": 42.5,
+   "TP1_Mode": 2,
+   "t": 300.6
+  },
+  {
+   "TP1_Out": 42.599998,
+   "TPN_Out": 42.599998,
+   "TP1_Mode": 2,
+   "t": 300.7
+  },
+  {
+   "TP1_Out": 42.700001,
+   "TPN_Out": 42.700001,
+   "TP1_Mode": 2,
+   "t": 300.8
+  },
+  {
+   "TP1_Out": 42.799999,
+   "TPN_Out": 42.799999,
+   "TP1_Mode": 2,
+   "t": 300.9
+  },
+  {
+   "TP1_Out": 42.799999,
+   "TPN_Out": 42.799999,
+   "TP1_Mode": 2,
+   "t": 300.9
+  },
+  {
+   "TP1_Out": 42.900002,
+   "TPN_Out": 42.900002,
+   "TP1_Mode": 2,
+   "t": 301.0
+  },
+  {
+   "TP1_Out": 43.0,
+   "TPN_Out": 43.0,
+   "TP1_Mode": 2,
+   "t": 301.1
+  },
+  {
+   "TP1_Out": 43.099998,
+   "TPN_Out": 43.099998,
+   "TP1_Mode": 2,
+   "t": 301.2
+  },
+  {
+   "TP1_Out": 43.099998,
+   "TPN_Out": 43.099998,
+   "TP1_Mode": 2,
+   "t": 301.2
+  },
+  {
+   "TP1_Out": 43.200001,
+   "TPN_Out": 43.200001,
+   "TP1_Mode": 2,
+   "t": 301.3
+  },
+  {
+   "TP1_Out": 43.299999,
+   "TPN_Out": 43.299999,
+   "TP1_Mode": 2,
+   "t": 301.4
+  },
+  {
+   "TP1_Out": 43.400002,
+   "TPN_Out": 43.400002,
+   "TP1_Mode": 2,
+   "t": 301.5
+  },
+  {
+   "TP1_Out": 43.400002,
+   "TPN_Out": 43.400002,
+   "TP1_Mode": 2,
+   "t": 301.5
+  },
+  {
+   "TP1_Out": 43.5,
+   "TPN_Out": 43.5,
+   "TP1_Mode": 2,
+   "t": 301.6
+  },
+  {
+   "TP1_Out": 43.599998,
+   "TPN_Out": 43.599998,
+   "TP1_Mode": 2,
+   "t": 301.7
+  },
+  {
+   "TP1_Out": 43.599998,
+   "TPN_Out": 43.599998,
+   "TP1_Mode": 2,
+   "t": 301.7
+  },
+  {
+   "TP1_Out": 43.700001,
+   "TPN_Out": 43.700001,
+   "TP1_Mode": 2,
+   "t": 301.8
+  },
+  {
+   "TP1_Out": 43.799999,
+   "TPN_Out": 43.799999,
+   "TP1_Mode": 2,
+   "t": 301.9
+  },
+  {
+   "TP1_Out": 43.900002,
+   "TPN_Out": 43.900002,
+   "TP1_Mode": 2,
+   "t": 302.0
+  },
+  {
+   "TP1_Out": 43.900002,
+   "TPN_Out": 43.900002,
+   "TP1_Mode": 2,
+   "t": 302.0
+  },
+  {
+   "TP1_Out": 44.0,
+   "TPN_Out": 44.0,
+   "TP1_Mode": 2,
+   "t": 302.1
+  },
+  {
+   "TP1_Out": 44.099998,
+   "TPN_Out": 44.099998,
+   "TP1_Mode": 2,
+   "t": 302.2
+  },
+  {
+   "TP1_Out": 44.200001,
+   "TPN_Out": 44.200001,
+   "TP1_Mode": 2,
+   "t": 302.3
+  },
+  {
+   "TP1_Out": 44.200001,
+   "TPN_Out": 44.200001,
+   "TP1_Mode": 2,
+   "t": 302.3
+  },
+  {
+   "TP1_Out": 44.299999,
+   "TPN_Out": 44.299999,
+   "TP1_Mode": 2,
+   "t": 302.4
+  },
+  {
+   "TP1_Out": 44.400002,
+   "TPN_Out": 44.400002,
+   "TP1_Mode": 2,
+   "t": 302.5
+  },
+  {
+   "TP1_Out": 44.5,
+   "TPN_Out": 44.5,
+   "TP1_Mode": 2,
+   "t": 302.6
+  },
+  {
+   "TP1_Out": 44.599998,
+   "TPN_Out": 44.599998,
+   "TP1_Mode": 2,
+   "t": 302.7
+  },
+  {
+   "TP1_Out": 44.599998,
+   "TPN_Out": 44.599998,
+   "TP1_Mode": 2,
+   "t": 302.7
+  },
+  {
+   "TP1_Out": 44.700001,
+   "TPN_Out": 44.700001,
+   "TP1_Mode": 2,
+   "t": 302.8
+  },
+  {
+   "TP1_Out": 44.799999,
+   "TPN_Out": 44.799999,
+   "TP1_Mode": 2,
+   "t": 302.9
+  },
+  {
+   "TP1_Out": 44.799999,
+   "TPN_Out": 44.799999,
+   "TP1_Mode": 2,
+   "t": 302.9
+  },
+  {
+   "TP1_Out": 44.900002,
+   "TPN_Out": 44.900002,
+   "TP1_Mode": 2,
+   "t": 303.0
+  },
+  {
+   "TP1_Out": 45.0,
+   "TPN_Out": 45.0,
+   "TP1_Mode": 2,
+   "t": 303.1
+  },
+  {
+   "TP1_Out": 45.100002,
+   "TPN_Out": 45.100002,
+   "TP1_Mode": 2,
+   "t": 303.2
+  },
+  {
+   "TP1_Out": 45.100002,
+   "TPN_Out": 45.100002,
+   "TP1_Mode": 2,
+   "t": 303.2
+  },
+  {
+   "TP1_Out": 45.200001,
+   "TPN_Out": 45.200001,
+   "TP1_Mode": 2,
+   "t": 303.3
+  },
+  {
+   "TP1_Out": 45.299999,
+   "TPN_Out": 45.299999,
+   "TP1_Mode": 2,
+   "t": 303.4
+  },
+  {
+   "TP1_Out": 45.299999,
+   "TPN_Out": 45.299999,
+   "TP1_Mode": 2,
+   "t": 303.4
+  },
+  {
+   "TP1_Out": 45.400002,
+   "TPN_Out": 45.400002,
+   "TP1_Mode": 2,
+   "t": 303.5
+  },
+  {
+   "TP1_Out": 45.5,
+   "TPN_Out": 45.5,
+   "TP1_Mode": 2,
+   "t": 303.6
+  },
+  {
+   "TP1_Out": 45.600002,
+   "TPN_Out": 45.600002,
+   "TP1_Mode": 2,
+   "t": 303.7
+  },
+  {
+   "TP1_Out": 45.600002,
+   "TPN_Out": 45.600002,
+   "TP1_Mode": 2,
+   "t": 303.7
+  },
+  {
+   "TP1_Out": 45.700001,
+   "TPN_Out": 45.700001,
+   "TP1_Mode": 2,
+   "t": 303.8
+  },
+  {
+   "TP1_Out": 45.799999,
+   "TPN_Out": 45.799999,
+   "TP1_Mode": 2,
+   "t": 303.9
+  },
+  {
+   "TP1_Out": 45.900002,
+   "TPN_Out": 45.900002,
+   "TP1_Mode": 2,
+   "t": 304.0
+  },
+  {
+   "TP1_Out": 45.900002,
+   "TPN_Out": 45.900002,
+   "TP1_Mode": 2,
+   "t": 304.0
+  },
+  {
+   "TP1_Out": 46.0,
+   "TPN_Out": 46.0,
+   "TP1_Mode": 2,
+   "t": 304.1
+  },
+  {
+   "TP1_Out": 46.100002,
+   "TPN_Out": 46.100002,
+   "TP1_Mode": 2,
+   "t": 304.2
+  },
+  {
+   "TP1_Out": 46.100002,
+   "TPN_Out": 46.100002,
+   "TP1_Mode": 2,
+   "t": 304.2
+  },
+  {
+   "TP1_Out": 46.200001,
+   "TPN_Out": 46.200001,
+   "TP1_Mode": 2,
+   "t": 304.3
+  },
+  {
+   "TP1_Out": 46.299999,
+   "TPN_Out": 46.299999,
+   "TP1_Mode": 2,
+   "t": 304.4
+  },
+  {
+   "TP1_Out": 46.400002,
+   "TPN_Out": 46.400002,
+   "TP1_Mode": 2,
+   "t": 304.5
+  },
+  {
+   "TP1_Out": 46.400002,
+   "TPN_Out": 46.400002,
+   "TP1_Mode": 2,
+   "t": 304.5
+  },
+  {
+   "TP1_Out": 46.5,
+   "TPN_Out": 46.5,
+   "TP1_Mode": 2,
+   "t": 304.6
+  },
+  {
+   "TP1_Out": 46.600002,
+   "TPN_Out": 46.600002,
+   "TP1_Mode": 2,
+   "t": 304.7
+  },
+  {
+   "TP1_Out": 46.700001,
+   "TPN_Out": 46.700001,
+   "TP1_Mode": 2,
+   "t": 304.8
+  },
+  {
+   "TP1_Out": 46.799999,
+   "TPN_Out": 46.799999,
+   "TP1_Mode": 2,
+   "t": 304.9
+  },
+  {
+   "TP1_Out": 46.799999,
+   "TPN_Out": 46.799999,
+   "TP1_Mode": 2,
+   "t": 304.9
+  },
+  {
+   "TP1_Out": 46.900002,
+   "TPN_Out": 46.900002,
+   "TP1_Mode": 2,
+   "t": 305.0
+  },
+  {
+   "TP1_Out": 47.0,
+   "TPN_Out": 47.0,
+   "TP1_Mode": 2,
+   "t": 305.1
+  },
+  {
+   "TP1_Out": 47.0,
+   "TPN_Out": 47.0,
+   "TP1_Mode": 2,
+   "t": 305.1
+  },
+  {
+   "TP1_Out": 47.100002,
+   "TPN_Out": 47.100002,
+   "TP1_Mode": 2,
+   "t": 305.2
+  },
+  {
+   "TP1_Out": 47.200001,
+   "TPN_Out": 47.200001,
+   "TP1_Mode": 2,
+   "t": 305.3
+  },
+  {
+   "TP1_Out": 47.299999,
+   "TPN_Out": 47.299999,
+   "TP1_Mode": 2,
+   "t": 305.4
+  },
+  {
+   "TP1_Out": 47.299999,
+   "TPN_Out": 47.299999,
+   "TP1_Mode": 2,
+   "t": 305.4
+  },
+  {
+   "TP1_Out": 47.400002,
+   "TPN_Out": 47.400002,
+   "TP1_Mode": 2,
+   "t": 305.5
+  },
+  {
+   "TP1_Out": 47.5,
+   "TPN_Out": 47.5,
+   "TP1_Mode": 2,
+   "t": 305.6
+  },
+  {
+   "TP1_Out": 47.600002,
+   "TPN_Out": 47.600002,
+   "TP1_Mode": 2,
+   "t": 305.7
+  },
+  {
+   "TP1_Out": 47.600002,
+   "TPN_Out": 47.600002,
+   "TP1_Mode": 2,
+   "t": 305.7
+  },
+  {
+   "TP1_Out": 47.700001,
+   "TPN_Out": 47.700001,
+   "TP1_Mode": 2,
+   "t": 305.8
+  },
+  {
+   "TP1_Out": 47.799999,
+   "TPN_Out": 47.799999,
+   "TP1_Mode": 2,
+   "t": 305.9
+  },
+  {
+   "TP1_Out": 47.900002,
+   "TPN_Out": 47.900002,
+   "TP1_Mode": 2,
+   "t": 306.0
+  },
+  {
+   "TP1_Out": 47.900002,
+   "TPN_Out": 47.900002,
+   "TP1_Mode": 2,
+   "t": 306.0
+  },
+  {
+   "TP1_Out": 48.0,
+   "TPN_Out": 48.0,
+   "TP1_Mode": 2,
+   "t": 306.1
+  },
+  {
+   "TP1_Out": 48.100002,
+   "TPN_Out": 48.100002,
+   "TP1_Mode": 2,
+   "t": 306.2
+  },
+  {
+   "TP1_Out": 48.200001,
+   "TPN_Out": 48.200001,
+   "TP1_Mode": 2,
+   "t": 306.3
+  },
+  {
+   "TP1_Out": 48.299999,
+   "TPN_Out": 48.299999,
+   "TP1_Mode": 2,
+   "t": 306.4
+  },
+  {
+   "TP1_Out": 48.299999,
+   "TPN_Out": 48.299999,
+   "TP1_Mode": 2,
+   "t": 306.4
+  },
+  {
+   "TP1_Out": 48.400002,
+   "TPN_Out": 48.400002,
+   "TP1_Mode": 2,
+   "t": 306.5
+  },
+  {
+   "TP1_Out": 48.5,
+   "TPN_Out": 48.5,
+   "TP1_Mode": 2,
+   "t": 306.6
+  },
+  {
+   "TP1_Out": 48.600002,
+   "TPN_Out": 48.600002,
+   "TP1_Mode": 2,
+   "t": 306.7
+  },
+  {
+   "TP1_Out": 48.600002,
+   "TPN_Out": 48.600002,
+   "TP1_Mode": 2,
+   "t": 306.7
+  },
+  {
+   "TP1_Out": 48.700001,
+   "TPN_Out": 48.700001,
+   "TP1_Mode": 2,
+   "t": 306.8
+  },
+  {
+   "TP1_Out": 48.799999,
+   "TPN_Out": 48.799999,
+   "TP1_Mode": 2,
+   "t": 306.9
+  },
+  {
+   "TP1_Out": 48.900002,
+   "TPN_Out": 48.900002,
+   "TP1_Mode": 2,
+   "t": 307.0
+  },
+  {
+   "TP1_Out": 49.0,
+   "TPN_Out": 49.0,
+   "TP1_Mode": 2,
+   "t": 307.1
+  },
+  {
+   "TP1_Out": 49.0,
+   "TPN_Out": 49.0,
+   "TP1_Mode": 2,
+   "t": 307.1
+  },
+  {
+   "TP1_Out": 49.100002,
+   "TPN_Out": 49.100002,
+   "TP1_Mode": 2,
+   "t": 307.2
+  },
+  {
+   "TP1_Out": 49.200001,
+   "TPN_Out": 49.200001,
+   "TP1_Mode": 2,
+   "t": 307.3
+  },
+  {
+   "TP1_Out": 49.299999,
+   "TPN_Out": 49.299999,
+   "TP1_Mode": 2,
+   "t": 307.4
+  },
+  {
+   "TP1_Out": 49.299999,
+   "TPN_Out": 49.299999,
+   "TP1_Mode": 2,
+   "t": 307.4
+  },
+  {
+   "TP1_Out": 49.400002,
+   "TPN_Out": 49.400002,
+   "TP1_Mode": 2,
+   "t": 307.5
+  },
+  {
+   "TP1_Out": 49.5,
+   "TPN_Out": 49.5,
+   "TP1_Mode": 2,
+   "t": 307.6
+  },
+  {
+   "TP1_Out": 49.600002,
+   "TPN_Out": 49.600002,
+   "TP1_Mode": 2,
+   "t": 307.7
+  },
+  {
+   "TP1_Out": 49.600002,
+   "TPN_Out": 49.600002,
+   "TP1_Mode": 2,
+   "t": 307.7
+  },
+  {
+   "TP1_Out": 49.700001,
+   "TPN_Out": 49.700001,
+   "TP1_Mode": 2,
+   "t": 307.8
+  },
+  {
+   "TP1_Out": 49.799999,
+   "TPN_Out": 49.799999,
+   "TP1_Mode": 2,
+   "t": 307.9
+  },
+  {
+   "TP1_Out": 49.900002,
+   "TPN_Out": 49.900002,
+   "TP1_Mode": 2,
+   "t": 308.0
+  },
+  {
+   "TP1_Out": 49.900002,
+   "TPN_Out": 49.900002,
+   "TP1_Mode": 2,
+   "t": 308.0
+  },
+  {
+   "SBS_AUTO": 10,
+   "t": 312.1
+  },
+  {
+   "SBS_AUTO": 10,
+   "t": 312.1
+  },
+  {
+   "SBS_AUTO": 10,
+   "t": 312.2
+  },
+  {
+   "SBS_AUTO": 10,
+   "t": 312.2
+  },
+  {
+   "SBS_AUTO": 10,
+   "t": 312.2
+  },
+  {
+   "SBS_AUTO": 10,
+   "t": 312.3
+  },
+  {
+   "SBS_AUTO": 10,
+   "t": 312.3
+  },
+  {
+   "SBS_AUTO": 11,
+   "t": 312.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 312.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 312.4
+  },
+  {
+   "TP1_Out": 40.033333,
+   "TPN_Out": 40.033333,
+   "TP1_Mode": 2,
+   "t": 312.5
+  },
+  {
+   "TP1_Out": 40.066666,
+   "TPN_Out": 40.066666,
+   "TP1_Mode": 2,
+   "t": 312.6
+  },
+  {
+   "TP1_Out": 40.099998,
+   "TPN_Out": 40.099998,
+   "TP1_Mode": 2,
+   "t": 312.7
+  },
+  {
+   "TP1_Out": 40.133335,
+   "TPN_Out": 40.133335,
+   "TP1_Mode": 2,
+   "t": 312.8
+  },
+  {
+   "TP1_Out": 40.133335,
+   "TPN_Out": 40.133335,
+   "TP1_Mode": 2,
+   "t": 312.8
+  },
+  {
+   "TP1_Out": 40.166668,
+   "TPN_Out": 40.166668,
+   "TP1_Mode": 2,
+   "t": 312.9
+  },
+  {
+   "TP1_Out": 40.200001,
+   "TPN_Out": 40.200001,
+   "TP1_Mode": 2,
+   "t": 313.0
+  },
+  {
+   "TP1_Out": 40.233334,
+   "TPN_Out": 40.233334,
+   "TP1_Mode": 2,
+   "t": 313.1
+  },
+  {
+   "TP1_Out": 40.233334,
+   "TPN_Out": 40.233334,
+   "TP1_Mode": 2,
+   "t": 313.1
+  },
+  {
+   "TP1_Out": 40.266666,
+   "TPN_Out": 40.266666,
+   "TP1_Mode": 2,
+   "t": 313.2
+  },
+  {
+   "TP1_Out": 40.299999,
+   "TPN_Out": 40.299999,
+   "TP1_Mode": 2,
+   "t": 313.3
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TPN_Out": 40.333332,
+   "TP1_Mode": 2,
+   "t": 313.4
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TPN_Out": 40.333332,
+   "TP1_Mode": 2,
+   "t": 313.4
+  },
+  {
+   "TP1_Out": 40.366665,
+   "TPN_Out": 40.366665,
+   "TP1_Mode": 2,
+   "t": 313.5
+  },
+  {
+   "TP1_Out": 40.400002,
+   "TPN_Out": 40.400002,
+   "TP1_Mode": 2,
+   "t": 313.6
+  },
+  {
+   "TP1_Out": 40.433334,
+   "TPN_Out": 40.433334,
+   "TP1_Mode": 2,
+   "t": 313.7
+  },
+  {
+   "TP1_Out": 40.466667,
+   "TPN_Out": 40.466667,
+   "TP1_Mode": 2,
+   "t": 313.8
+  },
+  {
+   "TP1_Out": 40.466667,
+   "TPN_Out": 40.466667,
+   "TP1_Mode": 2,
+   "t": 313.8
+  },
+  {
+   "TP1_Out": 40.5,
+   "TPN_Out": 40.5,
+   "TP1_Mode": 2,
+   "t": 313.9
+  },
+  {
+   "TP1_Out": 40.533333,
+   "TPN_Out": 40.533333,
+   "TP1_Mode": 2,
+   "t": 314.0
+  },
+  {
+   "TP1_Out": 40.566666,
+   "TPN_Out": 40.566666,
+   "TP1_Mode": 2,
+   "t": 314.1
+  },
+  {
+   "TP1_Out": 40.566666,
+   "TPN_Out": 40.566666,
+   "TP1_Mode": 2,
+   "t": 314.1
+  },
+  {
+   "TP1_Out": 40.599998,
+   "TPN_Out": 40.599998,
+   "TP1_Mode": 2,
+   "t": 314.2
+  },
+  {
+   "TP1_Out": 40.633335,
+   "TPN_Out": 40.633335,
+   "TP1_Mode": 2,
+   "t": 314.3
+  },
+  {
+   "TP1_Out": 40.666668,
+   "TPN_Out": 40.666668,
+   "TP1_Mode": 2,
+   "t": 314.4
+  },
+  {
+   "TP1_Out": 40.700001,
+   "TPN_Out": 40.700001,
+   "TP1_Mode": 2,
+   "t": 314.5
+  },
+  {
+   "TP1_Out": 40.700001,
+   "TPN_Out": 40.700001,
+   "TP1_Mode": 2,
+   "t": 314.5
+  },
+  {
+   "TP1_Out": 40.733334,
+   "TPN_Out": 40.733334,
+   "TP1_Mode": 2,
+   "t": 314.6
+  },
+  {
+   "TP1_Out": 40.766666,
+   "TPN_Out": 40.766666,
+   "TP1_Mode": 2,
+   "t": 314.7
+  },
+  {
+   "TP1_Out": 40.799999,
+   "TPN_Out": 40.799999,
+   "TP1_Mode": 2,
+   "t": 314.8
+  },
+  {
+   "TP1_Out": 40.799999,
+   "TPN_Out": 40.799999,
+   "TP1_Mode": 2,
+   "t": 314.8
+  },
+  {
+   "TP1_Out": 40.833332,
+   "TPN_Out": 40.833332,
+   "TP1_Mode": 2,
+   "t": 314.9
+  },
+  {
+   "TP1_Out": 40.866665,
+   "TPN_Out": 40.866665,
+   "TP1_Mode": 2,
+   "t": 315.0
+  },
+  {
+   "TP1_Out": 40.900002,
+   "TPN_Out": 40.900002,
+   "TP1_Mode": 2,
+   "t": 315.1
+  },
+  {
+   "TP1_Out": 40.933334,
+   "TPN_Out": 40.933334,
+   "TP1_Mode": 2,
+   "t": 315.2
+  },
+  {
+   "TP1_Out": 40.933334,
+   "TPN_Out": 40.933334,
+   "TP1_Mode": 2,
+   "t": 315.2
+  },
+  {
+   "TP1_Out": 40.966667,
+   "TPN_Out": 40.966667,
+   "TP1_Mode": 2,
+   "t": 315.3
+  },
+  {
+   "TP1_Out": 41.0,
+   "TPN_Out": 41.0,
+   "TP1_Mode": 2,
+   "t": 315.4
+  },
+  {
+   "TP1_Out": 41.033333,
+   "TPN_Out": 41.033333,
+   "TP1_Mode": 2,
+   "t": 315.5
+  },
+  {
+   "TP1_Out": 41.033333,
+   "TPN_Out": 41.033333,
+   "TP1_Mode": 2,
+   "t": 315.5
+  },
+  {
+   "TP1_Out": 41.066666,
+   "TPN_Out": 41.066666,
+   "TP1_Mode": 2,
+   "t": 315.6
+  },
+  {
+   "TP1_Out": 41.099998,
+   "TPN_Out": 41.099998,
+   "TP1_Mode": 2,
+   "t": 315.7
+  },
+  {
+   "TP1_Out": 41.133335,
+   "TPN_Out": 41.133335,
+   "TP1_Mode": 2,
+   "t": 315.8
+  },
+  {
+   "TP1_Out": 41.133335,
+   "TPN_Out": 41.133335,
+   "TP1_Mode": 2,
+   "t": 315.8
+  },
+  {
+   "TP1_Out": 41.166668,
+   "TPN_Out": 41.166668,
+   "TP1_Mode": 2,
+   "t": 315.9
+  },
+  {
+   "TP1_Out": 41.200001,
+   "TPN_Out": 41.200001,
+   "TP1_Mode": 2,
+   "t": 316.0
+  },
+  {
+   "TP1_Out": 41.233334,
+   "TPN_Out": 41.233334,
+   "TP1_Mode": 2,
+   "t": 316.1
+  },
+  {
+   "TP1_Out": 41.233334,
+   "TPN_Out": 41.233334,
+   "TP1_Mode": 2,
+   "t": 316.1
+  },
+  {
+   "TP1_Out": 41.266666,
+   "TPN_Out": 41.266666,
+   "TP1_Mode": 2,
+   "t": 316.2
+  },
+  {
+   "TP1_Out": 41.299999,
+   "TPN_Out": 41.299999,
+   "TP1_Mode": 2,
+   "t": 316.3
+  },
+  {
+   "TP1_Out": 41.333332,
+   "TPN_Out": 41.333332,
+   "TP1_Mode": 2,
+   "t": 316.4
+  },
+  {
+   "TP1_Out": 41.333332,
+   "TPN_Out": 41.333332,
+   "TP1_Mode": 2,
+   "t": 316.4
+  },
+  {
+   "TP1_Out": 41.366665,
+   "TPN_Out": 41.366665,
+   "TP1_Mode": 2,
+   "t": 316.5
+  },
+  {
+   "TP1_Out": 41.400002,
+   "TPN_Out": 41.400002,
+   "TP1_Mode": 2,
+   "t": 316.6
+  },
+  {
+   "TP1_Out": 41.433334,
+   "TPN_Out": 41.433334,
+   "TP1_Mode": 2,
+   "t": 316.7
+  },
+  {
+   "TP1_Out": 41.433334,
+   "TPN_Out": 41.433334,
+   "TP1_Mode": 2,
+   "t": 316.7
+  },
+  {
+   "TP1_Out": 41.466667,
+   "TPN_Out": 41.466667,
+   "TP1_Mode": 2,
+   "t": 316.8
+  },
+  {
+   "TP1_Out": 41.5,
+   "TPN_Out": 41.5,
+   "TP1_Mode": 2,
+   "t": 316.9
+  },
+  {
+   "TP1_Out": 41.533333,
+   "TPN_Out": 41.533333,
+   "TP1_Mode": 2,
+   "t": 317.0
+  },
+  {
+   "TP1_Out": 41.566666,
+   "TPN_Out": 41.566666,
+   "TP1_Mode": 2,
+   "t": 317.1
+  },
+  {
+   "TP1_Out": 41.566666,
+   "TPN_Out": 41.566666,
+   "TP1_Mode": 2,
+   "t": 317.1
+  },
+  {
+   "TP1_Out": 41.599998,
+   "TPN_Out": 41.599998,
+   "TP1_Mode": 2,
+   "t": 317.2
+  },
+  {
+   "TP1_Out": 41.633335,
+   "TPN_Out": 41.633335,
+   "TP1_Mode": 2,
+   "t": 317.3
+  },
+  {
+   "TP1_Out": 41.666668,
+   "TPN_Out": 41.666668,
+   "TP1_Mode": 2,
+   "t": 317.4
+  },
+  {
+   "TP1_Out": 41.666668,
+   "TPN_Out": 41.666668,
+   "TP1_Mode": 2,
+   "t": 317.4
+  },
+  {
+   "TP1_Out": 41.700001,
+   "TPN_Out": 41.700001,
+   "TP1_Mode": 2,
+   "t": 317.5
+  },
+  {
+   "TP1_Out": 41.733334,
+   "TPN_Out": 41.733334,
+   "TP1_Mode": 2,
+   "t": 317.6
+  },
+  {
+   "TP1_Out": 41.766666,
+   "TPN_Out": 41.766666,
+   "TP1_Mode": 2,
+   "t": 317.7
+  },
+  {
+   "TP1_Out": 41.766666,
+   "TPN_Out": 41.766666,
+   "TP1_Mode": 2,
+   "t": 317.7
+  },
+  {
+   "TP1_Out": 41.799999,
+   "TPN_Out": 41.799999,
+   "TP1_Mode": 2,
+   "t": 317.8
+  },
+  {
+   "TP1_Out": 41.833332,
+   "TPN_Out": 41.833332,
+   "TP1_Mode": 2,
+   "t": 317.9
+  },
+  {
+   "TP1_Out": 41.866665,
+   "TPN_Out": 41.866665,
+   "TP1_Mode": 2,
+   "t": 318.0
+  },
+  {
+   "TP1_Out": 41.900002,
+   "TPN_Out": 41.900002,
+   "TP1_Mode": 2,
+   "t": 318.1
+  },
+  {
+   "TP1_Out": 41.900002,
+   "TPN_Out": 41.900002,
+   "TP1_Mode": 2,
+   "t": 318.1
+  },
+  {
+   "TP1_Out": 41.933334,
+   "TPN_Out": 41.933334,
+   "TP1_Mode": 2,
+   "t": 318.2
+  },
+  {
+   "TP1_Out": 41.966667,
+   "TPN_Out": 41.966667,
+   "TP1_Mode": 2,
+   "t": 318.3
+  },
+  {
+   "TP1_Out": 42.0,
+   "TPN_Out": 42.0,
+   "TP1_Mode": 2,
+   "t": 318.4
+  },
+  {
+   "TP1_Out": 42.0,
+   "TPN_Out": 42.0,
+   "TP1_Mode": 2,
+   "t": 318.4
+  },
+  {
+   "TP1_Out": 42.033333,
+   "TPN_Out": 42.033333,
+   "TP1_Mode": 2,
+   "t": 318.5
+  },
+  {
+   "TP1_Out": 42.066666,
+   "TPN_Out": 42.066666,
+   "TP1_Mode": 2,
+   "t": 318.6
+  },
+  {
+   "TP1_Out": 42.099998,
+   "TPN_Out": 42.099998,
+   "TP1_Mode": 2,
+   "t": 318.7
+  },
+  {
+   "TP1_Out": 42.099998,
+   "TPN_Out": 42.099998,
+   "TP1_Mode": 2,
+   "t": 318.7
+  },
+  {
+   "TP1_Out": 42.133335,
+   "TPN_Out": 42.133335,
+   "TP1_Mode": 2,
+   "t": 318.8
+  },
+  {
+   "TP1_Out": 42.166668,
+   "TPN_Out": 42.166668,
+   "TP1_Mode": 2,
+   "t": 318.9
+  },
+  {
+   "TP1_Out": 42.200001,
+   "TPN_Out": 42.200001,
+   "TP1_Mode": 2,
+   "t": 319.0
+  },
+  {
+   "TP1_Out": 42.233334,
+   "TPN_Out": 42.233334,
+   "TP1_Mode": 2,
+   "t": 319.1
+  },
+  {
+   "TP1_Out": 42.233334,
+   "TPN_Out": 42.233334,
+   "TP1_Mode": 2,
+   "t": 319.1
+  },
+  {
+   "TP1_Out": 42.266666,
+   "TPN_Out": 42.266666,
+   "TP1_Mode": 2,
+   "t": 319.2
+  },
+  {
+   "TP1_Out": 42.299999,
+   "TPN_Out": 42.299999,
+   "TP1_Mode": 2,
+   "t": 319.3
+  },
+  {
+   "TP1_Out": 42.333332,
+   "TPN_Out": 42.333332,
+   "TP1_Mode": 2,
+   "t": 319.4
+  },
+  {
+   "TP1_Out": 42.333332,
+   "TPN_Out": 42.333332,
+   "TP1_Mode": 2,
+   "t": 319.4
+  },
+  {
+   "TP1_Out": 42.366665,
+   "TPN_Out": 42.366665,
+   "TP1_Mode": 2,
+   "t": 319.5
+  },
+  {
+   "TP1_Out": 42.400002,
+   "TPN_Out": 42.400002,
+   "TP1_Mode": 2,
+   "t": 319.6
+  },
+  {
+   "TP1_Out": 42.433334,
+   "TPN_Out": 42.433334,
+   "TP1_Mode": 2,
+   "t": 319.7
+  },
+  {
+   "TP1_Out": 42.433334,
+   "TPN_Out": 42.433334,
+   "TP1_Mode": 2,
+   "t": 319.7
+  },
+  {
+   "TP1_Out": 42.466667,
+   "TPN_Out": 42.466667,
+   "TP1_Mode": 2,
+   "t": 319.8
+  },
+  {
+   "TP1_Out": 42.5,
+   "TPN_Out": 42.5,
+   "TP1_Mode": 2,
+   "t": 319.9
+  },
+  {
+   "TP1_Out": 42.533333,
+   "TPN_Out": 42.533333,
+   "TP1_Mode": 2,
+   "t": 320.0
+  },
+  {
+   "TP1_Out": 42.566666,
+   "TPN_Out": 42.566666,
+   "TP1_Mode": 2,
+   "t": 320.1
+  },
+  {
+   "TP1_Out": 42.566666,
+   "TPN_Out": 42.566666,
+   "TP1_Mode": 2,
+   "t": 320.1
+  },
+  {
+   "TP1_Out": 42.599998,
+   "TPN_Out": 42.599998,
+   "TP1_Mode": 2,
+   "t": 320.2
+  },
+  {
+   "TP1_Out": 42.633335,
+   "TPN_Out": 42.633335,
+   "TP1_Mode": 2,
+   "t": 320.3
+  },
+  {
+   "TP1_Out": 42.666668,
+   "TPN_Out": 42.666668,
+   "TP1_Mode": 2,
+   "t": 320.4
+  },
+  {
+   "TP1_Out": 42.666668,
+   "TPN_Out": 42.666668,
+   "TP1_Mode": 2,
+   "t": 320.4
+  },
+  {
+   "TP1_Out": 42.700001,
+   "TPN_Out": 42.700001,
+   "TP1_Mode": 2,
+   "t": 320.5
+  },
+  {
+   "TP1_Out": 42.733334,
+   "TPN_Out": 42.733334,
+   "TP1_Mode": 2,
+   "t": 320.6
+  },
+  {
+   "TP1_Out": 42.766666,
+   "TPN_Out": 42.766666,
+   "TP1_Mode": 2,
+   "t": 320.7
+  },
+  {
+   "TP1_Out": 42.799999,
+   "TPN_Out": 42.799999,
+   "TP1_Mode": 2,
+   "t": 320.8
+  },
+  {
+   "TP1_Out": 42.799999,
+   "TPN_Out": 42.799999,
+   "TP1_Mode": 2,
+   "t": 320.8
+  },
+  {
+   "TP1_Out": 42.833332,
+   "TPN_Out": 42.833332,
+   "TP1_Mode": 2,
+   "t": 320.9
+  },
+  {
+   "TP1_Out": 42.866665,
+   "TPN_Out": 42.866665,
+   "TP1_Mode": 2,
+   "t": 321.0
+  },
+  {
+   "TP1_Out": 42.866665,
+   "TPN_Out": 42.866665,
+   "TP1_Mode": 2,
+   "t": 321.0
+  },
+  {
+   "TP1_Out": 42.900002,
+   "TPN_Out": 42.900002,
+   "TP1_Mode": 2,
+   "t": 321.1
+  },
+  {
+   "TP1_Out": 42.933334,
+   "TPN_Out": 42.933334,
+   "TP1_Mode": 2,
+   "t": 321.2
+  },
+  {
+   "TP1_Out": 42.966667,
+   "TPN_Out": 42.966667,
+   "TP1_Mode": 2,
+   "t": 321.3
+  },
+  {
+   "TP1_Out": 43.0,
+   "TPN_Out": 43.0,
+   "TP1_Mode": 2,
+   "t": 321.4
+  },
+  {
+   "TP1_Out": 43.0,
+   "TPN_Out": 43.0,
+   "TP1_Mode": 2,
+   "t": 321.4
+  },
+  {
+   "TP1_Out": 43.033333,
+   "TPN_Out": 43.033333,
+   "TP1_Mode": 2,
+   "t": 321.5
+  },
+  {
+   "TP1_Out": 43.066666,
+   "TPN_Out": 43.066666,
+   "TP1_Mode": 2,
+   "t": 321.6
+  },
+  {
+   "TP1_Out": 43.099998,
+   "TPN_Out": 43.099998,
+   "TP1_Mode": 2,
+   "t": 321.7
+  },
+  {
+   "TP1_Out": 43.099998,
+   "TPN_Out": 43.099998,
+   "TP1_Mode": 2,
+   "t": 321.7
+  },
+  {
+   "TP1_Out": 43.133335,
+   "TPN_Out": 43.133335,
+   "TP1_Mode": 2,
+   "t": 321.8
+  },
+  {
+   "TP1_Out": 43.166668,
+   "TPN_Out": 43.166668,
+   "TP1_Mode": 2,
+   "t": 321.9
+  },
+  {
+   "TP1_Out": 43.200001,
+   "TPN_Out": 43.200001,
+   "TP1_Mode": 2,
+   "t": 322.0
+  },
+  {
+   "TP1_Out": 43.233334,
+   "TPN_Out": 43.233334,
+   "TP1_Mode": 2,
+   "t": 322.1
+  },
+  {
+   "TP1_Out": 43.233334,
+   "TPN_Out": 43.233334,
+   "TP1_Mode": 2,
+   "t": 322.1
+  },
+  {
+   "TP1_Out": 43.266666,
+   "TPN_Out": 43.266666,
+   "TP1_Mode": 2,
+   "t": 322.2
+  },
+  {
+   "TP1_Out": 43.299999,
+   "TPN_Out": 43.299999,
+   "TP1_Mode": 2,
+   "t": 322.3
+  },
+  {
+   "TP1_Out": 43.333332,
+   "TPN_Out": 43.333332,
+   "TP1_Mode": 2,
+   "t": 322.4
+  },
+  {
+   "SBS_AUTO": 11,
+   "t": 326.4
+  },
+  {
+   "SBS_AUTO": 11,
+   "t": 326.4
+  },
+  {
+   "SBS_AUTO": 11,
+   "t": 326.5
+  },
+  {
+   "SBS_AUTO": 11,
+   "t": 326.5
+  },
+  {
+   "SBS_AUTO": 11,
+   "t": 326.6
+  },
+  {
+   "SBS_AUTO": 11,
+   "t": 326.6
+  },
+  {
+   "SBS_AUTO": 11,
+   "t": 326.7
+  },
+  {
+   "SBS_AUTO": 11,
+   "t": 326.7
+  },
+  {
+   "SBS_AUTO": 12,
+   "t": 326.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TPN_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 326.8
+  },
+  {
+   "TP1_Out": 40.033333,
+   "TPN_Out": 40.033333,
+   "TP1_Mode": 2,
+   "t": 326.9
+  },
+  {
+   "TP1_Out": 40.033333,
+   "TPN_Out": 40.033333,
+   "TP1_Mode": 2,
+   "t": 326.9
+  },
+  {
+   "TP1_Out": 40.066666,
+   "TPN_Out": 40.066666,
+   "TP1_Mode": 2,
+   "t": 327.0
+  },
+  {
+   "TP1_Out": 40.099998,
+   "TPN_Out": 40.099998,
+   "TP1_Mode": 2,
+   "t": 327.1
+  },
+  {
+   "TP1_Out": 40.133335,
+   "TPN_Out": 40.133335,
+   "TP1_Mode": 2,
+   "t": 327.2
+  },
+  {
+   "TP1_Out": 40.166668,
+   "TPN_Out": 40.166668,
+   "TP1_Mode": 2,
+   "t": 327.3
+  },
+  {
+   "TP1_Out": 40.166668,
+   "TPN_Out": 40.166668,
+   "TP1_Mode": 2,
+   "t": 327.3
+  },
+  {
+   "TP1_Out": 40.200001,
+   "TPN_Out": 40.200001,
+   "TP1_Mode": 2,
+   "t": 327.4
+  },
+  {
+   "TP1_Out": 40.233334,
+   "TPN_Out": 40.233334,
+   "TP1_Mode": 2,
+   "t": 327.5
+  },
+  {
+   "TP1_Out": 40.266666,
+   "TPN_Out": 40.266666,
+   "TP1_Mode": 2,
+   "t": 327.6
+  },
+  {
+   "TP1_Out": 40.299999,
+   "TPN_Out": 40.299999,
+   "TP1_Mode": 2,
+   "t": 327.7
+  },
+  {
+   "TP1_Out": 40.299999,
+   "TPN_Out": 40.299999,
+   "TP1_Mode": 2,
+   "t": 327.7
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TPN_Out": 40.333332,
+   "TP1_Mode": 2,
+   "t": 327.8
+  },
+  {
+   "TP1_Out": 40.366665,
+   "TPN_Out": 40.366665,
+   "TP1_Mode": 2,
+   "t": 327.9
+  },
+  {
+   "TP1_Out": 40.400002,
+   "TPN_Out": 40.400002,
+   "TP1_Mode": 2,
+   "t": 328.0
+  },
+  {
+   "TP1_Out": 40.400002,
+   "TPN_Out": 40.400002,
+   "TP1_Mode": 2,
+   "t": 328.0
+  },
+  {
+   "TP1_Out": 40.433334,
+   "TPN_Out": 40.433334,
+   "TP1_Mode": 2,
+   "t": 328.1
+  },
+  {
+   "TP1_Out": 40.466667,
+   "TPN_Out": 40.466667,
+   "TP1_Mode": 2,
+   "t": 328.2
+  },
+  {
+   "TP1_Out": 40.5,
+   "TPN_Out": 40.5,
+   "TP1_Mode": 2,
+   "t": 328.3
+  },
+  {
+   "TP1_Out": 40.5,
+   "TPN_Out": 40.5,
+   "TP1_Mode": 2,
+   "t": 328.3
+  },
+  {
+   "TP1_Out": 40.533333,
+   "TPN_Out": 40.533333,
+   "TP1_Mode": 2,
+   "t": 328.4
+  },
+  {
+   "TP1_Out": 40.566666,
+   "TPN_Out": 40.566666,
+   "TP1_Mode": 2,
+   "t": 328.5
+  },
+  {
+   "TP1_Out": 40.599998,
+   "TPN_Out": 40.599998,
+   "TP1_Mode": 2,
+   "t": 328.6
+  },
+  {
+   "TP1_Out": 40.599998,
+   "TPN_Out": 40.599998,
+   "TP1_Mode": 2,
+   "t": 328.6
+  },
+  {
+   "TP1_Out": 40.633335,
+   "TPN_Out": 40.633335,
+   "TP1_Mode": 2,
+   "t": 328.7
+  },
+  {
+   "TP1_Out": 40.666668,
+   "TPN_Out": 40.666668,
+   "TP1_Mode": 2,
+   "t": 328.8
+  },
+  {
+   "TP1_Out": 40.700001,
+   "TPN_Out": 40.700001,
+   "TP1_Mode": 2,
+   "t": 328.9
+  },
+  {
+   "TP1_Out": 40.733334,
+   "TPN_Out": 40.733334,
+   "TP1_Mode": 2,
+   "t": 329.0
+  },
+  {
+   "TP1_Out": 40.733334,
+   "TPN_Out": 40.733334,
+   "TP1_Mode": 2,
+   "t": 329.0
+  },
+  {
+   "TP1_Out": 40.766666,
+   "TPN_Out": 40.766666,
+   "TP1_Mode": 2,
+   "t": 329.1
+  },
+  {
+   "TP1_Out": 40.799999,
+   "TPN_Out": 40.799999,
+   "TP1_Mode": 2,
+   "t": 329.2
+  },
+  {
+   "TP1_Out": 40.833332,
+   "TPN_Out": 40.833332,
+   "TP1_Mode": 2,
+   "t": 329.3
+  },
+  {
+   "TP1_Out": 40.833332,
+   "TPN_Out": 40.833332,
+   "TP1_Mode": 2,
+   "t": 329.3
+  },
+  {
+   "TP1_Out": 40.866665,
+   "TPN_Out": 40.866665,
+   "TP1_Mode": 2,
+   "t": 329.4
+  },
+  {
+   "TP1_Out": 40.900002,
+   "TPN_Out": 40.900002,
+   "TP1_Mode": 2,
+   "t": 329.5
+  },
+  {
+   "TP1_Out": 40.933334,
+   "TPN_Out": 40.933334,
+   "TP1_Mode": 2,
+   "t": 329.6
+  },
+  {
+   "TP1_Out": 40.933334,
+   "TPN_Out": 40.933334,
+   "TP1_Mode": 2,
+   "t": 329.6
+  },
+  {
+   "TP1_Out": 40.966667,
+   "TPN_Out": 40.966667,
+   "TP1_Mode": 2,
+   "t": 329.7
+  },
+  {
+   "TP1_Out": 41.0,
+   "TPN_Out": 41.0,
+   "TP1_Mode": 2,
+   "t": 329.8
+  },
+  {
+   "TP1_Out": 41.033333,
+   "TPN_Out": 41.033333,
+   "TP1_Mode": 2,
+   "t": 329.9
+  },
+  {
+   "TP1_Out": 41.033333,
+   "TPN_Out": 41.033333,
+   "TP1_Mode": 2,
+   "t": 329.9
+  },
+  {
+   "TP1_Out": 41.066666,
+   "TPN_Out": 41.066666,
+   "TP1_Mode": 2,
+   "t": 330.0
+  },
+  {
+   "TP1_Out": 41.099998,
+   "TPN_Out": 41.099998,
+   "TP1_Mode": 2,
+   "t": 330.1
+  },
+  {
+   "TP1_Out": 41.133335,
+   "TPN_Out": 41.133335,
+   "TP1_Mode": 2,
+   "t": 330.2
+  },
+  {
+   "TP1_Out": 41.133335,
+   "TPN_Out": 41.133335,
+   "TP1_Mode": 2,
+   "t": 330.2
+  },
+  {
+   "TP1_Out": 41.166668,
+   "TPN_Out": 41.166668,
+   "TP1_Mode": 2,
+   "t": 330.3
+  },
+  {
+   "TP1_Out": 41.200001,
+   "TPN_Out": 41.200001,
+   "TP1_Mode": 2,
+   "t": 330.4
+  },
+  {
+   "TP1_Out": 41.233334,
+   "TPN_Out": 41.233334,
+   "TP1_Mode": 2,
+   "t": 330.5
+  },
+  {
+   "TP1_Out": 41.266666,
+   "TPN_Out": 41.266666,
+   "TP1_Mode": 2,
+   "t": 330.6
+  },
+  {
+   "TP1_Out": 41.266666,
+   "TPN_Out": 41.266666,
+   "TP1_Mode": 2,
+   "t": 330.6
+  },
+  {
+   "TP1_Out": 41.299999,
+   "TPN_Out": 41.299999,
+   "TP1_Mode": 2,
+   "t": 330.7
+  },
+  {
+   "TP1_Out": 41.333332,
+   "TPN_Out": 41.333332,
+   "TP1_Mode": 2,
+   "t": 330.8
+  },
+  {
+   "TP1_Out": 41.366665,
+   "TPN_Out": 41.366665,
+   "TP1_Mode": 2,
+   "t": 330.9
+  },
+  {
+   "TP1_Out": 41.366665,
+   "TPN_Out": 41.366665,
+   "TP1_Mode": 2,
+   "t": 330.9
+  },
+  {
+   "TP1_Out": 41.400002,
+   "TPN_Out": 41.400002,
+   "TP1_Mode": 2,
+   "t": 331.0
+  },
+  {
+   "TP1_Out": 41.433334,
+   "TPN_Out": 41.433334,
+   "TP1_Mode": 2,
+   "t": 331.1
+  },
+  {
+   "TP1_Out": 41.466667,
+   "TPN_Out": 41.466667,
+   "TP1_Mode": 2,
+   "t": 331.2
+  },
+  {
+   "TP1_Out": 41.5,
+   "TPN_Out": 41.5,
+   "TP1_Mode": 2,
+   "t": 331.3
+  },
+  {
+   "TP1_Out": 41.5,
+   "TPN_Out": 41.5,
+   "TP1_Mode": 2,
+   "t": 331.3
+  },
+  {
+   "TP1_Out": 41.533333,
+   "TPN_Out": 41.533333,
+   "TP1_Mode": 2,
+   "t": 331.4
+  },
+  {
+   "TP1_Out": 41.566666,
+   "TPN_Out": 41.566666,
+   "TP1_Mode": 2,
+   "t": 331.5
+  },
+  {
+   "TP1_Out": 41.599998,
+   "TPN_Out": 41.599998,
+   "TP1_Mode": 2,
+   "t": 331.6
+  },
+  {
+   "TP1_Out": 41.599998,
+   "TPN_Out": 41.599998,
+   "TP1_Mode": 2,
+   "t": 331.6
+  },
+  {
+   "TP1_Out": 41.633335,
+   "TPN_Out": 41.633335,
+   "TP1_Mode": 2,
+   "t": 331.7
+  },
+  {
+   "TP1_Out": 41.666668,
+   "TPN_Out": 41.666668,
+   "TP1_Mode": 2,
+   "t": 331.8
+  },
+  {
+   "TP1_Out": 41.700001,
+   "TPN_Out": 41.700001,
+   "TP1_Mode": 2,
+   "t": 331.9
+  },
+  {
+   "TP1_Out": 41.733334,
+   "TPN_Out": 41.733334,
+   "TP1_Mode": 2,
+   "t": 332.0
+  },
+  {
+   "TP1_Out": 41.733334,
+   "TPN_Out": 41.733334,
+   "TP1_Mode": 2,
+   "t": 332.0
+  },
+  {
+   "TP1_Out": 41.766666,
+   "TPN_Out": 41.766666,
+   "TP1_Mode": 2,
+   "t": 332.1
+  },
+  {
+   "TP1_Out": 41.799999,
+   "TPN_Out": 41.799999,
+   "TP1_Mode": 2,
+   "t": 332.2
+  },
+  {
+   "TP1_Out": 41.799999,
+   "TPN_Out": 41.799999,
+   "TP1_Mode": 2,
+   "t": 332.2
+  },
+  {
+   "TP1_Out": 41.833332,
+   "TPN_Out": 41.833332,
+   "TP1_Mode": 2,
+   "t": 332.3
+  },
+  {
+   "TP1_Out": 41.866665,
+   "TPN_Out": 41.866665,
+   "TP1_Mode": 2,
+   "t": 332.4
+  },
+  {
+   "TP1_Out": 41.900002,
+   "TPN_Out": 41.900002,
+   "TP1_Mode": 2,
+   "t": 332.5
+  },
+  {
+   "TP1_Out": 41.900002,
+   "TPN_Out": 41.900002,
+   "TP1_Mode": 2,
+   "t": 332.5
+  },
+  {
+   "TP1_Out": 41.933334,
+   "TPN_Out": 41.933334,
+   "TP1_Mode": 2,
+   "t": 332.6
+  },
+  {
+   "TP1_Out": 41.966667,
+   "TPN_Out": 41.966667,
+   "TP1_Mode": 2,
+   "t": 332.7
+  },
+  {
+   "TP1_Out": 42.0,
+   "TPN_Out": 42.0,
+   "TP1_Mode": 2,
+   "t": 332.8
+  },
+  {
+   "TP1_Out": 42.0,
+   "TPN_Out": 42.0,
+   "TP1_Mode": 2,
+   "t": 332.8
+  },
+  {
+   "TP1_Out": 42.033333,
+   "TPN_Out": 42.033333,
+   "TP1_Mode": 2,
+   "t": 332.9
+  },
+  {
+   "TP1_Out": 42.066666,
+   "TPN_Out": 42.066666,
+   "TP1_Mode": 2,
+   "t": 333.0
+  },
+  {
+   "TP1_Out": 42.099998,
+   "TPN_Out": 42.099998,
+   "TP1_Mode": 2,
+   "t": 333.1
+  },
+  {
+   "TP1_Out": 42.133335,
+   "TPN_Out": 42.133335,
+   "TP1_Mode": 2,
+   "t": 333.2
+  },
+  {
+   "TP1_Out": 42.133335,
+   "TPN_Out": 42.133335,
+   "TP1_Mode": 2,
+   "t": 333.2
+  },
+  {
+   "TP1_Out": 42.166668,
+   "TPN_Out": 42.166668,
+   "TP1_Mode": 2,
+   "t": 333.3
+  },
+  {
+   "TP1_Out": 42.200001,
+   "TPN_Out": 42.200001,
+   "TP1_Mode": 2,
+   "t": 333.4
+  },
+  {
+   "TP1_Out": 42.233334,
+   "TPN_Out": 42.233334,
+   "TP1_Mode": 2,
+   "t": 333.5
+  },
+  {
+   "TP1_Out": 42.233334,
+   "TPN_Out": 42.233334,
+   "TP1_Mode": 2,
+   "t": 333.5
+  },
+  {
+   "TP1_Out": 42.266666,
+   "TPN_Out": 42.266666,
+   "TP1_Mode": 2,
+   "t": 333.6
+  },
+  {
+   "TP1_Out": 42.299999,
+   "TPN_Out": 42.299999,
+   "TP1_Mode": 2,
+   "t": 333.7
+  },
+  {
+   "TP1_Out": 42.333332,
+   "TPN_Out": 42.333332,
+   "TP1_Mode": 2,
+   "t": 333.8
+  },
+  {
+   "TP1_Out": 42.333332,
+   "TPN_Out": 42.333332,
+   "TP1_Mode": 2,
+   "t": 333.8
+  },
+  {
+   "TP1_Out": 42.366665,
+   "TPN_Out": 42.366665,
+   "TP1_Mode": 2,
+   "t": 333.9
+  },
+  {
+   "TP1_Out": 42.400002,
+   "TPN_Out": 42.400002,
+   "TP1_Mode": 2,
+   "t": 334.0
+  },
+  {
+   "TP1_Out": 42.433334,
+   "TPN_Out": 42.433334,
+   "TP1_Mode": 2,
+   "t": 334.1
+  },
+  {
+   "TP1_Out": 42.433334,
+   "TPN_Out": 42.433334,
+   "TP1_Mode": 2,
+   "t": 334.1
+  },
+  {
+   "TP1_Out": 42.466667,
+   "TPN_Out": 42.466667,
+   "TP1_Mode": 2,
+   "t": 334.2
+  },
+  {
+   "TP1_Out": 42.5,
+   "TPN_Out": 42.5,
+   "TP1_Mode": 2,
+   "t": 334.3
+  },
+  {
+   "TP1_Out": 42.533333,
+   "TPN_Out": 42.533333,
+   "TP1_Mode": 2,
+   "t": 334.4
+  },
+  {
+   "TP1_Out": 42.533333,
+   "TPN_Out": 42.533333,
+   "TP1_Mode": 2,
+   "t": 334.4
+  },
+  {
+   "TP1_Out": 42.566666,
+   "TPN_Out": 42.566666,
+   "TP1_Mode": 2,
+   "t": 334.5
+  },
+  {
+   "TP1_Out": 42.599998,
+   "TPN_Out": 42.599998,
+   "TP1_Mode": 2,
+   "t": 334.6
+  },
+  {
+   "TP1_Out": 42.633335,
+   "TPN_Out": 42.633335,
+   "TP1_Mode": 2,
+   "t": 334.7
+  },
+  {
+   "TP1_Out": 42.633335,
+   "TPN_Out": 42.633335,
+   "TP1_Mode": 2,
+   "t": 334.7
+  },
+  {
+   "TP1_Out": 42.666668,
+   "TPN_Out": 42.666668,
+   "TP1_Mode": 2,
+   "t": 334.8
+  },
+  {
+   "TP1_Out": 42.700001,
+   "TPN_Out": 42.700001,
+   "TP1_Mode": 2,
+   "t": 334.9
+  },
+  {
+   "TP1_Out": 42.733334,
+   "TPN_Out": 42.733334,
+   "TP1_Mode": 2,
+   "t": 335.0
+  },
+  {
+   "TP1_Out": 42.766666,
+   "TPN_Out": 42.766666,
+   "TP1_Mode": 2,
+   "t": 335.1
+  },
+  {
+   "TP1_Out": 42.766666,
+   "TPN_Out": 42.766666,
+   "TP1_Mode": 2,
+   "t": 335.1
+  },
+  {
+   "TP1_Out": 42.799999,
+   "TPN_Out": 42.799999,
+   "TP1_Mode": 2,
+   "t": 335.2
+  },
+  {
+   "TP1_Out": 42.833332,
+   "TPN_Out": 42.833332,
+   "TP1_Mode": 2,
+   "t": 335.3
+  },
+  {
+   "TP1_Out": 42.866665,
+   "TPN_Out": 42.866665,
+   "TP1_Mode": 2,
+   "t": 335.4
+  },
+  {
+   "TP1_Out": 42.866665,
+   "TPN_Out": 42.866665,
+   "TP1_Mode": 2,
+   "t": 335.4
+  },
+  {
+   "TP1_Out": 42.900002,
+   "TPN_Out": 42.900002,
+   "TP1_Mode": 2,
+   "t": 335.5
+  },
+  {
+   "TP1_Out": 42.933334,
+   "TPN_Out": 42.933334,
+   "TP1_Mode": 2,
+   "t": 335.6
+  },
+  {
+   "TP1_Out": 42.966667,
+   "TPN_Out": 42.966667,
+   "TP1_Mode": 2,
+   "t": 335.7
+  },
+  {
+   "TP1_Out": 42.966667,
+   "TPN_Out": 42.966667,
+   "TP1_Mode": 2,
+   "t": 335.7
+  },
+  {
+   "TP1_Out": 43.0,
+   "TPN_Out": 43.0,
+   "TP1_Mode": 2,
+   "t": 335.8
+  },
+  {
+   "TP1_Out": 43.033333,
+   "TPN_Out": 43.033333,
+   "TP1_Mode": 2,
+   "t": 335.9
+  },
+  {
+   "TP1_Out": 43.066666,
+   "TPN_Out": 43.066666,
+   "TP1_Mode": 2,
+   "t": 336.0
+  },
+  {
+   "TP1_Out": 43.066666,
+   "TPN_Out": 43.066666,
+   "TP1_Mode": 2,
+   "t": 336.0
+  },
+  {
+   "TP1_Out": 43.099998,
+   "TPN_Out": 43.099998,
+   "TP1_Mode": 2,
+   "t": 336.1
+  },
+  {
+   "TP1_Out": 43.133335,
+   "TPN_Out": 43.133335,
+   "TP1_Mode": 2,
+   "t": 336.2
+  },
+  {
+   "TP1_Out": 43.166668,
+   "TPN_Out": 43.166668,
+   "TP1_Mode": 2,
+   "t": 336.3
+  },
+  {
+   "TP1_Out": 43.166668,
+   "TPN_Out": 43.166668,
+   "TP1_Mode": 2,
+   "t": 336.3
+  },
+  {
+   "TP1_Out": 43.200001,
+   "TPN_Out": 43.200001,
+   "TP1_Mode": 2,
+   "t": 336.4
+  },
+  {
+   "TP1_Out": 43.233334,
+   "TPN_Out": 43.233334,
+   "TP1_Mode": 2,
+   "t": 336.5
+  },
+  {
+   "TP1_Out": 43.233334,
+   "TPN_Out": 43.233334,
+   "TP1_Mode": 2,
+   "t": 336.5
+  },
+  {
+   "TP1_Out": 43.266666,
+   "TPN_Out": 43.266666,
+   "TP1_Mode": 2,
+   "t": 336.6
+  },
+  {
+   "TP1_Out": 43.299999,
+   "TPN_Out": 43.299999,
+   "TP1_Mode": 2,
+   "t": 336.7
+  },
+  {
+   "TP1_Out": 43.299999,
+   "TPN_Out": 43.299999,
+   "TP1_Mode": 2,
+   "t": 336.7
+  }
+ ],
+ "restored": {
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0,
+  "TP1_Td": 0.0,
+  "TP1_Dir": true,
+  "TP1_OutLo": 0.0,
+  "TP1_OutHi": 100.0,
+  "TP1_SpLo": 10.0,
+  "TP1_SpHi": 90.0,
+  "TP1_PvLo": 0.0,
+  "TP1_PvHi": 100.0,
+  "SBS_TW": 0.0,
+  "SBS_JUMP": 0.0,
+  "SBS_ONE": false
+ },
+ "when": "2027-01-01 04:56:55",
+ "build": "DEVLIB_044801 (OPCUA_VISIBILITY=all DEVLIB_REF=1); OPC UA server of the controller switched on for these tests",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "1d1e02474385",
+ "library": "devlib 2.0.0, blocks 76d700032f08"
+}

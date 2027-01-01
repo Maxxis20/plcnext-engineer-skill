@@ -45,7 +45,17 @@ def lreal(typ):
     return {d[1] for d in guards.decls(typ) if d[2] == "LREAL"}
 
 
+def need_ua():
+    """stop before any connection when the OPC UA login is incomplete: a secret runner started without the secret's
+    folder gives no error and no variable, and the server answers an empty password only with BadIdentityTokenInvalid"""
+    miss = [n for n in ("UA_URL", "UA_USER", "UA_PASSWORD") if not os.environ.get(n)]
+    if miss:
+        raise SystemExit("OPC UA: %s empty or not set; nothing was connected (is the secret runner given the "
+                         "secret's folder?)" % ", ".join(miss))
+
+
 async def client():
+    need_ua()
     from asyncua import Client, ua
     import logging
     # its check of our self-made certificate logs the name of the machine the test runs on: nothing a record needs
@@ -208,6 +218,7 @@ async def retained(T):
 
 
 def main():
+    need_ua()
     T = tests.Test("A4D", " ".join(__doc__.split("Past every")[0].split()))
     T.save("RUN")
     err = None

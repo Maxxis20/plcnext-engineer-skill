@@ -1,0 +1,1177 @@
+{
+ "test": "WRT",
+ "what": "Test WRT (a step that would be negative): both copies of the time of the last call (zCEtOld, zCEtOl2) written 10 days ahead of the block's timer in ONE OPC UA request, so that the true time since the last call comes out about -10 days. On the TS 0 instances of the test build (every plant instance gets TS, the task, and never uses the measured step): (a) fbTW0 (LibPid, TP1's inputs) in Auto with an error (Kp 2, Ti 60, PV 48, set value 50): its output as its twin's (fbTWN, TS 0, same inputs, not written) in every sample after, within 0.5 points; (b) fbTQ0 (LibTotal, TQ1's inputs) at a steady flow of 10 per s: Total and TotalDay never go down and gain no more than the flow over the time watched plus 30 s (the longest step a call may count). Right after each write the step of the next calls is read (zCMs1..3, zCIv1..3, zCyc): what the controller makes of the negative time difference, measured. WRTC: the same test on the control build (the blocks before the lower bound of the step), its own record. A first version watched TP1 and TQ1, which have TS 0.1: it tested nothing (records in the lab).",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "TW0: both copies 10 days ahead landed in one call (read back zCEt, zCEtOld, zCEtOl2: ['1508600.0', '865508600.0', '865508600.0'])",
+   "ok": true,
+   "value": [
+    "1508600.0",
+    "865508600.0",
+    "865508600.0"
+   ]
+  },
+  {
+   "check": "TW0: the output as the twin's in every sample after, right after the write too (worst 0.007)",
+   "ok": true,
+   "value": 0.007
+  },
+  {
+   "check": "TQ0: both copies 10 days ahead landed in one call (read back ['1517700.0', '865517700.0', '865517700.0'])",
+   "ok": true,
+   "value": [
+    "1517700.0",
+    "865517700.0",
+    "865517700.0"
+   ]
+  },
+  {
+   "check": "TQ0_Total never goes down, right after the write too (largest fall -0.000) and gains at most 10 x (4.9 s + 30 s) (gain 48.0)",
+   "ok": true,
+   "value": [
+    0.0,
+    48.0,
+    4.9
+   ]
+  },
+  {
+   "check": "TQ0_TotalDay never goes down, right after the write too (largest fall -0.000) and gains at most 10 x (4.9 s + 30 s) (gain 48.0)",
+   "ok": true,
+   "value": [
+    0.0,
+    48.0,
+    4.9
+   ]
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "SBS_JUMP",
+    "SBS_ONE",
+    "SBS_TW",
+    "TP1_Dir",
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_OutHi",
+    "TP1_OutLo",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_PvHi",
+    "TP1_PvLo",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpHi",
+    "TP1_SpLo",
+    "TP1_SpRate",
+    "TP1_Td",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1501.9,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1502.2,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 48.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 50.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 1502.8,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 1503.4,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 0.0,
+    "TP1_Dir": false,
+    "SBS_TW": 0.0,
+    "SBS_JUMP": 0.0,
+    "SBS_ONE": false
+   }
+  },
+  {
+   "t": 1504.4,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1509.4,
+   "set": {
+    "fbTW0.zCEtOld, fbTW0.zCEtOl2": "10 days ahead, one request"
+   }
+  },
+  {
+   "note": "TW0 right after the write: zCMs1..3 (ms), zCIv1..3 (s), zCyc (s), Out, twin's Out; TIME over OPC UA: type 11, 1 units per ms",
+   "seen": [
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     50.28,
+     50.28
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     50.28,
+     50.28
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     50.28,
+     50.28
+    ],
+    [
+     0.0,
+     100.0,
+     100.0,
+     0.0,
+     0.1,
+     0.1,
+     0.0,
+     50.28,
+     50.2867
+    ],
+    [
+     0.0,
+     100.0,
+     100.0,
+     0.0,
+     0.1,
+     0.1,
+     0.0,
+     50.28,
+     50.2867
+    ],
+    [
+     0.0,
+     100.0,
+     100.0,
+     0.0,
+     0.1,
+     0.1,
+     0.0,
+     50.28,
+     50.2867
+    ],
+    [
+     100.0,
+     0.0,
+     100.0,
+     0.1,
+     0.0,
+     0.1,
+     0.1,
+     50.2867,
+     50.2933
+    ],
+    [
+     100.0,
+     0.0,
+     100.0,
+     0.1,
+     0.0,
+     0.1,
+     0.1,
+     50.2867,
+     50.2933
+    ],
+    [
+     100.0,
+     100.0,
+     0.0,
+     0.1,
+     0.1,
+     0.0,
+     0.1,
+     50.2933,
+     50.3
+    ],
+    [
+     100.0,
+     100.0,
+     0.0,
+     0.1,
+     0.1,
+     0.0,
+     0.1,
+     50.2933,
+     50.3
+    ],
+    [
+     100.0,
+     100.0,
+     0.0,
+     0.1,
+     0.1,
+     0.0,
+     0.1,
+     50.2933,
+     50.3
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     50.3,
+     50.3067
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     50.3,
+     50.3067
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     50.3,
+     50.3067
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     50.3067,
+     50.3133
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     50.3067,
+     50.3133
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     50.3133,
+     50.32
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     50.3133,
+     50.32
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     50.3133,
+     50.32
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     50.32,
+     50.3267
+    ]
+   ]
+  },
+  {
+   "t": 1514.5,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1514.5,
+   "set": {
+    "TQ1_Flow": 10.0
+   }
+  },
+  {
+   "t": 1518.6,
+   "set": {
+    "fbTQ0.zCEtOld, fbTQ0.zCEtOl2": "10 days ahead, one request"
+   }
+  },
+  {
+   "note": "TQ0 right after the write: zCMs1..3 (ms), zCIv1..3 (s), zCyc (s), Total, TotalDay; TIME over OPC UA: type 11, 1 units per ms",
+   "seen": [
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     33.0,
+     33.0
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     33.0,
+     33.0
+    ],
+    [
+     0.0,
+     100.0,
+     100.0,
+     0.0,
+     0.1,
+     0.1,
+     0.0,
+     33.0,
+     33.0
+    ],
+    [
+     0.0,
+     100.0,
+     100.0,
+     0.0,
+     0.1,
+     0.1,
+     0.0,
+     33.0,
+     33.0
+    ],
+    [
+     100.0,
+     0.0,
+     100.0,
+     0.1,
+     0.0,
+     0.1,
+     0.1,
+     34.0,
+     34.0
+    ],
+    [
+     100.0,
+     0.0,
+     100.0,
+     0.1,
+     0.0,
+     0.1,
+     0.1,
+     34.0,
+     34.0
+    ],
+    [
+     100.0,
+     0.0,
+     100.0,
+     0.1,
+     0.0,
+     0.1,
+     0.1,
+     34.0,
+     34.0
+    ],
+    [
+     100.0,
+     100.0,
+     0.0,
+     0.1,
+     0.1,
+     0.0,
+     0.1,
+     35.0,
+     35.0
+    ],
+    [
+     100.0,
+     100.0,
+     0.0,
+     0.1,
+     0.1,
+     0.0,
+     0.1,
+     35.0,
+     35.0
+    ],
+    [
+     100.0,
+     100.0,
+     0.0,
+     0.1,
+     0.1,
+     0.0,
+     0.1,
+     35.0,
+     35.0
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     36.0,
+     36.0
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     36.0,
+     36.0
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     37.0,
+     37.0
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     37.0,
+     37.0
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     37.0,
+     37.0
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     38.0,
+     38.0
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     38.0,
+     38.0
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     38.0,
+     38.0
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     39.0,
+     39.0
+    ],
+    [
+     100.0,
+     100.0,
+     100.0,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     39.0,
+     39.0
+    ]
+   ]
+  },
+  {
+   "t": 1521.6,
+   "set": {
+    "TQ1_Flow": 0.0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TW0_Out": 50.32,
+   "TWN_Out": 50.326668,
+   "t": 1509.4
+  },
+  {
+   "TW0_Out": 50.326668,
+   "TWN_Out": 50.333332,
+   "t": 1509.5
+  },
+  {
+   "TW0_Out": 50.333332,
+   "TWN_Out": 50.34,
+   "t": 1509.6
+  },
+  {
+   "TW0_Out": 50.34,
+   "TWN_Out": 50.346668,
+   "t": 1509.7
+  },
+  {
+   "TW0_Out": 50.34,
+   "TWN_Out": 50.346668,
+   "t": 1509.7
+  },
+  {
+   "TW0_Out": 50.346668,
+   "TWN_Out": 50.353333,
+   "t": 1509.8
+  },
+  {
+   "TW0_Out": 50.353333,
+   "TWN_Out": 50.360001,
+   "t": 1509.9
+  },
+  {
+   "TW0_Out": 50.360001,
+   "TWN_Out": 50.366665,
+   "t": 1510.0
+  },
+  {
+   "TW0_Out": 50.360001,
+   "TWN_Out": 50.366665,
+   "t": 1510.0
+  },
+  {
+   "TW0_Out": 50.366665,
+   "TWN_Out": 50.373333,
+   "t": 1510.1
+  },
+  {
+   "TW0_Out": 50.373333,
+   "TWN_Out": 50.380001,
+   "t": 1510.2
+  },
+  {
+   "TW0_Out": 50.380001,
+   "TWN_Out": 50.386665,
+   "t": 1510.3
+  },
+  {
+   "TW0_Out": 50.386665,
+   "TWN_Out": 50.393333,
+   "t": 1510.4
+  },
+  {
+   "TW0_Out": 50.386665,
+   "TWN_Out": 50.393333,
+   "t": 1510.4
+  },
+  {
+   "TW0_Out": 50.393333,
+   "TWN_Out": 50.400002,
+   "t": 1510.5
+  },
+  {
+   "TW0_Out": 50.400002,
+   "TWN_Out": 50.406666,
+   "t": 1510.6
+  },
+  {
+   "TW0_Out": 50.406666,
+   "TWN_Out": 50.413334,
+   "t": 1510.7
+  },
+  {
+   "TW0_Out": 50.406666,
+   "TWN_Out": 50.413334,
+   "t": 1510.7
+  },
+  {
+   "TW0_Out": 50.413334,
+   "TWN_Out": 50.419998,
+   "t": 1510.8
+  },
+  {
+   "TW0_Out": 50.419998,
+   "TWN_Out": 50.426666,
+   "t": 1510.9
+  },
+  {
+   "TW0_Out": 50.426666,
+   "TWN_Out": 50.433334,
+   "t": 1511.0
+  },
+  {
+   "TW0_Out": 50.426666,
+   "TWN_Out": 50.433334,
+   "t": 1511.0
+  },
+  {
+   "TW0_Out": 50.433334,
+   "TWN_Out": 50.439999,
+   "t": 1511.1
+  },
+  {
+   "TW0_Out": 50.439999,
+   "TWN_Out": 50.446667,
+   "t": 1511.2
+  },
+  {
+   "TW0_Out": 50.446667,
+   "TWN_Out": 50.453335,
+   "t": 1511.3
+  },
+  {
+   "TW0_Out": 50.446667,
+   "TWN_Out": 50.453335,
+   "t": 1511.3
+  },
+  {
+   "TW0_Out": 50.453335,
+   "TWN_Out": 50.459999,
+   "t": 1511.4
+  },
+  {
+   "TW0_Out": 50.459999,
+   "TWN_Out": 50.466667,
+   "t": 1511.5
+  },
+  {
+   "TW0_Out": 50.466667,
+   "TWN_Out": 50.473331,
+   "t": 1511.6
+  },
+  {
+   "TW0_Out": 50.466667,
+   "TWN_Out": 50.473331,
+   "t": 1511.6
+  },
+  {
+   "TW0_Out": 50.473331,
+   "TWN_Out": 50.48,
+   "t": 1511.7
+  },
+  {
+   "TW0_Out": 50.48,
+   "TWN_Out": 50.486668,
+   "t": 1511.8
+  },
+  {
+   "TW0_Out": 50.486668,
+   "TWN_Out": 50.493332,
+   "t": 1511.9
+  },
+  {
+   "TW0_Out": 50.493332,
+   "TWN_Out": 50.5,
+   "t": 1512.0
+  },
+  {
+   "TW0_Out": 50.493332,
+   "TWN_Out": 50.5,
+   "t": 1512.0
+  },
+  {
+   "TW0_Out": 50.5,
+   "TWN_Out": 50.506668,
+   "t": 1512.1
+  },
+  {
+   "TW0_Out": 50.506668,
+   "TWN_Out": 50.513332,
+   "t": 1512.2
+  },
+  {
+   "TW0_Out": 50.513332,
+   "TWN_Out": 50.52,
+   "t": 1512.3
+  },
+  {
+   "TW0_Out": 50.52,
+   "TWN_Out": 50.526669,
+   "t": 1512.4
+  },
+  {
+   "TW0_Out": 50.52,
+   "TWN_Out": 50.526669,
+   "t": 1512.4
+  },
+  {
+   "TW0_Out": 50.526669,
+   "TWN_Out": 50.533333,
+   "t": 1512.5
+  },
+  {
+   "TW0_Out": 50.533333,
+   "TWN_Out": 50.540001,
+   "t": 1512.6
+  },
+  {
+   "TW0_Out": 50.540001,
+   "TWN_Out": 50.546665,
+   "t": 1512.7
+  },
+  {
+   "TW0_Out": 50.540001,
+   "TWN_Out": 50.546665,
+   "t": 1512.7
+  },
+  {
+   "TW0_Out": 50.546665,
+   "TWN_Out": 50.553333,
+   "t": 1512.8
+  },
+  {
+   "TW0_Out": 50.553333,
+   "TWN_Out": 50.560001,
+   "t": 1512.9
+  },
+  {
+   "TW0_Out": 50.560001,
+   "TWN_Out": 50.566666,
+   "t": 1513.0
+  },
+  {
+   "TW0_Out": 50.560001,
+   "TWN_Out": 50.566666,
+   "t": 1513.0
+  },
+  {
+   "TW0_Out": 50.566666,
+   "TWN_Out": 50.573334,
+   "t": 1513.1
+  },
+  {
+   "TW0_Out": 50.573334,
+   "TWN_Out": 50.580002,
+   "t": 1513.2
+  },
+  {
+   "TW0_Out": 50.580002,
+   "TWN_Out": 50.586666,
+   "t": 1513.3
+  },
+  {
+   "TW0_Out": 50.580002,
+   "TWN_Out": 50.586666,
+   "t": 1513.3
+  },
+  {
+   "TW0_Out": 50.586666,
+   "TWN_Out": 50.593334,
+   "t": 1513.4
+  },
+  {
+   "TW0_Out": 50.593334,
+   "TWN_Out": 50.599998,
+   "t": 1513.5
+  },
+  {
+   "TW0_Out": 50.599998,
+   "TWN_Out": 50.606667,
+   "t": 1513.6
+  },
+  {
+   "TW0_Out": 50.606667,
+   "TWN_Out": 50.613335,
+   "t": 1513.7
+  },
+  {
+   "TW0_Out": 50.606667,
+   "TWN_Out": 50.613335,
+   "t": 1513.7
+  },
+  {
+   "TW0_Out": 50.613335,
+   "TWN_Out": 50.619999,
+   "t": 1513.8
+  },
+  {
+   "TW0_Out": 50.619999,
+   "TWN_Out": 50.626667,
+   "t": 1513.9
+  },
+  {
+   "TW0_Out": 50.626667,
+   "TWN_Out": 50.633335,
+   "t": 1514.0
+  },
+  {
+   "TW0_Out": 50.626667,
+   "TWN_Out": 50.633335,
+   "t": 1514.0
+  },
+  {
+   "TW0_Out": 50.633335,
+   "TWN_Out": 50.639999,
+   "t": 1514.1
+  },
+  {
+   "TW0_Out": 50.639999,
+   "TWN_Out": 50.646667,
+   "t": 1514.2
+  },
+  {
+   "TW0_Out": 50.646667,
+   "TWN_Out": 50.653332,
+   "t": 1514.3
+  },
+  {
+   "TW0_Out": 50.646667,
+   "TWN_Out": 50.653332,
+   "t": 1514.3
+  },
+  {
+   "TW0_Out": 50.653332,
+   "TWN_Out": 50.66,
+   "t": 1514.4
+  },
+  {
+   "TQ0_Total": 21.0,
+   "TQ0_TotalDay": 21.0,
+   "t": 1516.6
+  },
+  {
+   "TQ0_Total": 40.0,
+   "TQ0_TotalDay": 40.0,
+   "t": 1518.6
+  },
+  {
+   "TQ0_Total": 41.0,
+   "TQ0_TotalDay": 41.0,
+   "t": 1518.7
+  },
+  {
+   "TQ0_Total": 41.0,
+   "TQ0_TotalDay": 41.0,
+   "t": 1518.7
+  },
+  {
+   "TQ0_Total": 42.0,
+   "TQ0_TotalDay": 42.0,
+   "t": 1518.8
+  },
+  {
+   "TQ0_Total": 43.0,
+   "TQ0_TotalDay": 43.0,
+   "t": 1518.9
+  },
+  {
+   "TQ0_Total": 44.0,
+   "TQ0_TotalDay": 44.0,
+   "t": 1519.0
+  },
+  {
+   "TQ0_Total": 44.0,
+   "TQ0_TotalDay": 44.0,
+   "t": 1519.0
+  },
+  {
+   "TQ0_Total": 45.0,
+   "TQ0_TotalDay": 45.0,
+   "t": 1519.1
+  },
+  {
+   "TQ0_Total": 46.0,
+   "TQ0_TotalDay": 46.0,
+   "t": 1519.2
+  },
+  {
+   "TQ0_Total": 47.0,
+   "TQ0_TotalDay": 47.0,
+   "t": 1519.3
+  },
+  {
+   "TQ0_Total": 48.0,
+   "TQ0_TotalDay": 48.0,
+   "t": 1519.4
+  },
+  {
+   "TQ0_Total": 48.0,
+   "TQ0_TotalDay": 48.0,
+   "t": 1519.4
+  },
+  {
+   "TQ0_Total": 49.0,
+   "TQ0_TotalDay": 49.0,
+   "t": 1519.5
+  },
+  {
+   "TQ0_Total": 50.0,
+   "TQ0_TotalDay": 50.0,
+   "t": 1519.6
+  },
+  {
+   "TQ0_Total": 51.0,
+   "TQ0_TotalDay": 51.0,
+   "t": 1519.7
+  },
+  {
+   "TQ0_Total": 51.0,
+   "TQ0_TotalDay": 51.0,
+   "t": 1519.7
+  },
+  {
+   "TQ0_Total": 52.0,
+   "TQ0_TotalDay": 52.0,
+   "t": 1519.8
+  },
+  {
+   "TQ0_Total": 53.0,
+   "TQ0_TotalDay": 53.0,
+   "t": 1519.9
+  },
+  {
+   "TQ0_Total": 54.0,
+   "TQ0_TotalDay": 54.0,
+   "t": 1520.0
+  },
+  {
+   "TQ0_Total": 54.0,
+   "TQ0_TotalDay": 54.0,
+   "t": 1520.0
+  },
+  {
+   "TQ0_Total": 55.0,
+   "TQ0_TotalDay": 55.0,
+   "t": 1520.1
+  },
+  {
+   "TQ0_Total": 56.0,
+   "TQ0_TotalDay": 56.0,
+   "t": 1520.2
+  },
+  {
+   "TQ0_Total": 57.0,
+   "TQ0_TotalDay": 57.0,
+   "t": 1520.3
+  },
+  {
+   "TQ0_Total": 57.0,
+   "TQ0_TotalDay": 57.0,
+   "t": 1520.3
+  },
+  {
+   "TQ0_Total": 58.0,
+   "TQ0_TotalDay": 58.0,
+   "t": 1520.4
+  },
+  {
+   "TQ0_Total": 59.0,
+   "TQ0_TotalDay": 59.0,
+   "t": 1520.5
+  },
+  {
+   "TQ0_Total": 60.0,
+   "TQ0_TotalDay": 60.0,
+   "t": 1520.6
+  },
+  {
+   "TQ0_Total": 60.0,
+   "TQ0_TotalDay": 60.0,
+   "t": 1520.6
+  },
+  {
+   "TQ0_Total": 61.0,
+   "TQ0_TotalDay": 61.0,
+   "t": 1520.7
+  },
+  {
+   "TQ0_Total": 62.0,
+   "TQ0_TotalDay": 62.0,
+   "t": 1520.8
+  },
+  {
+   "TQ0_Total": 63.0,
+   "TQ0_TotalDay": 63.0,
+   "t": 1520.9
+  },
+  {
+   "TQ0_Total": 63.0,
+   "TQ0_TotalDay": 63.0,
+   "t": 1520.9
+  },
+  {
+   "TQ0_Total": 64.0,
+   "TQ0_TotalDay": 64.0,
+   "t": 1521.0
+  },
+  {
+   "TQ0_Total": 65.0,
+   "TQ0_TotalDay": 65.0,
+   "t": 1521.1
+  },
+  {
+   "TQ0_Total": 66.0,
+   "TQ0_TotalDay": 66.0,
+   "t": 1521.2
+  },
+  {
+   "TQ0_Total": 66.0,
+   "TQ0_TotalDay": 66.0,
+   "t": 1521.2
+  },
+  {
+   "TQ0_Total": 67.0,
+   "TQ0_TotalDay": 67.0,
+   "t": 1521.3
+  },
+  {
+   "TQ0_Total": 68.0,
+   "TQ0_TotalDay": 68.0,
+   "t": 1521.4
+  },
+  {
+   "TQ0_Total": 69.0,
+   "TQ0_TotalDay": 69.0,
+   "t": 1521.5
+  },
+  {
+   "TQ0_Total": 69.0,
+   "TQ0_TotalDay": 69.0,
+   "t": 1521.5
+  }
+ ],
+ "restored": {
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0,
+  "TP1_Td": 0.0,
+  "TP1_Dir": true,
+  "TP1_OutLo": 0.0,
+  "TP1_OutHi": 100.0,
+  "TP1_SpLo": 10.0,
+  "TP1_SpHi": 90.0,
+  "TP1_PvLo": 0.0,
+  "TP1_PvHi": 100.0,
+  "SBS_TW": 0.0,
+  "SBS_JUMP": 0.0,
+  "SBS_ONE": false
+ },
+ "when": "2027-01-01 05:16:40",
+ "build": "DEVLIB_044801 (OPCUA_VISIBILITY=all DEVLIB_REF=1); OPC UA server of the controller switched on for these tests",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "1d1e02474385",
+ "library": "devlib 2.0.0, blocks 76d700032f08"
+}

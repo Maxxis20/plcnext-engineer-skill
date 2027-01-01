@@ -1,3 +1,4 @@
+made from: the blocks published as 1.x (public 6180be2) against the version before them (public 5a46fc4); not the shipped 2.0.0 sources: a record of the 1.x version, quoted in the README's history of that version (row 5 on 2.0.0: prices-row5-2.0.0.txt)
 1. One wrong reading in the first call after a pause of 5 s, Td 10 s, self-regulating, steady
 LibPid alone, task 0.1 s, +10 %              published IAE     6.7 peak  0.15 kick  50.00 | new IAE    62.1 peak  1.44 kick  50.00 | take-over cut IAE     6.7 peak  0.15 | plain law IAE    85.8 peak  1.23
 LibPid alone, task 0.1 s, -10 %              published IAE     6.7 peak  0.15 kick  50.00 | new IAE    62.1 peak  1.44 kick  50.00 | take-over cut IAE     6.7 peak  0.15 | plain law IAE    85.8 peak  1.23

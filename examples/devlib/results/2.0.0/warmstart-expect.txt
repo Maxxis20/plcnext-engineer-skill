@@ -1,0 +1,20 @@
+Expectation for the rerun of the three tests that use warmstart(), written before it; shipped sources 6120fd6b175c, blocks 1ffa35068b0a (devlib 2.0.0 with the run-hours repair).
+Why: in the suite run of build DEVLIB_014552 (tests.log, 2027-01-01) the cockpit's warm start did not take twice.
+  A4B (fail): t 22.4 s before the first warm start, 41.9 s after it: the program never restarted and FC_LT01_BAD held the
+  build start. A4B alone, rerun the same night (A4B-rerun.json): t 583.7 s before, 23.5 s after, pass.
+  A4C (pass, void): t at least 438.7 s before (its own "controller ran on" span), 524.5 s after: no restart, so its
+  warm-start row proves nothing.
+  The published 1.x A4D (DEVLIB_051052) has the same void row: t 2368.9 s before, 2451.8 s after.
+The change: warmstart() in tests.py sets the plain test variable T_BIG (not retained, initial 10.0, read only by the
+infinity hooks, where 1E38 x 11 is infinity as 1E38 x 10 is) to 11.0 before the start and checks "the program started
+again: the plain test variable T_BIG back at its initial 10.0". M.UPMS before and after is kept in the record beside
+it but is not the proof: its drop alone can miss after a slow start (the failing run read t 4.9 s after one start, so
+the time before the next start can be shorter than the time after it). A start that did not happen fails that check
+and ends the test with verdict error ("the warm start did not happen"), never as a block row.
+Expected:
+  A4B (suite build, into rerun-warmstart/): pass; after each of its two warm starts T_BIG reads 10.0.
+  A4C (suite build, into rerun-warmstart/): pass; T_BIG 10.0 after its warm start.
+  A4D (UA build, memtest.py, into results/2.0.0 with the OPC UA set): pass; T_BIG 10.0 after the warm start.
+If a start does not take again, that test ends in error under the new check; it is run again and every attempt is
+kept and counted in the README.
+The records of the suite run stay as they are: tests.log, A4B.json (fail), A4C.json (pass, void as above).

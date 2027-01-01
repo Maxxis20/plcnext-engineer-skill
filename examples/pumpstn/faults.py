@@ -288,6 +288,7 @@ class Result:
         # from (SRCID / LIBID, written at build time), never the tree at test time
         ids = {"library": "blocks %s" % srcid(SRC, "Lib"), "sources": srcid(SRC)} if OFFLINE else __import__("tests").built()
         json.dump({"test": self.name, "doc": self.doc, "build": BUILD, "backend": "offline" if OFFLINE else "controller",
+                   "controller": None if OFFLINE else os.environ.get("PUMPSTN_CONTROLLER", ""),
                    "date": time.strftime("%Y-%m-%d %H:%M"), **ids,
                    "wall_s": round(time.time() - self.t0, 1), "model_s": (s.t - getattr(s, "t_start", 0)) if s else None, "pass": bool(ok),
                    "checks": rnd(self.checks), "notes": rnd(self.notes)},
@@ -296,7 +297,8 @@ class Result:
         bad = [c["name"] for c in self.checks if not c["ok"]]
         print("%s %s%s" % (self.name, "PASS" if ok else "FAIL", (": " + "; ".join(bad)) if bad else ""), flush=True)
         for c in self.checks:
-            print("   %s %s: expected %s, got %s" % ("ok " if c["ok"] else "BAD", c["name"], c["expected"], c["got"]))
+            print("   %s %s: expected %s, got %s" % ("ok " if c["ok"] else "BAD", c["name"], rnd(c["expected"]),
+                                                     rnd(c["got"])))   # as the record holds them
         return ok
 
 

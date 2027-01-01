@@ -1,0 +1,716 @@
+{
+ "test": "P1",
+ "what": "demo loop Auto, LT01 wire break, healed: Out = SafeOut in 1 s; resumes, step < 0.5 %",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "in control before the break",
+   "ok": true,
+   "value": 5.879398
+  },
+  {
+   "check": "Out = SafeOut in 1 s",
+   "ok": true,
+   "value": 0.6
+  },
+  {
+   "check": "resumes without a step",
+   "ok": true,
+   "value": 0.106658
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "LIC01_OpMode",
+    "LIC01_OpOut",
+    "LIC01_OpSp",
+    "P01_OpMode",
+    "RUN",
+    "SupplyOk",
+    "T01_HkFbBlk",
+    "T01_HkFbStk",
+    "T01_HkLshh",
+    "T01_HkOvl",
+    "T01_HkWire",
+    "T01_HkXvStk",
+    "XV01_OpMode"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 869.6,
+   "set": {
+    "RUN": false,
+    "SupplyOk": true,
+    "T01_HkWire": false,
+    "T01_HkLshh": false,
+    "T01_HkOvl": false,
+    "T01_HkFbBlk": false,
+    "T01_HkFbStk": false,
+    "T01_HkXvStk": false,
+    "T01_Lvl": 1.0
+   }
+  },
+  {
+   "t": 869.6,
+   "set": {
+    "P01_OpMode": 2,
+    "XV01_OpMode": 2,
+    "LIC01_OpMode": 2,
+    "LIC01_OpSp": 50.0,
+    "P01_OpReset": true,
+    "XV01_OpReset": true,
+    "LT01_OpReset": true
+   }
+  },
+  {
+   "t": 870.7,
+   "set": {
+    "RUN": true
+   }
+  },
+  {
+   "t": 884.1,
+   "set": {
+    "T01_HkWire": true
+   }
+  },
+  {
+   "t": 887.7,
+   "set": {
+    "T01_HkWire": false
+   }
+  }
+ ],
+ "samples": [
+  {
+   "LT01_Pv": 19.673468,
+   "LIC01_Out": 0.0,
+   "XV01_Opened": false,
+   "t": 870.7
+  },
+  {
+   "LT01_Pv": 32.503113,
+   "LIC01_Out": 0.0,
+   "XV01_Opened": false,
+   "t": 871.8
+  },
+  {
+   "LT01_Pv": 39.480633,
+   "LIC01_Out": 0.0,
+   "XV01_Opened": false,
+   "t": 872.8
+  },
+  {
+   "LT01_Pv": 43.870102,
+   "LIC01_Out": 0.0,
+   "XV01_Opened": false,
+   "t": 873.8
+  },
+  {
+   "LT01_Pv": 46.689838,
+   "LIC01_Out": 0.0,
+   "XV01_Opened": false,
+   "t": 874.8
+  },
+  {
+   "LT01_Pv": 48.707825,
+   "LIC01_Out": 0.0,
+   "XV01_Opened": false,
+   "t": 875.9
+  },
+  {
+   "LT01_Pv": 49.954586,
+   "LIC01_Out": 0.0,
+   "XV01_Opened": false,
+   "t": 876.9
+  },
+  {
+   "LT01_Pv": 50.868176,
+   "LIC01_Out": 0.0,
+   "XV01_Opened": false,
+   "t": 877.9
+  },
+  {
+   "LT01_Pv": 51.579678,
+   "LIC01_Out": 0.682629,
+   "XV01_Opened": true,
+   "t": 878.9
+  },
+  {
+   "LT01_Pv": 52.221371,
+   "LIC01_Out": 2.001566,
+   "XV01_Opened": true,
+   "t": 880.0
+  },
+  {
+   "LT01_Pv": 52.725346,
+   "LIC01_Out": 3.051239,
+   "XV01_Opened": true,
+   "t": 881.0
+  },
+  {
+   "LT01_Pv": 53.181763,
+   "LIC01_Out": 4.013731,
+   "XV01_Opened": true,
+   "t": 882.0
+  },
+  {
+   "LT01_Pv": 53.607048,
+   "LIC01_Out": 4.921265,
+   "XV01_Opened": true,
+   "t": 883.0
+  },
+  {
+   "LT01_Pv": 54.050816,
+   "LIC01_Out": 5.879398,
+   "XV01_Opened": true,
+   "t": 884.1
+  },
+  {
+   "LIC01_Out": 5.879398,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 884.1
+  },
+  {
+   "LIC01_Out": 5.80702,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 884.2
+  },
+  {
+   "LIC01_Out": 5.813705,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 884.3
+  },
+  {
+   "LIC01_Out": 5.820391,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 884.4
+  },
+  {
+   "LIC01_Out": 5.820391,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 884.4
+  },
+  {
+   "LIC01_Out": 5.827076,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 884.5
+  },
+  {
+   "LIC01_Out": 5.833762,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 884.6
+  },
+  {
+   "LIC01_Out": 0.0,
+   "LIC01_Forced": true,
+   "LT01_Bad": true,
+   "t": 884.7
+  },
+  {
+   "LIC01_Out": 0.0,
+   "LIC01_Forced": true,
+   "LT01_Bad": true,
+   "t": 887.7
+  },
+  {
+   "LIC01_Out": 0.0,
+   "LIC01_Forced": true,
+   "LT01_Bad": true,
+   "t": 887.8
+  },
+  {
+   "LIC01_Out": 0.0,
+   "LIC01_Forced": true,
+   "LT01_Bad": true,
+   "t": 887.9
+  },
+  {
+   "LIC01_Out": 0.0,
+   "LIC01_Forced": true,
+   "LT01_Bad": true,
+   "t": 888.0
+  },
+  {
+   "LIC01_Out": 0.0,
+   "LIC01_Forced": true,
+   "LT01_Bad": true,
+   "t": 888.0
+  },
+  {
+   "LIC01_Out": 0.0,
+   "LIC01_Forced": true,
+   "LT01_Bad": true,
+   "t": 888.1
+  },
+  {
+   "LIC01_Out": 0.0,
+   "LIC01_Forced": true,
+   "LT01_Bad": true,
+   "t": 888.2
+  },
+  {
+   "LIC01_Out": 0.0,
+   "LIC01_Forced": true,
+   "LT01_Bad": true,
+   "t": 888.2
+  },
+  {
+   "LIC01_Out": 0.0,
+   "LIC01_Forced": true,
+   "LT01_Bad": true,
+   "t": 888.3
+  },
+  {
+   "LIC01_Out": 0.0,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 888.4
+  },
+  {
+   "LIC01_Out": 0.106658,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 888.5
+  },
+  {
+   "LIC01_Out": 0.106658,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 888.5
+  },
+  {
+   "LIC01_Out": 0.208558,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 888.6
+  },
+  {
+   "LIC01_Out": 0.305924,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 888.7
+  },
+  {
+   "LIC01_Out": 0.398983,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 888.8
+  },
+  {
+   "LIC01_Out": 0.487928,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 888.9
+  },
+  {
+   "LIC01_Out": 0.487928,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 888.9
+  },
+  {
+   "LIC01_Out": 0.572962,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 889.0
+  },
+  {
+   "LIC01_Out": 0.654258,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 889.1
+  },
+  {
+   "LIC01_Out": 0.732012,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 889.2
+  },
+  {
+   "LIC01_Out": 0.732012,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 889.2
+  },
+  {
+   "LIC01_Out": 0.80638,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 889.3
+  },
+  {
+   "LIC01_Out": 0.877558,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 889.4
+  },
+  {
+   "LIC01_Out": 0.949529,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 889.5
+  },
+  {
+   "LIC01_Out": 1.022295,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 889.6
+  },
+  {
+   "LIC01_Out": 1.022295,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 889.6
+  },
+  {
+   "LIC01_Out": 1.095809,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 889.7
+  },
+  {
+   "LIC01_Out": 1.170041,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 889.8
+  },
+  {
+   "LIC01_Out": 1.244955,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 889.9
+  },
+  {
+   "LIC01_Out": 1.244955,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 889.9
+  },
+  {
+   "LIC01_Out": 1.320513,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 890.0
+  },
+  {
+   "LIC01_Out": 1.396683,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 890.1
+  },
+  {
+   "LIC01_Out": 1.47343,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 890.2
+  },
+  {
+   "LIC01_Out": 1.47343,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 890.2
+  },
+  {
+   "LIC01_Out": 1.55073,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 890.3
+  },
+  {
+   "LIC01_Out": 1.628553,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 890.4
+  },
+  {
+   "LIC01_Out": 1.706868,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 890.5
+  },
+  {
+   "LIC01_Out": 1.785662,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 890.6
+  },
+  {
+   "LIC01_Out": 1.785662,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 890.6
+  },
+  {
+   "LIC01_Out": 1.864896,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 890.7
+  },
+  {
+   "LIC01_Out": 1.944556,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 890.8
+  },
+  {
+   "LIC01_Out": 2.024618,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 890.9
+  },
+  {
+   "LIC01_Out": 2.024618,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 890.9
+  },
+  {
+   "LIC01_Out": 2.10506,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 891.0
+  },
+  {
+   "LIC01_Out": 2.185867,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 891.1
+  },
+  {
+   "LIC01_Out": 2.267008,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 891.2
+  },
+  {
+   "LIC01_Out": 2.267008,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 891.2
+  },
+  {
+   "LIC01_Out": 2.34847,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 891.3
+  },
+  {
+   "LIC01_Out": 2.430236,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 891.4
+  },
+  {
+   "LIC01_Out": 2.512299,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 891.5
+  },
+  {
+   "LIC01_Out": 2.512299,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 891.5
+  },
+  {
+   "LIC01_Out": 2.594629,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 891.6
+  },
+  {
+   "LIC01_Out": 2.677219,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 891.7
+  },
+  {
+   "LIC01_Out": 2.760053,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 891.8
+  },
+  {
+   "LIC01_Out": 2.843116,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 891.9
+  },
+  {
+   "LIC01_Out": 2.843116,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 891.9
+  },
+  {
+   "LIC01_Out": 2.926393,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 892.0
+  },
+  {
+   "LIC01_Out": 3.009876,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 892.1
+  },
+  {
+   "LIC01_Out": 3.093559,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 892.2
+  },
+  {
+   "LIC01_Out": 3.177418,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 892.3
+  },
+  {
+   "LIC01_Out": 3.177418,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 892.3
+  },
+  {
+   "LIC01_Out": 3.261446,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 892.4
+  },
+  {
+   "LIC01_Out": 3.345634,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 892.5
+  },
+  {
+   "LIC01_Out": 3.429976,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 892.6
+  },
+  {
+   "LIC01_Out": 3.429976,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 892.6
+  },
+  {
+   "LIC01_Out": 3.514465,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 892.7
+  },
+  {
+   "LIC01_Out": 3.599076,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 892.8
+  },
+  {
+   "LIC01_Out": 3.683819,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 892.9
+  },
+  {
+   "LIC01_Out": 3.683819,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 892.9
+  },
+  {
+   "LIC01_Out": 3.768677,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 893.0
+  },
+  {
+   "LIC01_Out": 3.853643,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 893.1
+  },
+  {
+   "LIC01_Out": 3.938709,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 893.2
+  },
+  {
+   "LIC01_Out": 3.938709,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 893.2
+  },
+  {
+   "LIC01_Out": 4.023869,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 893.3
+  },
+  {
+   "LIC01_Out": 4.109121,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 893.4
+  },
+  {
+   "LIC01_Out": 4.19445,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 893.5
+  },
+  {
+   "LIC01_Out": 4.19445,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 893.5
+  },
+  {
+   "LIC01_Out": 4.279859,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 893.6
+  },
+  {
+   "LIC01_Out": 4.365336,
+   "LIC01_Forced": false,
+   "LT01_Bad": false,
+   "t": 893.7
+  }
+ ],
+ "restored": {
+  "RUN": false,
+  "SupplyOk": true,
+  "P01_OpMode": 2,
+  "XV01_OpMode": 2,
+  "LIC01_OpMode": 2,
+  "LIC01_OpOut": 0.0,
+  "LIC01_OpSp": 50.0,
+  "T01_HkWire": false,
+  "T01_HkLshh": false,
+  "T01_HkOvl": false,
+  "T01_HkFbBlk": false,
+  "T01_HkFbStk": false,
+  "T01_HkXvStk": false
+ },
+ "when": "2027-01-01 02:04:26",
+ "build": "DEVLIB_014552",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "6120fd6b175c",
+ "library": "devlib 2.0.0, blocks 1ffa35068b0a"
+}

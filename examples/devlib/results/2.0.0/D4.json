@@ -1,0 +1,153 @@
+{
+ "test": "D4",
+ "what": "LT01 wire break: P01 off, LIC01 0 %",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "P01 off",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "LIC01 0 %",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "LIC01_OpMode",
+    "LIC01_OpOut",
+    "LIC01_OpSp",
+    "P01_OpMode",
+    "RUN",
+    "SupplyOk",
+    "T01_HkFbBlk",
+    "T01_HkFbStk",
+    "T01_HkLshh",
+    "T01_HkOvl",
+    "T01_HkWire",
+    "T01_HkXvStk",
+    "XV01_OpMode"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 2899.6,
+   "set": {
+    "RUN": false,
+    "SupplyOk": true,
+    "T01_HkWire": false,
+    "T01_HkLshh": false,
+    "T01_HkOvl": false,
+    "T01_HkFbBlk": false,
+    "T01_HkFbStk": false,
+    "T01_HkXvStk": false,
+    "T01_Lvl": 1.0
+   }
+  },
+  {
+   "t": 2899.6,
+   "set": {
+    "P01_OpMode": 2,
+    "XV01_OpMode": 2,
+    "LIC01_OpMode": 2,
+    "LIC01_OpSp": 50.0,
+    "P01_OpReset": true,
+    "XV01_OpReset": true,
+    "LT01_OpReset": true
+   }
+  },
+  {
+   "t": 2900.7,
+   "set": {
+    "RUN": true
+   }
+  },
+  {
+   "t": 2930.7,
+   "set": {
+    "T01_HkWire": true
+   }
+  },
+  {
+   "t": 2932.4,
+   "set": {
+    "T01_HkWire": false
+   }
+  }
+ ],
+ "samples": [
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.207087,
+   "t": 2930.8
+  },
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.164711,
+   "t": 2930.9
+  },
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.180695,
+   "t": 2931.0
+  },
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.180695,
+   "t": 2931.0
+  },
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.196676,
+   "t": 2931.1
+  },
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.21266,
+   "t": 2931.2
+  },
+  {
+   "LT01_Bad": false,
+   "P01_RunCmd": true,
+   "LIC01_Out": 19.228643,
+   "t": 2931.3
+  },
+  {
+   "LT01_Bad": true,
+   "P01_RunCmd": false,
+   "LIC01_Out": 0.0,
+   "t": 2931.4
+  }
+ ],
+ "restored": {
+  "RUN": false,
+  "SupplyOk": true,
+  "P01_OpMode": 2,
+  "XV01_OpMode": 2,
+  "LIC01_OpMode": 2,
+  "LIC01_OpOut": 0.0,
+  "LIC01_OpSp": 50.0,
+  "T01_HkWire": false,
+  "T01_HkLshh": false,
+  "T01_HkOvl": false,
+  "T01_HkFbBlk": false,
+  "T01_HkFbStk": false,
+  "T01_HkXvStk": false
+ },
+ "when": "2027-01-01 02:38:25",
+ "build": "DEVLIB_014552",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "6120fd6b175c",
+ "library": "devlib 2.0.0, blocks 1ffa35068b0a"
+}

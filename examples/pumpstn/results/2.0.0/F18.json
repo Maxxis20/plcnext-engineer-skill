@@ -1,0 +1,30 @@
+{
+ "test": "F18",
+ "doc": "a steady overflow (level at the weir, all pumps at full speed), then a pump trips: no 'transmitter frozen'",
+ "build": "PUMPSTN_222217",
+ "backend": "controller",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "date": "2027-01-01 00:19",
+ "sources": "7c1b7de85b99",
+ "library": "blocks 41c1f4b70659",
+ "wall_s": 169.2,
+ "model_s": 4878,
+ "pass": true,
+ "checks": [
+  {
+   "name": "overflow, level at the weir",
+   "expected": "within 3 h",
+   "got": 1287279,
+   "ok": true
+  },
+  {
+   "name": "Pump02 tripped in the overflow, 1 h: transmitter fault codes",
+   "expected": "none (0 only)",
+   "got": [
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

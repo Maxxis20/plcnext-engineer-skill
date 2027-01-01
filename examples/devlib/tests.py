@@ -37,6 +37,7 @@ def srcid(folder, only=None):
                 h.update(os.path.relpath(p, folder).encode() + b"\0" + open(p, "rb").read())
     return h.hexdigest()[:12]
 RES = os.environ.get("DEVLIB_RES") or os.path.join(HERE, "results")
+from commonbench import CONTROLLER  # noqa: E402  every record names its controller (PXC_CONTROLLER)
 PXE = os.environ.get("PXE") or os.path.join(HERE, "../../scripts/pxe.sh")    # the driver, for the restart tests
 CYCLE = 0.1                                          # s, the task; tolerances are as the task states plus one cycle
 I = "M."
@@ -132,6 +133,7 @@ class Test:
         json.dump(rounded({"test": self.name, "what": self.what, "verdict": verdict, "error": err, "checks": self.checks,
                            "stimulus": self.stim, "samples": self.samples, "restored": self.saved,
                            "when": time.strftime("%Y-%m-%d %H:%M:%S"), "build": os.environ.get("DEVLIB_BUILD", ""),
+                           "controller": CONTROLLER,
                            **built()}),
                   open(os.path.join(RES, self.name + ".json"), "w"), indent=1)
         print("%-4s %-5s %s" % (self.name, verdict, "; ".join("%s=%s" % (c["check"], c["ok"]) for c in self.checks)))
@@ -2081,15 +2083,37 @@ def notnum(x):
 
 
 def warmstart(T):
-    """Stop and warm start from Engineer's cockpit, then wait until the program answers again"""
+    """Stop and warm start from Engineer's cockpit, then wait until the program answers again. The start must show on
+    the controller: the plain test variable T_BIG (not retained, initial value 10.0; only the infinity hooks read it,
+    and 1E38 x 11 is infinity as 1E38 x 10 is) is set to 11.0 before and must be back at 10.0 after. A start that did
+    not happen (the cockpit's Stop did not take: seen once in 2.0.0's A4B and A4C, and in 1.x's A4D, where the
+    controller time M.UPMS went on across the start) fails here, under its own name, and ends the test: the rows
+    after it would read a program that never restarted. M.UPMS before and after is kept as the value. A drop of it proves a
+    start (it is not retained and only counts up), but a missing drop does not prove a missing start: after a slow
+    start the time before the next one can be shorter than the time after it. T_BIG proves a start either way"""
+    wr(T_BIG=11.0)
+    time.sleep(0.3)
+    m0 = rd("T_BIG")
     out = subprocess.run([PXE, "warmstart"], capture_output=True, text=True)
     T.check("Stop and warm start from the cockpit", out.returncode == 0, (out.stdout + out.stderr).strip().splitlines()[-1:])
+    m1 = None
     for _ in range(30):
         try:
-            rd("UPMS")
-            return
+            m1 = rd("T_BIG")
+            break
         except Exception:                            # noqa: BLE001
             time.sleep(2)
+    ok = m1 is not None and abs(m0["T_BIG"] - 11.0) < 1e-6 and abs(m1["T_BIG"] - 10.0) < 1e-6
+    T.check("the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; "
+            "T_BIG before and after, t before and after)",
+            ok, (m0["T_BIG"], m1 and m1["T_BIG"], m0["t"], m1 and m1["t"]))
+    if not ok:
+        try:
+            wr(T_BIG=10.0)
+        except Exception:                            # noqa: BLE001
+            pass
+        raise RuntimeError("the warm start did not happen: T_BIG %s after it (11.0 before), M.UPMS %.1f s before, %s after"
+                           % (m1 and m1["T_BIG"], m0["t"], m1 and m1["t"]))
 
 
 def A4B(T):

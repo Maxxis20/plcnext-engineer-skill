@@ -1,0 +1,44 @@
+{
+ "test": "F5",
+ "doc": "the high float hangs: the start limit holds (at most 10 starts per pump in the hour)",
+ "build": "PUMPSTN_222217",
+ "backend": "controller",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "date": "2026-12-31 23:54",
+ "sources": "7c1b7de85b99",
+ "library": "blocks 41c1f4b70659",
+ "wall_s": 167.1,
+ "model_s": 4002,
+ "pass": true,
+ "checks": [
+  {
+   "name": "starts per pump in 1 h with the high float stuck",
+   "expected": "<= 10 each",
+   "got": [
+    8,
+    7,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "name": "level stays below the weir",
+   "expected": "< 2.70 m",
+   "got": 0.63,
+   "ok": true
+  },
+  {
+   "name": "high float alarm",
+   "expected": "active",
+   "got": [
+    [
+     "hifloat",
+     0,
+     1
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

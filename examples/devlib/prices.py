@@ -3,7 +3,8 @@ which the new LibPid / LibAnalog are WORSE than the blocks published before (5a4
 Not a pass / fail check: each row prints the numbers the devlib README states. The published blocks come from git
 (REV, default 5a46fc4) or from a folder BEFORE=<examples folder of that version>, as in startcheck.py.
 
-    python3 prices.py                     all rows (about 10 minutes)
+    python3 prices.py                     all rows (about 10 minutes; on the blocks published as 1.x, public 6180be2)
+    python3 prices.py 5                   row 5 only, on any version (TS given: a late call)
 
 Setup of every row: closed loop, Kp 2, Ti 60 s, Td as named, PV and set value 50 %, output 0..100 %. Plants: self-
 regulating (gain 1, lag 60 s) or integrating (0.02 %/s per % of output away from 50). Task 0.1, 1 or 2 s; the
@@ -21,6 +22,19 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def pub_rev(public):
+    """the commit of the blocks as published: REV if set, else the public commit id (in a clone of the public skill),
+    else the tag devlib-pub-<id> (the same blocks in the source repository)"""
+    import subprocess
+    if os.environ.get("REV"):
+        return os.environ["REV"]
+    for r in (public, "devlib-pub-" + public):
+        if subprocess.run(["git", "cat-file", "-e", r + "^{commit}"], cwd=HERE, capture_output=True).returncode == 0:
+            return r
+    return public
+
 sys.path.insert(0, os.path.join(HERE, "..", "pumpstn", "offline"))
 import stsim                                                    # noqa: E402
 
@@ -31,7 +45,7 @@ def published():
     b = os.environ.get("BEFORE")
     if b:
         return os.path.join(b, "devlib", "src")
-    rev = os.environ.get("REV", "5a46fc4")
+    rev = pub_rev("5a46fc4")
     top = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], cwd=HERE, text=True).strip()
     rels = [os.path.relpath(os.path.join(SRC, b), top) for b in ("LibPid", "LibAnalog")]
     d = tempfile.mkdtemp(prefix="before-")
@@ -197,7 +211,24 @@ def late_off(a, pl):
     return max((a[t] - pl[t] - b0 for t in a if 60.0 < t <= 75.0), key=abs)
 
 
+def row5():
+    """row 5 alone, on any version of the blocks (it cuts nothing): a late call with TS given"""
+    pub = published()
+    print("5. A call one or two task cycles late (no pause), open loop, against the plain law with the true time; TS "
+          "given = the task; published = the blocks of %s, new = src/" % pub_rev("5a46fc4"))
+    for ts in (1.0, 0.5):
+        for miss in (1, 2):
+            for td in (10.0, 0.0):
+                for rate in (0.7, -0.7):
+                    pl = late(None, ts, miss, td, rate)
+                    print("task %.1f s, %d missing, Td %4.1f, PV %+.1f %%/s: published %+7.2f new %+7.2f points"
+                          % (ts, miss, td, rate, late_off(late(pub, ts, miss, td, rate), pl),
+                             late_off(late(SRC, ts, miss, td, rate), pl)), flush=True)
+
+
 def main():
+    if sys.argv[1:2] == ["5"]:
+        return row5()
     pub, cut = published(), cut_takeover()
     print("1. One wrong reading in the first call after a pause of 5 s, Td 10 s, self-regulating, steady")
     for chain in (False, True):
@@ -234,4 +265,7 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import commonport as _C
+    print(_C.made_from(), flush=True)
     main()

@@ -1,0 +1,662 @@
+{
+ "test": "A4D",
+ "what": "Test A4D: NaN, +infinity, -infinity and 3E38 written from OUTSIDE into the MEMORY of every library block (its REAL outputs, internal and retained variables, a motor's start ages), as an OPC UA client can when the controller publishes block internals (OPC UA visibility \"All\", program.json \"opcua\": {\"visibility\": \"all\"}, and a user who may write).",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "before: TS1 running at 80 %, TZ1 at 60 %, both without fault, TM1 stopped in Auto, TA1 at 75 % (filter 60 s), LT01 at its measurement",
+   "ok": true,
+   "value": {
+    "TS1_SpdRef": 80.0,
+    "TS1_Fault": false,
+    "TZ1_PosRef": 60.0,
+    "TZ1_Out": 60.0,
+    "TZ1_Fault": false,
+    "TM1_RunCmd": false,
+    "TA1_Pv": 75.0,
+    "TA1_LL": false,
+    "LT01_Pv": 0.233288,
+    "LT01_PvMeas": 0.72,
+    "t": 1525.9
+   }
+  },
+  {
+   "check": "404 REAL variables and 5 start-age arrays x 4 kinds: 1636 writes, none refused by the server",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "half a second later: memory variables still no number (none expected)",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "the controller ran on",
+   "ok": true,
+   "value": 16.8
+  },
+  {
+   "check": "start ages written back (5 motors)",
+   "ok": true,
+   "value": {
+    "P01": [
+     19.5,
+     1000000.0,
+     1000000.0
+    ],
+    "P02": [
+     1000000.0,
+     1000000.0,
+     1000000.0
+    ],
+    "TM1": [
+     1000000.0,
+     1000000.0,
+     1000000.0
+    ],
+    "P03": [
+     1000000.0,
+     1000000.0,
+     1000000.0
+    ],
+    "TS1": [
+     18.4,
+     1000000.0,
+     1000000.0
+    ]
+   }
+  },
+  {
+   "check": "page values that are no number",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "TS1 SpdRef stays at 80 %, TZ1 PosRef and Out at 60 % (within 1 %), TM1 does not start; TA1 Pv at 75 % (within 1 %, filter 60 s: Pv and filter spoiled together), no LL; LT01 Pv at its measurement (within 2 %)",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 2"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    1544.9,
+    19.5
+   ]
+  },
+  {
+   "check": "Kp no number over a warm start: the block's retained copy zgKp 2.7, Out a number, ParLim",
+   "ok": true,
+   "value": [
+    2.7,
+    {
+     "LIC01_Out": 0.0,
+     "LIC01_ParLim": true,
+     "T_PINSET": 32,
+     "t": 22.8
+    }
+   ]
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "LIC01_Kp",
+    "RUN",
+    "TA1_DlyHHLL",
+    "TA1_DlyHL",
+    "TA1_FiltT",
+    "TA1_Hyst",
+    "TA1_LimH",
+    "TA1_LimHH",
+    "TA1_LimL",
+    "TA1_LimLL",
+    "TA1_Raw",
+    "TA1_Sim",
+    "TA1_Supp",
+    "TM1_AutoCmd",
+    "TM1_FbLoss",
+    "TM1_FbTime",
+    "TM1_LocRem",
+    "TM1_LocStart",
+    "TM1_LocStop",
+    "TM1_MaxStarts",
+    "TM1_OpMode",
+    "TM1_OvlOk",
+    "TM1_Perm1",
+    "TM1_PrcIlk1",
+    "TM1_PrcIlk2",
+    "TM1_RunFb",
+    "TM1_SafIlk1",
+    "TM1_Sim",
+    "TM1_StartWin",
+    "TS1_AtSpdBand",
+    "TS1_AutoCmd",
+    "TS1_AutoSpd",
+    "TS1_DrvOk",
+    "TS1_DrvReady",
+    "TS1_FbLoss",
+    "TS1_FbTime",
+    "TS1_LocRem",
+    "TS1_LocStart",
+    "TS1_LocStop",
+    "TS1_MaxStarts",
+    "TS1_OpMode",
+    "TS1_OpSpd",
+    "TS1_OvlOk",
+    "TS1_Perm1",
+    "TS1_PrcIlk1",
+    "TS1_RampDn",
+    "TS1_RampStop",
+    "TS1_RampUp",
+    "TS1_ResetIn",
+    "TS1_RunFb",
+    "TS1_SafIlk1",
+    "TS1_Sim",
+    "TS1_SpdDevLim",
+    "TS1_SpdDevTime",
+    "TS1_SpdFb",
+    "TS1_SpdMax",
+    "TS1_SpdMin",
+    "TS1_StartWin",
+    "TZ1_AutoPos",
+    "TZ1_CloseLim",
+    "TZ1_DevLim",
+    "TZ1_DevTime",
+    "TZ1_FailPos",
+    "TZ1_Ilk1",
+    "TZ1_Ilk2",
+    "TZ1_OpMode",
+    "TZ1_OpenLim",
+    "TZ1_PosFb",
+    "TZ1_PosRate",
+    "TZ1_ResetIn",
+    "TZ1_Sim",
+    "TZ1_SimLag",
+    "T_PINK",
+    "T_PINSET"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1523.1,
+   "set": {
+    "RUN": true
+   }
+  },
+  {
+   "t": 1523.1,
+   "set": {
+    "TM1_AutoCmd": false,
+    "TM1_RunFb": false,
+    "TM1_OvlOk": true,
+    "TM1_LocRem": true,
+    "TM1_LocStart": false,
+    "TM1_LocStop": true,
+    "TM1_SafIlk1": true,
+    "TM1_PrcIlk1": true,
+    "TM1_PrcIlk2": true,
+    "TM1_Perm1": true,
+    "TM1_Sim": false,
+    "TM1_OpMode": 0,
+    "TM1_FbTime": 5.0,
+    "TM1_FbLoss": 1.0,
+    "TM1_MaxStarts": 0,
+    "TM1_StartWin": 3600.0
+   }
+  },
+  {
+   "t": 1523.2,
+   "set": {
+    "TS1_AutoCmd": false,
+    "TS1_RunFb": false,
+    "TS1_OvlOk": true,
+    "TS1_LocRem": true,
+    "TS1_LocStart": false,
+    "TS1_LocStop": true,
+    "TS1_ResetIn": false,
+    "TS1_SafIlk1": true,
+    "TS1_PrcIlk1": true,
+    "TS1_Perm1": true,
+    "TS1_Sim": false,
+    "TS1_OpMode": 0,
+    "TS1_FbTime": 5.0,
+    "TS1_FbLoss": 1.0,
+    "TS1_MaxStarts": 0,
+    "TS1_StartWin": 3600.0,
+    "TS1_AutoSpd": 100.0,
+    "TS1_SpdFb": 0.0,
+    "TS1_DrvOk": true,
+    "TS1_DrvReady": true,
+    "TS1_SpdMin": 20.0,
+    "TS1_SpdMax": 100.0,
+    "TS1_RampUp": 10.0,
+    "TS1_RampDn": 10.0,
+    "TS1_RampStop": false,
+    "TS1_SpdDevLim": 10.0,
+    "TS1_SpdDevTime": 10.0,
+    "TS1_AtSpdBand": 2.0,
+    "TS1_OpSpd": 50.0
+   }
+  },
+  {
+   "t": 1523.2,
+   "set": {
+    "TZ1_AutoPos": 0.0,
+    "TZ1_PosFb": 0.0,
+    "TZ1_Ilk1": true,
+    "TZ1_Ilk2": true,
+    "TZ1_ResetIn": false,
+    "TZ1_Sim": false,
+    "TZ1_OpMode": 2,
+    "TZ1_FailPos": 0.0,
+    "TZ1_PosRate": 0.0,
+    "TZ1_DevLim": 10.0,
+    "TZ1_DevTime": 15.0,
+    "TZ1_SimLag": 2.0,
+    "TZ1_OpenLim": 95.0,
+    "TZ1_CloseLim": 5.0
+   }
+  },
+  {
+   "t": 1523.2,
+   "set": {
+    "TA1_Raw": 4.0,
+    "TA1_Supp": false,
+    "TA1_Sim": false,
+    "TA1_FiltT": 2.0,
+    "TA1_LimHH": 90.0,
+    "TA1_LimH": 80.0,
+    "TA1_LimL": 20.0,
+    "TA1_LimLL": 10.0,
+    "TA1_Hyst": 1.0,
+    "TA1_DlyHL": 5.0,
+    "TA1_DlyHHLL": 2.0
+   }
+  },
+  {
+   "t": 1523.3,
+   "set": {
+    "TA1_Raw": 16.0,
+    "TA1_FiltT": 0.0
+   }
+  },
+  {
+   "t": 1523.8,
+   "set": {
+    "TA1_FiltT": 60.0
+   }
+  },
+  {
+   "t": 1524.2,
+   "set": {
+    "TM1_OpReset": true,
+    "TS1_OpReset": true,
+    "TZ1_OpReset": true
+   }
+  },
+  {
+   "t": 1524.2,
+   "set": {
+    "TM1_OpMode": 2,
+    "TM1_AutoCmd": false
+   }
+  },
+  {
+   "t": 1524.2,
+   "set": {
+    "TS1_SpdDevLim": 0.0,
+    "TS1_RampUp": 50.0,
+    "TS1_AutoSpd": 80.0,
+    "TS1_SpdFb": 80.0,
+    "TS1_RunFb": true,
+    "TS1_OpMode": 2,
+    "TS1_AutoCmd": true
+   }
+  },
+  {
+   "t": 1524.3,
+   "set": {
+    "TZ1_FailPos": 100.0,
+    "TZ1_PosRate": 1000.0,
+    "TZ1_PosFb": 100.0,
+    "TZ1_OpMode": 2
+   }
+  },
+  {
+   "t": 1524.6,
+   "set": {
+    "TZ1_OpReset": true
+   }
+  },
+  {
+   "t": 1525.0,
+   "set": {
+    "TZ1_AutoPos": 60.0,
+    "TZ1_PosFb": 60.0
+   }
+  },
+  {
+   "t": 1525.1,
+   "set": {
+    "TZ1_PosRate": 2.0
+   }
+  },
+  {
+   "t": 1543.0,
+   "set": {
+    "LIC01_Kp": 2.7
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TZ1_PosRef": 0.0,
+   "t": 1525.0
+  },
+  {
+   "TZ1_PosRef": 60.0,
+   "t": 1525.1
+  },
+  {
+   "TS1_SpdRef": 45.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.093028,
+   "LT01_PvMeas": 0.440001,
+   "t": 1525.2
+  },
+  {
+   "TS1_SpdRef": 45.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.093028,
+   "LT01_PvMeas": 0.440001,
+   "t": 1525.2
+  },
+  {
+   "TS1_SpdRef": 50.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.10995,
+   "LT01_PvMeas": 0.479999,
+   "t": 1525.3
+  },
+  {
+   "TS1_SpdRef": 55.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.127998,
+   "LT01_PvMeas": 0.52,
+   "t": 1525.4
+  },
+  {
+   "TS1_SpdRef": 60.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.147116,
+   "LT01_PvMeas": 0.560001,
+   "t": 1525.5
+  },
+  {
+   "TS1_SpdRef": 60.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.147116,
+   "LT01_PvMeas": 0.560001,
+   "t": 1525.5
+  },
+  {
+   "TS1_SpdRef": 65.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.167253,
+   "LT01_PvMeas": 0.600001,
+   "t": 1525.6
+  },
+  {
+   "TS1_SpdRef": 70.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.188358,
+   "LT01_PvMeas": 0.639999,
+   "t": 1525.7
+  },
+  {
+   "TS1_SpdRef": 75.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.210385,
+   "LT01_PvMeas": 0.68,
+   "t": 1525.8
+  },
+  {
+   "TS1_SpdRef": 75.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.210385,
+   "LT01_PvMeas": 0.68,
+   "t": 1525.8
+  },
+  {
+   "TS1_SpdRef": 80.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.233288,
+   "LT01_PvMeas": 0.72,
+   "t": 1525.9
+  },
+  [
+   "NaN",
+   {
+    "TS1_SpdRef": 80.0,
+    "TZ1_PosRef": 60.0,
+    "TZ1_Out": 60.0,
+    "TM1_RunCmd": false,
+    "TA1_Pv": 75.0,
+    "TA1_LL": false,
+    "LT01_Pv": 1.176083,
+    "LT01_PvMeas": 1.76,
+    "t": 1528.5
+   }
+  ],
+  [
+   "+inf",
+   {
+    "TS1_SpdRef": 80.0,
+    "TZ1_PosRef": 60.0,
+    "TZ1_Out": 60.0,
+    "TM1_RunCmd": false,
+    "TA1_Pv": 75.0,
+    "TA1_LL": false,
+    "LT01_Pv": 2.611513,
+    "LT01_PvMeas": 3.399998,
+    "t": 1532.6
+   }
+  ],
+  [
+   "-inf",
+   {
+    "TS1_SpdRef": 80.0,
+    "TZ1_PosRef": 60.0,
+    "TZ1_Out": 60.0,
+    "TM1_RunCmd": false,
+    "TA1_Pv": 75.0,
+    "TA1_LL": false,
+    "LT01_Pv": 4.524556,
+    "LT01_PvMeas": 5.119994,
+    "t": 1536.9
+   }
+  ],
+  [
+   "3E38",
+   {
+    "TS1_SpdRef": 80.0,
+    "TZ1_PosRef": 60.0,
+    "TZ1_Out": 60.0,
+    "TM1_RunCmd": false,
+    "TA1_Pv": 75.0,
+    "TA1_LL": false,
+    "LT01_Pv": 5.970024,
+    "LT01_PvMeas": 6.759992,
+    "t": 1541.0
+   }
+  ],
+  [
+   2.7,
+   {
+    "LIC01_Out": 0.0,
+    "LIC01_ParLim": true,
+    "T_PINSET": 32,
+    "t": 22.8
+   }
+  ]
+ ],
+ "restored": {
+  "RUN": false,
+  "TM1_AutoCmd": false,
+  "TM1_RunFb": false,
+  "TM1_OvlOk": true,
+  "TM1_LocRem": true,
+  "TM1_LocStart": false,
+  "TM1_LocStop": true,
+  "TM1_SafIlk1": true,
+  "TM1_PrcIlk1": true,
+  "TM1_PrcIlk2": true,
+  "TM1_Perm1": true,
+  "TM1_Sim": false,
+  "TM1_OpMode": 0,
+  "TM1_FbTime": 5.0,
+  "TM1_FbLoss": 1.0,
+  "TM1_MaxStarts": 6,
+  "TM1_StartWin": 3600.0,
+  "TS1_AutoCmd": false,
+  "TS1_RunFb": false,
+  "TS1_OvlOk": true,
+  "TS1_LocRem": true,
+  "TS1_LocStart": false,
+  "TS1_LocStop": true,
+  "TS1_ResetIn": false,
+  "TS1_SafIlk1": true,
+  "TS1_PrcIlk1": true,
+  "TS1_Perm1": true,
+  "TS1_Sim": false,
+  "TS1_OpMode": 0,
+  "TS1_FbTime": 5.0,
+  "TS1_FbLoss": 1.0,
+  "TS1_MaxStarts": 6,
+  "TS1_StartWin": 3600.0,
+  "TS1_AutoSpd": 100.0,
+  "TS1_SpdFb": 0.0,
+  "TS1_DrvOk": true,
+  "TS1_DrvReady": true,
+  "TS1_SpdMin": 20.0,
+  "TS1_SpdMax": 100.0,
+  "TS1_RampUp": 10.0,
+  "TS1_RampDn": 10.0,
+  "TS1_RampStop": false,
+  "TS1_SpdDevLim": 10.0,
+  "TS1_SpdDevTime": 10.0,
+  "TS1_AtSpdBand": 2.0,
+  "TS1_OpSpd": 50.0,
+  "TZ1_AutoPos": 0.0,
+  "TZ1_PosFb": 0.0,
+  "TZ1_Ilk1": true,
+  "TZ1_Ilk2": true,
+  "TZ1_ResetIn": false,
+  "TZ1_Sim": false,
+  "TZ1_OpMode": 2,
+  "TZ1_FailPos": 0.0,
+  "TZ1_PosRate": 0.0,
+  "TZ1_DevLim": 10.0,
+  "TZ1_DevTime": 15.0,
+  "TZ1_SimLag": 2.0,
+  "TZ1_OpenLim": 95.0,
+  "TZ1_CloseLim": 5.0,
+  "TA1_Raw": 12.0,
+  "TA1_Supp": false,
+  "TA1_Sim": false,
+  "TA1_FiltT": 2.0,
+  "TA1_LimHH": 90.0,
+  "TA1_LimH": 80.0,
+  "TA1_LimL": 20.0,
+  "TA1_LimLL": 10.0,
+  "TA1_Hyst": 1.0,
+  "TA1_DlyHL": 5.0,
+  "TA1_DlyHHLL": 2.0,
+  "LIC01_Kp": 2.0,
+  "T_PINSET": 0,
+  "T_PINK": 1
+ },
+ "when": "2027-01-01 05:18:06",
+ "build": "DEVLIB_044801 (OPCUA_VISIBILITY=all DEVLIB_REF=1); OPC UA server of the controller switched on for these tests",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "1d1e02474385",
+ "library": "devlib 2.0.0, blocks 76d700032f08"
+}

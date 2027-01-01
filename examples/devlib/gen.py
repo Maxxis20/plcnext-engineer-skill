@@ -656,6 +656,28 @@ def ref_pid(var, code):
         twin = twin.replace("%s := TPR_%s" % (p, p), "%s := TPN_%s" % (p, p))
     j = code.index("TP1_Out := fbTP1.Out;")
     code = code[:j] + call + "\nTPR_Out := fbTPR.Out;\n" + twin + "\nTPN_Out := fbTPN.Out;\n" + code[j:]
+    # test WRT (sidebyside.py): TS 0 instances, the only ones whose step is the measured time (every plant instance
+    # gets TS, the task): fbTW0 (written over OPC UA) and its twin fbTWN with TP1's inputs, fbTQ0 with TQ1's
+    var = var[:k] + ("    fbTW0 : LibPid;  (* test build: TS 0, test WRT writes its memory *)\n    TW0_Out : REAL { EHMI };\n"
+                     "    fbTWN : LibPid;  (* test build: TS 0, fbTW0's twin, never written *)\n    TWN_Out : REAL { EHMI };\n"
+                     "    TW0_OpMode : INT;\n    TW0_OpSp : REAL;\n    TW0_OpOut : REAL;\n    TW0_OpReset : BOOL;\n    TW0_OpAck : BOOL;\n"
+                     "    TWN_OpMode : INT;\n    TWN_OpSp : REAL;\n    TWN_OpOut : REAL;\n    TWN_OpReset : BOOL;\n    TWN_OpAck : BOOL;\n"
+                     "    fbTQ0 : LibTotal;  (* test build: TS 0, TQ1's inputs, test WRT writes its memory *)\n"
+                     "    TQ0_Total : REAL { EHMI };\n    TQ0_TotalDay : REAL { EHMI };\n    TQ0_OpReset : BOOL;\n    TQ0_OpAck : BOOL;\n") + var[k:]
+    w0 = re.sub(r"TS := [0-9.]+", "TS := 0.0", twin.replace("fbTPN(", "fbTW0(").replace("Pv := TP1_Pv + SBS_TW,", "Pv := TP1_Pv,"))
+    for p in ("OpMode", "OpSp", "OpOut", "OpReset", "OpAck"):
+        w0 = w0.replace("%s := TPN_%s" % (p, p), "%s := TW0_%s" % (p, p))
+    wn = w0.replace("fbTW0(", "fbTWN(").replace("TW0_", "TWN_")
+    cp = "".join("%s_OpMode := TP1_OpMode;\n%s_OpSp := TP1_OpSp;\n%s_OpReset := TP1_OpReset;\n%s_OpAck := TP1_OpAck;\n"
+                 "IF TP1_OpMode = 1 THEN\n    %s_OpOut := TP1_OpOut;\nEND_IF;\n" % ((x,) * 5) for x in ("TW0", "TWN"))
+    j = code.index("TP1_Out := fbTP1.Out;")
+    code = code[:j] + cp + w0 + "\nTW0_Out := fbTW0.Out;\n" + wn + "\nTWN_Out := fbTWN.Out;\n" + code[j:]
+    i = code.index("fbTQ1(Flow := TQ1_Flow,")
+    q = code[i:code.index(");", i) + 2]
+    q0 = re.sub(r"TS := [0-9.]+", "TS := 0.0", q.replace("fbTQ1(", "fbTQ0(").replace("OpReset := TQ1_OpReset", "OpReset := TQ0_OpReset")
+                .replace("OpAck := TQ1_OpAck", "OpAck := TQ0_OpAck"))
+    j = code.index("TQ1_Total := fbTQ1.Total;")
+    code = code[:j] + q0 + "\nTQ0_Total := fbTQ0.Total;\nTQ0_TotalDay := fbTQ0.TotalDay;\n" + code[j:]
     return var, code, ["LibPidRef"]
 
 
@@ -663,6 +685,17 @@ def main():
     cfg = load()
     var, code = program(cfg)
     var, code, extra = ref_pid(var, code)
+    import commonbench                                # test build only (DEVLIB_COMMON=1): the controller step of 2.0.0
+    cmn = []
+    if os.environ.get("DEVLIB_COMMON"):
+        pubs, cmn = commonbench.write(os.path.join(HERE, "src"))
+        extra = list(extra) + pubs
+    else:
+        commonbench.clean(os.path.join(HERE, "src"))
+    import edgebench                                  # test build only (DEVLIB_EDGE=1): the edge of a pause, task 1 ms
+    edge = edgebench.write(os.path.join(HERE, "src")) if os.environ.get("DEVLIB_EDGE") else []
+    if not edge:
+        edgebench.clean(os.path.join(HERE, "src"))
     names = [m.group(1).upper() for m in re.finditer(r"^\s+(\w+)\s*:", var, re.M)]
     dup = sorted({n for n in names if names.count(n) > 1})
     clash = sorted(set(names) & {"SEL", "LEN", "NEG", "RS", "DT", "T", "EN", "ENO", "IN", "OUT", "TIME", "DATE",
@@ -685,8 +718,12 @@ def main():
         "pous": [{"name": p, "kind": "FunctionBlock"} for p in ("LibMotor", "LibValve", "LibAnalog", "LibPid",
                                                                     "LibMotorVsd", "LibValvePos", "LibTotal", PLANT_TYPE)
                                                                 + tuple(extra)]
-                + [{"name": PROGRAM, "kind": "Program"}],
-        "tasks": [{"name": "Cyclic100", "interval_ms": cfg["cycle_ms"], "instances": [{"name": INSTANCE, "program": PROGRAM}]}],
+                + [{"name": PROGRAM, "kind": "Program"}] + [{"name": p, "kind": "Program"} for p in cmn + edge],
+        "tasks": [{"name": "Cyclic100", "interval_ms": cfg["cycle_ms"], **({"priority": 1} if edge else {}), "instances": [{"name": INSTANCE, "program": PROGRAM}]
+                   + [{"name": "C100", "program": "CMN100"} for _ in cmn[:1]]}]
+                 + [{"name": "Cmn%d" % ms, "interval_ms": ms, "instances": [{"name": "C%d" % ms, "program": "CMN%d" % ms}]}
+                    for ms in commonbench.TASKS[1:] if cmn]
+                 + [{"name": "Edge1", "interval_ms": 1, "priority": 0, "watchdog_ms": 10, "instances": [{"name": "E1", "program": "EDGE"}]} for _ in edge],
         "datalogger": sessions,
         "target": {"ip": os.environ.get("PLC_HOST") or cfg["controller"]["ip"]},
         "hmi": "hmi.py",

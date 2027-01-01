@@ -1,0 +1,59 @@
+{
+ "test": "F16",
+ "doc": "the flow meter stuck at 0 with a good status while the inflow is near one pump's capacity (the well does not\n    fall): found from the pressure of the rising main",
+ "build": "PUMPSTN_222217",
+ "backend": "controller",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "date": "2027-01-01 00:14",
+ "sources": "7c1b7de85b99",
+ "library": "blocks 41c1f4b70659",
+ "wall_s": 123.4,
+ "model_s": 4233,
+ "pass": true,
+ "checks": [
+  {
+   "name": "meter at 0, inflow 30 l/s: not trusted",
+   "expected": "within 120 s",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "name": "meter alarm; no cleaning",
+   "expected": [
+    "fm",
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "got": [
+    [
+     "fm"
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "level held, no transmitter fault",
+   "expected": "LtFault FALSE, 0.5..1.6 m",
+   "got": [
+    false,
+    0.9041
+   ],
+   "ok": true
+  },
+  {
+   "name": "meter back 30 min: its alarm",
+   "expected": "gone",
+   "got": [],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

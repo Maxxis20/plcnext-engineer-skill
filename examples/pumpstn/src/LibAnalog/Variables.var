@@ -21,7 +21,7 @@ VAR_INPUT
     DlyHHLL : REAL := 2.0;          (* s: on-delay of HH and LL (trip limits react faster) *)
     SubstMode : INT;                (* on bad: 0 hold the last good value, 1 use SubstVal *)
     SubstVal : REAL;
-    TS : REAL := 0.1;               (* cycle time of the calling task, s: exactly it (larger: timers run fast; smaller: every delay runs slow) *)
+    TS : REAL;                      (* s per call: 0 (default) the true time, measured by the block; given: that number, at most 30 s *)
 END_VAR
 
 VAR_IN_OUT
@@ -75,17 +75,44 @@ VAR
     zF2 : LREAL;                    (* and of the call before that *)
     zFN : INT;                      (* how many of zF1, zF2 are good values of the calls just before, in a row: 0..2 *)
     (* a pause in the calls: the values kept from before it are forgotten. Real time (a standard timer), not TS *)
-    zTon : TON;
-    zEt : TIME;
-    zEtOld : TIME;
-    zEtOl2 : TIME;                  (* its second copy: one written from outside cannot hide a pause *)
-    zDtS : REAL;                    (* s of real time since the last call *)
-    zIv1 : REAL;                    (* s: the real time between the last calls, newest first *)
-    zIv2 : REAL;
-    zIv3 : REAL;
-    zUsu : REAL;                    (* the usual step: the longest of the three *)
-    zGap : BOOL;
+    (* the middle one of the last three good raw values, in front of the filter; kept over a fault and a pause *)
+    zR1 : REAL;                     (* the good raw values of the calls before, newest first *)
+    zR2 : REAL;
+    zRN : INT;                      (* how many of them are there: 0..2 *)
+    zRm : REAL;                     (* the middle one of this call (raw) *)
+    zEuM : REAL;                    (* scaled: what the filter takes *)
+    zMid : BOOL;                    (* the first middle one has gone into the filter, two copies *)
+    zMid2 : BOOL;
+    zFirst : BOOL;                  (* no middle one yet in this call *)
+    zGoodQ : BOOL;                  (* the good time was over in the last call: Bad goes one call later, two copies *)
+    zGoodQ2 : BOOL;
+    zGoodQN : BOOL;
+    zFilt : REAL;                   (* FiltT, at most 60 s *)
     zGapOld : BOOL;                 (* the last call was after a pause too *)
+    (* the step of this call: written by steps.py *)
+    zCTon : TON;                    (* the real time between calls *)
+    zCEt : TIME;
+    zCEtOld : TIME;
+    zCEtOl2 : TIME;                 (* its second copy: one written from outside cannot hide a pause *)
+    zCDt : REAL;                    (* s of real time since the last call *)
+    zCIv1 : REAL;                   (* s: the real time between the last calls, newest first *)
+    zCIv2 : REAL;
+    zCIv3 : REAL;
+    zCUsu : REAL;                   (* the usual step: the longest of the three *)
+    zCDtMs : DINT;                  (* the same in whole ms, for the pause test *)
+    zCMs1 : DINT;
+    zCMs2 : DINT;
+    zCMs3 : DINT;
+    zCUsMs : DINT;
+    zCGap : BOOL;                   (* this call comes after a pause in the calls *)
+    zCGiven : BOOL;                 (* TS is given: it counts as the pin *)
+    zCTsLim : BOOL;                 (* TS above 30 s, or between 0 and 0.0005 s: ParLim *)
+    zCPin : REAL;
+    zCyc : REAL;                    (* s: the step this call counts, for every time of the block *)
+    zCycOld : REAL;                 (* the step of the call before *)
+    zCLeast : REAL;                 (* ParLim only: the shorter of this step and the one before, less 5 % *)
+    zCRan : BOOL;                   (* the block was called before *)
+    (* end of the step of this call *)
 END_VAR
 
 VAR RETAIN
@@ -108,7 +135,7 @@ VAR RETAIN
     zgDlyHL : REAL := 5.0;
     zgDlyHHLL : REAL := 2.0;
     zgSubstVal : REAL := 0.0;
-    zgTS : REAL := 0.1;
+    zgTS : REAL := 0.0;
     zgOpReset : BOOL;
     ziOpReset : BOOL;
     zgOpAck : BOOL;

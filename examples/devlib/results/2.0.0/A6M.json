@@ -1,0 +1,704 @@
+{
+ "test": "A6M",
+ "what": "Test A6M: can a client's write land INSIDE a cycle, between a check and the next read of the same value? And if it does, does a NaN written that way reach a block? On the controller, over OPC UA (as memtest.py) and REST. (1) The probe: MAIN reads MC_X at the start and at the end of every call and counts the calls in which it changed (MC_HIT); MC_BUSY adds loop rounds to make the call long. MC_X is written thousands of times at each length. (2) The F22 way: with the call made long, NaN and the valid value written by turns, thousands of times, into the in-out set values a block checks in place (TP1 OpSp in Auto, TS1 OpSpd and TZ1 OpPos in Man): the references must never be no number and must stay where they were. (3) NaN written thousands of times into OUTPUT pins a block reads back later in the call (TP1 Out and Sp, TA1 Pv): a number again a moment later, nowhere else a NaN. (4) Buttons: start and stop pressed by turns over OPC UA into TM1 (MIDTEST_NB presses, default 300): none lost.",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "MC_BUSY 0: 3000 OPC UA writes of MC_X in 12.1 s over 121 calls (10.0 calls/s): calls hit inside",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "MC_BUSY 0: 300 REST writes of MC_X in 5.6 s over 56 calls: calls hit inside",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "MC_BUSY 100000: 3000 OPC UA writes of MC_X in 12.1 s over 121 calls (10.0 calls/s): calls hit inside",
+   "ok": true,
+   "value": 3
+  },
+  {
+   "check": "MC_BUSY 100000: 300 REST writes of MC_X in 5.5 s over 56 calls: calls hit inside",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "MC_BUSY 400000: 3000 OPC UA writes of MC_X in 12.0 s over 120 calls (10.0 calls/s): calls hit inside",
+   "ok": true,
+   "value": 3
+  },
+  {
+   "check": "MC_BUSY 400000: 300 REST writes of MC_X in 5.4 s over 55 calls: calls hit inside",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "before: TS1 running at 80 %, TZ1 at 60 %, both without fault, TM1 stopped in Auto, TA1 at 75 % (filter 60 s), LT01 at its measurement",
+   "ok": true,
+   "value": {
+    "TS1_SpdRef": 80.0,
+    "TS1_Fault": false,
+    "TZ1_PosRef": 60.0,
+    "TZ1_Out": 60.0,
+    "TZ1_Fault": false,
+    "TM1_RunCmd": false,
+    "TA1_Pv": 75.0,
+    "TA1_LL": false,
+    "LT01_Pv": 0.233288,
+    "LT01_PvMeas": 0.72,
+    "t": 83.1
+   }
+  },
+  {
+   "check": "TP1_OpSp: 3000 writes, NaN and 50.0 by turns, MC_BUSY 400000 (12.3 s): the references never no number and where they were",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "TS1_OpSpd: 3000 writes, NaN and 80.0 by turns, MC_BUSY 400000 (12.4 s): the references never no number and where they were",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "TZ1_OpPos: 3000 writes, NaN and 60.0 by turns, MC_BUSY 400000 (12.3 s): the references never no number and where they were",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "fbTP1.Out: 3000 NaN writes, MAIN's copy TP1_Out and the other references a number again within 0.3 s (17.1 s)",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "fbTP1.Sp: 3000 NaN writes, MAIN's copy TP1_Sp and the other references a number again within 0.3 s (17.0 s)",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "fbTA1.Pv: 3000 NaN writes, MAIN's copy TA1_Pv and the other references a number again within 0.3 s (17.0 s)",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "TM1 buttons: 300 presses over OPC UA, start and stop by turns, MC_BUSY 400000 (30 s): none lost",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "page values that are no number",
+   "ok": true,
+   "value": []
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "MC_BUSY",
+    "RUN",
+    "TA1_DlyHHLL",
+    "TA1_DlyHL",
+    "TA1_FiltT",
+    "TA1_Hyst",
+    "TA1_LimH",
+    "TA1_LimHH",
+    "TA1_LimL",
+    "TA1_LimLL",
+    "TA1_Raw",
+    "TA1_Sim",
+    "TA1_Supp",
+    "TM1_AutoCmd",
+    "TM1_FbLoss",
+    "TM1_FbTime",
+    "TM1_LocRem",
+    "TM1_LocStart",
+    "TM1_LocStop",
+    "TM1_MaxStarts",
+    "TM1_OpMode",
+    "TM1_OvlOk",
+    "TM1_Perm1",
+    "TM1_PrcIlk1",
+    "TM1_PrcIlk2",
+    "TM1_RunFb",
+    "TM1_SafIlk1",
+    "TM1_Sim",
+    "TM1_StartWin",
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal",
+    "TS1_AtSpdBand",
+    "TS1_AutoCmd",
+    "TS1_AutoSpd",
+    "TS1_DrvOk",
+    "TS1_DrvReady",
+    "TS1_FbLoss",
+    "TS1_FbTime",
+    "TS1_LocRem",
+    "TS1_LocStart",
+    "TS1_LocStop",
+    "TS1_MaxStarts",
+    "TS1_OpMode",
+    "TS1_OpSpd",
+    "TS1_OvlOk",
+    "TS1_Perm1",
+    "TS1_PrcIlk1",
+    "TS1_RampDn",
+    "TS1_RampStop",
+    "TS1_RampUp",
+    "TS1_ResetIn",
+    "TS1_RunFb",
+    "TS1_SafIlk1",
+    "TS1_Sim",
+    "TS1_SpdDevLim",
+    "TS1_SpdDevTime",
+    "TS1_SpdFb",
+    "TS1_SpdMax",
+    "TS1_SpdMin",
+    "TS1_StartWin",
+    "TZ1_AutoPos",
+    "TZ1_CloseLim",
+    "TZ1_DevLim",
+    "TZ1_DevTime",
+    "TZ1_FailPos",
+    "TZ1_Ilk1",
+    "TZ1_Ilk2",
+    "TZ1_OpMode",
+    "TZ1_OpenLim",
+    "TZ1_PosFb",
+    "TZ1_PosRate",
+    "TZ1_ResetIn",
+    "TZ1_Sim",
+    "TZ1_SimLag"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 80.3,
+   "set": {
+    "RUN": true
+   }
+  },
+  {
+   "t": 80.4,
+   "set": {
+    "TM1_AutoCmd": false,
+    "TM1_RunFb": false,
+    "TM1_OvlOk": true,
+    "TM1_LocRem": true,
+    "TM1_LocStart": false,
+    "TM1_LocStop": true,
+    "TM1_SafIlk1": true,
+    "TM1_PrcIlk1": true,
+    "TM1_PrcIlk2": true,
+    "TM1_Perm1": true,
+    "TM1_Sim": false,
+    "TM1_OpMode": 0,
+    "TM1_FbTime": 5.0,
+    "TM1_FbLoss": 1.0,
+    "TM1_MaxStarts": 0,
+    "TM1_StartWin": 3600.0
+   }
+  },
+  {
+   "t": 80.4,
+   "set": {
+    "TS1_AutoCmd": false,
+    "TS1_RunFb": false,
+    "TS1_OvlOk": true,
+    "TS1_LocRem": true,
+    "TS1_LocStart": false,
+    "TS1_LocStop": true,
+    "TS1_ResetIn": false,
+    "TS1_SafIlk1": true,
+    "TS1_PrcIlk1": true,
+    "TS1_Perm1": true,
+    "TS1_Sim": false,
+    "TS1_OpMode": 0,
+    "TS1_FbTime": 5.0,
+    "TS1_FbLoss": 1.0,
+    "TS1_MaxStarts": 0,
+    "TS1_StartWin": 3600.0,
+    "TS1_AutoSpd": 100.0,
+    "TS1_SpdFb": 0.0,
+    "TS1_DrvOk": true,
+    "TS1_DrvReady": true,
+    "TS1_SpdMin": 20.0,
+    "TS1_SpdMax": 100.0,
+    "TS1_RampUp": 10.0,
+    "TS1_RampDn": 10.0,
+    "TS1_RampStop": false,
+    "TS1_SpdDevLim": 10.0,
+    "TS1_SpdDevTime": 10.0,
+    "TS1_AtSpdBand": 2.0,
+    "TS1_OpSpd": 50.0
+   }
+  },
+  {
+   "t": 80.4,
+   "set": {
+    "TZ1_AutoPos": 0.0,
+    "TZ1_PosFb": 0.0,
+    "TZ1_Ilk1": true,
+    "TZ1_Ilk2": true,
+    "TZ1_ResetIn": false,
+    "TZ1_Sim": false,
+    "TZ1_OpMode": 2,
+    "TZ1_FailPos": 0.0,
+    "TZ1_PosRate": 0.0,
+    "TZ1_DevLim": 10.0,
+    "TZ1_DevTime": 15.0,
+    "TZ1_SimLag": 2.0,
+    "TZ1_OpenLim": 95.0,
+    "TZ1_CloseLim": 5.0
+   }
+  },
+  {
+   "t": 80.5,
+   "set": {
+    "TA1_Raw": 4.0,
+    "TA1_Supp": false,
+    "TA1_Sim": false,
+    "TA1_FiltT": 2.0,
+    "TA1_LimHH": 90.0,
+    "TA1_LimH": 80.0,
+    "TA1_LimL": 20.0,
+    "TA1_LimLL": 10.0,
+    "TA1_Hyst": 1.0,
+    "TA1_DlyHL": 5.0,
+    "TA1_DlyHHLL": 2.0
+   }
+  },
+  {
+   "t": 80.5,
+   "set": {
+    "TA1_Raw": 16.0,
+    "TA1_FiltT": 0.0
+   }
+  },
+  {
+   "t": 81.1,
+   "set": {
+    "TA1_FiltT": 60.0
+   }
+  },
+  {
+   "t": 81.4,
+   "set": {
+    "TM1_OpReset": true,
+    "TS1_OpReset": true,
+    "TZ1_OpReset": true
+   }
+  },
+  {
+   "t": 81.4,
+   "set": {
+    "TM1_OpMode": 2,
+    "TM1_AutoCmd": false
+   }
+  },
+  {
+   "t": 81.5,
+   "set": {
+    "TS1_SpdDevLim": 0.0,
+    "TS1_RampUp": 50.0,
+    "TS1_AutoSpd": 80.0,
+    "TS1_SpdFb": 80.0,
+    "TS1_RunFb": true,
+    "TS1_OpMode": 2,
+    "TS1_AutoCmd": true
+   }
+  },
+  {
+   "t": 81.5,
+   "set": {
+    "TZ1_FailPos": 100.0,
+    "TZ1_PosRate": 1000.0,
+    "TZ1_PosFb": 100.0,
+    "TZ1_OpMode": 2
+   }
+  },
+  {
+   "t": 81.9,
+   "set": {
+    "TZ1_OpReset": true
+   }
+  },
+  {
+   "t": 82.2,
+   "set": {
+    "TZ1_AutoPos": 60.0,
+    "TZ1_PosFb": 60.0
+   }
+  },
+  {
+   "t": 82.3,
+   "set": {
+    "TZ1_PosRate": 2.0
+   }
+  },
+  {
+   "t": 83.1,
+   "set": {
+    "TP1_Pv": 50.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpMode": 1,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 0.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0,
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 83.2,
+   "set": {
+    "TP1_OpReset": true
+   }
+  },
+  {
+   "t": 83.2,
+   "set": {
+    "TP1_OpMode": 2,
+    "TP1_OpSp": 50.0
+   }
+  },
+  {
+   "t": 83.2,
+   "set": {
+    "TS1_OpMode": 1,
+    "TZ1_OpMode": 1
+   }
+  },
+  {
+   "t": 172.9,
+   "set": {
+    "TM1_AutoCmd": false,
+    "TM1_RunFb": false,
+    "TM1_OvlOk": true,
+    "TM1_LocRem": true,
+    "TM1_LocStart": false,
+    "TM1_LocStop": true,
+    "TM1_SafIlk1": true,
+    "TM1_PrcIlk1": true,
+    "TM1_PrcIlk2": true,
+    "TM1_Perm1": true,
+    "TM1_Sim": false,
+    "TM1_OpMode": 0,
+    "TM1_FbTime": 5.0,
+    "TM1_FbLoss": 1.0,
+    "TM1_MaxStarts": 0,
+    "TM1_StartWin": 3600.0
+   }
+  },
+  {
+   "t": 173.0,
+   "set": {
+    "TM1_OpReset": true
+   }
+  },
+  {
+   "t": 173.5,
+   "set": {
+    "TM1_Sim": true,
+    "TM1_OpMode": 1,
+    "TM1_MaxStarts": 0
+   }
+  },
+  {
+   "t": 204.2,
+   "set": {
+    "TM1_OpStop": true
+   }
+  }
+ ],
+ "samples": [
+  [
+   "probe",
+   0,
+   3000,
+   12.1,
+   121,
+   0
+  ],
+  [
+   "probe",
+   100000,
+   3000,
+   12.08,
+   121,
+   3
+  ],
+  [
+   "probe",
+   400000,
+   3000,
+   12.0,
+   120,
+   3
+  ],
+  {
+   "TZ1_PosRef": 60.0,
+   "t": 82.3
+  },
+  {
+   "TS1_SpdRef": 40.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.07729,
+   "LT01_PvMeas": 0.400001,
+   "t": 82.3
+  },
+  {
+   "TS1_SpdRef": 45.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.093028,
+   "LT01_PvMeas": 0.440001,
+   "t": 82.4
+  },
+  {
+   "TS1_SpdRef": 50.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.10995,
+   "LT01_PvMeas": 0.479999,
+   "t": 82.5
+  },
+  {
+   "TS1_SpdRef": 50.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.10995,
+   "LT01_PvMeas": 0.479999,
+   "t": 82.5
+  },
+  {
+   "TS1_SpdRef": 55.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.127998,
+   "LT01_PvMeas": 0.52,
+   "t": 82.6
+  },
+  {
+   "TS1_SpdRef": 60.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.147116,
+   "LT01_PvMeas": 0.560001,
+   "t": 82.7
+  },
+  {
+   "TS1_SpdRef": 65.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.167253,
+   "LT01_PvMeas": 0.600001,
+   "t": 82.8
+  },
+  {
+   "TS1_SpdRef": 70.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.188358,
+   "LT01_PvMeas": 0.639999,
+   "t": 82.9
+  },
+  {
+   "TS1_SpdRef": 70.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.188358,
+   "LT01_PvMeas": 0.639999,
+   "t": 82.9
+  },
+  {
+   "TS1_SpdRef": 75.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.210385,
+   "LT01_PvMeas": 0.68,
+   "t": 83.0
+  },
+  {
+   "TS1_SpdRef": 80.0,
+   "TS1_Fault": false,
+   "TZ1_PosRef": 60.0,
+   "TZ1_Out": 60.0,
+   "TZ1_Fault": false,
+   "TM1_RunCmd": false,
+   "TA1_Pv": 75.0,
+   "TA1_LL": false,
+   "LT01_Pv": 0.233288,
+   "LT01_PvMeas": 0.72,
+   "t": 83.1
+  },
+  [
+   "before",
+   {
+    "TP1_Sp": 50.0,
+    "TS1_SpdRef": 80.0,
+    "TZ1_PosRef": 60.0,
+    "TS1_OpSpd": 80.0,
+    "TZ1_OpPos": 60.0,
+    "t": 84.3
+   }
+  ]
+ ],
+ "restored": {
+  "RUN": false,
+  "MC_BUSY": 0,
+  "TM1_AutoCmd": false,
+  "TM1_RunFb": false,
+  "TM1_OvlOk": true,
+  "TM1_LocRem": true,
+  "TM1_LocStart": false,
+  "TM1_LocStop": true,
+  "TM1_SafIlk1": true,
+  "TM1_PrcIlk1": true,
+  "TM1_PrcIlk2": true,
+  "TM1_Perm1": true,
+  "TM1_Sim": false,
+  "TM1_OpMode": 0,
+  "TM1_FbTime": 5.0,
+  "TM1_FbLoss": 1.0,
+  "TM1_MaxStarts": 6,
+  "TM1_StartWin": 3600.0,
+  "TS1_AutoCmd": false,
+  "TS1_RunFb": false,
+  "TS1_OvlOk": true,
+  "TS1_LocRem": true,
+  "TS1_LocStart": false,
+  "TS1_LocStop": true,
+  "TS1_ResetIn": false,
+  "TS1_SafIlk1": true,
+  "TS1_PrcIlk1": true,
+  "TS1_Perm1": true,
+  "TS1_Sim": false,
+  "TS1_OpMode": 0,
+  "TS1_FbTime": 5.0,
+  "TS1_FbLoss": 1.0,
+  "TS1_MaxStarts": 6,
+  "TS1_StartWin": 3600.0,
+  "TS1_AutoSpd": 100.0,
+  "TS1_SpdFb": 0.0,
+  "TS1_DrvOk": true,
+  "TS1_DrvReady": true,
+  "TS1_SpdMin": 20.0,
+  "TS1_SpdMax": 100.0,
+  "TS1_RampUp": 10.0,
+  "TS1_RampDn": 10.0,
+  "TS1_RampStop": false,
+  "TS1_SpdDevLim": 10.0,
+  "TS1_SpdDevTime": 10.0,
+  "TS1_AtSpdBand": 2.0,
+  "TS1_OpSpd": 50.0,
+  "TZ1_AutoPos": 0.0,
+  "TZ1_PosFb": 0.0,
+  "TZ1_Ilk1": true,
+  "TZ1_Ilk2": true,
+  "TZ1_ResetIn": false,
+  "TZ1_Sim": false,
+  "TZ1_OpMode": 2,
+  "TZ1_FailPos": 0.0,
+  "TZ1_PosRate": 0.0,
+  "TZ1_DevLim": 10.0,
+  "TZ1_DevTime": 15.0,
+  "TZ1_SimLag": 2.0,
+  "TZ1_OpenLim": 95.0,
+  "TZ1_CloseLim": 5.0,
+  "TA1_Raw": 12.0,
+  "TA1_Supp": false,
+  "TA1_Sim": false,
+  "TA1_FiltT": 2.0,
+  "TA1_LimHH": 90.0,
+  "TA1_LimH": 80.0,
+  "TA1_LimL": 20.0,
+  "TA1_LimLL": 10.0,
+  "TA1_Hyst": 1.0,
+  "TA1_DlyHL": 5.0,
+  "TA1_DlyHHLL": 2.0,
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2027-01-01 05:21:07",
+ "build": "DEVLIB_044801 (OPCUA_VISIBILITY=all DEVLIB_REF=1); OPC UA server of the controller switched on for these tests",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "1d1e02474385",
+ "library": "devlib 2.0.0, blocks 76d700032f08"
+}

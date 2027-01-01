@@ -129,6 +129,7 @@ async def run(T):
 
 
 def main():
+    memtest.need_ua()
     T = tests.Test("A6M", " ".join(__doc__.split("Needs")[0].split()))
     T.save("RUN")
     err = None

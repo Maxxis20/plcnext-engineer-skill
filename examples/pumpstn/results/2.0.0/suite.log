@@ -1,0 +1,115 @@
+Run log of build PUMPSTN_222217 (sources 7c1b7de85b99, blocks 41c1f4b70659), tests.py P1..N3 then faults.py F1..F21. Numbers with five or more decimals were rounded to 4 decimals after the run, as the JSON records hold them (faults.py printed them unrounded then; it prints them as the records now); largest change 4.54e-05.
+22:25:58
+P1 PASS
+P2 PASS
+P3 PASS
+S1 PASS
+S2 PASS
+S3 PASS
+S4 PASS
+S5 PASS
+S6 PASS
+S7 PASS
+S8 PASS
+S9 PASS
+S10 PASS
+S11 PASS
+N1 PASS
+N2 PASS
+N3 PASS
+F1 PASS
+   ok  capacity warning or alarm in 5 dry days: expected none, got []
+   ok  Station 1 single readings (q_nom 34.7 l/s): expected 29.5..39.9, got 34.8..35.1 (551)
+   ok  Station 2 single readings (q_nom 55.4 l/s): expected 47.1..63.7, got 55.8..56.1 (550)
+   ok  Station 3 single readings (q_nom 58.3 l/s): expected 49.6..67.0, got 58.6..59.2 (551)
+F2 PASS
+   ok  storm reached: expected within 1 h, got 1215586
+   ok  inflow = pumped flow 45.8 l/s at 2.20 m for 2 h: frozen: expected never, got None
+   ok  transmitter frozen while the level falls: found: expected code 2, 3 or 4 within 1 h, got (2, 8505)
+F3 PASS
+   ok  Pump01 and Pump03 ran together: expected yes, got 19301
+   ok  lowest speed of Pump01 beside Pump03, 10 s after both run: expected >= 99 %, got 100.0
+   ok  Pump01 dry-run stops: expected 0, got 0
+F4 PASS
+   ok  Pump01 runs in reverse: expected within 1800 s, got 1238739
+   ok  Man in the reverse run, 10 s later: running, reverse: expected [False, False], got [False, False]
+   ok  operator's start in Man: running, reverse, speed: expected [True, False, 100], got [True, False, 100]
+F5 PASS
+   ok  starts per pump in 1 h with the high float stuck: expected <= 10 each, got [8, 7, 7]
+   ok  level stays below the weir: expected < 2.70 m, got 0.63
+   ok  high float alarm: expected active, got [('hifloat', 0, 1)]
+F6 PASS
+   ok  meter 0 for 4 h at 17 l/s: cleaning cycles, blocked: expected [[0, 0, 0], [False, False, False]], got [[0, 0, 0], [False, False, False]]
+   ok  meter alarm: expected fm among the alarms, got ['fm']
+   ok  meter back 30 min: its alarm: expected gone, got []
+F7 PASS
+   ok  alarm after 60 s without supply at the pumps: expected a priority 1 or 2 alarm, got [('psup', 0, 2)]
+   ok  no flow meter alarm for the supply loss: expected no fm, got ['psup']
+   ok  starts after the supply is back, s: expected 3 starts, first >= 55, then >= 25 apart, got [61, 91, 121]
+F8 PASS
+   ok  pumps running on the generator after two starts by hand: expected 1, got [False, False, True]
+   ok  two hand starts in one call on the generator for one pump: expected 1 running, got [False, True, False]
+F9 PASS
+   ok  priority-1 alarm: expected within 10 s, got 5
+F10 PASS
+   ok  (a) P1 Man 100 %, P2 level control 240 s: P1, P2 running, P2 dry-run stops: expected [True, True, 0], got [True, True, 0]
+   ok  (b) hold while P2 (VSD) and P3 (fixed) run: both ran, hold, P3 runs, P2 dry-run stops: expected [True, True, True, 0], got [True, True, True, 0]
+F11 PASS
+   ok  cleaning given up, fault code: expected not busy, fault 13, got [False, 13]
+   ok  another pump started: expected P2 or P3, got [0, 1, 0]
+F12 PASS
+   ok  Pump01 runs: expected within 600 s, got 1262731
+   ok  NaN in the flow meter for 30 s, Pump01 running on: NaN in any of 299 page values of Station 1: expected ['none', True], got [[], True]
+   ok  NaN in the pressure for 30 s, Pump01 running on: NaN in any of 299 page values of Station 1: expected ['none', True], got [[], True]
+   ok  NaN in the current Pump01 for 30 s, Pump01 running on: NaN in any of 299 page values of Station 1: expected ['none', True], got [[], True]
+   ok  NaN in the speed Pump01 for 30 s, Pump01 running on: NaN in any of 299 page values of Station 1: expected ['none', True], got [[], True]
+   ok  NaN in the transmitter for 30 s: NaN in any of 299 page values of Station 1: expected ['none', True], got [[], True]
+   ok  NaN written into S1_LStart1: expected keeps 1.2, got 1.2
+   ok  NaN written into S1_LStop: expected keeps 0.6, got 0.6
+   ok  NaN written into S1LIC_OpSp: expected keeps 0.9, got 0.9
+   ok  NaN written into S1P1_OpSpd: expected keeps 100.0, got 100.0
+   ok  NaN written into S1_PdHour: expected keeps 25.0, got 25.0
+   ok  NaN written into S1_LHigh: expected keeps 2.1, got 2.1
+   ok  an hour later: totals and signals are numbers: expected no NaN, got {'S1_M3Tot': 14153.6406, 'S1_KwhDay': 176.3452, 'S1_InDay': 1281.7533, 'S1_QInEst': 12.4869, 'S1LT_Pv': 1.0442, 'S1LIC_Out': 100.0}
+   ok  an hour later: pumps available: expected 3, got 3
+F13 PASS
+   ok  Pump01 rests, level 1.3 m: expected not running, got False
+   ok  Pump02 set to Auto: runs: expected within 15 s, got 0
+F14 PASS
+   ok  two pump-downs: (end code, level): expected (1, 0.35 +- 0.03) twice, got [(1, 0.349), (1, 0.348)]
+['CPU load (core 2): 0']
+F15 PASS
+   ok  overflow event running: expected within 3 h, got 1272485
+   ok  model clock after the warm start: expected 64869 s of day 14 (+- 120 s), got {'CLK': 64925, 'DAYNO': 14, 'Ovf': True, 'OvfVol': 12.0, 'OvN': 1}
+   ok  overflow event after the warm start: expected running, volume >= 10.7, got {'CLK': 64925, 'DAYNO': 14, 'Ovf': True, 'OvfVol': 12.0, 'OvN': 1}
+   ok  logged once, start before the warm start, volume: expected count 2, start < 64869, m3 >= 10.7, got [2, 64531, 12.0]
+F16 PASS
+   ok  meter at 0, inflow 30 l/s: not trusted: expected within 120 s, got 1
+   ok  meter alarm; no cleaning: expected ['fm', [0, 0, 0]], got [['fm'], [0, 0, 0]]
+   ok  level held, no transmitter fault: expected LtFault FALSE, 0.5..1.6 m, got [False, 0.9041]
+   ok  meter back 30 min: its alarm: expected gone, got []
+F17 PASS
+   ok  main almost shut 10 min (meter 0.00 l/s, true): meter alarm: expected never, got ['dry', 'nopump']
+   ok  main half shut 2 h, meter healthy: meter alarm: expected never, got ['dry', 'nopump', 'pdryf']
+   ok  meter trusted: expected True, got True
+   ok  then the meter at 0: not trusted: expected within 20 min, got 5
+F18 PASS
+   ok  overflow, level at the weir: expected within 3 h, got 1287279
+   ok  Pump02 tripped in the overflow, 1 h: transmitter fault codes: expected none (0 only), got [0]
+['CPU load (core 2): 0']
+F19 PASS
+   ok  link and transmitter alarms on: expected within 900 s, got 1292094
+   ok  acknowledged: expected both rows not unacknowledged, got [(1, 0, 'com', False, True, 23, 22), (1, 0, 'lt', False, True, 23, 17)]
+   ok  400 s after the warm start: the same two rows (time, acknowledged, active) at every poll: expected [(1, 0, 'com', False, True, 23, 22), (1, 0, 'lt', False, True, 23, 17)], got []
+F20 PASS
+   ok  transmitter dead, main almost shut, 15 min: transmitter alarm, no meter alarm: expected ['lt', 'no fm'], got ['hifloat', 'lt', 'ovf']
+   ok  meter trusted: expected True, got True
+   ok  held 2.0 m, true 0.6 m, Pump01 by hand into the almost shut main: polls while it ran, polls of them the meter not trusted, meter alarm: expected ['> 5', 0, 'no fm'], got [236, 0, ['dry', 'lofl', 'lt', 'nopump']]
+['CPU load (core 2): 0']
+F21 PASS
+   ok  100 parameters x 4: each kept its number: expected none changed, got []
+   ok  the program ran on (model time): expected > 1599 s, got 1600
+   ok  then 60 s: page values of Station 1 that are no number: expected none, got []
+   ok  NaN into the retained LStart1, then a warm start: runs, LStart1: expected 1.2, got 1.2
+SUITE-END
+00:54:56

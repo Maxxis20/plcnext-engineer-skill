@@ -32,7 +32,7 @@ from bench import bench, MODE                      # noqa: E402
 
 CFG = json.load(open(os.path.join(HERE, "loops.json")))
 LP = {lp["tag"]: lp for lp in CFG["loops"] + CFG.get("deadtime_loops", [])}
-RES = os.path.join(HERE, "results", MODE)
+RES = os.path.join(HERE, os.environ.get("PIDTUNE_RES") or os.path.join("results", MODE))   # PIDTUNE_RES: another folder under the example, e.g. results/2.0.0
 B = None
 
 

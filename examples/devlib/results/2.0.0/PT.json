@@ -1,0 +1,257 @@
+{
+ "test": "PT",
+ "what": "tracking: output = TrkVal; back to Auto without a jump",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Out = TrkVal",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "back without a jump",
+   "ok": true,
+   "value": 0.008335
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1557.5,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1557.8,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 55.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1558.4,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1558.9,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1560.0,
+   "set": {
+    "TP1_TrkVal": 30.0,
+    "TP1_TrkOn": true
+   }
+  },
+  {
+   "t": 1560.1,
+   "set": {
+    "TP1_TrkOn": false
+   }
+  },
+  {
+   "t": 1562.2,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TP1_Out": 40.083332,
+   "TP1_Trk": false,
+   "t": 1560.0
+  },
+  {
+   "TP1_Out": 30.0,
+   "TP1_Trk": true,
+   "t": 1560.1
+  },
+  {
+   "TP1_Out": 30.0,
+   "TP1_Trk": true,
+   "t": 1560.1
+  },
+  {
+   "TP1_Out": 30.0,
+   "TP1_Trk": false,
+   "t": 1560.2
+  },
+  {
+   "TP1_Out": 30.008333,
+   "TP1_Trk": false,
+   "t": 1560.3
+  },
+  {
+   "TP1_Out": 30.008333,
+   "TP1_Trk": false,
+   "t": 1560.3
+  },
+  {
+   "TP1_Out": 30.016666,
+   "TP1_Trk": false,
+   "t": 1560.4
+  },
+  {
+   "TP1_Out": 30.025,
+   "TP1_Trk": false,
+   "t": 1560.5
+  },
+  {
+   "TP1_Out": 30.033333,
+   "TP1_Trk": false,
+   "t": 1560.6
+  },
+  {
+   "TP1_Out": 30.041666,
+   "TP1_Trk": false,
+   "t": 1560.7
+  },
+  {
+   "TP1_Out": 30.041666,
+   "TP1_Trk": false,
+   "t": 1560.7
+  },
+  {
+   "TP1_Out": 30.049999,
+   "TP1_Trk": false,
+   "t": 1560.8
+  },
+  {
+   "TP1_Out": 30.058332,
+   "TP1_Trk": false,
+   "t": 1560.9
+  },
+  {
+   "TP1_Out": 30.066668,
+   "TP1_Trk": false,
+   "t": 1561.0
+  },
+  {
+   "TP1_Out": 30.066668,
+   "TP1_Trk": false,
+   "t": 1561.0
+  },
+  {
+   "TP1_Out": 30.075001,
+   "TP1_Trk": false,
+   "t": 1561.1
+  },
+  {
+   "TP1_Out": 30.083334,
+   "TP1_Trk": false,
+   "t": 1561.2
+  },
+  {
+   "TP1_Out": 30.091667,
+   "TP1_Trk": false,
+   "t": 1561.3
+  },
+  {
+   "TP1_Out": 30.091667,
+   "TP1_Trk": false,
+   "t": 1561.3
+  },
+  {
+   "TP1_Out": 30.1,
+   "TP1_Trk": false,
+   "t": 1561.4
+  },
+  {
+   "TP1_Out": 30.108334,
+   "TP1_Trk": false,
+   "t": 1561.5
+  },
+  {
+   "TP1_Out": 30.116667,
+   "TP1_Trk": false,
+   "t": 1561.6
+  },
+  {
+   "TP1_Out": 30.116667,
+   "TP1_Trk": false,
+   "t": 1561.6
+  },
+  {
+   "TP1_Out": 30.125,
+   "TP1_Trk": false,
+   "t": 1561.7
+  },
+  {
+   "TP1_Out": 30.133333,
+   "TP1_Trk": false,
+   "t": 1561.8
+  },
+  {
+   "TP1_Out": 30.141666,
+   "TP1_Trk": false,
+   "t": 1561.9
+  },
+  {
+   "TP1_Out": 30.141666,
+   "TP1_Trk": false,
+   "t": 1561.9
+  },
+  {
+   "TP1_Out": 30.15,
+   "TP1_Trk": false,
+   "t": 1562.0
+  },
+  {
+   "TP1_Out": 30.158333,
+   "TP1_Trk": false,
+   "t": 1562.1
+  }
+ ],
+ "restored": {
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2027-01-01 02:15:35",
+ "build": "DEVLIB_014552",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "6120fd6b175c",
+ "library": "devlib 2.0.0, blocks 1ffa35068b0a"
+}

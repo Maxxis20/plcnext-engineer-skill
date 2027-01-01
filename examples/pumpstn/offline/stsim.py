@@ -9,7 +9,8 @@ TO_INT / TO_DINT / TO_REAL / TO_LREAL, MIN, MAX, LIMIT, SEL, ABS, SIN, COS, ASIN
 As on the controller: AND / OR do NOT short-circuit (both sides are evaluated), array indexes are bound-checked,
 INT (16 bit) and DINT (32 bit) overflow raises. REAL is kept as a Python float (64 bit): the controller's 32 bit
 REAL is coarser, which is why the sources keep long sums as whole units plus a remainder.
-STSIM_F32=1 in the environment rounds every REAL operation and assignment to 32 bit, as on the controller (slow
+STSIM_F32=1 in the environment rounds every REAL operation and assignment, and a literal next to a REAL, to 32 bit, as
+on the controller (3000.0 * 0.001 = 3.0000002; the literal since 2026-12-31) (slow
 filters and integrals: ../../devlib/f32check.py, ../../dh-ex2/lagcheck.py); LREAL stays 64 bit, and REAL and LREAL
 do not mix without TO_REAL / TO_LREAL (a compile error there too).
 
@@ -44,6 +45,12 @@ def ftype(t, t2, where=""):
     if "ANYREAL" in s:
         return "ANYREAL"
     return t if t in INTS else t2
+
+
+def lit32(code, typ, other):
+    """a literal (ANYREAL) next to a REAL is a REAL on the controller: rounded to 32 bit in F32 mode
+    (3000.0 * 0.001 is 3.0000002 there; repaired 2026-12-31, the miss of commonbench-511fb2867067)"""
+    return "_f(%s)" % code if (F32 and typ == "ANYREAL" and other == "REAL") else code
 
 
 def r32(code, typ):
@@ -333,9 +340,13 @@ class Tr:
         if f == "ABS":
             return "abs(%s)" % cs[0], ts[0]
         if f in ("MIN", "MAX"):
-            return "_%s(%s)" % (f.lower(), ", ".join(cs)), num()
+            rt = num()
+            cs = [lit32(c, t, rt) for c, t in zip(cs, ts)]
+            return "_%s(%s)" % (f.lower(), ", ".join(cs)), rt
         if f == "LIMIT":
-            return "_min(_max(%s, %s), %s)" % (cs[1], cs[0], cs[2]), num()
+            rt = num()
+            cs = [lit32(c, t, rt) for c, t in zip(cs, ts)]
+            return "_min(_max(%s, %s), %s)" % (cs[1], cs[0], cs[2]), rt
         if f == "SEL":
             return "(%s if %s else %s)" % (cs[2], cs[0], cs[1]), (ts[1] if ts[1] != "ANYINT" else ts[2])
         m = {"SIN": "math.sin", "COS": "math.cos", "ASIN": "math.asin", "ACOS": "math.acos", "EXP": "_exp",
@@ -353,6 +364,7 @@ class Tr:
             c2, t2 = self.unary()
             rt = ftype(t, t2, "near %s" % self.ctx())
             real = rt in FLOATS
+            c, c2 = lit32(c, t, rt), lit32(c2, t2, rt)
             if op == "*":
                 c = r32("(%s * %s)" % (c, c2), rt)
             elif op == "/":
@@ -367,7 +379,9 @@ class Tr:
         while self.peek()[1] in ("+", "-"):
             op = self.take()[1]
             c2, t2 = self.term()
+            t0 = t
             t = ftype(t, t2, "near %s" % self.ctx())
+            c, c2 = lit32(c, t0, t), lit32(c2, t2, t)
             c = r32("(%s %s %s)" % (c, op, c2), t)
         return c, t
 
@@ -376,7 +390,9 @@ class Tr:
         ops = {"=": "==", "<>": "!=", "<": "<", ">": ">", "<=": "<=", ">=": ">="}
         if self.peek()[1] in ops:
             op = self.take()[1]
-            c2, _ = self.arith()
+            c2, t2 = self.arith()
+            ct = "REAL" if ("REAL" in (t, t2) and "LREAL" not in (t, t2)) else None
+            c, c2 = lit32(c, t, ct), lit32(c2, t2, ct)
             if op == ">=":                 # as PLCnext evaluates it: NOT (a < b), so a NaN gives TRUE (proven 2026-12-25)
                 return "(not (%s < %s))" % (c, c2), "BOOL"
             if op == "<=":                 # NOT (a > b): a NaN gives TRUE; <, >, = give FALSE and <> TRUE

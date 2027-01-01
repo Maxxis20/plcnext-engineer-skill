@@ -1,0 +1,28 @@
+{
+ "test": "P02",
+ "what": "the spare pump from one devices.json entry: there, Off, simulated, its faceplate copies follow",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "P02 exists, Off, Sim",
+   "ok": true,
+   "value": null
+  }
+ ],
+ "stimulus": [],
+ "samples": [
+  {
+   "P02_Mode": 0,
+   "P02_Sim": true,
+   "P02_RunCmd": false,
+   "t": 2975.5
+  }
+ ],
+ "restored": {},
+ "when": "2027-01-01 02:39:07",
+ "build": "DEVLIB_014552",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "6120fd6b175c",
+ "library": "devlib 2.0.0, blocks 1ffa35068b0a"
+}

@@ -1,0 +1,80 @@
+{
+ "test": "T11",
+ "what": "noise +- 0.3 % of span on the PV: h rises to 3 x noise, no half cycle shorter than L, result inside the T1 limits widened by a quarter (Ku 4.4..13.75, Tu 28.8..70 s)",
+ "bench": "controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "e746c1db",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2027-01-01 01:14",
+ "sources": "7ff5aca19661",
+ "library": "blocks 9ff787d45e2d",
+ "checks": [
+  {
+   "check": "Result",
+   "value": 4,
+   "limit": "= 4",
+   "pass": true
+  },
+  {
+   "check": "noise measured, % of span (0.3 injected)",
+   "value": 0.307,
+   "limit": "0.2..0.35",
+   "pass": true
+  },
+  {
+   "check": "h = 3 x the measured noise, %",
+   "value": 0.921,
+   "limit": "0.6..1.05",
+   "pass": true
+  },
+  {
+   "check": "no half cycle shorter than L = 10 s, shortest",
+   "value": 25.8,
+   "limit": "10.0..",
+   "pass": true
+  },
+  {
+   "check": "Ku",
+   "value": 5.779,
+   "limit": "4.4..13.75",
+   "pass": true
+  },
+  {
+   "check": "Tu, s",
+   "value": 52.733,
+   "limit": "28.8..70.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "STEP": 4,
+  "SEQ": 1234,
+  "KU": 5.779376,
+  "TU": 52.73333,
+  "AMP": 2.387661,
+  "HZ": 0.9205375,
+  "DZ": 10.0,
+  "OUT0": 49.96578,
+  "CYC": 4,
+  "HMIN": 25.8,
+  "J0": -9.917992,
+  "JB": 0.0,
+  "REASON": 0,
+  "REFUSED": 0,
+  "PKP": 1.806055,
+  "PTI": 116.0133,
+  "PTD": 0.0,
+  "RUNT": 254.1,
+  "RMAX": 62.83821,
+  "RMIN": 41.0003,
+  "KP": 2.0,
+  "TI": 120.0,
+  "TD": 0.0,
+  "NOISE": 0.3068458,
+  "CLAMP": false,
+  "DEAD": 13.05,
+  "NOTD": false
+ },
+ "verdict": "PASS"
+}

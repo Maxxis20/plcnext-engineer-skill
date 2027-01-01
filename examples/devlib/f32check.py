@@ -6,8 +6,11 @@ a unit of the last place of Y; an integral I := I + Kp * TS / Ti * e stops for s
 worse with a shorter cycle. These blocks keep that memory in an LREAL (LibAnalog zF, LibPid zI). The test runs one
 block alone at a 1 ms cycle (TS 0.001), every REAL operation rounded to 32 bit (STSIM_F32=1 in the runner):
 
-  F1 LibAnalog, FiltT 900 s, steady at 75 %, the input steps to 72 %: in 60 s the filter moves 0.19 % (exact first
-     order). In a REAL memory it does not move at all (the gap of 3 % is below the stall limit at 75 %).
+  F1 LibAnalog, FiltT 60 s (the largest from 2.0.0), steady at 75 %, the input steps to 74.9 %: in 60 s the filter
+     moves 0.063 % (exact first order). In a REAL memory it does not move at all (a gap of 0.1 % is below the stall
+     limit at 75 %). Changed in 2.0.0 because FiltT has a bound now (60 s), not after a miss: 1.x ran FiltT 900 s with a
+     step of 3 % (0.19 % in 60 s), which 2.0.0 runs as 60 s.
+  F1b the same at FiltT 900 s: it acts as 60 s, and ParLim shows it.
   F2 LibPid, Kp 1, Ti 900 s, Auto at 50 % output, a steady error of 1 %: in 60 s the output rises 0.067 %. With a
      REAL integral it stays at 50 %.
 
@@ -38,19 +41,22 @@ def check(name, ok, info=""):
 
 
 # ---- F1: LibAnalog filter, FiltT 900 s at 1 ms ----------------------------------------------------------------
-a = stsim.load(SRC, "LibAnalog")
-a.set(Raw=16.0, TS=TS, FiltT=900.0)                   # 4..20 mA -> 0..100 %: 75 %
-for _ in range(10):
-    a.run()
-p0 = a.v("Pv")
-a.set(Raw=4.0 + 0.72 * 16.0)                          # 72 %
 n = int(60.0 / TS)
-for _ in range(n):
-    a.run()
-want = (p0 - 72.0) * (1.0 - math.exp(-60.0 / 900.0))
-moved = p0 - a.v("Pv")
-check("F1 LibAnalog FiltT 900 s, TS 1 ms, 75 -> 72 %%: moves %.3f %% in 60 s (first order)" % want,
-      abs(moved - want) < 0.05 * want, "moved %.4f, Pv %.4f" % (moved, a.v("Pv")))
+for ft in (60.0, 900.0):
+    a = stsim.load(SRC, "LibAnalog")
+    a.set(Raw=16.0, TS=TS, FiltT=ft)                  # 4..20 mA -> 0..100 %: 75 %
+    for _ in range(10):
+        a.run()
+    p0 = a.v("Pv")
+    a.set(Raw=4.0 + 0.749 * 16.0)                     # 74.9 %
+    for _ in range(n):
+        a.run()
+    want = (p0 - 74.9) * (1.0 - math.exp(-60.0 / 60.0))
+    moved = p0 - a.v("Pv")
+    check("F1%s LibAnalog FiltT %g s, TS 1 ms, 75 -> 74.9 %%: moves %.4f %% in 60 s (first order, 60 s)%s"
+          % ("" if ft == 60.0 else "b", ft, want, "" if ft == 60.0 else ", ParLim"),
+          abs(moved - want) < 0.05 * want and (ft == 60.0 or a.v("ParLim")),
+          "moved %.5f, Pv %.5f, ParLim %s" % (moved, a.v("Pv"), a.v("ParLim")))
 
 # ---- F2: LibPid integral, Ti 900 s at 1 ms ---------------------------------------------------------------------
 c = stsim.load(SRC, "LibPid")

@@ -1,0 +1,51 @@
+{
+ "test": "T10",
+ "what": "PV bad in mid-test -> Aborted 'PV bad', the PID's own bad-value action rules (BadAct 0: hold)",
+ "bench": "controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "e746c1db",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2027-01-01 01:13",
+ "sources": "7ff5aca19661",
+ "library": "blocks 9ff787d45e2d",
+ "checks": [
+  {
+   "check": "Aborted",
+   "value": 9,
+   "limit": "= 9",
+   "pass": true
+  },
+  {
+   "check": "reason 2 PV bad",
+   "value": 2,
+   "limit": "= 2",
+   "pass": true
+  },
+  {
+   "check": "the tuner no longer drives",
+   "value": false,
+   "limit": "= False",
+   "pass": true
+  },
+  {
+   "check": "the PID holds its output (BadAct 0) for 20 s, change %",
+   "value": 0.0,
+   "limit": "..0.001",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "abort": {
+   "A_STEP": 9,
+   "A_REASON": 2,
+   "A_TRK": false,
+   "A_OUT": 49.84467
+  },
+  "after_20s": {
+   "A_OUT": 49.84467,
+   "A_TRK": false
+  }
+ },
+ "verdict": "PASS"
+}

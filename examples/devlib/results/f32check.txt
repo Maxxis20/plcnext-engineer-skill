@@ -1,3 +1,7 @@
-ok   F1 LibAnalog FiltT 900 s, TS 1 ms, 75 -> 72 %: moves 0.193 % in 60 s (first order) moved 0.1935, Pv 74.8065
+made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+ok   F1 LibAnalog FiltT 60 s, TS 1 ms, 75 -> 74.9 %: moves 0.0632 % in 60 s (first order, 60 s) moved 0.06321, Pv 74.93679, ParLim False
+ok   F1b LibAnalog FiltT 900 s, TS 1 ms, 75 -> 74.9 %: moves 0.0632 % in 60 s (first order, 60 s), ParLim moved 0.06321, Pv 74.93679, ParLim True
 ok   F2 LibPid Kp 1, Ti 900 s, TS 1 ms, error 1 %: output rises 0.0667 % in 60 s rose 0.06667, Out 50.06668 (from 50.00001)
+ok   F3 LibMotor start age at TS 1 ms, 32 760 s + 60 s: 32820 s, the start is free again (window 32 800 s) age 32820.000, StartInh False
+ok   F3 LibMotorVsd start age at TS 1 ms, 32 760 s + 60 s: 32820 s, the start is free again (window 32 800 s) age 32820.000, StartInh False
 0 failed

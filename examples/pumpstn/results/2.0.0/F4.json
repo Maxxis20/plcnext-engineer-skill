@@ -1,0 +1,48 @@
+{
+ "test": "F4",
+ "doc": "Man pressed during the reverse run of a cleaning: the pump stops; the operator's next start is forwards",
+ "build": "PUMPSTN_222217",
+ "backend": "controller",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "date": "2026-12-31 23:51",
+ "sources": "7c1b7de85b99",
+ "library": "blocks 41c1f4b70659",
+ "wall_s": 58.3,
+ "model_s": 298,
+ "pass": true,
+ "checks": [
+  {
+   "name": "Pump01 runs in reverse",
+   "expected": "within 1800 s",
+   "got": 1238739,
+   "ok": true
+  },
+  {
+   "name": "Man in the reverse run, 10 s later: running, reverse",
+   "expected": [
+    false,
+    false
+   ],
+   "got": [
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "name": "operator's start in Man: running, reverse, speed",
+   "expected": [
+    true,
+    false,
+    100
+   ],
+   "got": [
+    true,
+    false,
+    100
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

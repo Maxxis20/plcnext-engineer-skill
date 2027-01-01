@@ -19,7 +19,11 @@ def published(ex, names=None):
     b = os.environ.get("BEFORE")
     if b:
         return os.path.join(b, ex, "src"), os.environ.get("BEFORE_NAME", "the version before")
-    rev = os.environ.get("REV", "5a46fc4")
+    rev = os.environ.get("REV")
+    if not rev:                                     # the public commit id, else the tag pub-<id> (the same tree)
+        rev = "5a46fc4"
+        if subprocess.run(["git", "cat-file", "-e", rev + "^{commit}"], cwd=HERE, capture_output=True).returncode:
+            rev = "pub-5a46fc4"
     top = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], cwd=HERE, text=True).strip()
     rel = os.path.relpath(os.path.join(HERE, "..", ex, "src"), top)
     d = tempfile.mkdtemp(prefix="before-")

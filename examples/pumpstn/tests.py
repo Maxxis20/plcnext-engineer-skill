@@ -30,6 +30,7 @@ import model                                         # noqa: E402
 
 RES = os.environ.get("PUMPSTN_RES") or os.path.join(HERE, "results")
 BUILD = os.environ.get("PUMPSTN_BUILD", "unknown")
+CONTROLLER = os.environ.get("PUMPSTN_CONTROLLER", "")   # the controller of the run: model, firmware (every record names it)
 CLOCK = ["MT", "CLK", "CLKS", "DAYNO"]
 PAUSE = 0.02                                          # s wall between two reads
 STATIONS = json.load(open(os.path.join(HERE, "stations.json")))
@@ -1322,7 +1323,7 @@ def run_test(name):
     ok = bool(r.checks) and all(c["ok"] for c in r.checks)
     mt0 = snap0.get(snap_st[0], {}).get("MT")
     mt1 = snap1.get(snap_st[0], {}).get("MT")
-    res = {"test": name, "build": BUILD, **built(), "pass": ok, "doc": r.doc, "start": start,
+    res = {"test": name, "build": BUILD, "controller": CONTROLLER, **built(), "pass": ok, "doc": r.doc, "start": start,
            "end": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "model_s": (mt1 - mt0) if (mt0 is not None and mt1 is not None) else None, "warp": r.warps,
            "checks": r.checks, "notes": r.notes, "values": rnd(r.values),

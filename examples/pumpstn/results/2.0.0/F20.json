@@ -1,0 +1,54 @@
+{
+ "test": "F20",
+ "doc": "a dead transmitter and an almost shut main together: the flow meter is not blamed from the pressure",
+ "build": "PUMPSTN_222217",
+ "backend": "controller",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "date": "2027-01-01 00:26",
+ "sources": "7c1b7de85b99",
+ "library": "blocks 41c1f4b70659",
+ "wall_s": 253.3,
+ "model_s": 1397,
+ "pass": true,
+ "checks": [
+  {
+   "name": "transmitter dead, main almost shut, 15 min: transmitter alarm, no meter alarm",
+   "expected": [
+    "lt",
+    "no fm"
+   ],
+   "got": [
+    "hifloat",
+    "lt",
+    "ovf"
+   ],
+   "ok": true
+  },
+  {
+   "name": "meter trusted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "name": "held 2.0 m, true 0.6 m, Pump01 by hand into the almost shut main: polls while it ran, polls of them the meter not trusted, meter alarm",
+   "expected": [
+    "> 5",
+    0,
+    "no fm"
+   ],
+   "got": [
+    236,
+    0,
+    [
+     "dry",
+     "lofl",
+     "lt",
+     "nopump"
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

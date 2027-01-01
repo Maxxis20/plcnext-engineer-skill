@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Known fault of the run hours (LibMotor, LibMotorVsd): a call pays out at most one second of run time, so with a
-given TS above 1 s the run hours run slow by the factor TS (TS is taken up to 60 s). With TS up to 1 s they are right.
+"""Run hours with a given TS (LibMotor, LibMotorVsd). The blocks published as 1.x pay out at most one second of run
+time per call, so with a given TS above 1 s their run hours run slow by the factor TS (their known fault; record
+results/runhours-1.x.txt). 2.0.0 pays whole seconds: the rows are the true run time (results/runhours.txt).
 Offline on the blocks of src/ (the ST runner of the pump station): the motor running (Auto, feedback on), TS given,
 the run hours after 100 calls beside the true run time, 100 x TS.
 

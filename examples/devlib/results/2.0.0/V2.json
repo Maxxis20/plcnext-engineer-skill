@@ -1,0 +1,337 @@
+{
+ "test": "V2",
+ "what": "Man open, Ilk2 0, then 1: fail position in one cycle, FirstOut 2; stays until OpOpen",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "fail position in the cycle the interlock is seen, or the next (cycles counted in the controller)",
+   "ok": true,
+   "value": 0
+  },
+  {
+   "check": "solenoid de-energised",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "FirstOut 2",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "stays at the fail position",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "OpOpen opens",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TV1_AutoCmd",
+    "TV1_Ilk1",
+    "TV1_Ilk2",
+    "TV1_OpMode",
+    "TV1_Sim",
+    "TV1_TravTime",
+    "TV1_ZSC",
+    "TV1_ZSO"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 707.1,
+   "set": {
+    "TV1_AutoCmd": false,
+    "TV1_ZSO": false,
+    "TV1_ZSC": true,
+    "TV1_Ilk1": true,
+    "TV1_Ilk2": true,
+    "TV1_Sim": false,
+    "TV1_OpMode": 2,
+    "TV1_TravTime": 15.0
+   }
+  },
+  {
+   "t": 707.1,
+   "set": {
+    "TV1_OpReset": true
+   }
+  },
+  {
+   "t": 707.7,
+   "set": {
+    "TV1_OpMode": 1
+   }
+  },
+  {
+   "t": 707.7,
+   "set": {
+    "TV1_OpOpen": true
+   }
+  },
+  {
+   "t": 707.8,
+   "set": {
+    "TV1_ZSC": false,
+    "TV1_ZSO": true
+   }
+  },
+  {
+   "t": 708.9,
+   "set": {
+    "SW_SEL": 5,
+    "SW_DONE": false
+   }
+  },
+  {
+   "t": 709.2,
+   "set": {
+    "SW_ARM": true
+   }
+  },
+  {
+   "t": 709.2,
+   "set": {
+    "TV1_Ilk2": false
+   }
+  },
+  {
+   "t": 709.3,
+   "set": {
+    "SW_SEL": 0
+   }
+  },
+  {
+   "t": 709.3,
+   "set": {
+    "TV1_ZSO": false,
+    "TV1_ZSC": true
+   }
+  },
+  {
+   "t": 709.3,
+   "set": {
+    "TV1_Ilk2": true
+   }
+  },
+  {
+   "t": 712.4,
+   "set": {
+    "TV1_OpOpen": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TV1_Out": false,
+   "t": 707.7
+  },
+  {
+   "TV1_Out": true,
+   "t": 707.8
+  },
+  {
+   "SW_DONE": true,
+   "SW_N": 0,
+   "t": 709.3
+  },
+  {
+   "TV1_Out": false,
+   "t": 709.4
+  },
+  {
+   "TV1_Out": false,
+   "t": 709.5
+  },
+  {
+   "TV1_Out": false,
+   "t": 709.5
+  },
+  {
+   "TV1_Out": false,
+   "t": 709.6
+  },
+  {
+   "TV1_Out": false,
+   "t": 709.7
+  },
+  {
+   "TV1_Out": false,
+   "t": 709.7
+  },
+  {
+   "TV1_Out": false,
+   "t": 709.8
+  },
+  {
+   "TV1_Out": false,
+   "t": 709.9
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.0
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.0
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.1
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.2
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.3
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.3
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.4
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.5
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.6
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.6
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.7
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.8
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.8
+  },
+  {
+   "TV1_Out": false,
+   "t": 710.9
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.0
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.1
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.1
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.2
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.3
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.3
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.4
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.5
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.6
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.6
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.7
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.8
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.9
+  },
+  {
+   "TV1_Out": false,
+   "t": 711.9
+  },
+  {
+   "TV1_Out": false,
+   "t": 712.0
+  },
+  {
+   "TV1_Out": false,
+   "t": 712.1
+  },
+  {
+   "TV1_Out": false,
+   "t": 712.2
+  },
+  {
+   "TV1_Out": false,
+   "t": 712.2
+  },
+  {
+   "TV1_Out": false,
+   "t": 712.3
+  },
+  {
+   "TV1_Out": false,
+   "t": 712.4
+  },
+  {
+   "TV1_Out": false,
+   "t": 712.5
+  },
+  {
+   "TV1_Out": true,
+   "t": 712.6
+  }
+ ],
+ "restored": {
+  "TV1_AutoCmd": false,
+  "TV1_ZSO": false,
+  "TV1_ZSC": true,
+  "TV1_Ilk1": true,
+  "TV1_Ilk2": true,
+  "TV1_Sim": false,
+  "TV1_OpMode": 2,
+  "TV1_TravTime": 15.0
+ },
+ "when": "2027-01-01 02:01:25",
+ "build": "DEVLIB_014552",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "6120fd6b175c",
+ "library": "devlib 2.0.0, blocks 1ffa35068b0a"
+}

@@ -1,0 +1,38 @@
+Controller and builds of the records in this folder
+
+The controller: every record of this folder was made on a Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp
+26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1): the same type,
+another host and another firmware patch. Every record names it in its "controller" field, and the build, sources and
+blocks the controller itself reports (M.SRCID, M.LIBID, read over REST before the run) in its "build", "sources" and
+"library" fields.
+
+The builds (sources / blocks as the controller reports them):
+
+- DEVLIB_014552, the plant build, sources 6120fd6b175c, blocks 1ffa35068b0a (the shipped ones), 2027-01-01 01:50 to
+  02:56. Records: the 71 of the suite (tests.py all, 01:50 to 02:53, tests.log): 70 pass, A4B.json fails; A4C.json
+  says pass, but its warm start did not happen (t 524.5 s after it, more than 438.7 s before it), so its warm-start
+  part is void; its record is rerun-warmstart/A4C.json. A4B-rerun.json (02:56): A4B alone, pass; its start is shown
+  by the drop of t only (583.7 s before, 23.5 s after), it ran before the T_BIG proof existed.
+- DEVLIB_043207, the plant build again, the same sources 6120fd6b175c and blocks 1ffa35068b0a, with tests.py's
+  restart proof (T_BIG 11.0 before a warm start, its initial 10.0 after), 04:35 to 04:46. Records:
+  rerun-warmstart/A4B.json and rerun-warmstart/A4C.json, both pass, T_BIG 10.0 after each of the three starts
+  (rerun-warmstart/tests.log). warmstart-expect.txt is the expectation, written before this run.
+- DEVLIB_044801, the test build OPCUA_VISIBILITY=all DEVLIB_REF=1, sources 1d1e02474385, blocks 76d700032f08,
+  04:54 to 05:21 (the controller's OPC UA server on from 04:48 to 05:22). Records: SBS, JMP, WRI, WRN, WR2, WRT
+  (ua.log), A4D, A6M (ua2.log), 8, all pass; A4D's warm start shown by T_BIG.
+- DEVLIB_214029, the control build, sources aa39083c0512, blocks 3de8e5d0b9ad, 2026-12-31 21:46. Record: WRTC
+  (wrtc.log), which must fail and does; the README says what it measured. Its blocks are from before the repair of
+  the step and before the repair of the run hours; it was never published. Neither repair changes what it is there
+  to show, so it was not made again.
+
+Counts: 81 JSON in this folder = 71 (suite) + 1 (A4B-rerun) + 8 (OPC UA) + 1 (WRTC), plus 2 in rerun-warmstart/.
+The logs and the failures they hold: tests.log holds A4B's failure; wrtc.log holds WRTC's, as it must; ua.log,
+ua2.log and rerun-warmstart/tests.log hold none.
+
+Why the fingerprints differ from the shipped ones (sources 6120fd6b175c, blocks 1ffa35068b0a): a test build adds its
+test programs to the same src (the OPC UA build also the plain law LibPidRef, which counts in the blocks
+fingerprint), so its sources, and where a block is added its blocks, are its own; the library blocks in it are the
+shipped ones. recordcheck.py builds each test build again from the shipped src and compares the fingerprints.
+
+Not shipped: the controller records of the 2.0.0 builds from before the repair of the run hours (DEVLIB_184932 and
+the builds of the same day) and from before the repair of the step.

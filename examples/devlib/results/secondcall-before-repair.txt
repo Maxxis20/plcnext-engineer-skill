@@ -1,0 +1,31 @@
+secondcall.py on the sources of the 2.0.0 candidate before its repair (never published; sources 22a854723c9d, blocks 475b9acdb7fa, the build checked first): the rows were written before the repair, and 14 of them fail here as they must. Kept as the proof that the rows see the faults they were written for.
+
+secondcall.py on src
+  FAIL Q1 LibPid 0.1 s task: zCyc 0, then 0.1 in every call got [0.0, 1.0, 0.1, 0.1, 0.1, 0.1]
+  ok   Q1 LibPid 0.1 s task: ParLim never got [0, 0, 0, 0, 0, 0]
+  FAIL Q2 LibPid 0.06 s task: zCyc 0, then 0.06 in every call got [0.0, 1.0, 0.06, 0.06, 0.06, 0.06]
+  ok   Q2 LibPid 0.06 s task: ParLim never got [0, 0, 0, 0, 0, 0]
+  FAIL Q2 LibPid 0.5 s task: zCyc 0, then 0.5 in every call got [0.0, 1.0, 0.5, 0.5, 0.5, 0.5]
+  ok   Q2 LibPid 0.5 s task: ParLim never got [0, 0, 0, 0, 0, 0]
+  ok   Q2 LibPid 1 s task: zCyc 0, then 1 in every call got [0.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  ok   Q2 LibPid 1 s task: ParLim never got [0, 0, 0, 0, 0, 0]
+  FAIL Q2 LibPid 2 s task: zCyc 0, then 2 in every call got [0.0, 1.0, 2.0, 2.0, 2.0, 2.0]
+  ok   Q2 LibPid 2 s task: ParLim never got [0, 0, 0, 0, 0, 0]
+  FAIL Q3 LibPid second call 5 s after the first: counts 5 s got [0.0, 1.0, 0.1, 0.1]
+  FAIL Q3 LibPid second call 40 s after the first: counts 30 s got [0.0, 1.0, 0.1, 0.1]
+  FAIL Q4 LibMotor 0.1 s task, FbTime 1.0: fault 1..1.1 s after the command got 0.2 s
+  FAIL Q4 LibMotor 0.1 s task, FbLoss 0.5: ParLim never got ParLim in calls [2]
+  ok   Q4 LibMotor 0.5 s task, FbTime 1.0: fault 1..1.5 s after the command got 1.0 s
+  ok   Q4 LibMotor 0.5 s task, FbLoss 1: ParLim never got ParLim in calls []
+  FAIL Q6 LibPid 0.1 s task, a pause of 0.4 s counts 0.4 s got [0.1, 1.0, 0.1]
+  ok   Q6 LibPid 0.1 s task, a pause of 5 s counts 1 s got [0.1, 1.0, 0.1]
+  ok   Q6 LibPid 2 s task, a pause of 9 s counts 2 s got [2.0, 2.0, 2.0]
+  FAIL Q6 LibMotor 0.1 s task, a pause of 0.4 s 0.3 s after the command, FbTime 1.0: fault not before 1.0 s got 0.8 s
+  FAIL Q5 LibPid both copies ahead: the step is not negative got zCyc -863999.9
+  FAIL Q5 LibPid both copies ahead: Out moves no more than in one usual call (0.0067) got 49.6733 -> 100.0000
+  ok   Q5 LibPid after it: 0.1 s per call again got [0.1, 0.1, 0.1, 0.1, 0.1]
+  FAIL Q5 LibTotal both copies ahead: Total does not go down and grows at most 300 units got 59.000 -> -8639940.000
+  FAIL Q5 LibTotal both copies ahead: TotalDay does not go down and grows at most 300 units got 59.000 -> -8639940.000
+14 failed
+
+The rows Q1..Q6 of this record are named K1..K6 in secondcall.py since the next commit (the suite of tests.py has its own Q1..Q6); nothing else changed.

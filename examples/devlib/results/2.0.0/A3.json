@@ -1,0 +1,387 @@
+{
+ "test": "A3",
+ "what": "91 for 1.5 s: no HH; then Supp 1 and 91 for 3 s: HH 1 without AlmHH",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "no HH after 1.5 s",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "HH 1",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "no AlmHH",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TA1_DlyHHLL",
+    "TA1_DlyHL",
+    "TA1_FiltT",
+    "TA1_Hyst",
+    "TA1_LimH",
+    "TA1_LimHH",
+    "TA1_LimL",
+    "TA1_LimLL",
+    "TA1_Raw",
+    "TA1_Sim",
+    "TA1_Supp"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 832.1,
+   "set": {
+    "TA1_Raw": 12.0,
+    "TA1_Supp": false,
+    "TA1_Sim": false,
+    "TA1_FiltT": 0.0,
+    "TA1_LimHH": 90.0,
+    "TA1_LimH": 80.0,
+    "TA1_LimL": 20.0,
+    "TA1_LimLL": 10.0,
+    "TA1_Hyst": 1.0,
+    "TA1_DlyHL": 5.0,
+    "TA1_DlyHHLL": 2.0
+   }
+  },
+  {
+   "t": 832.1,
+   "set": {
+    "TA1_OpReset": true
+   }
+  },
+  {
+   "t": 833.2,
+   "set": {
+    "TA1_Raw": 18.56
+   }
+  },
+  {
+   "t": 834.7,
+   "set": {
+    "TA1_Raw": 12.0
+   }
+  },
+  {
+   "t": 835.3,
+   "set": {
+    "TA1_Supp": true,
+    "TA1_Raw": 18.56
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TA1_HH": false,
+   "t": 833.2
+  },
+  {
+   "TA1_HH": false,
+   "t": 833.3
+  },
+  {
+   "TA1_HH": false,
+   "t": 833.4
+  },
+  {
+   "TA1_HH": false,
+   "t": 833.4
+  },
+  {
+   "TA1_HH": false,
+   "t": 833.5
+  },
+  {
+   "TA1_HH": false,
+   "t": 833.6
+  },
+  {
+   "TA1_HH": false,
+   "t": 833.7
+  },
+  {
+   "TA1_HH": false,
+   "t": 833.7
+  },
+  {
+   "TA1_HH": false,
+   "t": 833.8
+  },
+  {
+   "TA1_HH": false,
+   "t": 833.9
+  },
+  {
+   "TA1_HH": false,
+   "t": 834.0
+  },
+  {
+   "TA1_HH": false,
+   "t": 834.0
+  },
+  {
+   "TA1_HH": false,
+   "t": 834.1
+  },
+  {
+   "TA1_HH": false,
+   "t": 834.2
+  },
+  {
+   "TA1_HH": false,
+   "t": 834.3
+  },
+  {
+   "TA1_HH": false,
+   "t": 834.3
+  },
+  {
+   "TA1_HH": false,
+   "t": 834.4
+  },
+  {
+   "TA1_HH": false,
+   "t": 834.5
+  },
+  {
+   "TA1_HH": false,
+   "t": 834.5
+  },
+  {
+   "TA1_HH": false,
+   "t": 834.6
+  },
+  {
+   "TA1_HH": false,
+   "t": 834.7
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 835.3
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 835.4
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 835.5
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 835.6
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 835.6
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 835.7
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 835.8
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 835.9
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.0
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.0
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.1
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.2
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.3
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.3
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.4
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.5
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.6
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.6
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.7
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.8
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.9
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 836.9
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 837.0
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 837.1
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 837.1
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 837.2
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 837.3
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 837.4
+  },
+  {
+   "TA1_HH": false,
+   "TA1_AlmHH": false,
+   "t": 837.4
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 837.5
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 837.6
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 837.7
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 837.8
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 837.8
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 837.9
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 838.0
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 838.1
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 838.1
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 838.2
+  },
+  {
+   "TA1_HH": true,
+   "TA1_AlmHH": false,
+   "t": 838.3
+  }
+ ],
+ "restored": {
+  "TA1_Raw": 12.0,
+  "TA1_Supp": false,
+  "TA1_Sim": false,
+  "TA1_FiltT": 2.0,
+  "TA1_LimHH": 90.0,
+  "TA1_LimH": 80.0,
+  "TA1_LimL": 20.0,
+  "TA1_LimLL": 10.0,
+  "TA1_Hyst": 1.0,
+  "TA1_DlyHL": 5.0,
+  "TA1_DlyHHLL": 2.0
+ },
+ "when": "2027-01-01 02:03:30",
+ "build": "DEVLIB_014552",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "6120fd6b175c",
+ "library": "devlib 2.0.0, blocks 1ffa35068b0a"
+}

@@ -1,0 +1,58 @@
+{
+ "test": "F6",
+ "doc": "the flow meter reads 0: no cleaning of healthy pumps, none blocked; an alarm for the meter; it clears",
+ "build": "PUMPSTN_222217",
+ "backend": "controller",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "date": "2026-12-31 23:56",
+ "sources": "7c1b7de85b99",
+ "library": "blocks 41c1f4b70659",
+ "wall_s": 155.4,
+ "model_s": 16218,
+ "pass": true,
+ "checks": [
+  {
+   "name": "meter 0 for 4 h at 17 l/s: cleaning cycles, blocked",
+   "expected": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "got": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "meter alarm",
+   "expected": "fm among the alarms",
+   "got": [
+    "fm"
+   ],
+   "ok": true
+  },
+  {
+   "name": "meter back 30 min: its alarm",
+   "expected": "gone",
+   "got": [],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

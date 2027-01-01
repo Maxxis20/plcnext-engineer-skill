@@ -1,0 +1,217 @@
+{
+ "test": "A6",
+ "what": "limited parameters are shown: limits out of order, RawHi = RawLo; OpReset during a wire break keeps the last good value",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "limits in order: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "LimH above LimHH: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "LimLL above LimL: ParLim",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "RawHi = RawLo: ParLim, value = EuLo",
+   "ok": true,
+   "value": {
+    "TA1_ParLim": true,
+    "TA1_Status": 1024,
+    "TA1_Pv": 0.0,
+    "t": 866.2
+   }
+  },
+  {
+   "check": "back in range: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "OpReset during the wire break: Pv still the last good value 50, bad, acknowledged",
+   "ok": true,
+   "value": {
+    "TA1_Pv": 50.0,
+    "TA1_Bad": true,
+    "TA1_Unack": false,
+    "t": 869.0
+   }
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TA1_DlyHHLL",
+    "TA1_DlyHL",
+    "TA1_FiltT",
+    "TA1_Hyst",
+    "TA1_LimH",
+    "TA1_LimHH",
+    "TA1_LimL",
+    "TA1_LimLL",
+    "TA1_Raw",
+    "TA1_RawHi",
+    "TA1_Sim",
+    "TA1_Supp"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 862.9,
+   "set": {
+    "TA1_Raw": 12.0,
+    "TA1_Supp": false,
+    "TA1_Sim": false,
+    "TA1_FiltT": 0.0,
+    "TA1_LimHH": 90.0,
+    "TA1_LimH": 80.0,
+    "TA1_LimL": 20.0,
+    "TA1_LimLL": 10.0,
+    "TA1_Hyst": 1.0,
+    "TA1_DlyHL": 5.0,
+    "TA1_DlyHHLL": 2.0
+   }
+  },
+  {
+   "t": 863.0,
+   "set": {
+    "TA1_OpReset": true
+   }
+  },
+  {
+   "t": 864.5,
+   "set": {
+    "TA1_LimH": 95.0
+   }
+  },
+  {
+   "t": 865.1,
+   "set": {
+    "TA1_LimH": 80.0,
+    "TA1_LimLL": 25.0
+   }
+  },
+  {
+   "t": 865.7,
+   "set": {
+    "TA1_LimLL": 10.0,
+    "TA1_RawHi": 4.0
+   }
+  },
+  {
+   "t": 866.2,
+   "set": {
+    "TA1_RawHi": 20.0
+   }
+  },
+  {
+   "t": 867.8,
+   "set": {
+    "TA1_Raw": 3.0
+   }
+  },
+  {
+   "t": 868.4,
+   "set": {
+    "TA1_OpReset": true
+   }
+  },
+  {
+   "t": 869.0,
+   "set": {
+    "TA1_Raw": 12.0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TA1_ParLim": false,
+   "TA1_Status": 0,
+   "TA1_Pv": 50.0,
+   "t": 864.5
+  },
+  {
+   "TA1_ParLim": true,
+   "TA1_Status": 1024,
+   "TA1_Pv": 50.0,
+   "t": 865.1
+  },
+  {
+   "TA1_ParLim": true,
+   "TA1_Status": 1024,
+   "TA1_Pv": 50.0,
+   "t": 865.7
+  },
+  {
+   "TA1_ParLim": true,
+   "TA1_Status": 1024,
+   "TA1_Pv": 0.0,
+   "t": 866.2
+  },
+  {
+   "TA1_ParLim": false,
+   "TA1_Status": 0,
+   "TA1_Pv": 50.0,
+   "t": 866.8
+  },
+  {
+   "TA1_Bad": false,
+   "t": 867.9
+  },
+  {
+   "TA1_Bad": false,
+   "t": 867.9
+  },
+  {
+   "TA1_Bad": false,
+   "t": 868.0
+  },
+  {
+   "TA1_Bad": false,
+   "t": 868.1
+  },
+  {
+   "TA1_Bad": false,
+   "t": 868.2
+  },
+  {
+   "TA1_Bad": false,
+   "t": 868.2
+  },
+  {
+   "TA1_Bad": false,
+   "t": 868.3
+  },
+  {
+   "TA1_Bad": true,
+   "t": 868.4
+  }
+ ],
+ "restored": {
+  "TA1_RawHi": 20.0,
+  "TA1_Raw": 12.0,
+  "TA1_Supp": false,
+  "TA1_Sim": false,
+  "TA1_FiltT": 2.0,
+  "TA1_LimHH": 90.0,
+  "TA1_LimH": 80.0,
+  "TA1_LimL": 20.0,
+  "TA1_LimLL": 10.0,
+  "TA1_Hyst": 1.0,
+  "TA1_DlyHL": 5.0,
+  "TA1_DlyHHLL": 2.0
+ },
+ "when": "2027-01-01 02:04:01",
+ "build": "DEVLIB_014552",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "6120fd6b175c",
+ "library": "devlib 2.0.0, blocks 1ffa35068b0a"
+}

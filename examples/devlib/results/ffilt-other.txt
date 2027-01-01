@@ -1,0 +1,90 @@
+made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+    DIFFERS fault2 FiltT 2 0.5 s () new:1s:raw:F1: 1.84
+    DIFFERS fault2 FiltT 2 0.5 s () new:1s:raw:F2: 1.29
+    DIFFERS fault2 FiltT 2 0.5 s ((30.0, 0),) new:1s:raw:F1: 2.26
+    DIFFERS fault2 FiltT 2 0.5 s ((30.0, 0),) new:1s:raw:F2: 1.71
+    DIFFERS fault2 FiltT 2 0.5 s ((30.0, 1),) new:1s:raw:F1: 2.39
+    DIFFERS fault2 FiltT 2 0.5 s ((30.0, 1),) new:1s:raw:F2: 1.29
+    DIFFERS fault2 FiltT 2 0.5 s ((30.0, 2),) new:1s:raw:F1: 1.83
+    DIFFERS fault2 FiltT 2 0.5 s ((30.0, 2),) new:1s:raw:F2: 1.28
+    DIFFERS fault2 FiltT 2 0.5 s ((30.0, 0), (30.0, 1)) new:1s:raw:F1: 42.3
+    DIFFERS fault2 FiltT 2 0.5 s ((30.0, 0), (30.0, 1)) new:1s:raw:F2: 42.3
+    DIFFERS fault2 FiltT 2 0.5 s ((30.0, 0), (30.0, 2)) new:1s:raw:F1: 48.2
+    DIFFERS fault2 FiltT 2 0.5 s ((30.0, 0), (30.0, 2)) new:1s:raw:F2: 1.71
+    DIFFERS fault2 FiltT 2 0.5 s ((30.0, 1), (30.0, 2)) new:1s:raw:F1: 55.9
+    DIFFERS fault2 FiltT 2 0.5 s ((30.0, 1), (30.0, 2)) new:1s:raw:F2: 1.1
+    DIFFERS fault2 FiltT 2 0.5 s ((-30.0, 0),) new:1s:raw:F1: 2.2
+    DIFFERS fault2 FiltT 2 0.5 s ((-30.0, 1),) new:1s:raw:F1: 1.65
+    DIFFERS fault2 FiltT 2 0.5 s ((-30.0, 2),) new:1s:raw:F1: 1.29
+    DIFFERS fault2 FiltT 2 0.5 s ((-30.0, 2),) new:1s:raw:F2: 1.29
+    DIFFERS fault2 FiltT 2 0.5 s ((-30.0, 0), (-30.0, 1)) new:1s:raw:F1: 32.5
+    DIFFERS fault2 FiltT 2 0.5 s ((-30.0, 0), (-30.0, 1)) new:1s:raw:F2: 32.5
+    DIFFERS fault2 FiltT 2 0.5 s ((-30.0, 0), (-30.0, 2)) new:1s:raw:F1: 37.2
+    DIFFERS fault2 FiltT 2 0.5 s ((-30.0, 1), (-30.0, 2)) new:1s:raw:F1: 54.9
+    DIFFERS fault2 FiltT 2 1.0 s () new:1s:raw:F1: 2.09
+    DIFFERS fault2 FiltT 2 1.0 s () new:1s:raw:F2: 1.35
+    DIFFERS fault2 FiltT 2 1.0 s ((30.0, 0),) new:1s:raw:F1: 2.54
+    DIFFERS fault2 FiltT 2 1.0 s ((30.0, 0),) new:1s:raw:F2: 1.8
+    DIFFERS fault2 FiltT 2 1.0 s ((30.0, 1),) new:1s:raw:F1: 2.84
+    DIFFERS fault2 FiltT 2 1.0 s ((30.0, 1),) new:1s:raw:F2: 1.35
+    DIFFERS fault2 FiltT 2 1.0 s ((30.0, 2),) new:1s:raw:F1: 2.09
+    DIFFERS fault2 FiltT 2 1.0 s ((30.0, 2),) new:1s:raw:F2: 1.35
+    DIFFERS fault2 FiltT 2 1.0 s ((30.0, 0), (30.0, 1)) new:1s:raw:F1: 28.9
+    DIFFERS fault2 FiltT 2 1.0 s ((30.0, 0), (30.0, 1)) new:1s:raw:F2: 28.9
+    DIFFERS fault2 FiltT 2 1.0 s ((30.0, 0), (30.0, 2)) new:1s:raw:F1: 41.5
+    DIFFERS fault2 FiltT 2 1.0 s ((30.0, 0), (30.0, 2)) new:1s:raw:F2: 1.8
+    DIFFERS fault2 FiltT 2 1.0 s ((30.0, 1), (30.0, 2)) new:1s:raw:F1: 51.6
+    DIFFERS fault2 FiltT 2 1.0 s ((30.0, 1), (30.0, 2)) new:1s:raw:F2: 0.941
+    DIFFERS fault2 FiltT 2 1.0 s ((-30.0, 0),) new:1s:raw:F1: 2.97
+    DIFFERS fault2 FiltT 2 1.0 s ((-30.0, 1),) new:1s:raw:F1: 2.23
+    DIFFERS fault2 FiltT 2 1.0 s ((-30.0, 2),) new:1s:raw:F1: 1.35
+    DIFFERS fault2 FiltT 2 1.0 s ((-30.0, 2),) new:1s:raw:F2: 1.35
+    DIFFERS fault2 FiltT 2 1.0 s ((-30.0, 0), (-30.0, 1)) new:1s:raw:F1: 22.3
+    DIFFERS fault2 FiltT 2 1.0 s ((-30.0, 0), (-30.0, 1)) new:1s:raw:F2: 22.3
+    DIFFERS fault2 FiltT 2 1.0 s ((-30.0, 0), (-30.0, 2)) new:1s:raw:F1: 31.8
+    DIFFERS fault2 FiltT 2 1.0 s ((-30.0, 1), (-30.0, 2)) new:1s:raw:F1: 39
+    DIFFERS fault2 FiltT 10 0.5 s () new:1s:raw:F1: 1.02
+    DIFFERS fault2 FiltT 10 0.5 s () new:1s:raw:F2: 0.757
+    DIFFERS fault2 FiltT 10 0.5 s ((30.0, 0),) new:1s:raw:F1: 1.27
+    DIFFERS fault2 FiltT 10 0.5 s ((30.0, 0),) new:1s:raw:F2: 1.01
+    DIFFERS fault2 FiltT 10 0.5 s ((30.0, 1),) new:1s:raw:F1: 1.29
+    DIFFERS fault2 FiltT 10 0.5 s ((30.0, 1),) new:1s:raw:F2: 0.757
+    DIFFERS fault2 FiltT 10 0.5 s ((30.0, 2),) new:1s:raw:F1: 1.02
+    DIFFERS fault2 FiltT 10 0.5 s ((30.0, 2),) new:1s:raw:F2: 0.757
+    DIFFERS fault2 FiltT 10 0.5 s ((30.0, 0), (30.0, 1)) new:1s:raw:F1: 48.9
+    DIFFERS fault2 FiltT 10 0.5 s ((30.0, 0), (30.0, 1)) new:1s:raw:F2: 48.9
+    DIFFERS fault2 FiltT 10 0.5 s ((30.0, 0), (30.0, 2)) new:1s:raw:F1: 51.3
+    DIFFERS fault2 FiltT 10 0.5 s ((30.0, 0), (30.0, 2)) new:1s:raw:F2: 1.01
+    DIFFERS fault2 FiltT 10 0.5 s ((30.0, 1), (30.0, 2)) new:1s:raw:F1: 51.2
+    DIFFERS fault2 FiltT 10 0.5 s ((30.0, 1), (30.0, 2)) new:1s:raw:F2: 0.75
+    DIFFERS fault2 FiltT 10 0.5 s ((-30.0, 0),) new:1s:raw:F1: 1.06
+    DIFFERS fault2 FiltT 10 0.5 s ((-30.0, 1),) new:1s:raw:F1: 0.796
+    DIFFERS fault2 FiltT 10 0.5 s ((-30.0, 2),) new:1s:raw:F1: 0.757
+    DIFFERS fault2 FiltT 10 0.5 s ((-30.0, 2),) new:1s:raw:F2: 0.757
+    DIFFERS fault2 FiltT 10 0.5 s ((-30.0, 0), (-30.0, 1)) new:1s:raw:F1: 43.1
+    DIFFERS fault2 FiltT 10 0.5 s ((-30.0, 0), (-30.0, 1)) new:1s:raw:F2: 43.1
+    DIFFERS fault2 FiltT 10 0.5 s ((-30.0, 0), (-30.0, 2)) new:1s:raw:F1: 45.4
+    DIFFERS fault2 FiltT 10 0.5 s ((-30.0, 1), (-30.0, 2)) new:1s:raw:F1: 46.5
+    DIFFERS fault2 FiltT 10 1.0 s () new:1s:raw:F1: 1.89
+    DIFFERS fault2 FiltT 10 1.0 s () new:1s:raw:F2: 1.38
+    DIFFERS fault2 FiltT 10 1.0 s ((30.0, 0),) new:1s:raw:F1: 2.35
+    DIFFERS fault2 FiltT 10 1.0 s ((30.0, 0),) new:1s:raw:F2: 1.84
+    DIFFERS fault2 FiltT 10 1.0 s ((30.0, 1),) new:1s:raw:F1: 2.39
+    DIFFERS fault2 FiltT 10 1.0 s ((30.0, 1),) new:1s:raw:F2: 1.38
+    DIFFERS fault2 FiltT 10 1.0 s ((30.0, 2),) new:1s:raw:F1: 1.89
+    DIFFERS fault2 FiltT 10 1.0 s ((30.0, 2),) new:1s:raw:F2: 1.38
+    DIFFERS fault2 FiltT 10 1.0 s ((30.0, 0), (30.0, 1)) new:1s:raw:F1: 45.4
+    DIFFERS fault2 FiltT 10 1.0 s ((30.0, 0), (30.0, 1)) new:1s:raw:F2: 45.4
+    DIFFERS fault2 FiltT 10 1.0 s ((30.0, 0), (30.0, 2)) new:1s:raw:F1: 50.1
+    DIFFERS fault2 FiltT 10 1.0 s ((30.0, 0), (30.0, 2)) new:1s:raw:F2: 1.84
+    DIFFERS fault2 FiltT 10 1.0 s ((30.0, 1), (30.0, 2)) new:1s:raw:F1: 49.8
+    DIFFERS fault2 FiltT 10 1.0 s ((30.0, 1), (30.0, 2)) new:1s:raw:F2: 1.35
+    DIFFERS fault2 FiltT 10 1.0 s ((-30.0, 0),) new:1s:raw:F1: 2.03
+    DIFFERS fault2 FiltT 10 1.0 s ((-30.0, 1),) new:1s:raw:F1: 1.52
+    DIFFERS fault2 FiltT 10 1.0 s ((-30.0, 2),) new:1s:raw:F1: 1.38
+    DIFFERS fault2 FiltT 10 1.0 s ((-30.0, 2),) new:1s:raw:F2: 1.38
+    DIFFERS fault2 FiltT 10 1.0 s ((-30.0, 0), (-30.0, 1)) new:1s:raw:F1: 38
+    DIFFERS fault2 FiltT 10 1.0 s ((-30.0, 0), (-30.0, 1)) new:1s:raw:F2: 38
+    DIFFERS fault2 FiltT 10 1.0 s ((-30.0, 0), (-30.0, 2)) new:1s:raw:F1: 42.1
+    DIFFERS fault2 FiltT 10 1.0 s ((-30.0, 1), (-30.0, 2)) new:1s:raw:F1: 45.3
+other beginnings (first, Man, tracking, pause in Auto / Man / tracking, faults of one and two calls that do not set Bad at 0.1 s): 1872 runs, F1 and F2 beside F3, largest output difference 55.9
