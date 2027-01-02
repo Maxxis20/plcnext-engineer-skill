@@ -1,0 +1,10 @@
+F16 PASS
+   ok  meter at 0, inflow 30 l/s: not trusted: expected within 120 s, got 1
+   ok  meter alarm; no cleaning: expected ['fm', [0, 0, 0]], got [['fm'], [0, 0, 0]]
+   ok  level held, no transmitter fault: expected LtFault FALSE, 0.5..1.6 m, got [False, 0.9041]
+   ok  meter back 30 min: its alarm: expected gone, got []
+F17 PASS
+   ok  main almost shut 10 min (meter 0.00 l/s, true): meter alarm: expected never, got ['dry', 'nopump']
+   ok  main half shut 2 h, meter healthy: meter alarm: expected never, got ['dry', 'nopump', 'pdryf']
+   ok  meter trusted: expected True, got True
+   ok  then the meter at 0: not trusted: expected within 20 min, got 4

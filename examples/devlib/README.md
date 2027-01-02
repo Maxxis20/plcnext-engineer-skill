@@ -1,4 +1,4 @@
-# Device library 2.0.0 for PLCnext: MOTOR / VALVE / ANALOG / PID, VSD MOTOR / POSITIONING VALVE / TOTALISER, with faceplates
+# Device library 2.1.0 for PLCnext: MOTOR / VALVE / ANALOG / PID, VSD MOTOR / POSITIONING VALVE / TOTALISER, with faceplates
 
 Seven function block types for process devices with one shared faceplate per type, a small demo plant that uses
 them (15 devices: 8 of the plant, 7 free test instances), and the tests that prove them. Built from a written
@@ -6,6 +6,320 @@ specification (pin tables, state logic, tests, page styles) and refined in sever
 that specification (its content is the full prompt in `PROMPT.md`). Example prompt:
 [PROMPT.md](PROMPT.md).
 
+
+## 2.1.0: the second call after a start, and the start behind a sensor fault (2027-01-01)
+
+Four changes of behaviour; no default, no pin and no data type changes (a minor version). Change 1 counts as the
+other builds of this library count; changes 2 to 4 are the common form of all builds of this library (CODESYS, TIA
+Portal, TwinCAT and this one), decided on 2027-01-01: 2 when `Bad` goes, 3 what the filter of `LibAnalog` does behind
+a fault, 4 how `LibPid` starts behind a fault.
+
+**1. The second call after a start counts 1 s at most**, as in the other builds. 2.0.0 counted the true time there,
+up to 30 s: no step is measured before it, so it is no pause. Now, in that call, `LibTotal` adds at most one second
+of flow, the run hours of `LibMotor` and `LibMotorVsd` add at most 1 s, and a delay counts at most 1 s of the gap: a
+delay may be late after a late second call, never early (`DlyHL` 5 s, the value above `LimH` from the first call,
+the second call 5 s late: `H` 4.1 s after the second call; 2.0.0: 0.1 s). In a task slower than 1 s the second call
+counts 1 s and the third the task's step (2 s task: 0, 1, 2, 2 s). Rows: `secondcall.py` K2 (2 s task), K3 and K8, in
+all seven blocks; 25 rows fail on the sources of 2.0.0 (`results/secondcall-2.0.0-before-secondcall.txt`, rows
+written and committed before the change) and pass now (`results/secondcall.txt`). The two K8 rows named GUARD pass
+on both: `LibAnalog`'s filter does not take the gap either way (the first calls after a start show the signal as it
+is). The other rows of the file are rows of 2.0.0 and pass on both (guards here). Offline, `secondlate.py`
+(`results/secondlate.txt`): the second call 5 s and 30 s after the first, on these sources: `LibAnalog` with `FiltT` 2
+shows the same `Pv` whether the gap counts or 1 s does; `LibTotal` at 10 units per s adds 10.0 units;
+`LibMotor` and `LibMotorVsd` running add 1.0 s of run hours; `DlyHL` 5 s: `H` 4.1 s after the second call.
+
+**2. `Bad` of `LibAnalog` goes when `BadDly` is over AND three good readings have come since the last bad one**: two good readings before this call and this one, so the middle one
+of three stands on readings since the fault only; nothing kept from before a fault enters a middle behind it. 2.0.0
+let `Bad` go in the call after the one in which `BadDly` is over, whatever readings were there. The count is kept in
+two copies (the smaller counts) and starts again at 0 with every bad reading. If `BadDly` is over in good call n, `Bad`
+goes in good call max(n, 3); 2.0.0: n + 1. What changes, in the run and after a restart alike:
+- **one call earlier** when `BadDly` covers three good calls or more: `BadDly` 0.5 s in a 0.1 s task, the sixth good
+  call (2.0.0: the seventh);
+- **the same call** when `BadDly` is over in the second good call (`BadDly` 0.5 s or 1 s in a 1 s task, 0.5 s in a
+  0.5 s task: the third);
+- **one call later** with `BadDly` 0: the third good call (2.0.0: the second, on two readings, and after a restart into
+  a fault one wrong reading in that call came through: the known fault of 2.0.0 below, repaired).
+**The price: `Bad` stays TRUE up to two calls longer than the call in which `BadDly` is over** (the output held, or at
+the safe value, that much longer): in a 1 s task 2 s with `BadDly` 0, 1 s with `BadDly` 0.5 or 1 s, nothing from
+`BadDly` 2 s on; in a 10 s task 20 s with `BadDly` 0, 10 s with `BadDly` up to 10 s, nothing from 20 s on.
+**A rule tried and dropped before release** (never published): the rule of the CODESYS build 2.2.0, in which a middle
+of three formed before the fault counted (the two raw values kept over the fault and the first new one). When the
+process had moved during the fault, the middle of (old, old, new) is the old value: the controller began on a stale
+PV with `Bad` FALSE and nothing wrong at all, then got the true PV as a step in the next call (port, states table:
+nothing wrong, level peak up to 4.64 % off the plain law where 2.0.0 is 0.85; one reading 30 % wrong in the first
+good call made the stale value the middle with `FiltT` 0 too: 16.73 %, output to 100 %; lab record). `release.py` R5
+is that trace as rows: the process at 47.8 % before a fault of 30 s and at 25.8 % after it (and the other way), `FiltT`
+0: 6 of its 8 rows fail on the dropped candidate (`results/release-2.1.0-dropped.txt`), the two that pass there are
+named GUARD; the six pass on 2.0.0 and say so ("GUARD against 2.0.0, fails on the dropped rule").
+Rows: `release.py` (offline, the block in the ST runner of `../pumpstn/offline/stsim.py` against the rule written by
+hand): R1 all 4096 patterns of 12 calls, good or bad, with nine values of `BadDly` from 0 to 5 s, both sides; R2 the
+good call in which `Bad` goes in 84 settings of `BadDly` and call, three events each (a restart into a fault, a fault
+behind one and behind two good calls from the start); R3 one reading 30 % wrong, both signs, in good call 1, 2 or 3
+after a restart into a fault; R4 one client write into one copy of the count; R5 above; R6 to R8 belong to change 3
+below. 303 rows, all pass (`results/release.txt`); on the `LibAnalog` published as 2.0.0 the same script gives 315 rows
+(R7 gives a row per good call up to the one in which `Bad` goes, later there) and 185 of them fail
+(`results/release-2.0.0-before.txt`, rows committed before the change); the 107 rows that pass on the build before
+them (2.0.0, or the candidate named in the row) are named GUARD, and 28 more pass on 2.0.0 and fail only on a
+candidate (6 of R5, 22 of R7 at calls of 0.1 s): they name it ("GUARD against 2.0.0, fails on filter form F3 (commit
+78c860de)"), they prove the change against that candidate only. On the candidates never published: the release rule
+alone 66 fail (`results/release-2.1.0-ebd6589f.txt`), the filter form F3 below 57 (`results/release-2.1.0-78c860de.txt`),
+the dropped rule 86 (`results/release-2.1.0-dropped.txt`).
+The rule beside the port of the CODESYS build (`pair/port.py`, 2.2.0): equal until the block has had three good
+readings since its start (the restart corners: 0 of 36864 patterns, 0 of the 56 restart settings differ); in the run
+it differs, as it must (7528 patterns, 10 settings: with two good calls before the fault CODESYS lets `Bad` go in the
+second good call, this rule in the third) (`results/release-codesys.txt`). On the controller: A4R, a restart into a
+fault on TA1 with `BadDly` 0 and 0.5 s and one 30 % wrong reading (both signs) in good call 1, 2 or 3 (expectation
+`results/2.1.0/A4R-expect.txt`, committed before the runs). On a control build (this program with the `LibAnalog` of
+2.0.0, never published, `results/2.1.0/control/`) it fails as expected: `BadDly` 0, good call 2, and a wrong second
+reading shown, `Pv` 30.0 off 50 for either sign; `BadDly` 0.5, good call 7. On 2.1.0 (the plant build `DEVLIB_084452`, in the suite run, `results/2.1.0/A4R.json`) it passes as expected: `Bad` goes in good call 3 with `BadDly` 0 and in good call 6 with 0.5 s, with a wrong reading in good call 1, 2 or 3 of either sign and without; no wrong reading shown (`Pv` 0.0 off 50 in every good call with `Bad` FALSE).
+
+**3. The filter of `LibAnalog` behind a fault (form F2): not fed while `Bad` holds, SET in the call in which `Bad`
+goes to the middle one of the last three good readings.** 2.0.0 (F1) held the filter through the fault and fed it
+again from the first good call on, so a part of the value from before the fault was still in `Pv` when `Bad` went
+(the known fault of 2.0.0 below). Now nothing from before the fault and nothing from the good calls before the
+release enters `Pv`; from the release on the filter runs as before. A form tried and dropped before release (F3,
+never published: the filter fed from the first good call, begun anew there): with two wrong readings among the
+first good calls it carried them into `Pv` after the release. The wait is a flag kept in two copies (set when a
+reading is bad while `Bad` holds or `Sim` is on; either copy set counts); `Sim` and a client write into `Bad` are
+the only ways `Bad` becomes FALSE without the release, and the flag holds `Bad` there too (a restart is not one: the
+block starts anew).
+Rows: `release.py` R6 (the filter behind a fault: not fed while `Bad` holds, set to the middle of three in the
+release call, in every `FiltT`, `BadDly` and call step, a fault behind a fault, a bad reading while `Bad` is FALSE),
+R7 (wrong readings behind a fault, the process not moved: no call with `Bad` FALSE more than 1 % off, where at most
+one of the three readings of the release call is wrong), R8 (`Sim` on and off in a fault, client writes into `Bad`,
+its copy and each wait flag: one write never shows a value from before the fault with `Bad` FALSE; four writes at
+once recorded without verdict). **Known limit, every form of every build:** two wrong readings in a row among the
+three of the release call come through, the middle of three cannot cover them: in calls of 1 s with `BadDly` 0.5
+(the default) or 2 s, two readings 30 % wrong in good calls 1 and 2 or 2 and 3 show `Pv` 30 % off with `Bad` FALSE
+(R7 lines "not covered", no verdict). The cover: a `BadDly` that spans more than three calls (3 s at 1 s: those rows
+pass).
+
+**4. `LibPid` behind a sensor fault (form L5): the output begins where it stands, and only the missed P action comes
+in.** When `Bad` goes and the controller takes over in Auto, the output starts from the value it held (`BadAct` 0)
+or from `SafeOut` (`BadAct` 1), without a jump, as in 2.0.0. Then the P action the controller missed during the
+fault, Kp x (error now - error when the fault came), cut to between 0 and Kp x error now, comes in with a time
+constant tau = `Ti` / 10, at least 5 s and at most 10 s (`Ti` 0: 5 s). The error when the fault came is the middle
+one of the last three good PVs against the set value of then. Nothing else from before the fault is used; the
+integral runs on as always. A second fault while the part still comes in: the rest that had not come in yet is CARRIED OVER (the
+error kept at the second fault is the error then less that rest), so behind the second fault it comes in with the
+new fade, together with the part missed over the second fault, cut as above: nothing twice (as the CODESYS build;
+`l5rows.py` L4). Not all of the rest is sure to come in: at the second release the sum is cut again to between 0 and
+Kp x the error then, so a part of a carried rest is dropped when the error has shrunk by then (the L4 lines of the
+record say "nothing lost"; they show the case where it has not). The comment at that place in `LibPid`'s source (`src/LibPid/Code.st`, "the
+fault comes") says the rest "stays missing": it means "is not in the output yet"; the rest is carried over as written
+here, and the comment is corrected with the next change of the sources. Two more comments of that source go with it:
+"the lead's decision" (in the comment of the `Sim` branch, where its sentence on a pause in the calls does not
+belong; it means the decision of 2027-01-01 on the common form), and the same words "the lead" in a few records of
+this round (`results/2.1.0/states-expect.txt`, `results/l5rows-2.1.0-L5-263ac2d1.txt`): the maintainer who decided the common
+form on 2027-01-01 and asked for the rows named so. The records stay as their scripts wrote them. Manual or tracking during the fault, a start into a fault and `Sim` switched during the fault: as
+2.0.0, nothing comes in. A pause in the calls during the fault keeps the error of then and L5 applies behind it (a
+pause for the block: an interval more than 3.5 times the usual one; in the call behind it the kept PVs are dropped
+and the three-good wait goes on as before, the error of then is not). No new pin, no new setting. The new memories
+(the error then, the right to the missed part, the part still to come) are kept in three copies each; two that
+agree win, a value no two agree on gives no missed part.
+Rows: `l5rows.py` (offline, the block in the ST runner, open loop: the PV given): the missed part comes in as the
+definition says, within 0.05 % at three tau (inside the output limits), with no jump in the release call, at
+calls of 0.1 and 1 s, held and `SafeOut`, `Ti` 0 to 300 s; tau for `Ti` 0, 5, 20, 49, 50, 60, 99, 100, 300 s (5, 5, 5,
+5, 5, 6, 9.9, 10, 10 s); the cut (the error shrank: nothing; grew: the growth; over to the other side: the error
+now; at the set value: nothing); Manual, tracking, a start into a fault and `Sim` switched: as 2.0.0; a pause of
+10 s in the fault: L5; a second fault 2 s behind the release: the rest comes in, nothing twice; one client write
+into each new memory changes nothing. 0 failed, 23 rows named GUARD (they pass on the candidate with 2.0.0's
+start) (`results/l5rows.txt`); of the rows as first written, 46 fail on the `LibPid` published as 2.0.0 and on that candidate
+(`results/l5rows-2.0.0.txt`, `results/l5rows-2.1.0-L1.txt`, rows committed before the change); two later corners
+were rows first as well: `Sim` in the fault (3 rows fail on an earlier L5, `results/l5rows-2.1.0-L5-78ada447.txt`)
+and tau at least 5 s with L5 over a pause (24 fail on the L5 with tau at least 1 s,
+`results/l5rows-2.1.0-L5-263ac2d1.txt`). Two client writes into two copies of one memory in the same call are
+recorded without verdict: the part still to come set to 0 in the fade moves the output by up to 14.3 %; the error
+of then or the right to it, in the fault, by up to 20.0 % (no step larger than 0.33 % behind the release).
+
+**What 2.1.0 costs and buys behind a sensor fault (changes 3 and 4 together), offline.** Measure: the process's
+distance from the set value added up over 300 s behind the fault (% s), and the largest output step in one call
+in the first 20 s; the loops: `LibAnalog` in front of `LibPid`, an integrating tank (0.02 per s per % off balance) or
+a 60 s lag, load from 10 s before a fault of 30 s, set value 50 (`l5price.py`, `results/l5price.txt`, these sources,
+beside the `LibPid` and `LibAnalog` published as 2.0.0, the candidate with 2.0.0's start, L5 with tau 1 s, and the
+plain law behind the same measurement block). The states table (below) is the wide measure; these loops name the
+prices. Against 2.0.0:
+- **bought:** a load that came in the fault and stays, `Kp` 2 `Ti` 60: held, tank, calls of 1 s: 510.5 against
+  931.9 % s; `SafeOut` 30, load -15: 1357.4 against 2623.2; at 0.1 s alike (485.2 against 838.7). The worst loop of
+  the CODESYS and TIA tables where 2.1.0 is better here: int, held, load -15 from the middle, 0.1 s, `Kp` 1 `Ti` 300
+  `Td` 10, `FiltT` 2: 2917.2 against 3103.3.
+- **(a) output held, the load gone at the end of the fault:** with `Kp` 2 `Ti` 60 nothing to pay in these loops
+  (tank, 1 s: 379.8 against 459.2; the output step 2.28 against 0.13). In the worst loop of the other builds (int,
+  held, 1 s, load +15 gone, `Kp` 1 `Ti` 300 `Td` 10, `FiltT` 2) it pays: 838.2 against 736.2 % s (+102); the step is smaller, 0.73 against 3.59.
+- **(b) a safe value that nearly holds the balance** (`SafeOut` 30 against a load of +15, int, 0.1 s, `Kp` 1 `Ti`
+  300, `FiltT` 2): 935.1 against 631.0 % s (+304), load gone at the end 3739.0 against 3438.4 (+301). The filter pays
+  here (the candidate with 2.0.0's start is as slow: 945.5 and 3771.2): 2.0.0's stale part pushed the right way. A
+  safe value that holds the balance exactly (`SafeOut` 50, no load) leaves the error at 0: nothing moves in any form.
+- **(c) the set value changed during the fault:** to 60 in its middle, held, load +15, `Kp` 2 `Ti` 60: 337.7
+  against 290.9 (1 s), 317.8 against 218.6 (0.1 s); with load -15 it buys (802.6 against 1582.3). Worst: int, held,
+  0.1 s, load +15 from the middle, `Kp` 1 `Ti` 300, `FiltT` 10, set value 60: 2878.1 against 1113.9 (+1764; the
+  candidate with 2.0.0's start 1884.6: L5's own part +993). The set value moved to the process in the last call of
+  the fault, int, held, 1 s, load -15, `Kp` 1 `Ti` 300, `FiltT` 10: 2862.3 against 1237.7 (the filter's price, the
+  candidate the same). The largest of all: `SafeOut` 0, int, 0.1 s, load +15 from the middle, `Kp` 1 `Ti` 300 `Td`
+  10, `FiltT` 10, set value moved to the process: 6427.6 against 2339.3 (the plain law 6476.7: 2.0.0's stale part
+  happened to help).
+- **(d) a second fault of 5 s, 2 s behind the release:** the sum buys (held 606.5 against 1097.1; `SafeOut` 30, load
+  -15: 1628.3 against 3116.3), the step pays (3.51 against 0.80; 10.60 against 2.40), calls of 1 s.
+- **(e) a fault of 300 s:** the sum buys, the step pays, most with a short tau and long calls. Tank, held, `Kp` 2,
+  calls of 1 s: `Ti` 60 (tau 6 s) step 16.43 against 1.67; `Ti` 300 (tau 10 s, the cap) 9.48 against 0.33; calls of
+  0.1 s 1.74 and 0.98 against 0.17 and 0.03. The block alone, open loop, the PV 10 % off (`l5rows.py` L6): `Ti` 10
+  (tau 5 s) in calls of 1 s 5.63 against 2.00, 2 s 10.59 against 4.00, 5 s 22.64 against 10.00; `Ti` 60 in 5 s calls
+  12.97 against 1.67 (2.0.0, the candidate and the plain law equal there). **Not cured by the lower limit of tau:**
+  `FiltT` 0 (no stale part in 2.0.0 to compare with: the step of L5 is added, e.g. 12.0 against 3.6 %,
+  `results/filterfault.txt`), a short `Ti` in calls of 1 s (`SafeOut` 30, load -15, `FiltT` 2, `Ti` 5 / 10 / 20: step
+  18.15 / 13.43 / 11.05 against 14.59 / 10.84 / 8.95; with tau 1 s it was 38.10 / 33.48 / 20.51), tasks of 2 and 5 s.
+  In calls of 0.1 s with `FiltT` 2 the step of 2.1.0 is below 2.0.0's in those rows. **The price of the lower limit:**
+  with `Ti` below 50 s the fade is slower than with 1 s and the sum grows (held, load +15, `FiltT` 2, calls of 1 s,
+  `Ti` 10: 454.9 against 407.8 with tau 1 s; 2.0.0 451.1); with `Ti` 5 the fade is as slow as the integral itself.
+  `Ti` of 50 s and more: nothing changes.
+- **(f) two wrong readings in a row behind the fault** (the known limit of change 3; `BadDly` 0.5, `FiltT` 0, `Kp` 2
+  `Ti` 60): the wrong readings reach the controller in every form; the step is that of the plain law behind the same
+  block or larger: held, 2 x -30 from good call 1, calls of 1 s: 52.75 against 46.45; `SafeOut` 30, load +15: 40.28
+  against 31.01; the sum pays once (`SafeOut` 30, load -15, 2 x +30 from good call 0: 1185.6 against 929.4) and buys
+  elsewhere (held, load +15: 647.0 against 2777.3). With a short `Ti` (10 and 20 s, 64 loops, calls of 1 s) the limit of 5 s
+  gives a step larger than 2.0.0's in 12 loops (tau 1 s: 28), worst +11.01 % (tau 1 s: +43.95); against tau 1 s it is
+  smaller in 25 and larger in 38 (calls of 0.1 s: smaller in 43, larger in 16).
+  Cover: as measured in (f!) below (a cover too short does harm).
+- **(f!) KNOWN FAULT of 2.1.0: two wrong readings in the release call's three, a long filter and a short `Ti`: the
+  process is pushed away from the set value on a false value.** The worst loop of (f) in the first grid below (`l5false.py`,
+  `results/l5false.txt`): int, `SafeOut` 30, calls of 1 s, `Kp` 2 `Ti` 10 `Td` 0, `FiltT` 10, load +15 from 10 s
+  before the fault, the readings 30 % too low in good calls 1 and 2: 2381.0 against 67.3 % s, peak 18.25 against 0.42
+  (the plain law behind the same `LibAnalog` 112.3 / 0.70). Cause: with `BadDly` short against the calls the release
+  comes in good call 2, so the middle of its three readings is a wrong one and the filter, SET to it (change 3), shows
+  that false value as good for 10 to 20 s; L5 keeps its integral on the error from before the fault, so it takes the
+  whole false error as real and drives the output with it, where the plain law, started bumplessly on the false
+  value, lets it go again. It needs all of: two wrong readings among the three of the release call (calls slow
+  against `BadDly`), `FiltT` long against `Ti` (`FiltT` 2: 149.7 against 237.4; `FiltT` 0: 158.5 against 652.3;
+  `Ti` 60: 246.4 against 234.4; `Ti` 300: 272.7 against 843.3), and L5 behind F2 (this `LibPid` behind the
+  `LibAnalog` of 2.0.0: 368.4). Calls of 0.1 s: 299.7 against 306.2. With the two wrong readings in the FIRST two
+  good calls (as the CODESYS build counts its loop): 2318.5 against 391.1 % s, peak
+  16.29, the plain law 530.5 / 3.28. **A cover that is too short does harm, and the cover depends on where the wrong
+  readings fall** (`results/l5false.txt`, calls of 1 s, the good calls counted from 0, the first good reading behind
+  the fault being call 0): a longer `BadDly` moves the release, and harm comes wherever two of the release call's three
+  readings are wrong. Wrong in calls 2 and 3: `BadDly` 0.5 s 526.1 % s (the right readings 367.0), 3 s 2371.0, 4 s
+  2300.4, 5 s 517.1; in calls 3 and 4: 0.5 s 529.8, 4 s 2361.9, 5 s 2276.5, 6 s 582.7. **The cover:** `BadDly` at
+  least the time from the first good reading to the last wrong one plus two calls (calls 0-1: 3 s, 397.9; 1-2: 4 s,
+  453.4; 2-3: 5 s; 3-4: 6 s), so that the release call's three readings hold at most one wrong one; anything shorter
+  but longer than 0.5 s may be worse than none. It costs its own time (the right readings with `BadDly` 5 s: 530.0
+  against 367.0 with 0.5 s). What it leaves: a wrong spell longer than `BadDly` allows for comes through in every
+  form, as above.
+- **(g) one wrong reading with `Td` 10** (`Kp` 2 `Ti` 60, calls of 1 s): a larger step than 2.0.0, a smaller sum:
+  held 3.70 against 2.20 % step, 473.4 against 799.4 % s; `SafeOut` 30, load -15: 15.05 against 9.22, 1601.0 against
+  2894.6. With a short `Ti` the 5 s limit makes the step smaller than with tau 1 s in 32 of 32 loops (worst above 2.0.0
+  +6.65 %, with 1 s +20.21).
+- **A pause in the calls during the fault** (L5 over it): output held, load stays, the set value changed to 60 behind
+  the pause: 337.7 against 290.9 % s (calls of 1 s), 317.8 against 218.6 (0.1 s), the same as (c): in these loops
+  the plant stands still over the pause. In the loops of the CODESYS build (not this library: its
+  record `examples/devlib/results-price.txt` in the public repository `codesys-v3-skill`) the plant runs on over the
+  pause and the same state costs +1656 % s.
+
+**Every line over its grid** (`l5grid.py`, `results/l5grid.txt`, these sources against 2.0.0, the loops above: tank
+or 60 s lag; calls of 0.1, 1 and 2 s; `Kp` / `Ti` 2 / 60, 1 / 300, 4 / 20, 2 / 10; `Td` 0 and 10; `FiltT` 0, 2 and
+10; held, `SafeOut` 30, `SafeOut` 0; load +-15 from 10 s before the fault or from its middle; `BadDly` 0.5 s; a
+difference counts above 1 % s and 0.05 points). The same grid is run again with calls of 5 s only and with `BadDly` 0
+(calls of 0.1, 1 and 2 s). Three measures: the sum (% s), the largest output step in the first 20 s, and the peak (the
+process's largest distance from the set value over the 300 s). **The WORST of each line over the three grids, by each
+measure, with its loop** (the counts are of the first grid; "5 s" and "BadDly 0" name the grid of the worst):
+- bought (load stays), 1728 loops: sum larger in 272, smaller in 1438. Sum worst +398.5 % s, 5 s (int, `SafeOut` 30,
+  `Kp` 2 `Ti` 10, `FiltT` 10, load +15: 1647.9 against 1249.5; first grid +311.5); step worst +59.65 points, 5 s (lag,
+  `SafeOut` 0, `Kp` 4 `Ti` 20 `Td` 10, `FiltT` 0, load -15 from the middle: 100.00 against 40.35; first grid +52.34);
+  peak worst +3.30 points, the loop of the sum worst (18.41 against 15.11).
+- (a) the load gone, 1728: larger 567, smaller 1154. Sum +620.2, 5 s (int, held, `Kp` 4 `Ti` 20, `FiltT` 10, load +15
+  from the middle: 1575.0 against 954.8; first grid +594.9); step +64.17, 5 s (lag, `SafeOut` 0, `Kp` 4 `Ti` 20 `Td`
+  10, `FiltT` 0, load -15: 100.00 against 35.83); peak +4.43, `BadDly` 0 (int, `SafeOut` 0, 0.1 s, `Kp` 1 `Ti` 300 `Td`
+  10, `FiltT` 2, load -15: 49.32 against 44.89).
+- (b) a safe value near the balance, 1728: larger 421, smaller 998. Sum +417.2, 5 s (int, `SafeOut` 40, `Kp` 4 `Ti`
+  20, `FiltT` 10, no load, from the middle: 2094.4 against 1677.2; first grid +326.9); step +30.34, 5 s (int, `SafeOut`
+  30, `Kp` 4 `Ti` 20 `Td` 10, `FiltT` 0, no load: 52.34 against 22.00); peak +3.30, 5 s (the loop of bought's sum worst).
+- (c) the set value to 60 in the middle, 1728: larger 348, smaller 1375. Sum +1803.1, `BadDly` 0 (the loop named in
+  (c): 2879.9 against 1076.8; first grid +1764.2); step +66.98, `BadDly` 0 (int, `SafeOut` 0, 2 s, `Kp` 4 `Ti` 20,
+  `FiltT` 0, load -15: 100.00 against 33.02); peak +7.58, `BadDly` 0 (int, held, 2 s, `Kp` 1 `Ti` 300, `FiltT` 10, load
+  +15 from the middle: 12.97 against 5.40; first grid +7.43, 12.93 against 5.50).
+- (c2) the set value moved to the process in the last call, 1728: larger 969, smaller 602. Sum +4355.6, `BadDly` 0
+  (the loop named in (c): 6375.1 against 2019.5; first grid +4088.3); step +32.87, 5 s (int, `SafeOut` 0, `Kp` 4 `Ti`
+  20 `Td` 10, `FiltT` 0, load -15 from the middle: 78.37 against 45.50; first grid +5.82); **peak +16.12**, `BadDly` 0
+  (int, `SafeOut` 0, 0.1 s, `Kp` 1 `Ti` 300 `Td` 10, `FiltT` 2, load +15 from the middle: 24.57 against 8.45); in the
+  first grid +15.24 in the loop of the sum worst (25.07 against 9.83): 2.1.0 more than doubles the peak there.
+- (d) a second fault of 5 s, 1728: larger 252, smaller 1465. Sum +1892.2, `BadDly` 0 (int, held, 0.1 s, `Kp` 1 `Ti`
+  300 `Td` 10, `FiltT` 2, load -15: 2584.1 against 692.0; first grid +945.4); step +63.67, first grid (int, `SafeOut` 0,
+  2 s, `Kp` 4 `Ti` 20, `FiltT` 0, load -15: 85.75 against 22.08); peak +6.36, `BadDly` 0 (the sum worst's tuning, load
+  +15 from the middle: 11.33 against 4.97).
+- (e) a fault of 300 s, 864: larger 148, smaller 714. Sum +786.2, 5 s (int, held, `Kp` 4 `Ti` 20, `FiltT` 10, load
+  +15: 3992.8 against 3206.6; first grid +384.9); step +65.94, first grid (int, `SafeOut` 0, 2 s, `Kp` 4 `Ti` 20 `Td`
+  10, `FiltT` 0, load +15: 85.94 against 20.00); peak +0.66, 5 s (lag, `SafeOut` 30, `Kp` 2 `Ti` 10, `FiltT` 10, load
+  +15: 5.61 against 4.95).
+- (f) two wrong, 6912: larger 1896, smaller 4940. Sum +2390.6, 5 s (int, `SafeOut` 0, `Kp` 1 `Ti` 300, `FiltT` 0, load
+  +15, 2 x +30 from good call 0: 6985.8 against 4595.2; first grid +2313.7, the known fault (f!)); step +99.92, 5 s
+  (lag, `SafeOut` 0, `Kp` 4 `Ti` 20 `Td` 10, `FiltT` 2, load -15, 2 x -30 from good call 0: 99.92 against 0.00; first
+  grid +99.60); peak +17.84, the (f!) loop (18.25 against 0.42).
+- (g) one wrong, 5184: larger 1082, smaller 4035. Sum +592.6, `BadDly` 0 (int, `SafeOut` 0, 0.1 s, `Kp` 1 `Ti` 300,
+  `FiltT` 0, load +15, +30 in good call 0: 7024.0 against 6431.5; first grid +323.8); step +69.42, 5 s (lag, `SafeOut`
+  0, `Kp` 4 `Ti` 20 `Td` 10, `FiltT` 0, load -15, -30 in good call 0: 100.00 against 30.58; first grid +56.81); peak
+  +6.36, 5 s (int, `SafeOut` 30, `Kp` 2 `Ti` 10, `FiltT` 10, load +15, -30 in good call 2: 18.76 against 12.41).
+- (p) a pause of 10 s in the fault, 1728: as (c) in every grid (the plant stands still over the pause).
+- **The measure is against 2.0.0, so it also counts loops where 2.0.0 gains from its own wrong reading or its
+  shorter `BadDly`, not where 2.1.0 loses** (the record gives both without the line's own case). So in the sum worsts
+  of (f) at 5 s (2.0.0 10025.0 with the readings right, 4595.2 with the wrong ones; 2.1.0 7102.7 and 6985.8) and of (g)
+  at `BadDly` 0 (2.0.0 10324.5 against 6431.5; 2.1.0 7024.0 either way), in the step worsts of (f) and (g) at 5 s
+  (2.0.0 42.84 and 42.54 with the readings right), in the peak worst of (g) at 5 s (2.0.0 15.11 right, 12.41 wrong);
+  and, with `BadDly` 0 in place of 0.5, in the sum worst of (d) (2.0.0 1879.9 to 692.0, 2.1.0 2825.3 to 2584.1) and the
+  peak worsts of (a) (2.0.0 50.00 to 44.89), (c2) (12.84 to 8.45) and (d) (9.42 to 4.97). These are prices all the
+  same, stated, not cured.
+- **The step with `FiltT` 0, `Ti` 60 and more, calls of 1 s** (first grid): larger than 2.0.0 in 94 of 96 loops
+  (bought), 89 of 96 (a), 86 of 96 (c), 96 of 96 (d), 48 of 48 (e), 175 of 384 (f), 272 of 288 (g). Worst +38.29
+  points in (f) (int, `SafeOut` 0, `Kp` 2 `Ti` 60, load -15, 2 x +30 from good call 3); outside (f) +15.35 (int,
+  `SafeOut` 0, `Kp` 2 `Ti` 60 `Td` 10, a fault of 300 s). With `BadDly` 0: +35.64 in (f), +17.09 in (g), +15.64 in (c).
+  The missed part is cut to between 0 and `Kp` x the error shown, so its step goes toward the set value of the PV
+  shown; the step worsts of the first grid come from the floor of tau (5 s) in calls of 2 s with `Kp` 4 (about three
+  times the plain law's); at 5 s tau (5 s at least) is one call long.
+
+**A warm restart during a fault** (by reading, and `l5rows.py` L3 offline, A4R on the controller for the measurement
+block): none of L5's memories and neither wait flag of F2 is retained, so a warm restart is a start into a fault:
+`LibAnalog` lets `Bad` go in the third good reading since the start (A4R), `LibPid` starts as on any start, nothing of
+the missed part comes in (L1). **`Sim` switched off after a fault that came under it** (by reading, `release.py`
+R8): the bad reading under `Sim` starts F2's wait; when `Sim` goes off before the wait is over, `Bad` is TRUE (the
+alarm of the measurement) until `BadDly` is over and three good readings have come, the filter waiting; `LibPid`
+sees `PvBad` TRUE until then and releases behind it as after any fault.
+
+**The states table on 2.1.0** (`states3.py`, the port, 75600 rows: every state of a start, a fault, Manual,
+tracking and a pause, nothing wrong, one and two readings 30 % wrong, both signs; `results/states-2.1.0.txt`, with
+the expectation committed before each run in `results/2.1.0/states-expect.txt`). Measure (a): the process's distance
+from the set value, the decisive one; (b) and (b2): the distance from the plain law (with 2.0.0's filter in front,
+and with a filter set to the true value when `Bad` goes): the plain law starts bumplessly behind a fault, so (b) and
+(b2) count the missed P part of change 4 as distance by design; they show how far a form leaves the plain law, not
+whether it controls worse. Against 2.0.0 by (a): nothing wrong 155 rows worse, 410 better, worst +2.37 % peak
+(`faultman1`: Manual through the fault, Auto in the first good call behind it, `FiltT` 2, `Td` 0, 0.1 s, tuning A,
+integrating, load -15 moving; L5 is not in force there: it is the filter's price); one wrong 1900 worse, 5060
+better, worst +2.40 (the same state); two wrong 2965 worse, 5852 better, worst +25.89 (`faultman1`, `FiltT` 2,
+`Td` 0, 0.1 s, tuning B, integrating, load -15 moving, 2 x -30 from good call 3; equal to the digit with 2.0.0's start,
+so the filter's price, not L5's). ADDED UP (the closing lines of the record): that row 5464.7 against 1541.1 % s
+(+3923.6); the worst sum with two wrong +3969.0 (`faultman1`, `Td` 10, otherwise the same: 5528.6 against 1559.7);
+with one wrong +872.5, with nothing wrong +823.4 (both `faultman1`, `FiltT` 2, tuning B). The output step larger than
+2.0.0's in 156 of 3024 rows with nothing wrong (worst +2.13, `fault_held`, `FiltT` 0, 1 s: 2.86 against 0.73), 1515 of
+36288 with one wrong (worst +29.94, `fault_safe`, alone, 1 s), 4805 of 36288 with two (worst +69.89, `fault_safe`,
+`FiltT` 0, `Td` 10, 0.1 s, self-regulating, 2 x -30 from call 5: 100.00 against 30.11). By (b2) against 2.0.0, nothing wrong: 485 rows farther from the plain law, 150
+nearer, worst +16.91 (`fault_safe`, `FiltT` 0, 1 s, tuning B): the fade of change 4, as said.
+
+**The examples:** `devlib` (this folder) and `compair` run on 2.1.0; `pumpstn` has the `LibAnalog` and `LibPid` of
+2.1.0 and gives every call its step (`TS := DTS`), so change 1 does not reach it; `pidtune` keeps the `LibPid` of
+2.0.0 and gives `TS` too: it has no `LibAnalog` (changes 2 and 3 do not reach it), and behind a bad `PvBad` its
+controller starts as 2.0.0 does (change 4 not taken; the restart proofs of `pidtune` stand on that copy). Records of 2.1.0: `results/2.1.0/` (the controller
+and the build named in each; `results/2.1.0/CONTROLLER.txt` lists the builds). **On the controller** (Virtual
+PLCnext Control 2000, each run against an expectation committed before it): the plant suite 72 of 72 (`DEVLIB_084452`,
+the shipped sources `ed59e8124ded`, blocks `4d0d2fcbf507`); the bench 64 of 64 (`DEVLIB_170459`,
+`results/commonbench-4fb030db0d1c.txt`; the second run of the bench, made again for the number format of the
+record: the first record is not shipped); the edge rows 30 of 30 (`DEVLIB_113801`, `results/edgebench-a8ef18628b3f.txt`);
+over OPC UA (`DEVLIB_114336`) SBS, JMP, WRI, WRN, WR2, WRT, A4D, A6M and the new WRL (one copy of each memory of L5
+written, `zEf`, `zCan` in the fault, `zMiss` in the fade: the output stays with its twin) pass; the runs that ended
+in error (no OPC UA client in the first run, a warm start that did not happen in A4D's second) are kept beside them.
+The two examples on the same blocks (byte copies of `src/`), on the same controller: `../pumpstn` (build
+`PUMPSTN_123020`, the 17 tests of its task and F1..F21) 37 of 38 in the run, F17 failed: a transmitter alarm left
+latched by F16 (a known fault of the station's frozen-level check, the same on the published sources, shown
+offline), and F17 did not reset at its start; repaired in the test, it passes. `../compair` (build
+`COMPAIR_151417`, T11 on the four-machine build `COMPAIR_164517`): the verdicts of before (T13, T14, T19 fail for
+the README's reasons) except T16's first run, one read 3 s after a row change of the master; the library is out of
+that path (the 2.0.0 and 2.1.0 blocks equal call for call offline, `../compair/offline/t16rows.py`), and the
+repaired T16 passes. Both in their READMEs, with the failed records kept.
 
 ## 2.0.0: the common form of 2026-12-31 — BREAKING CHANGE
 
@@ -139,7 +453,8 @@ start) no call is a pause. A step is never negative. Compared in whole
 milliseconds: a pause when 2 x the gap > 7 x the usual step; a gap of up to 50 ms is never a pause; with a `TS` given
 the same comparison in whole ms. No call counts more than 30 s. The edge lies between two and three missed calls,
 where no real gap falls: at three steps, as in the first sources of 2.0.0, two missed calls were a pause or not by
-1 ms of the clock. Its price (`edgeprice.py`, `results/edgeprice.txt`, port, offline, 1620 rows; level peak from the
+1 ms of the clock. Its price (`edgeprice.py`, `results/edgeprice.txt` on these sources, every number as on 2.0.0 in
+`results/edgeprice-2.0.0.txt`; port, offline, 1620 rows; level peak from the
 set value, a gap of 3.01 to 3.49 steps against a pause there): `LibPid` WITHOUT `LibAnalog`, a task that hangs for 3
 to 3.5 steps and one wrong reading in the very next call: the block takes it with the true time, up to +3.06 % of
 the span at `Td` 10 (2 s task), +5.98 % at `Td` 30 (5 s task) and +4.54 % at `Td` 0 (5 s task); behind `LibAnalog`
@@ -149,7 +464,7 @@ multiplies, so the comparison stays inside 32 bits, and its timer stops at 20 da
 the clock of the block never runs over: a gap longer than 10 days counts at least 10 days, a pause (offline rows of
 20 days, 24 d 20 h 31 min 24 s and 30 days: a pause, `results/edgebench-expect.txt`). `ParLim` compares a time with the
 shorter of this step and the step before, less 5 %. **The second call after a start counts the true time** (at most
-30 s): the block knows no usual step yet, so the call is no pause.
+30 s): the block knows no usual step yet, so the call is no pause. (2.1.0: at most 1 s, above.)
 
 **The price of the pause rule for calls that come late now and then: the output moves further off the plain law
 than in 1.x** (`startcheck.py` V5, offline, closed loop Kp 2, Ti 60, Td 20, plant 60 s, against the plain law with
@@ -225,23 +540,27 @@ a middle one of three; a wild last reading before the fault stands for the whole
 **A signal that comes back wrong after a fault is not covered in this version** (there is no start time). The raw
 middle covers ONE wrong call. A reading that stays wrong for seconds is covered by nothing, `FiltT` included: 30 %
 of the span too high for 2 s from the first good call after a 30 s fault, behind LibAnalog, level largest off the
-plain law on clean readings, two plants and two tunings: `FiltT` 0: 14.7..24.4 % at 0.1 s, 15.0..24.8 at 1 s
+plain law on clean readings (the plain law behind the same measurement block), two plants and two tunings: `FiltT` 0: 14.7..24.4 % at 0.1 s, 15.0..24.8 at 1 s
 (2.0.0: 14.7..24.5 and 15.2..25.1); `FiltT` 2: 3.5..6.3 at 0.1 s, 9.5..16.1 at 1 s (2.0.0: 3.5..6.4 and 9.6..16.4).
 1.x began at once too and equals the plain law there; 2.0.0 is at most 0.3 worse (offline, record
-`results/wrong2s-2.0.0.txt`). LibPid alone has nothing in front of it: one wrong reading in its first call after a
+`results/wrong2s-2.0.0.txt`, the sources of 2.0.0). 2.1.0 holds much of it back, because the P action of a PV that
+jumps in the release call comes in with tau 5 s or more (change 4): `FiltT` 0: 2.1..10.7 % at 0.1 s, 3.1..11.6 at
+1 s; `FiltT` 2: 1.1..6.6 at 0.1 s, 2.1..9.5 at 1 s (the upper end at 0.1 s, output held, 6.6 against 2.0.0's 6.4)
+(`results/wrong2s.txt`, these sources). It is still not covered: a reading wrong for longer than the fade is taken. LibPid alone has nothing in front of it: one wrong reading in its first call after a
 fault goes into the output as it is (it begins at once).
 
-**A rule decided after 2.0.0, not yet in it:** after a sensor fault in the run, `Bad` is to go in the call in which
-`BadDly` is over (with `BadDly` 0.5: the second good call at 0.5 and 1 s, the sixth at 0.1 s), the value held from
-before the fault counting as one of the three for the middle one; after a restart into a fault, in the third good
-call. 2.0.0 lets `Bad` go one call later after a fault in the run (the third good call at 0.5, 1 and 2 s, the
-seventh at 0.1 s); the rule comes in the next version.
-**Known fault of 2.0.0: after a restart into a sensor fault with `BadDly` 0, `Bad` goes in the SECOND good call, on
-two readings, and one wrong reading in that call comes through.** With `FiltT` 0 and the reading 30 % too high, `Pv`
+**A rule decided after 2.0.0, in 2.1.0 (change 2 above):** `Bad` goes when `BadDly` is over AND three good readings
+have come since the last bad one, in the run and after a restart alike (with `BadDly` 0.5: the third good call at 0.5
+and 1 s, the sixth at 0.1 s); nothing kept from before the fault counts as one of the three. 2.0.0 lets `Bad` go in
+the call after the one in which `BadDly` is over (the third good call at 0.5, 1 and 2 s, the seventh at 0.1 s; the
+second with `BadDly` 0).
+**Known fault of 2.0.0, repaired in 2.1.0: after a restart into a sensor fault with `BadDly` 0, `Bad` goes in the
+SECOND good call, on two readings, and one wrong reading in that call comes through.** With `FiltT` 0 and the reading 30 % too high, `Pv`
 shows 80.0 instead of 50 for that call, 30 % too low 20.0, in calls of 0.1 s and of 1 s; a wrong first or third good
 reading does not show, and with `BadDly` 0.5 s none does (offline, `restartwrong.py`, record
-`results/restartwrong.txt`, these sources). The cover until the next version: `BadDly` above 0.
-**Known fault of 2.0.0: behind a sensor fault in the run with `FiltT` above 0, `Pv` goes on from the value held
+`results/restartwrong-2.0.0.txt`, the sources of 2.0.0). The cover on 2.0.0: `BadDly` above 0. On 2.1.0 no wrong
+reading shows in any of these cases (`results/restartwrong.txt`, these sources).
+**Known fault of 2.0.0, repaired in 2.1.0: behind a sensor fault in the run with `FiltT` above 0, `Pv` goes on from the value held
 through the fault, so when the process moved during the fault a part of the OLD value is still in `Pv` when `Bad`
 goes, with every reading right and with the defaults.** The filter is held through the fault and is fed again from
 the first good call on (the middle one of three in that call is one of the two raw values kept from before the
@@ -249,15 +568,22 @@ fault). An integrating level, `LibPid` in Auto with a safe value of 30 %, a load
 fault of 30 s, two tunings, `Td` 0 and 10 s, calls of 0.1 and 1 s: with the defaults (`FiltT` 2, `BadDly` 0.5) and
 every reading right, `Pv` in the call in which `Bad` goes is up to 16.1 % of the span off the true level at 0.1 s and
 8.9 % at 1 s, and the output steps by up to 29.9 % (0.1 s) and 55.6 % (1 s, `Td` 10) in one call, where the plain law
-on clean readings steps by 4.3 % at most. Over `BadDly` 0 and 0.5: every reading right up to 20.5 % off (`FiltT` 2)
+on clean readings (no filter in front) steps by 4.3 % at most. Over `BadDly` 0 and 0.5: every reading right up to 20.5 % off (`FiltT` 2)
 and 22.7 % (`FiltT` 10); one reading 30 % wrong in good call 1, 2 or 3, both signs: 22.3 % and 23.7 %, the output
 step up to 56.3 %. `FiltT` 0 covers right readings in `Pv` (0.7 % off at most), but the output
-still steps by up to 17.6 % in one call there where the plain law steps 4.3 % (an integrating level, load -15,
+still steps by up to 17.6 % in one call there where the plain law (no filter in front) steps 4.3 % (an integrating level, load -15,
 `Kp` 4 `Ti` 120 s, `Td` 10, `BadDly` 0.5, calls of 1 s); the cause is the D part: the same row with `Td` 0 steps
 3.6 %, as the plain law (how within the D part: not looked at). It does not cover one wrong reading in the first good
-call with `BadDly` 0 (21.9 % off, step 70.0 %) (offline, `filterfault.py`, record `results/filterfault.txt`, these
-sources, every row and the worst row of each group named there). The next version begins the filter anew behind a
-fault, at the first middle one of three good readings since it.
+call with `BadDly` 0 (21.9 % off, step 70.0 %) (offline, `filterfault.py`, record `results/filterfault-2.0.0.txt`, the
+sources of 2.0.0, every row and the worst row of each group named there). 2.1.0 begins the filter anew behind a fault, at the
+first middle one of three good readings since it (change 3 of 2.1.0): in the same loops, with every reading right and
+the defaults, `Pv` in the call in which `Bad` goes is 0.07 % off the true level at 0.1 s and 0.70 % at 1 s (what the
+level moves in one call), 0.70 % with `FiltT` 10; with one wrong reading 1.40 %; the output steps by up to 1.5 % (0.1 s)
+and 18.9 % (1 s, `Td` 10) with the defaults. `FiltT` 0 is no cover here any more, it is where `LibPid`'s change 4 shows:
+every reading right, `Kp` 4 `Ti` 120 s, `Td` 10, calls of 1 s, the output steps by 25.2 % (2.0.0 17.6 %, the plain law
+4.3 %); `Td` 0 12.0 % (2.0.0 and the plain law 3.6 %): the missed P action of change 4 coming in, about Kp x g x
+(1 - exp(-1 s / 10 s)) per call; with one wrong reading and `BadDly` 0 41.8 % (2.0.0 70.0 %) (`results/filterfault.txt`,
+these sources).
 
 **Per example:**
 - `devlib` (this folder): `gen.py` wires `TS := 0.1`, its task, into every instance. Unchanged by 2.0.0 while called
@@ -265,6 +591,7 @@ fault, at the first middle one of three good readings since it.
 - `pumpstn`, `pidtune`: their copies of `LibPid` / `LibAnalog` are 2.0.0; they wire `TS := DTS`, the model time of the
   time warp, which must stay given.
 - `compair`: stays on its own copy of 1.x; its README names that version.
+(In 2.1.0 `compair` and `pumpstn` move on: section 2.1.0 above.)
 
 ## Status
 
@@ -328,7 +655,8 @@ each block alone at a **1 ms cycle** (TS 0.001) with every REAL operation rounde
 all); F2, `Kp` 1, `Ti` 900 s, a steady error of 1 % at 50 % output: the output rises 0.067 % in 60 s (a REAL
 integral: not at all). Both fail on the blocks before (`results/old-blocks/f32check.txt`). In 2.0.0 `FiltT` is
 bounded at 60 s, so F1 runs at 60 s (75 -> 74.9 %: 0.0632 % in 60 s, the first-order value) and F1b shows that
-900 s acts as 60 s with `ParLim`; F1, F1b, F2 and F3 pass on 2.0.0 (`results/f32check.txt`). How far a REAL filter stops short
+900 s acts as 60 s with `ParLim`; F1, F1b, F2 and F3 pass on 2.0.0 (`results/f32check-2.0.0.txt`) and on 2.1.0
+(`results/f32check.txt`). How far a REAL filter stops short
 (`FiltT` 900 s, a step of 9.5 units at a value of 15.5, after 20 time constants, a numpy.float32 transcription of
 the block): 0.004 units at a 100 ms cycle (this example's task), 0.04 at 10 ms, 0.84 at 1 ms. A REAL integral at
 `Kp` 1, `Ti` 900 s, near 60 %: stops for errors below 0.017 % at 100 ms, 1.7 % at 1 ms. The number guards are
@@ -1121,6 +1449,12 @@ what the variable can mean stayed for years. Each memory variable now has the ra
   that stands still when the fault comes (see the held output below for one that moves). The other side
   of that price (V7, offline): one wrong reading of 40 % of the span in the first good call after the fault, too
   high and too low: behind `LibAnalog` the new blocks equal the published ones (an output step of 4 to 11 points).
+  On 2.1.0 (F2 and L5, `results/startcheck.txt`) the same rows: V6 no longer equal to the published blocks:
+  deviation added up smaller in the 6 rows with any (148.9 against 226.3 .. 3358.0 against 4589.2), peak smaller or
+  equal, the output step behind the release up to 0.20 points larger (3.59 against 3.39); V7 behind `LibAnalog`: the
+  wrong reading does not show (output step 0 to 3.59 points against 3.93 to 10.70), the deviation added up larger
+  than the published blocks in 4 of 16 rows, those with a safe value where the published blocks' step of the wrong
+  reading happened to push toward the set value (up to 3358.0 against 2092.7; stated price of 2.0.0 in the record).
   **A `LibPid` with no `LibAnalog` in front has no protection against one wrong first reading after a fault, as in
   the published version: the output steps 30 to 70 points, the PV goes up to 46.6 % of the span off (an integrating
   level, a safe value of 30 %); put `LibAnalog` (or your own filter and late Bad) in front.** A held output (`BadAct` 0) is the middle one of
@@ -1334,20 +1668,21 @@ virtual controller the server is off and the firewall drops 4840 by default.
   0.1 s task, one call 5 s late: adds 10, true 50; 30 s late: adds 10, true 300; a 1 s task, 10 s late: adds 10,
   true 100; a 2 s task, 9 s late: adds 20, true 90. The run hours of `LibMotor` and `LibMotorVsd` lose the same
   way (a 0.1 s task, 5 s late: 1 s of 5). 1.x counted one `TS` per call whatever the gap and lost more.
-- **Not covered: the second call after a start, late.** No step is measured before it, so it is no pause and counts
-  the true time, up to 30 s. `LibPid` does not integrate it: the second call enters the controller bumpless (the
-  integral is taken from the output), so its step never reaches the integral, and the output is the same as with
-  that call counted 1 s (`gaploss.py` G2, bench tuning Kp 2, Ti 60, PV 48 standing, second call 5 s or 30 s late:
-  50.000, 10 s later 50.660, 300 s later 69.993 either way). `LibAnalog`'s filter does not take them either: the
-  first calls after a start show the signal as it is, so with `FiltT` 2 s and the signal going from 20 to 80 % at a
-  second call 30 s (or 5 s) late, `Pv` is 80.0 from the second call on, the same as with that call counted 1 s. The
-  delays and the totals do take the whole time: in that call `LibTotal` at 10 units per s adds 50 units (5 s late)
-  or 300 (30 s late), the run hours of `LibMotor` and `LibMotorVsd` add 5 or 30 s, and `H` of `LibAnalog`
-  (`DlyHL` 5 s, the value above `LimH` from the first call on) comes 0.1 s after the second call in both (never
-  early: the true time had passed). Record `secondlate.py`, `results/secondlate.txt` (offline, these sources).
-  Until 2027-01-01 this paragraph said the 30 s reach the filter; the print line of `gaploss.py` and with it line
-  G2 of `results/gaploss.txt` still say "filter" and are wrong in that word (script and record unchanged, corrected
-  with the next version).
+- **The second call after a start, late.** No step is measured before it, so it is no pause; 2.0.0 counted the true
+  time there, up to 30 s, 2.1.0 counts at most 1 s (section 2.1.0 above). `LibPid` does not integrate it: the
+  second call enters the controller bumpless (the integral is taken from the output), so its step never reaches the
+  integral, and the output is the same as with that call counted 1 s (`gaploss.py` G2, bench tuning Kp 2, Ti 60, PV
+  48 standing, second call 5 s or 30 s late: 50.000, 10 s later 50.660, 300 s later 69.993 on 2.0.0 and on 2.1.0).
+  `LibAnalog`'s filter does not take it either: the first calls after a start show the signal as it is, so with
+  `FiltT` 2 s and the signal going from 20 to 80 % at a second call 30 s (or 5 s) late, `Pv` is 80.0 from the
+  second call on, the same as with that call counted 1 s. The delays and the totals count what the call counts: on
+  2.0.0 `LibTotal` at 10 units per s added 50 units (5 s late) or 300 (30 s late) in that call, the run hours of
+  `LibMotor` and `LibMotorVsd` 5 or 30 s, and `H` of `LibAnalog` (`DlyHL` 5 s, the value above `LimH` from the
+  first call on) came 0.1 s after the second call; on 2.1.0 10 units, 1 s, and `H` 4.1 s after the second call
+  (late, never early). Records `secondlate.py`: `results/secondlate-2.0.0.txt` (the sources of 2.0.0) and
+  `results/secondlate.txt` (these sources). Until 2027-01-01 this paragraph said the 30 s reach the filter; the
+  print line of `gaploss.py` and its record said "filter" too, both corrected in 2.1.0 (`results/gaploss.txt`, these
+  sources).
 - **Not covered: a task whose calls come late again and again, and two wrong readings behind one gap.** Every late
   call is a pause, and D stands still for two calls behind it with its old value frozen in the output; the third
   call starts D from the middle one of three, and with two of the three wrong that is a wrong value. Its kick then
@@ -1504,6 +1839,11 @@ generated `MAIN`), `program.json` (generated), `tests.py`, `results_table.py`, `
 `guardcheck.py`, `f32check.py` (offline, slow memories in 32 bit), `results/`
 (one JSON per test of the last run of each test, the log of the full run of stages 1 to 4, the kept failing
 results), `img/`, `PROMPT.md`.
+Records of the version before: a record whose first line says "published as 2.0.0" (and every file named `-2.0.0`)
+was made from the sources of 2.0.0, public commit f804de9 (`examples/devlib/src` there). The scripts of this folder
+that take a source folder make them again when given that folder; the others (`balance.py`, `commonport.py`
+sections of 2.0.0, `unwired.py`, `wrong2s.py` with its 2.0.0 port, `edgeprice.py`, the `ffilt` records) are made
+again by the scripts as of that commit, not from this tree.
 
 Build and run: `export PLC_HOST=<controller> PLC_SECRET=<name of the password variable> PXC_URL=https://<controller>`,
 then `python3 gen.py`, `../../scripts/pxe.sh build .`, `pxe.sh open DEVLIB.plcnx2`, `pxe.sh write`,

@@ -1,0 +1,43 @@
+{
+ "test": "G8",
+ "what": "tuning written past the pop-up after an Apply (Kp 3.33, Ti 80 s), then a warm start: the last written values come back",
+ "bench": "controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_070434 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "6d69e3e9",
+ "warp": 10,
+ "task_cycle_s": 0.1,
+ "date": "2027-01-01 07:16",
+ "sources": "7ff5aca19661",
+ "library": "blocks 9ff787d45e2d",
+ "checks": [
+  {
+   "check": "the restart happened: WARP (plain VAR, initial 1) at the time-warp before, 1 after",
+   "value": 1,
+   "limit": "= 1",
+   "pass": true
+  },
+  {
+   "check": "Kp after the restart",
+   "value": 3.33,
+   "limit": "= 3.33",
+   "pass": true
+  },
+  {
+   "check": "Ti after the restart, s",
+   "value": 80.0,
+   "limit": "= 80.0",
+   "pass": true
+  }
+ ],
+ "notes": [],
+ "data": {
+  "A_KP": 3.33,
+  "A_TI": 80.0,
+  "proof": {
+   "WARP before": 10,
+   "WARP after": 1,
+   "CLK before": 528.9001,
+   "CLK after": 18.7
+  }
+ },
+ "verdict": "PASS"
+}

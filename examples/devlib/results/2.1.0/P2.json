@@ -1,0 +1,425 @@
+{
+ "test": "P2",
+ "what": "Man 40 % with Pv 10 off Sp -> Auto; Auto -> Man: output step < 0.5 % at both",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Man -> Auto step < 0.5",
+   "ok": true,
+   "value": 0.01667
+  },
+  {
+   "check": "Auto -> Man step < 0.5",
+   "ok": true,
+   "value": 0.016666
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1007.8,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1008.2,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 60.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1008.7,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1010.3,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1012.3,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TP1_Out": 40.0,
+   "t": 1009.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 1009.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 1009.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 1009.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 1009.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 1009.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 1009.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 1009.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 1009.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 1009.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 1010.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 1010.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 1010.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "t": 1010.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Mode": 1,
+   "t": 1010.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Mode": 2,
+   "t": 1010.4
+  },
+  {
+   "TP1_Out": 40.016666,
+   "TP1_Mode": 2,
+   "t": 1010.5
+  },
+  {
+   "TP1_Out": 40.033333,
+   "TP1_Mode": 2,
+   "t": 1010.6
+  },
+  {
+   "TP1_Out": 40.033333,
+   "TP1_Mode": 2,
+   "t": 1010.6
+  },
+  {
+   "TP1_Out": 40.049999,
+   "TP1_Mode": 2,
+   "t": 1010.7
+  },
+  {
+   "TP1_Out": 40.066666,
+   "TP1_Mode": 2,
+   "t": 1010.8
+  },
+  {
+   "TP1_Out": 40.083332,
+   "TP1_Mode": 2,
+   "t": 1010.9
+  },
+  {
+   "TP1_Out": 40.083332,
+   "TP1_Mode": 2,
+   "t": 1010.9
+  },
+  {
+   "TP1_Out": 40.099998,
+   "TP1_Mode": 2,
+   "t": 1011.0
+  },
+  {
+   "TP1_Out": 40.116665,
+   "TP1_Mode": 2,
+   "t": 1011.1
+  },
+  {
+   "TP1_Out": 40.133335,
+   "TP1_Mode": 2,
+   "t": 1011.2
+  },
+  {
+   "TP1_Out": 40.133335,
+   "TP1_Mode": 2,
+   "t": 1011.2
+  },
+  {
+   "TP1_Out": 40.150002,
+   "TP1_Mode": 2,
+   "t": 1011.3
+  },
+  {
+   "TP1_Out": 40.166668,
+   "TP1_Mode": 2,
+   "t": 1011.4
+  },
+  {
+   "TP1_Out": 40.183334,
+   "TP1_Mode": 2,
+   "t": 1011.5
+  },
+  {
+   "TP1_Out": 40.183334,
+   "TP1_Mode": 2,
+   "t": 1011.5
+  },
+  {
+   "TP1_Out": 40.200001,
+   "TP1_Mode": 2,
+   "t": 1011.6
+  },
+  {
+   "TP1_Out": 40.216667,
+   "TP1_Mode": 2,
+   "t": 1011.7
+  },
+  {
+   "TP1_Out": 40.216667,
+   "TP1_Mode": 2,
+   "t": 1011.7
+  },
+  {
+   "TP1_Out": 40.233334,
+   "TP1_Mode": 2,
+   "t": 1011.8
+  },
+  {
+   "TP1_Out": 40.25,
+   "TP1_Mode": 2,
+   "t": 1011.9
+  },
+  {
+   "TP1_Out": 40.266666,
+   "TP1_Mode": 2,
+   "t": 1012.0
+  },
+  {
+   "TP1_Out": 40.266666,
+   "TP1_Mode": 2,
+   "t": 1012.0
+  },
+  {
+   "TP1_Out": 40.283333,
+   "TP1_Mode": 2,
+   "t": 1012.1
+  },
+  {
+   "TP1_Out": 40.299999,
+   "TP1_Mode": 2,
+   "t": 1012.2
+  },
+  {
+   "TP1_Out": 40.316666,
+   "TP1_Mode": 2,
+   "t": 1012.3
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 2,
+   "t": 1012.4
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1012.5
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1012.5
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1012.6
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1012.7
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1012.8
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1012.8
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1012.9
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1013.0
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1013.1
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1013.1
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1013.2
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1013.3
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1013.4
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1013.4
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1013.5
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1013.6
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1013.7
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1013.8
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1013.8
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1013.9
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1014.0
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1014.1
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1014.1
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1014.2
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1014.3
+  },
+  {
+   "TP1_Out": 40.333332,
+   "TP1_Mode": 1,
+   "t": 1014.4
+  }
+ ],
+ "restored": {
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2027-01-01 09:05:10",
+ "build": "DEVLIB_084452",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "ed59e8124ded",
+ "library": "devlib 2.1.0, blocks 4d0d2fcbf507"
+}

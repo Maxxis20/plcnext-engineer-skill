@@ -1,0 +1,61 @@
+{
+ "test": "F16",
+ "doc": "the flow meter stuck at 0 with a good status while the inflow is near one pump's capacity (the well does not\n    fall): found from the pressure of the rising main",
+ "build": "PUMPSTN_123020",
+ "backend": "controller",
+ "controller": "",
+ "date": "2027-01-01 14:22",
+ "sources": "6e250d2df0f2",
+ "library": "blocks a1bb57830439",
+ "wall_s": 123.3,
+ "model_s": 4227,
+ "pass": true,
+ "checks": [
+  {
+   "name": "meter at 0, inflow 30 l/s: not trusted",
+   "expected": "within 120 s",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "name": "meter alarm; no cleaning",
+   "expected": [
+    "fm",
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "got": [
+    [
+     "fm"
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "level held, no transmitter fault",
+   "expected": "LtFault FALSE, 0.5..1.6 m",
+   "got": [
+    false,
+    0.9041
+   ],
+   "ok": true
+  },
+  {
+   "name": "meter back 30 min: its alarm",
+   "expected": "gone",
+   "got": [
+    "lt"
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

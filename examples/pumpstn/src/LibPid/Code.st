@@ -1,4 +1,4 @@
-(* LibPid 2.0.0 (common form of 2026-12-31; TS 0 = the true time, see steps.py): positional PID, error in % of the PV span, output 0..100 %.
+(* LibPid 2.1.0 (common form of 2026-12-31; TS 0 = the true time, see steps.py): positional PID, error in % of the PV span, output 0..100 %.
    Out = Kp x e + I - D, per sample I += Kp x TS / Ti x e, D on the PV filtered with Td / 10.
    Priority: TrkOn (TrkVal) > Forced (bad PV in Auto / Cas, per BadAct) > Man (OpOut) > Cas (SpExt) > Auto (OpSp).
    Bumpless: the first cycle in control sets I = Out - Kp x e (+ D); entering Man starts from the output (OpOut
@@ -10,7 +10,11 @@
    sensor fault it begins at once from the first good PV (a; LibAnalog's raw middle in front covers one wrong
    reading, LibPid alone has no cover). An output held on a bad PV (BadAct 0) is the middle one of the last three
    outputs. After a pause in the calls (steps.py: zCGap) the kept values are forgotten. After a pause and after a
-   fault D stands still for two good calls; the third starts from the middle one of the three (e). *)
+   fault D stands still for two good calls; the third starts from the middle one of the three (e).
+   Behind a sensor fault (2.1.0, L5): the output begins where it stands, without a jump, and the MISSED P action,
+   Kp x (error now - error when the fault came) cut to between 0 and Kp x error now, comes in with tau = Ti / 10
+   (5..10 s); over a pause in the calls too. Not after Manual or tracking in the fault, a start into a fault or Sim
+   switched. *)
 
 (* ---- number guards: written by guards.py, do not edit by hand ---- *)
 (* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)
@@ -300,6 +304,42 @@ IF NOT ((zP2 > -1.1E12) AND (zP2 < 1.1E12)) THEN
     zP2 := 0.0;
     zPN := 0;
 END_IF;
+IF NOT ((zP3 > -1.1E12) AND (zP3 < 1.1E12)) THEN
+    zP3 := 0.0;
+END_IF;
+IF NOT ((zEf > -1.1E12) AND (zEf < 1.1E12)) THEN
+    zEf := 0.0;
+END_IF;
+IF NOT ((zEf2 > -1.1E12) AND (zEf2 < 1.1E12)) THEN
+    zEf2 := 0.0;
+END_IF;
+IF NOT ((zEf3 > -1.1E12) AND (zEf3 < 1.1E12)) THEN
+    zEf3 := 0.0;
+END_IF;
+IF NOT ((zEfK > -1.1E12) AND (zEfK < 1.1E12)) THEN
+    zEfK := 0.0;
+END_IF;
+IF NOT ((zMiss > -1.1E12) AND (zMiss < 1.1E12)) THEN
+    zMiss := 0.0;
+END_IF;
+IF NOT ((zMiss2 > -1.1E12) AND (zMiss2 < 1.1E12)) THEN
+    zMiss2 := 0.0;
+END_IF;
+IF NOT ((zMiss3 > -1.1E12) AND (zMiss3 < 1.1E12)) THEN
+    zMiss3 := 0.0;
+END_IF;
+IF NOT ((zMissK > -1.1E12) AND (zMissK < 1.1E12)) THEN
+    zMissK := 0.0;
+END_IF;
+IF NOT ((zTau > -1.1E12) AND (zTau < 1.1E12)) THEN
+    zTau := 0.0;
+END_IF;
+IF NOT ((zEg > -1.1E12) AND (zEg < 1.1E12)) THEN
+    zEg := 0.0;
+END_IF;
+IF NOT ((zPm > -1.1E12) AND (zPm < 1.1E12)) THEN
+    zPm := 0.0;
+END_IF;
 IF NOT ((zO1 > -1.1E12) AND (zO1 < 1.1E12)) THEN
     zO1 := 0.0;
     zON := 0;
@@ -353,7 +393,8 @@ END_IF;
 (* ---- the step of this call: written by steps.py, do not edit by hand ---- *)
 (* TS 0: the true time since the last call, from the block's own timer; after a pause (more than three and a half usual
    steps, the longest of the last three, in whole ms; never at 50 ms or less; never before a step is measured) the
-   usual step, at least 1 s, never more than the true time; 0 in the first call; never negative; at most 30 s.
+   usual step, at least 1 s, never more than the true time; 0 in the first call; at most 1 s in the second (no step
+   measured yet); never negative; at most 30 s.
    TS given: the pin, at most 30 s *)
 zCTon(IN := TRUE, PT := T#20D);
 zCEt := zCTon.ET;
@@ -392,6 +433,8 @@ ELSIF NOT zCRan THEN
     zCyc := 0.0;
 ELSIF zCGap THEN
     zCyc := MIN(MIN(MAX(zCUsu, 1.0), zCDt), 30.0);   (* never more than the true time: a delay is never early *)
+ELSIF zCUsMs <= 0 THEN
+    zCyc := MIN(zCDt, 1.0);          (* no step measured yet (the second call after a start): 1 s at most *)
 ELSE
     zCyc := MIN(zCDt, 30.0);
 END_IF;
@@ -406,7 +449,7 @@ zCycOld := zCyc;
 zCRan := TRUE;
 (* ---- end of the step of this call ---- *)
 (* the counts of the kept values: outside 0..2 (written) nothing is kept *)
-IF (zPN < 0) OR (zPN > 2) THEN
+IF (zPN < 0) OR (zPN > 3) THEN
     zPN := 0;
 END_IF;
 IF (zON < 0) OR (zON > 2) THEN
@@ -489,7 +532,8 @@ ELSE
     END_IF;
 END_IF;
 PvUsed := zX;
-IF Sim <> zSimOld THEN
+zSimCh := Sim <> zSimOld;
+IF zSimCh THEN
     zPN := 0;                        (* the kept values are of the other source (Sim on or off) *)
 END_IF;
 zSimOld := Sim;
@@ -564,6 +608,58 @@ IF zBad OR (zBadR AND zBadR2) THEN
 END_IF;
 (* the first call behind a pause or behind a healed PV: the way since the last good value is no movement for D *)
 zBehind := (zCGap AND NOT (zGapOld AND zGapOl2)) OR (NOT zBad AND zBadR AND zBadR2);
+(* ---- L5 (2.1.0): the memories of the missed P action, three copies each: two that agree win. A value no two agree
+   on: no right to it (zCan), nothing still to come (zMiss) ---- *)
+IF (zMiss = zMiss2) OR (zMiss = zMiss3) THEN
+    zMissK := zMiss;
+ELSIF zMiss2 = zMiss3 THEN
+    zMissK := zMiss2;
+ELSE
+    zMissK := 0.0;
+END_IF;
+IF NOT ((zMissK > -1000.0) AND (zMissK < 1000.0)) THEN
+    zMissK := 0.0;
+END_IF;
+zCanK := (zCan AND zCan2) OR (zCan AND zCan3) OR (zCan2 AND zCan3);
+IF (zEf = zEf2) OR (zEf = zEf3) THEN
+    zEfK := zEf;
+ELSIF zEf2 = zEf3 THEN
+    zEfK := zEf2;
+ELSE
+    zCanK := FALSE;
+END_IF;
+IF NOT ((zEfK > -1000.0) AND (zEfK < 1000.0)) THEN
+    zCanK := FALSE;
+END_IF;
+(* the fault comes: the error then, by the middle one of the last three good PVs and the set value of then; the part
+   that had not come in yet stays missing (a second fault while it comes in) *)
+IF zBad AND NOT (zBadR AND zBadR2) THEN
+    zCanK := zPidOld AND (zPN >= 1);
+    IF zCanK THEN
+        IF zPN >= 3 THEN
+            zPm := MAX(MIN(zP1, zP2), MIN(MAX(zP1, zP2), zP3));
+        ELSIF zPN = 2 THEN
+            zPm := zP2;
+        ELSE
+            zPm := zP1;
+        END_IF;
+        IF Dir THEN
+            zEfK := (zPm - Sp) / zSpan * 100.0;
+        ELSE
+            zEfK := (Sp - zPm) / zSpan * 100.0;
+        END_IF;
+        IF ABS(zgKp) > 0.000001 THEN
+            zEfK := zEfK + zMissK / zgKp;
+        END_IF;
+    END_IF;
+    zMissK := 0.0;
+END_IF;
+IF zSimCh THEN
+    zCanK := FALSE;                  (* a change of the PV's source (Sim): the error then is of the other source, nothing
+                                        comes in. A pause in the calls keeps it (the lead's decision): the error of
+                                        when the fault came stays, the wait for three good values goes on as before *)
+    zMissK := 0.0;
+END_IF;
 zGapOld := zCGap;
 zGapOl2 := zCGap;
 zBadR := zBad;
@@ -579,9 +675,10 @@ zWaitOl2 := zWait;
 IF zBad THEN
     zPN := 0;                        (* a bad or replaced PV breaks the row *)
 ELSE
+    zP3 := zP2;
     zP2 := zP1;
     zP1 := zX;
-    IF zPN < 2 THEN
+    IF zPN < 3 THEN
         zPN := zPN + 1;
     END_IF;
 END_IF;
@@ -630,6 +727,12 @@ Trk := TrkOn;
 Forced := zBad AND (zgOpMode >= 2) AND NOT TrkOn;
 zPid := FALSE;
 zLast := Out;
+IF TrkOn OR Forced OR (zgOpMode = 1) OR zWait THEN
+    zMissK := 0.0;                   (* L5: nothing comes in while the output is not the controller's *)
+END_IF;
+IF TrkOn OR (zgOpMode = 1) THEN
+    zCanK := FALSE;                  (* L5: an operator's or a tracked output is not corrected *)
+END_IF;
 IF TrkOn THEN
     zU := zgTrkVal;
     IF zU > 100.0 THEN zU := 100.0; END_IF;
@@ -683,6 +786,20 @@ ELSE
             zD := 0.0;
         END_IF;
         zI := TO_LREAL(LIMIT(zOutLo, Out, zOutHi) - zgKp * zE - zD);
+        zMissK := 0.0;
+        IF zCanK THEN
+            (* L5: the release behind a fault. The output begins where it stands; the MISSED P action, Kp x (error now -
+               error then) cut to between 0 and Kp x error now, comes in with tau = Ti / 10 (5..10 s) *)
+            zEg := zE - zEfK;
+            IF zE >= 0.0 THEN
+                zEg := LIMIT(0.0, zEg, zE);
+            ELSE
+                zEg := LIMIT(zE, zEg, 0.0);
+            END_IF;
+            zI := zI + TO_LREAL(zgKp * zEg);
+            zMissK := -zgKp * zEg;
+        END_IF;
+        zCanK := FALSE;
     ELSIF zgTi > 0.0 THEN
         (* anti-windup by the sign of the step Kp * e, not of e: with a negative Kp the step of e > 0 goes down *)
         IF NOT (((Out >= zOutHi - 0.0001) AND (zgKp * zE > 0.0)) OR ((Out <= zOutLo + 0.0001) AND (zgKp * zE < 0.0))) THEN
@@ -691,12 +808,30 @@ ELSE
             zI := zI + TO_LREAL(zgKp) * TO_LREAL(zCyc) / TO_LREAL(zgTi) * TO_LREAL(zE);
         END_IF;
     END_IF;
-    zU := TO_REAL(TO_LREAL(zgKp * zE) + zI + TO_LREAL(zD));
+    IF zDin AND (zMissK <> 0.0) THEN
+        zTau := zgTi / 10.0;
+        IF zTau < 5.0 THEN zTau := 5.0; END_IF;
+        IF zTau > 10.0 THEN zTau := 10.0; END_IF;
+        zMissK := zMissK * EXP(-zCyc / zTau);
+        IF ABS(zMissK) < 0.000001 THEN
+            zMissK := 0.0;
+        END_IF;
+    END_IF;
+    zU := TO_REAL(TO_LREAL(zgKp * zE) + zI + TO_LREAL(zMissK) + TO_LREAL(zD));
     IF zU > zOutHi THEN zU := zOutHi; END_IF;
     IF zU < zOutLo THEN zU := zOutLo; END_IF;
 END_IF;
 zI2 := zI;                           (* the second and third copy, written last: the vote at the head of the next call *)
 zI3 := zI;
+zMiss := zMissK;
+zMiss2 := zMissK;
+zMiss3 := zMissK;
+zEf := zEfK;
+zEf2 := zEfK;
+zEf3 := zEfK;
+zCan := zCanK;
+zCan2 := zCanK;
+zCan3 := zCanK;
 zPidOld := zPid;
 IF zPid THEN
     zSoonN := FALSE;                 (* control clears it *)

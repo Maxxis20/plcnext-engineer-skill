@@ -86,9 +86,9 @@ repair (a later version, with a test that fails before it): compare with the flo
 that reference follow the flow until it has settled. Taking the rise time from the latest rise alone cures the
 first case, not the second.
 
-**Known fault in this version, a third case of the frozen-level check: a flow meter stuck at 0 that comes back.**
+**Known fault in this version and the published one, a third case of the frozen-level check: a flow meter stuck at 0 that comes back.**
 Found on the controller (2027-01-01), shown offline (`offline/frozenmeter.py`, record `results/frozenmeter.txt`, on
-these sources). Test F16 holds the meter at 0 with a good status while 30 l/s flow in; the station finds it from
+these sources; `results/frozenmeter-2.0.0.txt` on the published 2.0.0, the same rows). Test F16 holds the meter at 0 with a good status while 30 l/s flow in; the station finds it from
 the pressure and distrusts the meter. Then the meter comes back. The check takes the lowest meter flow of its window,
 and that is the stuck 0, so the meter's return counts as a rise of the pumped flow. The speed controller holds the
 level still: from the meter's return (trusted again at t 2531 s) the level reading moves 1.2 mm. Code 2 latches at
@@ -96,9 +96,12 @@ t 2781 s, 250 s later. The level control then wants no pump, the well rises to 2
 station until an operator reset (`S1_OpReset`). The level transmitter was right the whole time: its reading within
 10.2 mm of the well's true level (its filter), its signal never bad. F16 does not look for this code, so it passes.
 On the controller it comes or not by whether the level happens to move 5 mm in that window: the records of build
-`PUMPSTN_040944` (`results/F16.json`) and the offline record (`results/F16.offline.json`) end F16 with `lt`, the run
-on the sources of this version (`results/2.0.0/F16.json`) does not. A test after F16 that does not reset starts with
-the station on its floats. The repair belongs to the repair of the case above, with its own rows: a truly frozen
+`PUMPSTN_040944` (`results/F16.json`) and the offline records end F16 with `lt`, the run on the published 2.0.0
+(`results/2.0.0/F16.json`) does not; of the two suite runs on DevLib 2.1.0 (`PUMPSTN_123020`) the first does, and F17
+after it failed (below), the second (F16 then F17) does not. The same rows, call for call, on the published sources
+and on these. F17 now resets at its start; `offline/f16f17chain.py` (`results/f16f17chain.txt`) runs F16 then F17
+on one program as the controller does: with the reset F17 passes, with it taken away F17 fails as on the
+controller. The repair belongs to the repair of the case above, with its own rows: a truly frozen
 transmitter still found in the same time, also during a meter fault and right when the meter returns.
 
 ## Status
@@ -148,6 +151,27 @@ compiled with 0 errors. The time-warp holds its pace at x600: 18060 model second
   through and F21 passed. Its records were replaced by those of later builds (the newest bullet names the build of
   the records in `results/`).
 - Build `PUMPSTN_204826`: the same sources with OPC UA visibility "all", for the pin test in the PLC: L30 passes.
+- Build `PUMPSTN_123020` (2027-01-01, on the Virtual PLCnext Control 2000, firmware 2026.6.0; sources `6e250d2df0f2`, blocks `a1bb57830439` as the controller reports them):
+  `LibAnalog` and `LibPid` of DevLib 2.1.0 (byte copies: `Bad` goes with three good readings, the filter behind a fault
+  begins at the middle of three, behind a fault the controller's output begins where it stands and the missed P part
+  fades in), `LibMotor` and `LibMotorVsd` ports paying whole seconds of run time (`offline/hrscheck.py` 0 failed);
+  every call still gets `TS := DTS`. The 17 tests of the task and F1..F21, against the expectation committed before
+  the run (`results/2.1.0/suite-expect.txt`): 37 of 38 pass in the run; **F17 failed**
+  (`results/2.1.0/F17-run1-fail.json`, `suite.log`): a transmitter alarm (`lt`) stood from the test's start, so
+  station 1 ran on its float backup and the flow meter stuck at 0 was not found within 20 min. A transmitter fault
+  of code 2, 3 or 4 latches until the operator resets it, and F17 did not reset at its start. F16 ended with it: its
+  last check lists `lt` among the alarms (it looks only for the meter's). Against the line of the expectation (a failure is not run again until it passes), F17
+  was run again to look for the cause: F17 alone (`F17-run2.log`) and F16 then F17 (`F16-F17-run3.log`) pass, F16
+  ending without `lt` there (why no `lt` stood at the start of F17 alone is not recorded: that test did not yet note the
+  code at its start). Of the records in `results/2.1.0/`, `F16.json` is the suite run's (14:22, ending with `lt`) and
+  `F17.json` is that of F17 alone (15:08, the test not yet repaired, a pass); F16 then F17 left only its log. **The cause, shown offline:** F16's meter comes back while the level is held still and
+  latches code 2 (the known fault above, third case, the same on the published sources); on the controller the
+  tests run on one program, so F17 began on the floats. The test was at fault: F17 now resets at its start, and
+  `results/f16f17chain.txt` shows F17 failing without that reset. F16 then F17 with its reset on the controller (build `PUMPSTN_165302`, the same sources,
+  `results/2.1.0/f17-repaired/`): both pass; F16 ended without code 2 there (the level moved), so F17's reset had
+  nothing to clear (its note: code 0 at the start); that the reset bites is shown offline.
+  Offline F1..F21 and the rows R1..R16, F22 pass on these sources (38 of 38). Records in
+  `results/2.1.0/`; the table below still shows the records of `PUMPSTN_040944`.
 - Build `PUMPSTN_222217` (2026-12-31 22:26 to 2027-01-01 00:55, sources `7c1b7de85b99`, blocks `41c1f4b70659` as
   the controller reports them): the same station code with `LibPid` and `LibAnalog` of DevLib 2.0.0 (the common form
   of 2026-12-31, as repaired). `LibMotor`, `LibMotorVsd` and `LibTotal` stay the 1.x ports. Every library call of
@@ -262,9 +286,13 @@ the task asks per pump:
 - **Counters**: run hours and starts (drive), starts today and in the last hour, pumped m3 and kWh (two `LibTotal`,
   total and today; the fixed pump's power is computed as sqrt(3) x 400 V x I x 0.85, the VSD's comes from the
   drive), anti-ragging cycles (30 min and total), thermal trips in 24 h, waits (rest, thermal reset, dry-run
-  retry, next start). The run hours are right here: the drive blocks are ports of the library's 1.x blocks and carry
-  its known fault (a call pays at most one second of run time, `../devlib/README.md`), but every call gets this
-  example's step, at most 1 s, so the fault does not reach it. The ports are repaired in a later round.
+  retry, next start). The run hours are right here: the drive blocks are ports of the library's 1.x blocks, and
+  until 2027-01-01 they carried its known fault (a call paid at most one second of run time, `../devlib/README.md`);
+  every call gets this example's step, at most 1 s, so the fault did not reach it. The ports are repaired as the
+  library's blocks were in 2.0.0: they pay whole seconds, keep the remainder in the library's guard band 0..2 and
+  count a step of at most 30 s (`offline/hrscheck.py`: 100 calls running at a step of 0.1, 1, 2, 5 and 30 s, the run
+  hours within 1 s of the true time; on the ports before the repair the rows of 2, 5 and 30 s fail,
+  `results/hrscheck-1.x-ports.txt`, and the rows of 1 s and less, named GUARD, pass on both; `results/hrscheck.txt`).
 - **Capacity**: each measurement from the station goes into a ring of 10; baseline = median of the first 10
   (and the median of the currents at the same moments becomes the baseline current); 10-start mean 15 % below
   the baseline = warning, 25 % = alarm. Until the baseline exists, the nominal values of `stations.json` stand in.

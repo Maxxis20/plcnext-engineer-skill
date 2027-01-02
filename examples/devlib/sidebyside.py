@@ -10,7 +10,7 @@ both earlier forms failing offline by 45 and 96 points.
 
 Tests JMP and WRI (OPC UA) below use TP1's twin fbTPN of the same build.
 
-    PXC_URL=https://<controller> DEVLIB_BUILD=<build> [UA_URL= UA_USER= UA_PASSWORD=] python3 sidebyside.py [SBS JMP WRI WRN WR2 WR2C WRT WRTC]"""
+    PXC_URL=https://<controller> DEVLIB_BUILD=<build> [UA_URL= UA_USER= UA_PASSWORD=] python3 sidebyside.py [SBS JMP WRI WRN WR2 WR2C WRT WRTC WRL]"""
 import sys
 import time
 
@@ -419,10 +419,86 @@ def wri():
     return T.finish(err)
 
 
+async def ua_put(path, value, kind):
+    """one write of fbTP1.<path> over OPC UA: value as kind "bool" or "real"; read back at once (written again until
+    the read shows it, at most 10 times: the vote undoes it next call); returns (before, back, 0.5 s later)"""
+    from asyncua import ua
+    import memtest
+    vt = ua.VariantType.Boolean if kind == "bool" else ua.VariantType.Float
+    c = await memtest.client()
+    async with c:
+        ns = await c.get_namespace_index(memtest.NS)
+        n = c.get_node(ua.NodeId("Arp.Plc.Eclr/M.fbTP1." + path, ns))
+        v = await n.read_value()
+        back = v
+        for _ in range(10):
+            await n.write_attribute(ua.AttributeIds.Value, ua.DataValue(ua.Variant(value, vt)))
+            back = await n.read_value()
+            if (back == value) if kind == "bool" else abs(back - value) < 0.01:
+                break
+            await asyncio.sleep(0.03)
+        await asyncio.sleep(0.5)
+        later = await n.read_value()
+        return v, back, later
+
+
+def wrl():
+    """Test WRL (2.1.0, L5): one copy of each new memory of LibPid's release behind a fault written over OPC UA:
+    zEf / zEf3 (the error when the fault came, +20) and zCan / zCan3 (the right to the missed part, FALSE) during the
+    fault, zMiss / zMiss3 (the part still to come, +20) 1 s into the fade. TP1 in Auto, Kp 2, Ti 60 s (tau 6 s), set
+    value 50, PV 50, then PvBad TRUE (BadAct 0, output held) and the PV 40 during a fault of 3 s, then good: the
+    missed P part (Kp x 10 = 20 points) fades in. Against the twin fbTPN (the same PvBad, no write): the outputs agree
+    in every sample after the write (limit 0.5 points). Each memory is kept three times, two that agree win, so one
+    written copy must change nothing. The memories are new in 2.1.0: there is no build before with them (no GUARD)."""
+    import asyncio
+    T = tests.Test("WRL", " ".join(wrl.__doc__.split()))
+    err = None
+    try:
+        for copy, val, kind, when in (("zEf", 20.0, "real", "fault"), ("zEf3", 20.0, "real", "fault"),
+                                      ("zCan", False, "bool", "fault"), ("zCan3", False, "bool", "fault"),
+                                      ("zMiss", 20.0, "real", "fade"), ("zMiss3", 20.0, "real", "fade")):
+            setup(T, TP1_Td=0.0, TP1_Dir=False, SBS_TW=0.0, SBS_JUMP=0.0, SBS_ONE=False, TP1_Pv=50.0,
+                  TP1_OpOut=40.0)
+            T.save("TP1_PvBad", "TP1_BadAct")
+            T.set(TP1_BadAct=0, TP1_PvBad=False)
+            time.sleep(0.5)
+            T.set(TP1_OpMode=2)
+            time.sleep(3.0)
+            n0 = len(T.samples)
+            T.set(TP1_PvBad=True)
+            time.sleep(0.5)
+            T.set(TP1_Pv=40.0)
+            time.sleep(1.0)
+            if when == "fault":
+                v, back, later = asyncio.run(ua_put(copy, val, kind))
+                T.stim.append({"t": tests.rd()["t"], "set": {"fbTP1." + copy: "%s over OPC UA" % val}})
+                time.sleep(1.0)
+                T.set(TP1_PvBad=False)
+            else:
+                time.sleep(1.5)
+                T.set(TP1_PvBad=False)
+                time.sleep(1.0)
+                v, back, later = asyncio.run(ua_put(copy, val, kind))
+                T.stim.append({"t": tests.rd()["t"], "set": {"fbTP1." + copy: "%s over OPC UA" % val}})
+            landed = (back == val) if kind == "bool" else abs(back - val) < 0.01
+            T.check("%s (%s): the write landed (read back at once %s, was %s; 0.5 s later %s)"
+                    % (copy, when, back, v, later), landed, [v, back, later])
+            T.watch(["TP1_Out", "TPN_Out", "TP1_PvBad"], None, 15.0, every=0.05)
+            w = apart(T, n0)
+            last = T.samples[-1]
+            T.check("%s written in the %s: the output as the twin's in every sample (worst %.3f; at the end %.2f / "
+                    "%.2f)" % (copy, when, w, float(last["TP1_Out"]), float(last["TPN_Out"])), w < 0.5, round(w, 3))
+            T.set(TP1_OpMode=1, TP1_PvBad=False)
+            time.sleep(0.3)
+    except Exception as ex:                          # noqa: BLE001
+        err = "%s: %s" % (type(ex).__name__, ex)
+    return T.finish(err)
+
+
 if __name__ == "__main__":
     which = sys.argv[1:] or ["SBS", "JMP", "WRI", "WRN", "WR2"]
-    if set(which) & {"WRI", "WRN", "WR2", "WR2C", "WRT", "WRTC"}:
+    if set(which) & {"WRI", "WRN", "WR2", "WR2C", "WRT", "WRTC", "WRL"}:
         import memtest
         memtest.need_ua()                        # before any test: an empty password must not run half the list
-    v = [{"SBS": main, "JMP": jmp, "WRI": wri, "WRN": wrn, "WR2": wr2, "WR2C": lambda: wr2(True), "WRT": wrt, "WRTC": lambda: wrt(True)}[w]() for w in which]
+    v = [{"SBS": main, "JMP": jmp, "WRI": wri, "WRN": wrn, "WR2": wr2, "WR2C": lambda: wr2(True), "WRT": wrt, "WRTC": lambda: wrt(True), "WRL": wrl}[w]() for w in which]
     sys.exit(0 if all(x == "pass" for x in v) else 1)

@@ -1,4 +1,4 @@
-made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2: the sources published as 2.0.0 (public commit f804de9), not the shipped ones (the record of 2.0.0, kept; its script as of that commit makes it again there)
 A reading 30 % of the span too high for 2 s from the first good call after a 30 s fault (Auto, load +5 % at 20 s), behind LibAnalog; level largest % off the plain law with the true time on CLEAN readings; offline, commonport.py; published TS = task, 2.0.0 TS 0 (form new:1s:raw)
   fault_held FiltT 0 task 0.1 s: level largest off, published 14.7..24.4 | 2.0.0 14.7..24.5 | plain law with the wrong readings 14.7..24.4
   fault_held FiltT 0 task 0.5 s: level largest off, published 14.8..24.6 | 2.0.0 14.9..24.7 | plain law with the wrong readings 14.8..24.6

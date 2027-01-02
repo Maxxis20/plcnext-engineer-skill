@@ -1,4 +1,4 @@
-commonbench on the controller, build {'sources': 'ec35aa138b32', 'library': 'devlib 2.0.0, blocks 27dadd0cc2ff'}
+commonbench on the controller, build {'sources': 'ec35aa138b32', 'library': 'devlib 2.0.0, blocks 27dadd0cc2ff'}: the test build of the 2.0.0 sources (published 2.0.0, public commit f804de9), not the shipped ones (the record of 2.0.0, kept)
 controller: Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)
 idle call times (120 s), measured before the cases: {"100": {"min_s": 0.10000000149011612, "max_s": 0.10000000149011612, "calls": 1199, "dev_ms": 1.4901161193847656e-06}, "500": {"min_s": 0.5, "max_s": 0.5, "calls": 239, "dev_ms": 0.0}, "1000": {"min_s": 1.0, "max_s": 1.0, "calls": 119, "dev_ms": 0.0}, "2000": {"min_s": 2.0, "max_s": 2.0, "calls": 59, "dev_ms": 0.0}}
 limits from them (the controller changed, not after a miss): {"proof": 0.05, "given": 0.05, "sum_rel": 0.1, "sum_abs": 2.0, "peak": 0.1, "delay": 1, "delay_dev_ms": {"100": 1.4901161193847656e-06, "500": 0.0, "1000": 0.0, "2000": 0.0}}

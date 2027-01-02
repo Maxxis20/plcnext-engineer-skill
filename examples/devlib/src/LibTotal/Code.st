@@ -1,4 +1,4 @@
-(* LibTotal 2.0.0 (common form of 2026-12-31; TS 0 = the true time, see steps.py): totaliser of a flow. Per cycle Flow x TS / TimeBase is added while Run; nothing below Cutoff and
+(* LibTotal 2.1.0 (common form of 2026-12-31; TS 0 = the true time, see steps.py): totaliser of a flow. Per cycle Flow x TS / TimeBase is added while Run; nothing below Cutoff and
    nothing for a negative flow; while the input is bad nothing (BadMode 0) or SubstVal (BadMode 1) instead. Two
    totals: Total, the grand total, never reset (at RollOver whole units it starts again at 0 and Rolls counts it),
    and TotalDay, which a reset (OpReset, ResetIn edge) moves to TotalPrev and starts from 0. Done while TotalDay
@@ -147,7 +147,8 @@ END_IF;
 (* ---- the step of this call: written by steps.py, do not edit by hand ---- *)
 (* TS 0: the true time since the last call, from the block's own timer; after a pause (more than three and a half usual
    steps, the longest of the last three, in whole ms; never at 50 ms or less; never before a step is measured) the
-   usual step, at least 1 s, never more than the true time; 0 in the first call; never negative; at most 30 s.
+   usual step, at least 1 s, never more than the true time; 0 in the first call; at most 1 s in the second (no step
+   measured yet); never negative; at most 30 s.
    TS given: the pin, at most 30 s *)
 zCTon(IN := TRUE, PT := T#20D);
 zCEt := zCTon.ET;
@@ -186,6 +187,8 @@ ELSIF NOT zCRan THEN
     zCyc := 0.0;
 ELSIF zCGap THEN
     zCyc := MIN(MIN(MAX(zCUsu, 1.0), zCDt), 30.0);   (* never more than the true time: a delay is never early *)
+ELSIF zCUsMs <= 0 THEN
+    zCyc := MIN(zCDt, 1.0);          (* no step measured yet (the second call after a start): 1 s at most *)
 ELSE
     zCyc := MIN(zCDt, 30.0);
 END_IF;

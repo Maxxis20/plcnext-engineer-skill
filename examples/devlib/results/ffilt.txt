@@ -1,4 +1,4 @@
-made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2: the sources published as 2.0.0 (public commit f804de9), not the shipped ones (the record of 2.0.0, kept; its script as of that commit makes it again there)
 Second port: the filter after a fault (offline, commonport.py, forms in Ana; ffilt.py). Every number is the level from 20 s (the fault's first call) on. 'FROM THE SET VALUE': |level - 50 %|, added up %*s and largest %; 'FROM THE PLAIN LAW': |level - level of the plain law on clean readings|. Lines 'X against Y': rows where X is worse / better than Y by over(), the mean of X minus Y (added up, %*s) and the worst / best difference of the largest (%), each from the reference named.
 ALL                          none ( 288 rows)
     level FROM THE SET VALUE (mean %*s / largest %): pub  1736.5 / 50.00 | F3  1737.8 / 50.00 | F1  2416.6 / 50.00 | F2  2410.1 / 50.00 | plain  1736.5 / 50.00 | plain anew  1577.3 / 50.00

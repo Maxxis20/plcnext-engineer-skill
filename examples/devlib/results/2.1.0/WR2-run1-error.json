@@ -1,0 +1,126 @@
+{
+ "test": "WR2",
+ "what": "Test WR2 (two copies at once): two copies of TP1's integral written in one OPC UA request with the same value that is no number (NaN, +infinity, 2E12 beyond the band): 3 pairs x 3 values x (at the limit, Td 0; free, 0.3 s after a jump whose right output is 10 %, Td 10; at the limit with a jump 0.3 s before, Td 10), in Auto, against the twin fbTPN. A copy that is no number has no vote: two equal infinities must not win, two NaN must not drop the good third (another make of controller: 54 to 100 % off). WR2C, the control: the same test on a control build whose LibPid is the block before this guard (its copies checked one by one, not given a copy that is a number): TP1's output against the twin must come apart.",
+ "verdict": "error",
+ "error": "ModuleNotFoundError: No module named 'asyncua'",
+ "checks": [
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "SBS_JUMP",
+    "SBS_ONE",
+    "SBS_TW",
+    "TP1_Dir",
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_OutHi",
+    "TP1_OutLo",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_PvHi",
+    "TP1_PvLo",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpHi",
+    "TP1_SpLo",
+    "TP1_SpRate",
+    "TP1_Td",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 511.0,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 511.4,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 5.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 95.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 511.9,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 512.5,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 0.0,
+    "TP1_Dir": false,
+    "SBS_TW": 0.0,
+    "SBS_JUMP": 0.0,
+    "SBS_ONE": false
+   }
+  },
+  {
+   "t": 513.5,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 518.6,
+   "set": {
+    "TP1_Pv": -5.0
+   }
+  }
+ ],
+ "samples": [],
+ "restored": {
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0,
+  "TP1_Td": 0.0,
+  "TP1_Dir": true,
+  "TP1_OutLo": 0.0,
+  "TP1_OutHi": 100.0,
+  "TP1_SpLo": 10.0,
+  "TP1_SpHi": 90.0,
+  "TP1_PvLo": 0.0,
+  "TP1_PvHi": 100.0,
+  "SBS_TW": 0.0,
+  "SBS_JUMP": 0.0,
+  "SBS_ONE": false
+ },
+ "when": "2027-01-01 11:56:20",
+ "build": "DEVLIB_114336",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "dcc10a704d91",
+ "library": "devlib 2.1.0, blocks 3d01759ea4a4"
+}

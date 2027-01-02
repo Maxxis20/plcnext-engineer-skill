@@ -3,11 +3,12 @@
  "doc": "a welded contactor of the fixed-speed pump on the generator (one pump allowed): it turns, with current, and keeps\n    the place: no second pump",
  "build": "offline",
  "backend": "offline",
- "date": "2026-12-31 02:26",
- "library": "blocks 8895dfed6a0f",
- "sources": "b585c849388a",
- "wall_s": 3.9,
- "model_s": 3898,
+ "controller": null,
+ "date": "2027-01-01 13:07",
+ "library": "blocks a1bb57830439",
+ "sources": "6e250d2df0f2",
+ "wall_s": 4.0,
+ "model_s": 3899,
  "pass": true,
  "checks": [
   {

@@ -1,0 +1,100 @@
+Expectation of the release of 2.1.0 (Bad goes when BadDly is over AND three good readings have come since the last bad
+one), written and committed BEFORE the change of the sources and before any run of states3.py, release.py price or
+the controller (2027-01-01). To be proven or refuted by the records, not assumed.
+
+From the rule alone (calls counted as the block counts them; BadDly over in good call n: the steps of the n-1 good calls
+before it add up to BadDly):
+- Bad goes in good call max(n, 3). 2.0.0: good call n+1, whatever readings were there. The dropped candidate: good
+  call n when a middle had formed before (the run), else max(n, 3).
+- So against 2.0.0: one call EARLIER when n >= 3 (BadDly 0.5 s in a 0.1 s task: the sixth good call, 2.0.0 the
+  seventh); the SAME good call when n = 2 (BadDly 0.5 s or 1 s in a 1 s task, BadDly 0.5 s in a 0.5 s task: the
+  third); one call LATER when n = 1, i.e. BadDly 0 (the third good call, 2.0.0 the second), in the run and after a
+  restart alike.
+- Bad stays TRUE longer than "the call in which BadDly is over" by 3 - n calls when n < 3: a 1 s task, BadDly 0:
+  2 calls = 2 s; BadDly 0.5 or 1 s: 1 call = 1 s; BadDly 2 s or more: 0. A 10 s task: BadDly 0: 20 s; BadDly up to
+  10 s: 10 s; BadDly 20 s or more: 0. The output is held (or at the safe value) that much longer.
+
+The states table (states3.py, the port, 75600 rows, BadDly 0.5 s in every fault state, both signs):
+- E1 against 2.0.0, tasks of 0.5 s and 1 s: every row IDENTICAL (n = 2 there: the same good call, and the middle at
+  release stands on three readings since the fault in both).
+- E2 against 2.0.0, the 0.1 s task: nothing wrong no worse in any state but by what one call earlier explains (the
+  controller begins 0.1 s earlier on a middle of three readings since the fault); one-wrong worst no larger than
+  2.0.0's.
+- E3 against 1.x: the prices of 2.0.0 (results/balance.txt): nothing wrong worst level peak +0.85 or within what E2
+  explains; one wrong worst +5.31 or less; the fault_safe rows back near 2.0.0 (the dropped candidate: +4.64 with
+  nothing wrong, +16.73 with one wrong).
+- E4 the stale rows of the dropped candidate (fault_safe, FiltT 0 / 2, Td 0, 1 s, tuning B, integrating, load -15
+  moving): as 2.0.0 (level peak off the plain law 0.49 with +30 in good call 1, 0.85 with FiltT 2 and nothing wrong).
+
+release.py (offline, the block in the ST runner): R1 0 patterns differ from the rule at every BadDly; R2 all 84
+settings x 3 events as the rule; R3 no wrong reading shown; R4 one write into one copy does not make Bad go early;
+R5 never a stale Pv with Bad FALSE. The CODESYS port (2.2.0): equal up to the third good reading since the start (the
+restart corners), different in the run (it takes the kept middle).
+
+The controller (A4R, results/2.1.0/A4R-expect.txt, unchanged): a restart into a fault on TA1 in the 0.1 s task:
+BadDly 0 the third good call, BadDly 0.5 s the sixth, no wrong reading shown.
+
+ADDED 2027-01-01, before the change to filter form F3 was run in the states table (the rows above were written for
+the release rule alone; that run was stopped, no record): F3 (behind a fault the filter is not fed in good calls 1
+and 2 and begins at the first middle of three since the fault) with LibPid unchanged. states3.py now also gives
+measure (a), the level's distance from the set value (50 %, unchanged in every state), added up and peak, and the
+largest output step.
+- F1 the fault states (fault_held, fault_safe, faultman*, restart_fault) with FiltT 2 behind LibAnalog, process
+  moved: by (a) 2.1.0 WORSE than 2.0.0 in most rows, by the sum above all (TIA saw 144 of 144 with the output held):
+  2.0.0 got the missed P action spread over FiltT from the stale value in the filter; F3 with LibPid unchanged is as
+  slow as the plain law. One row already looked at while writing states3.py (fault_safe, FiltT 2, Td 0, 1 s, B,
+  integrating, load -15 moving, nothing wrong): sum 4139 against 3209 (2.0.0) and 3187 (1.x) %*s, peak 29.4 against
+  25.8 and 24.9.
+- F2 by (b), off the plain law: 2.1.0 nearer than 2.0.0 in the same rows (it IS about the plain law there); the
+  largest output step smaller.
+- F3 FiltT 0 and "alone" (no LibAnalog): by both measures as under the release rule alone (the filter form acts only
+  with FiltT above 0... with FiltT 0 the filter value is the middle, and F3 begins at the middle as 2.0.0's does from
+  good call 3 on: equal from good call 3 on, the calls before differ only while Bad holds the output).
+- F4 the other states (first, man, trk, pause_*, fault1, fault2 with Bad never set): identical to the release-rule
+  expectation above (F3 acts only while Bad stood).
+
+ADDED 2027-01-01, the filter form changed to F2 (the common form: the filter is not fed behind a fault until Bad goes
+and is SET then to the middle of the last three good readings), LibPid unchanged (L1); written before the F2 run of
+states3.py. The F3 run (candidate 78c860de, lab record) REFUTED F2 of the F3 addition above: by (b) F3 was FARTHER from
+the plain law than 2.0.0 (+13.2 at fault_safe 0.1 s), because the plain law of (b) has a filter that goes on from the
+held value (F1) and so rewards the stale part. states3.py now gives (b2) too: against the plain law whose filter is
+set to the true value when its Bad goes (the ideal of F2). Two rows looked at while adding (b2) (FiltT 2, Td 0, Kp 4
+Ti 120, integrating, load -15 moving, nothing wrong): fault_safe 0.1 s: (a) sum 4063 against 2260 (2.0.0), peak 28.6
+against 23.9; (b2) 0.06 against 13.5. fault_held 1 s: (a) 1217 against 990, peak 8.5 against 7.7; (b2) 0.59 against
+1.26.
+- G1 by (a), nothing wrong, set value unchanged: 2.1.0 worse than 2.0.0 in the moved fault states with FiltT 2, about
+  as F3 (268 rows worse, 0 better there); no row better by more than the noise of the measure.
+- G2 by (b2): 2.1.0 nearer than 2.0.0 in those rows; by (b): farther, as F3.
+- G3 one and two wrong readings: by (a) against 2.0.0 more rows worse than better (the slow start of L1 dominates);
+  the two-wrong rows where F3 was worst (fault_safe FiltT 2 0.5 s, 2 x -30 from call 1: 31.24 off the plain law)
+  nearer 2.0.0.
+- G4 states without a fault that set Bad: identical to F3's run.
+
+ADDED 2027-01-01, LibPid changed to L5 (the decision of 2027-01-01: behind a fault the output begins where it
+stands and the missed P action, Kp x (error now - error then) cut to between 0 and Kp x error now, comes in with tau =
+Ti/10, 1..10 s); LibAnalog F2 unchanged; written before the L5 run of states3.py (the 2.0.0 column keeps L1). The F2 +
+L1 run came out as G1 to G4 said (lab record devlib-2.1.0-f2-L1): (a) 268 worse, 0 better, worst +5.94 at fault_safe
+FiltT 2 0.1 s A; (b2) 290 nearer, 3 farther (worst +0.19, fault2 FiltT 2 1 s A).
+- H1 by (a), nothing wrong, set value unchanged, against 2.0.0: the fault states with a moved process better than the
+  F2 + L1 run; the worst row (fault_safe FiltT 2 0.1 s A int -15 moving) below +5.94; rows still worse than 2.0.0
+  where the filter was the gain of 2.0.0 (the stale part of F1 pushed in the right direction).
+- H2 rows without a fault that set Bad, Manual or tracking in the fault, start into a fault, pause states: identical
+  to the F2 + L1 run (L5 does nothing there).
+- H3 by (b2): fault states nearer the ideal than F2 + L1 where the process moved during the fault; no row farther than
+  F2 + L1 by more than 1 % peak.
+- H4 one and two wrong readings: the missed part taken from a wrong PV of the release call makes some rows worse than
+  F2 + L1 by (a); named with the worst row; this is price (f)/(g).
+
+ADDED 2027-01-01, the decision on L5's corners (tau not below 5 s; a pause in the fault keeps L5), written
+before the remake of the states table on the final port (the record of the port of c77c7bc0 is replaced by it):
+- J1 every line of the table identical to the run on the port of c77c7bc0, but the made-from line: tunes A and B only
+  (Ti 60 and 120: tau 6 and 10 s, above both floors), and no state has a pause in the calls while Bad stands
+  (pause_* states have no fault; fault states have no pause).
+
+ADDED 2027-01-01 (J2), before the run: states3.py gets closing lines for the price box (the Lead's request: the sum
+too, not only the peak): per number of wrong readings, (a) against 2.0.0 the WORST ADDED UP difference with its row,
+the added-up difference at the row of the worst peak (faultman1 with two wrong: its sum), the rows where the output
+step is larger and the worst step. Expected: every line above these unchanged (the same port, the same sources:
+compared with diff, 0 lines differ above the new ones). The two-wrong sum at faultman1's worst-peak row positive
+(the peak +25.89 is the filter's price there); the worst added-up difference with two wrong is not known before the
+run and is reported as it comes.

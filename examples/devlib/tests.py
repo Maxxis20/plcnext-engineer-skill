@@ -2139,6 +2139,33 @@ def A4B(T):
     T.watch(["LT01_Bad"], lambda s: not s["LT01_Bad"], 10)
 
 
+def A4R(T):
+    """TA1 restarted into a sensor fault (hook T_RSEQ: from the first call after a warm start 10 calls of 0 mA, then
+    12 mA = 50 %, FiltT 0), BadDly 0 and 0.5 s: the good call in which Bad goes, and no wrong reading shown. One reading
+    30 % wrong (+ and -) in good call 1, 2 or 3, or all right. Expectation (results/2.1.0/A4R-expect.txt, committed
+    before the run, from the rule of release.py): BadDly 0: the third good call in every case; BadDly 0.5 s in the 0.1 s
+    task: the sixth; Pv never more than 1 % from 50 in a good call with Bad FALSE among the first 30. 2.0.0 let Bad go
+    in the second good call with BadDly 0 and showed a wrong second reading there (80.0 / 20.0, restartwrong.py). The
+    rows "no wrong reading shown" pass on the control build (this program with the LibAnalog of 2.0.0) too, except
+    those of a wrong second reading with BadDly 0: they are GUARD rows and named so (results/2.1.0/control/)"""
+    T.save("T_RSEQ", "T_RDLY", "TA1_BadDly", "TA1_FiltT", "TA1_Raw")
+    for dly, want in ((0.0, 3), (0.5, 6)):
+        for seq in (20, 1, 2, 3, 11, 12, 13):
+            T.set(T_RDLY=dly, T_RSEQ=seq)
+            warmstart(T)
+            time.sleep(5.0)
+            v = rd("RC_K", "RC_G", "RC_GOES", "RC_SHOWN", "TA1_Bad")
+            T.samples.append(dict(v, BadDly=dly, T_RSEQ=seq))
+            what = "all right" if seq == 20 else "%s30 %% in good call %d" % ("+" if seq < 10 else "-", seq % 10)
+            T.check("BadDly %g, %s: Bad goes in good call %d (RC_GOES)" % (dly, what, want),
+                    v["RC_GOES"] == want and v["RC_K"] >= 40, (v["RC_GOES"], v["RC_K"], v["RC_G"]))
+            guard = "" if (dly == 0.0 and seq in (2, 12)) else "GUARD "   # passes on the control build (2.0.0) too
+            T.check("%sBadDly %g, %s: no wrong reading shown, Pv within 1 %% of 50 while Bad is FALSE (RC_SHOWN)"
+                    % (guard, dly, what),
+                    v["RC_SHOWN"] <= 1.0, round(v["RC_SHOWN"], 3))
+    T.set(T_RSEQ=0)
+
+
 def A4C(T):
     """NaN, +infinity, -infinity and 3E38 in EVERY REAL parameter of every device, in turn. (1) MAIN's guard: written
     into MAIN's variable (hook T_NANSET, as a field bus or an OPC UA client could write it): it keeps its last good
@@ -2281,7 +2308,7 @@ def A4N(T):
 ORDER = [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, V1, V2, V3, V4, V5, V6, A1, A2, A3, A4, A5, A6,
          P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, P11, PC, PT, SIM, TIM, STS,
          S1, S2, S3, S4, S5, S6, S7, Z1, Z2, Z3, Z4, Z5, Z6, Q1, Q2, Q3, Q4, Q5, Q6,
-         D1, D2, D3, D4, D5, P02, RST, RST5, A4B, A4C, A4N]
+         D1, D2, D3, D4, D5, P02, RST, RST5, A4B, A4R, A4C, A4N]
 STAGES = {"more": [M6, M7, M8, M9, M10, M11, V4, V5, A5, P5, P6, P7, P8],
           "later": [M2, M11, M12, M13, V2, V6, A5, A6, P9, P10, P11, PC, RST],     # changed or added in a later pass
           "stage1": [M1, M2, M3, M4, M5],                                       # the task's stages, section 5

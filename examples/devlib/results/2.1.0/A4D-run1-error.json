@@ -1,0 +1,25 @@
+{
+ "test": "A4D",
+ "what": "Test A4D: NaN, +infinity, -infinity and 3E38 written from OUTSIDE into the MEMORY of every library block (its REAL outputs, internal and retained variables, a motor's start ages), as an OPC UA client can when the controller publishes block internals (OPC UA visibility \"All\", program.json \"opcua\": {\"visibility\": \"all\"}, and a user who may write).",
+ "verdict": "error",
+ "error": "ModuleNotFoundError: No module named 'asyncua'",
+ "checks": [
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "RUN"
+   ]
+  }
+ ],
+ "stimulus": [],
+ "samples": [],
+ "restored": {
+  "RUN": false
+ },
+ "when": "2027-01-01 11:56:36",
+ "build": "DEVLIB_114336",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "dcc10a704d91",
+ "library": "devlib 2.1.0, blocks 3d01759ea4a4"
+}

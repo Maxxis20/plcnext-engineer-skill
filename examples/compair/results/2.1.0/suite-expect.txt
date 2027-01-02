@@ -1,0 +1,21 @@
+Expectation of the compressed-air station's tests on DevLib 2.1.0 (tests.py T1..T19 without T11 on the three-machine
+plant build, T11 on the four-machine build `gen.py compressors-4.json`), written and committed before the run
+(2027-01-01), on the virtual controller (VPLCNEXT CONTROL 2000; the bench controllers are offline). Sources: this
+folder as committed with this file: LibAnalog, LibMotor, LibPid, LibTotal and LibValve byte copies of ../devlib/src at
+2.1.0 (Bad goes with three good readings, filter form F2, LibPid L5 with tau = Ti/10 in 5..10 s). Every library call
+gets TS := DTS (the model time of the warp), so change 1 (the second call's step) does not reach this example.
+Before: the records in results/ of the 1.x builds named in the README (COMPAIR_134536 ... COMPAIR_232228).
+
+- The same verdicts as the records before, the limits unchanged: 16 pass; T13, T14 and T19 fail for the reasons the
+  README gives (T13: C3's 2 min minimum stop counted from the power failure, back in band after about 224 s against
+  180 s; T14: the task's own dryer model, dew point peak about 13.7 degC and 5.7 degC at 15 min; T19: the master
+  about 1.3 % better against 3 %). Their numbers may move a little (the controller, the blocks' start from the middle
+  of three), not their verdicts.
+- Where the changes act: T12 (PT02 bad: the PV of the remote set value, not PT01, so LibPid's PvBad stays FALSE;
+  LibAnalog's release of Bad with three good readings moves the end of PT02's fault by at most two calls);
+  T13 (power failure 60 s: a restart; the controller starts as on a start, L5 does not act after a start); the
+  pressure controller's tracking of the trim machine (TrkOn, the known fault in the README): L5 does not act after
+  tracking. None of these moves a verdict.
+- T11 on the four-machine build: pass, as on COMPAIR_224444.
+A test that fails against this expectation is kept as a record (-runN-fail) and reported with its cause, not rerun
+until it passes.

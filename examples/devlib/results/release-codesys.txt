@@ -1,0 +1,23 @@
+made from: sources ed59e8124ded, blocks 4d0d2fcbf507 (src/; the rule is written in release.py, no block runs here)
+the rule of release.py beside the CODESYS port pair/port.py of codesys-v3-skill, commit 31ec6e4 (form 2.2.0, sha256 d5c57319b1f7)
+  BadDly 0 s, all 4096 patterns of 12 calls of 1 s: up to the third good reading since the start 0 differ; over all 12 calls 3632 differ (the run); the dropped candidate's rule beside the port: 0 differ
+  BadDly 0.5 s, all 4096 patterns of 12 calls of 1 s: up to the third good reading since the start 0 differ; over all 12 calls 1948 differ (the run); the dropped candidate's rule beside the port: 0 differ
+  BadDly 1 s, all 4096 patterns of 12 calls of 1 s: up to the third good reading since the start 0 differ; over all 12 calls 1948 differ (the run); the dropped candidate's rule beside the port: 0 differ
+  BadDly 1.1 s, all 4096 patterns of 12 calls of 1 s: up to the third good reading since the start 0 differ; over all 12 calls 0 differ (the run); the dropped candidate's rule beside the port: 0 differ
+  BadDly 1.5 s, all 4096 patterns of 12 calls of 1 s: up to the third good reading since the start 0 differ; over all 12 calls 0 differ (the run); the dropped candidate's rule beside the port: 0 differ
+  BadDly 2 s, all 4096 patterns of 12 calls of 1 s: up to the third good reading since the start 0 differ; over all 12 calls 0 differ (the run); the dropped candidate's rule beside the port: 0 differ
+  BadDly 2.1 s, all 4096 patterns of 12 calls of 1 s: up to the third good reading since the start 0 differ; over all 12 calls 0 differ (the run); the dropped candidate's rule beside the port: 0 differ
+  BadDly 3 s, all 4096 patterns of 12 calls of 1 s: up to the third good reading since the start 0 differ; over all 12 calls 0 differ (the run); the dropped candidate's rule beside the port: 0 differ
+  BadDly 5 s, all 4096 patterns of 12 calls of 1 s: up to the third good reading since the start 0 differ; over all 12 calls 0 differ (the run); the dropped candidate's rule beside the port: 0 differ
+  differs: BadDly 0 s, calls of 0.1 s, two good calls, fault: CODESYS good call 2, this rule 3
+  differs: BadDly 0 s, calls of 1 s, two good calls, fault: CODESYS good call 2, this rule 3
+  differs: BadDly 0 s, calls of 2 s, two good calls, fault: CODESYS good call 2, this rule 3
+  differs: BadDly 0.3 s, calls of 0.3 s, two good calls, fault: CODESYS good call 2, this rule 3
+  differs: BadDly 0.3 s, calls of 0.5 s, two good calls, fault: CODESYS good call 2, this rule 3
+  differs: BadDly 0.5 s, calls of 0.5 s, two good calls, fault: CODESYS good call 2, this rule 3
+  differs: BadDly 0.5 s, calls of 1 s, two good calls, fault: CODESYS good call 2, this rule 3
+  differs: BadDly 1 s, calls of 1 s, two good calls, fault: CODESYS good call 2, this rule 3
+  differs: BadDly 1 s, calls of 2 s, two good calls, fault: CODESYS good call 2, this rule 3
+  differs: BadDly 2 s, calls of 2 s, two good calls, fault: CODESYS good call 2, this rule 3
+  the 84 settings of R2 (the good call in which Bad goes): restart into a fault and one good call, fault: 0 differ; with two good calls before the fault (a middle formed there: the run): 10 differ
+the restart corners: 0 patterns and 0 settings differ (the run: 7528 patterns, 10 settings; the dropped candidate's rule: 0)

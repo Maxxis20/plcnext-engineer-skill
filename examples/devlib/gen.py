@@ -71,6 +71,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # guards.py bes
 import guards                                                     # noqa: E402
 
 GINIT = {}                            # program variable -> its initial value (start value of its guard)
+RSEQ = "TA1"                          # A4R: the measurement restarted into a sensor fault
 RAWHOOK, FCMOTOR = "LT01", "P01"      # A4b: the transmitter whose Raw the test spoils, the pump interlocked on its Bad
 
 
@@ -214,6 +215,11 @@ def program(cfg):
     v("    T_BIG : REAL := 10.0 { EHMI };  (* infinity is 1E38 x this *)\n    T_NANV : REAL;")
     v("    T_PINV : REAL;  (* the value T_PINSET puts into the pin *)\n    T_PINS : REAL;  (* MAIN's own number of that pin, put back after the call *)")
     v("    FC_DONE : BOOL;  (* the first call after a start is over (not retained) *)")
+    v("    (* --- test A4R: %s after a restart into a sensor fault (T_RSEQ <> 0): calls since the start, good calls since the"
+      % RSEQ)
+    v("       fault, the good call in which Bad went (0: not yet), the largest distance of Pv from 50 %% in a good call with"
+      " Bad FALSE among the first 30 (not retained: they start at 0 with the program) --- *)")
+    v("    RC_K : INT { EHMI };\n    RC_G : INT { EHMI };\n    RC_GOES : INT { EHMI };\n    RC_SHOWN : REAL { EHMI };")
     v("    FC_%s_BAD : BOOL { EHMI };  (* %s Bad in the first call after a start (A4b) *)" % (RAWHOOK, RAWHOOK))
     v("    FC_%s_OUT : BOOL { EHMI };  (* %s run command in the first call after a start *)" % (FCMOTOR, FCMOTOR))
     v("    BLINK : BOOL { EHMI };  (* 1 Hz flashing of unacknowledged alarms *)")
@@ -293,6 +299,10 @@ def program(cfg):
     v("    T_PINSET : INT { EHMI };  (* test A4c, the blocks alone: parameter n of gen.gpars() gets T_PINK in the call itself,\n"
       "          after MAIN's guard, every call while set (kept over a warm start); MAIN's variable keeps its number *)")
     v("    T_PINK : INT := 1 { EHMI };  (* 1 NaN, 2 +infinity, 3 -infinity, 4 3E38 *)")
+    v("    T_RSEQ : INT { EHMI };  (* test A4R, kept over a warm start: 0 off; else %s from the start: 10 calls 0 mA, then"
+      " 12 mA (50 %%), one reading 30 %% wrong in good call 1..3 (+30 %%) or 11..13 (-30 %%, good call 1..3), 20: all"
+      " right; BadDly T_RDLY, FiltT 0 *)" % RSEQ)
+    v("    T_RDLY : REAL { EHMI };  (* test A4R: %s's BadDly while T_RSEQ <> 0 *)" % RSEQ)
     for line in ret:
         v(line)
     v("END_VAR")
@@ -387,6 +397,13 @@ END_IF;
         mine = gpars({"devices": [d]}) if typ != PLANT_TYPE else []
         for n in mine:                                       # test A4c, the blocks alone
             c("IF T_PINSET = %d THEN\n    T_PINS := %s;\n    %s := T_PINV;\nEND_IF;" % (GPI[n], n, n))
+        if t == RSEQ:
+            c(("IF T_RSEQ <> 0 THEN                (* test A4R: a restart into a sensor fault *)\n"
+               "    {t}_BadDly := T_RDLY;\n    {t}_FiltT := 0.0;\n    {t}_Raw := 0.0;\n"
+               "    IF RC_K >= 10 THEN\n        {t}_Raw := 12.0;\n"
+               "        IF (RC_G + 1 = T_RSEQ MOD 10) AND (T_RSEQ < 10) THEN\n            {t}_Raw := 16.8;\n"
+               "        ELSIF (RC_G + 1 = T_RSEQ MOD 10) AND (T_RSEQ > 10) AND (T_RSEQ < 20) THEN\n"
+               "            {t}_Raw := 7.2;\n        END_IF;\n    END_IF;\nEND_IF;").format(t=t))
         if t == RAWHOOK:
             c("IF T_RAWBAD = 1 THEN\n    %s_Raw := SQRT(T_NEG);       (* test A4b *)\nELSIF T_RAWBAD = 2 THEN\n    %s_Raw := 0.0;\nEND_IF;" % (t, t))
         args = []
@@ -415,6 +432,12 @@ END_IF;
             c("%s%s := %s_%s;" % (t, port.lower(), t, pin))
         for n in mine:
             c("IF T_PINSET = %d THEN\n    %s := T_PINS;\nEND_IF;" % (GPI[n], n))
+        if t == RSEQ:
+            c(("IF T_RSEQ <> 0 THEN                (* test A4R: what the test reads after the start *)\n"
+               "    IF RC_K >= 10 THEN\n        RC_G := MIN(RC_G + 1, 1000);\n"
+               "        IF (RC_GOES = 0) AND NOT {t}_Bad THEN\n            RC_GOES := RC_G;\n        END_IF;\n"
+               "        IF NOT {t}_Bad AND (RC_G <= 30) THEN\n            RC_SHOWN := MAX(RC_SHOWN, ABS({t}_Pv - 50.0));\n"
+               "        END_IF;\n    END_IF;\n    RC_K := MIN(RC_K + 1, 1000);\nEND_IF;").format(t=t))
         c("")
 
     # the plant model first: its signals (overload relay, level switch, feedback) are there in the very first cycle;

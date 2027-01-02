@@ -1,0 +1,216 @@
+{
+ "test": "A5",
+ "what": "SubstMode 1: while bad the value is SubstVal, marked forced (Status bit 2); back to the measurement after",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "bad: Pv = SubstVal 33, Status bit 1",
+   "ok": true,
+   "value": {
+    "TA1_Pv": 33.0,
+    "TA1_Status": 66,
+    "TA1_Bad": true,
+    "t": 974.8
+   }
+  },
+  {
+   "check": "good again: Pv = the measurement",
+   "ok": true,
+   "value": {
+    "TA1_Bad": false,
+    "TA1_Pv": 50.0,
+    "t": 975.5
+   }
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TA1_DlyHHLL",
+    "TA1_DlyHL",
+    "TA1_FiltT",
+    "TA1_Hyst",
+    "TA1_LimH",
+    "TA1_LimHH",
+    "TA1_LimL",
+    "TA1_LimLL",
+    "TA1_Raw",
+    "TA1_Sim",
+    "TA1_SubstMode",
+    "TA1_SubstVal",
+    "TA1_Supp"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 972.6,
+   "set": {
+    "TA1_Raw": 12.0,
+    "TA1_Supp": false,
+    "TA1_Sim": false,
+    "TA1_FiltT": 0.0,
+    "TA1_LimHH": 90.0,
+    "TA1_LimH": 80.0,
+    "TA1_LimL": 20.0,
+    "TA1_LimLL": 10.0,
+    "TA1_Hyst": 1.0,
+    "TA1_DlyHL": 5.0,
+    "TA1_DlyHHLL": 2.0
+   }
+  },
+  {
+   "t": 972.6,
+   "set": {
+    "TA1_OpReset": true
+   }
+  },
+  {
+   "t": 973.6,
+   "set": {
+    "TA1_SubstMode": 1,
+    "TA1_SubstVal": 33.0
+   }
+  },
+  {
+   "t": 973.7,
+   "set": {
+    "TA1_Raw": 3.0
+   }
+  },
+  {
+   "t": 974.8,
+   "set": {
+    "TA1_Raw": 12.0
+   }
+  },
+  {
+   "t": 975.5,
+   "set": {
+    "TA1_SubstMode": 0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TA1_Bad": false,
+   "TA1_Pv": 50.0,
+   "TA1_Status": 0,
+   "t": 973.7
+  },
+  {
+   "TA1_Bad": false,
+   "TA1_Pv": 50.0,
+   "TA1_Status": 0,
+   "t": 973.8
+  },
+  {
+   "TA1_Bad": false,
+   "TA1_Pv": 50.0,
+   "TA1_Status": 0,
+   "t": 973.9
+  },
+  {
+   "TA1_Bad": false,
+   "TA1_Pv": 50.0,
+   "TA1_Status": 0,
+   "t": 973.9
+  },
+  {
+   "TA1_Bad": false,
+   "TA1_Pv": 50.0,
+   "TA1_Status": 0,
+   "t": 974.0
+  },
+  {
+   "TA1_Bad": false,
+   "TA1_Pv": 50.0,
+   "TA1_Status": 0,
+   "t": 974.1
+  },
+  {
+   "TA1_Bad": false,
+   "TA1_Pv": 50.0,
+   "TA1_Status": 0,
+   "t": 974.2
+  },
+  {
+   "TA1_Bad": false,
+   "TA1_Pv": 50.0,
+   "TA1_Status": 0,
+   "t": 974.2
+  },
+  {
+   "TA1_Bad": true,
+   "TA1_Pv": 33.0,
+   "TA1_Status": 66,
+   "t": 974.3
+  },
+  {
+   "TA1_Bad": true,
+   "TA1_Pv": 33.0,
+   "t": 974.9
+  },
+  {
+   "TA1_Bad": true,
+   "TA1_Pv": 33.0,
+   "t": 974.9
+  },
+  {
+   "TA1_Bad": true,
+   "TA1_Pv": 33.0,
+   "t": 975.0
+  },
+  {
+   "TA1_Bad": true,
+   "TA1_Pv": 33.0,
+   "t": 975.1
+  },
+  {
+   "TA1_Bad": true,
+   "TA1_Pv": 33.0,
+   "t": 975.2
+  },
+  {
+   "TA1_Bad": true,
+   "TA1_Pv": 33.0,
+   "t": 975.2
+  },
+  {
+   "TA1_Bad": true,
+   "TA1_Pv": 33.0,
+   "t": 975.3
+  },
+  {
+   "TA1_Bad": true,
+   "TA1_Pv": 33.0,
+   "t": 975.4
+  },
+  {
+   "TA1_Bad": false,
+   "TA1_Pv": 50.0,
+   "t": 975.5
+  }
+ ],
+ "restored": {
+  "TA1_SubstMode": 0,
+  "TA1_SubstVal": 0.0,
+  "TA1_Raw": 12.0,
+  "TA1_Supp": false,
+  "TA1_Sim": false,
+  "TA1_FiltT": 2.0,
+  "TA1_LimHH": 90.0,
+  "TA1_LimH": 80.0,
+  "TA1_LimL": 20.0,
+  "TA1_LimLL": 10.0,
+  "TA1_Hyst": 1.0,
+  "TA1_DlyHL": 5.0,
+  "TA1_DlyHHLL": 2.0
+ },
+ "when": "2027-01-01 09:04:31",
+ "build": "DEVLIB_084452",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "ed59e8124ded",
+ "library": "devlib 2.1.0, blocks 4d0d2fcbf507"
+}

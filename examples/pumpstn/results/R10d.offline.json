@@ -3,11 +3,12 @@
  "doc": "the impeller of the running pump is lost while the well is high (high float lifted), on the generator (one pump\n    allowed): it gives its place to another pump, the stop is not counted against the others; with no other pump it\n    runs on",
  "build": "offline",
  "backend": "offline",
- "date": "2026-12-31 02:25",
- "library": "blocks 8895dfed6a0f",
- "sources": "b585c849388a",
- "wall_s": 7.2,
- "model_s": 7384,
+ "controller": null,
+ "date": "2027-01-01 13:06",
+ "library": "blocks a1bb57830439",
+ "sources": "6e250d2df0f2",
+ "wall_s": 7.5,
+ "model_s": 7385,
  "pass": true,
  "checks": [
   {
@@ -15,7 +16,7 @@
    "expected": "yes, < 2.6 m, 0",
    "got": [
     true,
-    1.28,
+    1.29,
     0.0
    ],
    "ok": true

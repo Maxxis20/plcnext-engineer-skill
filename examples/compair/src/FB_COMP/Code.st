@@ -374,9 +374,13 @@ zTA1 := FALSE;
 zTR2 := FALSE;
 zTA2 := FALSE;
 zKwh(Flow := Pwr, Run := TRUE, ResetIn := DayPulse, TimeBase := 3600.0,
-     PulseQty := 0.0, TS := TS, OpReset := zTR1, OpAck := zTA1);
+     PulseQty := 0.0, TS := TS, OpReset := zTR1, OpAck := zTA1,
+     FlowBad := FALSE, Sim := FALSE, SimFlow := 0.0, Cutoff := 0.0, BadMode := 0, SubstVal := 0.0, Preset := 0.0,
+     RollOver := 1000000, Unit := 'kWh');   (* every pin in every call *)
 zKwhU(Flow := Pwr, Run := RunFb AND NOT LoadFb, ResetIn := DayPulse, TimeBase := 3600.0,
-      PulseQty := 0.0, TS := TS, OpReset := zTR2, OpAck := zTA2);
+      PulseQty := 0.0, TS := TS, OpReset := zTR2, OpAck := zTA2,
+     FlowBad := FALSE, Sim := FALSE, SimFlow := 0.0, Cutoff := 0.0, BadMode := 0, SubstVal := 0.0, Preset := 0.0,
+     RollOver := 1000000, Unit := 'kWh');   (* every pin in every call *)
 Kwh := zKwh.Total;
 KwhDay := zKwh.TotalDay;
 KwhPrev := zKwh.TotalPrev;

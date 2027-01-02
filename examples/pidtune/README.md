@@ -280,6 +280,13 @@ What some tests prove less than they look:
   does the claim "Undo after a restart" of the three Undo checks after it (they pass without one as well); the
   other 18 checks come before the restart and do not need it. In G8 both checks (Kp and Ti after the restart) need
   it. This example was not run again for 2.0.0 after the device library's restart proof was added.
+  **Since 2027-01-01 the restart proves itself:** `restart()` sets MAIN's `WARP` (a plain VAR, not retained, initial
+  value 1) to the time-warp before the warm start and needs 1 after it, else the test ends in error under that name;
+  the record keeps `WARP` and the model clock `CLK` before and after. T12 and G8 run again on build `PIDTUNE_070434`
+  (the same sources `7ff5aca19661`, blocks `9ff787d45e2d`, the virtual controller named in each record), both pass
+  with the restart shown: T12 `WARP` 10 before, 1 after, `CLK` 3305.2 s before, 18.9 s after; G8 `WARP` 10 / 1,
+  `CLK` 528.9 s / 18.7 s (`results/2.0.0/T12.json`, `results/2.0.0/G8.json`, log `results/2.0.0/restart-proof.log`).
+  The offline bench proves its restart the same way (`bench.py` Sim).
 - T12 "`a` < 2 `h`" and T13a: `AMP` in their result data is the last valid result's (TuneCore writes `Amp` only
   with a result); the rejected swing is not exposed, so T13a shows reason 10 and no number for the swing.
 

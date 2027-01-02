@@ -1,0 +1,120 @@
+{
+ "test": "WRT",
+ "what": "Test WRT (a step that would be negative): both copies of the time of the last call (zCEtOld, zCEtOl2) written 10 days ahead of the block's timer in ONE OPC UA request, so that the true time since the last call comes out about -10 days. On the TS 0 instances of the test build (every plant instance gets TS, the task, and never uses the measured step): (a) fbTW0 (LibPid, TP1's inputs) in Auto with an error (Kp 2, Ti 60, PV 48, set value 50): its output as its twin's (fbTWN, TS 0, same inputs, not written) in every sample after, within 0.5 points; (b) fbTQ0 (LibTotal, TQ1's inputs) at a steady flow of 10 per s: Total and TotalDay never go down and gain no more than the flow over the time watched plus 30 s (the longest step a call may count). Right after each write the step of the next calls is read (zCMs1..3, zCIv1..3, zCyc): what the controller makes of the negative time difference, measured. WRTC: the same test on the control build (the blocks before the lower bound of the step), its own record. A first version watched TP1 and TQ1, which have TS 0.1: it tested nothing (records in the lab).",
+ "verdict": "error",
+ "error": "ModuleNotFoundError: No module named 'asyncua'",
+ "checks": [
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "SBS_JUMP",
+    "SBS_ONE",
+    "SBS_TW",
+    "TP1_Dir",
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_OutHi",
+    "TP1_OutLo",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_PvHi",
+    "TP1_PvLo",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpHi",
+    "TP1_SpLo",
+    "TP1_SpRate",
+    "TP1_Td",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 521.6,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 521.9,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 48.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 50.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 60.0
+   }
+  },
+  {
+   "t": 522.5,
+   "set": {
+    "TP1_SpRate": 0.0
+   }
+  },
+  {
+   "t": 523.0,
+   "set": {
+    "TP1_OutLo": 0.0,
+    "TP1_OutHi": 100.0,
+    "TP1_SpLo": 0.0,
+    "TP1_SpHi": 100.0,
+    "TP1_PvLo": 0.0,
+    "TP1_PvHi": 100.0,
+    "TP1_Td": 0.0,
+    "TP1_Dir": false,
+    "SBS_TW": 0.0,
+    "SBS_JUMP": 0.0,
+    "SBS_ONE": false
+   }
+  },
+  {
+   "t": 524.1,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  }
+ ],
+ "samples": [],
+ "restored": {
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0,
+  "TP1_Td": 0.0,
+  "TP1_Dir": true,
+  "TP1_OutLo": 0.0,
+  "TP1_OutHi": 100.0,
+  "TP1_SpLo": 10.0,
+  "TP1_SpHi": 90.0,
+  "TP1_PvLo": 0.0,
+  "TP1_PvHi": 100.0,
+  "SBS_TW": 0.0,
+  "SBS_JUMP": 0.0,
+  "SBS_ONE": false
+ },
+ "when": "2027-01-01 11:56:27",
+ "build": "DEVLIB_114336",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "dcc10a704d91",
+ "library": "devlib 2.1.0, blocks 3d01759ea4a4"
+}

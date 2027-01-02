@@ -3,11 +3,12 @@
  "doc": "a hanging run feedback on the generator (one pump allowed) while the mains stays off: another pump runs; also\n    with that pump switched Off by the operator, or with its thermal contact open too",
  "build": "offline",
  "backend": "offline",
- "date": "2026-12-31 02:26",
- "library": "blocks 8895dfed6a0f",
- "sources": "b585c849388a",
- "wall_s": 34.8,
- "model_s": 11874,
+ "controller": null,
+ "date": "2027-01-01 13:07",
+ "library": "blocks a1bb57830439",
+ "sources": "6e250d2df0f2",
+ "wall_s": 37.0,
+ "model_s": 11875,
  "pass": true,
  "checks": [
   {

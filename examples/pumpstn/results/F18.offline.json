@@ -3,17 +3,18 @@
  "doc": "a steady overflow (level at the weir, all pumps at full speed), then a pump trips: no 'transmitter frozen'",
  "build": "offline",
  "backend": "offline",
- "date": "2026-12-31 02:19",
- "library": "blocks 8895dfed6a0f",
- "sources": "b585c849388a",
- "wall_s": 4.9,
- "model_s": 4845,
+ "controller": null,
+ "date": "2027-01-01 12:57",
+ "library": "blocks a1bb57830439",
+ "sources": "6e250d2df0f2",
+ "wall_s": 9.1,
+ "model_s": 4844,
  "pass": true,
  "checks": [
   {
    "name": "overflow, level at the weir",
    "expected": "within 3 h",
-   "got": 345,
+   "got": 344,
    "ok": true
   },
   {

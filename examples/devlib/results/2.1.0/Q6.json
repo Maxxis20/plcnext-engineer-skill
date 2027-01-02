@@ -1,0 +1,250 @@
+{
+ "test": "Q6",
+ "what": "totaliser, small additions at a large count: TotalDay brought past 2 200 000 units (Flow 1 000 000 per s, PulseQty 0), then Flow 0.3 per s (0.03 per cycle: a single REAL there has a step of 0.25 and would lose every addition) adds 0.3 x dt over 20 s (5 %, +-0.5 for reading a REAL of that size); OpReset at the end. Total rolls over on the way (RollOver 1 000 000)",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "TotalDay past 2 200 000",
+   "ok": true,
+   "value": 2200000.0
+  },
+  {
+   "check": "Flow 0.3 at TotalDay 2300000: 0.3 x dt within 5 %, +-0.5",
+   "ok": true,
+   "value": [
+    6.0,
+    20.0
+   ]
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TQ1_BadMode",
+    "TQ1_Cutoff",
+    "TQ1_Flow",
+    "TQ1_FlowBad",
+    "TQ1_Preset",
+    "TQ1_PulseQty",
+    "TQ1_ResetIn",
+    "TQ1_RollOver",
+    "TQ1_Run",
+    "TQ1_Sim",
+    "TQ1_SimFlow",
+    "TQ1_SubstVal",
+    "TQ1_TimeBase"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1919.2,
+   "set": {
+    "TQ1_Flow": 0.0,
+    "TQ1_FlowBad": false,
+    "TQ1_Run": true,
+    "TQ1_ResetIn": false,
+    "TQ1_Sim": false,
+    "TQ1_SimFlow": 0.0,
+    "TQ1_TimeBase": 1.0,
+    "TQ1_Cutoff": 0.0,
+    "TQ1_BadMode": 0,
+    "TQ1_SubstVal": 0.0,
+    "TQ1_Preset": 0.0,
+    "TQ1_RollOver": 1000000,
+    "TQ1_PulseQty": 10.0
+   }
+  },
+  {
+   "t": 1919.6,
+   "set": {
+    "TQ1_OpReset": true
+   }
+  },
+  {
+   "t": 1920.1,
+   "set": {
+    "TQ1_PulseQty": 0.0
+   }
+  },
+  {
+   "t": 1920.5,
+   "set": {
+    "TQ1_Flow": 1000000.0
+   }
+  },
+  {
+   "t": 1922.7,
+   "set": {
+    "TQ1_Flow": 0.3
+   }
+  },
+  {
+   "t": 1943.3,
+   "set": {
+    "TQ1_Flow": 0.0
+   }
+  },
+  {
+   "t": 1943.7,
+   "set": {
+    "TQ1_OpReset": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TQ1_TotalDay": 0.0,
+   "t": 1920.5
+  },
+  {
+   "TQ1_TotalDay": 100000.0,
+   "t": 1920.6
+  },
+  {
+   "TQ1_TotalDay": 100000.0,
+   "t": 1920.6
+  },
+  {
+   "TQ1_TotalDay": 200000.0,
+   "t": 1920.7
+  },
+  {
+   "TQ1_TotalDay": 300000.0,
+   "t": 1920.8
+  },
+  {
+   "TQ1_TotalDay": 400000.0,
+   "t": 1920.9
+  },
+  {
+   "TQ1_TotalDay": 400000.0,
+   "t": 1920.9
+  },
+  {
+   "TQ1_TotalDay": 500000.0,
+   "t": 1921.0
+  },
+  {
+   "TQ1_TotalDay": 600000.0,
+   "t": 1921.1
+  },
+  {
+   "TQ1_TotalDay": 700000.0,
+   "t": 1921.2
+  },
+  {
+   "TQ1_TotalDay": 700000.0,
+   "t": 1921.2
+  },
+  {
+   "TQ1_TotalDay": 800000.0,
+   "t": 1921.3
+  },
+  {
+   "TQ1_TotalDay": 900000.0,
+   "t": 1921.4
+  },
+  {
+   "TQ1_TotalDay": 1000000.0,
+   "t": 1921.5
+  },
+  {
+   "TQ1_TotalDay": 1000000.0,
+   "t": 1921.5
+  },
+  {
+   "TQ1_TotalDay": 1100000.0,
+   "t": 1921.6
+  },
+  {
+   "TQ1_TotalDay": 1200000.0,
+   "t": 1921.7
+  },
+  {
+   "TQ1_TotalDay": 1200000.0,
+   "t": 1921.7
+  },
+  {
+   "TQ1_TotalDay": 1300000.0,
+   "t": 1921.8
+  },
+  {
+   "TQ1_TotalDay": 1400000.0,
+   "t": 1921.9
+  },
+  {
+   "TQ1_TotalDay": 1500000.0,
+   "t": 1922.0
+  },
+  {
+   "TQ1_TotalDay": 1500000.0,
+   "t": 1922.0
+  },
+  {
+   "TQ1_TotalDay": 1600000.0,
+   "t": 1922.1
+  },
+  {
+   "TQ1_TotalDay": 1700000.0,
+   "t": 1922.2
+  },
+  {
+   "TQ1_TotalDay": 1800000.0,
+   "t": 1922.3
+  },
+  {
+   "TQ1_TotalDay": 1800000.0,
+   "t": 1922.3
+  },
+  {
+   "TQ1_TotalDay": 1900000.0,
+   "t": 1922.4
+  },
+  {
+   "TQ1_TotalDay": 2000000.0,
+   "t": 1922.5
+  },
+  {
+   "TQ1_TotalDay": 2100000.0,
+   "t": 1922.6
+  },
+  {
+   "TQ1_TotalDay": 2100000.0,
+   "t": 1922.6
+  },
+  {
+   "TQ1_TotalDay": 2200000.0,
+   "t": 1922.7
+  },
+  {
+   "TQ1_TotalDay": 2300000.25,
+   "t": 1923.3
+  },
+  {
+   "TQ1_TotalDay": 2300006.25,
+   "t": 1943.3
+  }
+ ],
+ "restored": {
+  "TQ1_Flow": 0.0,
+  "TQ1_FlowBad": false,
+  "TQ1_Run": true,
+  "TQ1_ResetIn": false,
+  "TQ1_Sim": false,
+  "TQ1_SimFlow": 0.0,
+  "TQ1_TimeBase": 1.0,
+  "TQ1_Cutoff": 0.0,
+  "TQ1_BadMode": 0,
+  "TQ1_SubstVal": 0.0,
+  "TQ1_Preset": 0.0,
+  "TQ1_RollOver": 1000000,
+  "TQ1_PulseQty": 10.0
+ },
+ "when": "2027-01-01 09:20:39",
+ "build": "DEVLIB_084452",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "ed59e8124ded",
+ "library": "devlib 2.1.0, blocks 4d0d2fcbf507"
+}

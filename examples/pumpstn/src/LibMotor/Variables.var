@@ -101,6 +101,7 @@ VAR
     zFirst : BOOL;                  (* FALSE in the first cycle after a start of the program *)
     zNth : REAL;
     zFrac : REAL;
+    zSecK : DINT;                   (* whole seconds of run time paid in this call *)
     zAlm : BOOL;
     zAlmOld : BOOL;
     zMntOld : BOOL;

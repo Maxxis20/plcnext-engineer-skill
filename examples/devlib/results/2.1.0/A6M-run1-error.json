@@ -1,0 +1,25 @@
+{
+ "test": "A6M",
+ "what": "Test A6M: can a client's write land INSIDE a cycle, between a check and the next read of the same value? And if it does, does a NaN written that way reach a block? On the controller, over OPC UA (as memtest.py) and REST. (1) The probe: MAIN reads MC_X at the start and at the end of every call and counts the calls in which it changed (MC_HIT); MC_BUSY adds loop rounds to make the call long. MC_X is written thousands of times at each length. (2) The F22 way: with the call made long, NaN and the valid value written by turns, thousands of times, into the in-out set values a block checks in place (TP1 OpSp in Auto, TS1 OpSpd and TZ1 OpPos in Man): the references must never be no number and must stay where they were. (3) NaN written thousands of times into OUTPUT pins a block reads back later in the call (TP1 Out and Sp, TA1 Pv): a number again a moment later, nowhere else a NaN. (4) Buttons: start and stop pressed by turns over OPC UA into TM1 (MIDTEST_NB presses, default 300): none lost.",
+ "verdict": "error",
+ "error": "ModuleNotFoundError: No module named 'asyncua'",
+ "checks": [
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "RUN"
+   ]
+  }
+ ],
+ "stimulus": [],
+ "samples": [],
+ "restored": {
+  "RUN": false
+ },
+ "when": "2027-01-01 11:56:37",
+ "build": "DEVLIB_114336",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "dcc10a704d91",
+ "library": "devlib 2.1.0, blocks 3d01759ea4a4"
+}

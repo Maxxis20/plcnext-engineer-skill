@@ -1,0 +1,20 @@
+Expectation of the pump station suite on DevLib 2.1.0 (tests.py P1..N3, then faults.py F1..F21, 38 tests), written and
+committed before the run (2027-01-01), on the virtual controller (VPLCNEXT CONTROL 2000; the bench controllers are
+offline). Sources: this folder as committed with this file: LibAnalog and LibPid byte copies of ../devlib/src (2.1.0:
+Bad goes with three good readings, filter form F2, LibPid L5 with tau = Ti/10 in 5..10 s), LibMotor and LibMotorVsd
+ports paying whole seconds of run time (item 3, offline/hrscheck.py 0 failed), LibTotal unchanged. Every library call
+gets TS := DTS (the simulated step), as in 2.0.0.
+
+- Every test passes as on 2.0.0 (results/2.0.0/, build PUMPSTN_222217, 38 of 38), the limits of the tests unchanged.
+- S4 (transmitter 3.0 mA, then frozen at 1.0 m) is the one test where the changed LibAnalog and LibPid act: the level
+  goes bad, the station runs on the float backup; when the signal comes back, Bad goes with the third good reading
+  (BadDly 0.5 s over), one call later or the same as on 2.0.0 at the test's steps, well inside its 10 s window; LibPid
+  (Kp 8, Ti 600 s: tau 10 s) begins where its output stands and the missed P part comes in over about 10 s of model
+  time. The test judges fault codes and the true level inside 0.30..2.40 m over 2 h: pass.
+- The run hours of the drives (item 3): the ports now pay whole seconds as the library does; the tests that read run
+  hours (S2 alternation, S10 seven days) compare whole hours or the order of the pumps: pass, the values may differ in
+  the last second.
+- Every other test (pumps, alternation, start limits, storm, mains failure, pump-down, telemetry, chain, faults F1..F21
+  with the warm start of F21): untouched by the changes, pass. F21 needs a warm start that is proven (RSTMARK); a warm
+  start that does not happen is reported as such, not as a pass.
+A test that fails is kept as a record (-runN-fail) and reported with its cause, not rerun until it passes.

@@ -1,4 +1,4 @@
-made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+made from: sources ed59e8124ded, blocks 4d0d2fcbf507 (src/), port 5cfa88d5ad81 (commonport.py + steps.py), published blocks devlib-pub-6180be2
 Expected on the controller (ST runner, offline, the step of each task exact; level against the plain law of the same kind from 20 s: added up %*s / largest %):
     100 ms case 1 (on time) Td 0 : CP 0.0/0.00 CN 1.2/0.01 CG 1.2/0.01 AP 0.0/0.00 AN 0.0/0.00 | DPN 0.0000 DGN 0.0000
         ParLim PL1 True PL2 True PL3 False PL4 True PL5 False PL6 True PL7 False PL8 True PL9 False
@@ -12,10 +12,10 @@ Expected on the controller (ST runner, offline, the step of each task exact; lev
     100 ms case 4 (three calls out at 20 s) Td 10: CP 0.1/0.00 CN 1.1/0.01 CG 1.1/0.01 AP 0.3/0.01 AN 1.6/0.03 | DPN 2.4308 DGN 0.0000
     100 ms case 5 (pause 5 s at 55 s) Td 0 : CP 27.4/0.31 CN 22.6/0.25 CG 27.4/0.31 AP 26.1/0.28 AN 21.4/0.23 | DPN 0.1522 DGN 0.1997
     100 ms case 5 (pause 5 s at 55 s) Td 10: CP 25.9/0.25 CN 21.5/0.21 CG 25.9/0.25 AP 24.6/0.23 AN 20.2/0.19 | DPN 0.2388 DGN 0.2043
-    100 ms case 6 (fault 30 s from 20 s) Td 0 : CP 394.3/4.43 CN 394.5/4.43 CG 394.5/4.43 AP 0.0/0.00 AN 0.0/0.00 | DPN 0.0000 DGN 0.0000 | BC_CN 6 BC_CP 5
-    100 ms case 6 (fault 30 s from 20 s) Td 10: CP 615.5/6.01 CN 615.3/6.00 CG 615.3/6.00 AP 189.9/1.80 AN 189.9/1.80 | DPN 0.5454 DGN 0.0000 | BC_CN 6 BC_CP 5
-    100 ms case 7 (fault + one wrong +30 % in the first good call) Td 0 : CP 326.1/3.67 CN 394.3/4.43 CG 394.3/4.43 AP 1856.9/20.10 AN 1856.9/20.10 | DPN 0.0000 DGN 0.0000 | RM_CN -9.06 RM_CP -7.16 | BC_CN 6 BC_CP 5
-    100 ms case 7 (fault + one wrong +30 % in the first good call) Td 10: CP 542.1/5.28 CN 615.2/5.99 CG 615.2/5.99 AP 1781.9/16.86 AN 1780.1/16.82 | DPN 17.5654 DGN 0.0000 | RM_CN -9.06 RM_CP -7.16 | BC_CN 6 BC_CP 5
+    100 ms case 6 (fault 30 s from 20 s) Td 0 : CP 394.3/4.43 CN 554.3/6.16 CG 554.3/6.16 AP 0.0/0.00 AN 557.9/5.97 | DPN 11.2910 DGN 0.0000 | BC_CN 5 BC_CP 5
+    100 ms case 6 (fault 30 s from 20 s) Td 10: CP 615.5/6.01 CN 780.2/7.47 CG 780.2/7.47 AP 189.9/1.80 AN 779.9/7.34 | DPN 8.7510 DGN 0.0000 | BC_CN 5 BC_CP 5
+    100 ms case 7 (fault + one wrong +30 % in the first good call) Td 0 : CP 326.1/3.67 CN 554.3/6.16 CG 554.3/6.16 AP 1856.9/20.10 AN 635.2/6.46 | DPN 49.2597 DGN 0.0000 | RM_CN -9.06 RM_CP -7.16 | BC_CN 5 BC_CP 5
+    100 ms case 7 (fault + one wrong +30 % in the first good call) Td 10: CP 542.1/5.28 CN 780.2/7.47 CG 780.2/7.47 AP 1781.9/16.86 AN 818.4/7.59 | DPN 41.5675 DGN 0.0000 | RM_CN -9.06 RM_CP -7.16 | BC_CN 5 BC_CP 5
     100 ms case 8 (pause + one wrong +30 % in the first call after it) Td 0 : CP 24.6/0.28 CN 22.6/0.25 CG 27.4/0.31 AP 23.8/0.26 AN 9.0/0.10 | DPN 1.0522 DGN 0.1997 | RM_CN -0.15 RM_CP 1.30
     100 ms case 8 (pause + one wrong +30 % in the first call after it) Td 10: CP 24.4/0.32 CN 21.5/0.21 CG 25.9/0.25 AP 151.4/3.17 AN 12.2/0.12 | DPN 64.1722 DGN 0.2043 | RM_CN -0.29 RM_CP 1.16
     500 ms case 1 (on time) Td 0 : CP 939.7/4.57 CN 6.1/0.07 CG 6.1/0.07 AP 903.2/4.70 AN 0.0/0.00 | DPN 2.6332 DGN 0.0000
@@ -29,10 +29,10 @@ Expected on the controller (ST runner, offline, the step of each task exact; lev
     500 ms case 4 (three calls out at 20 s) Td 10: CP 915.7/5.33 CN 5.6/0.09 CG 5.6/0.09 AP 906.5/5.29 AN 5.5/0.11 | DPN 3.9189 DGN 0.0000
     500 ms case 5 (pause 5 s at 55 s) Td 0 : CP 963.3/4.64 CN 24.5/0.27 CG 27.2/0.30 AP 919.5/4.78 AN 23.5/0.26 | DPN 2.5489 DGN 0.1125
     500 ms case 5 (pause 5 s at 55 s) Td 10: CP 922.3/5.38 CN 23.3/0.22 CG 25.7/0.24 AP 926.0/5.35 AN 22.1/0.21 | DPN 4.3898 DGN 0.1141
-    500 ms case 6 (fault 30 s from 20 s) Td 0 : CP 882.8/5.73 CN 321.4/3.58 CG 321.4/3.58 AP 1863.5/10.44 AN 0.0/0.00 | DPN 6.1773 DGN 0.0000 | BC_CN 2 BC_CP 5
-    500 ms case 6 (fault 30 s from 20 s) Td 10: CP 1271.4/7.24 CN 532.4/5.14 CG 532.4/5.14 AP 1800.6/11.61 AN 187.2/1.77 | DPN 6.5757 DGN 0.0000 | BC_CN 2 BC_CP 5
-    500 ms case 7 (fault + one wrong +30 % in the first good call) Td 0 : CP 1021.4/6.48 CN 317.9/3.54 CG 317.9/3.54 AP 6856.8/33.67 AN 1854.5/20.13 | DPN 16.4394 DGN 0.0000 | RM_CN -9.15 RM_CP -7.25 | BC_CN 2 BC_CP 5
-    500 ms case 7 (fault + one wrong +30 % in the first good call) Td 10: CP 1334.5/7.98 CN 528.6/5.11 CG 528.6/5.11 AP 6504.6/33.02 AN 1780.2/16.84 | DPN 26.2083 DGN 0.0000 | RM_CN -9.15 RM_CP -7.25 | BC_CN 2 BC_CP 5
+    500 ms case 6 (fault 30 s from 20 s) Td 0 : CP 882.8/5.73 CN 551.5/6.13 CG 551.5/6.13 AP 1863.5/10.44 AN 555.4/5.96 | DPN 13.9897 DGN 0.0000 | BC_CN 2 BC_CP 5
+    500 ms case 6 (fault 30 s from 20 s) Td 10: CP 1271.4/7.24 CN 774.1/7.40 CG 774.1/7.40 AP 1800.6/11.61 AN 774.5/7.29 | DPN 8.7835 DGN 0.0000 | BC_CN 2 BC_CP 5
+    500 ms case 7 (fault + one wrong +30 % in the first good call) Td 0 : CP 1021.4/6.48 CN 551.8/6.13 CG 551.8/6.13 AP 6856.8/33.67 AN 627.9/6.42 | DPN 53.5463 DGN 0.0000 | RM_CN -9.15 RM_CP -7.25 | BC_CN 2 BC_CP 5
+    500 ms case 7 (fault + one wrong +30 % in the first good call) Td 10: CP 1334.5/7.98 CN 774.3/7.41 CG 774.3/7.41 AP 6504.6/33.02 AN 814.1/7.55 | DPN 62.9588 DGN 0.0000 | RM_CN -9.15 RM_CP -7.25 | BC_CN 2 BC_CP 5
     500 ms case 8 (pause + one wrong +30 % in the first call after it) Td 0 : CP 947.6/4.65 CN 24.5/0.27 CG 27.2/0.30 AP 908.1/4.77 AN 11.0/0.35 | DPN 2.7066 DGN 0.1125 | RM_CN -0.17 RM_CP -0.09
     500 ms case 8 (pause + one wrong +30 % in the first call after it) Td 10: CP 935.9/5.35 CN 23.3/0.22 CG 25.7/0.24 AP 1400.1/8.29 AN 16.0/0.36 | DPN 64.1656 DGN 0.1141 | RM_CN -0.33 RM_CP 0.63
    1000 ms case 1 (on time) Td 0 : CP 1263.7/5.63 CN 12.3/0.14 CG 12.3/0.14 AP 1157.8/5.88 AN 0.0/0.00 | DPN 3.0674 DGN 0.0000
@@ -47,10 +47,10 @@ Expected on the controller (ST runner, offline, the step of each task exact; lev
    1000 ms case 4 (three calls out at 20 s) Td 10: CP 975.0/5.94 CN 12.1/0.23 CG 12.1/0.23 AP 960.1/5.89 AN 9.2/0.20 | DPN 4.7518 DGN 0.0000
    1000 ms case 5 (pause 5 s at 55 s) Td 0 : CP 1290.2/5.65 CN 27.1/0.31 CG 27.1/0.31 AP 1168.0/5.93 AN 26.2/0.29 | DPN 2.9705 DGN 0.0000
    1000 ms case 5 (pause 5 s at 55 s) Td 10: CP 971.2/5.94 CN 25.7/0.24 CG 25.7/0.24 AP 969.7/5.87 AN 24.6/0.23 | DPN 5.9437 DGN 0.0000
-   1000 ms case 6 (fault 30 s from 20 s) Td 0 : CP 1257.4/7.55 CN 184.2/1.99 CG 184.2/1.99 AP 2356.5/13.03 AN 0.0/0.00 | DPN 7.1622 DGN 0.0000 | BC_CN 2 BC_CP 5
-   1000 ms case 6 (fault 30 s from 20 s) Td 10: CP 1426.1/8.54 CN 380.3/3.62 CG 380.3/3.62 AP 2038.1/13.65 AN 183.9/1.74 | DPN 7.0724 DGN 0.0000 | BC_CN 2 BC_CP 5
-   1000 ms case 7 (fault + one wrong +30 % in the first good call) Td 0 : CP 1467.7/8.42 CN 172.8/1.86 CG 172.8/1.86 AP 8147.1/38.50 AN 1851.6/20.17 | DPN 19.1306 DGN 0.0000 | RM_CN -9.30 RM_CP -7.40 | BC_CN 2 BC_CP 5
-   1000 ms case 7 (fault + one wrong +30 % in the first good call) Td 10: CP 1506.6/9.45 CN 368.1/3.50 CG 368.1/3.50 AP 7096.8/36.88 AN 1780.1/16.86 | DPN 31.5486 DGN 0.0000 | RM_CN -9.30 RM_CP -7.40 | BC_CN 2 BC_CP 5
+   1000 ms case 6 (fault 30 s from 20 s) Td 0 : CP 1257.4/7.55 CN 546.9/6.09 CG 546.9/6.09 AP 2356.5/13.03 AN 554.6/5.97 | DPN 14.4909 DGN 0.0000 | BC_CN 2 BC_CP 5
+   1000 ms case 6 (fault 30 s from 20 s) Td 10: CP 1426.1/8.54 CN 765.1/7.32 CG 765.1/7.32 AP 2038.1/13.65 AN 770.3/7.26 | DPN 8.1358 DGN 0.0000 | BC_CN 2 BC_CP 5
+   1000 ms case 7 (fault + one wrong +30 % in the first good call) Td 0 : CP 1467.7/8.42 CN 547.3/6.10 CG 547.3/6.10 AP 8147.1/38.50 AN 621.1/6.40 | DPN 54.5718 DGN 0.0000 | RM_CN -9.30 RM_CP -7.40 | BC_CN 2 BC_CP 5
+   1000 ms case 7 (fault + one wrong +30 % in the first good call) Td 10: CP 1506.6/9.45 CN 765.4/7.32 CG 765.4/7.32 AP 7096.8/36.88 AN 810.8/7.52 | DPN 69.7523 DGN 0.0000 | RM_CN -9.30 RM_CP -7.40 | BC_CN 2 BC_CP 5
    1000 ms case 8 (pause + one wrong +30 % in the first call after it) Td 0 : CP 1259.3/5.68 CN 27.1/0.31 CG 27.1/0.31 AP 1146.8/5.92 AN 23.7/0.70 | DPN 2.9692 DGN 0.0000 | RM_CN -0.20 RM_CP -2.27
    1000 ms case 8 (pause + one wrong +30 % in the first call after it) Td 10: CP 1014.0/6.04 CN 25.6/0.24 CG 25.6/0.24 AP 2224.8/11.26 AN 31.4/0.72 | DPN 64.1337 DGN 0.0000 | RM_CN -0.38 RM_CP 0.70
    2000 ms case 1 (on time) Td 0 : CP 1551.7/7.62 CN 24.9/0.29 CG 24.9/0.29 AP 1310.9/6.62 AN 0.0/0.00 | DPN 3.3150 DGN 0.0000
@@ -65,9 +65,9 @@ Expected on the controller (ST runner, offline, the step of each task exact; lev
    2000 ms case 4 (three calls out at 20 s) Td 10: CP 867.6/5.53 CN 30.1/0.64 CG 30.1/0.64 AP 895.2/5.74 AN 19.5/0.35 | DPN 7.0950 DGN 0.0000
    2000 ms case 5 (pause 5 s at 55 s) Td 0 : CP 1577.7/8.10 CN 25.1/0.29 CG 24.1/0.30 AP 1315.9/6.64 AN 0.0/0.00 | DPN 3.3565 DGN 0.7853
    2000 ms case 5 (pause 5 s at 55 s) Td 10: CP 849.7/5.50 CN 20.2/0.23 CG 22.5/0.23 AP 841.9/5.25 AN 0.0/0.00 | DPN 7.4310 DGN 0.4059
-   2000 ms case 6 (fault 30 s from 20 s) Td 0 : CP 1655.4/8.83 CN 46.0/0.44 CG 46.0/0.44 AP 2644.6/14.63 AN 0.0/0.00 | DPN 7.7258 DGN 0.0000 | BC_CN 2 BC_CP 5
-   2000 ms case 6 (fault 30 s from 20 s) Td 10: CP 1348.6/9.51 CN 214.1/1.95 CG 214.1/1.95 AP 1983.5/13.74 AN 177.6/1.69 | DPN 10.3011 DGN 0.0000 | BC_CN 2 BC_CP 5
-   2000 ms case 7 (fault + one wrong +30 % in the first good call) Td 0 : CP 1877.5/9.70 CN 36.4/0.45 CG 36.4/0.45 AP 8886.4/41.86 AN 1845.8/20.26 | DPN 20.6442 DGN 0.0000 | RM_CN -9.60 RM_CP -7.70 | BC_CN 2 BC_CP 5
-   2000 ms case 7 (fault + one wrong +30 % in the first good call) Td 10: CP 1443.1/9.46 CN 181.1/1.63 CG 181.1/1.63 AP 7304.4/38.11 AN 1779.9/16.92 | DPN 34.9138 DGN 0.0000 | RM_CN -9.60 RM_CP -7.70 | BC_CN 2 BC_CP 5
+   2000 ms case 6 (fault 30 s from 20 s) Td 0 : CP 1655.4/8.83 CN 537.8/6.06 CG 537.8/6.06 AP 2644.6/14.63 AN 553.0/5.99 | DPN 14.9634 DGN 0.0000 | BC_CN 2 BC_CP 5
+   2000 ms case 6 (fault 30 s from 20 s) Td 10: CP 1348.6/9.51 CN 747.6/7.17 CG 747.6/7.17 AP 1983.5/13.74 AN 762.1/7.21 | DPN 7.6249 DGN 0.0000 | BC_CN 2 BC_CP 5
+   2000 ms case 7 (fault + one wrong +30 % in the first good call) Td 0 : CP 1877.5/9.70 CN 538.6/6.07 CG 538.6/6.07 AP 8886.4/41.86 AN 606.9/6.35 | DPN 55.7917 DGN 0.0000 | RM_CN -9.60 RM_CP -7.70 | BC_CN 2 BC_CP 5
+   2000 ms case 7 (fault + one wrong +30 % in the first good call) Td 10: CP 1443.1/9.46 CN 748.3/7.18 CG 748.3/7.18 AP 7304.4/38.11 AN 800.6/7.45 | DPN 72.4886 DGN 0.0000 | RM_CN -9.60 RM_CP -7.70 | BC_CN 2 BC_CP 5
    2000 ms case 8 (pause + one wrong +30 % in the first call after it) Td 0 : CP 1520.1/6.93 CN 25.1/0.29 CG 24.0/0.30 AP 1278.1/6.63 AN 177.4/2.06 | DPN 8.6848 DGN 0.7853 | RM_CN -0.07 RM_CP -4.94
    2000 ms case 8 (pause + one wrong +30 % in the first call after it) Td 10: CP 936.5/5.79 CN 20.1/0.23 CG 22.3/0.23 AP 3172.5/14.37 AN 245.8/2.54 | DPN 72.2677 DGN 0.4379 | RM_CN -0.30 RM_CP 1.02

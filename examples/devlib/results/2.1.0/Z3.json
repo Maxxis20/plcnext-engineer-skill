@@ -1,0 +1,655 @@
+{
+ "test": "Z3",
+ "what": "positioning valve, Auto, DevTime 3 s for the test: feedback stuck at 30 with PosRef 50: fault 1 after about 3 s, PosRef and Out to FailPos 0, Unack, Track; reset refused while the feedback is away from FailPos; feedback at 0 + reset: cleared, Auto back at 50",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "feedback at PosRef 50: no fault",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "fault 1",
+   "ok": true,
+   "value": 1
+  },
+  {
+   "check": "after about 3 s (1.5 .. 4.5)",
+   "ok": true,
+   "value": 3.2
+  },
+  {
+   "check": "PosRef and Out at FailPos 0, Unack, Track",
+   "ok": true,
+   "value": {
+    "TZ1_PosRef": 0.0,
+    "TZ1_Out": 0.0,
+    "TZ1_Pos": 30.0,
+    "TZ1_Track": true,
+    "TZ1_Fault": true,
+    "TZ1_FaultCode": 1,
+    "TZ1_Status": 323,
+    "TZ1_Unack": true,
+    "t": 1817.5
+   }
+  },
+  {
+   "check": "reset refused with the feedback at 30 (FailPos 0, DevLim 10)",
+   "ok": true,
+   "value": {
+    "TZ1_Fault": true,
+    "TZ1_FaultCode": 1,
+    "t": 1818.0
+   }
+  },
+  {
+   "check": "feedback at 0, reset: fault gone, acknowledged, Auto back at 50, Track 0",
+   "ok": true,
+   "value": {
+    "TZ1_PosRef": 50.0,
+    "TZ1_Out": 50.0,
+    "TZ1_Pos": 0.0,
+    "TZ1_Track": false,
+    "TZ1_Fault": false,
+    "TZ1_FaultCode": 0,
+    "TZ1_Status": 256,
+    "TZ1_Unack": false,
+    "t": 1818.5
+   }
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TZ1_AutoPos",
+    "TZ1_CloseLim",
+    "TZ1_DevLim",
+    "TZ1_DevTime",
+    "TZ1_FailPos",
+    "TZ1_Ilk1",
+    "TZ1_Ilk2",
+    "TZ1_OpMode",
+    "TZ1_OpenLim",
+    "TZ1_PosFb",
+    "TZ1_PosRate",
+    "TZ1_ResetIn",
+    "TZ1_Sim",
+    "TZ1_SimLag"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1812.4,
+   "set": {
+    "TZ1_AutoPos": 0.0,
+    "TZ1_PosFb": 0.0,
+    "TZ1_Ilk1": true,
+    "TZ1_Ilk2": true,
+    "TZ1_ResetIn": false,
+    "TZ1_Sim": false,
+    "TZ1_OpMode": 2,
+    "TZ1_FailPos": 0.0,
+    "TZ1_PosRate": 0.0,
+    "TZ1_DevLim": 10.0,
+    "TZ1_DevTime": 15.0,
+    "TZ1_SimLag": 2.0,
+    "TZ1_OpenLim": 95.0,
+    "TZ1_CloseLim": 5.0
+   }
+  },
+  {
+   "t": 1812.7,
+   "set": {
+    "TZ1_OpReset": true
+   }
+  },
+  {
+   "t": 1813.2,
+   "set": {
+    "TZ1_DevTime": 3.0,
+    "TZ1_AutoPos": 50.0,
+    "TZ1_PosFb": 50.0
+   }
+  },
+  {
+   "t": 1814.3,
+   "set": {
+    "TZ1_PosFb": 30.0
+   }
+  },
+  {
+   "t": 1817.5,
+   "set": {
+    "TZ1_OpReset": true
+   }
+  },
+  {
+   "t": 1818.1,
+   "set": {
+    "TZ1_PosFb": 0.0
+   }
+  },
+  {
+   "t": 1818.4,
+   "set": {
+    "TZ1_OpReset": true
+   }
+  },
+  {
+   "t": 1818.5,
+   "set": {
+    "TZ1_PosFb": 50.0
+   }
+  },
+  {
+   "t": 1818.5,
+   "set": {
+    "TZ1_AutoPos": 0.0,
+    "TZ1_PosFb": 0.0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 50.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 1,
+   "TZ1_Unack": false,
+   "t": 1814.4
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1814.5
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1814.5
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1814.6
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1814.7
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1814.8
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1814.8
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1814.9
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1815.0
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1815.1
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1815.2
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1815.2
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1815.3
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1815.4
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1815.5
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1815.5
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1815.6
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1815.7
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1815.8
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1815.9
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1815.9
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1816.0
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1816.1
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1816.2
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1816.2
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1816.3
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1816.4
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1816.5
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1816.5
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1816.6
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1816.7
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1816.8
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1816.9
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1816.9
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1817.0
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1817.1
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1817.2
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1817.2
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1817.3
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 257,
+   "TZ1_Unack": false,
+   "t": 1817.4
+  },
+  {
+   "TZ1_PosRef": 0.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 30.0,
+   "TZ1_Track": true,
+   "TZ1_Fault": true,
+   "TZ1_FaultCode": 1,
+   "TZ1_Status": 323,
+   "TZ1_Unack": true,
+   "t": 1817.5
+  },
+  {
+   "TZ1_Fault": true,
+   "TZ1_FaultCode": 1,
+   "t": 1818.0
+  },
+  {
+   "TZ1_PosRef": 0.0,
+   "TZ1_Out": 0.0,
+   "TZ1_Pos": 0.0,
+   "TZ1_Track": true,
+   "TZ1_Fault": true,
+   "TZ1_FaultCode": 1,
+   "TZ1_Status": 2,
+   "TZ1_Unack": false,
+   "t": 1818.4
+  },
+  {
+   "TZ1_PosRef": 50.0,
+   "TZ1_Out": 50.0,
+   "TZ1_Pos": 0.0,
+   "TZ1_Track": false,
+   "TZ1_Fault": false,
+   "TZ1_FaultCode": 0,
+   "TZ1_Status": 256,
+   "TZ1_Unack": false,
+   "t": 1818.5
+  }
+ ],
+ "restored": {
+  "TZ1_AutoPos": 0.0,
+  "TZ1_PosFb": 0.0,
+  "TZ1_Ilk1": true,
+  "TZ1_Ilk2": true,
+  "TZ1_ResetIn": false,
+  "TZ1_Sim": false,
+  "TZ1_OpMode": 2,
+  "TZ1_FailPos": 0.0,
+  "TZ1_PosRate": 0.0,
+  "TZ1_DevLim": 10.0,
+  "TZ1_DevTime": 15.0,
+  "TZ1_SimLag": 2.0,
+  "TZ1_OpenLim": 95.0,
+  "TZ1_CloseLim": 5.0
+ },
+ "when": "2027-01-01 09:18:34",
+ "build": "DEVLIB_084452",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "ed59e8124ded",
+ "library": "devlib 2.1.0, blocks 4d0d2fcbf507"
+}

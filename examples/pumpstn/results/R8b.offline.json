@@ -3,28 +3,16 @@
  "doc": "the ready contacts of the drives come late, or go before the voltage: no fault, a pump runs again; a real drive\n    fault is one",
  "build": "offline",
  "backend": "offline",
- "date": "2026-12-31 02:20",
- "library": "blocks 8895dfed6a0f",
- "sources": "b585c849388a",
- "wall_s": 3.4,
- "model_s": 2046,
+ "controller": null,
+ "date": "2027-01-01 12:59",
+ "library": "blocks a1bb57830439",
+ "sources": "6e250d2df0f2",
+ "wall_s": 6.3,
+ "model_s": 2047,
  "pass": true,
  "checks": [
   {
    "name": "dip 1 s, ready 5 s later: a pump runs again, pump faults",
-   "expected": "within 900 s, none",
-   "got": [
-    239,
-    [
-     false,
-     false,
-     false
-    ]
-   ],
-   "ok": true
-  },
-  {
-   "name": "dip 2 s, ready 5 s later: a pump runs again, pump faults",
    "expected": "within 900 s, none",
    "got": [
     240,
@@ -37,10 +25,23 @@
    "ok": true
   },
   {
+   "name": "dip 2 s, ready 5 s later: a pump runs again, pump faults",
+   "expected": "within 900 s, none",
+   "got": [
+    241,
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "ok": true
+  },
+  {
    "name": "mains failure 60 s, ready gone 1 s before, back 20 s late: a pump runs again, pump faults",
    "expected": "within 900 s, none",
    "got": [
-    299,
+    300,
     [
      false,
      false,

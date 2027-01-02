@@ -72,9 +72,15 @@ class Sim:
             for k, v in vars(a).items():
                 if hasattr(v, "run") and not isinstance(v, type):
                     copy(v, getattr(b, k))
+        w0 = old.warp if old.warp != 1 else 2            # the start must show: WARP (plain VAR, initial 1) back at 1
+        old.warp = w0
         copy(old, new)
         self.p = new
         self.p.run()
+        self.proof = {"WARP before": w0, "WARP after": self.p.warp}
+        if self.p.warp != 1:
+            raise RuntimeError("the restart did not happen: WARP %s after it (%s before)" % (self.p.warp, w0))
+        self.p.warp = w0
 
 
 class Rest:
@@ -127,13 +133,36 @@ class Rest:
             time.sleep(0.3)
 
     def restart(self):
+        """a warm start from Engineer's cockpit. The start must show on the controller: MAIN's WARP, a plain VAR (not
+        retained) with the initial value 1, stands at the test's time-warp (at least 2) before and must be back at 1
+        after; else the test ends in error under that name (the return code of the warm start alone proves nothing: a
+        Stop that did not take leaves the program running). self.proof holds WARP and the model clock CLK before and
+        after; the time-warp is written again after the check"""
         pxe = os.environ.get("PXE") or os.path.join(HERE, "../../scripts/pxe.sh")
+
+        def mark():
+            d = {k.split(".", 1)[-1].upper(): v for k, v in self.px.read("M.WARP", "M.CLK").items()}
+            return {"WARP": d.get("WARP"), "CLK": d.get("CLK")}
+        w0 = self.warp if self.warp != 1 else 2
+        self.px.put({"M.WARP": w0})
+        time.sleep(0.3)
+        m0 = mark()
         r = subprocess.run([pxe, "warmstart"], capture_output=True, text=True, timeout=400)
         if r.returncode:
             raise RuntimeError("warmstart: " + (r.stdout + r.stderr)[-300:])
+        m1 = None
+        for _ in range(30):
+            try:
+                m1 = mark()
+                break
+            except Exception:                            # noqa: BLE001
+                time.sleep(2)
+        self.proof = {"WARP before": m0["WARP"], "WARP after": m1 and m1["WARP"], "CLK before": m0["CLK"],
+                      "CLK after": m1 and m1["CLK"]}
+        if not (m1 and int(float(m0["WARP"])) == w0 and int(float(m1["WARP"])) == 1):
+            raise RuntimeError("the warm start did not happen: %s" % self.proof)
         time.sleep(5)
-        if self.inst == "M.":
-            self.write(WARP=self.warp)
+        self.px.put({"M.WARP": self.warp})
 
 
 def bench(src="src", program="MAIN", inst="M"):

@@ -3,11 +3,12 @@
  "doc": "a valve on the rising main almost shut, then half shut (friction x 4), the meter healthy: the pressure must not\n    blame the meter (the pump curve is the upper limit); with the main half shut a meter at 0 is still found",
  "build": "offline",
  "backend": "offline",
- "date": "2026-12-31 02:19",
- "library": "blocks 8895dfed6a0f",
- "sources": "b585c849388a",
- "wall_s": 7.9,
- "model_s": 7526,
+ "controller": null,
+ "date": "2027-01-01 15:21",
+ "library": "blocks a1bb57830439",
+ "sources": "6e250d2df0f2",
+ "wall_s": 15.5,
+ "model_s": 7528,
  "pass": true,
  "checks": [
   {
@@ -42,5 +43,7 @@
    "ok": true
   }
  ],
- "notes": []
+ "notes": [
+  "transmitter code at the start, before the reset: 0"
+ ]
 }

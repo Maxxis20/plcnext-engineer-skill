@@ -1,0 +1,253 @@
+made from: sources d5c45c24dee7, blocks c54b8a8fe93d (src): the candidate of commit ebd6589f (the release rule only, the filter goes on behind a fault), never published, not the shipped one (rows of F3 written before the change)
+release.py: LibAnalog against the rule of three good readings since the last bad one (the common form of 2027-01-01)
+R1 all 4096 patterns of 12 calls of 1 s
+  ok   R1 BadDly 0 s: no pattern differs from the rule got 0 differ; differ again after three good in a row: 0
+  ok   R1 GUARD BadDly 0.5 s: no pattern differs from the rule got 0 differ; differ again after three good in a row: 0
+  ok   R1 GUARD BadDly 1 s: no pattern differs from the rule got 0 differ; differ again after three good in a row: 0
+  ok   R1 BadDly 1.1 s: no pattern differs from the rule got 0 differ; differ again after three good in a row: 0
+  ok   R1 BadDly 1.5 s: no pattern differs from the rule got 0 differ; differ again after three good in a row: 0
+  ok   R1 BadDly 2 s: no pattern differs from the rule got 0 differ; differ again after three good in a row: 0
+  ok   R1 BadDly 2.1 s: no pattern differs from the rule got 0 differ; differ again after three good in a row: 0
+  ok   R1 BadDly 3 s: no pattern differs from the rule got 0 differ; differ again after three good in a row: 0
+  ok   R1 BadDly 5 s: no pattern differs from the rule got 0 differ; differ again after three good in a row: 0
+R2 the good call in which Bad goes (rule / block)
+  ok   R2 BadDly 0 s, calls of 0.1 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 0 s, calls of 0.1 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 0 s, calls of 0.1 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 BadDly 0 s, calls of 1 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 0 s, calls of 1 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 0 s, calls of 1 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 BadDly 0 s, calls of 2 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 0 s, calls of 2 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 0 s, calls of 2 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 BadDly 0.3 s, calls of 0.1 s, restart into a fault: good call 4 got 4
+  ok   R2 BadDly 0.3 s, calls of 0.1 s, start, one good call, fault: good call 4 got 4
+  ok   R2 BadDly 0.3 s, calls of 0.1 s, start, two good calls, fault: good call 4 got 4
+  ok   R2 BadDly 0.3 s, calls of 0.15 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 0.3 s, calls of 0.15 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 0.3 s, calls of 0.15 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 BadDly 0.3 s, calls of 0.2 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 0.3 s, calls of 0.2 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 0.3 s, calls of 0.2 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 BadDly 0.3 s, calls of 0.25 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 0.3 s, calls of 0.25 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 0.3 s, calls of 0.25 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 0.3 s, calls of 0.3 s, restart into a fault: good call 3 got 3
+  ok   R2 GUARD BadDly 0.3 s, calls of 0.3 s, start, one good call, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 0.3 s, calls of 0.3 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 0.3 s, calls of 0.5 s, restart into a fault: good call 3 got 3
+  ok   R2 GUARD BadDly 0.3 s, calls of 0.5 s, start, one good call, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 0.3 s, calls of 0.5 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 BadDly 0.5 s, calls of 0.1 s, restart into a fault: good call 6 got 6
+  ok   R2 BadDly 0.5 s, calls of 0.1 s, start, one good call, fault: good call 6 got 6
+  ok   R2 BadDly 0.5 s, calls of 0.1 s, start, two good calls, fault: good call 6 got 6
+  ok   R2 BadDly 0.5 s, calls of 0.2 s, restart into a fault: good call 4 got 4
+  ok   R2 BadDly 0.5 s, calls of 0.2 s, start, one good call, fault: good call 4 got 4
+  ok   R2 BadDly 0.5 s, calls of 0.2 s, start, two good calls, fault: good call 4 got 4
+  ok   R2 BadDly 0.5 s, calls of 0.25 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 0.5 s, calls of 0.25 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 0.5 s, calls of 0.25 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 BadDly 0.5 s, calls of 0.3 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 0.5 s, calls of 0.3 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 0.5 s, calls of 0.3 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 BadDly 0.5 s, calls of 0.4 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 0.5 s, calls of 0.4 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 0.5 s, calls of 0.4 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 0.5 s, calls of 0.5 s, restart into a fault: good call 3 got 3
+  ok   R2 GUARD BadDly 0.5 s, calls of 0.5 s, start, one good call, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 0.5 s, calls of 0.5 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 0.5 s, calls of 1 s, restart into a fault: good call 3 got 3
+  ok   R2 GUARD BadDly 0.5 s, calls of 1 s, start, one good call, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 0.5 s, calls of 1 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 BadDly 1 s, calls of 0.1 s, restart into a fault: good call 11 got 11
+  ok   R2 GUARD BadDly 1 s, calls of 0.1 s, start, one good call, fault: good call 1 got 1
+  ok   R2 GUARD BadDly 1 s, calls of 0.1 s, start, two good calls, fault: good call 1 got 1
+  ok   R2 BadDly 1 s, calls of 0.4 s, restart into a fault: good call 4 got 4
+  ok   R2 BadDly 1 s, calls of 0.4 s, start, one good call, fault: good call 4 got 4
+  ok   R2 BadDly 1 s, calls of 0.4 s, start, two good calls, fault: good call 4 got 4
+  ok   R2 BadDly 1 s, calls of 0.5 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 1 s, calls of 0.5 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 1 s, calls of 0.5 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 BadDly 1 s, calls of 0.6 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 1 s, calls of 0.6 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 1 s, calls of 0.6 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 BadDly 1 s, calls of 0.8 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 1 s, calls of 0.8 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 1 s, calls of 0.8 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 1 s, calls of 1 s, restart into a fault: good call 3 got 3
+  ok   R2 GUARD BadDly 1 s, calls of 1 s, start, one good call, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 1 s, calls of 1 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 1 s, calls of 2 s, restart into a fault: good call 3 got 3
+  ok   R2 GUARD BadDly 1 s, calls of 2 s, start, one good call, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 1 s, calls of 2 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 BadDly 2 s, calls of 0.5 s, restart into a fault: good call 5 got 5
+  ok   R2 BadDly 2 s, calls of 0.5 s, start, one good call, fault: good call 5 got 5
+  ok   R2 BadDly 2 s, calls of 0.5 s, start, two good calls, fault: good call 5 got 5
+  ok   R2 BadDly 2 s, calls of 0.8 s, restart into a fault: good call 4 got 4
+  ok   R2 BadDly 2 s, calls of 0.8 s, start, one good call, fault: good call 4 got 4
+  ok   R2 BadDly 2 s, calls of 0.8 s, start, two good calls, fault: good call 4 got 4
+  ok   R2 BadDly 2 s, calls of 1 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 2 s, calls of 1 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 2 s, calls of 1 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 BadDly 2 s, calls of 1.5 s, restart into a fault: good call 3 got 3
+  ok   R2 BadDly 2 s, calls of 1.5 s, start, one good call, fault: good call 3 got 3
+  ok   R2 BadDly 2 s, calls of 1.5 s, start, two good calls, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 2 s, calls of 2 s, restart into a fault: good call 3 got 3
+  ok   R2 GUARD BadDly 2 s, calls of 2 s, start, one good call, fault: good call 3 got 3
+  ok   R2 GUARD BadDly 2 s, calls of 2 s, start, two good calls, fault: good call 3 got 3
+R3 one reading 30 % wrong, FiltT 0: Pv while Bad is FALSE
+  ok   R3 GUARD restart into a fault, BadDly 0, calls of 0.1 s, +30 % in good call 1: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0, calls of 0.1 s, -30 % in good call 1: never shown 
+  ok   R3 restart into a fault, BadDly 0, calls of 0.1 s, +30 % in good call 2: never shown 
+  ok   R3 restart into a fault, BadDly 0, calls of 0.1 s, -30 % in good call 2: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0, calls of 0.1 s, +30 % in good call 3: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0, calls of 0.1 s, -30 % in good call 3: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0, calls of 1 s, +30 % in good call 1: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0, calls of 1 s, -30 % in good call 1: never shown 
+  ok   R3 restart into a fault, BadDly 0, calls of 1 s, +30 % in good call 2: never shown 
+  ok   R3 restart into a fault, BadDly 0, calls of 1 s, -30 % in good call 2: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0, calls of 1 s, +30 % in good call 3: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0, calls of 1 s, -30 % in good call 3: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0.5, calls of 0.1 s, +30 % in good call 1: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0.5, calls of 0.1 s, -30 % in good call 1: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0.5, calls of 0.1 s, +30 % in good call 2: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0.5, calls of 0.1 s, -30 % in good call 2: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0.5, calls of 0.1 s, +30 % in good call 3: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0.5, calls of 0.1 s, -30 % in good call 3: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0.5, calls of 1 s, +30 % in good call 1: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0.5, calls of 1 s, -30 % in good call 1: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0.5, calls of 1 s, +30 % in good call 2: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0.5, calls of 1 s, -30 % in good call 2: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0.5, calls of 1 s, +30 % in good call 3: never shown 
+  ok   R3 GUARD restart into a fault, BadDly 0.5, calls of 1 s, -30 % in good call 3: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0, calls of 0.1 s, +30 % in good call 1: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0, calls of 0.1 s, -30 % in good call 1: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0, calls of 0.1 s, +30 % in good call 2: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0, calls of 0.1 s, -30 % in good call 2: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0, calls of 0.1 s, +30 % in good call 3: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0, calls of 0.1 s, -30 % in good call 3: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0, calls of 1 s, +30 % in good call 1: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0, calls of 1 s, -30 % in good call 1: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0, calls of 1 s, +30 % in good call 2: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0, calls of 1 s, -30 % in good call 2: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0, calls of 1 s, +30 % in good call 3: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0, calls of 1 s, -30 % in good call 3: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0.5, calls of 0.1 s, +30 % in good call 1: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0.5, calls of 0.1 s, -30 % in good call 1: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0.5, calls of 0.1 s, +30 % in good call 2: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0.5, calls of 0.1 s, -30 % in good call 2: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0.5, calls of 0.1 s, +30 % in good call 3: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0.5, calls of 0.1 s, -30 % in good call 3: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0.5, calls of 1 s, +30 % in good call 1: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0.5, calls of 1 s, -30 % in good call 1: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0.5, calls of 1 s, +30 % in good call 2: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0.5, calls of 1 s, -30 % in good call 2: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0.5, calls of 1 s, +30 % in good call 3: never shown 
+  ok   R3 GUARD start, one good call, fault, BadDly 0.5, calls of 1 s, -30 % in good call 3: never shown 
+R4 one client write into one copy, before the second good call after a restart into a fault, BadDly 0
+  ok   R4 zGoodN := 2: Bad goes in good call 3 got good call [3]
+  ok   R4 zGoodN2 := 2: Bad goes in good call 3 got good call [3]
+  ok   R4 zMid := True: Bad goes in good call 3 got good call [3]
+  ok   R4 zMid2 := True: Bad goes in good call 3 got good call [3]
+R5 the stale middle: the process moved during a fault of 30 s, FiltT 0: Pv while Bad is FALSE after it
+  ok   R5 47.8 % before the fault, 25.8 % after it, calls of 1 s, BadDly 0, right readings: never off by more than 1 % 
+  ok   R5 47.8 % before the fault, 25.8 % after it, calls of 1 s, BadDly 0.5, +30 % in good call 1: never off by more than 1 % 
+  ok   R5 47.8 % before the fault, 25.8 % after it, calls of 0.1 s, BadDly 0, right readings: never off by more than 1 % 
+  ok   R5 GUARD 47.8 % before the fault, 25.8 % after it, calls of 0.1 s, BadDly 0.5, +30 % in good call 1: never off by more than 1 % 
+  ok   R5 25.8 % before the fault, 47.8 % after it, calls of 1 s, BadDly 0, right readings: never off by more than 1 % 
+  ok   R5 25.8 % before the fault, 47.8 % after it, calls of 1 s, BadDly 0.5, -30 % in good call 1: never off by more than 1 % 
+  ok   R5 25.8 % before the fault, 47.8 % after it, calls of 0.1 s, BadDly 0, right readings: never off by more than 1 % 
+  ok   R5 GUARD 25.8 % before the fault, 47.8 % after it, calls of 0.1 s, BadDly 0.5, -30 % in good call 1: never off by more than 1 % 
+R6 the filter behind a fault: not fed in good calls 1 and 2, begins at the first middle of three since the fault
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0, FiltT 2, right readings: Pv in the release call is the middle of three since the fault got Pv 33.89 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0, FiltT 2, +30 % in good call 1: Pv in the release call is the middle of three since the fault got Pv 39.14 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0, FiltT 2, -30 % in good call 2: Pv in the release call is the middle of three since the fault got Pv 30.71 in the release call (good call 5), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0, FiltT 2, +30 % in good call 3: Pv in the release call is the middle of three since the fault got Pv 33.89 in the release call (good call 3), the middle 25.8
+  FAIL R6 calls of 1 s, BadDly 0, FiltT 2: the filter is not fed in good calls 1 and 2 behind a fault held 47.80, got [47.8, 39.14] in good calls 1 and 2
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0, FiltT 10, right readings: Pv in the release call is the middle of three since the fault got Pv 43.81 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0, FiltT 10, +30 % in good call 1: Pv in the release call is the middle of three since the fault got Pv 45.71 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0, FiltT 10, -30 % in good call 2: Pv in the release call is the middle of three since the fault got Pv 42.10 in the release call (good call 5), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0, FiltT 10, +30 % in good call 3: Pv in the release call is the middle of three since the fault got Pv 43.81 in the release call (good call 3), the middle 25.8
+  FAIL R6 calls of 1 s, BadDly 0, FiltT 10: the filter is not fed in good calls 1 and 2 behind a fault held 47.80, got [47.8, 45.71] in good calls 1 and 2
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0.5, FiltT 2, right readings: Pv in the release call is the middle of three since the fault got Pv 33.89 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0.5, FiltT 2, +30 % in good call 1: Pv in the release call is the middle of three since the fault got Pv 39.14 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0.5, FiltT 2, -30 % in good call 2: Pv in the release call is the middle of three since the fault got Pv 30.71 in the release call (good call 5), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0.5, FiltT 2, +30 % in good call 3: Pv in the release call is the middle of three since the fault got Pv 33.89 in the release call (good call 3), the middle 25.8
+  FAIL R6 calls of 1 s, BadDly 0.5, FiltT 2: the filter is not fed in good calls 1 and 2 behind a fault held 47.80, got [47.8, 39.14] in good calls 1 and 2
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0.5, FiltT 10, right readings: Pv in the release call is the middle of three since the fault got Pv 43.81 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0.5, FiltT 10, +30 % in good call 1: Pv in the release call is the middle of three since the fault got Pv 45.71 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0.5, FiltT 10, -30 % in good call 2: Pv in the release call is the middle of three since the fault got Pv 42.10 in the release call (good call 5), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 0.5, FiltT 10, +30 % in good call 3: Pv in the release call is the middle of three since the fault got Pv 43.81 in the release call (good call 3), the middle 25.8
+  FAIL R6 calls of 1 s, BadDly 0.5, FiltT 10: the filter is not fed in good calls 1 and 2 behind a fault held 47.80, got [47.8, 45.71] in good calls 1 and 2
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 2, FiltT 2, right readings: Pv in the release call is the middle of three since the fault got Pv 33.89 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 2, FiltT 2, +30 % in good call 1: Pv in the release call is the middle of three since the fault got Pv 39.14 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 2, FiltT 2, -30 % in good call 2: Pv in the release call is the middle of three since the fault got Pv 30.71 in the release call (good call 5), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 2, FiltT 2, +30 % in good call 3: Pv in the release call is the middle of three since the fault got Pv 33.89 in the release call (good call 3), the middle 25.8
+  FAIL R6 calls of 1 s, BadDly 2, FiltT 2: the filter is not fed in good calls 1 and 2 behind a fault held 47.80, got [47.8, 39.14] in good calls 1 and 2
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 2, FiltT 10, right readings: Pv in the release call is the middle of three since the fault got Pv 43.81 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 2, FiltT 10, +30 % in good call 1: Pv in the release call is the middle of three since the fault got Pv 45.71 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 2, FiltT 10, -30 % in good call 2: Pv in the release call is the middle of three since the fault got Pv 42.10 in the release call (good call 5), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 1 s, BadDly 2, FiltT 10, +30 % in good call 3: Pv in the release call is the middle of three since the fault got Pv 43.81 in the release call (good call 3), the middle 25.8
+  FAIL R6 calls of 1 s, BadDly 2, FiltT 10: the filter is not fed in good calls 1 and 2 behind a fault held 47.80, got [47.8, 45.71] in good calls 1 and 2
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0, FiltT 2, right readings: Pv in the release call is the middle of three since the fault got Pv 45.71 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0, FiltT 2, +30 % in good call 1: Pv in the release call is the middle of three since the fault got Pv 46.73 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0, FiltT 2, -30 % in good call 2: Pv in the release call is the middle of three since the fault got Pv 44.74 in the release call (good call 5), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0, FiltT 2, +30 % in good call 3: Pv in the release call is the middle of three since the fault got Pv 45.71 in the release call (good call 3), the middle 25.8
+  FAIL R6 calls of 0.1 s, BadDly 0, FiltT 2: the filter is not fed in good calls 1 and 2 behind a fault held 47.80, got [47.8, 46.73] in good calls 1 and 2
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0, FiltT 10, right readings: Pv in the release call is the middle of three since the fault got Pv 47.36 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0, FiltT 10, +30 % in good call 1: Pv in the release call is the middle of three since the fault got Pv 47.58 in the release call (good call 3), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0, FiltT 10, -30 % in good call 2: Pv in the release call is the middle of three since the fault got Pv 47.15 in the release call (good call 5), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0, FiltT 10, +30 % in good call 3: Pv in the release call is the middle of three since the fault got Pv 47.36 in the release call (good call 3), the middle 25.8
+  FAIL R6 calls of 0.1 s, BadDly 0, FiltT 10: the filter is not fed in good calls 1 and 2 behind a fault held 47.80, got [47.8, 47.58] in good calls 1 and 2
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0.5, FiltT 2, right readings: Pv in the release call is the middle of three since the fault got Pv 42.93 in the release call (good call 6), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0.5, FiltT 2, +30 % in good call 1: Pv in the release call is the middle of three since the fault got Pv 43.81 in the release call (good call 6), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0.5, FiltT 2, -30 % in good call 2: Pv in the release call is the middle of three since the fault got Pv 42.10 in the release call (good call 8), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0.5, FiltT 2, +30 % in good call 3: Pv in the release call is the middle of three since the fault got Pv 42.93 in the release call (good call 6), the middle 25.8
+  FAIL R6 calls of 0.1 s, BadDly 0.5, FiltT 2: the filter is not fed in good calls 1 and 2 behind a fault held 47.80, got [47.8, 46.73] in good calls 1 and 2
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0.5, FiltT 10, right readings: Pv in the release call is the middle of three since the fault got Pv 46.73 in the release call (good call 6), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0.5, FiltT 10, +30 % in good call 1: Pv in the release call is the middle of three since the fault got Pv 46.94 in the release call (good call 6), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0.5, FiltT 10, -30 % in good call 2: Pv in the release call is the middle of three since the fault got Pv 46.52 in the release call (good call 8), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 0.5, FiltT 10, +30 % in good call 3: Pv in the release call is the middle of three since the fault got Pv 46.73 in the release call (good call 6), the middle 25.8
+  FAIL R6 calls of 0.1 s, BadDly 0.5, FiltT 10: the filter is not fed in good calls 1 and 2 behind a fault held 47.80, got [47.8, 47.58] in good calls 1 and 2
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 2, FiltT 2, right readings: Pv in the release call is the middle of three since the fault got Pv 33.89 in the release call (good call 21), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 2, FiltT 2, +30 % in good call 1: Pv in the release call is the middle of three since the fault got Pv 34.31 in the release call (good call 21), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 2, FiltT 2, -30 % in good call 2: Pv in the release call is the middle of three since the fault got Pv 33.50 in the release call (good call 23), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 2, FiltT 2, +30 % in good call 3: Pv in the release call is the middle of three since the fault got Pv 33.89 in the release call (good call 21), the middle 25.8
+  FAIL R6 calls of 0.1 s, BadDly 2, FiltT 2: the filter is not fed in good calls 1 and 2 behind a fault held 47.80, got [47.8, 46.73] in good calls 1 and 2
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 2, FiltT 10, right readings: Pv in the release call is the middle of three since the fault got Pv 43.81 in the release call (good call 21), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 2, FiltT 10, +30 % in good call 1: Pv in the release call is the middle of three since the fault got Pv 43.99 in the release call (good call 21), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 2, FiltT 10, -30 % in good call 2: Pv in the release call is the middle of three since the fault got Pv 43.63 in the release call (good call 23), the middle 25.8
+  FAIL R6 48 % before, 26 % after the fault, calls of 0.1 s, BadDly 2, FiltT 10, +30 % in good call 3: Pv in the release call is the middle of three since the fault got Pv 43.81 in the release call (good call 21), the middle 25.8
+  FAIL R6 calls of 0.1 s, BadDly 2, FiltT 10: the filter is not fed in good calls 1 and 2 behind a fault held 47.80, got [47.8, 47.58] in good calls 1 and 2
+  ok   R6 GUARD a fault right behind a fault, 1 good call between, calls of 1 s, BadDly 0.5, FiltT 2: held over the second the value held over the first, or the middle of three readings between held over the second fault 47.80, want 47.80
+  ok   R6 GUARD a fault right behind a fault, 2 good calls between, calls of 1 s, BadDly 0.5, FiltT 2: held over the second the value held over the first, or the middle of three readings between held over the second fault 47.80, want 47.80
+  FAIL R6 a fault right behind a fault, 3 good calls between, calls of 1 s, BadDly 0.5, FiltT 2: held over the second the value held over the first, or the middle of three readings between held over the second fault 39.14, want 25.80
+  FAIL R6 a fault right behind a fault, 4 good calls between, calls of 1 s, BadDly 0.5, FiltT 2: held over the second the value held over the first, or the middle of three readings between held over the second fault 33.89, want 25.80
+  ok   R6 GUARD a restart into a fault, calls of 1 s, BadDly 0.5, FiltT 2, +30 % in good call 1: Pv in the release call is the middle of three got Pv 25.80 in the release call
+  ok   R6 a signal bad in every third call behind a fault, calls of 1 s, BadDly 0: Bad never goes Bad FALSE in 0 calls after it was set
+  ok   R6 GUARD a signal bad in every third call behind a fault, calls of 1 s, BadDly 0.5: Bad never goes Bad FALSE in 0 calls after it was set
+  ok   R6 GUARD a fault right behind a fault, 1 good call between, calls of 0.1 s, BadDly 0.5, FiltT 2: held over the second the value held over the first, or the middle of three readings between held over the second fault 47.80, want 47.80
+  ok   R6 GUARD a fault right behind a fault, 2 good calls between, calls of 0.1 s, BadDly 0.5, FiltT 2: held over the second the value held over the first, or the middle of three readings between held over the second fault 47.80, want 47.80
+  FAIL R6 a fault right behind a fault, 3 good calls between, calls of 0.1 s, BadDly 0.5, FiltT 2: held over the second the value held over the first, or the middle of three readings between held over the second fault 46.73, want 25.80
+  FAIL R6 a fault right behind a fault, 4 good calls between, calls of 0.1 s, BadDly 0.5, FiltT 2: held over the second the value held over the first, or the middle of three readings between held over the second fault 45.71, want 25.80
+  ok   R6 GUARD a restart into a fault, calls of 0.1 s, BadDly 0.5, FiltT 2, +30 % in good call 1: Pv in the release call is the middle of three got Pv 25.80 in the release call
+  ok   R6 a signal bad in every third call behind a fault, calls of 0.1 s, BadDly 0: Bad never goes Bad FALSE in 0 calls after it was set
+  ok   R6 GUARD a signal bad in every third call behind a fault, calls of 0.1 s, BadDly 0.5: Bad never goes Bad FALSE in 0 calls after it was set
+  ok   R6 GUARD a client write zGoodN := 3 in good call 1 behind a fault, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad the same
+  ok   R6 GUARD a client write zGoodN := 99 in good call 1 behind a fault, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad the same
+  ok   R6 GUARD a client write zGoodN2 := -5 in good call 1 behind a fault, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad the same
+  ok   R6 GUARD a client write zGoodN := 0 in good call 1 behind a fault, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad the same
+  ok   R6 GUARD a client write zGoodN := 3 in the run, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad the same
+  ok   R6 GUARD a client write zGoodN := 99 in the run, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad the same
+  ok   R6 GUARD a client write zGoodN2 := -5 in the run, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad the same
+  ok   R6 GUARD a client write zGoodN := 0 in the run, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad the same
+  FAIL R6 one client write Bad := FALSE in good call 1 behind a fault, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad changed in 2 calls
+  ok   R6 GUARD one client write zBadC := FALSE in good call 1 behind a fault, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad the same
+  FAIL R6 GUARD one client write Bad := FALSE in good call 2 behind a fault, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad changed in 1 calls
+  ok   R6 GUARD one client write Bad := FALSE in the fault, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad the same
+  ok   R6 GUARD one client write Bad := TRUE in the run, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad the same
+  ok   R6 GUARD one client write zBadC := TRUE in the run, calls of 1 s, BadDly 0, FiltT 2: Pv and Bad as without it Pv off by up to 0.00, Bad the same
+  (no verdict) R6 TWO client writes, Bad := FALSE and zBadC := FALSE in good call 1 behind a fault, calls of 1 s, BadDly 0, FiltT 2: Bad FALSE from good call 1; Pv with Bad FALSE off the true 25.8 in good calls [(1, 47.8), (2, 39.14), (3, 33.89), (4, 30.71), (5, 28.78), (6, 27.61)]
+  ok   R6 GUARD one bad reading while Bad is FALSE (BadDly 0.5), calls of 1 s, FiltT 2: Pv as without it, Bad not set Pv off by up to 0.00, Bad TRUE in 0 calls
+  ok   R6 GUARD one bad reading while Bad is FALSE (BadDly 0.5), calls of 0.1 s, FiltT 2: Pv as without it, Bad not set Pv off by up to 0.00, Bad TRUE in 0 calls
+66 failed

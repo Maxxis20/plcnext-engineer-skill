@@ -3,10 +3,11 @@
  "doc": "Pump02 pulls the supply down 5 s after each of its starts, the voltage signal does not show it: it is kept out\n    with its own alarm, the others pump on; after a reset it runs again. The same dips without a link to a start keep\n    no pump out",
  "build": "offline",
  "backend": "offline",
- "date": "2026-12-31 02:20",
- "library": "blocks 8895dfed6a0f",
- "sources": "b585c849388a",
- "wall_s": 31.8,
+ "controller": null,
+ "date": "2027-01-01 13:00",
+ "library": "blocks a1bb57830439",
+ "sources": "6e250d2df0f2",
+ "wall_s": 59.0,
  "model_s": 3340,
  "pass": true,
  "checks": [
@@ -48,7 +49,7 @@
   {
    "name": "after the reset it runs",
    "expected": "within 1 h",
-   "got": 27280,
+   "got": 27269,
    "ok": true
   },
   {

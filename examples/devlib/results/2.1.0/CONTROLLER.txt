@@ -1,0 +1,37 @@
+Controller and builds of the records in this folder (2.1.0)
+
+The controller: every record of this folder was made on a Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp
+26.6.1.54), the same one as the 2.0.0 records (results/2.0.0/). Every record names it in its "controller" field, and
+the build, sources and blocks the controller itself reports (M.SRCID, M.LIBID, read over REST before the run) in its
+"build", "sources" and "library" fields. The bench controllers are offline.
+
+The builds (sources / blocks as the controller reports them), 2027-01-01:
+
+- DEVLIB_084452, the plant build, sources ed59e8124ded, blocks 4d0d2fcbf507 (the shipped ones). Records: the 72 of
+  the suite (tests.py all, tests.log), 72 pass, as suite-expect.txt (committed before the run) said; A4R among them
+  (A4R-expect.txt), each warm start proven by T_BIG.
+- DEVLIB_170459, the bench test build DEVLIB_COMMON=1, sources 4fb030db0d1c, blocks 615a4903b8d2 (the shipped blocks
+  and the published 1.x blocks beside them as Lib*Pub). Record: ../commonbench-4fb030db0d1c.txt (the verdict of every row and the measured call times; the console log is not shipped: it printed the path of the record on the test machine),
+  64 of 64 against ../commonbench-expect.txt (committed before the first run). A second run of the same test build:
+  the script of the first run (build DEVLIB_100837) printed the measured call times with 16 digits, and its record
+  is not shipped; the script now writes 6 significant digits, and this record is the second run's as it wrote it.
+- DEVLIB_113801, the edge test build DEVLIB_EDGE=1, sources a8ef18628b3f, blocks 4d0d2fcbf507. Record:
+  ../edgebench-a8ef18628b3f.txt and edgebench.log, 30 of 30 against ../edgebench-expect.txt.
+- DEVLIB_114336, the OPC UA test build OPCUA_VISIBILITY=all DEVLIB_REF=1, sources dcc10a704d91, blocks 3d01759ea4a4
+  (the plain law LibPidRef added, it counts in the blocks fingerprint), 11:50 to 12:28, the controller's OPC UA server
+  on from 11:48 to 12:29. Records: SBS, JMP, WRI, WRN, WR2, WRT, WRL (ua.log; SBS and JMP from run 1, ua-run1-error.log),
+  A4D (ua2.log), A6M (ua3.log): 9, all pass, as ua-expect.txt (committed before the run). Kept as they are: run 1 of
+  WRI, WRN, WR2, WRT, WRL, A4D and A6M (*-run1-error.json, ua-run1-error.log) ended in error before any write: the
+  python of that run had no OPC UA client library; A4D run 2 (A4D-run2-error.json, ua2-run2-error.log) ended in error:
+  the cockpit's warm start did not happen (T_BIG 11.0 after it) and the test refused it. A4D run 3 passes, its warm
+  start proven.
+- control/: DEVLIB_061150, the control build of A4R (this program with the LibAnalog published as 2.0.0, never
+  published as a build): A4R fails there, as A4R-expect.txt said.
+
+Counts: 89 JSON in this folder = 72 (suite) + 9 (OPC UA, pass) + 8 (OPC UA runs that ended in error, kept: 7 of
+run 1, 1 of A4D run 2), plus 1 in control/.
+
+Why the fingerprints differ from the shipped ones (sources ed59e8124ded, blocks 4d0d2fcbf507): a test build adds its
+test programs to the same src (the OPC UA build also the plain law LibPidRef), so its sources, and where a block is
+added its blocks, are its own; the library blocks in it are the shipped ones. recordcheck.py builds each test build
+again from the shipped src and compares the fingerprints.

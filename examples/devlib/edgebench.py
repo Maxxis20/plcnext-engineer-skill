@@ -154,7 +154,7 @@ def offline():
             if run == 1:
                 out.append("%s  usual %4d ms, gap %4d ms (%.3f steps): %s, adds %.2f units (rule: %.0f)" % (
                     "ok  " if ok else "FAIL", t, g, g / t, "PAUSE" if rule(t, g) else "true time", r["EINC"], want))
-    # long gaps (the lead's rows, corrected: 2 x 30 days in ms runs over 32 bits to a LARGE number, so 30 d alone
+    # long gaps (rows asked for in a review, corrected: 2 x 30 days in ms runs over 32 bits to a LARGE number, so 30 d alone
     # proves nothing): 20 d (signed 32 bit wrong from 12.4 d), 24 d 20 h 31 min 24 s (unsigned wrong just behind
     # 24.86 d) and 30 d; usual step 1 s. The block holds its gap at 1E8 ms (27.8 h) before it multiplies (2 x 1E8 and
     # 7 x 1E8 stay below 2^31), and its TON stops at PT 20 d and is started again beyond 10 d, so its ET never runs

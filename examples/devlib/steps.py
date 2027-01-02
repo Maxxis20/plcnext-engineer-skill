@@ -12,7 +12,8 @@ The section, after the number guards, every call:
   if that is above 1 s, else 1 s, but never more than the true time (a delay may be late after a pause, never early;
   until the repair of 2026-12-31 evening it counted that whatever the true time was). Before three steps are
   measured the usual step is the longest measured so far; while none is measured (the second call after a start) no
-  call is a pause and the true time counts (until the same repair: the second call was a pause and counted 1 s).
+  call is a pause and the true time counts, at most 1 s, as in the CODESYS, TwinCAT and TIA builds (until the same
+  repair: the second call was a pause and counted 1 s; 2.0.0: the true time up to 30 s; 2.1.0: at most 1 s again).
   The first call counts 0. A step is never negative (both copies of the time of the last call written ahead count
   0). At most 30 s in any case (beyond it the loop-back of LibPid in Sim would run away).
 - TS given (above 0.0005 s): the pin, as in 1.x, at most 30 s; above 30 s ParLim. A TS between 0 and 0.0005 counts the
@@ -41,7 +42,8 @@ BLOCKS = ["LibAnalog", "LibMotor", "LibMotorVsd", "LibPid", "LibTotal", "LibValv
 CODE = """(* ---- the step of this call: written by steps.py, do not edit by hand ---- *)
 (* TS 0: the true time since the last call, from the block's own timer; after a pause (more than three and a half usual
    steps, the longest of the last three, in whole ms; never at 50 ms or less; never before a step is measured) the
-   usual step, at least 1 s, never more than the true time; 0 in the first call; never negative; at most 30 s.
+   usual step, at least 1 s, never more than the true time; 0 in the first call; at most 1 s in the second (no step
+   measured yet); never negative; at most 30 s.
    TS given: the pin, at most 30 s *)
 zCTon(IN := TRUE, PT := T#20D);
 zCEt := zCTon.ET;
@@ -80,6 +82,8 @@ ELSIF NOT zCRan THEN
     zCyc := 0.0;
 ELSIF zCGap THEN
     zCyc := MIN(MIN(MAX(zCUsu, 1.0), zCDt), 30.0);   (* never more than the true time: a delay is never early *)
+ELSIF zCUsMs <= 0 THEN
+    zCyc := MIN(zCDt, 1.0);          (* no step measured yet (the second call after a start): 1 s at most *)
 ELSE
     zCyc := MIN(zCDt, 30.0);
 END_IF;

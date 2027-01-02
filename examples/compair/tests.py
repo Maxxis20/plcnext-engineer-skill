@@ -40,8 +40,9 @@ sys.path.insert(0, HERE)
 import px                                            # noqa: E402
 from gen import KINDS                                # noqa: E402  (alarm kinds; the list's kind number = index + 1)
 
-RES = os.path.join(HERE, "results")
+RES = os.environ.get("COMPAIR_RES") or os.path.join(HERE, "results")
 BUILD = os.environ.get("COMPAIR_BUILD", "unknown")
+CONTROLLER = os.environ.get("COMPAIR_CONTROLLER", "")  # the controller of the run: model, firmware (every record names it)
 CLOCK = ["MT", "CLK", "CLKS", "DAYNO"]
 PAUSE = 0.02                                          # s wall between two reads
 POLL_WALL = 0.05                                      # s wall of one REST read (first guess; sample() measures it)
@@ -65,6 +66,16 @@ def rd(*names):
     d = px.read(*["M." + n for n in names])
     low = {k.split(".", 1)[-1].lower(): v for k, v in d.items()}
     return {n: low.get(n.lower()) for n in names}
+
+
+def built():
+    """what the running program was built from: SRCID and LIBID, which pxproj.py writes into the project at build
+    time (the fingerprint of src and of src/Lib*); a record names these, never the tree at test time"""
+    try:
+        d = rd("SRCID", "LIBID")
+    except Exception as e:                            # noqa: BLE001
+        return {"sources": "not read: %s" % e, "library": "not read"}
+    return {"sources": d["SRCID"] or "build without a fingerprint", "library": "blocks %s" % (d["LIBID"] or "unknown")}
 
 
 def wr(kv):
@@ -1286,7 +1297,8 @@ def t_T16(r):
     """T16: filter 1 differential pressure 40 kPa.
     Stimulus: production input on, N_DemFix 250, N_LeakK 1, settled; N_InjFoul1 = 40 / (5 x (SUM_Q / 400)^2) so
     that DPF1 reads about 40 kPa (WARP 5, then a read at WARP 1). Pass: DPF1_Pv 40 +- 3 kPa, DPF1_AlmH TRUE,
-    DPF1_AlmHH FALSE, an alarm row 'fwarn' unit 31; TR_Cost1 within 2 % of EN_PAvg x 0.00065 x (DPF1_Pv -
+    DPF1_AlmHH FALSE, an alarm row 'fwarn' unit 31, read after 120 s in which the delivery held within 2 % (a row
+    change in them: the fouling set again and 120 s again, at most three times); TR_Cost1 within 2 % of EN_PAvg x 0.00065 x (DPF1_Pv -
     TR_DpClean) x 4000 h x 0.15 EUR/kWh, all values from the same read."""
     still(r, dem=250.0, leak=1.0)
     settle(r, warp=10, hold=120, base_hold=120)
@@ -1307,7 +1319,21 @@ def t_T16(r):
         r.note("DPF1 %.1f kPa: N_InjFoul1 -> %.2f" % (dp, foul))
         wr({"N_InjFoul1": round(foul, 3)})
     wait_for(r, names, lambda x, _: x["DPF1_AlmH"], 300, "DPF1_AlmH did not come", group="foul")
-    r.run_for(names, 120.0, group="foul")             # the 1 min power average settles on the new pressure
+    # the 1 min power average settles on the new pressure; the read counts only if the delivery HELD over those
+    # 120 s: a row change of the master in them moves the dp with the square of the delivery (a run on DevLib 2.1.0
+    # read 30 kPa 3 s after a row change, the alarm TRUE the 120 s before). If it did not hold, the fouling is set
+    # again from the measured dp and the 120 s begin again (at most three times); the alarm is judged in the read
+    for k in range(3):
+        qs = []
+        r.run_for(names, 120.0, group="foul", on=lambda x, _: qs.append(x["SUM_Q"]))
+        if qs and max(qs) - min(qs) <= 0.02 * max(qs):
+            break
+        r.note("delivery did not hold over the 120 s (SUM_Q %.1f..%.1f l/s): fouling set again, 120 s again"
+               % (min(qs), max(qs)))
+        dp = r.sample(names, "foul")["DPF1_Pv"]
+        if dp > 0.5:
+            foul = foul * 40.0 / dp
+            wr({"N_InjFoul1": round(foul, 3)})
     r.warp(1)
     x = r.sample(names, "foul")
     cost = x["EN_PAvg"] * 0.00065 * (x["DPF1_Pv"] - x["TR_DpClean"]) * 4000.0 * 0.15
@@ -1513,7 +1539,7 @@ def run_test(name):
             r.check("cleanup", "injections off, defaults back, WARP 1", str(e), False)
     ok = bool(r.checks) and all(c["ok"] for c in r.checks)
     mt0, mt1 = snap0.get("MT"), snap1.get("MT")
-    res = {"test": name, "build": BUILD, "pass": ok, "doc": r.doc, "start": start,
+    res = {"test": name, "build": BUILD, "controller": CONTROLLER, **built(), "pass": ok, "doc": r.doc, "start": start,
            "end": time.strftime("%Y-%m-%dT%H:%M:%S"), "wall_s": round(time.time() - wall0, 1),
            "model_s":(mt1 - mt0) if (mt0 is not None and mt1 is not None) else None, "warp": r.warps,
            "checks": r.checks, "notes": r.notes, "values": rnd(r.values),
@@ -1533,7 +1559,7 @@ def run_test(name):
 # check: every variable name this file can build exists in the program (no controller needed)
 VAR_RE = re.compile(r"[A-Z][A-Za-z0-9]*(%d)?[A-Za-z0-9]*_[A-Za-z0-9_%]+|" + "|".join(CLOCK + ["WARP", "WDAY"]))
 TWO = ("D%d_", "DV%d_", "DPF%d_", "TR_Req%d", "TR_Cost%d", "N_InjDryFlt%d", "N_InjDrift%d", "N_InjFoul%d")
-NOT_VARS = {"COMPAIR_BUILD"}                           # environment names, not program variables
+NOT_VARS = {"COMPAIR_BUILD", "COMPAIR_RES", "COMPAIR_CONTROLLER"}  # environment names, not program variables
 
 
 def names_in_source():

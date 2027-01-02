@@ -1,0 +1,12 @@
+Expectation of the OPC UA round on 2.1.0 (test build OPCUA_VISIBILITY=all DEVLIB_REF=1 of the final sources, the
+controller's OPC UA server switched on for it and off again after), written and committed before the run (2027-01-01):
+- SBS, JMP, WRI, WRN, WR2, WRT (sidebyside.py), A4D (memtest.py) and A6M (midtest.py): pass as on 2.0.0
+  (results/2.0.0/, build DEVLIB_044801), the limits unchanged. A4D finds the memory of each block by guards.py, so it
+  now also writes NaN, +inf, -inf and 3E38 into the new REAL memories of 2.1.0 (LibPid zEf.., zMiss.., zTau, zEg,
+  zPm, zP3; LibAnalog's new ones): every one a number again a moment later, the controller runs on. SBS/JMP/WRI run
+  TP1 without a fault, so L5 does not act there.
+- WRL (new, sidebyside.py): one copy of each new L5 memory written over OPC UA (zEf, zEf3 +20 and zCan, zCan3 FALSE in
+  the fault; zMiss, zMiss3 +20 in the fade): every write lands (read back at once) and the output stays with the twin
+  fbTPN within 0.5 points in every sample (two copies that agree win; offline the same writes in l5rows.py L5 change
+  nothing). The memories are new in 2.1.0, so WRL has no build before it to fail on: no GUARD, no failing-before run.
+A test that fails is kept as a record (-runN-fail) and reported with its cause.

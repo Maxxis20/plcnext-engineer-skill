@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The price of the edge of a pause at three and a half usual steps (decided 2026-12-31 11:05), in the port of 2.0.0
+"""The price of the edge of a pause at three and a half usual steps (decided 2026-12-31 11:05, in 2.0.0), in the port of the sources named above
 (commonport.py, form new:1s:raw, filter F3): a gap of 3.01, 3.25 and 3.49 usual steps counts the true time now, and
 was a pause with the edge at three steps (both in whole ms, set through steps.GAP_N / GAP_D).
 

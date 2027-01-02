@@ -1,0 +1,10 @@
+A4R expectation, written before any controller run of it (2027-01-01), from the rule of release.py (the rule of three
+good readings, as CODESYS 2.2.0) and its offline run of the same hook in the ST runner on src/ (MAIN with T_RSEQ):
+
+TA1 restarted into a sensor fault by a warm start (10 calls of 0 mA, then 12 mA = 50 %, FiltT 0), 0.1 s task:
+- BadDly 0: Bad goes in good call 3 (RC_GOES 3), all right and with one reading 30 % wrong (+ and -) in good call
+  1, 2 or 3; RC_SHOWN (largest |Pv - 50| in a good call with Bad FALSE, first 30) at most 1.0.
+- BadDly 0.5 s: good call 6, RC_SHOWN at most 1.0.
+On the control build (the same program with the LibAnalog published as 2.0.0), by the same offline run: BadDly 0:
+good call 2, RC_SHOWN 30.0 with the wrong reading in good call 2 (+ and -); BadDly 0.5 s: good call 7. A4R must fail
+there.

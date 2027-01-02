@@ -308,12 +308,20 @@ IF NOT Sim THEN
         Starts := Starts + 1;
         StartsSvc := StartsSvc + 1;
     END_IF;
+    IF NOT ((zFrac > -0.000001) AND (zFrac < 2.0)) THEN   (* the library's guard band: a remainder is below 1 s *)
+        zFrac := 0.0;
+    END_IF;
     IF zFb THEN
-        zFrac := zFrac + TS;
-        IF zFrac >= 1.0 THEN
-            zFrac := zFrac - 1.0;
-            zSec := zSec + 1;
-            zSecSvc := zSecSvc + 1;
+        zFrac := zFrac + MIN(MAX(TS, 0.0), 30.0);   (* the step, at most 30 s as in the library *)
+        IF zFrac >= 1.0 THEN         (* whole seconds paid, as many as there are (the library's repair of 2.0.0): the
+                                        remainder stays below 1 s, inside the guard band 0..2 *)
+            zSecK := TO_DINT(zFrac); (* rounds or truncates, whichever this tool does: made the floor below *)
+            IF TO_REAL(zSecK) > zFrac THEN
+                zSecK := zSecK - 1;
+            END_IF;
+            zFrac := zFrac - TO_REAL(zSecK);
+            zSec := zSec + zSecK;
+            zSecSvc := zSecSvc + zSecK;
         END_IF;
     END_IF;
 END_IF;

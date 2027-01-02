@@ -1,0 +1,7 @@
+made from: sources d00b69f2762f, blocks 1f3e72cc8baf (offline, offline/suite.py; row 2: the same with the blocks 5f6c3a332b25)
+T15 then T16 as the suite drives them, the program started fresh (as after a download)
+ok   rows 1, 2: 1827 calls, the two logs EQUAL call for call; T15 PASS / PASS, T16 PASS / PASS (2.1.0 / 2.0.0 blocks)
+     row changes on that path (call, M_Comb, M_Base): [(25, '5', '85.0000'), (31, '6', '165.0000'), (34, '7', '250.0000'), (78, '6', '165.0000'), (843, '7', '250.0000'), (1208, '6', '165.0000')]
+ok   row 3: T16 with its reset after a row change: PASS (expected PASS)
+ok   row 4: DPF1_LimH 45 kPa, no warning at 40: T16 FAIL (expected FAIL)
+0 failed

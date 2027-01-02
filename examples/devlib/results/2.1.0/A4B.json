@@ -1,0 +1,403 @@
+{
+ "test": "A4B",
+ "what": "LT01's Raw out of range (0 mA) or NaN already in the FIRST call after a warm start: Bad at once, P01 (interlocked\n    on LT01 Bad) gets no run command in that call and counts no start",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 0"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    24.0,
+    20.8
+   ]
+  },
+  {
+   "check": "Raw NaN from the start: LT01 Bad in the first call, P01 no run command in it",
+   "ok": true,
+   "value": {
+    "FC_LT01_BAD": true,
+    "FC_P01_OUT": false,
+    "P01_Starts": 8,
+    "P01_Running": false,
+    "LT01_Bad": true,
+    "t": 25.9
+   }
+  },
+  {
+   "check": "Raw NaN: no start counted, P01 not running 5 s later",
+   "ok": true,
+   "value": [
+    8,
+    8,
+    false
+   ]
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 1"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    26.3,
+    17.8
+   ]
+  },
+  {
+   "check": "Raw 0 mA from the start: LT01 Bad in the first call, P01 no run command in it",
+   "ok": true,
+   "value": {
+    "FC_LT01_BAD": true,
+    "FC_P01_OUT": false,
+    "P01_Starts": 8,
+    "P01_Running": false,
+    "LT01_Bad": true,
+    "t": 22.9
+   }
+  },
+  {
+   "check": "Raw 0 mA: no start counted, P01 not running 5 s later",
+   "ok": true,
+   "value": [
+    8,
+    8,
+    false
+   ]
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "LIC01_OpMode",
+    "LIC01_OpOut",
+    "LIC01_OpSp",
+    "P01_OpMode",
+    "RUN",
+    "SupplyOk",
+    "T01_HkFbBlk",
+    "T01_HkFbStk",
+    "T01_HkLshh",
+    "T01_HkOvl",
+    "T01_HkWire",
+    "T01_HkXvStk",
+    "T_RAWBAD",
+    "XV01_OpMode"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 19.7,
+   "set": {
+    "RUN": false,
+    "SupplyOk": true,
+    "T01_HkWire": false,
+    "T01_HkLshh": false,
+    "T01_HkOvl": false,
+    "T01_HkFbBlk": false,
+    "T01_HkFbStk": false,
+    "T01_HkXvStk": false,
+    "T01_Lvl": 1.0
+   }
+  },
+  {
+   "t": 19.7,
+   "set": {
+    "P01_OpMode": 2,
+    "XV01_OpMode": 2,
+    "LIC01_OpMode": 2,
+    "LIC01_OpSp": 50.0,
+    "P01_OpReset": true,
+    "XV01_OpReset": true,
+    "LT01_OpReset": true
+   }
+  },
+  {
+   "t": 20.8,
+   "set": {
+    "RUN": true
+   }
+  },
+  {
+   "t": 22.0,
+   "set": {
+    "T_RAWBAD": 1
+   }
+  },
+  {
+   "t": 25.9,
+   "set": {
+    "T_RAWBAD": 2
+   }
+  },
+  {
+   "t": 22.9,
+   "set": {
+    "T_RAWBAD": 0,
+    "LT01_OpReset": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "P01_Running": false,
+   "t": 20.8
+  },
+  {
+   "P01_Running": false,
+   "t": 20.9
+  },
+  {
+   "P01_Running": false,
+   "t": 21.0
+  },
+  {
+   "P01_Running": false,
+   "t": 21.1
+  },
+  {
+   "P01_Running": false,
+   "t": 21.1
+  },
+  {
+   "P01_Running": false,
+   "t": 21.2
+  },
+  {
+   "P01_Running": false,
+   "t": 21.3
+  },
+  {
+   "P01_Running": false,
+   "t": 21.4
+  },
+  {
+   "P01_Running": false,
+   "t": 21.4
+  },
+  {
+   "P01_Running": false,
+   "t": 21.5
+  },
+  {
+   "P01_Running": false,
+   "t": 21.6
+  },
+  {
+   "P01_Running": false,
+   "t": 21.7
+  },
+  {
+   "P01_Running": false,
+   "t": 21.7
+  },
+  {
+   "P01_Running": false,
+   "t": 21.8
+  },
+  {
+   "P01_Running": true,
+   "t": 21.9
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 22.0
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 22.1
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 22.2
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 22.3
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 22.4
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 22.4
+  },
+  {
+   "LT01_Bad": false,
+   "P01_Running": true,
+   "t": 22.5
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.6
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.7
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.7
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.8
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 22.9
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 23.0
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 23.0
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 23.1
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 23.2
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 23.2
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 23.3
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 23.4
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 23.5
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": true,
+   "t": 23.5
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": false,
+   "t": 23.6
+  },
+  {
+   "FC_LT01_BAD": true,
+   "FC_P01_OUT": false,
+   "P01_Starts": 8,
+   "P01_Running": false,
+   "LT01_Bad": true,
+   "t": 25.9
+  },
+  {
+   "LT01_Bad": true,
+   "P01_Running": false,
+   "t": 25.9
+  },
+  {
+   "FC_LT01_BAD": true,
+   "FC_P01_OUT": false,
+   "P01_Starts": 8,
+   "P01_Running": false,
+   "LT01_Bad": true,
+   "t": 22.9
+  },
+  {
+   "LT01_Bad": true,
+   "t": 22.9
+  },
+  {
+   "LT01_Bad": true,
+   "t": 23.0
+  },
+  {
+   "LT01_Bad": true,
+   "t": 23.1
+  },
+  {
+   "LT01_Bad": true,
+   "t": 23.2
+  },
+  {
+   "LT01_Bad": true,
+   "t": 23.2
+  },
+  {
+   "LT01_Bad": true,
+   "t": 23.3
+  },
+  {
+   "LT01_Bad": true,
+   "t": 23.4
+  },
+  {
+   "LT01_Bad": false,
+   "t": 23.5
+  }
+ ],
+ "restored": {
+  "RUN": false,
+  "SupplyOk": true,
+  "P01_OpMode": 2,
+  "XV01_OpMode": 2,
+  "LIC01_OpMode": 2,
+  "LIC01_OpOut": 0.0,
+  "LIC01_OpSp": 50.0,
+  "T01_HkWire": false,
+  "T01_HkLshh": false,
+  "T01_HkOvl": false,
+  "T01_HkFbBlk": false,
+  "T01_HkFbStk": false,
+  "T01_HkXvStk": false,
+  "T_RAWBAD": 0
+ },
+ "when": "2027-01-01 09:44:10",
+ "build": "DEVLIB_084452",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "ed59e8124ded",
+ "library": "devlib 2.1.0, blocks 4d0d2fcbf507"
+}

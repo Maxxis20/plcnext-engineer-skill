@@ -1,17 +1,17 @@
-made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src)
+made from: sources ed59e8124ded, blocks 4d0d2fcbf507 (src)
 secondcall.py on src
-  ok   K1 LibPid 0.1 s task: zCyc 0, then 0.1 in every call got [0.0, 0.1, 0.1, 0.1, 0.1, 0.1]
+  ok   K1 LibPid 0.1 s task: zCyc 0, 0.1, then 0.1 in every call got [0.0, 0.1, 0.1, 0.1, 0.1, 0.1]
   ok   K1 LibPid 0.1 s task: ParLim never got [0, 0, 0, 0, 0, 0]
-  ok   K2 LibPid 0.06 s task: zCyc 0, then 0.06 in every call got [0.0, 0.06, 0.06, 0.06, 0.06, 0.06]
+  ok   K2 LibPid 0.06 s task: zCyc 0, 0.06, then 0.06 in every call got [0.0, 0.06, 0.06, 0.06, 0.06, 0.06]
   ok   K2 LibPid 0.06 s task: ParLim never got [0, 0, 0, 0, 0, 0]
-  ok   K2 LibPid 0.5 s task: zCyc 0, then 0.5 in every call got [0.0, 0.5, 0.5, 0.5, 0.5, 0.5]
+  ok   K2 LibPid 0.5 s task: zCyc 0, 0.5, then 0.5 in every call got [0.0, 0.5, 0.5, 0.5, 0.5, 0.5]
   ok   K2 LibPid 0.5 s task: ParLim never got [0, 0, 0, 0, 0, 0]
-  ok   K2 LibPid 1 s task: zCyc 0, then 1 in every call got [0.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  ok   K2 LibPid 1 s task: zCyc 0, 1, then 1 in every call got [0.0, 1.0, 1.0, 1.0, 1.0, 1.0]
   ok   K2 LibPid 1 s task: ParLim never got [0, 0, 0, 0, 0, 0]
-  ok   K2 LibPid 2 s task: zCyc 0, then 2 in every call got [0.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+  ok   K2 LibPid 2 s task: zCyc 0, 1, then 2 in every call got [0.0, 1.0, 2.0, 2.0, 2.0, 2.0]
   ok   K2 LibPid 2 s task: ParLim never got [0, 0, 0, 0, 0, 0]
-  ok   K3 LibPid second call 5 s after the first: counts 5 s got [0.0, 5.0, 0.1, 0.1]
-  ok   K3 LibPid second call 40 s after the first: counts 30 s got [0.0, 30.0, 0.1, 0.1]
+  ok   K3 LibPid second call 5 s after the first: counts 1 s got [0.0, 1.0, 0.1, 0.1]
+  ok   K3 LibPid second call 40 s after the first: counts 1 s got [0.0, 1.0, 0.1, 0.1]
   ok   K4 LibMotor 0.1 s task, FbTime 1.0: fault 1..1.1 s after the command got 1.1 s
   ok   K4 LibMotor 0.1 s task, FbLoss 0.5: ParLim never got ParLim in calls []
   ok   K4 LibMotor 0.5 s task, FbTime 1.0: fault 1..1.5 s after the command got 1.5 s
@@ -28,6 +28,30 @@ secondcall.py on src
   ok   K7 LibMotorVsd 2 s task, 100 calls running: run hours add 200 s got 200.0 s
   ok   K7 LibMotorVsd 5 s task, 100 calls running: run hours add 500 s got 500.0 s
   ok   K7 LibMotorVsd 2 s task, one call 9 s late: the pause call adds 2 s got 2.0 s
+  ok   K8 LibAnalog second call 5 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibMotor second call 5 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibMotorVsd second call 5 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibPid second call 5 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibTotal second call 5 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibValve second call 5 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibValvePos second call 5 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibTotal flow 10/s, second call 5 s after the first: adds at most 10 units got 10.00
+  ok   K8 LibMotor running, second call 5 s after the first: run hours add at most 1 s got 1.00 s
+  ok   K8 LibMotorVsd running, second call 5 s after the first: run hours add at most 1 s got 1.00 s
+  ok   K8 LibAnalog DlyHL 5 s, above LimH from the first call, second call 5 s late: H 4.0..4.2 s after it got 4.1 s
+  ok   K8 GUARD LibAnalog FiltT 2, 20 -> 80 % at the second call 5 s late: Pv as with that call counted 1 s got 80.0 / 80.0
+  ok   K8 LibAnalog second call 30 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibMotor second call 30 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibMotorVsd second call 30 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibPid second call 30 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibTotal second call 30 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibValve second call 30 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibValvePos second call 30 s after the first: counts at most 1 s got [0.0, 1.0]
+  ok   K8 LibTotal flow 10/s, second call 30 s after the first: adds at most 10 units got 10.00
+  ok   K8 LibMotor running, second call 30 s after the first: run hours add at most 1 s got 1.00 s
+  ok   K8 LibMotorVsd running, second call 30 s after the first: run hours add at most 1 s got 1.00 s
+  ok   K8 LibAnalog DlyHL 5 s, above LimH from the first call, second call 30 s late: H 4.0..4.2 s after it got 4.1 s
+  ok   K8 GUARD LibAnalog FiltT 2, 20 -> 80 % at the second call 30 s late: Pv as with that call counted 1 s got 80.0 / 80.0
   ok   K5 LibPid both copies ahead: the step is not negative got zCyc 0.0
   ok   K5 LibPid both copies ahead: Out moves no more than in one usual call (0.0067) got 49.6733 -> 49.6733
   ok   K5 LibPid after it: 0.1 s per call again got [0.1, 0.1, 0.1, 0.1, 0.1]

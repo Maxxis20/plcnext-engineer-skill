@@ -17,36 +17,29 @@ Figures marked "rule of thumb" in the data files are typical values, not a maker
 "The task" in this example's files (README, tests, result files, block headers) means the full prompt in
 `PROMPT.md`: the requirements and pass limits the example was built and tested against.
 
-**Known fault in this version: the two energy counters inside the compressor block are not fully set by the program
-in every call.** The calls of `LibTotal` in `FB_COMP` leave `FlowBad` and `Sim` unset. Not reachable as delivered:
-the example publishes no block internals (it sets no OPC UA visibility, and the pages reach only page variables).
-With OPC UA visibility "All", one write to such a pin would stay until the next download: by the block's own
-description, with `FlowBad` TRUE the counter adds nothing, with `Sim` TRUE it counts its simulated flow instead of
-the power (not run). Offline test, every BOOL input of every block written once with the opposite value: 12 of 263
-stayed, these two pins of the six counters. Repaired in the next version.
+**Library version: the device library 2.1.0.** `LibAnalog`, `LibMotor`, `LibPid`, `LibTotal` and `LibValve` are byte
+copies of `examples/devlib/src` at 2.1.0 (before: this example's own older copy of 1.x). Every call of a library block
+gives `TS := DTS`, the model time of the time warp, so the blocks count the step they are given, never the measured
+one; the pins are those of 1.x (`../devlib/pinwrite.py src`: 375 BOOL pins of 13 block types written once with the
+opposite value, each back after one call).
 
-**Known fault in this version: the controller's start takes ONE measured value.** This example keeps its own,
-older copy of the device library's `LibPid` and `LibAnalog`. In every call that starts the PID part (the first call
-after a start, Manual to Auto, the end of tracking, a bad value good again) the integral is set from the error of
-that one call, and an output that is held through a bad value is the output of the last call. A value that is wrong
-in exactly that call stays in the integral until the loop has worked it off. Measured on blocks with the same start
-(the device library before its repair, offline in the bench of the device library, 86 cases beside a twin and the
-plain law): 45 of 86 cases clean. The worst case, a heated room (20 %/K, Ti 400 s): one value 10 K too high in the
-call that goes from Manual at 100 % to Auto: output 85 % above and 50 % below the twin's, more than 5 % apart for
-5781 s, the room 3.8 K off. A fast loop (Kp 1, Ti 5 s): 10 % of output for 3.6 s. Here that is the pressure
-controller of the master (trim speed); not measured on this plant. The device library has the repair (the middle
-one of three good values, a held output the middle one of the last three, `devlib/README.md`); this example takes it
-with its next version.
-
-**Library version: this example stands on the device library 1.x (before 2.0.0), in its own older copy.** Its blocks
-count the cycle time they are given (`TS := DTS`, the model time), and they have neither the common form of
-2026-12-31 (device library 2.0.0: the true time with `TS` 0, the middle one of three raw values in front of the
-filter, the start at once after a fault) nor its breaking change. It takes 2.0.0 with its next version.
+**Repaired in this version (known faults of the version before):**
+- **The two energy counters inside the compressor block were not fully set by the program in every call**: the
+  calls of `LibTotal` in `FB_COMP` left `FlowBad` and `Sim` unset, so with OPC UA visibility "All" one write to such a
+  pin stayed until the next download. `FB_COMP` now sets both in every call (the offline test above).
+- **The controller's start took ONE measured value**: in every call that started the PID part (the first call after
+  a start, Manual to Auto, the end of tracking, a bad value good again) the integral was set from the error of that
+  one call. The blocks of 2.1.0 start from the middle one of three good values, and a held output is the middle one
+  of the last three (`devlib/README.md`). Offline, the pressure controller of this station alone (`startrow.py`:
+  Kp 15, Ti 20 s, output 25..100 %, the output in Manual at 60 %, the PV standing at the set value 630 kPa; Manual to
+  Cascade with the PV 30 kPa wrong in that one call, both signs; the output's largest distance from a twin with the
+  right PV over 60 s, limit 1 point): on the version before 40.00 and 35.00 points (`results/startrow-1.x.txt`), on
+  2.1.0 0.00 for both (`results/startrow.txt`).
 
 **Known fault in this version: the trim compressor's "loaded" feedback switches the pressure controller to
 tracking on its own.** `FB_MASTER` sets `TrkOn := NOT Loaded` of the trim machine, so a Loaded signal that is wrong
 for one sample takes the controller's integral to the minimum speed. Offline, beside the same station without the
-wrong sample (demand fixed, production set value; lab runs, no record shipped): at 50 l/s (trim at 64.5 %) one call of 0.1 s with Loaded FALSE
+wrong sample (demand fixed, production set value; lab runs on the library blocks of the version before, 1.x, no record shipped; not measured again on 2.1.0): at 50 l/s (trim at 64.5 %) one call of 0.1 s with Loaded FALSE
 put the trim output 39.5 points low and kept it more than 1 point off for 583 s, the pressure up to 9 kPa off;
 2 s and 10 s gave the same (594 s at 10 s). At 190 l/s (trim at 45.2 %): 20.2 points, 496 to 506 s, 4.4 to 5.0 kPa.
 The machines ran in the same combination as without the wrong sample. The repair, in a later version: Loaded must be gone for a time
@@ -72,6 +65,61 @@ touched what it checks:
   by the near-duplicate rule (see "Adding a machine"), which leaves nothing out with three machines, and by three
   page corrections seen live (trail colours against the set value, wider step counters, no leak reference before
   two weeks).
+
+**Runs on DevLib 2.1.0** (2027-01-01, a Virtual PLCnext Control 2000, firmware 2026.6.0, records in
+`results/2.1.0/`): the blocks `LibAnalog`, `LibMotor`, `LibPid`, `LibTotal` and `LibValve` are byte copies of
+`../devlib/src` at 2.1.0, sources `d00b69f2762f`, blocks `1f3e72cc8baf`. Build `COMPAIR_151417` (three machines):
+T1..T10, T12..T19 in one run (`suite-run1.log`); build `COMPAIR_164517` (`gen.py compressors-4.json`): T11. Against
+the expectation committed before the run (`results/2.1.0/suite-expect.txt`): the same verdicts as the records
+before, with ONE exception, T16.
+- T13, T14 and T19 fail for the reasons below, with their numbers of before: T13 back in the band after 225.8 s
+  (224.2 before) against 180 s; T14 dew point peak 13.8 and 5.7 degC at 15 min (13.7, 5.7); T19 6.79 kW per m3/min against the baseline's 6.88, about 1.3 % better (the same).
+- **T16 failed in that run** (`T16-run1-fail.json`): the dp read 30.1 kPa against 40 +- 3, the warning off. The
+  alarm had been TRUE for the 120 s in which the dp read 40.0; 3 s before the read the master changed its row
+  (delivery 282.5 -> 197.5 l/s) and the dp, which goes with the square of the delivery, fell with it. What took the
+  master there: T16 began one model second after T15, with the 393 l/s of T15 still flowing (in the run of
+  `COMPAIR_141526` 314 model s lay between them and 199 l/s flowed); T16 sets 250 l/s, the master's estimate rides
+  the flow down, the row goes up to three machines (`M_Comb` 7) for 250 l/s, PT01 rises to 662 kPa (inside the band
+  650 +- 20), and the row comes back by the master's down rule (below the lower row's top minus its margin for
+  120 s), not by a limit of the band. The test was at fault: one read at a fixed time across a row change.
+- The library is out of that path, shown offline: `offline/suite.py` runs `tests.py` unchanged on the ST runner
+  (`../pumpstn/offline/stsim.py`, a model clock in place of the wall clock). It makes what the controller made:
+  T15 then T16 on a fresh program go up to row 7, fall at the read, T16 fails (31.9 kPa). With the same master and
+  test code, the published DevLib 2.0.0 blocks and the 2.1.0 blocks give equal logs call for call
+  (`results/2.1.0/offline/before-repair/`, with a note). The run of `COMPAIR_141526` cannot tell: its master was the
+  one before the selection changes, and its sources are not kept.
+- **The repair:** T16 reads only after 120 s in which the delivery held within 2 %; otherwise it sets the fouling
+  again from the measured dp and waits 120 s again (at most three times). `offline/t16rows.py`
+  (`results/2.1.0/offline/t16rows.txt`): the 2.0.0 and 2.1.0 blocks equal call for call with the repaired test,
+  T16 passes on the path with the row change, and fails with the warning limit at 45 kPa (no warning at 40). On
+  the controller (`T15-T16-run2.log`) T15 and the repaired T16 pass; T16 met the same row change and set the
+  fouling again twice. T15's record in `results/2.1.0/` is that of this second run (the first run's record was
+  written over; its PASS is in `suite-run1.log`).
+- The published T16 has the same single read: it can fail the same way, by the time between the tests.
+
+Written by `results_table.py` from `results/2.1.0/T*.json`: 19 of 19 tests have a result file, 16 pass.
+
+| Test | Build | Result | Checks | WARP | Model time | Wall time | Failed checks |
+|---|---|---|---|---|---|---|---|
+| T1 | `COMPAIR_151417` | **PASS** | 8 / 8 | 60, 1, 120, 2, 5, 10 | 37 min | 86 s |  |
+| T2 | `COMPAIR_151417` | **PASS** | 3 / 3 | 120, 20, 5 | 298 s | 29 s |  |
+| T3 | `COMPAIR_151417` | **PASS** | 8 / 8 | 120, 20, 60, 10, 5 | 2.0 h | 80 s |  |
+| T4 | `COMPAIR_151417` | **PASS** | 8 / 8 | 120, 10, 1, 60 | 14 min | 57 s |  |
+| T5 | `COMPAIR_151417` | **PASS** | 9 / 9 | 120, 10, 1 | 269 s | 29 s |  |
+| T6 | `COMPAIR_151417` | **PASS** | 3 / 3 | 20 | 1.1 h | 200 s |  |
+| T7 | `COMPAIR_151417` | **PASS** | 18 / 18 | 10, 5 | 48 min | 471 s |  |
+| T8 | `COMPAIR_151417` | **PASS** | 6 / 6 | 10, 60 | 1.7 h | 121 s |  |
+| T9 | `COMPAIR_151417` | **PASS** | 3 / 3 | 10 | 1.2 h | 423 s |  |
+| T10 | `COMPAIR_151417` | **PASS** | 6 / 6 | 10, 5, 1 | 11 min | 100 s |  |
+| T11 | `COMPAIR_164517` | **PASS** | 3 / 3 | 60, 1, 10, 600 | 24.7 h | 218 s |  |
+| T12 | `COMPAIR_151417` | **PASS** | 8 / 8 | 20, 1, 5 | 2.1 h | 378 s |  |
+| T13 | `COMPAIR_151417` | **FAIL** | 8 / 9 | 60, 1, 10, 5, 2 | 25 min | 253 s | in the band within 3 min |
+| T14 | `COMPAIR_151417` | **FAIL** | 5 / 7 | 60, 1, 10, 20 | 52 min | 170 s | peak <= +10 (task); <= +5 within 15 min (task) |
+| T15 | `COMPAIR_151417` | **PASS** | 10 / 10 | 60, 1, 20 | 53 min | 81 s |  |
+| T16 | `COMPAIR_151417` | **PASS** | 4 / 4 | 10, 5, 1 | 552 s | 100 s |  |
+| T17 | `COMPAIR_151417` | **PASS** | 3 / 3 | 600 | 14.0 d | 34 min |  |
+| T18 | `COMPAIR_151417` | **PASS** | 8 / 8 | 5, 20, 1 | 39 min | 123 s |  |
+| T19 | `COMPAIR_151417` | **FAIL** | 0 / 1 | 60, 300, 20, 1 | 24.0 h | 324 s | master at least 3 % better |
 
 T12 and T13 also involve the master and ran on the build before its selection changes; the changes touch the
 choice of row on the demand, not the set value, the interlock or the power return those tests check.

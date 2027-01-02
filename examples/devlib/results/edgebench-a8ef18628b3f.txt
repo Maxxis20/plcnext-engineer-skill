@@ -1,0 +1,33 @@
+edgebench on the controller, build {'sources': 'a8ef18628b3f', 'library': 'devlib 2.1.0, blocks 4d0d2fcbf507'}
+controller: Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)
+ok    usual  100 ms, gap  298 ms: made gap 298, usual 100..100 (as designed); adds 298.00 units; rule on what was made: true time 298; expectation 298.00
+ok    usual  100 ms, gap  299 ms: made gap 299, usual 100..100 (as designed); adds 299.00 units; rule on what was made: true time 299; expectation 299.00
+ok    usual  100 ms, gap  300 ms: made gap 300, usual 100..100 (as designed); adds 300.00 units; rule on what was made: true time 300; expectation 300.00
+ok    usual  100 ms, gap  301 ms: made gap 301, usual 100..100 (as designed); adds 301.00 units; rule on what was made: true time 301; expectation 301.00
+ok    usual  100 ms, gap  302 ms: made gap 302, usual 100..100 (as designed); adds 302.00 units; rule on what was made: true time 302; expectation 302.00
+ok    usual  100 ms, gap  349 ms: made gap 349, usual 100..100 (as designed); adds 349.00 units; rule on what was made: true time 349; expectation 349.00
+ok    usual  100 ms, gap  351 ms: made gap 351, usual 100..100 (as designed); adds 351.00 units; rule on what was made: PAUSE 351; expectation 351.00
+ok    usual  100 ms, gap  400 ms: made gap 400, usual 100..100 (as designed); adds 400.00 units; rule on what was made: PAUSE 400; expectation 400.00
+ok    usual 1000 ms, gap 2998 ms: made gap 2998, usual 1000..1000 (as designed); adds 2998.00 units; rule on what was made: true time 2998; expectation 2998.00
+ok    usual 1000 ms, gap 2999 ms: made gap 2999, usual 1000..1000 (as designed); adds 2999.00 units; rule on what was made: true time 2999; expectation 2999.00
+ok    usual 1000 ms, gap 3000 ms: made gap 3000, usual 1000..1000 (as designed); adds 3000.00 units; rule on what was made: true time 3000; expectation 3000.00
+ok    usual 1000 ms, gap 3001 ms: made gap 3001, usual 1000..1000 (as designed); adds 3001.00 units; rule on what was made: true time 3001; expectation 3001.00
+ok    usual 1000 ms, gap 3002 ms: made gap 3002, usual 1000..1000 (as designed); adds 3002.00 units; rule on what was made: true time 3002; expectation 3002.00
+ok    usual 1000 ms, gap 3499 ms: made gap 3499, usual 1000..1000 (as designed); adds 3499.00 units; rule on what was made: true time 3499; expectation 3499.00
+ok    usual 1000 ms, gap 3501 ms: made gap 3501, usual 1000..1000 (as designed); adds 1000.00 units; rule on what was made: PAUSE 1000; expectation 1000.00
+ok    usual 1000 ms, gap 4000 ms: made gap 4000, usual 1000..1000 (as designed); adds 1000.00 units; rule on what was made: PAUSE 1000; expectation 1000.00
+ok    usual 2000 ms, gap 5998 ms: made gap 5998, usual 2000..2000 (as designed); adds 5998.00 units; rule on what was made: true time 5998; expectation 5998.00
+ok    usual 2000 ms, gap 5999 ms: made gap 5999, usual 2000..2000 (as designed); adds 5999.00 units; rule on what was made: true time 5999; expectation 5999.00
+ok    usual 2000 ms, gap 6000 ms: made gap 6000, usual 2000..2000 (as designed); adds 6000.00 units; rule on what was made: true time 6000; expectation 6000.00
+ok    usual 2000 ms, gap 6001 ms: made gap 6001, usual 2000..2000 (as designed); adds 6001.00 units; rule on what was made: true time 6001; expectation 6001.00
+ok    usual 2000 ms, gap 6002 ms: made gap 6002, usual 2000..2000 (as designed); adds 6002.00 units; rule on what was made: true time 6002; expectation 6002.00
+ok    usual 2000 ms, gap 6999 ms: made gap 6999, usual 2000..2000 (as designed); adds 6999.00 units; rule on what was made: true time 6999; expectation 6999.00
+ok    usual 2000 ms, gap 7001 ms: made gap 7001, usual 2000..2000 (as designed); adds 2000.00 units; rule on what was made: PAUSE 2000; expectation 2000.00
+ok    usual 2000 ms, gap 8000 ms: made gap 8000, usual 2000..2000 (as designed); adds 2000.00 units; rule on what was made: PAUSE 2000; expectation 2000.00
+ok    usual   10 ms, gap   36 ms: made gap 36, usual 10..10 (as designed); adds 36.00 units; rule on what was made: true time 36; expectation 36.00
+ok    usual   10 ms, gap   40 ms: made gap 40, usual 10..10 (as designed); adds 40.00 units; rule on what was made: true time 40; expectation 40.00
+ok    usual   10 ms, gap   50 ms: made gap 50, usual 10..10 (as designed); adds 50.00 units; rule on what was made: true time 50; expectation 50.00
+ok    usual   10 ms, gap   51 ms: made gap 51, usual 10..10 (as designed); adds 51.00 units; rule on what was made: PAUSE 51; expectation 51.00
+ok    usual   20 ms, gap   69 ms: made gap 69, usual 20..20 (as designed); adds 69.00 units; rule on what was made: true time 69; expectation 69.00
+ok    usual   20 ms, gap   71 ms: made gap 71, usual 20..20 (as designed); adds 71.00 units; rule on what was made: PAUSE 71; expectation 71.00
+edgebench: 0 failed

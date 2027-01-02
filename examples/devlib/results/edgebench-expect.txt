@@ -1,4 +1,4 @@
-made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+made from: sources ed59e8124ded, blocks 4d0d2fcbf507 (src/), port 5cfa88d5ad81 (commonport.py + steps.py), published blocks devlib-pub-6180be2
 edgebench expectation: ST runner in 32 bit (STSIM_F32=1, a REAL literal rounded too), sources of steps.py GAP_N 2, GAP_D 7, GAP_FLOOR_MS 50; Flow 1000 per s: units = ms counted
 ok    usual  100 ms, gap  298 ms (2.980 steps): true time, adds 298.00 units (rule: 298)
 ok    usual  100 ms, gap  299 ms (2.990 steps): true time, adds 299.00 units (rule: 299)

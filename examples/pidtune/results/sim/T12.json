@@ -2,12 +2,12 @@
  "test": "T12",
  "what": "Out0 95 %: d cut to 5 %, runs; Out0 99 %: start refused; a < 2 h is no result (reason 10); reverse-acting copy passes T1; Undo after Apply; result and proposal survive a restart",
  "bench": "offline (offline/stsim.py, the program's own ST, one call = one 100 ms task cycle)",
- "commit": "37d72246",
+ "commit": "e5c62a0e",
  "warp": 1,
  "task_cycle_s": 0.1,
- "date": "2026-12-31 02:10",
- "sources": "79c1f32353be",
- "library": "blocks 99599c78f92d",
+ "date": "2027-01-01 06:12",
+ "sources": "7ff5aca19661",
+ "library": "blocks 9ff787d45e2d",
  "checks": [
   {
    "check": "Out0 95 %: Out0",
@@ -138,6 +138,12 @@
    "pass": true
   },
   {
+   "check": "the restart happened: WARP (plain VAR, initial 1) at the time-warp before, 1 after",
+   "value": 1,
+   "limit": "= 1",
+   "pass": true
+  },
+  {
    "check": "restart keeps KU",
    "value": 0.0,
    "limit": "= 0.0",
@@ -251,28 +257,28 @@
   "out95": {
    "STEP": 4,
    "SEQ": 1234,
-   "KU": 5.895212,
+   "KU": 5.895218,
    "TU": 58.1,
-   "AMP": 1.203885,
+   "AMP": 1.203881,
    "HZ": 0.5,
-   "DZ": 5.070613,
-   "OUT0": 94.92939,
+   "DZ": 5.070593,
+   "OUT0": 94.92941,
    "CYC": 4,
    "HMIN": 28.7,
-   "J0": 5.063997,
+   "J0": 5.063979,
    "JB": 0.0,
    "REASON": 0,
    "REFUSED": 0,
-   "PKP": 1.842254,
+   "PKP": 1.842256,
    "PTI": 127.82,
    "PTD": 0.0,
    "RUNT": 308.7,
-   "RMAX": 52.52029,
-   "RMIN": 35.96688,
+   "RMAX": 51.19313,
+   "RMIN": 0.0,
    "KP": 2.0,
    "TI": 120.0,
    "TD": 0.0,
-   "NOISE": 0.0006009861,
+   "NOISE": 0.0006008149,
    "CLAMP": false,
    "DEAD": 13.4,
    "NOTD": false
@@ -282,14 +288,14 @@
    "A_REFUSED": 14,
    "A_LEV": 4,
    "A_TRK": false,
-   "A_EVN": 29
+   "A_EVN": 3
   },
   "a_under_2h": {
    "STEP": 9,
    "SEQ": 1239,
-   "KU": 5.895212,
+   "KU": 5.895218,
    "TU": 58.1,
-   "AMP": 1.203885,
+   "AMP": 1.203881,
    "HZ": 0.5,
    "DZ": 3.0,
    "OUT0": 50.15625,
@@ -299,16 +305,16 @@
    "JB": 0.0,
    "REASON": 10,
    "REFUSED": 0,
-   "PKP": 1.842254,
+   "PKP": 1.842256,
    "PTI": 127.82,
    "PTD": 0.0,
    "RUNT": 349.1,
    "RMAX": 65.13191,
-   "RMIN": 35.96688,
+   "RMIN": 0.0,
    "KP": 2.0,
    "TI": 120.0,
    "TD": 0.0,
-   "NOISE": 0.001329831,
+   "NOISE": 0.001329832,
    "CLAMP": false,
    "DEAD": 13.4,
    "NOTD": false
@@ -337,7 +343,7 @@
    "KP": 2.0,
    "TI": 120.0,
    "TD": 0.0,
-   "NOISE": 0.0,
+   "NOISE": 2.455562e-13,
    "CLAMP": false,
    "DEAD": 11.7,
    "NOTD": false
@@ -376,6 +382,10 @@
     "TDATE": 0,
     "TTIME": 0,
     "RULE": 1
+   },
+   "proof": {
+    "WARP before": 2,
+    "WARP after": 1
    }
   }
  },

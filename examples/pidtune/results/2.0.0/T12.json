@@ -1,23 +1,23 @@
 {
  "test": "T12",
  "what": "Out0 95 %: d cut to 5 %, runs; Out0 99 %: start refused; a < 2 h is no result (reason 10); reverse-acting copy passes T1; Undo after Apply; result and proposal survive a restart",
- "bench": "controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_005608 (page REST interface, PIDTUNE_WARP=10)",
- "commit": "e746c1db",
+ "bench": "controller Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1), build PIDTUNE_070434 (page REST interface, PIDTUNE_WARP=10)",
+ "commit": "6d69e3e9",
  "warp": 10,
  "task_cycle_s": 0.1,
- "date": "2027-01-01 01:21",
+ "date": "2027-01-01 07:14",
  "sources": "7ff5aca19661",
  "library": "blocks 9ff787d45e2d",
  "checks": [
   {
    "check": "Out0 95 %: Out0",
-   "value": 94.931,
+   "value": 94.93,
    "limit": "94.5..95.5",
    "pass": true
   },
   {
    "check": "Out0 95 %: d cut to 5 %",
-   "value": 5.069,
+   "value": 5.07,
    "limit": "4.4..5.6",
    "pass": true
   },
@@ -138,6 +138,12 @@
    "pass": true
   },
   {
+   "check": "the restart happened: WARP (plain VAR, initial 1) at the time-warp before, 1 after",
+   "value": 1,
+   "limit": "= 1",
+   "pass": true
+  },
+  {
    "check": "restart keeps KU",
    "value": 0.0,
    "limit": "= 0.0",
@@ -211,14 +217,14 @@
   },
   {
    "check": "restart keeps TDATE",
-   "value": 20261231,
-   "limit": "= 20261231",
+   "value": 20270101,
+   "limit": "= 20270101",
    "pass": true
   },
   {
    "check": "restart keeps TTIME",
-   "value": 2319,
-   "limit": "= 2319",
+   "value": 513,
+   "limit": "= 513",
    "pass": true
   },
   {
@@ -251,28 +257,28 @@
   "out95": {
    "STEP": 4,
    "SEQ": 1234,
-   "KU": 5.895798,
+   "KU": 5.8953,
    "TU": 58.1,
-   "AMP": 1.203395,
+   "AMP": 1.203783,
    "HZ": 0.5,
-   "DZ": 5.068619,
-   "OUT0": 94.93138,
+   "DZ": 5.070168,
+   "OUT0": 94.92983,
    "CYC": 4,
    "HMIN": 28.7,
-   "J0": 5.061951,
+   "J0": 5.063393,
    "JB": 0.0,
    "REASON": 0,
    "REFUSED": 0,
-   "PKP": 1.842437,
+   "PKP": 1.842281,
    "PTI": 127.82,
    "PTD": 0.0,
    "RUNT": 308.7,
-   "RMAX": 62.83821,
-   "RMIN": 35.96905,
+   "RMAX": 51.19385,
+   "RMIN": 0.0,
    "KP": 2.0,
    "TI": 120.0,
    "TD": 0.0,
-   "NOISE": 0.0005774759,
+   "NOISE": 0.0006080456,
    "CLAMP": false,
    "DEAD": 13.4,
    "NOTD": false
@@ -282,33 +288,33 @@
    "A_REFUSED": 14,
    "A_LEV": 4,
    "A_TRK": false,
-   "A_EVN": 29
+   "A_EVN": 3
   },
   "a_under_2h": {
    "STEP": 9,
    "SEQ": 1239,
-   "KU": 5.895798,
+   "KU": 5.8953,
    "TU": 58.1,
-   "AMP": 1.203395,
+   "AMP": 1.203783,
    "HZ": 0.5,
    "DZ": 3.0,
-   "OUT0": 50.15425,
+   "OUT0": 50.15424,
    "CYC": 4,
    "HMIN": 34.9,
-   "J0": -2.985683,
+   "J0": -2.985672,
    "JB": 0.0,
    "REASON": 10,
    "REFUSED": 0,
-   "PKP": 1.842437,
+   "PKP": 1.842281,
    "PTI": 127.82,
    "PTD": 0.0,
    "RUNT": 349.1,
-   "RMAX": 65.13721,
-   "RMIN": 35.96905,
+   "RMAX": 65.13518,
+   "RMIN": 0.0,
    "KP": 2.0,
    "TI": 120.0,
    "TD": 0.0,
-   "NOISE": 0.001315698,
+   "NOISE": 0.001315221,
    "CLAMP": false,
    "DEAD": 13.4,
    "NOTD": false
@@ -356,8 +362,8 @@
     "OKP": 2.0,
     "OTI": 120.0,
     "HASOLD": true,
-    "TDATE": 20261231,
-    "TTIME": 2319,
+    "TDATE": 20270101,
+    "TTIME": 513,
     "RULE": 1
    },
    "after": {
@@ -373,9 +379,15 @@
     "OKP": 2.0,
     "OTI": 120.0,
     "HASOLD": true,
-    "TDATE": 20261231,
-    "TTIME": 2319,
+    "TDATE": 20270101,
+    "TTIME": 513,
     "RULE": 1
+   },
+   "proof": {
+    "WARP before": 10,
+    "WARP after": 1,
+    "CLK before": 3305.2,
+    "CLK after": 18.9
    }
   }
  },

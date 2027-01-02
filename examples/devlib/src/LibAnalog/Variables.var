@@ -84,9 +84,15 @@ VAR
     zMid : BOOL;                    (* the first middle one has gone into the filter, two copies *)
     zMid2 : BOOL;
     zFirst : BOOL;                  (* no middle one yet in this call *)
-    zGoodQ : BOOL;                  (* the good time was over in the last call: Bad goes one call later, two copies *)
-    zGoodQ2 : BOOL;
-    zGoodQN : BOOL;
+    zGoodN : INT;                   (* good readings since the last bad one, 0..3, two copies: the smaller one counts *)
+    zGoodN2 : INT;
+    zGoodK : INT;
+    zGoodK0 : INT;                  (* the good count as it stood before this call (set every call) *)
+    zBadC : BOOL;                   (* a copy of Bad: a client write into Bad or into the copy alone clears neither *)
+    zWait : BOOL;                   (* F2: a fault set Bad (or came under Sim); the filter waits for the release, two
+                                       copies: either one holds the wait *)
+    zWait2 : BOOL;
+    zWaitK : BOOL;                  (* zWait OR zWait2 in this call *)
     zFilt : REAL;                   (* FiltT, at most 60 s *)
     zGapOld : BOOL;                 (* the last call was after a pause too *)
     (* the step of this call: written by steps.py *)

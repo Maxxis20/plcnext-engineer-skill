@@ -1,0 +1,110 @@
+made from: sources ed59e8124ded, blocks 4d0d2fcbf507 (src); GUARD: passes on LibPid of commit 18c8f9a6 (L1)
+L1 the missed P action comes in with tau = Ti / 10 (5..10 s), the release call without a jump
+  ok   L1 held, calls of 0.1 s, Kp 2 Ti 60 (tau 6 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 50.00 after 50.00; 180 calls behind 75.00, want 75.00
+  ok   L1 held, calls of 0.1 s, Kp 2 Ti 60 (tau 6 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 50.00 after 50.00; 180 calls behind 25.00, want 25.00
+  ok   L1 held, calls of 0.1 s, Kp 2 Ti 120 (tau 10 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 50.00 after 50.00; 300 calls behind 74.00, want 74.00
+  ok   L1 held, calls of 0.1 s, Kp 2 Ti 120 (tau 10 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 50.00 after 50.00; 300 calls behind 26.00, want 26.00
+  ok   L1 held, calls of 0.1 s, Kp 2 Ti 300 (tau 10 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 50.00 after 50.00; 300 calls behind 71.00, want 71.00
+  ok   L1 held, calls of 0.1 s, Kp 2 Ti 300 (tau 10 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 50.00 after 50.00; 300 calls behind 29.00, want 29.00
+  ok   L1 held, calls of 0.1 s, Kp 2 Ti 5 (tau 5 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 50.00 after 50.00; 50 calls behind 82.64, want 82.64
+  ok   L1 held, calls of 0.1 s, Kp 2 Ti 5 (tau 5 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 50.00 after 50.00; 50 calls behind 17.36, want 17.36
+  ok   L1 held, calls of 0.1 s, Kp 2 Ti 0 (tau 5 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 50.00 after 50.00; 150 calls behind 69.00, want 69.00
+  ok   L1 held, calls of 0.1 s, Kp 2 Ti 0 (tau 5 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 50.00 after 50.00; 150 calls behind 31.00, want 31.00
+  ok   L1 held, calls of 1 s, Kp 2 Ti 60 (tau 6 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 50.00 after 50.00; 18 calls behind 75.00, want 75.00
+  ok   L1 held, calls of 1 s, Kp 2 Ti 60 (tau 6 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 50.00 after 50.00; 18 calls behind 25.00, want 25.00
+  ok   L1 held, calls of 1 s, Kp 2 Ti 120 (tau 10 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 50.00 after 50.00; 30 calls behind 74.00, want 74.00
+  ok   L1 held, calls of 1 s, Kp 2 Ti 120 (tau 10 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 50.00 after 50.00; 30 calls behind 26.00, want 26.00
+  ok   L1 held, calls of 1 s, Kp 2 Ti 300 (tau 10 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 50.00 after 50.00; 30 calls behind 71.00, want 71.00
+  ok   L1 held, calls of 1 s, Kp 2 Ti 300 (tau 10 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 50.00 after 50.00; 30 calls behind 29.00, want 29.00
+  ok   L1 held, calls of 1 s, Kp 2 Ti 5 (tau 5 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 50.00 after 50.00; 5 calls behind 82.64, want 82.64
+  ok   L1 held, calls of 1 s, Kp 2 Ti 5 (tau 5 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 50.00 after 50.00; 5 calls behind 17.36, want 17.36
+  ok   L1 held, calls of 1 s, Kp 2 Ti 0 (tau 5 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 50.00 after 50.00; 15 calls behind 69.00, want 69.00
+  ok   L1 held, calls of 1 s, Kp 2 Ti 0 (tau 5 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 50.00 after 50.00; 15 calls behind 31.00, want 31.00
+  ok   L1 SafeOut 30, calls of 0.1 s, Kp 2 Ti 60 (tau 6 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 30.00 after 30.00; 180 calls behind 55.00, want 55.00
+  ok   L1 SafeOut 30, calls of 0.1 s, Kp 2 Ti 60 (tau 6 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 30.00 after 30.00; 180 calls behind 5.00, want 5.00
+  ok   L1 SafeOut 30, calls of 0.1 s, Kp 2 Ti 120 (tau 10 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 30.00 after 30.00; 300 calls behind 54.00, want 54.00
+  ok   L1 SafeOut 30, calls of 0.1 s, Kp 2 Ti 120 (tau 10 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 30.00 after 30.00; 300 calls behind 6.00, want 6.00
+  ok   L1 SafeOut 30, calls of 0.1 s, Kp 2 Ti 300 (tau 10 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 30.00 after 30.00; 300 calls behind 51.00, want 51.00
+  ok   L1 SafeOut 30, calls of 0.1 s, Kp 2 Ti 300 (tau 10 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 30.00 after 30.00; 300 calls behind 9.00, want 9.00
+  ok   L1 SafeOut 30, calls of 0.1 s, Kp 2 Ti 5 (tau 5 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 30.00 after 30.00; 50 calls behind 62.64, want 62.64
+  ok   L1 SafeOut 30, calls of 0.1 s, Kp 2 Ti 5 (tau 5 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 30.00 after 30.00; 43 calls behind 1.26, want 1.26
+  ok   L1 SafeOut 30, calls of 0.1 s, Kp 2 Ti 0 (tau 5 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 30.00 after 30.00; 150 calls behind 49.00, want 49.00
+  ok   L1 SafeOut 30, calls of 0.1 s, Kp 2 Ti 0 (tau 5 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 30.00 after 30.00; 150 calls behind 11.00, want 11.00
+  ok   L1 SafeOut 30, calls of 1 s, Kp 2 Ti 60 (tau 6 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 30.00 after 30.00; 18 calls behind 55.00, want 55.00
+  ok   L1 SafeOut 30, calls of 1 s, Kp 2 Ti 60 (tau 6 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 30.00 after 30.00; 18 calls behind 5.00, want 5.00
+  ok   L1 SafeOut 30, calls of 1 s, Kp 2 Ti 120 (tau 10 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 30.00 after 30.00; 30 calls behind 54.00, want 54.00
+  ok   L1 SafeOut 30, calls of 1 s, Kp 2 Ti 120 (tau 10 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 30.00 after 30.00; 30 calls behind 6.00, want 6.00
+  ok   L1 SafeOut 30, calls of 1 s, Kp 2 Ti 300 (tau 10 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 30.00 after 30.00; 30 calls behind 51.00, want 51.00
+  ok   L1 SafeOut 30, calls of 1 s, Kp 2 Ti 300 (tau 10 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 30.00 after 30.00; 30 calls behind 9.00, want 9.00
+  ok   L1 SafeOut 30, calls of 1 s, Kp 2 Ti 5 (tau 5 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 30.00 after 30.00; 5 calls behind 62.64, want 62.64
+  ok   L1 SafeOut 30, calls of 1 s, Kp 2 Ti 5 (tau 5 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 30.00 after 30.00; 4 calls behind 2.99, want 2.99
+  ok   L1 SafeOut 30, calls of 1 s, Kp 2 Ti 0 (tau 5 s), PV 50 before, 40 after a fault of 30 s: the missed part Kp x 10 release call 30.00 after 30.00; 15 calls behind 49.00, want 49.00
+  ok   L1 SafeOut 30, calls of 1 s, Kp 2 Ti 0 (tau 5 s), PV 50 before, 60 after a fault of 30 s: the missed part Kp x -10 release call 30.00 after 30.00; 15 calls behind 11.00, want 11.00
+L1b tau = Ti / 10, not below 5 s, not above 10 s (the decision of 2027-01-01; it was 1 s)
+  ok   L1b tau of Ti 0: 5 s, held, calls of 1 s, Kp 2, PV 50 before, 40 after release call 50.00 after 50.00; 15 calls behind 69.00, want 69.00
+  ok   L1b tau of Ti 5: 5 s, held, calls of 1 s, Kp 2, PV 50 before, 40 after release call 50.00 after 50.00; 5 calls behind 82.64, want 82.64
+  ok   L1b tau of Ti 20: 5 s, held, calls of 1 s, Kp 2, PV 50 before, 40 after release call 50.00 after 50.00; 15 calls behind 84.00, want 84.00
+  ok   L1b tau of Ti 49: 5 s, held, calls of 1 s, Kp 2, PV 50 before, 40 after release call 50.00 after 50.00; 15 calls behind 75.13, want 75.13
+  ok   L1b tau of Ti 50: 5 s, held, calls of 1 s, Kp 2, PV 50 before, 40 after release call 50.00 after 50.00; 15 calls behind 75.00, want 75.00
+  ok   L1b tau of Ti 60: 6 s, held, calls of 1 s, Kp 2, PV 50 before, 40 after release call 50.00 after 50.00; 18 calls behind 75.00, want 75.00
+  ok   L1b tau of Ti 99: 9.9 s, held, calls of 1 s, Kp 2, PV 50 before, 40 after release call 50.00 after 50.00; 30 calls behind 75.09, want 75.09
+  ok   L1b tau of Ti 100: 10 s, held, calls of 1 s, Kp 2, PV 50 before, 40 after release call 50.00 after 50.00; 30 calls behind 75.00, want 75.00
+  ok   L1b tau of Ti 300: 10 s, held, calls of 1 s, Kp 2, PV 50 before, 40 after release call 50.00 after 50.00; 30 calls behind 71.00, want 71.00
+L2 the cut: g = error now - error then, between 0 and the error now
+  ok   GUARD L2 held, PV 40 before, 46 after, calls of 1 s, Kp 2 Ti 60: the error shrank: nothing (Kp x 0) release call 55.33 after 55.33; 18 calls behind 57.73, want 57.73
+  ok   GUARD L2 SafeOut 30, PV 40 before, 46 after, calls of 1 s, Kp 2 Ti 60: the error shrank: nothing (Kp x 0) release call 30.00 after 30.00; 18 calls behind 32.40, want 32.40
+  ok   L2 held, PV 40 before, 35 after, calls of 1 s, Kp 2 Ti 60: the error grew: the growth (Kp x 5) release call 55.33 after 55.33; 18 calls behind 73.84, want 73.84
+  ok   L2 SafeOut 30, PV 40 before, 35 after, calls of 1 s, Kp 2 Ti 60: the error grew: the growth (Kp x 5) release call 30.00 after 30.00; 18 calls behind 48.50, want 48.50
+  ok   L2 held, PV 40 before, 55 after, calls of 1 s, Kp 2 Ti 60: over to the other side: the error now, not the swing (Kp x -5) release call 55.33 after 55.33; 18 calls behind 42.83, want 42.83
+  ok   L2 SafeOut 30, PV 40 before, 55 after, calls of 1 s, Kp 2 Ti 60: over to the other side: the error now, not the swing (Kp x -5) release call 30.00 after 30.00; 18 calls behind 17.50, want 17.50
+  ok   GUARD L2 held, PV 40 before, 50 after, calls of 1 s, Kp 2 Ti 60: the process at the set value: no push (Kp x 0) release call 55.33 after 55.33; 18 calls behind 55.33, want 55.33
+  ok   GUARD L2 SafeOut 30, PV 40 before, 50 after, calls of 1 s, Kp 2 Ti 60: the process at the set value: no push (Kp x 0) release call 30.00 after 30.00; 18 calls behind 30.00, want 30.00
+  ok   GUARD L2 held, PV 60 before, 50 after, calls of 1 s, Kp 2 Ti 60: the process at the set value from above: no push (Kp x 0) release call 44.67 after 44.67; 18 calls behind 44.67, want 44.67
+  ok   GUARD L2 SafeOut 30, PV 60 before, 50 after, calls of 1 s, Kp 2 Ti 60: the process at the set value from above: no push (Kp x 0) release call 30.00 after 30.00; 18 calls behind 30.00, want 30.00
+L3 nothing comes in: Manual or tracking during the fault; L3b a pause in the calls: L5
+  ok   GUARD L3 Manual during the fault, held, PV 50 before, 40 after, calls of 1 s, Kp 2 Ti 60: as L1 release call 50.00 after 50.00; 18 calls behind 56.00, want 56.00
+  ok   GUARD L3 tracking during the fault, held, PV 50 before, 40 after, calls of 1 s, Kp 2 Ti 60: as L1 release call 50.00 after 50.00; 18 calls behind 56.00, want 56.00
+  ok   L3b a pause of 10 s in the calls during the fault (the decision of 2027-01-01: L5; the error of when the fault came is kept over the pause), held, calls of 0.1 s, Kp 2 Ti 60, PV 50 before, 40 after: the missed part Kp x 10 release call 50.00 after 50.00; 180 calls behind 75.00, want 75.00
+  ok   L3b a pause of 10 s in the calls during the fault (the decision of 2027-01-01: L5; the error of when the fault came is kept over the pause), held, calls of 1 s, Kp 2 Ti 60, PV 50 before, 40 after: the missed part Kp x 10 release call 50.00 after 50.00; 18 calls behind 75.00, want 75.00
+  ok   L3b a pause of 10 s in the calls during the fault (the decision of 2027-01-01: L5; the error of when the fault came is kept over the pause), SafeOut 30, calls of 0.1 s, Kp 2 Ti 60, PV 50 before, 40 after: the missed part Kp x 10 release call 30.00 after 30.00; 180 calls behind 55.00, want 55.00
+  ok   L3b a pause of 10 s in the calls during the fault (the decision of 2027-01-01: L5; the error of when the fault came is kept over the pause), SafeOut 30, calls of 1 s, Kp 2 Ti 60, PV 50 before, 40 after: the missed part Kp x 10 release call 30.00 after 30.00; 18 calls behind 55.00, want 55.00
+  ok   GUARD L3 a start into a fault, calls of 1 s, Kp 2 Ti 60, PV 40 after it: as L1 18 calls behind 56.00, want 56.00 (L1)
+  ok   GUARD L3 Sim on in the fault and kept on (the PV from another source: TIA's corner), held, PV 40 before and after, calls of 1 s, Kp 2 Ti 60: as L1 output off L1 by up to 0.000
+  ok   GUARD L3 Sim on in the fault, off 5 s before its end (a new fault from the measured PV) (the PV from another source: TIA's corner), held, PV 40 before and after, calls of 1 s, Kp 2 Ti 60: as L1 output off L1 by up to 0.000
+  ok   GUARD L3 Sim on in the fault, off 5 s behind it (the PV from another source: TIA's corner), held, PV 40 before and after, calls of 1 s, Kp 2 Ti 60: as L1 output off L1 by up to 0.000
+L4 a second fault while the part still comes in: the rest is carried over and comes in with the new fade, nothing lost, nothing twice
+  ok   L4 SafeOut 30, PV 50 before, 40 after, calls of 1 s, Kp 2 Ti 60, a second fault of 5 s 2 s behind the release: the rest comes in behind the second 18 calls behind the second release 52.09, want 52.09 (the rest Kp x 8.46)
+  ok   L4 SafeOut 30, PV 50 before, 40 after, calls of 0.1 s, Kp 2 Ti 60, a second fault of 5 s 2 s behind the release: the rest comes in behind the second 180 calls behind the second release 49.85, want 49.85 (the rest Kp x 7.29)
+L5 client writes into the new memories (one write does nothing; two recorded)
+  ok   GUARD L5 one write zEf := 100000000000.0 in the fault, held, PV 50 / 40, calls of 1 s, Kp 2 Ti 60: as without it output off the run without the write by up to 0.000
+  ok   GUARD L5 one write zEf2 := nan in the fault, held, PV 50 / 40, calls of 1 s, Kp 2 Ti 60: as without it output off the run without the write by up to 0.000
+  ok   GUARD L5 one write zCan := False in the fault, held, PV 50 / 40, calls of 1 s, Kp 2 Ti 60: as without it output off the run without the write by up to 0.000
+  ok   GUARD L5 one write zCan3 := False in the fault, held, PV 50 / 40, calls of 1 s, Kp 2 Ti 60: as without it output off the run without the write by up to 0.000
+  ok   GUARD L5 one write zEf3 := -40.0 in the fault, held, PV 50 / 40, calls of 1 s, Kp 2 Ti 60: as without it output off the run without the write by up to 0.000
+  ok   GUARD L5 one write zMiss := 0.0 in the fade, held, PV 50 / 40, calls of 1 s, Kp 2 Ti 60: as without it output off the run without the write by up to 0.000
+  ok   GUARD L5 one write zMiss2 := nan in the fade, held, PV 50 / 40, calls of 1 s, Kp 2 Ti 60: as without it output off the run without the write by up to 0.000
+  ok   GUARD L5 one write zMiss3 := 100000000000.0 in the fade, held, PV 50 / 40, calls of 1 s, Kp 2 Ti 60: as without it output off the run without the write by up to 0.000
+  ok   GUARD L5 one write zMiss := 20.0 in the run, held, PV 50 / 40, calls of 1 s, Kp 2 Ti 60: as without it output off the run without the write by up to 0.000
+  ok   GUARD L5 one write zCan2 := True in the run, held, PV 50 / 40, calls of 1 s, Kp 2 Ti 60: as without it output off the run without the write by up to 0.000
+  ok   GUARD L5 one write zEf := 30.0 in the run, held, PV 50 / 40, calls of 1 s, Kp 2 Ti 60: as without it output off the run without the write by up to 0.000
+  (no verdict) L5 two writes zMiss := 0.0 and zMiss2 := 0.0 in the fade: output off by up to 14.33, largest step behind the release 17.26
+  (no verdict) L5 two writes zEf := 10.0 and zEf2 := 10.0 in the fault: output off by up to 20.00, largest step behind the release 0.33
+  (no verdict) L5 two writes zCan := False and zCan2 := False in the fault: output off by up to 20.00, largest step behind the release 0.33
+L6 short tau and long calls (TwinCAT's corner 4, price (e)): the largest step of the output in one call behind the release, against the L1 candidate, published 2.0.0 and the plain law (it begins again bumplessly)
+  (no verdict) L6 calls of 0.1 s, Kp 2 Ti 5 (tau 5 s), held, PV 50 / 40: largest step 0.80, the L1 candidate 0.40, published 2.0.0 0.40, the plain law 0.40
+  (no verdict) L6 calls of 0.1 s, Kp 2 Ti 10 (tau 5 s), held, PV 50 / 40: largest step 0.60, the L1 candidate 0.20, published 2.0.0 0.20, the plain law 0.20
+  (no verdict) L6 calls of 0.1 s, Kp 2 Ti 20 (tau 5 s), held, PV 50 / 40: largest step 0.50, the L1 candidate 0.10, published 2.0.0 0.10, the plain law 0.10
+  (no verdict) L6 calls of 1 s, Kp 2 Ti 10 (tau 5 s), held, PV 50 / 40: largest step 5.63, the L1 candidate 2.00, published 2.0.0 2.00, the plain law 2.00
+  (no verdict) L6 calls of 2 s, Kp 2 Ti 10 (tau 5 s), held, PV 50 / 40: largest step 10.59, the L1 candidate 4.00, published 2.0.0 4.00, the plain law 4.00
+  (no verdict) L6 calls of 5 s, Kp 2 Ti 10 (tau 5 s), held, PV 50 / 40: largest step 22.64, the L1 candidate 10.00, published 2.0.0 10.00, the plain law 10.00
+  (no verdict) L6 calls of 2 s, Kp 2 Ti 60 (tau 6 s), held, PV 50 / 40: largest step 6.34, the L1 candidate 0.67, published 2.0.0 0.67, the plain law 0.67
+  (no verdict) L6 calls of 5 s, Kp 2 Ti 60 (tau 6 s), held, PV 50 / 40: largest step 12.97, the L1 candidate 1.67, published 2.0.0 1.67, the plain law 1.67
+  (no verdict) L6 calls of 0.1 s, Kp 2 Ti 5 (tau 5 s), SafeOut 30, PV 50 / 40: largest step 0.80, the L1 candidate 0.40, published 2.0.0 0.40, the plain law 0.40
+  (no verdict) L6 calls of 0.1 s, Kp 2 Ti 10 (tau 5 s), SafeOut 30, PV 50 / 40: largest step 0.60, the L1 candidate 0.20, published 2.0.0 0.20, the plain law 0.20
+  (no verdict) L6 calls of 0.1 s, Kp 2 Ti 20 (tau 5 s), SafeOut 30, PV 50 / 40: largest step 0.50, the L1 candidate 0.10, published 2.0.0 0.10, the plain law 0.10
+  (no verdict) L6 calls of 1 s, Kp 2 Ti 10 (tau 5 s), SafeOut 30, PV 50 / 40: largest step 5.63, the L1 candidate 2.00, published 2.0.0 2.00, the plain law 2.00
+  (no verdict) L6 calls of 2 s, Kp 2 Ti 10 (tau 5 s), SafeOut 30, PV 50 / 40: largest step 10.59, the L1 candidate 4.00, published 2.0.0 4.00, the plain law 4.00
+  (no verdict) L6 calls of 5 s, Kp 2 Ti 10 (tau 5 s), SafeOut 30, PV 50 / 40: largest step 22.64, the L1 candidate 10.00, published 2.0.0 10.00, the plain law 10.00
+  (no verdict) L6 calls of 2 s, Kp 2 Ti 60 (tau 6 s), SafeOut 30, PV 50 / 40: largest step 6.34, the L1 candidate 0.67, published 2.0.0 0.67, the plain law 0.67
+  (no verdict) L6 calls of 5 s, Kp 2 Ti 60 (tau 6 s), SafeOut 30, PV 50 / 40: largest step 12.97, the L1 candidate 1.67, published 2.0.0 1.67, the plain law 1.67
+0 failed

@@ -6,8 +6,8 @@
       and the run hours of LibMotor and LibMotorVsd (running, feedback on), after 50 calls of the task: one call comes
       late, and the sum it adds in that call stands beside the true time of the gap. 1.x counted one TS per call,
       whatever the gap: it lost more (a 0.1 s task, a gap of 5 s: 1.x adds 1 unit).
-  G2  the second call after a start, late. Before a step is measured no call is a pause, so the second call counts
-      the true time, at most 30 s. LibPid with the bench's tuning (Kp 2, Ti 60, Td 0, Dir FALSE, set value 50), PV
+  G2  the second call after a start, late. Before a step is measured no call is a pause; the second call counts the
+      true time, at most 1 s (from 2.1.0 on; 2.0.0: at most 30 s). LibPid with the bench's tuning (Kp 2, Ti 60, Td 0, Dir FALSE, set value 50), PV
       48 standing (an error of 2 %), Auto from the first call; the second call 5 s or 30 s after the first, then a
       0.1 s task: the output beside the same start whose second call counts 1 s (its time of the last call set 1 s
       before that call, as a client could write it), at the second call and 10 s, 60 s and 300 s after it. The
@@ -78,8 +78,9 @@ def g2():
               "%.3f, 60 s after %.3f / %.3f, 300 s after %.3f / %.3f (as built / counted 1 s)"
               % (late / 1000.0, a[1], b[1], a[0], b[0], a[2], b[2], a[3], b[3], a[4], b[4]))
     print("  the same output either way: the second call enters the controller bumpless (the integral is taken from the "
-          "output), so its step never reaches the integral; the 30 s still reach LibAnalog's filter, delays (never "
-          "early) and totals (the true time)")
+          "output), so its step never reaches the integral. LibAnalog's filter does not take it either (the first calls "
+          "after a start show the signal as it is); the delays and the totals count what the call counts "
+          "(secondlate.py)")
 
 
 if __name__ == "__main__":

@@ -758,6 +758,12 @@ def F17():
     """a valve on the rising main almost shut, then half shut (friction x 4), the meter healthy: the pressure must not
     blame the meter (the pump curve is the upper limit); with the main half shut a meter at 0 is still found"""
     r, s = Result("F17", F17.__doc__), Sim()
+    # a transmitter fault latched by the test before (codes 2, 3, 4 latch until a reset) puts the station on its float
+    # backup, and the meter is then never judged: F16 ends with code 2 when its meter comes back while the level is
+    # held still (found on the controller, where the tests run on one program; offline/f16f17chain.py). Reset first.
+    r.note("transmitter code at the start, before the reset: %d" % int(s.v("S1_LtCode")))
+    s.set(S1_OpReset=True)
+    s.run(2, warp=10)
     to_level(s, 1.3, 17.0)
     s.inj(1, MainK=5000.0)                      # a valve on the main almost shut: under 1 l/s, the pressure near the
     seen = set()                                # shut-off head; the main's friction alone would explain 40 l/s

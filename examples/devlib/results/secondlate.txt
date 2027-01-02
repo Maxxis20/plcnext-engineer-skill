@@ -1,17 +1,17 @@
-made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src)
+made from: sources ed59e8124ded, blocks 4d0d2fcbf507 (src)
 second call 5 s after the first
-  F LibAnalog FiltT 2, 20 -> 80 % at the second call, as built (counts 5 s): Pv 20.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0
+  F LibAnalog FiltT 2, 20 -> 80 % at the second call, as built (counts 1 s): Pv 20.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0
   F LibAnalog FiltT 2, 20 -> 80 % at the second call, counted 1 s (counts 1 s): Pv 20.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0
   F the same Pv either way: True
-  T LibTotal flow 10/s: the second call adds 50.0 units
-  R LibMotor running: the second call adds 5.0 s of run hours
-  R LibMotorVsd running: the second call adds 5.0 s of run hours
-  D LibAnalog DlyHL 5 s, above LimH from the first call: H 0.1 s after the second call
+  T LibTotal flow 10/s: the second call adds 10.0 units
+  R LibMotor running: the second call adds 1.0 s of run hours
+  R LibMotorVsd running: the second call adds 1.0 s of run hours
+  D LibAnalog DlyHL 5 s, above LimH from the first call: H 4.1 s after the second call
 second call 30 s after the first
-  F LibAnalog FiltT 2, 20 -> 80 % at the second call, as built (counts 30 s): Pv 20.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0
+  F LibAnalog FiltT 2, 20 -> 80 % at the second call, as built (counts 1 s): Pv 20.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0
   F LibAnalog FiltT 2, 20 -> 80 % at the second call, counted 1 s (counts 1 s): Pv 20.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0 80.0
   F the same Pv either way: True
-  T LibTotal flow 10/s: the second call adds 300.0 units
-  R LibMotor running: the second call adds 30.0 s of run hours
-  R LibMotorVsd running: the second call adds 30.0 s of run hours
-  D LibAnalog DlyHL 5 s, above LimH from the first call: H 0.1 s after the second call
+  T LibTotal flow 10/s: the second call adds 10.0 units
+  R LibMotor running: the second call adds 1.0 s of run hours
+  R LibMotorVsd running: the second call adds 1.0 s of run hours
+  D LibAnalog DlyHL 5 s, above LimH from the first call: H 4.1 s after the second call

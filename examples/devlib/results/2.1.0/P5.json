@@ -1,0 +1,133 @@
+{
+ "test": "P5",
+ "what": "reverse action (Dir 0): e = Sp - Pv; a PV below the set value drives the output up, above drives it down",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Pv 40, Sp 50, reverse: Err +10, output above 50",
+   "ok": true,
+   "value": {
+    "TP1_Out": 51.316666,
+    "TP1_Err": 10.0,
+    "t": 1453.4
+   }
+  },
+  {
+   "check": "Pv 60: Err -10, output falling",
+   "ok": true,
+   "value": [
+    {
+     "TP1_Out": 11.133333,
+     "TP1_Err": -10.0,
+     "t": 1454.5
+    },
+    {
+     "TP1_Out": 9.8,
+     "TP1_Err": -10.0,
+     "t": 1462.5
+    }
+   ]
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_Dir",
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1443.9,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1444.3,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 40.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 50.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1444.8,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1445.3,
+   "set": {
+    "TP1_Dir": false
+   }
+  },
+  {
+   "t": 1445.4,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1453.4,
+   "set": {
+    "TP1_Pv": 60.0
+   }
+  },
+  {
+   "t": 1462.5,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1462.6,
+   "set": {
+    "TP1_Dir": true
+   }
+  }
+ ],
+ "samples": [],
+ "restored": {
+  "TP1_Dir": true,
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2027-01-01 09:12:38",
+ "build": "DEVLIB_084452",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "ed59e8124ded",
+ "library": "devlib 2.1.0, blocks 4d0d2fcbf507"
+}

@@ -1,0 +1,629 @@
+{
+ "test": "T4",
+ "build": "COMPAIR_151417",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54)",
+ "sources": "d00b69f2762f",
+ "library": "blocks 1f3e72cc8baf",
+ "pass": true,
+ "doc": "T4: fault while loaded, then a fouled cooler, on C1.\n    Stimulus: C1 local and loaded (N_DemFix 80), C1W_InjFault at WARP 1; OpStart and OpReset while the fault\n    is there; injection off, OpStop, OpReset. Then loaded again with C1W_InjFoul (+30 K) at WARP 10. Pass: StartCmd\n    FALSE and State 4 within 1 s, an alarm row 'cfault' for C1; neither OpStart nor OpReset with the fault present\n    restarts it; with the fault gone the reset brings State 0. Fouled cooler: AlmTempW at TOut >= 100 degC (not\n    below), AlmTempA and the stop (State 4, FaultCode 2) at TOut >= 105 degC.",
+ "start": "2027-01-01T15:21:34",
+ "end": "2027-01-01T15:22:30",
+ "wall_s": 56.7,
+ "model_s": 827,
+ "warp": [
+  120,
+  10,
+  1,
+  60
+ ],
+ "checks": [
+  {
+   "name": "stopped within 1 s",
+   "expected": "fault to StartCmd FALSE, State 4: <= 1.0 s + 0.13 s model time (two polls)",
+   "got": 0.1006,
+   "ok": true
+  },
+  {
+   "name": "alarm row 'cfault' unit 1",
+   "expected": "an active row: unit 1, kind 14 (cfault)",
+   "got": {
+    "rows (unit, kind, prio, active, unack)": [
+     [
+      0,
+      1,
+      1,
+      true,
+      true
+     ],
+     [
+      1,
+      14,
+      2,
+      true,
+      true
+     ]
+    ]
+   },
+   "ok": true
+  },
+  {
+   "name": "no restart on OpStart",
+   "expected": "State 4, StartCmd FALSE for 5 s after OpStart",
+   "got": [],
+   "ok": true
+  },
+  {
+   "name": "no reset while the fault is there",
+   "expected": "State 4 for 5 s after OpReset (injection on)",
+   "got": [],
+   "ok": true
+  },
+  {
+   "name": "operator reset with the fault gone",
+   "expected": "State 0, StartCmd FALSE",
+   "got": [
+    0,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "name": "temperature warning at 100 degC",
+   "expected": "TOut >= 99.9 at the first sample with AlmTempW, < 100.1 at the sample before",
+   "got": [
+    100.003,
+    99.9192
+   ],
+   "ok": true
+  },
+  {
+   "name": "temperature alarm and stop at 105 degC",
+   "expected": "TOut >= 104.9 at the first sample with AlmTempA (and < 105.1 before), State 4, StartCmd FALSE, FaultCode 2, AlmTempA",
+   "got": [
+    105.0013,
+    104.9594,
+    4,
+    false,
+    2,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "name": "alarm row 'ctempa' unit 1",
+   "expected": "an active row: unit 1, kind 15 (ctempa)",
+   "got": {
+    "rows (unit, kind, prio, active, unack)": [
+     [
+      0,
+      1,
+      1,
+      true,
+      false
+     ],
+     [
+      0,
+      3,
+      2,
+      true,
+      true
+     ],
+     [
+      1,
+      15,
+      2,
+      true,
+      true
+     ],
+     [
+      1,
+      16,
+      3,
+      false,
+      true
+     ]
+    ]
+   },
+   "ok": true
+  }
+ ],
+ "notes": [
+  "run with N_LeakK = 0 (a tight network): the demand IS the station flow, so the numbers of the selection table apply directly",
+  "C1 alone in local mode, the other machines out of service; N_DemFix 0 l/s, N_LeakK 0"
+ ],
+ "values": {
+  "start": {
+   "DemFix": 0.0,
+   "LeakK": 0.0,
+   "ProdIn": true,
+   "OpRemEn": false,
+   "BL_ON": false
+  }
+ },
+ "snapshot_start": {
+  "MT": 9923,
+  "CLK": 9923.6,
+  "DAYNO": 0,
+  "WDAY": 0,
+  "WARP": 1,
+  "PT01_Pv": 624.87,
+  "PT02_Pv": 624.824,
+  "FT01_Pv": 7.424,
+  "DEW_Pv": 3.0,
+  "M_Sp": 649.956,
+  "M_RemSp": 650.0,
+  "M_Base": 85.0,
+  "M_Comb": 5,
+  "M_Ctl": 0,
+  "M_PwrStep": 0,
+  "M_Prod": 0,
+  "TR_Duty": 1,
+  "TR_ChStep": 0,
+  "LK_TStep": 0,
+  "LK_NWeeks": 0,
+  "N_DemFix": -1.0,
+  "N_LeakK": 1.0,
+  "M_ProdIn": 0,
+  "M_OpRemEn": 1,
+  "BL_ON": 1,
+  "NA_ALL": 0,
+  "SUM_Q": 85.0,
+  "SUM_PWR": 47.258,
+  "C1_State": 3,
+  "C1_StartsHr": 6,
+  "C1_HrsLoad": 0.025,
+  "C2_State": 0,
+  "C2_StartsHr": 0,
+  "C2_HrsLoad": 0.0,
+  "C3_State": 1,
+  "C3_StartsHr": 1,
+  "C3_HrsLoad": 0.032
+ },
+ "snapshot_end": {
+  "MT": 10750,
+  "CLK": 10750.9,
+  "DAYNO": 0,
+  "WDAY": 0,
+  "WARP": 60,
+  "PT01_Pv": 573.355,
+  "PT02_Pv": 573.355,
+  "FT01_Pv": 0.023,
+  "DEW_Pv": 3.281,
+  "M_Sp": 650.0,
+  "M_RemSp": 650.0,
+  "M_Base": 0.0,
+  "M_Comb": 0,
+  "M_Ctl": 2,
+  "M_PwrStep": 0,
+  "M_Prod": 1,
+  "TR_Duty": 1,
+  "TR_ChStep": 0,
+  "LK_TStep": 0,
+  "LK_NWeeks": 0,
+  "N_DemFix": 0.0,
+  "N_LeakK": 0.0,
+  "M_ProdIn": 1,
+  "M_OpRemEn": 0,
+  "BL_ON": 0,
+  "NA_ALL": 3,
+  "SUM_Q": 0.0,
+  "SUM_PWR": 0.0,
+  "C1_State": 4,
+  "C1_StartsHr": 3,
+  "C1_HrsLoad": 0.126,
+  "C2_State": 5,
+  "C2_StartsHr": 0,
+  "C2_HrsLoad": 0.0,
+  "C3_State": 5,
+  "C3_StartsHr": 1,
+  "C3_HrsLoad": 0.032
+ },
+ "samples": {
+  "setup": {"cols": ["t", "C1_State", "C1_StartWait", "C1_StartsHr", "C1_BudgetLow"],
+   "rows": [
+    [9925.1, 3, 0.0, 6, 1],
+    [9985.1, 5, 60.097, 6, 1],
+    [10045.1, 5, 0.097, 6, 1],
+    [10105.1, 5, 0.0, 5, 1],
+    [10165.1, 5, 0.0, 5, 1],
+    [10189.1, 5, 0.0, 4, 0]]},
+  "setup_1": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10226.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.26, 0, 0, 0.0]]},
+  "setup_2": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10226.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.26, 0, 0, 0.0]]},
+  "setup_3": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10226.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.26, 0, 0, 0.0]]},
+  "setup_4": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10227.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.395, 0, 0, 0.0]]},
+  "setup_5": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10227.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.395, 0, 0, 0.0]]},
+  "setup_6": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10228.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.529, 0, 0, 0.0]]},
+  "setup_7": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10228.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.529, 0, 0, 0.0]]},
+  "setup_8": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10228.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.529, 0, 0, 0.0]]},
+  "setup_9": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10229.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.662, 0, 0, 0.0]]},
+  "setup_10": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10229.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.662, 0, 0, 0.0]]},
+  "setup_11": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10230.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.794, 0, 0, 0.0]]},
+  "setup_12": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10230.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.794, 0, 0, 0.0]]},
+  "setup_13": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10230.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.794, 0, 0, 0.0]]},
+  "setup_14": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10231.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.924, 0, 0, 0.0]]},
+  "setup_15": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10231.1, 1, 1, 1, 0, 0, 0, 1, 0, 25.924, 0, 0, 0.0]]},
+  "setup_16": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10232.1, 1, 1, 1, 0, 0, 0, 1, 0, 26.054, 0, 0, 0.0]]},
+  "setup_17": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10232.1, 1, 1, 1, 0, 0, 0, 1, 0, 26.054, 0, 0, 0.0]]},
+  "setup_18": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10232.1, 1, 1, 1, 0, 0, 0, 1, 0, 26.054, 0, 0, 0.0]]},
+  "setup_19": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10233.1, 1, 1, 1, 0, 0, 0, 1, 0, 26.182, 0, 0, 0.0]]},
+  "setup_20": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10233.1, 1, 1, 1, 0, 0, 0, 1, 0, 26.182, 0, 0, 0.0]]},
+  "setup_21": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10234.1, 1, 1, 1, 0, 0, 0, 1, 0, 26.31, 0, 0, 0.0]]},
+  "setup_22": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10234.1, 1, 1, 1, 0, 0, 0, 1, 0, 26.31, 0, 0, 0.0]]},
+  "setup_23": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10235.1, 1, 1, 1, 0, 0, 0, 1, 0, 26.436, 0, 0, 0.0]]},
+  "setup_24": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10235.1, 1, 1, 1, 0, 0, 0, 1, 0, 26.436, 0, 0, 0.0]]},
+  "setup_25": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10236.1, 3, 3, 1, 1, 0, 0, 1, 0, 26.561, 0, 0, 0.0]]},
+  "loaded": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10236.1, 3, 3, 1, 1, 0, 0, 1, 0, 26.561, 0, 0, 0.0],
+    [10241.1, 3, 3, 1, 1, 0, 0, 1, 0, 28.747, 0, 0, 0.0],
+    [10246.1, 3, 3, 1, 1, 0, 0, 1, 0, 30.843, 0, 0, 0.0],
+    [10251.1, 3, 3, 1, 1, 0, 0, 1, 0, 32.853, 0, 0, 0.0],
+    [10256.1, 3, 3, 1, 1, 0, 0, 1, 0, 34.781, 0, 0, 0.0],
+    [10261.1, 3, 3, 1, 1, 0, 0, 1, 0, 36.63, 0, 0, 0.0],
+    [10266.1, 3, 3, 1, 1, 0, 0, 1, 0, 38.404, 0, 0, 0.0]]},
+  "fault": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10266.1, 3, 3, 1, 1, 0, 0, 1, 0, 38.404, 0, 0, 0.0],
+    [10266.2, 4, 4, 0, 0, 1, 1, 0, 1, 38.392, 0, 0, 119.9],
+    [10268.2, 4, 4, 0, 0, 1, 1, 0, 1, 38.171, 0, 0, 117.9],
+    [10270.2, 4, 4, 0, 0, 1, 1, 0, 1, 37.953, 0, 0, 115.9],
+    [10272.2, 4, 4, 0, 0, 1, 1, 0, 1, 37.739, 0, 0, 113.9],
+    [10274.2, 4, 4, 0, 0, 1, 1, 0, 1, 37.528, 0, 0, 111.9],
+    [10276.2, 4, 4, 0, 0, 1, 1, 0, 1, 37.321, 0, 0, 109.9],
+    [10276.9, 0, 0, 0, 0, 0, 0, 0, 0, 37.25, 0, 0, 109.2]]},
+  "setup_28": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10276.9, 0, 0, 0, 0, 0, 0, 0, 0, 37.25, 0, 0, 109.2]]},
+  "setup_29": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10282.9, 0, 0, 0, 0, 0, 0, 0, 0, 36.651, 0, 0, 103.2]]},
+  "setup_30": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10282.9, 0, 0, 0, 0, 0, 0, 0, 0, 36.651, 0, 0, 103.2]]},
+  "setup_31": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10288.9, 0, 0, 0, 0, 0, 0, 0, 0, 36.081, 0, 0, 97.2]]},
+  "setup_32": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10288.9, 0, 0, 0, 0, 0, 0, 0, 0, 36.081, 0, 0, 97.2]]},
+  "setup_33": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10288.9, 0, 0, 0, 0, 0, 0, 0, 0, 36.081, 0, 0, 97.2]]},
+  "setup_34": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10294.9, 0, 0, 0, 0, 0, 0, 0, 0, 35.54, 0, 0, 91.2]]},
+  "setup_35": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10294.9, 0, 0, 0, 0, 0, 0, 0, 0, 35.54, 0, 0, 91.2]]},
+  "setup_36": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10300.9, 0, 0, 0, 0, 0, 0, 0, 0, 35.025, 0, 0, 85.2]]},
+  "setup_37": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10300.9, 0, 0, 0, 0, 0, 0, 0, 0, 35.025, 0, 0, 85.2]]},
+  "setup_38": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10306.9, 0, 0, 0, 0, 0, 0, 0, 0, 34.535, 0, 0, 79.2]]},
+  "setup_39": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10306.9, 0, 0, 0, 0, 0, 0, 0, 0, 34.535, 0, 0, 79.2]]},
+  "setup_40": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10306.9, 0, 0, 0, 0, 0, 0, 0, 0, 34.535, 0, 0, 79.2]]},
+  "setup_41": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10312.9, 0, 0, 0, 0, 0, 0, 0, 0, 34.069, 0, 0, 73.2]]},
+  "setup_42": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10312.9, 0, 0, 0, 0, 0, 0, 0, 0, 34.069, 0, 0, 73.2]]},
+  "setup_43": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10318.9, 0, 0, 0, 0, 0, 0, 0, 0, 33.626, 0, 0, 67.2]]},
+  "setup_44": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10318.9, 0, 0, 0, 0, 0, 0, 0, 0, 33.626, 0, 0, 67.2]]},
+  "setup_45": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10318.9, 0, 0, 0, 0, 0, 0, 0, 0, 33.626, 0, 0, 67.2]]},
+  "setup_46": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10324.9, 0, 0, 0, 0, 0, 0, 0, 0, 33.204, 0, 0, 61.2]]},
+  "setup_47": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10324.9, 0, 0, 0, 0, 0, 0, 0, 0, 33.204, 0, 0, 61.2]]},
+  "setup_48": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10330.9, 0, 0, 0, 0, 0, 0, 0, 0, 32.803, 0, 0, 55.2]]},
+  "setup_49": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10330.9, 0, 0, 0, 0, 0, 0, 0, 0, 32.803, 0, 0, 55.2]]},
+  "setup_50": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10336.9, 0, 0, 0, 0, 0, 0, 0, 0, 32.422, 0, 0, 49.2]]},
+  "setup_51": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10336.9, 0, 0, 0, 0, 0, 0, 0, 0, 32.422, 0, 0, 49.2]]},
+  "setup_52": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10336.9, 0, 0, 0, 0, 0, 0, 0, 0, 32.422, 0, 0, 49.2]]},
+  "setup_53": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10342.9, 0, 0, 0, 0, 0, 0, 0, 0, 32.059, 0, 0, 43.2]]},
+  "setup_54": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10342.9, 0, 0, 0, 0, 0, 0, 0, 0, 32.059, 0, 0, 43.2]]},
+  "setup_55": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10348.9, 0, 0, 0, 0, 0, 0, 0, 0, 31.714, 0, 0, 37.2]]},
+  "setup_56": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10348.9, 0, 0, 0, 0, 0, 0, 0, 0, 31.714, 0, 0, 37.2]]},
+  "setup_57": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10348.9, 0, 0, 0, 0, 0, 0, 0, 0, 31.714, 0, 0, 37.2]]},
+  "setup_58": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10354.9, 0, 0, 0, 0, 0, 0, 0, 0, 31.386, 0, 0, 31.2]]},
+  "setup_59": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10354.9, 0, 0, 0, 0, 0, 0, 0, 0, 31.386, 0, 0, 31.2]]},
+  "setup_60": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10360.9, 0, 0, 0, 0, 0, 0, 0, 0, 31.074, 0, 0, 25.2]]},
+  "setup_61": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10360.9, 0, 0, 0, 0, 0, 0, 0, 0, 31.074, 0, 0, 25.2]]},
+  "setup_62": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10360.9, 0, 0, 0, 0, 0, 0, 0, 0, 31.074, 0, 0, 25.2]]},
+  "setup_63": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10366.9, 0, 0, 0, 0, 0, 0, 0, 0, 30.777, 0, 0, 19.2]]},
+  "setup_64": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10366.9, 0, 0, 0, 0, 0, 0, 0, 0, 30.777, 0, 0, 19.2]]},
+  "setup_65": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10372.9, 0, 0, 0, 0, 0, 0, 0, 0, 30.495, 0, 0, 13.2]]},
+  "setup_66": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10372.9, 0, 0, 0, 0, 0, 0, 0, 0, 30.495, 0, 0, 13.2]]},
+  "setup_67": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10372.9, 0, 0, 0, 0, 0, 0, 0, 0, 30.495, 0, 0, 13.2]]},
+  "setup_68": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10378.9, 0, 0, 0, 0, 0, 0, 0, 0, 30.226, 0, 0, 7.2]]},
+  "setup_69": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10378.9, 0, 0, 0, 0, 0, 0, 0, 0, 30.226, 0, 0, 7.2]]},
+  "setup_70": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10384.9, 0, 0, 0, 0, 0, 0, 0, 0, 29.971, 0, 0, 1.2]]},
+  "setup_71": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10384.9, 0, 0, 0, 0, 0, 0, 0, 0, 29.971, 0, 0, 1.2]]},
+  "setup_72": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10384.9, 0, 0, 0, 0, 0, 0, 0, 0, 29.971, 0, 0, 1.2]]},
+  "setup_73": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10390.9, 0, 0, 0, 0, 0, 0, 0, 0, 29.728, 0, 0, 0.0]]},
+  "setup_74": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10390.9, 0, 0, 0, 0, 0, 0, 0, 0, 29.728, 0, 0, 0.0]]},
+  "setup_75": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10391.9, 1, 1, 1, 0, 0, 0, 1, 0, 29.757, 0, 0, 0.0]]},
+  "setup_76": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10391.9, 1, 1, 1, 0, 0, 0, 1, 0, 29.757, 0, 0, 0.0]]},
+  "setup_77": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10391.9, 1, 1, 1, 0, 0, 0, 1, 0, 29.757, 0, 0, 0.0]]},
+  "setup_78": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10392.9, 1, 1, 1, 0, 0, 0, 1, 0, 29.855, 0, 0, 0.0]]},
+  "setup_79": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10392.9, 1, 1, 1, 0, 0, 0, 1, 0, 29.855, 0, 0, 0.0]]},
+  "setup_80": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10393.9, 1, 1, 1, 0, 0, 0, 1, 0, 29.952, 0, 0, 0.0]]},
+  "setup_81": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10393.9, 1, 1, 1, 0, 0, 0, 1, 0, 29.952, 0, 0, 0.0]]},
+  "setup_82": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10393.9, 1, 1, 1, 0, 0, 0, 1, 0, 29.952, 0, 0, 0.0]]},
+  "setup_83": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10394.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.048, 0, 0, 0.0]]},
+  "setup_84": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10394.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.048, 0, 0, 0.0]]},
+  "setup_85": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10395.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.143, 0, 0, 0.0]]},
+  "setup_86": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10395.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.143, 0, 0, 0.0]]},
+  "setup_87": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10396.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.238, 0, 0, 0.0]]},
+  "setup_88": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10396.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.238, 0, 0, 0.0]]},
+  "setup_89": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10396.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.238, 0, 0, 0.0]]},
+  "setup_90": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10397.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.331, 0, 0, 0.0]]},
+  "setup_91": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10397.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.331, 0, 0, 0.0]]},
+  "setup_92": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10398.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.424, 0, 0, 0.0]]},
+  "setup_93": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10398.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.424, 0, 0, 0.0]]},
+  "setup_94": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10399.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.516, 0, 0, 0.0]]},
+  "setup_95": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10399.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.516, 0, 0, 0.0]]},
+  "setup_96": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10399.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.516, 0, 0, 0.0]]},
+  "setup_97": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10400.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.608, 0, 0, 0.0]]},
+  "setup_98": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10400.9, 1, 1, 1, 0, 0, 0, 1, 0, 30.608, 0, 0, 0.0]]},
+  "setup_99": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10401.9, 3, 3, 1, 1, 0, 0, 1, 0, 30.698, 0, 0, 0.0]]},
+  "foul": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10401.9, 3, 3, 1, 1, 0, 0, 1, 0, 30.698, 0, 0, 0.0],
+    [10406.9, 3, 3, 1, 1, 0, 0, 1, 0, 33.941, 0, 0, 0.0],
+    [10411.9, 3, 3, 1, 1, 0, 0, 1, 0, 37.052, 0, 0, 0.0],
+    [10416.9, 3, 3, 1, 1, 0, 0, 1, 0, 40.035, 0, 0, 0.0],
+    [10421.9, 3, 3, 1, 1, 0, 0, 1, 0, 42.896, 0, 0, 0.0],
+    [10426.9, 3, 3, 1, 1, 0, 0, 1, 0, 45.64, 0, 0, 0.0],
+    [10431.9, 3, 3, 1, 1, 0, 0, 1, 0, 48.272, 0, 0, 0.0],
+    [10436.9, 3, 3, 1, 1, 0, 0, 1, 0, 50.796, 0, 0, 0.0],
+    [10441.9, 3, 3, 1, 1, 0, 0, 1, 0, 53.217, 0, 0, 0.0],
+    [10446.9, 3, 3, 1, 1, 0, 0, 1, 0, 55.539, 0, 0, 0.0],
+    [10451.9, 3, 3, 1, 1, 0, 0, 1, 0, 57.767, 0, 0, 0.0],
+    [10456.9, 3, 3, 1, 1, 0, 0, 1, 0, 59.903, 0, 0, 0.0],
+    [10461.9, 3, 3, 1, 1, 0, 0, 1, 0, 61.951, 0, 0, 0.0],
+    [10466.9, 3, 3, 1, 1, 0, 0, 1, 0, 63.916, 0, 0, 0.0],
+    [10471.9, 3, 3, 1, 1, 0, 0, 1, 0, 65.801, 0, 0, 0.0],
+    [10476.9, 3, 3, 1, 1, 0, 0, 1, 0, 67.608, 0, 0, 0.0],
+    [10481.9, 3, 3, 1, 1, 0, 0, 1, 0, 69.342, 0, 0, 0.0],
+    [10486.9, 3, 3, 1, 1, 0, 0, 1, 0, 71.004, 0, 0, 0.0],
+    [10491.9, 3, 3, 1, 1, 0, 0, 1, 0, 72.599, 0, 0, 0.0],
+    [10496.9, 3, 3, 1, 1, 0, 0, 1, 0, 74.129, 0, 0, 0.0],
+    [10501.9, 3, 3, 1, 1, 0, 0, 1, 0, 75.596, 0, 0, 0.0],
+    [10506.9, 3, 3, 1, 1, 0, 0, 1, 0, 77.002, 0, 0, 0.0],
+    [10511.9, 3, 3, 1, 1, 0, 0, 1, 0, 78.352, 0, 0, 0.0],
+    [10516.9, 3, 3, 1, 1, 0, 0, 1, 0, 79.646, 0, 0, 0.0],
+    [10521.9, 3, 3, 1, 1, 0, 0, 1, 0, 80.887, 0, 0, 0.0],
+    [10526.9, 3, 3, 1, 1, 0, 0, 1, 0, 82.078, 0, 0, 0.0],
+    [10531.9, 3, 3, 1, 1, 0, 0, 1, 0, 83.22, 0, 0, 0.0],
+    [10536.9, 3, 3, 1, 1, 0, 0, 1, 0, 84.315, 0, 0, 0.0],
+    [10541.9, 3, 3, 1, 1, 0, 0, 1, 0, 85.365, 0, 0, 0.0],
+    [10546.9, 3, 3, 1, 1, 0, 0, 1, 0, 86.373, 0, 0, 0.0],
+    [10551.9, 3, 3, 1, 1, 0, 0, 1, 0, 87.339, 0, 0, 0.0],
+    [10556.9, 3, 3, 1, 1, 0, 0, 1, 0, 88.266, 0, 0, 0.0],
+    [10561.9, 3, 3, 1, 1, 0, 0, 1, 0, 89.154, 0, 0, 0.0],
+    [10566.9, 3, 3, 1, 1, 0, 0, 1, 0, 90.007, 0, 0, 0.0],
+    [10571.9, 3, 3, 1, 1, 0, 0, 1, 0, 90.824, 0, 0, 0.0],
+    [10576.9, 3, 3, 1, 1, 0, 0, 1, 0, 91.609, 0, 0, 0.0],
+    [10581.9, 3, 3, 1, 1, 0, 0, 1, 0, 92.361, 0, 0, 0.0],
+    [10586.9, 3, 3, 1, 1, 0, 0, 1, 0, 93.082, 0, 0, 0.0],
+    [10591.9, 3, 3, 1, 1, 0, 0, 1, 0, 93.774, 0, 0, 0.0],
+    [10596.9, 3, 3, 1, 1, 0, 0, 1, 0, 94.437, 0, 0, 0.0],
+    [10601.9, 3, 3, 1, 1, 0, 0, 1, 0, 95.074, 0, 0, 0.0],
+    [10606.9, 3, 3, 1, 1, 0, 0, 1, 0, 95.684, 0, 0, 0.0],
+    [10611.9, 3, 3, 1, 1, 0, 0, 1, 0, 96.27, 0, 0, 0.0],
+    [10616.9, 3, 3, 1, 1, 0, 0, 1, 0, 96.831, 0, 0, 0.0],
+    [10621.9, 3, 3, 1, 1, 0, 0, 1, 0, 97.37, 0, 0, 0.0],
+    [10626.9, 3, 3, 1, 1, 0, 0, 1, 0, 97.886, 0, 0, 0.0],
+    [10631.9, 3, 3, 1, 1, 0, 0, 1, 0, 98.382, 0, 0, 0.0],
+    [10636.9, 3, 3, 1, 1, 0, 0, 1, 0, 98.857, 0, 0, 0.0],
+    [10641.9, 3, 3, 1, 1, 0, 0, 1, 0, 99.312, 0, 0, 0.0],
+    [10646.9, 3, 3, 1, 1, 0, 0, 1, 0, 99.749, 0, 0, 0.0],
+    [10649.9, 3, 3, 1, 1, 0, 0, 1, 0, 100.003, 1, 0, 0.0],
+    [10654.9, 3, 3, 1, 1, 0, 0, 1, 0, 100.412, 1, 0, 0.0],
+    [10659.9, 3, 3, 1, 1, 0, 0, 1, 0, 100.804, 1, 0, 0.0],
+    [10664.9, 3, 3, 1, 1, 0, 0, 1, 0, 101.18, 1, 0, 0.0],
+    [10669.9, 3, 3, 1, 1, 0, 0, 1, 0, 101.541, 1, 0, 0.0],
+    [10674.9, 3, 3, 1, 1, 0, 0, 1, 0, 101.887, 1, 0, 0.0],
+    [10679.9, 3, 3, 1, 1, 0, 0, 1, 0, 102.218, 1, 0, 0.0],
+    [10684.9, 3, 3, 1, 1, 0, 0, 1, 0, 102.537, 1, 0, 0.0],
+    [10689.9, 3, 3, 1, 1, 0, 0, 1, 0, 102.842, 1, 0, 0.0],
+    [10694.9, 3, 3, 1, 1, 0, 0, 1, 0, 103.135, 1, 0, 0.0],
+    [10699.9, 3, 3, 1, 1, 0, 0, 1, 0, 103.415, 1, 0, 0.0],
+    [10704.9, 3, 3, 1, 1, 0, 0, 1, 0, 103.685, 1, 0, 0.0],
+    [10709.9, 3, 3, 1, 1, 0, 0, 1, 0, 103.943, 1, 0, 0.0],
+    [10714.9, 3, 3, 1, 1, 0, 0, 1, 0, 104.191, 1, 0, 0.0],
+    [10719.9, 3, 3, 1, 1, 0, 0, 1, 0, 104.428, 1, 0, 0.0],
+    [10724.9, 3, 3, 1, 1, 0, 0, 1, 0, 104.656, 1, 0, 0.0],
+    [10729.9, 3, 3, 1, 1, 0, 0, 1, 0, 104.875, 1, 0, 0.0],
+    [10732.9, 4, 4, 0, 0, 1, 2, 1, 0, 105.001, 0, 1, 119.5]]},
+  "setup_101": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10738.9, 4, 4, 0, 0, 1, 2, 0, 0, 101.092, 0, 1, 113.5]]},
+  "setup_102": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10738.9, 4, 4, 0, 0, 1, 2, 0, 0, 101.092, 0, 1, 113.5]]},
+  "setup_103": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10738.9, 4, 4, 0, 0, 1, 2, 0, 0, 101.092, 0, 1, 113.5]]},
+  "setup_104": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10744.9, 4, 4, 0, 0, 1, 2, 0, 0, 97.373, 0, 1, 107.5]]},
+  "setup_105": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10744.9, 4, 4, 0, 0, 1, 2, 0, 0, 97.373, 0, 1, 107.5]]},
+  "setup_106": {"cols": ["t", "C1_State", "C1_Step", "C1_StartCmd", "C1_LoadCmd", "C1_Fault", "C1_FaultCode", "C1W_Running", "C1W_Fault", "C1W_TOut", "C1_AlmTempW", "C1_AlmTempA", "C1_StartWait"],
+   "rows": [
+    [10750.9, 4, 4, 0, 0, 1, 2, 0, 0, 93.836, 0, 1, 101.5]]}
+ }
+}

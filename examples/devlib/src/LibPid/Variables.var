@@ -83,7 +83,23 @@ VAR
        and of the two calls before, all three good and in a row; until there are three the output stands *)
     zP1 : REAL;                     (* the good PV of the call before *)
     zP2 : REAL;                     (* and of the call before that *)
-    zPN : INT;                      (* how many of zP1, zP2 hold good values of the calls just before, in a row: 0..2 *)
+    zP3 : REAL;                     (* and of the call before that (L5: the error when a fault came) *)
+    zPN : INT;                      (* how many of zP1, zP2, zP3 hold good values of the calls just before, in a row: 0..3 *)
+    zEf : REAL;                     (* L5 (2.1.0): the error when the fault came, % (three copies, two that agree win) *)
+    zEf2 : REAL;
+    zEf3 : REAL;
+    zEfK : REAL;
+    zCan : BOOL;                    (* L5: the controller worked when the fault came, nothing took the output since *)
+    zCan2 : BOOL;
+    zCan3 : BOOL;
+    zCanK : BOOL;
+    zMiss : REAL;                   (* L5: the part of the missed P action still to come in, % of output (three copies) *)
+    zMiss2 : REAL;
+    zMiss3 : REAL;
+    zMissK : REAL;
+    zTau : REAL;                    (* L5: Ti / 10, 5..10 s *)
+    zEg : REAL;                     (* L5: the missed part of the error, cut to between 0 and the error now *)
+    zPm : REAL;                     (* L5: the middle one of the last three good PVs *)
     zO1 : REAL;                     (* the output of the call before the last one: a held output is the middle one of three *)
     zO2 : REAL;
     zON : INT;                      (* how many of zO1, zO2 are of the calls just before: 0..2 *)
@@ -109,6 +125,7 @@ VAR
     zGapOld : BOOL;                 (* the last call came after a pause too, two copies *)
     zGapOl2 : BOOL;
     zSimOld : BOOL;                 (* Sim of the last call: a change of the PV's source empties the row *)
+    zSimCh : BOOL;                  (* Sim changed in this call (L5: nothing of before comes in) *)
     (* the step of this call: written by steps.py *)
     zCTon : TON;                    (* the real time between calls *)
     zCEt : TIME;

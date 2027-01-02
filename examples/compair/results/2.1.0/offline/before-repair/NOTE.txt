@@ -1,0 +1,13 @@
+Offline records of T15 then T16 with tests.py BEFORE the repair of T16 (tests.py of commit 1b1baef7), made with
+offline/suite.py on the compair sources of the 2.1.0 run (src/ as committed with these files; T16 only changed
+since), the program started fresh:
+- lib-2.1.0: the blocks of src/ (DevLib 2.1.0). T15 PASS, T16 FAIL as on the controller (COMPAIR_151417): in T16's
+  settle the row goes up to M_Comb 7 (M_Base 250) and PT01 to 663 kPa; 123.5 s after the fouling is set the
+  delivery falls 282.5 -> 197.5 l/s (the row back to 6) and the dp read 31.9 kPa (controller: 30.1).
+- lib-2.0.0: src/Lib* replaced by the published DevLib 2.0.0 blocks (public commit f804de9, examples/devlib/src):
+  calls-2.0.0.log and calls-2.1.0.log are equal call for call (1344 calls); the same verdicts.
+- lib-1.0-published-compair: src/Lib* replaced by the blocks the published compair example ships (LibAnalog 1.0
+  ...): the values differ from the program's second call (FT01_Pv 5.73 against 13.74 l/s, the start of the
+  filter), the row changes come at the same calls but one (call 1207 against 1208), T16 fails the same way.
+The controller's earlier run of T16 (COMPAIR_141526, 2026-12-11) cannot separate the library: its master differed
+(before the selection changes of COMPAIR_212434) and its sources are not kept.

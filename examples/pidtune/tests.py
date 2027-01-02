@@ -549,7 +549,9 @@ def T12():
     B.restart()
     B.run(1)
     after = {k: g("R", k) for k in keep}
-    t.data["restart"] = {"before": before, "after": after}
+    t.data["restart"] = {"before": before, "after": after, "proof": B.proof}
+    t.check("the restart happened: WARP (plain VAR, initial 1) at the time-warp before, 1 after",
+            int(float(B.proof["WARP after"])), eq=1)
     for k in keep:
         a_, b_ = after[k], before[k]
         if isinstance(b_, float):

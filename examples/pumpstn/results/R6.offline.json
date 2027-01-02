@@ -3,17 +3,18 @@
  "doc": "on the generator a run feedback hangs, then the mains returns: the change-over goes on",
  "build": "offline",
  "backend": "offline",
- "date": "2026-12-31 02:20",
- "library": "blocks 8895dfed6a0f",
- "sources": "b585c849388a",
- "wall_s": 10.8,
- "model_s": 11102,
+ "controller": null,
+ "date": "2027-01-01 12:59",
+ "library": "blocks a1bb57830439",
+ "sources": "6e250d2df0f2",
+ "wall_s": 19.6,
+ "model_s": 11103,
  "pass": true,
  "checks": [
   {
    "name": "back on the mains",
    "expected": "within 1800 s",
-   "got": 302,
+   "got": 303,
    "ok": true
   },
   {

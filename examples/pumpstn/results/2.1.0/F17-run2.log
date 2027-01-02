@@ -1,0 +1,5 @@
+F17 PASS
+   ok  main almost shut 10 min (meter 0.00 l/s, true): meter alarm: expected never, got ['dry', 'nopump']
+   ok  main half shut 2 h, meter healthy: meter alarm: expected never, got ['cap15', 'dry', 'nopump', 'pdryf']
+   ok  meter trusted: expected True, got True
+   ok  then the meter at 0: not trusted: expected within 20 min, got 5

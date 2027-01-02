@@ -1,0 +1,12 @@
+made from: sources 6e250d2df0f2, blocks a1bb57830439
+  ok   LibMotor    TS 0.1 s, 100 calls running: run hours add 10 s (GUARD: passes on the ports before the repair too), got 10.0 s
+  ok   LibMotor    TS 1 s, 100 calls running: run hours add 100 s (GUARD: passes on the ports before the repair too), got 100.0 s
+  ok   LibMotor    TS 2 s, 100 calls running: run hours add 200 s, got 200.0 s
+  ok   LibMotor    TS 5 s, 100 calls running: run hours add 500 s, got 500.0 s
+  ok   LibMotor    TS 30 s, 100 calls running: run hours add 3000 s, got 3000.0 s
+  ok   LibMotorVsd TS 0.1 s, 100 calls running: run hours add 10 s (GUARD: passes on the ports before the repair too), got 10.0 s
+  ok   LibMotorVsd TS 1 s, 100 calls running: run hours add 100 s (GUARD: passes on the ports before the repair too), got 100.0 s
+  ok   LibMotorVsd TS 2 s, 100 calls running: run hours add 200 s, got 200.0 s
+  ok   LibMotorVsd TS 5 s, 100 calls running: run hours add 500 s, got 500.0 s
+  ok   LibMotorVsd TS 30 s, 100 calls running: run hours add 3000 s, got 3000.0 s
+0 failed

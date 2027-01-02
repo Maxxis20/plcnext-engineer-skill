@@ -1,0 +1,30 @@
+{
+ "test": "F18",
+ "doc": "a steady overflow (level at the weir, all pumps at full speed), then a pump trips: no 'transmitter frozen'",
+ "build": "PUMPSTN_123020",
+ "backend": "controller",
+ "controller": "",
+ "date": "2027-01-01 14:29",
+ "sources": "6e250d2df0f2",
+ "library": "blocks a1bb57830439",
+ "wall_s": 166.9,
+ "model_s": 4872,
+ "pass": true,
+ "checks": [
+  {
+   "name": "overflow, level at the weir",
+   "expected": "within 3 h",
+   "got": 1288321,
+   "ok": true
+  },
+  {
+   "name": "Pump02 tripped in the overflow, 1 h: transmitter fault codes",
+   "expected": "none (0 only)",
+   "got": [
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

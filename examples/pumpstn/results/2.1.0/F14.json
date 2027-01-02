@@ -1,0 +1,31 @@
+{
+ "test": "F14",
+ "doc": "two pump-downs one after the other: each runs to the snore level",
+ "build": "PUMPSTN_123020",
+ "backend": "controller",
+ "controller": "",
+ "date": "2027-01-01 14:17",
+ "sources": "6e250d2df0f2",
+ "library": "blocks a1bb57830439",
+ "wall_s": 131.7,
+ "model_s": 1035,
+ "pass": true,
+ "checks": [
+  {
+   "name": "two pump-downs: (end code, level)",
+   "expected": "(1, 0.35 +- 0.03) twice",
+   "got": [
+    [
+     1,
+     0.349
+    ],
+    [
+     1,
+     0.348
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

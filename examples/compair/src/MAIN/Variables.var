@@ -1,6 +1,8 @@
 VAR
     (* --- time base --- *)
     WARP : INT := 1 { EHMI };  (* time-warp 1..600: model and every timer of the control run this much faster *)
+    SRCID : STRING { EHMI };  (* the fingerprint of src the program was built from (pxproj.py writes it at build time; the tests' records name it) *)
+    LIBID : STRING { EHMI };  (* the same of the library blocks src/Lib* *)
     NSUB : INT { EHMI };  (* calls of everything per task cycle *)
     DTS : REAL { EHMI };  (* model seconds per call, at most 0.5 *)
     CLK : REAL { EHMI };  (* model clock, s of the day *)

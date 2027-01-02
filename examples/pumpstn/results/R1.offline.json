@@ -3,17 +3,18 @@
  "doc": "over a warm start: a blocked pump stays blocked until it is reset, the start limit still counts the old starts",
  "build": "offline",
  "backend": "offline",
- "date": "2026-12-31 02:19",
- "library": "blocks 8895dfed6a0f",
- "sources": "b585c849388a",
- "wall_s": 3.6,
- "model_s": 935,
+ "controller": null,
+ "date": "2027-01-01 12:58",
+ "library": "blocks a1bb57830439",
+ "sources": "6e250d2df0f2",
+ "wall_s": 6.4,
+ "model_s": 941,
  "pass": true,
  "checks": [
   {
    "name": "Pump01 blocked",
    "expected": "within 1800 s",
-   "got": 430,
+   "got": 431,
    "ok": true
   },
   {
@@ -37,7 +38,7 @@
   {
    "name": "Pump01 and Pump02 at their start limit",
    "expected": "within 3000 s",
-   "got": 930,
+   "got": 936,
    "ok": true
   },
   {

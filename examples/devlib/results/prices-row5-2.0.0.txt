@@ -1,4 +1,4 @@
-made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2: the sources published as 2.0.0 (public commit f804de9), not the shipped ones (the record of 2.0.0, kept; its script as of that commit makes it again there)
 5. A call one or two task cycles late (no pause), open loop, against the plain law with the true time; TS given = the task; published = the blocks of devlib-pub-5a46fc4, new = src/
 task 1.0 s, 1 missing, Td 10.0, PV +0.7 %/s: published  -13.25 new  -13.25 points
 task 1.0 s, 1 missing, Td 10.0, PV -0.7 %/s: published  +13.25 new  +13.25 points

@@ -1,4 +1,4 @@
-made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+made from: sources ed59e8124ded, blocks 4d0d2fcbf507 (src/), port 5cfa88d5ad81 (commonport.py + steps.py), published blocks devlib-pub-6180be2
 G1 a pause and a sum of time: the sum added in the late call against the true time of the gap
   LibTotal, flow 10/s, 0.1 s task, one call 5 s after the last: adds 10.0 units, true 50.0 (lost 40.0)
   LibTotal, flow 10/s, 0.1 s task, one call 30 s after the last: adds 10.0 units, true 300.0 (lost 290.0)
@@ -11,6 +11,6 @@ G1 a pause and a sum of time: the sum added in the late call against the true ti
   LibMotorVsd running, 0.1 s task, one call 30 s after the last: run hours add 1.00 s, true 30.0 s
   LibMotorVsd running, 2 s task, one call 9 s after the last: run hours add 2.00 s, true 9.0 s
 G2 the second call after a start, late: LibPid Kp 2, Ti 60, Td 0, Dir FALSE, set value 50, PV 48, Auto
-  second call 5 s after the first: counted 5 s / 1 s; output at it 50.000 / 50.000, 10 s after 50.660 / 50.660, 60 s after 53.993 / 53.993, 300 s after 69.993 / 69.993 (as built / counted 1 s)
-  second call 30 s after the first: counted 30 s / 1 s; output at it 50.000 / 50.000, 10 s after 50.660 / 50.660, 60 s after 53.993 / 53.993, 300 s after 69.993 / 69.993 (as built / counted 1 s)
-  the same output either way: the second call enters the controller bumpless (the integral is taken from the output), so its step never reaches the integral; the 30 s still reach LibAnalog's filter, delays (never early) and totals (the true time)
+  second call 5 s after the first: counted 1 s / 1 s; output at it 50.000 / 50.000, 10 s after 50.660 / 50.660, 60 s after 53.993 / 53.993, 300 s after 69.993 / 69.993 (as built / counted 1 s)
+  second call 30 s after the first: counted 1 s / 1 s; output at it 50.000 / 50.000, 10 s after 50.660 / 50.660, 60 s after 53.993 / 53.993, 300 s after 69.993 / 69.993 (as built / counted 1 s)
+  the same output either way: the second call enters the controller bumpless (the integral is taken from the output), so its step never reaches the integral. LibAnalog's filter does not take it either (the first calls after a start show the signal as it is); the delays and the totals count what the call counts (secondlate.py)

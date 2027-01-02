@@ -1,4 +1,4 @@
-made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2
+made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2: the sources published as 2.0.0 (public commit f804de9), not the shipped ones (the record of 2.0.0, kept; its script as of that commit makes it again there)
 first         0.1 s 0 wrong, no raw middle (  48 rows) | vs published: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00 | vs plain: worse    0 better    0 mean     +1.0 worst  +0.03 best  +0.00
 first         0.1 s 0 wrong, raw middle    (  48 rows) | vs published: worse    0 better    0 mean     +0.7 worst  +0.03 best  +0.00 | vs plain: worse    0 better    0 mean     +1.7 worst  +0.04 best  +0.00
 first         0.1 s 1 wrong, no raw middle ( 768 rows) | vs published: worse    0 better    0 mean     +0.0 worst  +0.00 best  +0.00 | vs plain: worse   48 better  144 mean   -168.7 worst  +0.99 best -24.73

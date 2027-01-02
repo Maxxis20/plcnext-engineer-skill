@@ -1,0 +1,159 @@
+{
+ "test": "P9",
+ "what": "limited parameters are shown: PvHi = PvLo, SpLo > SpHi, OutLo > OutHi",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "in range: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "PvHi = PvLo: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "SpLo above SpHi: ParLim",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "OutLo above OutHi: ParLim",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "back in range: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_OutLo",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_PvHi",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpLo",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1608.0,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1608.3,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 50.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 0.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1608.9,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1609.9,
+   "set": {
+    "TP1_PvHi": 0.0
+   }
+  },
+  {
+   "t": 1610.5,
+   "set": {
+    "TP1_PvHi": 100.0,
+    "TP1_SpLo": 95.0
+   }
+  },
+  {
+   "t": 1611.1,
+   "set": {
+    "TP1_SpLo": 10.0,
+    "TP1_OutLo": 150.0
+   }
+  },
+  {
+   "t": 1611.6,
+   "set": {
+    "TP1_OutLo": 0.0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TP1_ParLim": false,
+   "TP1_Status": 72,
+   "t": 1609.9
+  },
+  {
+   "TP1_ParLim": true,
+   "TP1_Status": 1096,
+   "t": 1610.5
+  },
+  {
+   "TP1_ParLim": true,
+   "TP1_Status": 1096,
+   "t": 1611.0
+  },
+  {
+   "TP1_ParLim": true,
+   "TP1_Status": 1096,
+   "t": 1611.6
+  },
+  {
+   "TP1_ParLim": false,
+   "TP1_Status": 72,
+   "t": 1612.2
+  }
+ ],
+ "restored": {
+  "TP1_PvHi": 100.0,
+  "TP1_SpLo": 10.0,
+  "TP1_OutLo": 0.0,
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2027-01-01 09:15:08",
+ "build": "DEVLIB_084452",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "ed59e8124ded",
+ "library": "devlib 2.1.0, blocks 4d0d2fcbf507"
+}

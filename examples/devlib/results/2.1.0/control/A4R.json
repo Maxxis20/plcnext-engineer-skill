@@ -1,0 +1,713 @@
+{
+ "test": "A4R",
+ "what": "TA1 restarted into a sensor fault (hook T_RSEQ: from the first call after a warm start 10 calls of 0 mA, then\n    12 mA = 50 %, FiltT 0), BadDly 0 and 0.5 s: the good call in which Bad goes, and no wrong reading shown. One reading\n    30 % wrong (+ and -) in good call 1, 2 or 3, or all right. Expectation (results/2.1.0/A4R-expect.txt, committed\n    before the run, from the rule of release.py): BadDly 0: the third good call in every case; BadDly 0.5 s in the 0.1 s\n    task: the sixth; Pv never more than 1 % from 50 in a good call with Bad FALSE among the first 30. 2.0.0 let Bad go\n    in the second good call with BadDly 0 and showed a wrong second reading there (80.0 / 20.0, restartwrong.py)",
+ "verdict": "fail",
+ "error": null,
+ "checks": [
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 1"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    22.1,
+    16.5
+   ]
+  },
+  {
+   "check": "BadDly 0, all right: Bad goes in good call 3 (RC_GOES)",
+   "ok": false,
+   "value": [
+    2,
+    216,
+    206
+   ]
+  },
+  {
+   "check": "BadDly 0, all right: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 1"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    21.9,
+    16.6
+   ]
+  },
+  {
+   "check": "BadDly 0, +30 % in good call 1: Bad goes in good call 3 (RC_GOES)",
+   "ok": false,
+   "value": [
+    2,
+    217,
+    207
+   ]
+  },
+  {
+   "check": "BadDly 0, +30 % in good call 1: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 1"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    22.0,
+    16.7
+   ]
+  },
+  {
+   "check": "BadDly 0, +30 % in good call 2: Bad goes in good call 3 (RC_GOES)",
+   "ok": false,
+   "value": [
+    2,
+    217,
+    207
+   ]
+  },
+  {
+   "check": "BadDly 0, +30 % in good call 2: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": false,
+   "value": 30.0
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 0"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    22.1,
+    17.0
+   ]
+  },
+  {
+   "check": "BadDly 0, +30 % in good call 3: Bad goes in good call 3 (RC_GOES)",
+   "ok": false,
+   "value": [
+    2,
+    220,
+    210
+   ]
+  },
+  {
+   "check": "BadDly 0, +30 % in good call 3: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 1"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    22.4,
+    16.9
+   ]
+  },
+  {
+   "check": "BadDly 0, -30 % in good call 1: Bad goes in good call 3 (RC_GOES)",
+   "ok": false,
+   "value": [
+    2,
+    219,
+    209
+   ]
+  },
+  {
+   "check": "BadDly 0, -30 % in good call 1: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 0"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    22.2,
+    17.2
+   ]
+  },
+  {
+   "check": "BadDly 0, -30 % in good call 2: Bad goes in good call 3 (RC_GOES)",
+   "ok": false,
+   "value": [
+    2,
+    222,
+    212
+   ]
+  },
+  {
+   "check": "BadDly 0, -30 % in good call 2: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": false,
+   "value": 30.0
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 2"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    22.5,
+    17.3
+   ]
+  },
+  {
+   "check": "BadDly 0, -30 % in good call 3: Bad goes in good call 3 (RC_GOES)",
+   "ok": false,
+   "value": [
+    2,
+    223,
+    213
+   ]
+  },
+  {
+   "check": "BadDly 0, -30 % in good call 3: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 1"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    22.7,
+    17.9
+   ]
+  },
+  {
+   "check": "BadDly 0.5, all right: Bad goes in good call 6 (RC_GOES)",
+   "ok": false,
+   "value": [
+    7,
+    229,
+    219
+   ]
+  },
+  {
+   "check": "BadDly 0.5, all right: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 0"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    23.3,
+    17.5
+   ]
+  },
+  {
+   "check": "BadDly 0.5, +30 % in good call 1: Bad goes in good call 6 (RC_GOES)",
+   "ok": false,
+   "value": [
+    7,
+    226,
+    216
+   ]
+  },
+  {
+   "check": "BadDly 0.5, +30 % in good call 1: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 1"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    22.9,
+    17.9
+   ]
+  },
+  {
+   "check": "BadDly 0.5, +30 % in good call 2: Bad goes in good call 6 (RC_GOES)",
+   "ok": false,
+   "value": [
+    7,
+    229,
+    219
+   ]
+  },
+  {
+   "check": "BadDly 0.5, +30 % in good call 2: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 1"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    23.3,
+    17.1
+   ]
+  },
+  {
+   "check": "BadDly 0.5, +30 % in good call 3: Bad goes in good call 6 (RC_GOES)",
+   "ok": false,
+   "value": [
+    7,
+    221,
+    211
+   ]
+  },
+  {
+   "check": "BadDly 0.5, +30 % in good call 3: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 1"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    22.5,
+    17.5
+   ]
+  },
+  {
+   "check": "BadDly 0.5, -30 % in good call 1: Bad goes in good call 6 (RC_GOES)",
+   "ok": false,
+   "value": [
+    7,
+    225,
+    215
+   ]
+  },
+  {
+   "check": "BadDly 0.5, -30 % in good call 1: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 0"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    22.9,
+    17.7
+   ]
+  },
+  {
+   "check": "BadDly 0.5, -30 % in good call 2: Bad goes in good call 6 (RC_GOES)",
+   "ok": false,
+   "value": [
+    7,
+    227,
+    217
+   ]
+  },
+  {
+   "check": "BadDly 0.5, -30 % in good call 2: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "Stop and warm start from the cockpit",
+   "ok": true,
+   "value": [
+    "CPU load (core 2): 0"
+   ]
+  },
+  {
+   "check": "the program started again: the plain test variable T_BIG back at its initial 10.0 (set 11.0 before; T_BIG before and after, t before and after)",
+   "ok": true,
+   "value": [
+    11.0,
+    10.0,
+    23.1,
+    17.3
+   ]
+  },
+  {
+   "check": "BadDly 0.5, -30 % in good call 3: Bad goes in good call 6 (RC_GOES)",
+   "ok": false,
+   "value": [
+    7,
+    223,
+    213
+   ]
+  },
+  {
+   "check": "BadDly 0.5, -30 % in good call 3: no wrong reading shown, Pv within 1 % of 50 while Bad is FALSE (RC_SHOWN)",
+   "ok": true,
+   "value": 0.0
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TA1_BadDly",
+    "TA1_FiltT",
+    "TA1_Raw",
+    "T_RDLY",
+    "T_RSEQ"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 21.7,
+   "set": {
+    "T_RDLY": 0.0,
+    "T_RSEQ": 20
+   }
+  },
+  {
+   "t": 21.6,
+   "set": {
+    "T_RDLY": 0.0,
+    "T_RSEQ": 1
+   }
+  },
+  {
+   "t": 21.7,
+   "set": {
+    "T_RDLY": 0.0,
+    "T_RSEQ": 2
+   }
+  },
+  {
+   "t": 21.8,
+   "set": {
+    "T_RDLY": 0.0,
+    "T_RSEQ": 3
+   }
+  },
+  {
+   "t": 22.0,
+   "set": {
+    "T_RDLY": 0.0,
+    "T_RSEQ": 11
+   }
+  },
+  {
+   "t": 21.9,
+   "set": {
+    "T_RDLY": 0.0,
+    "T_RSEQ": 12
+   }
+  },
+  {
+   "t": 22.2,
+   "set": {
+    "T_RDLY": 0.0,
+    "T_RSEQ": 13
+   }
+  },
+  {
+   "t": 22.3,
+   "set": {
+    "T_RDLY": 0.5,
+    "T_RSEQ": 20
+   }
+  },
+  {
+   "t": 22.9,
+   "set": {
+    "T_RDLY": 0.5,
+    "T_RSEQ": 1
+   }
+  },
+  {
+   "t": 22.6,
+   "set": {
+    "T_RDLY": 0.5,
+    "T_RSEQ": 2
+   }
+  },
+  {
+   "t": 23.0,
+   "set": {
+    "T_RDLY": 0.5,
+    "T_RSEQ": 3
+   }
+  },
+  {
+   "t": 22.1,
+   "set": {
+    "T_RDLY": 0.5,
+    "T_RSEQ": 11
+   }
+  },
+  {
+   "t": 22.5,
+   "set": {
+    "T_RDLY": 0.5,
+    "T_RSEQ": 12
+   }
+  },
+  {
+   "t": 22.7,
+   "set": {
+    "T_RDLY": 0.5,
+    "T_RSEQ": 13
+   }
+  },
+  {
+   "t": 22.3,
+   "set": {
+    "T_RSEQ": 0
+   }
+  }
+ ],
+ "samples": [
+  {
+   "RC_K": 216,
+   "RC_G": 206,
+   "RC_GOES": 2,
+   "RC_SHOWN": 0.0,
+   "TA1_Bad": false,
+   "t": 21.6,
+   "BadDly": 0.0,
+   "T_RSEQ": 20
+  },
+  {
+   "RC_K": 217,
+   "RC_G": 207,
+   "RC_GOES": 2,
+   "RC_SHOWN": 0.0,
+   "TA1_Bad": false,
+   "t": 21.7,
+   "BadDly": 0.0,
+   "T_RSEQ": 1
+  },
+  {
+   "RC_K": 217,
+   "RC_G": 207,
+   "RC_GOES": 2,
+   "RC_SHOWN": 29.999992,
+   "TA1_Bad": false,
+   "t": 21.7,
+   "BadDly": 0.0,
+   "T_RSEQ": 2
+  },
+  {
+   "RC_K": 220,
+   "RC_G": 210,
+   "RC_GOES": 2,
+   "RC_SHOWN": 0.0,
+   "TA1_Bad": false,
+   "t": 22.0,
+   "BadDly": 0.0,
+   "T_RSEQ": 3
+  },
+  {
+   "RC_K": 219,
+   "RC_G": 209,
+   "RC_GOES": 2,
+   "RC_SHOWN": 0.0,
+   "TA1_Bad": false,
+   "t": 21.9,
+   "BadDly": 0.0,
+   "T_RSEQ": 11
+  },
+  {
+   "RC_K": 222,
+   "RC_G": 212,
+   "RC_GOES": 2,
+   "RC_SHOWN": 30.000002,
+   "TA1_Bad": false,
+   "t": 22.2,
+   "BadDly": 0.0,
+   "T_RSEQ": 12
+  },
+  {
+   "RC_K": 223,
+   "RC_G": 213,
+   "RC_GOES": 2,
+   "RC_SHOWN": 0.0,
+   "TA1_Bad": false,
+   "t": 22.3,
+   "BadDly": 0.0,
+   "T_RSEQ": 13
+  },
+  {
+   "RC_K": 229,
+   "RC_G": 219,
+   "RC_GOES": 7,
+   "RC_SHOWN": 0.0,
+   "TA1_Bad": false,
+   "t": 22.9,
+   "BadDly": 0.5,
+   "T_RSEQ": 20
+  },
+  {
+   "RC_K": 226,
+   "RC_G": 216,
+   "RC_GOES": 7,
+   "RC_SHOWN": 0.0,
+   "TA1_Bad": false,
+   "t": 22.6,
+   "BadDly": 0.5,
+   "T_RSEQ": 1
+  },
+  {
+   "RC_K": 229,
+   "RC_G": 219,
+   "RC_GOES": 7,
+   "RC_SHOWN": 0.0,
+   "TA1_Bad": false,
+   "t": 22.9,
+   "BadDly": 0.5,
+   "T_RSEQ": 2
+  },
+  {
+   "RC_K": 221,
+   "RC_G": 211,
+   "RC_GOES": 7,
+   "RC_SHOWN": 0.0,
+   "TA1_Bad": false,
+   "t": 22.1,
+   "BadDly": 0.5,
+   "T_RSEQ": 3
+  },
+  {
+   "RC_K": 225,
+   "RC_G": 215,
+   "RC_GOES": 7,
+   "RC_SHOWN": 0.0,
+   "TA1_Bad": false,
+   "t": 22.5,
+   "BadDly": 0.5,
+   "T_RSEQ": 11
+  },
+  {
+   "RC_K": 227,
+   "RC_G": 217,
+   "RC_GOES": 7,
+   "RC_SHOWN": 0.0,
+   "TA1_Bad": false,
+   "t": 22.7,
+   "BadDly": 0.5,
+   "T_RSEQ": 12
+  },
+  {
+   "RC_K": 223,
+   "RC_G": 213,
+   "RC_GOES": 7,
+   "RC_SHOWN": 0.0,
+   "TA1_Bad": false,
+   "t": 22.3,
+   "BadDly": 0.5,
+   "T_RSEQ": 13
+  }
+ ],
+ "restored": {
+  "T_RSEQ": 0,
+  "T_RDLY": 0.0,
+  "TA1_BadDly": 0.5,
+  "TA1_FiltT": 2.0,
+  "TA1_Raw": 12.0
+ },
+ "when": "2027-01-01 06:29:14",
+ "build": "DEVLIB_061150, the control build: this program with the LibAnalog published as 2.0.0, never published as a build",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "0558b198c367",
+ "library": "devlib 2.1.0 program, LibAnalog of 2.0.0 (the published block), blocks 0ff8f7b488df"
+}

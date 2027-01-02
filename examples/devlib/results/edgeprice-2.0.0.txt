@@ -1,0 +1,18 @@
+made from: sources 6120fd6b175c, blocks 1ffa35068b0a (src/), port 2412781af57e (commonport.py + steps.py), published blocks devlib-pub-6180be2: the sources published as 2.0.0 (public commit f804de9), not the shipped ones (the record of 2.0.0, kept; its script as of that commit makes it again there)
+The price of the edge of a pause at three and a half usual steps (decided 2026-12-31 11:05), in the port of 2.0.0
+(commonport.py, form new:1s:raw, filter F3): a gap of 3.01, 3.25 and 3.49 usual steps counts the true time now, and
+was a pause with the edge at three steps (both in whole ms, set through steps.GAP_N / GAP_D).
+
+1620 rows, each with both edges. Largest price per group (true time minus pause, % of span, of the level's peak from the set value):
+  LibAnalog+LibPid  nothing wrong      Td  0:  +0.00  (task 0.1 s, gap 3.01 steps, plant int, tuning A, wrong +0: true time 5.23, pause 5.23)
+  LibAnalog+LibPid  nothing wrong      Td 10:  +0.00  (task 0.1 s, gap 3.49 steps, plant int, tuning A, wrong +0: true time 4.77, pause 4.77)
+  LibAnalog+LibPid  nothing wrong      Td 30:  +0.04  (task 5 s, gap 3.01 steps, plant int, tuning B, wrong +0: true time 6.53, pause 6.49)
+  LibAnalog+LibPid  one wrong reading  Td  0:  +0.00  (task 0.1 s, gap 3.01 steps, plant int, tuning A, wrong +30: true time 5.23, pause 5.23)
+  LibAnalog+LibPid  one wrong reading  Td 10:  +0.00  (task 0.1 s, gap 3.49 steps, plant int, tuning A, wrong -30: true time 4.77, pause 4.77)
+  LibAnalog+LibPid  one wrong reading  Td 30:  +0.04  (task 2 s, gap 3.01 steps, plant int, tuning B, wrong -30: true time 2.57, pause 2.53)
+  LibPid alone      nothing wrong      Td  0:  +0.00  (task 0.1 s, gap 3.01 steps, plant int, tuning A, wrong +0: true time 5.03, pause 5.03)
+  LibPid alone      nothing wrong      Td 10:  +0.00  (task 0.1 s, gap 3.49 steps, plant int, tuning A, wrong +0: true time 4.65, pause 4.65)
+  LibPid alone      nothing wrong      Td 30:  +0.86  (task 5 s, gap 3.01 steps, plant self, tuning B, wrong +0: true time 4.17, pause 3.32)
+  LibPid alone      one wrong reading  Td  0:  +4.54  (task 5 s, gap 3.49 steps, plant int, tuning C, wrong -30: true time 15.57, pause 11.04)
+  LibPid alone      one wrong reading  Td 10:  +3.06  (task 2 s, gap 3.01 steps, plant int, tuning B, wrong +30: true time 5.49, pause 2.43)
+  LibPid alone      one wrong reading  Td 30:  +5.98  (task 5 s, gap 3.49 steps, plant self, tuning B, wrong +30: true time 9.30, pause 3.32)

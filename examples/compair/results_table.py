@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """The README's test table, from the result files tests.py wrote (results/T<n>.json) and nothing else:
-    python3 results_table.py
+    python3 results_table.py [folder]      (default results/; results/2.1.0 for the runs on DevLib 2.1.0)
 One row per test of the task, T1..T19 in order: build (COMPAIR_BUILD of the run), result (PASS / FAIL / not run),
 checks passed / total, the WARP factors the test used, model time (MT at the end - MT at the start) and wall time
 (the file's wall_s; older files: end - start), the names of the failed checks. The notes of every result file
 follow the table as a list."""
-import json, os, textwrap, time
+import json, os, sys, textwrap, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RES = os.path.join(HERE, "results")
+RES = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(HERE, "results")
 TESTS = ["T%d" % n for n in range(1, 20)]
 WIDTH = 115
 
@@ -68,8 +68,8 @@ def main():
         for n in d.get("notes", []):
             notes.append(textwrap.fill("- %s: %s" % (name, " ".join(str(n).split())), WIDTH, subsequent_indent="  ",
                                        break_long_words=False, break_on_hyphens=False))
-    head = "Written by `results_table.py` from `results/T*.json`: %d of %d tests have a result file, %d pass." % (
-        n_run, len(TESTS), n_pass)
+    head = "Written by `results_table.py` from `%s/T*.json`: %d of %d tests have a result file, %d pass." % (
+        os.path.relpath(RES, HERE), n_run, len(TESTS), n_pass)
     print("\n".join([head, ""] + out + ["", "Notes the tests wrote:", ""] + (notes or ["- (none)"])))
 
 

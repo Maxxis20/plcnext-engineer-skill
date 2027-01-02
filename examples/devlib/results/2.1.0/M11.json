@@ -1,0 +1,279 @@
+{
+ "test": "M11",
+ "what": "MaxStarts above the history size (20) is limited and shown: ParLim and Status bit 10; 0 = no limit",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "MaxStarts 33: ParLim, Status bit 10",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "MaxStarts 32: not limited",
+   "ok": true,
+   "value": {
+    "TM1_ParLim": false,
+    "TM1_Status": 0,
+    "t": 658.3
+   }
+  },
+  {
+   "check": "MaxStarts -1: ParLim (acts as 0)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "FbTime 0 (below one cycle): ParLim",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "FbLoss 0.05 s (below one cycle): ParLim",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "all back in range: not limited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "MaxStarts 0: three starts in a row, never inhibited",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TM1_AutoCmd",
+    "TM1_FbLoss",
+    "TM1_FbTime",
+    "TM1_LocRem",
+    "TM1_LocStart",
+    "TM1_LocStop",
+    "TM1_MaxStarts",
+    "TM1_OpMode",
+    "TM1_OvlOk",
+    "TM1_Perm1",
+    "TM1_PrcIlk1",
+    "TM1_PrcIlk2",
+    "TM1_RunFb",
+    "TM1_SafIlk1",
+    "TM1_Sim",
+    "TM1_StartWin"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 656.6,
+   "set": {
+    "TM1_AutoCmd": false,
+    "TM1_RunFb": false,
+    "TM1_OvlOk": true,
+    "TM1_LocRem": true,
+    "TM1_LocStart": false,
+    "TM1_LocStop": true,
+    "TM1_SafIlk1": true,
+    "TM1_PrcIlk1": true,
+    "TM1_PrcIlk2": true,
+    "TM1_Perm1": true,
+    "TM1_Sim": false,
+    "TM1_OpMode": 0,
+    "TM1_FbTime": 5.0,
+    "TM1_FbLoss": 1.0,
+    "TM1_MaxStarts": 0,
+    "TM1_StartWin": 3600.0
+   }
+  },
+  {
+   "t": 656.7,
+   "set": {
+    "TM1_OpReset": true
+   }
+  },
+  {
+   "t": 657.2,
+   "set": {
+    "TM1_MaxStarts": 33
+   }
+  },
+  {
+   "t": 657.8,
+   "set": {
+    "TM1_MaxStarts": 32
+   }
+  },
+  {
+   "t": 658.3,
+   "set": {
+    "TM1_MaxStarts": -1
+   }
+  },
+  {
+   "t": 658.9,
+   "set": {
+    "TM1_MaxStarts": 0,
+    "TM1_FbTime": 0.0
+   }
+  },
+  {
+   "t": 659.5,
+   "set": {
+    "TM1_FbTime": 5.0,
+    "TM1_FbLoss": 0.05
+   }
+  },
+  {
+   "t": 660.0,
+   "set": {
+    "TM1_FbLoss": 1.0
+   }
+  },
+  {
+   "t": 660.6,
+   "set": {
+    "TM1_MaxStarts": 0,
+    "TM1_Sim": true,
+    "TM1_OpMode": 1
+   }
+  },
+  {
+   "t": 660.6,
+   "set": {
+    "TM1_OpStart": true
+   }
+  },
+  {
+   "t": 660.8,
+   "set": {
+    "TM1_OpStop": true
+   }
+  },
+  {
+   "t": 660.9,
+   "set": {
+    "TM1_OpStart": true
+   }
+  },
+  {
+   "t": 661.0,
+   "set": {
+    "TM1_OpStop": true
+   }
+  },
+  {
+   "t": 661.1,
+   "set": {
+    "TM1_OpStart": true
+   }
+  },
+  {
+   "t": 661.2,
+   "set": {
+    "TM1_OpStop": true
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TM1_ParLim": true,
+   "TM1_Status": 1024,
+   "t": 657.8
+  },
+  {
+   "TM1_ParLim": false,
+   "TM1_Status": 0,
+   "t": 658.3
+  },
+  {
+   "TM1_ParLim": true,
+   "TM1_Status": 1024,
+   "t": 658.9
+  },
+  {
+   "TM1_ParLim": true,
+   "TM1_Status": 1024,
+   "t": 659.5
+  },
+  {
+   "TM1_ParLim": true,
+   "TM1_Status": 1024,
+   "t": 660.0
+  },
+  {
+   "TM1_ParLim": false,
+   "TM1_Status": 0,
+   "t": 660.6
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 660.7
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 660.7
+  },
+  {
+   "TM1_RunCmd": true,
+   "t": 660.8
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 660.9
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 660.9
+  },
+  {
+   "TM1_RunCmd": true,
+   "t": 661.0
+  },
+  {
+   "TM1_RunCmd": true,
+   "t": 661.0
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 661.1
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 661.1
+  },
+  {
+   "TM1_RunCmd": true,
+   "t": 661.2
+  },
+  {
+   "TM1_RunCmd": false,
+   "t": 661.3
+  }
+ ],
+ "restored": {
+  "TM1_AutoCmd": false,
+  "TM1_RunFb": false,
+  "TM1_OvlOk": true,
+  "TM1_LocRem": true,
+  "TM1_LocStart": false,
+  "TM1_LocStop": true,
+  "TM1_SafIlk1": true,
+  "TM1_PrcIlk1": true,
+  "TM1_PrcIlk2": true,
+  "TM1_Perm1": true,
+  "TM1_Sim": false,
+  "TM1_OpMode": 0,
+  "TM1_FbTime": 5.0,
+  "TM1_FbLoss": 1.0,
+  "TM1_MaxStarts": 6,
+  "TM1_StartWin": 3600.0
+ },
+ "when": "2027-01-01 08:59:17",
+ "build": "DEVLIB_084452",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "ed59e8124ded",
+ "library": "devlib 2.1.0, blocks 4d0d2fcbf507"
+}

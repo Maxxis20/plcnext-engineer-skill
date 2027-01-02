@@ -20,7 +20,7 @@ VAR_INPUT
     SafeOut : REAL;                 (* % *)
     DevLim : REAL := 10.0;          (* deviation alarm, % of span *)
     DevDly : REAL := 60.0;          (* s *)
-    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+    TS : REAL;                      (* s per call: 0 (default) the true time, measured by the block; given: that number, at most 30 s *)
 END_VAR
 
 VAR_IN_OUT
@@ -41,12 +41,20 @@ VAR_OUTPUT
     Trk : BOOL;                     (* tracking now *)
     PvUsed : REAL;                  (* the PV the block works with (Pv, or the loop-back in Sim) *)
     AlmDev : BOOL;                  (* deviation alarm *)
-    ParLim : BOOL;                  (* a parameter was limited: PvHi <= PvLo, SpLo > SpHi, OutLo > OutHi *)
+    ParLim : BOOL;                  (* a parameter was limited or is suspect: PvHi <= PvLo, SpLo > SpHi, OutLo > OutHi, Kp below 0 (Dir sets the action) *)
     Unack : BOOL;
-    Status : INT;                   (* bits: 1 bad PV, 2 forced, 3 manual, 5 sim, 6 unack, 8 tracking, 9 cascade, 10 parameter limited *)
+    Status : INT;                   (* bits: 1 bad PV, 2 forced, 3 manual, 4 waits for three good PVs, 5 sim, 6 unack, 8 tracking, 9 cascade, 10 parameter limited *)
 END_VAR
 
 VAR
+    zSpRLo : REAL;                  (* the ramped set value's range: the measuring span, SpLo..SpHi included *)
+    zSpRHi : REAL;
+    zDin : BOOL;                    (* the last output came from P + I + D: on a restart D runs on *)
+    zI3 : LREAL;                    (* the third copy *)
+    zIa : LREAL;                    (* the three copies as read once in this call *)
+    zIb : LREAL;
+    zIc : LREAL;
+    zI2 : LREAL;                    (* the integral's second copy, written last in every call: the vote *)
     zSpan : REAL;
     zTgt : REAL;
     zStep : REAL;
@@ -58,7 +66,7 @@ VAR
     zDx : REAL;
     zDr : REAL;
     zD : REAL;                      (* derivative part, already with the sign that adds to the output *)
-    zI : REAL;
+    zI : LREAL;                     (* integral, 64 bit: devlib f32check.py *)
     zU : REAL;
     zPid : BOOL;
     zPidOld : BOOL;
@@ -70,4 +78,108 @@ VAR
     zSpHi : REAL;
     zOutLo : REAL;
     zOutHi : REAL;
+    (* the start from three good values: in the call that starts the PID part (first call, Man
+       to Auto, end of tracking, a bad PV good again) the error is taken from the middle one of the PV of this call
+       and of the two calls before, all three good and in a row; until there are three the output stands *)
+    zP1 : REAL;                     (* the good PV of the call before *)
+    zP2 : REAL;                     (* and of the call before that *)
+    zP3 : REAL;                     (* and of the call before that (L5: the error when a fault came) *)
+    zPN : INT;                      (* how many of zP1, zP2, zP3 hold good values of the calls just before, in a row: 0..3 *)
+    zEf : REAL;                     (* L5 (2.1.0): the error when the fault came, % (three copies, two that agree win) *)
+    zEf2 : REAL;
+    zEf3 : REAL;
+    zEfK : REAL;
+    zCan : BOOL;                    (* L5: the controller worked when the fault came, nothing took the output since *)
+    zCan2 : BOOL;
+    zCan3 : BOOL;
+    zCanK : BOOL;
+    zMiss : REAL;                   (* L5: the part of the missed P action still to come in, % of output (three copies) *)
+    zMiss2 : REAL;
+    zMiss3 : REAL;
+    zMissK : REAL;
+    zTau : REAL;                    (* L5: Ti / 10, 5..10 s *)
+    zEg : REAL;                     (* L5: the missed part of the error, cut to between 0 and the error now *)
+    zPm : REAL;                     (* L5: the middle one of the last three good PVs *)
+    zO1 : REAL;                     (* the output of the call before the last one: a held output is the middle one of three *)
+    zO2 : REAL;
+    zON : INT;                      (* how many of zO1, zO2 are of the calls just before: 0..2 *)
+    zXe : REAL;                     (* the PV for the error of this call: zX, in a start call the middle one *)
+    zLast : REAL;                   (* the output as the call found it *)
+    zBegin : BOOL;                  (* this call would start the PID part *)
+    zWait : BOOL;                   (* and waits for three good values: the output stands *)
+    zWaitOld : BOOL;                (* the last call waited, two copies: one written from outside changes nothing *)
+    zWaitOl2 : BOOL;
+    zBadR : BOOL;                   (* the PV was bad in the call before: kept twice *)
+    zBadR2 : BOOL;
+    (* after a fault of the PV a start begins at once; what came last counts: a bad PV sets it, a pause and control
+       clear it. Kept twice: one written from outside only makes it wait *)
+    zSoon : BOOL;
+    zSoon2 : BOOL;
+    zSoonN : BOOL;                  (* its value in this call *)
+    (* D behind a pause or a healed PV: it stands still for two good calls, the third starts from the middle one *)
+    zNw : INT;                      (* good calls still to come: 0..3 *)
+    zN1 : REAL;                     (* the good PV of those calls, newest first *)
+    zN2 : REAL;
+    zDer : BOOL;                    (* D moves in this call *)
+    zBehind : BOOL;                 (* the first call behind a pause or a healed PV *)
+    zGapOld : BOOL;                 (* the last call came after a pause too, two copies *)
+    zGapOl2 : BOOL;
+    zSimOld : BOOL;                 (* Sim of the last call: a change of the PV's source empties the row *)
+    zSimCh : BOOL;                  (* Sim changed in this call (L5: nothing of before comes in) *)
+    (* the step of this call: written by steps.py *)
+    zCTon : TON;                    (* the real time between calls *)
+    zCEt : TIME;
+    zCEtOld : TIME;
+    zCEtOl2 : TIME;                 (* its second copy: one written from outside cannot hide a pause *)
+    zCDt : REAL;                    (* s of real time since the last call *)
+    zCIv1 : REAL;                   (* s: the real time between the last calls, newest first *)
+    zCIv2 : REAL;
+    zCIv3 : REAL;
+    zCUsu : REAL;                   (* the usual step: the longest of the three *)
+    zCDtMs : DINT;                  (* the same in whole ms, for the pause test *)
+    zCMs1 : DINT;
+    zCMs2 : DINT;
+    zCMs3 : DINT;
+    zCUsMs : DINT;
+    zCGap : BOOL;                   (* this call comes after a pause in the calls *)
+    zCGiven : BOOL;                 (* TS is given: it counts as the pin *)
+    zCTsLim : BOOL;                 (* TS above 30 s, or between 0 and 0.0005 s: ParLim *)
+    zCPin : REAL;
+    zCyc : REAL;                    (* s: the step this call counts, for every time of the block *)
+    zCycOld : REAL;                 (* the step of the call before *)
+    zCLeast : REAL;                 (* ParLim only: the shorter of this step and the one before, less 5 % *)
+    zCRan : BOOL;                   (* the block was called before *)
+    (* end of the step of this call *)
+END_VAR
+
+VAR RETAIN
+    (* number guards: written by guards.py *)
+    zGd : BOOL;                     (* a parameter pin was no number in this call: ParLim *)
+    zgSpExt : REAL := 0.0;
+    zgTrkVal : REAL := 0.0;
+    zgKp : REAL := 2.0;
+    zgTi : REAL := 120.0;
+    zgTd : REAL := 0.0;
+    zgPvLo : REAL := 0.0;
+    zgPvHi : REAL := 100.0;
+    zgSpLo : REAL := 10.0;
+    zgSpHi : REAL := 90.0;
+    zgSpRate : REAL := 10.0;
+    zgOutLo : REAL := 0.0;
+    zgOutHi : REAL := 100.0;
+    zgSafeOut : REAL := 0.0;
+    zgDevLim : REAL := 10.0;
+    zgDevDly : REAL := 60.0;
+    zgTS : REAL := 0.0;
+    zgOpSp : REAL := 0.0;
+    zgOpOut : REAL := 0.0;
+    ziOpSp : REAL;
+    ziOpOut : REAL;
+    zgOpMode : INT;
+    ziOpMode : INT;
+    zgOpReset : BOOL;
+    ziOpReset : BOOL;
+    zgOpAck : BOOL;
+    ziOpAck : BOOL;
+    (* end of the number guards *)
 END_VAR

@@ -1,9 +1,10 @@
-(* LibAnalog 2.0.0 (common form of 2026-12-31; TS 0 = the true time, see steps.py): one measurement. Value source in priority Sim > bad (hold or substitute) > measured. Limits with
+(* LibAnalog 2.1.0 (common form of 2026-12-31; TS 0 = the true time, see steps.py): one measurement. Value source in priority Sim > bad (hold or substitute) > measured. Limits with
    on-delay and hysteresis (no off-delay); while bad the limits hold and their delays stop.
    A held value (SubstMode 0) is the middle one of the filter values of the last three good calls,
    taken in the first call out of the band; after a pause in the calls (steps.py: zCGap) the kept ones are
    forgotten. In front of the filter: the middle one of three RAW values, kept over a pause and over a fault; Bad
-   clears one call after the signal. FiltT is 60 s at most (above: 60 s and ParLim). *)
+   clears when BadDly is over and three good readings have come since the last bad one; behind a fault the filter
+   is not fed until Bad goes and is set then to the middle of the last three good readings (F2, 2.1.0). FiltT is 60 s at most (above: 60 s and ParLim). *)
 
 (* ---- number guards: written by guards.py, do not edit by hand ---- *)
 (* parameters: a pin that is not a number gets its last good number back and sets ParLim (A4c) *)
@@ -266,7 +267,8 @@ END_IF;
 (* ---- the step of this call: written by steps.py, do not edit by hand ---- *)
 (* TS 0: the true time since the last call, from the block's own timer; after a pause (more than three and a half usual
    steps, the longest of the last three, in whole ms; never at 50 ms or less; never before a step is measured) the
-   usual step, at least 1 s, never more than the true time; 0 in the first call; never negative; at most 30 s.
+   usual step, at least 1 s, never more than the true time; 0 in the first call; at most 1 s in the second (no step
+   measured yet); never negative; at most 30 s.
    TS given: the pin, at most 30 s *)
 zCTon(IN := TRUE, PT := T#20D);
 zCEt := zCTon.ET;
@@ -305,6 +307,8 @@ ELSIF NOT zCRan THEN
     zCyc := 0.0;
 ELSIF zCGap THEN
     zCyc := MIN(MIN(MAX(zCUsu, 1.0), zCDt), 30.0);   (* never more than the true time: a delay is never early *)
+ELSIF zCUsMs <= 0 THEN
+    zCyc := MIN(zCDt, 1.0);          (* no step measured yet (the second call after a start): 1 s at most *)
 ELSE
     zCyc := MIN(zCDt, 30.0);
 END_IF;
@@ -353,7 +357,17 @@ IF zOor AND NOT zRan AND NOT Sim THEN
     zBadT := zgBadDly;
 END_IF;
 zRan := TRUE;
-zGoodQN := FALSE;
+Bad := Bad OR zBadC;                 (* Bad in two places: a write of FALSE into one of them alone changes nothing *)
+zGoodK := MIN(zGoodN, zGoodN2);      (* good readings since the last bad one, two copies: the smaller one counts *)
+IF (zGoodK < 0) OR (zGoodK > 3) THEN
+    zGoodK := 0;
+END_IF;
+zGoodK0 := zGoodK;
+zWaitK := zWait OR zWait2;
+IF zWaitK AND NOT Sim THEN
+    Bad := TRUE;                     (* F2: behind a fault Bad goes only by the release (not by Sim switched off, not by a
+                                        client write): the filter waits for it *)
+END_IF;
 IF Sim THEN
     zBadT := 0.0;
     zGoodT := 0.0;
@@ -369,15 +383,32 @@ ELSE
     zBadT := 0.0;
     zGoodT := zGoodT + zCyc;
     IF zGoodT >= zgBadDly + zCyc - 0.001 THEN   (* counted from the cycle after the edge: never early *)
-        IF zGoodQ AND zGoodQ2 THEN   (* and one call later: as late as the middle one of three raw values *)
+        (* and three good readings have come since the last bad one: two before this call and this one, so the
+           middle one of three stands on readings since the fault only; nothing kept from before the fault enters it
+           (2.1.0; 2.0.0: one call after BadDly was over) *)
+        IF zGoodK >= 2 THEN
             Bad := FALSE;
         END_IF;
-        zGoodQN := TRUE;
         zGoodT := zgBadDly;
     END_IF;
 END_IF;
-zGoodQ := zGoodQN;                   (* the good time was over in this call: two copies *)
-zGoodQ2 := zGoodQN;
+IF zOor THEN
+    zGoodK := 0;
+ELSIF zGoodK < 3 THEN
+    zGoodK := zGoodK + 1;
+END_IF;
+zGoodN := zGoodK;
+zGoodN2 := zGoodK;
+zBadC := Bad;
+(* F2 (2.1.0): behind a fault nothing from before it and no reading of the wait enters the filter: a bad reading while
+   Bad is TRUE (or under Sim) starts the wait; in the good calls of the wait the filter is not fed, and in the call in
+   which Bad goes (under Sim: the third good reading since the last bad one) it is SET to the middle of the last three
+   good readings; the history of the held value starts again there *)
+IF zOor AND (Bad OR Sim) THEN
+    zWait := TRUE;
+    zWait2 := TRUE;
+    zWaitK := TRUE;
+END_IF;
 
 (* ---- the middle one of the last three good raw values goes into the filter, also with FiltT 0: one wrong reading never
    comes out. The two kept values stay over a fault and over a pause in the calls, so the first call after a pause
@@ -407,7 +438,8 @@ END_IF;
 IF NOT zOor THEN
     zF2 := zF1;
     zF1 := zF;
-    IF zInit AND NOT (zCGap AND NOT zGapOld) AND NOT zFirst THEN
+    IF zInit AND NOT (zCGap AND NOT zGapOld) AND NOT zFirst AND NOT zWaitK THEN   (* F2: the history of the held
+                                     value starts again with the filter: nothing from before a fault *)
         IF zFN < 2 THEN
             zFN := zFN + 1;
         END_IF;
@@ -468,6 +500,16 @@ IF NOT zInit THEN
 ELSIF NOT zOor THEN
     IF zFirst THEN
         zF := TO_LREAL(zEuM);        (* no middle one yet: the signal as it is *)
+        IF zWaitK AND NOT Bad AND (zGoodK0 >= 2) THEN
+            zWait := FALSE;          (* a start into a fault: the first middle is the release call's middle *)
+            zWait2 := FALSE;
+        END_IF;
+    ELSIF zWaitK THEN
+        IF NOT Bad AND (zGoodK0 >= 2) THEN
+            zF := TO_LREAL(zEuM);    (* F2: the release call: set to the middle of the last three good readings *)
+            zWait := FALSE;
+            zWait2 := FALSE;
+        END_IF;                      (* else: a good call of the wait, the filter is not fed *)
     ELSIF zFilt > 0.001 THEN
         (* exact first order: 63.2 % after FiltT. The memory is an LREAL: in a REAL the step falls below half a unit of
            its last place before it reaches the input (FiltT 900 s at a 1 ms cycle: 0.84 units short for good) *)

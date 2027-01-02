@@ -1,0 +1,16 @@
+Expectation of the plant suite (python3 tests.py all) on 2.1.0, the final sources (LibAnalog F2, LibPid L5 with tau
+5..10 s), written and committed before the run (2027-01-01), on the virtual controller (VPLCNEXT CONTROL 2000, the
+bench controllers are offline):
+- Every test passes as on 2.0.0 (results/2.0.0/), the limits of the tests unchanged.
+- P1 (LIC01 wire break for 3 s, healed; Kp 2, Ti 120, SafeOut 0, 0.1 s task): L5 is in force there (Auto, no Manual,
+  no tracking in the fault). Behind the release the output begins at 0 (SafeOut) without a step, and the missed P
+  part Kp x g (g: the error growth over the fault, a few % at most in 3 s) comes in with tau 10 s: at most 1 % of it
+  per call, far below the test's 0.5 % step limit. Pass.
+- P8 (BadAct 0, PV 90 marked bad, then 50 good, set value 50): the error then and the error now are both 0, g = 0,
+  nothing comes in. Pass, as on 2.0.0.
+- The LibAnalog tests (A*): Bad goes with three good readings (change 2): the limits of A1..A6 name when Bad goes
+  within BadDly + 0.3 s or similar; a 0.1 s task goes one call EARLIER or the same, never later with BadDly >= 0.2 s.
+  Pass.
+- Every other test (motors, valves, totaliser, VSD, positioning valve, timings, restarts RST/RST5): untouched by the
+  two changes, pass.
+A test that fails is kept as a record (-runN-fail) and reported with its cause, not rerun until it passes.

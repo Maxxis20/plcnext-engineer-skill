@@ -1,0 +1,363 @@
+made from: sources ed59e8124ded, blocks 4d0d2fcbf507 (src); 2.0.0: LibPid and LibAnalog of commit 1dd17159 (published 2.0.0); l5price.py's loop; a difference counts above 1 % s (sum) and 0.05 points (step)
+bought: the load came in the fault and stays
+  1728 loops. Sum: 2.1.0 larger in 272, smaller in 1438; WORST +311.5 % s (int, SafeOut 0, 0.1 s, Kp 4 Ti 20 Td 10, FiltT 10, load +15 from the middle)
+      there 2.1.0 1032.0 against 2.0.0 720.6 % s, step 2.52 against 9.59
+  Step: 2.1.0 larger in 1014, smaller in 628; WORST +52.34 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before)
+      there 2.1.0 81.49 against 2.0.0 29.15, sum 1981.4 against 2353.4 % s
+  The largest sum of 2.1.0 in the grid: 13293.7 % s (2.0.0 14961.3; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 94 of 96, worst +12.20 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load -15 from 10 s before)
+(a) the load gone at the end of the fault
+  1728 loops. Sum: 2.1.0 larger in 567, smaller in 1154; WORST +594.9 % s (int, held, 0.1 s, Kp 2 Ti 10 Td 0, FiltT 10, load -15 from 10 s before, gone)
+      there 2.1.0 2569.1 against 2.0.0 1974.3 % s, step 0.56 against 0.20
+  Step: 2.1.0 larger in 997, smaller in 644; WORST +51.79 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, gone)
+      there 2.1.0 77.82 against 2.0.0 26.03, sum 1439.7 against 1732.9 % s
+  The largest sum of 2.1.0 in the grid: 11027.5 % s (2.0.0 14898.8; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, gone)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 89 of 96, worst +12.12 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load -15 from 10 s before, gone)
+(b) a safe value near the balance (SafeOut 30 / 40 / 50 against load +15 / 0, held nothing)
+  1728 loops. Sum: 2.1.0 larger in 421, smaller in 998; WORST +326.9 % s (int, SafeOut 50, 0.1 s, Kp 2 Ti 10 Td 10, FiltT 10, load +15 from 10 s before)
+      there 2.1.0 1525.4 against 2.0.0 1198.5 % s, step 0.66 against 2.04
+  Step: 2.1.0 larger in 758, smaller in 512; WORST +15.50 points (int, SafeOut 30, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load +0 from the middle)
+      there 2.1.0 24.14 against 2.0.0 8.64, sum 344.8 against 447.0 % s
+  The largest sum of 2.1.0 in the grid: 4132.1 % s (2.0.0 6247.8; int, SafeOut 30, 2 s, Kp 1 Ti 300 Td 10, FiltT 0, load +0 from 10 s before)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 70 of 96, worst +3.67 (int, SafeOut 30, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load +0 from the middle)
+(c) the set value to 60 in the middle of the fault
+  1728 loops. Sum: 2.1.0 larger in 348, smaller in 1375; WORST +1764.2 % s (int, held, 0.1 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1)
+      there 2.1.0 2878.1 against 2.0.0 1113.9 % s, step 0.06 against 0.04
+  Step: 2.1.0 larger in 1201, smaller in 490; WORST +65.53 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, moved 1)
+      there 2.1.0 98.68 against 2.0.0 33.15, sum 2747.8 against 3172.1 % s
+  The largest sum of 2.1.0 in the grid: 14048.9 % s (2.0.0 17958.8; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, moved 1)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 86 of 96, worst +15.27 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load -15 from 10 s before, moved 1)
+(c2) the set value moved to the process in the last call of the fault
+  1728 loops. Sum: 2.1.0 larger in 969, smaller in 602; WORST +4088.3 % s (int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 10, load +15 from the middle, moved 2)
+      there 2.1.0 6427.6 against 2.0.0 2339.3 % s, step 0.07 against 2.38
+  Step: 2.1.0 larger in 269, smaller in 1072; WORST +5.82 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from the middle, moved 2)
+      there 2.1.0 20.38 against 2.0.0 14.56, sum 404.4 against 510.6 % s
+  The largest sum of 2.1.0 in the grid: 6785.5 % s (2.0.0 7001.6; int, SafeOut 30, 2 s, Kp 1 Ti 300 Td 0, FiltT 0, load -15 from 10 s before, moved 2)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 52 of 96, worst +0.75 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load -15 from the middle, moved 2)
+(d) a second fault of 5 s, 2 s behind the release
+  1728 loops. Sum: 2.1.0 larger in 252, smaller in 1465; WORST +945.4 % s (int, held, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 2, load -15 from 10 s before, second 2.0)
+      there 2.1.0 2825.3 against 2.0.0 1879.9 % s, step 0.13 against 2.74
+  Step: 2.1.0 larger in 1126, smaller in 551; WORST +63.67 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, second 2.0)
+      there 2.1.0 85.75 against 2.0.0 22.08, sum 2488.4 against 2851.8 % s
+  The largest sum of 2.1.0 in the grid: 14234.2 % s (2.0.0 14965.8; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, second 2.0)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 96 of 96, worst +14.88 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 10, FiltT 0, load -15 from 10 s before, second 2.0)
+(e) a fault of 300 s
+  864 loops. Sum: 2.1.0 larger in 148, smaller in 714; WORST +384.9 % s (int, SafeOut 30, 0.1 s, Kp 2 Ti 60 Td 10, FiltT 10, load +15 from 10 s before, fault 300.0)
+      there 2.1.0 1425.7 against 2.0.0 1040.8 % s, step 1.00 against 5.31
+  Step: 2.1.0 larger in 565, smaller in 284; WORST +65.94 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 10, FiltT 0, load +15 from 10 s before, fault 300.0)
+      there 2.1.0 85.94 against 2.0.0 20.00, sum 1805.9 against 2157.5 % s
+  The largest sum of 2.1.0 in the grid: 13323.7 % s (2.0.0 15000.0; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, fault 300.0)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 48 of 48, worst +15.35 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 10, FiltT 0, load +15 from 10 s before, fault 300.0)
+(f) two wrong readings (30 % off, both signs) from good call 0, 1, 2 or 3 behind the fault
+  6912 loops. Sum: 2.1.0 larger in 1896, smaller in 4940; WORST +2313.7 % s (int, SafeOut 30, 1 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, wrong (1, 2, -30.0))
+      there 2.1.0 2381.0 against 2.0.0 67.3 % s, step 16.81 against 6.24
+  Step: 2.1.0 larger in 3621, smaller in 2227; WORST +99.60 points (lag, SafeOut 0, 0.1 s, Kp 4 Ti 20 Td 0, FiltT 0, load +15 from 10 s before, wrong (3, 2, 30.0))
+      there 2.1.0 100.00 against 2.0.0 0.40, sum 180.6 against 479.3 % s
+  The largest sum of 2.1.0 in the grid: 13307.1 % s (2.0.0 14943.5; int, SafeOut 0, 1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, wrong (2, 2, 30.0))
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 175 of 384, worst +38.29 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load -15 from 10 s before, wrong (3, 2, 30.0))
+(g) one wrong reading (30 % off, both signs) in good call 0, 1 or 2 behind the fault
+  5184 loops. Sum: 2.1.0 larger in 1082, smaller in 4035; WORST +323.8 % s (int, SafeOut 30, 0.1 s, Kp 1 Ti 300 Td 0, FiltT 2, load +15 from 10 s before, wrong (0, 1, 30.0))
+      there 2.1.0 935.1 against 2.0.0 611.3 % s, step 0.01 against 0.09
+  Step: 2.1.0 larger in 2755, smaller in 2076; WORST +56.81 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, wrong (1, 1, -30.0))
+      there 2.1.0 85.96 against 2.0.0 29.15, sum 1969.0 against 2411.5 % s
+  The largest sum of 2.1.0 in the grid: 13293.7 % s (2.0.0 14961.3; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, wrong (0, 1, 30.0))
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 272 of 288, worst +12.64 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load -15 from 10 s before, wrong (1, 1, -30.0))
+(p) a pause of 10 s in the calls in the middle of the fault (the plant stands still over it), set value to 60
+  1728 loops. Sum: 2.1.0 larger in 348, smaller in 1375; WORST +1764.2 % s (int, held, 0.1 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1, pause 10.0)
+      there 2.1.0 2878.1 against 2.0.0 1113.9 % s, step 0.06 against 0.04
+  Step: 2.1.0 larger in 1201, smaller in 490; WORST +65.53 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, moved 1, pause 10.0)
+      there 2.1.0 98.68 against 2.0.0 33.15, sum 2747.8 against 3172.1 % s
+  The largest sum of 2.1.0 in the grid: 14048.9 % s (2.0.0 17958.8; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, moved 1, pause 10.0)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 86 of 96, worst +15.27 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load -15 from 10 s before, moved 1, pause 10.0)
+== the peak of the grid above (the process's largest distance from the set value, %; a difference counts above 0.05 points)
+bought: the load came in the fault and stays
+  Peak: 2.1.0 larger in 272, smaller in 1196; WORST +2.67 points (int, SafeOut 0, 0.1 s, Kp 2 Ti 60 Td 10, FiltT 10, load -15 from the middle)
+      there 2.1.0 38.61 against 2.0.0 35.94, sum 2259.5 against 2521.9 % s, step 1.29 against 6.55
+(a) the load gone at the end of the fault
+  Peak: 2.1.0 larger in 231, smaller in 817; WORST +3.21 points (int, held, 0.1 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, gone)
+      there 2.1.0 13.70 against 2.0.0 10.49, sum 2569.1 against 1974.3 % s, step 0.56 against 0.20
+(b) a safe value near the balance (SafeOut 30 / 40 / 50 against load +15 / 0, held nothing)
+  Peak: 2.1.0 larger in 307, smaller in 826; WORST +1.72 points (int, SafeOut 40, 2 s, Kp 2 Ti 10 Td 0, FiltT 10, load +0 from the middle)
+      there 2.1.0 16.27 against 2.0.0 14.54, sum 2238.2 against 2103.0 % s, step 6.53 against 3.02
+(c) the set value to 60 in the middle of the fault
+  Peak: 2.1.0 larger in 181, smaller in 1081; WORST +7.43 points (int, held, 1 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1)
+      there 2.1.0 12.93 against 2.0.0 5.50, sum 2877.4 against 1214.9 % s, step 0.48 against 0.38
+(c2) the set value moved to the process in the last call of the fault
+  Peak: 2.1.0 larger in 914, smaller in 457; WORST +15.24 points (int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 10, load +15 from the middle, moved 2)
+      there 2.1.0 25.07 against 2.0.0 9.83, sum 6427.6 against 2339.3 % s, step 0.07 against 2.38
+(d) a second fault of 5 s, 2 s behind the release
+  Peak: 2.1.0 larger in 211, smaller in 1217; WORST +3.41 points (int, SafeOut 0, 0.1 s, Kp 2 Ti 10 Td 10, FiltT 2, load -15 from the middle, second 2.0)
+      there 2.1.0 44.77 against 2.0.0 41.36, sum 2460.1 against 2241.2 % s, step 38.76 against 91.70
+(e) a fault of 300 s
+  Peak: 2.1.0 larger in 3, smaller in 20; WORST +0.07 points (int, SafeOut 30, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 2, load +15 from 10 s before, fault 300.0)
+      there 2.1.0 27.51 against 2.0.0 27.44, sum 1976.4 against 2677.0 % s, step 0.29 against 10.21
+(f) two wrong readings (30 % off, both signs) from good call 0, 1, 2 or 3 behind the fault
+  Peak: 2.1.0 larger in 1670, smaller in 3932; WORST +17.84 points (int, SafeOut 30, 1 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, wrong (1, 2, -30.0))
+      there 2.1.0 18.25 against 2.0.0 0.42, sum 2381.0 against 67.3 % s, step 16.81 against 6.24
+(g) one wrong reading (30 % off, both signs) in good call 0, 1 or 2 behind the fault
+  Peak: 2.1.0 larger in 1088, smaller in 3333; WORST +2.27 points (int, SafeOut 0, 0.1 s, Kp 2 Ti 60 Td 10, FiltT 2, load -15 from 10 s before, wrong (1, 1, 30.0))
+      there 2.1.0 43.88 against 2.0.0 41.62, sum 2702.3 against 3209.7 % s, step 1.89 against 28.80
+(p) a pause of 10 s in the calls in the middle of the fault (the plant stands still over it), set value to 60
+  Peak: 2.1.0 larger in 181, smaller in 1081; WORST +7.43 points (int, held, 1 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1, pause 10.0)
+      there 2.1.0 12.93 against 2.0.0 5.50, sum 2877.4 against 1214.9 % s, step 0.48 against 0.38
+== calls of 5 s (the grid above with calls of 5 s only; BadDly 0.5 s)
+[calls of 5 s] bought: the load came in the fault and stays
+  576 loops. Sum: 2.1.0 larger in 86, smaller in 484; WORST +398.5 % s (int, SafeOut 30, 5 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before)
+      there 2.1.0 1647.9 against 2.0.0 1249.5 % s, step 2.81 against 0.97
+  Step: 2.1.0 larger in 546, smaller in 26; WORST +59.65 points (lag, SafeOut 0, 5 s, Kp 4 Ti 20 Td 10, FiltT 0, load -15 from the middle)
+      there 2.1.0 100.00 against 2.0.0 40.35, sum 1178.9 against 1436.2 % s
+  The largest sum of 2.1.0 in the grid: 13128.7 % s (2.0.0 14902.5; int, SafeOut 0, 5 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before)
+  Peak: 2.1.0 larger in 21, smaller in 327; WORST +3.30 points (int, SafeOut 30, 5 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before)
+      there 2.1.0 18.41 against 2.0.0 15.11, sum 1647.9 against 1249.5 % s, step 2.81 against 0.97
+[calls of 5 s] (a) the load gone at the end of the fault
+  576 loops. Sum: 2.1.0 larger in 136, smaller in 429; WORST +620.2 % s (int, held, 5 s, Kp 4 Ti 20 Td 0, FiltT 10, load +15 from the middle, gone)
+      there 2.1.0 1575.0 against 2.0.0 954.8 % s, step 15.88 against 6.10
+  Step: 2.1.0 larger in 552, smaller in 16; WORST +64.17 points (lag, SafeOut 0, 5 s, Kp 4 Ti 20 Td 10, FiltT 0, load -15 from 10 s before, gone)
+      there 2.1.0 100.00 against 2.0.0 35.83, sum 1139.0 against 1333.9 % s
+  The largest sum of 2.1.0 in the grid: 10858.4 % s (2.0.0 14862.9; int, SafeOut 0, 5 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, gone)
+  Peak: 2.1.0 larger in 32, smaller in 241; WORST +3.82 points (int, held, 5 s, Kp 4 Ti 20 Td 0, FiltT 10, load -15 from the middle, gone)
+      there 2.1.0 9.26 against 2.0.0 5.45, sum 1575.0 against 954.8 % s, step 15.88 against 6.10
+[calls of 5 s] (b) a safe value near the balance (SafeOut 30 / 40 / 50 against load +15 / 0, held nothing)
+  576 loops. Sum: 2.1.0 larger in 118, smaller in 330; WORST +417.2 % s (int, SafeOut 40, 5 s, Kp 4 Ti 20 Td 0, FiltT 10, load +0 from the middle)
+      there 2.1.0 2094.4 against 2.0.0 1677.2 % s, step 23.14 against 10.33
+  Step: 2.1.0 larger in 426, smaller in 26; WORST +30.34 points (int, SafeOut 30, 5 s, Kp 4 Ti 20 Td 10, FiltT 0, load +0 from the middle)
+      there 2.1.0 52.34 against 2.0.0 22.00, sum 559.6 against 654.0 % s
+  The largest sum of 2.1.0 in the grid: 4197.6 % s (2.0.0 6284.5; int, SafeOut 30, 5 s, Kp 1 Ti 300 Td 10, FiltT 0, load +0 from 10 s before)
+  Peak: 2.1.0 larger in 31, smaller in 241; WORST +3.30 points (int, SafeOut 30, 5 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before)
+      there 2.1.0 18.41 against 2.0.0 15.11, sum 1647.9 against 1249.5 % s, step 2.81 against 0.97
+[calls of 5 s] (c) the set value to 60 in the middle of the fault
+  576 loops. Sum: 2.1.0 larger in 115, smaller in 459; WORST +1184.9 % s (int, held, 5 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1)
+      there 2.1.0 2870.2 against 2.0.0 1685.3 % s, step 1.04 against 1.52
+  Step: 2.1.0 larger in 558, smaller in 18; WORST +64.28 points (lag, SafeOut 0, 5 s, Kp 4 Ti 20 Td 10, FiltT 0, load +15 from the middle, moved 1)
+      there 2.1.0 97.53 against 2.0.0 33.25, sum 1060.0 against 1267.1 % s
+  The largest sum of 2.1.0 in the grid: 13888.0 % s (2.0.0 17902.5; int, SafeOut 0, 5 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, moved 1)
+  Peak: 2.1.0 larger in 24, smaller in 239; WORST +5.59 points (int, held, 5 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1)
+      there 2.1.0 13.24 against 2.0.0 7.65, sum 2870.2 against 1685.3 % s, step 1.04 against 1.52
+[calls of 5 s] (c2) the set value moved to the process in the last call of the fault
+  576 loops. Sum: 2.1.0 larger in 92, smaller in 466; WORST +524.1 % s (int, SafeOut 30, 5 s, Kp 1 Ti 300 Td 10, FiltT 10, load -15 from 10 s before, moved 2)
+      there 2.1.0 6822.2 against 2.0.0 6298.1 % s, step 4.27 against 5.35
+  Step: 2.1.0 larger in 524, smaller in 52; WORST +32.87 points (int, SafeOut 0, 5 s, Kp 4 Ti 20 Td 10, FiltT 0, load -15 from the middle, moved 2)
+      there 2.1.0 78.37 against 2.0.0 45.50, sum 1023.6 against 1344.5 % s
+  The largest sum of 2.1.0 in the grid: 7885.0 % s (2.0.0 7885.0; int, SafeOut 0, 5 s, Kp 1 Ti 300 Td 0, FiltT 0, load -15 from the middle, moved 2)
+  Peak: 2.1.0 larger in 55, smaller in 460; WORST +2.35 points (int, SafeOut 30, 5 s, Kp 1 Ti 300 Td 10, FiltT 10, load -15 from 10 s before, moved 2)
+      there 2.1.0 28.88 against 2.0.0 26.53, sum 6822.2 against 6298.1 % s, step 4.27 against 5.35
+[calls of 5 s] (d) a second fault of 5 s, 2 s behind the release
+  576 loops. Sum: 2.1.0 larger in 74, smaller in 499; WORST +412.9 % s (int, SafeOut 30, 5 s, Kp 4 Ti 20 Td 0, FiltT 10, load -15 from 10 s before, second 2.0)
+      there 2.1.0 2751.9 against 2.0.0 2339.0 % s, step 0.00 against 0.00
+  Step: 2.1.0 larger in 0, smaller in 0; WORST +0.00 points (int, SafeOut 30, 5 s, Kp 4 Ti 20 Td 10, FiltT 2, load -15 from 10 s before, second 2.0)
+      there 2.1.0 0.00 against 2.0.0 0.00, sum 1767.4 against 1950.4 % s
+  The largest sum of 2.1.0 in the grid: 13231.5 % s (2.0.0 14902.5; int, SafeOut 0, 5 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, second 2.0)
+  Peak: 2.1.0 larger in 13, smaller in 298; WORST +4.52 points (int, SafeOut 30, 5 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, second 2.0)
+      there 2.1.0 17.37 against 2.0.0 12.85, sum 1428.3 against 1061.5 % s, step 0.00 against 0.00
+[calls of 5 s] (e) a fault of 300 s
+  288 loops. Sum: 2.1.0 larger in 42, smaller in 244; WORST +786.2 % s (int, held, 5 s, Kp 4 Ti 20 Td 0, FiltT 10, load +15 from 10 s before, fault 300.0)
+      there 2.1.0 3992.8 against 2.0.0 3206.6 % s, step 50.00 against 50.00
+  Step: 2.1.0 larger in 264, smaller in 0; WORST +65.15 points (lag, SafeOut 0, 5 s, Kp 4 Ti 20 Td 10, FiltT 0, load +15 from 10 s before, fault 300.0)
+      there 2.1.0 100.00 against 2.0.0 34.85, sum 1393.6 against 1570.1 % s
+  The largest sum of 2.1.0 in the grid: 13226.2 % s (2.0.0 15000.0; int, SafeOut 0, 5 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, fault 300.0)
+  Peak: 2.1.0 larger in 2, smaller in 6; WORST +0.66 points (lag, SafeOut 30, 5 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, fault 300.0)
+      there 2.1.0 5.61 against 2.0.0 4.95, sum 895.2 against 750.7 % s, step 11.20 against 5.28
+[calls of 5 s] (f) two wrong readings (30 % off, both signs) from good call 0, 1, 2 or 3 behind the fault
+  2304 loops. Sum: 2.1.0 larger in 614, smaller in 1669; WORST +2390.6 % s (int, SafeOut 0, 5 s, Kp 1 Ti 300 Td 0, FiltT 0, load +15 from 10 s before, wrong (0, 2, 30.0))
+      there 2.1.0 6985.8 against 2.0.0 4595.2 % s, step 28.52 against 33.83
+  Step: 2.1.0 larger in 1408, smaller in 484; WORST +99.92 points (lag, SafeOut 0, 5 s, Kp 4 Ti 20 Td 10, FiltT 2, load -15 from 10 s before, wrong (0, 2, -30.0))
+      there 2.1.0 99.92 against 2.0.0 0.00, sum 1293.4 against 2058.2 % s
+  The largest sum of 2.1.0 in the grid: 13245.6 % s (2.0.0 14902.5; int, SafeOut 0, 5 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, wrong (3, 2, 30.0))
+  Peak: 2.1.0 larger in 350, smaller in 1149; WORST +17.02 points (int, SafeOut 30, 5 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, wrong (0, 2, 30.0))
+      there 2.1.0 20.77 against 2.0.0 3.75, sum 2656.6 against 328.9 % s, step 30.00 against 2.45
+[calls of 5 s] (g) one wrong reading (30 % off, both signs) in good call 0, 1 or 2 behind the fault
+  1728 loops. Sum: 2.1.0 larger in 347, smaller in 1369; WORST +520.8 % s (int, SafeOut 30, 5 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, wrong (2, 1, -30.0))
+      there 2.1.0 1546.9 against 2.0.0 1026.0 % s, step 2.22 against 0.38
+  Step: 2.1.0 larger in 1576, smaller in 132; WORST +69.42 points (lag, SafeOut 0, 5 s, Kp 4 Ti 20 Td 10, FiltT 0, load -15 from 10 s before, wrong (0, 1, -30.0))
+      there 2.1.0 100.00 against 2.0.0 30.58, sum 1312.4 against 1667.4 % s
+  The largest sum of 2.1.0 in the grid: 13142.0 % s (2.0.0 14902.5; int, SafeOut 0, 5 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, wrong (2, 1, 30.0))
+  Peak: 2.1.0 larger in 147, smaller in 805; WORST +6.36 points (int, SafeOut 30, 5 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, wrong (2, 1, -30.0))
+      there 2.1.0 18.76 against 2.0.0 12.41, sum 1546.9 against 1026.0 % s, step 2.22 against 0.38
+[calls of 5 s] (p) a pause of 10 s in the calls in the middle of the fault (the plant stands still over it), set value to 60
+  576 loops. Sum: 2.1.0 larger in 115, smaller in 459; WORST +1184.9 % s (int, held, 5 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1, pause 10.0)
+      there 2.1.0 2870.2 against 2.0.0 1685.3 % s, step 1.04 against 1.52
+  Step: 2.1.0 larger in 558, smaller in 18; WORST +64.28 points (lag, SafeOut 0, 5 s, Kp 4 Ti 20 Td 10, FiltT 0, load +15 from the middle, moved 1, pause 10.0)
+      there 2.1.0 97.53 against 2.0.0 33.25, sum 1060.0 against 1267.1 % s
+  The largest sum of 2.1.0 in the grid: 13888.0 % s (2.0.0 17902.5; int, SafeOut 0, 5 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, moved 1, pause 10.0)
+  Peak: 2.1.0 larger in 24, smaller in 239; WORST +5.59 points (int, held, 5 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1, pause 10.0)
+      there 2.1.0 13.24 against 2.0.0 7.65, sum 2870.2 against 1685.3 % s, step 1.04 against 1.52
+== BadDly 0 (the grid above with BadDly 0; calls of 0.1, 1 and 2 s)
+[BadDly 0] bought: the load came in the fault and stays
+  1728 loops. Sum: 2.1.0 larger in 489, smaller in 1223; WORST +392.2 % s (int, SafeOut 30, 0.1 s, Kp 1 Ti 300 Td 0, FiltT 2, load +15 from 10 s before, BadDly 0)
+      there 2.1.0 939.7 against 2.0.0 547.4 % s, step 0.01 against 0.11
+  Step: 2.1.0 larger in 866, smaller in 788; WORST +56.37 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, BadDly 0)
+      there 2.1.0 85.39 against 2.0.0 29.02, sum 2147.7 against 2248.6 % s
+  The largest sum of 2.1.0 in the grid: 13291.5 % s (2.0.0 14964.8; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, BadDly 0)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 95 of 96, worst +12.57 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load -15 from 10 s before, BadDly 0)
+  Peak: 2.1.0 larger in 803, smaller in 702; WORST +2.99 points (int, SafeOut 0, 0.1 s, Kp 2 Ti 60 Td 10, FiltT 10, load -15 from the middle, BadDly 0)
+      there 2.1.0 38.70 against 2.0.0 35.71, sum 2251.3 against 2413.4 % s, step 1.30 against 6.85
+[BadDly 0] (a) the load gone at the end of the fault
+  1728 loops. Sum: 2.1.0 larger in 777, smaller in 935; WORST +595.3 % s (int, held, 0.1 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, gone, BadDly 0)
+      there 2.1.0 2586.8 against 2.0.0 1991.5 % s, step 0.56 against 0.20
+  Step: 2.1.0 larger in 845, smaller in 799; WORST +55.58 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, gone, BadDly 0)
+      there 2.1.0 81.72 against 2.0.0 26.14, sum 1553.1 against 1663.9 % s
+  The largest sum of 2.1.0 in the grid: 11030.0 % s (2.0.0 14902.9; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, gone, BadDly 0)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 90 of 96, worst +12.48 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load -15 from 10 s before, gone, BadDly 0)
+  Peak: 2.1.0 larger in 633, smaller in 477; WORST +4.43 points (int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 2, load -15 from 10 s before, gone, BadDly 0)
+      there 2.1.0 49.32 against 2.0.0 44.89, sum 10944.9 against 11021.9 % s, step 0.64 against 17.68
+[BadDly 0] (b) a safe value near the balance (SafeOut 30 / 40 / 50 against load +15 / 0, held nothing)
+  1728 loops. Sum: 2.1.0 larger in 578, smaller in 842; WORST +412.5 % s (int, SafeOut 30, 2 s, Kp 2 Ti 10 Td 10, FiltT 10, load +0 from the middle, BadDly 0)
+      there 2.1.0 2059.6 against 2.0.0 1647.1 % s, step 13.91 against 17.25
+  Step: 2.1.0 larger in 651, smaller in 670; WORST +16.88 points (int, SafeOut 30, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load +0 from the middle, BadDly 0)
+      there 2.1.0 25.52 against 2.0.0 8.64, sum 366.0 against 424.6 % s
+  The largest sum of 2.1.0 in the grid: 4163.2 % s (2.0.0 6254.7; int, SafeOut 30, 2 s, Kp 1 Ti 300 Td 10, FiltT 0, load +0 from 10 s before, BadDly 0)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 72 of 96, worst +3.81 (int, SafeOut 30, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load +0 from the middle, BadDly 0)
+  Peak: 2.1.0 larger in 703, smaller in 490; WORST +1.70 points (int, SafeOut 30, 0.1 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from the middle, BadDly 0)
+      there 2.1.0 9.66 against 2.0.0 7.96, sum 1811.4 against 1501.3 % s, step 0.45 against 0.15
+[BadDly 0] (c) the set value to 60 in the middle of the fault
+  1728 loops. Sum: 2.1.0 larger in 472, smaller in 1248; WORST +1803.1 % s (int, held, 0.1 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1, BadDly 0)
+      there 2.1.0 2879.9 against 2.0.0 1076.8 % s, step 0.06 against 0.04
+  Step: 2.1.0 larger in 1118, smaller in 581; WORST +66.98 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, moved 1, BadDly 0)
+      there 2.1.0 100.00 against 2.0.0 33.02, sum 2959.9 against 3034.7 % s
+  The largest sum of 2.1.0 in the grid: 14042.8 % s (2.0.0 17961.9; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, moved 1, BadDly 0)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 86 of 96, worst +15.64 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load -15 from 10 s before, moved 1, BadDly 0)
+  Peak: 2.1.0 larger in 695, smaller in 621; WORST +7.58 points (int, held, 2 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1, BadDly 0)
+      there 2.1.0 12.97 against 2.0.0 5.40, sum 2870.6 against 1218.8 % s, step 0.76 against 0.77
+[BadDly 0] (c2) the set value moved to the process in the last call of the fault
+  1728 loops. Sum: 2.1.0 larger in 1155, smaller in 441; WORST +4355.6 % s (int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 10, load +15 from the middle, moved 2, BadDly 0)
+      there 2.1.0 6375.1 against 2.0.0 2019.5 % s, step 0.07 against 2.52
+  Step: 2.1.0 larger in 274, smaller in 1082; WORST +6.86 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from the middle, moved 2, BadDly 0)
+      there 2.1.0 20.38 against 2.0.0 13.52, sum 404.4 against 439.5 % s
+  The largest sum of 2.1.0 in the grid: 6752.7 % s (2.0.0 4248.7; int, SafeOut 0, 2 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from 10 s before, moved 2, BadDly 0)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 49 of 96, worst +0.80 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load -15 from the middle, moved 2, BadDly 0)
+  Peak: 2.1.0 larger in 1083, smaller in 267; WORST +16.12 points (int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 2, load +15 from the middle, moved 2, BadDly 0)
+      there 2.1.0 24.57 against 2.0.0 8.45, sum 6277.5 against 1956.5 % s, step 0.20 against 11.42
+[BadDly 0] (d) a second fault of 5 s, 2 s behind the release
+  1728 loops. Sum: 2.1.0 larger in 405, smaller in 1311; WORST +1892.2 % s (int, held, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 2, load -15 from 10 s before, second 2.0, BadDly 0)
+      there 2.1.0 2584.1 against 2.0.0 692.0 % s, step 0.12 against 3.10
+  Step: 2.1.0 larger in 1042, smaller in 646; WORST +60.94 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, second 2.0, BadDly 0)
+      there 2.1.0 84.35 against 2.0.0 23.41, sum 2511.0 against 2775.5 % s
+  The largest sum of 2.1.0 in the grid: 14208.2 % s (2.0.0 14969.3; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, second 2.0, BadDly 0)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 96 of 96, worst +14.88 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 10, FiltT 0, load -15 from 10 s before, second 2.0, BadDly 0)
+  Peak: 2.1.0 larger in 737, smaller in 718; WORST +6.36 points (int, held, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 2, load +15 from the middle, second 2.0, BadDly 0)
+      there 2.1.0 11.33 against 2.0.0 4.97, sum 2805.9 against 1060.2 % s, step 0.13 against 2.03
+[BadDly 0] (e) a fault of 300 s
+  864 loops. Sum: 2.1.0 larger in 290, smaller in 568; WORST +438.5 % s (int, SafeOut 0, 0.1 s, Kp 2 Ti 60 Td 10, FiltT 10, load +15 from 10 s before, fault 300.0, BadDly 0)
+      there 2.1.0 2408.7 against 2.0.0 1970.2 % s, step 1.82 against 10.03
+  Step: 2.1.0 larger in 476, smaller in 366; WORST +65.94 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 10, FiltT 0, load +15 from 10 s before, fault 300.0, BadDly 0)
+      there 2.1.0 85.94 against 2.0.0 20.00, sum 1805.9 against 2057.6 % s
+  The largest sum of 2.1.0 in the grid: 13317.6 % s (2.0.0 15000.0; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, fault 300.0, BadDly 0)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 48 of 48, worst +15.35 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 10, FiltT 0, load +15 from 10 s before, fault 300.0, BadDly 0)
+  Peak: 2.1.0 larger in 67, smaller in 11; WORST +0.26 points (int, held, 2 s, Kp 2 Ti 10 Td 10, FiltT 0, load -15 from 10 s before, fault 300.0, BadDly 0)
+      there 2.1.0 42.16 against 2.0.0 41.89, sum 2043.6 against 2030.5 % s, step 41.55 against 17.18
+[BadDly 0] (f) two wrong readings (30 % off, both signs) from good call 0, 1, 2 or 3 behind the fault
+  6912 loops. Sum: 2.1.0 larger in 2562, smaller in 4310; WORST +2223.7 % s (int, SafeOut 30, 1 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, wrong (0, 2, -30.0), BadDly 0)
+      there 2.1.0 2322.8 against 2.0.0 99.0 % s, step 10.74 against 6.29
+  Step: 2.1.0 larger in 2823, smaller in 3192; WORST +59.08 points (lag, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, wrong (2, 2, 30.0), BadDly 0)
+      there 2.1.0 100.00 against 2.0.0 40.92, sum 968.1 against 1135.9 % s
+  The largest sum of 2.1.0 in the grid: 13318.5 % s (2.0.0 14958.1; int, SafeOut 0, 1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, wrong (2, 2, 30.0), BadDly 0)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 119 of 384, worst +35.64 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load -15 from 10 s before, wrong (3, 2, 30.0), BadDly 0)
+  Peak: 2.1.0 larger in 3142, smaller in 2760; WORST +16.05 points (int, SafeOut 30, 1 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, wrong (0, 2, -30.0), BadDly 0)
+      there 2.1.0 16.66 against 2.0.0 0.61, sum 2322.8 against 99.0 % s, step 10.74 against 6.29
+[BadDly 0] (g) one wrong reading (30 % off, both signs) in good call 0, 1 or 2 behind the fault
+  5184 loops. Sum: 2.1.0 larger in 2330, smaller in 2814; WORST +592.6 % s (int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 0, FiltT 0, load +15 from 10 s before, wrong (0, 1, 30.0), BadDly 0)
+      there 2.1.0 7024.0 against 2.0.0 6431.5 % s, step 0.26 against 21.05
+  Step: 2.1.0 larger in 1844, smaller in 3082; WORST +61.30 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, wrong (2, 1, -30.0), BadDly 0)
+      there 2.1.0 96.83 against 2.0.0 35.53, sum 2117.2 against 2223.9 % s
+  The largest sum of 2.1.0 in the grid: 13291.6 % s (2.0.0 14964.9; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, wrong (1, 1, -30.0), BadDly 0)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 162 of 288, worst +17.09 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 10, FiltT 0, load -15 from 10 s before, wrong (2, 1, 30.0), BadDly 0)
+  Peak: 2.1.0 larger in 3242, smaller in 1431; WORST +3.64 points (int, SafeOut 0, 2 s, Kp 2 Ti 60 Td 10, FiltT 0, load -15 from 10 s before, wrong (0, 1, 30.0), BadDly 0)
+      there 2.1.0 50.00 against 2.0.0 46.36, sum 3043.8 against 3249.7 % s, step 43.09 against 68.12
+[BadDly 0] (p) a pause of 10 s in the calls in the middle of the fault (the plant stands still over it), set value to 60
+  1728 loops. Sum: 2.1.0 larger in 472, smaller in 1248; WORST +1803.1 % s (int, held, 0.1 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1, pause 10.0, BadDly 0)
+      there 2.1.0 2879.9 against 2.0.0 1076.8 % s, step 0.06 against 0.04
+  Step: 2.1.0 larger in 1118, smaller in 581; WORST +66.98 points (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, moved 1, pause 10.0, BadDly 0)
+      there 2.1.0 100.00 against 2.0.0 33.02, sum 2959.9 against 3034.7 % s
+  The largest sum of 2.1.0 in the grid: 14042.8 % s (2.0.0 17961.9; int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 0, load -15 from 10 s before, moved 1, pause 10.0, BadDly 0)
+  FiltT 0, Ti 60 and more, calls of 1 s: step larger in 86 of 96, worst +15.64 (int, SafeOut 0, 1 s, Kp 2 Ti 60 Td 0, FiltT 0, load -15 from 10 s before, moved 1, pause 10.0, BadDly 0)
+  Peak: 2.1.0 larger in 695, smaller in 621; WORST +7.58 points (int, held, 2 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1, pause 10.0, BadDly 0)
+      there 2.1.0 12.97 against 2.0.0 5.40, sum 2870.6 against 1218.8 % s, step 0.76 against 0.77
+== the WORST of every line over the three grids (calls of 0.1, 1, 2 s; calls of 5 s; BadDly 0), against 2.0.0
+bought: the load came in the fault and stays
+  sum: WORST +398.5 % s, calls of 5 s (int, SafeOut 30, 5 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before)
+      there 2.1.0 1647.91 against 2.0.0 1249.45 (sum 1647.9 / 1249.5, peak 18.41 / 15.11, step 2.81 / 0.97)
+  step: WORST +59.65 points, calls of 5 s (lag, SafeOut 0, 5 s, Kp 4 Ti 20 Td 10, FiltT 0, load -15 from the middle)
+      there 2.1.0 100.00 against 2.0.0 40.35 (sum 1178.9 / 1436.2, peak 30.23 / 30.23, step 100.00 / 40.35)
+  peak: WORST +3.30 points, calls of 5 s (int, SafeOut 30, 5 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before)
+      there 2.1.0 18.41 against 2.0.0 15.11 (sum 1647.9 / 1249.5, peak 18.41 / 15.11, step 2.81 / 0.97)
+(a) the load gone at the end of the fault
+  sum: WORST +620.2 % s, calls of 5 s (int, held, 5 s, Kp 4 Ti 20 Td 0, FiltT 10, load +15 from the middle, gone)
+      there 2.1.0 1574.98 against 2.0.0 954.79 (sum 1575.0 / 954.8, peak 9.26 / 5.45, step 15.88 / 6.10)
+  step: WORST +64.17 points, calls of 5 s (lag, SafeOut 0, 5 s, Kp 4 Ti 20 Td 10, FiltT 0, load -15 from 10 s before, gone)
+      there 2.1.0 100.00 against 2.0.0 35.83 (sum 1139.0 / 1333.9, peak 30.01 / 30.01, step 100.00 / 35.83)
+  peak: WORST +4.43 points, BadDly 0 (int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 2, load -15 from 10 s before, gone, BadDly 0)
+      there 2.1.0 49.32 against 2.0.0 44.89 (sum 10944.9 / 11021.9, peak 49.32 / 44.89, step 0.64 / 17.68)
+      with BadDly 0.5: 2.1.0 sum 10943.3 peak 49.16 step 0.63, 2.0.0 sum 12517.4 peak 50.00 step 13.81
+(b) a safe value near the balance (SafeOut 30 / 40 / 50 against load +15 / 0, held nothing)
+  sum: WORST +417.2 % s, calls of 5 s (int, SafeOut 40, 5 s, Kp 4 Ti 20 Td 0, FiltT 10, load +0 from the middle)
+      there 2.1.0 2094.41 against 2.0.0 1677.17 (sum 2094.4 / 1677.2, peak 12.36 / 9.74, step 23.14 / 10.33)
+  step: WORST +30.34 points, calls of 5 s (int, SafeOut 30, 5 s, Kp 4 Ti 20 Td 10, FiltT 0, load +0 from the middle)
+      there 2.1.0 52.34 against 2.0.0 22.00 (sum 559.6 / 654.0, peak 16.00 / 16.00, step 52.34 / 22.00)
+  peak: WORST +3.30 points, calls of 5 s (int, SafeOut 30, 5 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before)
+      there 2.1.0 18.41 against 2.0.0 15.11 (sum 1647.9 / 1249.5, peak 18.41 / 15.11, step 2.81 / 0.97)
+(c) the set value to 60 in the middle of the fault
+  sum: WORST +1803.1 % s, BadDly 0 (int, held, 0.1 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1, BadDly 0)
+      there 2.1.0 2879.92 against 2.0.0 1076.83 (sum 2879.9 / 1076.8, peak 12.88 / 5.50, step 0.06 / 0.04)
+      with BadDly 0.5: 2.1.0 sum 2878.1 peak 12.87 step 0.06, 2.0.0 sum 1113.9 peak 5.50 step 0.04
+  step: WORST +66.98 points, BadDly 0 (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, moved 1, BadDly 0)
+      there 2.1.0 100.00 against 2.0.0 33.02 (sum 2959.9 / 3034.7, peak 59.15 / 57.87, step 100.00 / 33.02)
+      with BadDly 0.5: 2.1.0 sum 2747.8 peak 56.88 step 98.68, 2.0.0 sum 3172.1 peak 58.20 step 33.15
+  peak: WORST +7.58 points, BadDly 0 (int, held, 2 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1, BadDly 0)
+      there 2.1.0 12.97 against 2.0.0 5.40 (sum 2870.6 / 1218.8, peak 12.97 / 5.40, step 0.76 / 0.77)
+      with BadDly 0.5: 2.1.0 sum 2870.6 peak 12.97 step 0.76, 2.0.0 sum 1360.5 peak 6.04 step 0.73
+(c2) the set value moved to the process in the last call of the fault
+  sum: WORST +4355.6 % s, BadDly 0 (int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 10, load +15 from the middle, moved 2, BadDly 0)
+      there 2.1.0 6375.08 against 2.0.0 2019.47 (sum 6375.1 / 2019.5, peak 24.57 / 8.50, step 0.07 / 2.52)
+      with BadDly 0.5: 2.1.0 sum 6427.6 peak 25.07 step 0.07, 2.0.0 sum 2339.3 peak 9.83 step 2.38
+  step: WORST +32.87 points, calls of 5 s (int, SafeOut 0, 5 s, Kp 4 Ti 20 Td 10, FiltT 0, load -15 from the middle, moved 2)
+      there 2.1.0 78.37 against 2.0.0 45.50 (sum 1023.6 / 1344.5, peak 26.00 / 27.00, step 78.37 / 45.50)
+  peak: WORST +16.12 points, BadDly 0 (int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 2, load +15 from the middle, moved 2, BadDly 0)
+      there 2.1.0 24.57 against 2.0.0 8.45 (sum 6277.5 / 1956.5, peak 24.57 / 8.45, step 0.20 / 11.42)
+      with BadDly 0.5: 2.1.0 sum 6327.7 peak 25.07 step 0.21, 2.0.0 sum 3019.6 peak 12.84 step 8.87
+(d) a second fault of 5 s, 2 s behind the release
+  sum: WORST +1892.2 % s, BadDly 0 (int, held, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 2, load -15 from 10 s before, second 2.0, BadDly 0)
+      there 2.1.0 2584.11 against 2.0.0 691.96 (sum 2584.1 / 692.0, peak 11.55 / 9.00, step 0.12 / 3.10)
+      with BadDly 0.5: 2.1.0 sum 2825.3 peak 12.49 step 0.13, 2.0.0 sum 1879.9 peak 9.74 step 2.74
+  step: WORST +63.67 points, calls of 0.1, 1, 2 s (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, second 2.0)
+      there 2.1.0 85.75 against 2.0.0 22.08 (sum 2488.4 / 2851.8, peak 50.00 / 50.00, step 85.75 / 22.08)
+  peak: WORST +6.36 points, BadDly 0 (int, held, 0.1 s, Kp 1 Ti 300 Td 10, FiltT 2, load +15 from the middle, second 2.0, BadDly 0)
+      there 2.1.0 11.33 against 2.0.0 4.97 (sum 2805.9 / 1060.2, peak 11.33 / 4.97, step 0.13 / 2.03)
+      with BadDly 0.5: 2.1.0 sum 2895.4 peak 11.69 step 0.17, 2.0.0 sum 2351.2 peak 9.42 step 1.80
+(e) a fault of 300 s
+  sum: WORST +786.2 % s, calls of 5 s (int, held, 5 s, Kp 4 Ti 20 Td 0, FiltT 10, load +15 from 10 s before, fault 300.0)
+      there 2.1.0 3992.85 against 2.0.0 3206.60 (sum 3992.8 / 3206.6, peak 50.00 / 50.00, step 50.00 / 50.00)
+  step: WORST +65.94 points, calls of 0.1, 1, 2 s (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 10, FiltT 0, load +15 from 10 s before, fault 300.0)
+      there 2.1.0 85.94 against 2.0.0 20.00 (sum 1805.9 / 2157.5, peak 50.00 / 50.00, step 85.94 / 20.00)
+  peak: WORST +0.66 points, calls of 5 s (lag, SafeOut 30, 5 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, fault 300.0)
+      there 2.1.0 5.61 against 2.0.0 4.95 (sum 895.2 / 750.7, peak 5.61 / 4.95, step 11.20 / 5.28)
+(f) two wrong readings (30 % off, both signs) from good call 0, 1, 2 or 3 behind the fault
+  sum: WORST +2390.6 % s, calls of 5 s (int, SafeOut 0, 5 s, Kp 1 Ti 300 Td 0, FiltT 0, load +15 from 10 s before, wrong (0, 2, 30.0))
+      there 2.1.0 6985.80 against 2.0.0 4595.21 (sum 6985.8 / 4595.2, peak 29.11 / 23.62, step 28.52 / 33.83)
+      without the wrong readings: 2.1.0 sum 7102.7 peak 30.89 step 10.33, 2.0.0 sum 10025.0 peak 42.35 step 3.83
+  step: WORST +99.92 points, calls of 5 s (lag, SafeOut 0, 5 s, Kp 4 Ti 20 Td 10, FiltT 2, load -15 from 10 s before, wrong (0, 2, -30.0))
+      there 2.1.0 99.92 against 2.0.0 0.00 (sum 1293.4 / 2058.2, peak 33.33 / 38.19, step 99.92 / 0.00)
+      without the wrong readings: 2.1.0 sum 1300.7 peak 33.33 step 100.00, 2.0.0 sum 1572.5 peak 33.33 step 42.84
+  peak: WORST +17.84 points, calls of 0.1, 1, 2 s (int, SafeOut 30, 1 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, wrong (1, 2, -30.0))
+      there 2.1.0 18.25 against 2.0.0 0.42 (sum 2381.0 / 67.3, peak 18.25 / 0.42, step 16.81 / 6.24)
+      without the wrong readings: 2.1.0 sum 367.0 peak 2.28 step 0.28, 2.0.0 sum 364.0 peak 2.26 step 0.28
+(g) one wrong reading (30 % off, both signs) in good call 0, 1 or 2 behind the fault
+  sum: WORST +592.6 % s, BadDly 0 (int, SafeOut 0, 0.1 s, Kp 1 Ti 300 Td 0, FiltT 0, load +15 from 10 s before, wrong (0, 1, 30.0), BadDly 0)
+      there 2.1.0 7024.05 against 2.0.0 6431.49 (sum 7024.0 / 6431.5, peak 29.30 / 26.42, step 0.26 / 21.05)
+      without the wrong readings: 2.1.0 sum 7024.0 peak 29.30 step 0.26, 2.0.0 sum 10324.5 peak 42.28 step 0.08
+      with BadDly 0.5: 2.1.0 sum 7017.5 peak 29.23 step 0.26, 2.0.0 sum 10296.0 peak 42.17 step 0.08
+  step: WORST +69.42 points, calls of 5 s (lag, SafeOut 0, 5 s, Kp 4 Ti 20 Td 10, FiltT 0, load -15 from 10 s before, wrong (0, 1, -30.0))
+      there 2.1.0 100.00 against 2.0.0 30.58 (sum 1312.4 / 1667.4, peak 33.33 / 33.42, step 100.00 / 30.58)
+      without the wrong readings: 2.1.0 sum 1311.8 peak 33.33 step 100.00, 2.0.0 sum 1592.6 peak 33.33 step 42.54
+  peak: WORST +6.36 points, calls of 5 s (int, SafeOut 30, 5 s, Kp 2 Ti 10 Td 0, FiltT 10, load +15 from 10 s before, wrong (2, 1, -30.0))
+      there 2.1.0 18.76 against 2.0.0 12.41 (sum 1546.9 / 1026.0, peak 18.76 / 12.41, step 2.22 / 0.38)
+      without the wrong readings: 2.1.0 sum 1647.9 peak 18.41 step 2.81, 2.0.0 sum 1249.5 peak 15.11 step 0.97
+(p) a pause of 10 s in the calls in the middle of the fault (the plant stands still over it), set value to 60
+  sum: WORST +1803.1 % s, BadDly 0 (int, held, 0.1 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1, pause 10.0, BadDly 0)
+      there 2.1.0 2879.92 against 2.0.0 1076.83 (sum 2879.9 / 1076.8, peak 12.88 / 5.50, step 0.06 / 0.04)
+      with BadDly 0.5: 2.1.0 sum 2878.1 peak 12.87 step 0.06, 2.0.0 sum 1113.9 peak 5.50 step 0.04
+  step: WORST +66.98 points, BadDly 0 (int, SafeOut 0, 2 s, Kp 4 Ti 20 Td 0, FiltT 0, load -15 from 10 s before, moved 1, pause 10.0, BadDly 0)
+      there 2.1.0 100.00 against 2.0.0 33.02 (sum 2959.9 / 3034.7, peak 59.15 / 57.87, step 100.00 / 33.02)
+      with BadDly 0.5: 2.1.0 sum 2747.8 peak 56.88 step 98.68, 2.0.0 sum 3172.1 peak 58.20 step 33.15
+  peak: WORST +7.58 points, BadDly 0 (int, held, 2 s, Kp 1 Ti 300 Td 0, FiltT 10, load +15 from the middle, moved 1, pause 10.0, BadDly 0)
+      there 2.1.0 12.97 against 2.0.0 5.40 (sum 2870.6 / 1218.8, peak 12.97 / 5.40, step 0.76 / 0.77)
+      with BadDly 0.5: 2.1.0 sum 2870.6 peak 12.97 step 0.76, 2.0.0 sum 1360.5 peak 6.04 step 0.73

@@ -1,0 +1,5 @@
+made from: sources 6e250d2df0f2, blocks a1bb57830439
+F16 then F17 on one program (offline/f16f17chain.py)
+ok   F17 with its reset: transmitter code after F16 2, F17 PASS (expected PASS)
+ok   F17 with its reset taken away: transmitter code after F16 2, F17 FAIL (expected FAIL)
+0 failed

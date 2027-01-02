@@ -1,0 +1,446 @@
+{
+ "test": "P7",
+ "what": "deviation alarm: error 30 % against DevLim 10 %: not before DevDly (5 s for the test), there after; gone inside the limit",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "no deviation alarm 4 s after",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "alarm at 5 s (5.0 .. 5.4 over REST)",
+   "ok": true,
+   "value": 5.1
+  },
+  {
+   "check": "gone inside the limit",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_DevDly",
+    "TP1_DevLim",
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1586.7,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1587.1,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 50.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 0.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1587.6,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1588.2,
+   "set": {
+    "TP1_DevDly": 5.0,
+    "TP1_DevLim": 10.0,
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1589.2,
+   "set": {
+    "TP1_Pv": 80.0
+   }
+  },
+  {
+   "t": 1594.3,
+   "set": {
+    "TP1_Pv": 52.0
+   }
+  },
+  {
+   "t": 1594.4,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TP1_AlmDev": false,
+   "t": 1589.3
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1589.3
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1589.4
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1589.5
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1589.5
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1589.6
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1589.7
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1589.8
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1589.8
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1589.9
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.0
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.1
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.1
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.2
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.3
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.3
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.4
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.5
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.6
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.6
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.7
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.8
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.9
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1590.9
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1591.0
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1591.1
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1591.1
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1591.2
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1591.3
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1591.4
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1591.4
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1591.5
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1591.6
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1591.7
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1591.7
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1591.8
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1591.9
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.0
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.0
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.1
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.2
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.3
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.3
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.4
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.5
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.5
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.6
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.7
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.8
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.8
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1592.9
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.0
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.0
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.1
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.2
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.3
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.3
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.4
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.4
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.4
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.5
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.5
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.6
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.6
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.7
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.7
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.7
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.8
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.8
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.9
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1593.9
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1594.0
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1594.0
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1594.0
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1594.1
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1594.1
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1594.2
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1594.2
+  },
+  {
+   "TP1_AlmDev": true,
+   "t": 1594.3
+  },
+  {
+   "TP1_AlmDev": true,
+   "t": 1594.3
+  },
+  {
+   "TP1_AlmDev": false,
+   "t": 1594.4
+  }
+ ],
+ "restored": {
+  "TP1_DevDly": 60.0,
+  "TP1_DevLim": 10.0,
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2027-01-01 09:14:50",
+ "build": "DEVLIB_084452",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "ed59e8124ded",
+ "library": "devlib 2.1.0, blocks 4d0d2fcbf507"
+}

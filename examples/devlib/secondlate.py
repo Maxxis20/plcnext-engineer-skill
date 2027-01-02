@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """A record without a verdict, offline on the blocks of src/ (the ST runner of the pump station), TS 0: what a second
-call after a start that comes late reaches. Before a step is measured no call is a pause, so this version counts the
-true time of the second call, at most 30 s. The second call 5 s or 30 s after the first, then a 0.1 s task:
+call after a start that comes late reaches. Before a step is measured no call is a pause; 2.0.0 counted the true time
+of the second call, at most 30 s (record results/secondlate-2.0.0.txt), 2.1.0 counts at most 1 s (results/
+secondlate.txt). The second call 5 s or 30 s after the first, then a 0.1 s task:
 
   F  LibAnalog FiltT 2 s, the signal 20 % in the first call and 80 % from the second call on: Pv in the first 12
      calls, beside the same start with the second call counted 1 s (its time of the last call set 1 s before that

@@ -3,17 +3,18 @@
  "doc": "Man pressed during the reverse run of a cleaning: the pump stops; the operator's next start is forwards",
  "build": "offline",
  "backend": "offline",
- "date": "2026-12-31 02:18",
- "library": "blocks 8895dfed6a0f",
- "sources": "b585c849388a",
- "wall_s": 0.4,
- "model_s": 297,
+ "controller": null,
+ "date": "2027-01-01 12:56",
+ "library": "blocks a1bb57830439",
+ "sources": "6e250d2df0f2",
+ "wall_s": 0.7,
+ "model_s": 298,
  "pass": true,
  "checks": [
   {
    "name": "Pump01 runs in reverse",
    "expected": "within 1800 s",
-   "got": 67,
+   "got": 68,
    "ok": true
   },
   {

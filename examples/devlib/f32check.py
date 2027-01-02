@@ -31,6 +31,11 @@ import stsim  # noqa: E402
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "src")
 TS = 0.001
+sys.path.insert(0, HERE)
+from tests import srcid  # noqa: E402
+print("made from: sources %s, blocks %s (%s)" % (srcid(SRC), srcid(SRC, "Lib"),
+                                                 os.path.relpath(SRC, HERE) if os.path.abspath(SRC).startswith(HERE)
+                                                 else "a copy outside this folder"))
 fails = 0
 
 

@@ -1,0 +1,28 @@
+{
+ "test": "F13",
+ "doc": "a pump rests (no start allowed now): its place is not kept, a pump put to Auto takes it within the stagger",
+ "build": "PUMPSTN_123020",
+ "backend": "controller",
+ "controller": "",
+ "date": "2027-01-01 14:14",
+ "sources": "6e250d2df0f2",
+ "library": "blocks a1bb57830439",
+ "wall_s": 28.2,
+ "model_s": 192,
+ "pass": true,
+ "checks": [
+  {
+   "name": "Pump01 rests, level 1.3 m",
+   "expected": "not running",
+   "got": false,
+   "ok": true
+  },
+  {
+   "name": "Pump02 set to Auto: runs",
+   "expected": "within 15 s",
+   "got": 0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

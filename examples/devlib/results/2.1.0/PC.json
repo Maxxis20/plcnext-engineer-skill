@@ -1,0 +1,163 @@
+{
+ "test": "PC",
+ "what": "cascade: Sp follows SpExt (ramped); leaving Cas copies Sp to OpSp",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "Sp follows SpExt",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "Auto -> Cas and the ramp: output moves, without a jump (largest step 0.47 % between samples, 60.0 -> 16.7 %)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "Cas -> Auto: output without a jump",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "leaving Cas: OpSp = Sp",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1645.1,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1645.4,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 50.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 60.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1646.0,
+   "set": {
+    "TP1_SpRate": 60.0
+   }
+  },
+  {
+   "t": 1646.5,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1648.6,
+   "set": {
+    "TP1_OpMode": 3,
+    "TP1_SpExt": 70.0
+   }
+  },
+  {
+   "t": 1668.6,
+   "set": {
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1669.8,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TP1_Out": 16.616718,
+   "t": 1668.7
+  },
+  {
+   "TP1_Out": 16.583384,
+   "t": 1668.8
+  },
+  {
+   "TP1_Out": 16.550051,
+   "t": 1668.9
+  },
+  {
+   "TP1_Out": 16.483385,
+   "t": 1669.1
+  },
+  {
+   "TP1_Out": 16.45005,
+   "t": 1669.2
+  },
+  {
+   "TP1_Out": 16.416718,
+   "t": 1669.3
+  },
+  {
+   "TP1_Out": 16.383385,
+   "t": 1669.4
+  },
+  {
+   "TP1_Out": 16.350052,
+   "t": 1669.5
+  },
+  {
+   "TP1_Out": 16.283384,
+   "t": 1669.7
+  },
+  {
+   "TP1_OpSp": 70.0,
+   "TP1_Sp": 70.0,
+   "t": 1669.8
+  }
+ ],
+ "restored": {
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2027-01-01 09:16:06",
+ "build": "DEVLIB_084452",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "ed59e8124ded",
+ "library": "devlib 2.1.0, blocks 4d0d2fcbf507"
+}

@@ -469,6 +469,17 @@ def jitter(seconds):
     return out
 
 
+def sig6(o):
+    """measured numbers as the record writes them: 6 significant digits (a REAL read back prints 16 digits)"""
+    if isinstance(o, float):
+        return float("%.6g" % o)
+    if isinstance(o, dict):
+        return {k: sig6(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [sig6(v) for v in o]
+    return o
+
+
 def LIMITS_FROM(jit):
     """the controller changed (not after a miss): the proof rows' 0.05 points were sized for a jitter of 1 ms at the
     0.1 s task; they scale with the measured largest deviation of that task, never below 0.05. A delay row may end one
@@ -493,9 +504,9 @@ def run(cases, lim=None):
     out = ["commonbench on the controller, build %s" % (b,),
            "controller: %s" % CONTROLLER]
     if lim is not None and "jitter" in lim:
-        out.append("idle call times (120 s), measured before the cases: " + json.dumps(lim["jitter"]))
+        out.append("idle call times (120 s), measured before the cases: " + json.dumps(sig6(lim["jitter"])))
         out.append("limits from them (the controller changed, not after a miss): " +
-                   json.dumps({k: v for k, v in lim.items() if k != "jitter"}))
+                   json.dumps(sig6({k: v for k, v in lim.items() if k != "jitter"})))
     bad = 0
 
     def rdall(ms, names):
@@ -566,7 +577,7 @@ def run(cases, lim=None):
     out.append("commonbench: %d failed" % bad)
     name = os.path.join(HERE, "results", "commonbench-%s.txt" % str(b.get("sources", "build"))[:12].replace(" ", "-"))
     open(name, "w").write("\n".join(out) + "\n")
-    print(out[-1], "record", name)
+    print(out[-1], "record", os.path.relpath(name, HERE))
     return bad
 
 
@@ -630,7 +641,7 @@ if __name__ == "__main__":
         # both into the record
         jit = jitter(120.0)
         lim = LIMITS_FROM(jit)
-        print("limits from the call times:", json.dumps(lim))
+        print("limits from the call times:", json.dumps(sig6(lim)))
         sys.exit(1 if run([int(x) for x in sys.argv[2:]] or sorted(CASES), lim) else 0)
     else:
         print(__doc__)

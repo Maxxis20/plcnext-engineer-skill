@@ -135,6 +135,8 @@ class Clock:
             step = f32(min(usu if usu > 0.0 else 1.0, dt, 30.0))
         elif gap:
             step = f32(min(max(usu, 1.0), dt, 30.0))   # never more than the true time
+        elif usums <= 0:
+            step = f32(min(dt, 1.0))                   # 2.1.0: no step measured yet (the second call): 1 s at most
         else:
             step = f32(min(dt, 30.0))
         return step, gap
@@ -160,6 +162,8 @@ class Pid:
         s.soon = False          # new: a fault came last
         s.nnew, s.n1, s.n2 = 0, 0.0, 0.0
         s.gapold = False
+        s.law = "L5" if new else "L1"   # the start behind a fault: L5 (2.1.0) the missed P action comes in, tau Ti/10 (5..10 s)
+        s.p3, s.ef, s.can, s.miss = 0.0, 0.0, False, 0.0
 
     def run(s, pv, bad, mode, now_ms, trk=False, trkval=50.0):
         step, gap = s.c.tick(now_ms)
@@ -189,6 +193,15 @@ class Pid:
         behind = (gap and not s.gapold) or (s.badr and not zbad)
         s.gapold = gap
         healed = s.badr and not zbad
+        if s.law == "L5":
+            if zbad and not s.badr:                     # the fault comes: the error then, the rest still missing
+                s.can = s.pidold and s.pn >= 1
+                if s.can:
+                    pm = f32(mid(s.p1, s.p2, s.p3)) if s.pn >= 3 else (s.p2 if s.pn == 2 else s.p1)
+                    s.ef = f32((sp - pm) / 100.0 * 100.0)
+                    if abs(s.kp) > 0.000001:
+                        s.ef = f32(s.ef + s.miss / s.kp)
+                s.miss = 0.0
         s.badr = zbad
         begin = mode >= 2 and not trk and not zbad and not s.pidold
         if s.new:
@@ -205,8 +218,8 @@ class Pid:
         if zbad:
             s.pn = 0
         else:
-            s.p2, s.p1 = s.p1, x
-            s.pn = min(s.pn + 1, 2)
+            s.p3, s.p2, s.p1 = s.p2, s.p1, x
+            s.pn = min(s.pn + 1, 3 if s.law == "L5" else 2)
         # (e): D stands still for two good calls behind a pause or a fault, the third starts from the middle one
         der = True
         if s.new and not NO_E:
@@ -234,6 +247,10 @@ class Pid:
         forced = zbad and mode >= 2 and not trk
         pid = False
         last = s.out
+        if trk or forced or mode == 1 or wait:
+            s.miss = 0.0
+        if trk or mode == 1:
+            s.can = False
         if trk:
             u = f32(min(max(trkval, 0.0), 100.0))
         elif forced:
@@ -253,11 +270,23 @@ class Pid:
             if not s.pidold:
                 s.d = 0.0
                 s.i = min(max(s.out, 0.0), 100.0) - f32(s.kp * e) - s.d
+                s.miss = 0.0
+                if s.can and s.law == "L5":
+                    g = f32(e - s.ef)
+                    g = min(max(g, 0.0), e) if e >= 0.0 else min(max(g, e), 0.0)
+                    s.i = s.i + f32(s.kp * g)
+                    s.miss = f32(-s.kp * g)
+                s.can = False
             elif s.ti > 0.0:
                 ke = f32(s.kp * e)
                 if not ((s.out >= 100.0 - 0.0001 and ke > 0.0) or (s.out <= 0.0001 and ke < 0.0)):
                     s.i = s.i + s.kp * step / s.ti * e
-            u = f32(f32(s.kp * e) + s.i + s.d)
+            if s.pidold and s.miss != 0.0:
+                tau = min(max(s.ti / 10.0, 5.0), 10.0)
+                s.miss = f32(s.miss * math.exp(-step / tau))
+                if abs(s.miss) < 0.000001:
+                    s.miss = 0.0
+            u = f32(f32(s.kp * e) + s.i + s.miss + s.d)
             u = min(max(u, 0.0), 100.0)
         s.pidold = pid
         if pid and s.new:
@@ -274,22 +303,29 @@ class Pid:
 class Ana:
     """LibAnalog: 4..20 mA to 0..100 %, bad band 3.6..21, BadDly, filter FiltT, SubstMode 0 (hold)"""
 
-    def __init__(s, new, ts, filt=2.0, baddly=0.5, rawmid=False, pause_usual=None, plain=False, fform="F3"):
+    def __init__(s, new, ts, filt=2.0, baddly=0.5, rawmid=False, pause_usual=None, plain=False, fform=None):
         s.new, s.c = new, Clock(new, ts)
         s.c.ana_usual = ANA_USUAL if pause_usual is None else pause_usual
         s.c.plain = plain
         s.rawmid = rawmid           # the middle one of the last three good raw values in front of the filter (CODESYS
-        s.r1 = s.r2 = None          # form): kept over a pause and over a fault; Bad goes one call later
+        s.r1 = s.r2 = None          # form): kept over a pause and over a fault; Bad goes with three good readings
         s.midseen = s.goodq_old = False
+        s.gk = 0                    # good readings since the last bad one (2.1.0)
+        s.rel = "2.1.0"             # the release of Bad: "2.0.0" one call after BadDly is over (release.py prices it)
         s.filt = f32(min(filt, 60.0) if new else filt)
         s.baddly = f32(baddly)
         s.ran = s.init = s.bad = s.gapold = False
         s.f = s.f1 = s.f2 = 0.0
         s.fn = 0
         s.badt = s.goodt = 0.0
-        s.fform = fform             # after a fault: F3 the filter goes on; F1 it holds in good calls 1, 2 and is set to the
-        s.fk = None                 # middle of three fresh raw values in good call 3; F2 it holds in good call 1 and is set
-                                    # to the raw middle in good call 2. fk: good calls since the last fault
+        s.fform = fform             # the filter behind a fault (the names of all builds, 2027-01-01): F1 it goes on from
+                                    # the value held through the fault (published 2.0.0, the dropped candidate, the plain
+                                    # law); F2 (2.1.0, the common form) a bad reading while Bad is TRUE starts a wait: not
+                                    # fed in its good calls, Bad held TRUE until the release, SET to the middle of the last
+                                    # three good readings in the release call; F3 (78c860de, dropped) not fed in good calls
+                                    # 1 and 2, begins AT the first middle of three since the last bad reading and runs on.
+                                    # None: F2 with rel 2.1.0 and the raw middle, else F1
+        s.wait = False              # F2: the ST's zWait / zWait2
 
     def run(s, raw, now_ms):
         step, gap = s.c.tick(now_ms)
@@ -301,8 +337,12 @@ class Ana:
         if not s.ran:
             s.ran = True
             s.c.started()
-        if not oor and s.fk is not None:
-            s.fk += 1
+        bad0, gk0 = s.bad, s.gk                        # as they stood before this call (the ST's zBad0, zGoodK0)
+        ff = s.fform or ("F2" if (s.rel == "2.1.0" and s.rawmid) else "F1")
+        if ff == "F2" and s.wait:
+            s.bad = True
+        hold = ff == "F3" and bad0 and not oor and gk0 < 2
+        begin = ff == "F3" and bad0 and not oor and gk0 == 2
         if oor:
             s.goodt = 0.0
             s.goodq_old = False
@@ -313,14 +353,20 @@ class Ana:
         else:
             s.badt = 0.0
             s.goodt = f32(s.goodt + step)
+        if not oor:
             q = s.goodt >= s.baddly + step - 0.001
             if q:
                 s.goodt = s.baddly
-                if s.goodq_old or not s.rawmid:
+                if not s.rawmid or (s.goodq_old if s.rel == "2.0.0" else
+                                    (s.midseen or s.gk >= 2) if s.rel == "drop" else s.gk >= 2):
+                    # 2.1.0: three good readings since the last bad one; 2.0.0 (rel): one call after BadDly is over;
+                    # "drop": the candidate dropped on 2027-01-01 (a middle formed before the fault counted)
                     s.bad = False
             s.goodq_old = q
-        if oor and s.init and s.bad:
-            s.fk = 0                                   # a fault that set Bad: the form begins the filter anew after it
+        s.gk = (0 if (oor and s.bad) else min(s.gk + (not oor), 3)) if s.rel == "drop" else (0 if oor else min(s.gk + 1, 3))
+        if ff == "F2" and oor and s.bad:
+            s.wait = True
+        waitk = ff == "F2" and s.wait
         first = s.rawmid and not s.midseen
         m = raw
         if s.rawmid and not oor:
@@ -330,7 +376,7 @@ class Ana:
             s.r2, s.r1 = s.r1, raw
         if not oor:
             s.f2, s.f1 = s.f1, s.f
-            if s.init and not (gap and not s.gapold) and not first:
+            if s.init and not (gap and not s.gapold) and not first and not hold and not begin and not waitk:
                 s.fn = min(s.fn + 1, 2)
             else:
                 s.fn = 0
@@ -346,14 +392,19 @@ class Ana:
                 s.f = eu
                 s.init = True
         elif not oor:
-            k, ff = s.fk, s.fform
             if first:
                 s.f = eu
-            elif ff != "F3" and k is not None and k < (3 if ff == "F1" else 2):
-                pass                                   # the filter holds until the form begins it anew
-            elif ff != "F3" and k is not None:
-                s.f = eu                               # begins anew: the raw middle of this call
-                s.fk = None
+                if waitk and not s.bad and gk0 >= 2:
+                    s.wait = False
+            elif waitk:
+                if not s.bad and (gk0 >= 2 or not s.rawmid):   # (no raw middle: the plain law's ideal F2, set at its
+                                                               # release to the reading as it is)
+                    s.f = eu                           # F2: the release call: set to the middle of the last three
+                    s.wait = False
+            elif begin:
+                s.f = eu                               # F3: begins AT the first middle of three since the fault
+            elif hold:
+                pass                                   # F3: good call 1 or 2 behind a fault: not fed
             elif s.filt > 0.001:
                 s.f = s.f + (eu - s.f) * (1.0 - math.exp(-step / s.filt))
             else:
@@ -508,9 +559,12 @@ def loop(form, rows, dt, chain, filt, plant, tune, td, load, loadt, badact, ts):
         pid, ana = Plain(kp, ti, td, badact, safe=SAFE), None
         if chain:
             ana = Ana(True, 0.0, filt)               # the plain law gets the true-time analog block
+    elif isinstance(form, str) and form == "plainset":     # the plain law whose filter is SET to the true value when
+        pid = Plain(kp, ti, td, badact, safe=SAFE)           # its Bad goes (the ideal of F2): fed nothing before
+        ana = Ana(True, 0.0, filt, plain=True, fform="F2") if chain else None
     elif isinstance(form, str) and form == "plainanew":    # the plain law whose filter begins anew after a fault
         pid = Plain(kp, ti, td, badact, safe=SAFE)
-        ana = Ana(True, 0.0, filt, plain=True, fform="F1") if chain else None
+        ana = Ana(True, 0.0, filt, plain=True, fform="F3") if chain else None
     elif isinstance(form, str) and form == "plaintrue":
         pid = Plain(kp, ti, td, badact, safe=SAFE)
         ana = Ana(True, 0.0, filt, plain=True) if chain else None
@@ -518,7 +572,7 @@ def loop(form, rows, dt, chain, filt, plant, tune, td, load, loadt, badact, ts):
         _, st, am, *ff = form.split(":")
         pid = Pid(True, ts, kp, ti, td, badact, safe=SAFE, pause_usual=(st == "usual"))
         ana = Ana(True, ts, filt, rawmid=(am == "raw"), pause_usual=(st == "usual"),
-                  fform=(ff[0] if ff else "F3")) if chain else None
+                  fform=(ff[0] if ff else None)) if chain else None
     elif isinstance(form, tuple):
         pid = StPid(form[1], ts, kp, ti, td, badact)
         ana = StAna(form[1], ts, filt) if chain else None

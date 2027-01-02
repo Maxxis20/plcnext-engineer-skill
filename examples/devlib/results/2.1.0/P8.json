@@ -1,0 +1,670 @@
+{
+ "test": "P8",
+ "what": "BadAct 0: a bad PV in Auto holds the output (not SafeOut), marked forced; back without a step",
+ "verdict": "pass",
+ "error": null,
+ "checks": [
+  {
+   "check": "output held at 40.0, Forced",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "good again: on from the held output, step < 0.5",
+   "ok": true,
+   "value": null
+  },
+  {
+   "check": "restored and read back",
+   "ok": true,
+   "value": [
+    "TP1_BadAct",
+    "TP1_Kp",
+    "TP1_OpMode",
+    "TP1_OpOut",
+    "TP1_OpSp",
+    "TP1_Pv",
+    "TP1_PvBad",
+    "TP1_SafeOut",
+    "TP1_Sim",
+    "TP1_SpExt",
+    "TP1_SpRate",
+    "TP1_Ti",
+    "TP1_TrkOn",
+    "TP1_TrkVal"
+   ]
+  }
+ ],
+ "stimulus": [
+  {
+   "t": 1595.3,
+   "set": {
+    "TP1_OpMode": 1
+   }
+  },
+  {
+   "t": 1595.7,
+   "set": {
+    "TP1_SpRate": 0.0,
+    "TP1_Pv": 50.0,
+    "TP1_PvBad": false,
+    "TP1_SpExt": 50.0,
+    "TP1_TrkOn": false,
+    "TP1_TrkVal": 0.0,
+    "TP1_Sim": false,
+    "TP1_OpSp": 50.0,
+    "TP1_OpOut": 40.0,
+    "TP1_Kp": 2.0,
+    "TP1_Ti": 120.0
+   }
+  },
+  {
+   "t": 1596.2,
+   "set": {
+    "TP1_SpRate": 10.0
+   }
+  },
+  {
+   "t": 1596.8,
+   "set": {
+    "TP1_BadAct": 0,
+    "TP1_SafeOut": 0.0,
+    "TP1_OpMode": 2
+   }
+  },
+  {
+   "t": 1598.8,
+   "set": {
+    "TP1_PvBad": true,
+    "TP1_Pv": 90.0
+   }
+  },
+  {
+   "t": 1603.9,
+   "set": {
+    "TP1_Pv": 50.0
+   }
+  },
+  {
+   "t": 1603.9,
+   "set": {
+    "TP1_PvBad": false
+   }
+  },
+  {
+   "t": 1607.0,
+   "set": {
+    "TP1_OpMode": 1,
+    "TP1_BadAct": 1
+   }
+  }
+ ],
+ "samples": [
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1598.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1598.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1599.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1599.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1599.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1599.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1599.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1599.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1599.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1599.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1599.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1599.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1599.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1599.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1599.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1600.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1600.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1600.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1600.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1600.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1600.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1600.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1600.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1600.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1600.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1600.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1600.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1600.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1601.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1602.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1602.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1602.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1602.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1602.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1602.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1602.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1602.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1602.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1602.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1602.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1602.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1602.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1603.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1603.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1603.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1603.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1603.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1603.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1603.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1603.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1603.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1603.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1603.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1603.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1603.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1604.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": true,
+   "t": 1604.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1604.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1604.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1604.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1604.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1604.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1604.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1604.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1604.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1604.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1604.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1604.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1604.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1605.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1606.0
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1606.1
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1606.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1606.2
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1606.3
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1606.4
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1606.5
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1606.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1606.6
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1606.7
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1606.8
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1606.9
+  },
+  {
+   "TP1_Out": 40.0,
+   "TP1_Forced": false,
+   "t": 1606.9
+  }
+ ],
+ "restored": {
+  "TP1_BadAct": 1,
+  "TP1_SafeOut": 0.0,
+  "TP1_Pv": 50.0,
+  "TP1_PvBad": false,
+  "TP1_SpExt": 0.0,
+  "TP1_TrkOn": false,
+  "TP1_TrkVal": 0.0,
+  "TP1_Sim": false,
+  "TP1_OpMode": 1,
+  "TP1_OpSp": 50.0,
+  "TP1_OpOut": 0.0,
+  "TP1_Kp": 2.0,
+  "TP1_Ti": 120.0,
+  "TP1_SpRate": 10.0
+ },
+ "when": "2027-01-01 09:15:03",
+ "build": "DEVLIB_084452",
+ "controller": "Virtual PLCnext Control 2000, firmware 2026.6.0 (Arp 26.6.1.54), on another host than the 1.x records (Virtual PLCnext Control 2000, firmware 2026.6.1)",
+ "sources": "ed59e8124ded",
+ "library": "devlib 2.1.0, blocks 4d0d2fcbf507"
+}

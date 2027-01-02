@@ -29,7 +29,7 @@ VAR_INPUT
     SetHrsSvc : REAL;               (* run hours since service *)
     SetStarts : DINT;               (* total starts *)
     SetStartSvc : DINT;             (* starts since service *)
-    TS : REAL := 0.1;               (* cycle time of the calling task, s *)
+    TS : REAL;                      (* s per call: 0 (default) the true time, measured by the block; given: that number, at most 30 s *)
 END_VAR
 
 VAR_IN_OUT
@@ -52,7 +52,7 @@ VAR_OUTPUT
     FirstOut : INT;                 (* first cause that stopped the motor: 1..4 SafIlk, 5..8 PrcIlk *)
     StartInh : BOOL;                (* start limit reached *)
     StartWait : REAL;               (* s until the next start is allowed *)
-    ParLim : BOOL;                  (* a parameter is beyond what the block can do and was limited: MaxStarts above 32 or below 0, FbTime or FbLoss below one cycle *)
+    ParLim : BOOL;                  (* a parameter is beyond what the block can do and was limited: MaxStarts above 32 or below 0, StartWin above 1E6 s, FbTime or FbLoss below one cycle *)
     Mode : INT;                     (* 0 Off, 1 Man, 2 Auto, 3 Local *)
     IlkAct : BOOL;                  (* an interlock holds the motor off now *)
     RunHrs : REAL;                  (* total run hours (feedback), never reset *)
@@ -65,6 +65,7 @@ VAR_OUTPUT
 END_VAR
 
 VAR
+    zSimPrev : BOOL;                (* Sim in the last call: leaving Sim with the command on is a start *)
     zRst : BOOL;
     zRstOld : BOOL;
     zStartCmd : BOOL;
@@ -98,11 +99,36 @@ VAR
     zLocStOld : BOOL;
     zAInit : BOOL;
     zFirst : BOOL;                  (* FALSE in the first cycle after a start of the program *)
-    zNth : REAL;
+    zNth : LREAL;
     zFrac : REAL;
+    zSecK : DINT;                   (* whole seconds of run time paid in this call *)
     zAlm : BOOL;
     zAlmOld : BOOL;
     zMntOld : BOOL;
+    (* the step of this call: written by steps.py *)
+    zCTon : TON;                    (* the real time between calls *)
+    zCEt : TIME;
+    zCEtOld : TIME;
+    zCEtOl2 : TIME;                 (* its second copy: one written from outside cannot hide a pause *)
+    zCDt : REAL;                    (* s of real time since the last call *)
+    zCIv1 : REAL;                   (* s: the real time between the last calls, newest first *)
+    zCIv2 : REAL;
+    zCIv3 : REAL;
+    zCUsu : REAL;                   (* the usual step: the longest of the three *)
+    zCDtMs : DINT;                  (* the same in whole ms, for the pause test *)
+    zCMs1 : DINT;
+    zCMs2 : DINT;
+    zCMs3 : DINT;
+    zCUsMs : DINT;
+    zCGap : BOOL;                   (* this call comes after a pause in the calls *)
+    zCGiven : BOOL;                 (* TS is given: it counts as the pin *)
+    zCTsLim : BOOL;                 (* TS above 30 s, or between 0 and 0.0005 s: ParLim *)
+    zCPin : REAL;
+    zCyc : REAL;                    (* s: the step this call counts, for every time of the block *)
+    zCycOld : REAL;                 (* the step of the call before *)
+    zCLeast : REAL;                 (* ParLim only: the shorter of this step and the one before, less 5 % *)
+    zCRan : BOOL;                   (* the block was called before *)
+    (* end of the step of this call *)
 END_VAR
 
 VAR RETAIN
@@ -115,8 +141,35 @@ VAR RETAIN
     zrFo : INT;
     zrStarts : DINT;
     zrStartsSvc : DINT;
-    zA : ARRAY[1..32] OF REAL;      (* ages of the last starts, newest first, s (1000000 = none); the time the
+    zA : ARRAY[1..32] OF LREAL;     (* ages of the last starts, newest first, s (1000000 = none); the time the
                                        program stood still is not counted: the limit errs to the safe side *)
     zSec : DINT;                    (* run seconds, total *)
     zSecSvc : DINT;                 (* run seconds since service *)
+END_VAR
+
+VAR RETAIN
+    (* number guards: written by guards.py *)
+    zGd : BOOL;                     (* a parameter pin was no number in this call: ParLim *)
+    zgFbTime : REAL := 5.0;
+    zgFbLoss : REAL := 1.0;
+    zgStartWin : REAL := 3600.0;
+    zgMaintHrs : REAL := 4000.0;
+    zgSetHrs : REAL := 0.0;
+    zgSetHrsSvc : REAL := 0.0;
+    zgTS : REAL := 0.0;
+    zgOpMode : INT;
+    ziOpMode : INT;
+    zgOpStart : BOOL;
+    ziOpStart : BOOL;
+    zgOpStop : BOOL;
+    ziOpStop : BOOL;
+    zgOpSvcDone : BOOL;
+    ziOpSvcDone : BOOL;
+    zgOpReset : BOOL;
+    ziOpReset : BOOL;
+    zgOpAck : BOOL;
+    ziOpAck : BOOL;
+    zgCntSet : BOOL;
+    ziCntSet : BOOL;
+    (* end of the number guards *)
 END_VAR

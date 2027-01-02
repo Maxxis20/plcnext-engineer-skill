@@ -3,11 +3,12 @@
  "doc": "a dip of 5 s (offline one call is 1 s; the drive's feedback loss takes 3 s) that the voltage signal does not show: two or three pumps running together: no pump fault, they run\n    again without a reset; one pump alone: its own fault, the next one runs",
  "build": "offline",
  "backend": "offline",
- "date": "2026-12-31 02:20",
- "library": "blocks 8895dfed6a0f",
- "sources": "b585c849388a",
- "wall_s": 1.1,
- "model_s": 191,
+ "controller": null,
+ "date": "2027-01-01 12:59",
+ "library": "blocks a1bb57830439",
+ "sources": "6e250d2df0f2",
+ "wall_s": 1.9,
+ "model_s": 192,
  "pass": true,
  "checks": [
   {
@@ -53,7 +54,7 @@
    "expected": "fault, within 300 s",
    "got": [
     true,
-    191
+    192
    ],
    "ok": true
   }

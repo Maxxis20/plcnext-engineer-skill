@@ -1,0 +1,58 @@
+{
+ "test": "F6",
+ "doc": "the flow meter reads 0: no cleaning of healthy pumps, none blocked; an alarm for the meter; it clears",
+ "build": "PUMPSTN_123020",
+ "backend": "controller",
+ "controller": "",
+ "date": "2027-01-01 14:05",
+ "sources": "6e250d2df0f2",
+ "library": "blocks a1bb57830439",
+ "wall_s": 155.4,
+ "model_s": 16218,
+ "pass": true,
+ "checks": [
+  {
+   "name": "meter 0 for 4 h at 17 l/s: cleaning cycles, blocked",
+   "expected": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "got": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "name": "meter alarm",
+   "expected": "fm among the alarms",
+   "got": [
+    "fm"
+   ],
+   "ok": true
+  },
+  {
+   "name": "meter back 30 min: its alarm",
+   "expected": "gone",
+   "got": [],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -204,7 +204,9 @@ def G8():
     B().restart()
     B().run(2)
     v = rd("A_KP", "A_TI")
-    t.data = v
+    t.data = dict(v, proof=B().proof)
+    t.check("the restart happened: WARP (plain VAR, initial 1) at the time-warp before, 1 after",
+            int(float(B().proof["WARP after"])), eq=1)
     t.check("Kp after the restart", round(v["A_KP"], 4), eq=3.33)
     t.check("Ti after the restart, s", round(v["A_TI"], 3), eq=80.0)
     return t
